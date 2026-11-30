@@ -117,6 +117,13 @@ class AuditTest(unittest.TestCase):
         self.assertProblem(self.model(b'not a model'), 'unreadable GLB')
         self.assertProblem(self.model(glb(1), budget=None), '"budget" must be one of')
 
+    def test_detailed_house_budget_does_not_loosen_other_buildings(self):
+        self.assertEqual(self.model(glb(25000), 'house-detailed'), [])
+        self.assertProblem(self.model(glb(25001), 'house-detailed'), 'triangles is over')
+        self.assertProblem(self.model(glb(25000), 'building'), 'triangles is over')
+        self.assertEqual(self.model(glb(40000), 'landmark-detailed'), [])
+        self.assertProblem(self.model(glb(40001), 'landmark-detailed'), 'triangles is over')
+
     def test_audio_needs_budget_class(self):
         e = entry(id='fire', file='audio/fire.webm', kind='audio', budget='audio-oneshot')
         self.assertProblem(self.run_audit([e], {'audio/fire.webm': b'0' * 70000}), 'over the audio-oneshot budget')

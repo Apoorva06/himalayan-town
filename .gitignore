@@ -56,3 +56,10 @@ docs/references/**/*.pdf
 
 .venv/
 __pycache__/
+
+# Benchmark page build output
+tools/bench/dist/
+
+# Review renders and benchmark images (large, regenerable)
+docs/renders/
+docs/benchmarks/images/*.png

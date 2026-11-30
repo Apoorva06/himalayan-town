@@ -1,0 +1,2174 @@
+{
+ "environment": {
+  "date": "2026-11-30T17:50:36.970Z",
+  "power": "battery 62%, status 2 (2 = mains)",
+  "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "gpuDriver": "32.0.101.7088",
+  "otherChromeProcesses": 33
+ },
+ "runs": [
+  {
+   "label": "empty scene",
+   "uncapped": true,
+   "config": {
+    "n": 0,
+    "mode": "lod",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 284.19999999925494,
+   "phases": {
+    "walk": {
+     "frames": 7172,
+     "averageFps": 642.203477855936,
+     "medianFrameMs": 0.6999999992549419,
+     "p95FrameMs": 1.400000000372529,
+     "onePercentLowFps": 11.823825007381933,
+     "shareOver20ms": 0.0011154489682097045,
+     "medianRenderCallMs": 0.09999999962747097,
+     "drawCallsMedian": 2,
+     "drawCallsMax": 2,
+     "trianglesMedian": 14,
+     "trianglesMax": 14,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 4580,
+     "averageFps": 640.765560949576,
+     "medianFrameMs": 0.7000000011175871,
+     "p95FrameMs": 1.599999999627471,
+     "onePercentLowFps": 12.769973904845179,
+     "shareOver20ms": 0.001091703056768559,
+     "medianRenderCallMs": 0.09999999962747097,
+     "drawCallsMedian": 2,
+     "drawCallsMax": 2,
+     "trianglesMedian": 14,
+     "trianglesMax": 14,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 980,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 2,
+    "rendererTextures": 1,
+    "jsHeapBytes": 11402662,
+    "rendererPrivateBytes": 119574528,
+    "GPUPrivateBytes": 416243712,
+    "gpuSharedMemoryBytes": 225673216
+   }
+  },
+  {
+   "label": "town today",
+   "uncapped": true,
+   "config": {
+    "n": 0,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 308,
+   "phases": {
+    "walk": {
+     "frames": 1739,
+     "averageFps": 145.05809831251236,
+     "medianFrameMs": 6.300000000745058,
+     "p95FrameMs": 10.900000000372529,
+     "onePercentLowFps": 53.14437555341189,
+     "shareOver20ms": 0.0017251293847038527,
+     "medianRenderCallMs": 5.599999999627471,
+     "drawCallsMedian": 199,
+     "drawCallsMax": 607,
+     "trianglesMedian": 7412,
+     "trianglesMax": 28208,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 629,
+     "averageFps": 78.75001564985514,
+     "medianFrameMs": 12.299999998882413,
+     "p95FrameMs": 16.699999999254942,
+     "onePercentLowFps": 42.86589099796731,
+     "shareOver20ms": 0.011128775834658187,
+     "medianRenderCallMs": 11.5,
+     "drawCallsMedian": 938,
+     "drawCallsMax": 949,
+     "trianglesMedian": 42020,
+     "trianglesMax": 42844,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 2911396,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 1253,
+    "rendererTextures": 2,
+    "jsHeapBytes": 73988689,
+    "rendererPrivateBytes": 262131712,
+    "GPUPrivateBytes": 306409472,
+    "gpuSharedMemoryBytes": 141910016
+   }
+  },
+  {
+   "label": "houses 10 lod",
+   "uncapped": true,
+   "config": {
+    "n": 10,
+    "mode": "lod",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 270.19999999925494,
+   "phases": {
+    "walk": {
+     "frames": 4801,
+     "averageFps": 411.0163687419063,
+     "medianFrameMs": 1.3999999985098839,
+     "p95FrameMs": 2.799999998882413,
+     "onePercentLowFps": 9.858758198874105,
+     "shareOver20ms": 0.002082899395959175,
+     "medianRenderCallMs": 0.5,
+     "drawCallsMedian": 16,
+     "drawCallsMax": 36,
+     "trianglesMedian": 49208,
+     "trianglesMax": 114926,
+     "averageHousesPerLevel": [
+      4.426786086232035,
+      4.338471151843366,
+      1.234742761924599
+     ]
+    },
+    "overview": {
+     "frames": 3424,
+     "averageFps": 428.1337918099406,
+     "medianFrameMs": 0.7999999988824129,
+     "p95FrameMs": 1.699999999254942,
+     "onePercentLowFps": 6.820883596755799,
+     "shareOver20ms": 0.0014602803738317756,
+     "medianRenderCallMs": 0.2000000011175871,
+     "drawCallsMedian": 12,
+     "drawCallsMax": 12,
+     "trianglesMedian": 3974,
+     "trianglesMax": 11048,
+     "averageHousesPerLevel": [
+      0,
+      0.4351635514018692,
+      9.56483644859813
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1608992,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 11202000,
+    "rendererPrivateBytes": 119406592,
+    "GPUPrivateBytes": 371691520,
+    "gpuSharedMemoryBytes": 226578432
+   }
+  },
+  {
+   "label": "houses 10 inst",
+   "uncapped": true,
+   "config": {
+    "n": 10,
+    "mode": "inst",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 386.40000000037253,
+   "phases": {
+    "walk": {
+     "frames": 3369,
+     "averageFps": 291.3225820398634,
+     "medianFrameMs": 3.900000000372529,
+     "p95FrameMs": 5.699999999254942,
+     "onePercentLowFps": 99.8531571240645,
+     "shareOver20ms": 0,
+     "medianRenderCallMs": 3,
+     "drawCallsMedian": 10,
+     "drawCallsMax": 11,
+     "trianglesMedian": 98402,
+     "trianglesMax": 122000,
+     "averageHousesPerLevel": [
+      4.8518848322944494,
+      4.143069159988127,
+      1.0050460077174235
+     ]
+    },
+    "overview": {
+     "frames": 2810,
+     "averageFps": 351.4081336601307,
+     "medianFrameMs": 3,
+     "p95FrameMs": 4.400000000372529,
+     "onePercentLowFps": 111.28165771392455,
+     "shareOver20ms": 0.0007117437722419929,
+     "medianRenderCallMs": 0.40000000037252903,
+     "drawCallsMedian": 3,
+     "drawCallsMax": 4,
+     "trianglesMedian": 3974,
+     "trianglesMax": 11048,
+     "averageHousesPerLevel": [
+      0,
+      0.6288256227758007,
+      9.371174377224198
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1614752,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 10918243,
+    "rendererPrivateBytes": 136388608,
+    "GPUPrivateBytes": 185409536,
+    "gpuSharedMemoryBytes": 123809792
+   }
+  },
+  {
+   "label": "houses 10 all0",
+   "uncapped": true,
+   "config": {
+    "n": 10,
+    "mode": "all0",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 390.09999999962747,
+   "phases": {
+    "walk": {
+     "frames": 4721,
+     "averageFps": 429.20913149022937,
+     "medianFrameMs": 1.300000000745058,
+     "p95FrameMs": 2.199999999254942,
+     "onePercentLowFps": 10.29932410685137,
+     "shareOver20ms": 0.004448210124973522,
+     "medianRenderCallMs": 0.5,
+     "drawCallsMedian": 22,
+     "drawCallsMax": 72,
+     "trianglesMedian": 92390,
+     "trianglesMax": 245984,
+     "averageHousesPerLevel": [
+      10,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 2399,
+     "averageFps": 331.18433949495835,
+     "medianFrameMs": 1.199999999254942,
+     "p95FrameMs": 2,
+     "onePercentLowFps": 5.53914327917425,
+     "shareOver20ms": 0.007503126302626094,
+     "medianRenderCallMs": 0.5,
+     "drawCallsMedian": 72,
+     "drawCallsMax": 72,
+     "trianglesMedian": 245984,
+     "trianglesMax": 245984,
+     "averageHousesPerLevel": [
+      10,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1300874,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 9,
+    "rendererTextures": 1,
+    "jsHeapBytes": 14397425,
+    "rendererPrivateBytes": 134270976,
+    "GPUPrivateBytes": 271450112,
+    "gpuSharedMemoryBytes": 182222848
+   }
+  },
+  {
+   "label": "houses 20 lod",
+   "uncapped": true,
+   "config": {
+    "n": 20,
+    "mode": "lod",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 394.7999999988824,
+   "phases": {
+    "walk": {
+     "frames": 5147,
+     "averageFps": 428.9345389391225,
+     "medianFrameMs": 1.3999999985098839,
+     "p95FrameMs": 2.300000000745058,
+     "onePercentLowFps": 10.81103557244754,
+     "shareOver20ms": 0.003302894890227317,
+     "medianRenderCallMs": 0.599999999627471,
+     "drawCallsMedian": 19,
+     "drawCallsMax": 41,
+     "trianglesMedian": 61321,
+     "trianglesMax": 123408,
+     "averageHousesPerLevel": [
+      4.917621915679036,
+      11.113464153876045,
+      3.9689139304449195
+     ]
+    },
+    "overview": {
+     "frames": 1996,
+     "averageFps": 269.7005729110095,
+     "medianFrameMs": 1.099999999627471,
+     "p95FrameMs": 1.900000000372529,
+     "onePercentLowFps": 3.819490861866211,
+     "shareOver20ms": 0.003006012024048096,
+     "medianRenderCallMs": 0.40000000037252903,
+     "drawCallsMedian": 22,
+     "drawCallsMax": 22,
+     "trianglesMedian": 22082,
+     "trianglesMax": 25619,
+     "averageHousesPerLevel": [
+      0,
+      3.973947895791583,
+      16.026052104208418
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1608992,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 14477828,
+    "rendererPrivateBytes": 137465856,
+    "GPUPrivateBytes": 349552640,
+    "gpuSharedMemoryBytes": 264925184
+   }
+  },
+  {
+   "label": "houses 20 inst",
+   "uncapped": true,
+   "config": {
+    "n": 20,
+    "mode": "inst",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 294.19999999925494,
+   "phases": {
+    "walk": {
+     "frames": 3161,
+     "averageFps": 293.4241794148022,
+     "medianFrameMs": 4,
+     "p95FrameMs": 5.900000000372529,
+     "onePercentLowFps": 95.95202398639827,
+     "shareOver20ms": 0.00031635558367605187,
+     "medianRenderCallMs": 3,
+     "drawCallsMedian": 10,
+     "drawCallsMax": 11,
+     "trianglesMedian": 98402,
+     "trianglesMax": 130658,
+     "averageHousesPerLevel": [
+      5.024675735526732,
+      11.38057576716229,
+      3.5947484973109773
+     ]
+    },
+    "overview": {
+     "frames": 2241,
+     "averageFps": 280.2020555653196,
+     "medianFrameMs": 3.900000000372529,
+     "p95FrameMs": 7,
+     "onePercentLowFps": 98.16474605175785,
+     "shareOver20ms": 0.000892458723784025,
+     "medianRenderCallMs": 3.199999999254942,
+     "drawCallsMedian": 4,
+     "drawCallsMax": 4,
+     "trianglesMedian": 22082,
+     "trianglesMax": 25619,
+     "averageHousesPerLevel": [
+      0,
+      4.168674698795181,
+      15.831325301204819
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1620512,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 10434839,
+    "rendererPrivateBytes": 127746048,
+    "GPUPrivateBytes": 181182464,
+    "gpuSharedMemoryBytes": 123789312
+   }
+  },
+  {
+   "label": "houses 20 all0",
+   "uncapped": true,
+   "config": {
+    "n": 20,
+    "mode": "all0",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 320.2000000011176,
+   "phases": {
+    "walk": {
+     "frames": 3674,
+     "averageFps": 310.68979222517373,
+     "medianFrameMs": 1.799999998882413,
+     "p95FrameMs": 3.299999998882413,
+     "onePercentLowFps": 7.2884861617309475,
+     "shareOver20ms": 0.005988023952095809,
+     "medianRenderCallMs": 0.8000000007450581,
+     "drawCallsMedian": 30,
+     "drawCallsMax": 105,
+     "trianglesMedian": 98402,
+     "trianglesMax": 368779,
+     "averageHousesPerLevel": [
+      20,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 1796,
+     "averageFps": 225.1501209743554,
+     "medianFrameMs": 1.900000000372529,
+     "p95FrameMs": 2.900000000372529,
+     "onePercentLowFps": 5.954743946008854,
+     "shareOver20ms": 0.01670378619153675,
+     "medianRenderCallMs": 1,
+     "drawCallsMedian": 142,
+     "drawCallsMax": 142,
+     "trianglesMedian": 491954,
+     "trianglesMax": 491954,
+     "averageHousesPerLevel": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1300874,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 9,
+    "rendererTextures": 1,
+    "jsHeapBytes": 12742467,
+    "rendererPrivateBytes": 131354624,
+    "GPUPrivateBytes": 221106176,
+    "gpuSharedMemoryBytes": 155017216
+   }
+  },
+  {
+   "label": "houses 40 lod",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "lod",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 293.7999999988824,
+   "phases": {
+    "walk": {
+     "frames": 3894,
+     "averageFps": 324.5892620470327,
+     "medianFrameMs": 1.700000001117587,
+     "p95FrameMs": 3,
+     "onePercentLowFps": 7.87958379634603,
+     "shareOver20ms": 0.00539291217257319,
+     "medianRenderCallMs": 0.900000000372529,
+     "drawCallsMedian": 37,
+     "drawCallsMax": 56,
+     "trianglesMedian": 118859,
+     "trianglesMax": 129540,
+     "averageHousesPerLevel": [
+      6.014894709809964,
+      15.085002568053415,
+      18.90010272213662
+     ]
+    },
+    "overview": {
+     "frames": 2346,
+     "averageFps": 301.65485849482616,
+     "medianFrameMs": 1.299999998882413,
+     "p95FrameMs": 2.299999998882413,
+     "onePercentLowFps": 5.123497641061592,
+     "shareOver20ms": 0.005541346973572037,
+     "medianRenderCallMs": 0.6000000014901161,
+     "drawCallsMedian": 42,
+     "drawCallsMax": 42,
+     "trianglesMedian": 22928,
+     "trianglesMax": 30002,
+     "averageHousesPerLevel": [
+      0,
+      1.5161977834612106,
+      38.48380221653879
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1608992,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 15964526,
+    "rendererPrivateBytes": 134643712,
+    "GPUPrivateBytes": 248455168,
+    "gpuSharedMemoryBytes": 184238080
+   }
+  },
+  {
+   "label": "houses 40 inst",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "inst",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 283.3999999985099,
+   "phases": {
+    "walk": {
+     "frames": 2982,
+     "averageFps": 263.6068703977347,
+     "medianFrameMs": 4.5,
+     "p95FrameMs": 5.900000000372529,
+     "onePercentLowFps": 91.74311926605505,
+     "shareOver20ms": 0.00033534540576794097,
+     "medianRenderCallMs": 3.699999999254942,
+     "drawCallsMedian": 11,
+     "drawCallsMax": 11,
+     "trianglesMedian": 124376,
+     "trianglesMax": 136598,
+     "averageHousesPerLevel": [
+      5.776659959758551,
+      14.611670020120725,
+      19.611670020120723
+     ]
+    },
+    "overview": {
+     "frames": 2142,
+     "averageFps": 267.9375562893901,
+     "medianFrameMs": 4.099999999627471,
+     "p95FrameMs": 5.200000001117587,
+     "onePercentLowFps": 101.61662817639389,
+     "shareOver20ms": 0.0009337068160597573,
+     "medianRenderCallMs": 3.300000000745058,
+     "drawCallsMedian": 4,
+     "drawCallsMax": 4,
+     "trianglesMedian": 22928,
+     "trianglesMax": 30002,
+     "averageHousesPerLevel": [
+      0,
+      1.957516339869281,
+      38.04248366013072
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1632032,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 11272175,
+    "rendererPrivateBytes": 128053248,
+    "GPUPrivateBytes": 181350400,
+    "gpuSharedMemoryBytes": 123715584
+   }
+  },
+  {
+   "label": "houses 40 all0",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "all0",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 280.2000000011176,
+   "phases": {
+    "walk": {
+     "frames": 3294,
+     "averageFps": 277.49462954382716,
+     "medianFrameMs": 1.800000000745058,
+     "p95FrameMs": 3.099999999627471,
+     "onePercentLowFps": 7.630410654829941,
+     "shareOver20ms": 0.013964784456587736,
+     "medianRenderCallMs": 1,
+     "drawCallsMedian": 92,
+     "drawCallsMax": 212,
+     "trianglesMedian": 344498,
+     "trianglesMax": 737924,
+     "averageHousesPerLevel": [
+      40,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 1192,
+     "averageFps": 151.53633948205263,
+     "medianFrameMs": 2.599999999627471,
+     "p95FrameMs": 4.599999999627471,
+     "onePercentLowFps": 5.108991825607407,
+     "shareOver20ms": 0.034395973154362415,
+     "medianRenderCallMs": 1.699999999254942,
+     "drawCallsMedian": 282,
+     "drawCallsMax": 282,
+     "trianglesMedian": 983894,
+     "trianglesMax": 983894,
+     "averageHousesPerLevel": [
+      40,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1300874,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 9,
+    "rendererTextures": 1,
+    "jsHeapBytes": 17233045,
+    "rendererPrivateBytes": 131391488,
+    "GPUPrivateBytes": 208191488,
+    "gpuSharedMemoryBytes": 141606912
+   }
+  },
+  {
+   "label": "town + 10 lod",
+   "uncapped": true,
+   "config": {
+    "n": 10,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 196.90000000037253,
+   "phases": {
+    "walk": {
+     "frames": 1370,
+     "averageFps": 114.28952790917258,
+     "medianFrameMs": 8.599999999627471,
+     "p95FrameMs": 12.600000001490116,
+     "onePercentLowFps": 62.695924764158114,
+     "shareOver20ms": 0,
+     "medianRenderCallMs": 7.799999998882413,
+     "drawCallsMedian": 217,
+     "drawCallsMax": 641,
+     "trianglesMedian": 90230,
+     "trianglesMax": 143120,
+     "averageHousesPerLevel": [
+      5.072992700729927,
+      4.143065693430657,
+      0.7839416058394161
+     ]
+    },
+    "overview": {
+     "frames": 589,
+     "averageFps": 73.8308033643851,
+     "medianFrameMs": 13.200000001117587,
+     "p95FrameMs": 17.90000000037253,
+     "onePercentLowFps": 41.49377593371686,
+     "shareOver20ms": 0.011884550084889643,
+     "medianRenderCallMs": 12.5,
+     "drawCallsMedian": 948,
+     "drawCallsMax": 959,
+     "trianglesMedian": 46406,
+     "trianglesMax": 51490,
+     "averageHousesPerLevel": [
+      0,
+      0.366723259762309,
+      9.63327674023769
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1262,
+    "rendererTextures": 4,
+    "jsHeapBytes": 77996976,
+    "rendererPrivateBytes": 246853632,
+    "GPUPrivateBytes": 329109504,
+    "gpuSharedMemoryBytes": 162508800
+   }
+  },
+  {
+   "label": "town + 10 inst",
+   "uncapped": true,
+   "config": {
+    "n": 10,
+    "mode": "inst",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 252.60000000149012,
+   "phases": {
+    "walk": {
+     "frames": 1351,
+     "averageFps": 112.76187296552875,
+     "medianFrameMs": 8.800000000745058,
+     "p95FrameMs": 13.099999999627471,
+     "onePercentLowFps": 62.27758007251603,
+     "shareOver20ms": 0,
+     "medianRenderCallMs": 8,
+     "drawCallsMedian": 211,
+     "drawCallsMax": 616,
+     "trianglesMedian": 103946,
+     "trianglesMax": 144590,
+     "averageHousesPerLevel": [
+      5.051073279052554,
+      4.149518874907476,
+      0.7994078460399704
+     ]
+    },
+    "overview": {
+     "frames": 611,
+     "averageFps": 76.45145145145145,
+     "medianFrameMs": 12.5,
+     "p95FrameMs": 16.699999999254942,
+     "onePercentLowFps": 42.39854633517154,
+     "shareOver20ms": 0.008183306055646482,
+     "medianRenderCallMs": 11.800000000745058,
+     "drawCallsMedian": 939,
+     "drawCallsMax": 950,
+     "trianglesMedian": 46406,
+     "trianglesMax": 51490,
+     "averageHousesPerLevel": [
+      0,
+      0.3698854337152209,
+      9.63011456628478
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4525168,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1262,
+    "rendererTextures": 4,
+    "jsHeapBytes": 52161576,
+    "rendererPrivateBytes": 241336320,
+    "GPUPrivateBytes": 334848000,
+    "gpuSharedMemoryBytes": 163758080
+   }
+  },
+  {
+   "label": "town + 20 lod",
+   "uncapped": true,
+   "config": {
+    "n": 20,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 183.40000000037253,
+   "phases": {
+    "walk": {
+     "frames": 1198,
+     "averageFps": 99.90743134491724,
+     "medianFrameMs": 9.699999999254942,
+     "p95FrameMs": 14.5,
+     "onePercentLowFps": 49.18032786885246,
+     "shareOver20ms": 0.00333889816360601,
+     "medianRenderCallMs": 8.699999999254942,
+     "drawCallsMedian": 294,
+     "drawCallsMax": 587,
+     "trianglesMedian": 97730,
+     "trianglesMax": 146828,
+     "averageHousesPerLevel": [
+      5.250417362270451,
+      11.437395659432386,
+      3.312186978297162
+     ]
+    },
+    "overview": {
+     "frames": 422,
+     "averageFps": 52.824614768352916,
+     "medianFrameMs": 18.5,
+     "p95FrameMs": 24.799999998882413,
+     "onePercentLowFps": 21.440823327513026,
+     "shareOver20ms": 0.3791469194312796,
+     "medianRenderCallMs": 17.699999999254942,
+     "drawCallsMedian": 958,
+     "drawCallsMax": 969,
+     "trianglesMedian": 64488,
+     "trianglesMax": 68449,
+     "averageHousesPerLevel": [
+      0,
+      4.009478672985782,
+      15.990521327014218
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1226,
+    "rendererTextures": 4,
+    "jsHeapBytes": 76671348,
+    "rendererPrivateBytes": 250949632,
+    "GPUPrivateBytes": 327073792,
+    "gpuSharedMemoryBytes": 167460864
+   }
+  },
+  {
+   "label": "town + 20 inst",
+   "uncapped": true,
+   "config": {
+    "n": 20,
+    "mode": "inst",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 216.7000000011176,
+   "phases": {
+    "walk": {
+     "frames": 1299,
+     "averageFps": 108.40176246744433,
+     "medianFrameMs": 9,
+     "p95FrameMs": 13.699999999254942,
+     "onePercentLowFps": 55.889939810923565,
+     "shareOver20ms": 0.001539645881447267,
+     "medianRenderCallMs": 8.199999999254942,
+     "drawCallsMedian": 275,
+     "drawCallsMax": 557,
+     "trianglesMedian": 103742,
+     "trianglesMax": 150648,
+     "averageHousesPerLevel": [
+      5.207082371054657,
+      11.367205542725173,
+      3.4257120862201695
+     ]
+    },
+    "overview": {
+     "frames": 563,
+     "averageFps": 70.39611883563758,
+     "medianFrameMs": 13.700000001117587,
+     "p95FrameMs": 17.699999999254942,
+     "onePercentLowFps": 34.3642611684582,
+     "shareOver20ms": 0.021314387211367674,
+     "medianRenderCallMs": 12.900000000372529,
+     "drawCallsMedian": 940,
+     "drawCallsMax": 951,
+     "trianglesMedian": 64514,
+     "trianglesMax": 68449,
+     "averageHousesPerLevel": [
+      0,
+      4.037300177619893,
+      15.962699822380106
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4530928,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1226,
+    "rendererTextures": 4,
+    "jsHeapBytes": 51367255,
+    "rendererPrivateBytes": 245010432,
+    "GPUPrivateBytes": 327815168,
+    "gpuSharedMemoryBytes": 162934784
+   }
+  },
+  {
+   "label": "town + 40 lod",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 198.19999999925494,
+   "phases": {
+    "walk": {
+     "frames": 1293,
+     "averageFps": 107.77424920606467,
+     "medianFrameMs": 9,
+     "p95FrameMs": 12.799999998882413,
+     "onePercentLowFps": 61.52389966850052,
+     "shareOver20ms": 0.0007733952049497294,
+     "medianRenderCallMs": 8.100000001490116,
+     "drawCallsMedian": 317,
+     "drawCallsMax": 730,
+     "trianglesMedian": 127159,
+     "trianglesMax": 157468,
+     "averageHousesPerLevel": [
+      6.0974477958236655,
+      15.677494199535962,
+      18.22505800464037
+     ]
+    },
+    "overview": {
+     "frames": 377,
+     "averageFps": 47.28458547598144,
+     "medianFrameMs": 21.199999999254942,
+     "p95FrameMs": 29.5,
+     "onePercentLowFps": 18.10774105911963,
+     "shareOver20ms": 0.5994694960212201,
+     "medianRenderCallMs": 20.300000000745058,
+     "drawCallsMedian": 1100,
+     "drawCallsMax": 1124,
+     "trianglesMedian": 70756,
+     "trianglesMax": 76008,
+     "averageHousesPerLevel": [
+      0,
+      1.843501326259947,
+      38.15649867374005
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 82977099,
+    "rendererPrivateBytes": 255934464,
+    "GPUPrivateBytes": 324239360,
+    "gpuSharedMemoryBytes": 153239552
+   }
+  },
+  {
+   "label": "town + 40 inst",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "inst",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 264.09999999962747,
+   "phases": {
+    "walk": {
+     "frames": 1153,
+     "averageFps": 96.19957448583705,
+     "medianFrameMs": 10.299999998882413,
+     "p95FrameMs": 13.600000001490116,
+     "onePercentLowFps": 59.73120955688277,
+     "shareOver20ms": 0.0008673026886383347,
+     "medianRenderCallMs": 9.5,
+     "drawCallsMedian": 310,
+     "drawCallsMax": 684,
+     "trianglesMedian": 133710,
+     "trianglesMax": 162098,
+     "averageHousesPerLevel": [
+      6.1196877710320905,
+      15.479618386816998,
+      18.40069384215091
+     ]
+    },
+    "overview": {
+     "frames": 527,
+     "averageFps": 65.98717820294193,
+     "medianFrameMs": 14.300000000745058,
+     "p95FrameMs": 17.90000000037253,
+     "onePercentLowFps": 14.955134596239139,
+     "shareOver20ms": 0.017077798861480076,
+     "medianRenderCallMs": 13.5,
+     "drawCallsMedian": 1065,
+     "drawCallsMax": 1086,
+     "trianglesMedian": 70326,
+     "trianglesMax": 76040,
+     "averageHousesPerLevel": [
+      0,
+      1.6907020872865275,
+      38.309297912713475
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4542448,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 48328858,
+    "rendererPrivateBytes": 242593792,
+    "GPUPrivateBytes": 328851456,
+    "gpuSharedMemoryBytes": 162512896
+   }
+  },
+  {
+   "label": "60Hz town today",
+   "uncapped": false,
+   "config": {
+    "n": 0,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 75,
+   "phases": {
+    "walk": {
+     "frames": 719,
+     "averageFps": 60.01418972496974,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 17.299999998882413,
+     "onePercentLowFps": 48.60267314713309,
+     "shareOver20ms": 0.005563282336578581,
+     "medianRenderCallMs": 4,
+     "drawCallsMedian": 242,
+     "drawCallsMax": 607,
+     "trianglesMedian": 9168,
+     "trianglesMax": 28208,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 424,
+     "averageFps": 53.156812597159146,
+     "medianFrameMs": 17.90000000037253,
+     "p95FrameMs": 24.899999998509884,
+     "onePercentLowFps": 32.637075718571204,
+     "shareOver20ms": 0.294811320754717,
+     "medianRenderCallMs": 12.100000001490116,
+     "drawCallsMedian": 934,
+     "drawCallsMax": 949,
+     "trianglesMedian": 41940,
+     "trianglesMax": 42844,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 2911396,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 1247,
+    "rendererTextures": 2,
+    "jsHeapBytes": 42067442,
+    "rendererPrivateBytes": 225402880,
+    "GPUPrivateBytes": 303669248,
+    "gpuSharedMemoryBytes": 140939264
+   }
+  },
+  {
+   "label": "60Hz town + 10 lod",
+   "uncapped": false,
+   "config": {
+    "n": 10,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 328,
+   "phases": {
+    "walk": {
+     "frames": 710,
+     "averageFps": 59.230339281396006,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 19.799999998882413,
+     "onePercentLowFps": 45.53215708661772,
+     "shareOver20ms": 0.04507042253521127,
+     "medianRenderCallMs": 4.5,
+     "drawCallsMedian": 256,
+     "drawCallsMax": 641,
+     "trianglesMedian": 97934,
+     "trianglesMax": 143120,
+     "averageHousesPerLevel": [
+      5.085915492957747,
+      4.114084507042254,
+      0.8
+     ]
+    },
+    "overview": {
+     "frames": 468,
+     "averageFps": 58.688536924865666,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 20.09999999962747,
+     "onePercentLowFps": 35.79098067306132,
+     "shareOver20ms": 0.05128205128205128,
+     "medianRenderCallMs": 8,
+     "drawCallsMedian": 946,
+     "drawCallsMax": 959,
+     "trianglesMedian": 46500,
+     "trianglesMax": 51490,
+     "averageHousesPerLevel": [
+      0,
+      0.4444444444444444,
+      9.555555555555555
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1262,
+    "rendererTextures": 4,
+    "jsHeapBytes": 54867196,
+    "rendererPrivateBytes": 231985152,
+    "GPUPrivateBytes": 331436032,
+    "gpuSharedMemoryBytes": 164061184
+   }
+  },
+  {
+   "label": "60Hz town + 20 lod",
+   "uncapped": false,
+   "config": {
+    "n": 20,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 169.09999999962747,
+   "phases": {
+    "walk": {
+     "frames": 709,
+     "averageFps": 59.13803601664689,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 17.699999999254942,
+     "onePercentLowFps": 35.69834895142034,
+     "shareOver20ms": 0.03385049365303244,
+     "medianRenderCallMs": 4.400000000372529,
+     "drawCallsMedian": 299,
+     "drawCallsMax": 587,
+     "trianglesMedian": 97718,
+     "trianglesMax": 146828,
+     "averageHousesPerLevel": [
+      5.1833568406205925,
+      11.272214386459803,
+      3.544428772919605
+     ]
+    },
+    "overview": {
+     "frames": 443,
+     "averageFps": 55.55555555555556,
+     "medianFrameMs": 17.799999998882413,
+     "p95FrameMs": 19.59999999962747,
+     "onePercentLowFps": 35.08771929824562,
+     "shareOver20ms": 0.03837471783295711,
+     "medianRenderCallMs": 6.900000000372529,
+     "drawCallsMedian": 955,
+     "drawCallsMax": 969,
+     "trianglesMedian": 64530,
+     "trianglesMax": 68449,
+     "averageHousesPerLevel": [
+      0,
+      4.058690744920993,
+      15.941309255079007
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1195,
+    "rendererTextures": 4,
+    "jsHeapBytes": 61807095,
+    "rendererPrivateBytes": 229892096,
+    "GPUPrivateBytes": 318132224,
+    "gpuSharedMemoryBytes": 157958144
+   }
+  },
+  {
+   "label": "60Hz town + 40 lod",
+   "uncapped": false,
+   "config": {
+    "n": 40,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 144.89999999850988,
+   "phases": {
+    "walk": {
+     "frames": 720,
+     "averageFps": 60.028013072765425,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 18.200000001117587,
+     "onePercentLowFps": 48.48484848430115,
+     "shareOver20ms": 0.011111111111111112,
+     "medianRenderCallMs": 4.700000001117587,
+     "drawCallsMedian": 355,
+     "drawCallsMax": 730,
+     "trianglesMedian": 127643,
+     "trianglesMax": 157468,
+     "averageHousesPerLevel": [
+      6.025,
+      15.216666666666667,
+      18.758333333333333
+     ]
+    },
+    "overview": {
+     "frames": 404,
+     "averageFps": 50.650050775417455,
+     "medianFrameMs": 19.5,
+     "p95FrameMs": 22.5,
+     "onePercentLowFps": 32.93807641617562,
+     "shareOver20ms": 0.3094059405940594,
+     "medianRenderCallMs": 8.899999998509884,
+     "drawCallsMedian": 1104,
+     "drawCallsMax": 1124,
+     "trianglesMedian": 70422,
+     "trianglesMax": 75912,
+     "averageHousesPerLevel": [
+      0,
+      1.75990099009901,
+      38.24009900990099
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 52331223,
+    "rendererPrivateBytes": 232681472,
+    "GPUPrivateBytes": 327147520,
+    "gpuSharedMemoryBytes": 161890304
+   }
+  },
+  {
+   "label": "60Hz town + 40 inst",
+   "uncapped": false,
+   "config": {
+    "n": 40,
+    "mode": "inst",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 152.69999999925494,
+   "phases": {
+    "walk": {
+     "frames": 718,
+     "averageFps": 59.880239520950646,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 17.800000000745058,
+     "onePercentLowFps": 49.23076923076923,
+     "shareOver20ms": 0.005571030640668524,
+     "medianRenderCallMs": 4.599999999627471,
+     "drawCallsMedian": 330,
+     "drawCallsMax": 684,
+     "trianglesMedian": 134132,
+     "trianglesMax": 162098,
+     "averageHousesPerLevel": [
+      6.027855153203342,
+      15.22841225626741,
+      18.74373259052925
+     ]
+    },
+    "overview": {
+     "frames": 393,
+     "averageFps": 49.256144484695085,
+     "medianFrameMs": 20,
+     "p95FrameMs": 23.90000000037253,
+     "onePercentLowFps": 33.585222502204125,
+     "shareOver20ms": 0.4910941475826972,
+     "medianRenderCallMs": 7.300000000745058,
+     "drawCallsMedian": 1065,
+     "drawCallsMax": 1086,
+     "trianglesMedian": 70326,
+     "trianglesMax": 75912,
+     "averageHousesPerLevel": [
+      0,
+      1.7506361323155217,
+      38.24936386768448
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4542448,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 59562311,
+    "rendererPrivateBytes": 212680704,
+    "GPUPrivateBytes": 329519104,
+    "gpuSharedMemoryBytes": 162881536
+   }
+  },
+  {
+   "label": "60Hz houses 40 inst",
+   "uncapped": false,
+   "config": {
+    "n": 40,
+    "mode": "inst",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 122.69999999925494,
+   "phases": {
+    "walk": {
+     "frames": 718,
+     "averageFps": 59.92471852908461,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 17.09999999962747,
+     "onePercentLowFps": 47.70423375042747,
+     "shareOver20ms": 0.002785515320334262,
+     "medianRenderCallMs": 0.6000000014901161,
+     "drawCallsMedian": 11,
+     "drawCallsMax": 11,
+     "trianglesMedian": 123980,
+     "trianglesMax": 136598,
+     "averageHousesPerLevel": [
+      6.025069637883008,
+      15.222841225626741,
+      18.75208913649025
+     ]
+    },
+    "overview": {
+     "frames": 479,
+     "averageFps": 60.00776718489098,
+     "medianFrameMs": 16.699999999254942,
+     "p95FrameMs": 17,
+     "onePercentLowFps": 49.50495049413653,
+     "shareOver20ms": 0.006263048016701462,
+     "medianRenderCallMs": 0.40000000037252903,
+     "drawCallsMedian": 4,
+     "drawCallsMax": 4,
+     "trianglesMedian": 22928,
+     "trianglesMax": 30002,
+     "averageHousesPerLevel": [
+      0,
+      1.789144050104384,
+      38.21085594989562
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1632032,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 9547913,
+    "rendererPrivateBytes": 122621952,
+    "GPUPrivateBytes": 170524672,
+    "gpuSharedMemoryBytes": 118816768
+   }
+  },
+  {
+   "label": "1080p town today",
+   "uncapped": true,
+   "config": {
+    "n": 0,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1920,
+    1080
+   ],
+   "modelLoadMs": 258,
+   "phases": {
+    "walk": {
+     "frames": 1138,
+     "averageFps": 95.05751062923986,
+     "medianFrameMs": 10.199999999254942,
+     "p95FrameMs": 17.299999998882413,
+     "onePercentLowFps": 46.278441959320176,
+     "shareOver20ms": 0.01054481546572935,
+     "medianRenderCallMs": 9.200000001117587,
+     "drawCallsMedian": 205,
+     "drawCallsMax": 607,
+     "trianglesMedian": 7616,
+     "trianglesMax": 28208,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overview": {
+     "frames": 401,
+     "averageFps": 50.167642496126376,
+     "medianFrameMs": 20.09999999962747,
+     "p95FrameMs": 23.700000001117587,
+     "onePercentLowFps": 27.45744096627724,
+     "shareOver20ms": 0.5037406483790524,
+     "medianRenderCallMs": 19.40000000037253,
+     "drawCallsMedian": 934,
+     "drawCallsMax": 949,
+     "trianglesMedian": 41936,
+     "trianglesMax": 42844,
+     "averageHousesPerLevel": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 2911396,
+    "textureBytes": 0,
+    "textureCount": 0,
+    "rendererGeometries": 1253,
+    "rendererTextures": 2,
+    "jsHeapBytes": 48500718,
+    "rendererPrivateBytes": 241258496,
+    "GPUPrivateBytes": 380264448,
+    "gpuSharedMemoryBytes": 216756224
+   }
+  },
+  {
+   "label": "1080p town + 40 lod",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1920,
+    1080
+   ],
+   "modelLoadMs": 177.59999999962747,
+   "phases": {
+    "walk": {
+     "frames": 860,
+     "averageFps": 71.7473824719476,
+     "medianFrameMs": 13.900000000372529,
+     "p95FrameMs": 18.399999998509884,
+     "onePercentLowFps": 41.5896487977337,
+     "shareOver20ms": 0.015116279069767442,
+     "medianRenderCallMs": 12.900000000372529,
+     "drawCallsMedian": 324,
+     "drawCallsMax": 729,
+     "trianglesMedian": 127286,
+     "trianglesMax": 157468,
+     "averageHousesPerLevel": [
+      6.090697674418605,
+      15.538372093023256,
+      18.37093023255814
+     ]
+    },
+    "overview": {
+     "frames": 342,
+     "averageFps": 42.83835410534227,
+     "medianFrameMs": 21.699999999254942,
+     "p95FrameMs": 28.90000000037253,
+     "onePercentLowFps": 11.567379988407698,
+     "shareOver20ms": 0.7953216374269005,
+     "medianRenderCallMs": 20.90000000037253,
+     "drawCallsMedian": 1104,
+     "drawCallsMax": 1124,
+     "trianglesMedian": 70326,
+     "trianglesMax": 75880,
+     "averageHousesPerLevel": [
+      0,
+      1.6929824561403508,
+      38.30701754385965
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 53543179,
+    "rendererPrivateBytes": 236163072,
+    "GPUPrivateBytes": 405884928,
+    "gpuSharedMemoryBytes": 237764608
+   }
+  },
+  {
+   "label": "1080p town + 40 inst",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "inst",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1920,
+    1080
+   ],
+   "modelLoadMs": 249.09999999962747,
+   "phases": {
+    "walk": {
+     "frames": 687,
+     "averageFps": 57.29583666934259,
+     "medianFrameMs": 18.09999999962747,
+     "p95FrameMs": 22.699999999254942,
+     "onePercentLowFps": 29.952931108353944,
+     "shareOver20ms": 0.21542940320232898,
+     "medianRenderCallMs": 17,
+     "drawCallsMedian": 303,
+     "drawCallsMax": 684,
+     "trianglesMedian": 133142,
+     "trianglesMax": 162098,
+     "averageHousesPerLevel": [
+      6.119359534206696,
+      15.446870451237263,
+      18.43377001455604
+     ]
+    },
+    "overview": {
+     "frames": 255,
+     "averageFps": 31.99016459253611,
+     "medianFrameMs": 29.5,
+     "p95FrameMs": 39.90000000037253,
+     "onePercentLowFps": 10.395010395023812,
+     "shareOver20ms": 0.9568627450980393,
+     "medianRenderCallMs": 28.5,
+     "drawCallsMedian": 1064,
+     "drawCallsMax": 1086,
+     "trianglesMedian": 70326,
+     "trianglesMax": 75880,
+     "averageHousesPerLevel": [
+      0,
+      1.7529411764705882,
+      38.247058823529414
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4542448,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 45925384,
+    "rendererPrivateBytes": 241401856,
+    "GPUPrivateBytes": 405905408,
+    "gpuSharedMemoryBytes": 228007936
+   }
+  },
+  {
+   "label": "1080p houses 40 inst",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "inst",
+    "town": false,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1920,
+    1080
+   ],
+   "modelLoadMs": 71.09999999962747,
+   "phases": {
+    "walk": {
+     "frames": 1862,
+     "averageFps": 162.38466502712754,
+     "medianFrameMs": 7.799999998882413,
+     "p95FrameMs": 11.5,
+     "onePercentLowFps": 48.23559279023071,
+     "shareOver20ms": 0.00322234156820623,
+     "medianRenderCallMs": 6.800000000745058,
+     "drawCallsMedian": 11,
+     "drawCallsMax": 11,
+     "trianglesMedian": 125960,
+     "trianglesMax": 136598,
+     "averageHousesPerLevel": [
+      5.518796992481203,
+      13.866272824919442,
+      20.614930182599355
+     ]
+    },
+    "overview": {
+     "frames": 1338,
+     "averageFps": 167.46351598286256,
+     "medianFrameMs": 7,
+     "p95FrameMs": 9.800000000745058,
+     "onePercentLowFps": 55.270430319209915,
+     "shareOver20ms": 0.0014947683109118087,
+     "medianRenderCallMs": 5.899999998509884,
+     "drawCallsMedian": 4,
+     "drawCallsMax": 4,
+     "trianglesMedian": 22928,
+     "trianglesMax": 30002,
+     "averageHousesPerLevel": [
+      0,
+      1.9581464872944694,
+      38.04185351270553
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 1632032,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 11,
+    "rendererTextures": 3,
+    "jsHeapBytes": 10699859,
+    "rendererPrivateBytes": 120389632,
+    "GPUPrivateBytes": 260071424,
+    "gpuSharedMemoryBytes": 194596864
+   }
+  },
+  {
+   "label": "repeat: town + 40 lod",
+   "uncapped": true,
+   "config": {
+    "n": 40,
+    "mode": "lod",
+    "town": true,
+    "view": null,
+    "level": 0,
+    "distance": 25,
+    "tint": false,
+    "inspect": false,
+    "thresholds": [
+     25,
+     55
+    ],
+    "hysteresis": 0.08,
+    "warm": 3,
+    "walk": 12,
+    "overview": 8
+   },
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "canvas": [
+    1366,
+    768
+   ],
+   "modelLoadMs": 281.8999999985099,
+   "phases": {
+    "walk": {
+     "frames": 1261,
+     "averageFps": 105.10347816665514,
+     "medianFrameMs": 9.199999999254942,
+     "p95FrameMs": 13.199999999254942,
+     "onePercentLowFps": 54.6218487394958,
+     "shareOver20ms": 0.0015860428231562252,
+     "medianRenderCallMs": 8.300000000745058,
+     "drawCallsMedian": 313,
+     "drawCallsMax": 730,
+     "trianglesMedian": 127159,
+     "trianglesMax": 157580,
+     "averageHousesPerLevel": [
+      6.133227597145123,
+      15.695479777954004,
+      18.17129262490087
+     ]
+    },
+    "overview": {
+     "frames": 504,
+     "averageFps": 63.07016555918754,
+     "medianFrameMs": 15,
+     "p95FrameMs": 19.699999999254942,
+     "onePercentLowFps": 18.90954932247442,
+     "shareOver20ms": 0.041666666666666664,
+     "medianRenderCallMs": 14.300000000745058,
+     "drawCallsMedian": 1104,
+     "drawCallsMax": 1124,
+     "trianglesMedian": 70326,
+     "trianglesMax": 75912,
+     "averageHousesPerLevel": [
+      0,
+      1.748015873015873,
+      38.25198412698413
+     ]
+    }
+   },
+   "memory": {
+    "geometryBytes": 4519408,
+    "textureBytes": 11184810.666666666,
+    "textureCount": 2,
+    "rendererGeometries": 1198,
+    "rendererTextures": 4,
+    "jsHeapBytes": 59696426,
+    "rendererPrivateBytes": 244604928,
+    "GPUPrivateBytes": 329220096,
+    "gpuSharedMemoryBytes": 162648064
+   }
+  }
+ ],
+ "environmentAtEnd": {
+  "date": "2026-11-30T18:04:41.966Z",
+  "power": "battery 74%, status 2 (2 = mains)",
+  "plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "gpuDriver": "32.0.101.7088",
+  "otherChromeProcesses": 33
+ }
+}

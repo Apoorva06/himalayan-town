@@ -25,6 +25,16 @@ If documents conflict, ask.
 9. Stop again and wait for permission to begin the next feature.
 10. Keep token usage low: read only the relevant files and document sections.
 
+## Visual quality principles
+
+The goal is a **mesmerising** town: immersive visuals, authentic craftsmanship and emotional warmth.
+
+1. **No generic, cartoonish or mechanically repetitive designs.** Prefer hand-made variation: natural imperfections, worn edges, uneven stones and timber, lived-in details.
+2. **Realism comes from craft, not polygon count.** Beautiful textures, natural imperfections, thoughtful lighting and shadows can transform a relatively simple model. Spend effort there before adding geometry.
+3. **Optimise before sacrificing beauty,** in this order: LOD, instancing, texture compression, baked detail, adaptive quality settings. Reduce visible quality only after these.
+4. **Budgets are provisional.** Polygon and asset-size budgets get revised from real measurements (Dell laptop, then a phone), not treated as fixed.
+5. **Never noticeably downgrade visual quality without the user's approval.** Show before/after images and the measured gain, then ask.
+
 ## Rules
 
 1. **Zero spend.** Use free and open-source tools only, and mention any free-tier limits.

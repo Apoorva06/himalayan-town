@@ -23,6 +23,8 @@ Audience: Indians abroad, encouraged to bring friends including non-Indians, reg
 ## 3. World layout and location inventory
 The following adjacency plan is agreed in principle; precise dimensions, orientation, coordinates and shop counts are proposed and adjustable after walking the prototype. Keep the playable area compact, with looping streets, visible landmarks and few dead ends. Mountains outside the playable area are scenery. Design reference images supplied by the user live in `docs/references/<location-id>/` and guide the look of that area.
 
+**Layout direction (agreed 30 Nov 2026):** for now, build **fewer houses** and give **more space and attention to the forest trail**. This is understood to reduce plain filler houses only: the café, artisan shops, studios and other venues in the table below stay unless decided otherwise. Keep the playable area compact with looping routes and few dead ends; the main bonfire stays a short walk from the square.
+
 ```text
                          MOUNTAINS / FOREST
        Main forest bonfire --- Forest trail --- Stargazing terrace

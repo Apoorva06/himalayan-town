@@ -30,7 +30,7 @@ Optional clean environment: `python -m venv .venv`, activate it (`.venv\Scripts\
   "source": "https://…", "author": "…", "license": "CC0-1.0", "addedOn": "2026-11-30" }
 ```
 
-Optional fields: `attributionText` (required for CC-BY), `modifications`, and `budget`. Models need `budget` (`building` or `avatar`; props use `building`), and so does audio (`audio-oneshot` or `audio-bed`). Limits are in `audit/budgets.json`.
+Optional fields: `attributionText` (required for CC-BY), `modifications`, and `budget`. Models need `budget` (`building`, `house-detailed`, `landmark-detailed` or `avatar`; props use `building`. `house-detailed` is only for the nearby version of a detailed house, with a simpler version shown farther away), and so does audio (`audio-oneshot` or `audio-bed`). Limits are in `audit/budgets.json`.
 
 5. Run the audit with `--write-attribution`.
 

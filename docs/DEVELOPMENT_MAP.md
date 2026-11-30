@@ -119,20 +119,22 @@ Deps: F04 · Tools: Blender LTS (user installs), glTF Validator (free) · Known 
 | V01.3 | `hello.py` exports a cube GLB | File passes the glTF validator | ASSET-05 | COMPLETED |
 | V01.4 | Determinism: two runs produce the same geometry hash | Hashes equal | ASSET-06 | COMPLETED |
 
-### V02 · Generate authentic Kath-Kuni house — IN_PROGRESS
-Deps: V01 · Tools: Blender Python (bpy)
+### V02 · Generate authentic Kath-Kuni house — COMPLETED
+Deps: V01 · Tools: Blender Python (bpy) · Known issues: LOD0 file 1,276 KB and the LOD1+LOD2 file 1,211 KB are over the 400 KB compressed download budget until compression is adopted (V03.5–V03.6); at the 55 m switch the distant windows still look slightly brighter than the medium ones; switching checked in still images only; not yet in the town or on a phone
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | V02.1 | **+** Reference board: Kath-Kuni / Kashmiri reference images (Wikimedia Commons, reference only, not shipped) | User agrees on the target look | VIS-05 | COMPLETED |
-| V02.2 | `params.py` dataclasses + `buildings.json` variants with seeds | Variants build | ASSET-06 | PENDING |
-| V02.3 | Stone plinth (0.5–0.9 m) + alternating stone/timber courses | Visual check | VIS-05 | PENDING |
-| V02.4 | Interlocking corner timbers protruding 5–12 cm (the key signature) | Visible at 10 m | VIS-05 | PENDING |
-| V02.5 | Upper timber storey + projecting gallery with railing | Visual check | VIS-05 | PENDING |
-| V02.6 | Slate roof (gable/hipped), 0.6–0.9 m overhang, ridge, snow cap, chimney | Visual check | VIS-05 | PENDING |
-| V02.7 | Small deep-reveal windows; door | Visual check | VIS-05 | PENDING |
-| V02.8 | Anchors: `SIGN_ANCHOR`, `WINDOW_GLOW`, `LANTERN_*`, `SMOKE_*`, `SEAT_*`, `DOOR_*` | Present in the GLB | — | PENDING |
-| V02.9 | LOD1 (~40% of LOD0's tris) + budgets | LOD0 ≤ 12k tris | ASSET-05 | PENDING |
+| V02.2 | `params.py` dataclasses + `buildings.json` variants with seeds | Variants build | ASSET-06 | COMPLETED |
+| V02.3 | Stone plinth (0.5–0.9 m) + alternating stone/timber courses | Visual check | VIS-05 | COMPLETED |
+| V02.4 | Interlocking corner timbers protruding 5–12 cm (the key signature) | Visible at 10 m | VIS-05 | COMPLETED |
+| V02.5 | Upper timber storey + projecting gallery with railing | Visual check | VIS-05 | COMPLETED |
+| V02.6 | Slate roof (gable/hipped), 0.6–0.9 m overhang, ridge, snow cap, chimney | Visual check | VIS-05 | COMPLETED |
+| V02.7 | Small deep-reveal windows; door | Visual check | VIS-05 | COMPLETED |
+| V02.8 | Anchors: `SIGN_ANCHOR`, `WINDOW_GLOW`, `LANTERN_*`, `SMOKE_*`, `SEAT_*`, `DOOR_*` | Present in the GLB | — | COMPLETED |
+| V02.9 | LOD1 (~40% of LOD0’s tris or less) + budgets | LOD0 ≤ 25k tris for this detailed house (`house-detailed`, user decision 30 Nov 2026; other buildings stay ≤ 12k); 1 MB file target checked after compression (V03.6) | ASSET-05 | COMPLETED |
+| V02.10 | **+** Medium (LOD1) and distant (LOD2) versions; fine detail baked into one 1024 px texture from LOD0 (own work). Window bars, frames and gallery pillars kept as shapes so windows match LOD0 | LOD0 unchanged; LOD1 4,423 tris, LOD2 572, 1 draw call each; 2.7% / 2.3% of pixels change at the 25 m / 55 m switches | ASSET-05, LOD-01, LOD-02 | COMPLETED |
+| V02.11 | **+** Benchmark 10 / 20 / 40 houses with automatic LOD on the Dell; recommend a measured budget | Report written; no visual reduction without approval | PERF-02, PERF-03, PERF-05 | COMPLETED |
 
 ### V03 · Apply realistic stone, timber and slate textures — PENDING
 Deps: V02, F04 · Tools: Poly Haven, ambientCG (CC0); @gltf-transform/cli, KTX-Software `toktx` (validate) · Known issues: `toktx` install needed.
@@ -143,7 +145,7 @@ Deps: V02, F04 · Tools: Poly Haven, ambientCG (CC0); @gltf-transform/cli, KTX-S
 | V03.2 | Resize to 1K/2K; pack ORM maps | Power-of-two sizes | ASSET-04 | PENDING |
 | V03.3 | World-scale box UVs (~512 px/m) | No visible stretching | VIS-05 | PENDING |
 | V03.4 | Shared material library across the kit | ≤ 6 shared materials + `WINDOW_GLOW` | PERF-02 | PENDING |
-| V03.5 | Validate and install gltf-transform + toktx; optimise with meshopt + KTX2 | Optimised GLB loads | ASSET-04 | PENDING |
+| V03.5 | Validate and install gltf-transform + toktx; optimise with meshopt + KTX2. **Configurable** (off / on, quality level); adopt only after a side-by-side visual check | Optimised GLB loads; no noticeable visual loss versus uncompressed | ASSET-04, VIS-08 | PENDING |
 | V03.6 | Budget check | GLB ≤ 1 MB (shared textures excluded) | ASSET-05, PERF-05 | PENDING |
 
 ### V04 · Integrate GLB model into existing town — PENDING
@@ -226,6 +228,7 @@ Deps: W01
 | W02.4 | Path splat material: snow / packed earth / stone paving | Paths match the routes | VIS-05 | PENDING |
 | W02.5 | Distances: square → bonfire 45–68 m; spring only via the café rear | Unit tests pass | NAV-05, NAV-06 | PENDING |
 | W02.6 | **+** Snow-edge blending and footprints along paths (decals, Medium/High tiers) | Visual check | VIS-07 | PENDING |
+| W02.7 | **+** Richer forest trail (user decision 30 Nov 2026: fewer houses, more trail): a winding route that loops back, with resting spots and viewpoints; length and route agreed with the user first | User approves the route; no new dead ends; bonfire walk time unchanged | NAV-02, NAV-05, NAV-08 | PENDING |
 
 ### W03 · Central square and Christmas tree — PENDING
 Deps: W02, V07
@@ -262,7 +265,7 @@ Deps: W02, V06
 | W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | PENDING |
 
 ### W06 · Artisan market and shops — PENDING
-Deps: W02, V07
+Deps: W02, V07 · Note (user, 30 Nov 2026): fewer plain filler houses for now; places listed in the spec stay
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
@@ -313,7 +316,7 @@ Deps: W02
 | W10.3 | Hidden bookshop / reading nook, discoverable but not signposted | Tester finds it unaided | T10 | PENDING |
 
 ### W11 · Trees, flowers, animals and decorative props — PENDING
-Deps: W01 · Tools: drei Instances/Detailed; Quaternius/Kenney CC0 or Blender · Known issues: ~680 tree draw calls today.
+Deps: W01 · Tools: drei Instances/Detailed; Quaternius/Kenney CC0 or Blender · Known issues: ~680 tree draw calls today (counted from the code, not measured). More forest trail means this milestone matters more.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
@@ -335,7 +338,7 @@ Deps: V05 · Known issues: CPU snow and a CDN font today.
 | W12.3 | Low mist in hollows (spring, forest) | Visual check | VIS-07 | PENDING |
 | W12.4 | Time-of-day arc dusk → twilight → night: keyframes, dev slider, auto-cycle (90 min default) | Three moods distinct | VIS-01, VIS-06 | PENDING |
 | W12.5 | Stars and moon at night | Visual check | VIS-01 | PENDING |
-| W12.6 | Quality tiers + auto-detect (drop once, no oscillation) | Behaves correctly | PERF-07, VIS-07 | PENDING |
+| W12.6 | Quality tiers + auto-detect (drop once, no oscillation), including **configurable adaptive resolution**; each step checked side by side before adoption | Behaves correctly; no noticeable loss at the default tier | PERF-07, VIS-07, VIS-08 | PENDING |
 | W12.7 | Self-hosted fonts (Kalam, Noto Sans and Noto Sans Devanagari) | No third-party requests | ASSET-07 | PENDING |
 | W12.8 | Reduced-effects and reduced-motion settings (respects the OS setting) | Behaves correctly | A11Y-03 | PENDING |
 | W12.9 | **+** Chimney smoke sprites | Within budget | PERF-02 | PENDING |

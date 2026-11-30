@@ -456,23 +456,25 @@ python tools/audit/check_assets.py   # fails on: file without entry, entry witho
 
 Licence allowlist: `CC0-1.0`, `CC-BY-4.0` (attribution text required), `OFL-1.1`, `own-work`, `mixamo-adobe-terms` (embedded in a model only), `pixabay-content-license`. **Blocked:** any NC, ND, "editorial", "personal use only", or unknown licence.
 
-### 9.2 Budgets (proposed; validated in TESTING_BOOK T12)
+### 9.2 Budgets (provisionally approved 30 Nov 2026, pending mobile testing)
 
-Phones (iPhone and Android browsers) are a target: V02 and V03 assets must respect these budgets with phones in mind. They are first validated on a real phone at V07.
+Measured on the Dell (Intel Iris Xe), see `docs/benchmarks/house-lod-report.md`. Phone limits will be added after the first real-phone test (V07.7). Budgets are revised from measurements, never used as a reason to reduce visible quality without the user's approval (CLAUDE.md, Visual quality principles).
 
 | Budget | Target |
 |---|---|
+| Frame time, Dell, full screen | median ≤ 12 ms; 95% of frames ≤ 16.7 ms (60 fps) |
+| Draw calls in any view | ≤ 300 |
+| Visible triangles | ≤ 1,000,000 on the Dell (phone limit: to be measured) |
+| Detailed building, nearby (LOD0) | ≤ 25k tris (`house-detailed`); up to 40k for a few landmarks such as the café and community hall (`landmark-detailed`); always with LOD |
+| Medium (LOD1) / distant (LOD2) | ≤ 5,000 / ≤ 600 tris, 1 draw call each; switch at 25 m / 55 m with 8% hysteresis |
+| Graphics memory per building design | ≤ 15 MB (≤ 5 MB once KTX2 textures are adopted); copies share memory |
+| Download per building design | ≤ 400 KB compressed |
 | Initial download before "Enter the town" | ≤ 15 MB (compressed) |
-| Total Phase A assets | ≤ 40 MB |
-| Main JS (gzip) | ≤ 450 KB (today 366 KB), with code-splitting of later features |
-| Draw calls in a typical view | ≤ 250 (Medium) |
-| Visible triangles | ≤ 600k (Medium) |
-| GPU texture memory | ≤ 256 MB (KTX2) |
-| Building GLB | ≤ 1 MB each (shared textures excluded); LOD0 ≤ 12k tris |
 | Avatar GLB | ≤ 1.5 MB, ≤ 15k tris, ≤ 2 materials, 1K atlas |
 | Audio one-shot | ≤ 60 KB each (Opus); bed loops ≤ 600 KB each, ≤ 45 s |
-| Frame rate | 30 FPS on the low-end target device (to validate on real hardware); 60 FPS on a mid-range laptop |
 | Load to interactive | ≤ 8 s on a 10 Mbps connection (to validate) |
+
+**Compression and adaptive resolution stay configurable** (on/off and quality level), and each is adopted only after a side-by-side visual check shows no noticeable loss.
 
 ---
 

@@ -1,6 +1,6 @@
 # Progress — Himalayan Virtual Town
 
-Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • V02.1 reference photos approved (pillar coverage thin) • F03 COMPLETED (user approved 30 Nov 2026) • F04 COMPLETED (user approved) • Gate G1 passed • V01 COMPLETED • V02 in progress
+Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • V02.1 reference photos approved (pillar coverage thin) • F03 COMPLETED (user approved 30 Nov 2026) • F04 COMPLETED (user approved) • Gate G1 passed • V01 COMPLETED • V02 COMPLETED (detailed house + medium/distant LODs; budgets provisionally approved pending mobile testing) • Tree instancing (W11.1, pulled forward) in progress • Layout: fewer houses, more forest trail
 
 Status legend:
 - ✅ Done (with evidence)
