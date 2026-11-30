@@ -18,6 +18,8 @@ Click **Enter the town** to walk:
 - **W/S** or the arrow keys move; **A/D** turn; **Shift** runs.
 - On touch screens, use the on-screen joystick.
 
+The **Settings** button saves your choices in this browser. In `npm run dev` only, the **`** key (left of 1) shows collision walls, location boundaries and coordinates.
+
 ## Commands
 
 | Command | What it does |

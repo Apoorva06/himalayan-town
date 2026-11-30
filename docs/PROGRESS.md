@@ -1,6 +1,6 @@
 # Progress — Himalayan Virtual Town
 
-Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • V02.1 reference photos approved (pillar coverage thin) • F03 starting: zustand check
+Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • V02.1 reference photos approved (pillar coverage thin) • F03 COMPLETED (user approved 30 Nov 2026) • Next: F04 (awaiting permission)
 
 Status legend:
 - ✅ Done (with evidence)
@@ -20,6 +20,8 @@ Status legend:
 | 2026-11-30 | F02: Vitest + Playwright installed (approved); test mode `?test=1`; 8 baseline screenshots; `App.tsx` split into 27 modules; template leftovers removed; README; clean-copy check | **Yes** (refactor, no behaviour change) | unit 6/6 ✅, e2e 9/9 ✅ (screenshots within 1%), clean-copy build ✅, `npm run check` ✅. F02 approved by the user. Docs also updated: song dedication catalogue, Kashmiri community hall, confirmed fireflies |
 
 ---
+
+F03 known issue: at 390 px width the title runs under the Back to tour button (older layout; fix in P03).
 
 ## 2. What the existing prototype already does
 

@@ -5,6 +5,7 @@ import { Avatar } from './Avatar';
 import { input, player } from './input';
 import { blocked } from '../physics/collision';
 import { POSE } from '../app/testMode';
+import { SPAWN } from '../world/config/landmarks';
 
 export function Player() {
   const body = useRef<THREE.Group>(null!);
@@ -16,7 +17,7 @@ export function Player() {
   const look = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
-    const start = POSE ?? { x: 0, z: 46, heading: Math.PI };
+    const start = POSE ?? SPAWN;
     player.x = start.x;
     player.z = start.z;
     player.heading = start.heading;

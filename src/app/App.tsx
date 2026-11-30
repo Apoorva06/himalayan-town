@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Sky } from '@react-three/drei';
@@ -8,16 +8,23 @@ import { Player } from '../player/Player';
 import { Joystick } from '../player/Joystick';
 import { useKeyboard } from '../player/input';
 import { nearestPlace } from '../world/places';
+import { player } from '../player/input';
+import { SettingsPanel } from '../ui/SettingsPanel';
+import { useDebugToggle } from '../dev/useDebugToggle';
 import { POSE } from './testMode';
+
+// the condition lets the production build drop the overlay completely
+const DebugOverlay = import.meta.env.DEV ? lazy(() => import('../dev/DebugOverlay')) : null;
 
 export default function App() {
   const [mode, setMode] = useState<'tour' | 'walk'>(POSE ? 'walk' : 'tour');
   const [place, setPlace] = useState('');
   useKeyboard();
+  const debug = useDebugToggle();
 
   useEffect(() => {
     if (mode !== 'walk') return;
-    const id = window.setInterval(() => setPlace(nearestPlace()), 300);
+    const id = window.setInterval(() => setPlace(nearestPlace(player.x, player.z)), 300);
     return () => window.clearInterval(id);
   }, [mode]);
 
@@ -35,6 +42,7 @@ export default function App() {
         <directionalLight position={[-60, 25, -30]} intensity={1.3} color="#ffb066" />
         <ambientLight intensity={0.15} />
         <Town />
+        {DebugOverlay && debug.on && <Suspense fallback={null}><DebugOverlay /></Suspense>}
         {mode === 'tour' ? <TourCamera /> : <Player />}
       </Canvas>
 
@@ -55,6 +63,10 @@ export default function App() {
       </button>
 
       {mode === 'walk' && <Joystick />}
+      <SettingsPanel />
+      {debug.on && (
+        <div style={{ position: 'fixed', top: 120, left: 16, color: '#fff', background: '#000a', padding: '4px 8px', fontFamily: 'monospace' }}>{debug.coords}</div>
+      )}
     </div>
   );
 }

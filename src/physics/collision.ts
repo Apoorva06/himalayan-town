@@ -1,5 +1,6 @@
 import { HOUSES, SHOPS } from '../world/config/town';
 import { TREES } from '../world/config/trees';
+import { TREE, STAGE, MAIN_FIRE, SMALL_FIRE, SPRING, GATE } from '../world/config/landmarks';
 
 export type Box = { minX: number; maxX: number; minZ: number; maxZ: number };
 export type Circle = { x: number; z: number; r: number };
@@ -14,16 +15,12 @@ export function boxFor(x: number, z: number, w: number, d: number, rot: number):
 export const BOXES: Box[] = [
   ...HOUSES.map((h) => boxFor(h.position[0], h.position[2], (h.w ?? 6) + 0.4, (h.d ?? 5) + 0.4, h.rotation ?? 0)),
   ...SHOPS.map((s) => boxFor(s.p[0], s.p[2] - 0, 5.2, 4, s.r)),
-  boxFor(13, -3, 8, 5, -Math.PI / 2), // stage
-  { minX: -4.4, maxX: -3.6, minZ: 49.6, maxZ: 50.4 }, // gate posts
-  { minX: 3.6, maxX: 4.4, minZ: 49.6, maxZ: 50.4 },
+  boxFor(STAGE.x, STAGE.z, STAGE.w, STAGE.d, STAGE.rotation),
+  ...[-GATE.postX, GATE.postX].map((x) => ({ minX: x - GATE.postHalf, maxX: x + GATE.postHalf, minZ: GATE.z - GATE.postHalf, maxZ: GATE.z + GATE.postHalf })),
 ];
 
 export const CIRCLES: Circle[] = [
-  { x: -5, z: -5, r: 3.6 }, // Christmas tree
-  { x: -22, z: -53, r: 1.6 }, // main bonfire
-  { x: 37, z: -42, r: 1.0 }, // small bonfire
-  { x: 31, z: -38, r: 3.4 }, // spring pool
+  ...[TREE, MAIN_FIRE, SMALL_FIRE, SPRING].map((c) => ({ x: c.x, z: c.z, r: c.collisionRadius })),
   ...TREES.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
 ];
 

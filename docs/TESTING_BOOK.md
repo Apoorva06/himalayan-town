@@ -283,6 +283,10 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-11-30 | LOC-01, LOC-02, LOC-03 | DEV-2 Dell, Vitest | `npm run check` (build, lint, tests) | Pass: 17/17 unit tests | `tests/unit/locations.test.ts` |
+| 2026-11-30 | REG-02 | DEV-2 Dell, Playwright (SwiftShader) | `npx playwright test` after F03 | Pass: 8/8 views within 1% (baselines not updated), 10/10 browser tests | `tests/e2e/` |
+| 2026-11-30 | A11Y-01 (settings only), A11Y-03 (setting only) | DEV-2 Dell, Playwright | `tests/e2e/settings.spec.ts` | Partial pass: keyboard use and persistence work. No axe scan; tour stop and OS preference not automatically tested | same |
+| 2026-11-30 | F03.7 | DEV-2 Dell | Dev server screenshot; searched `dist/` for the overlay | Pass: overlay shows in dev; not in the production build | session screenshot |
 | 2026-11-30 | REG-03 | DEV-2 Dell, clean copy of the working tree in a temp dir | `npm ci && npm run build && npm test` | Pass | session output |
 | 2026-11-30 | REG-02 | DEV-2 Dell, Playwright Chromium (SwiftShader) | `npm run test:e2e` after the `App.tsx` split | First run: Fail, 6–10% of pixels shifted because `index.css` had been removed. Fixed by restoring it. Re-run: **Pass, 8/8 views within 1%** | `tests/baseline/*.png` |
 | 2026-11-30 | REG-01 | DEV-2 Dell, Playwright Chromium (SwiftShader) | `npx playwright test --update-snapshots` + verification run | Pass: 8 views captured, non-blank (variance > 15), reproducible | `tests/baseline/` |

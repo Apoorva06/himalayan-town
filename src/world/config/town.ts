@@ -1,4 +1,5 @@
 import type { HouseProps } from '../buildings/House';
+import { CAFE } from './landmarks';
 
 export const SHOPS = [
   { p: [-8.5, 0, 20], r: Math.PI / 2, name: 'Kutch embroidery', a: '#b8232f', g: '#e7b33a' },
@@ -21,23 +22,5 @@ export const HOUSES: HouseProps[] = [
   { position: [-30, 0, -19], rotation: Math.PI / 2, sign: 'Poems & letters' },
   { position: [-33, 0, -36], rotation: Math.PI / 2, w: 7 },
   { position: [-12, 0, 45], floors: 2 }, { position: [12, 0, 45] },
-  { position: [25, 0, -22], w: 10, d: 7, floors: 2, sign: 'International Café' },
-];
-
-export const PLACES = [
-  { name: 'Town entrance', x: 0, z: 48, r: 7 },
-  { name: 'Artisan lane', x: 0, z: 28, r: 13 },
-  { name: 'Central square', x: 0, z: 0, r: 16 },
-  { name: 'Main stage', x: 13, z: -3, r: 6 },
-  { name: 'Harsingar courtyard', x: 0, z: -23, r: 7 },
-  { name: 'International café', x: 25, z: -16, r: 7 },
-  { name: 'Hidden spring', x: 31, z: -38, r: 7 },
-  { name: 'Small spring bonfire', x: 37, z: -42, r: 4 },
-  { name: 'Main forest bonfire', x: -22, z: -53, r: 9 },
-  { name: 'Community courtyard', x: -27, z: -36, r: 7 },
-  { name: 'Art studio', x: -26, z: 1, r: 6 },
-  { name: 'Café & bookshop lane', x: 27, z: 1, r: 7 },
-  { name: 'Poetry lane', x: -25, z: -19, r: 6 },
-  { name: 'Forest trail', x: 4, z: -60, r: 12 },
-  { name: 'Stargazing terrace', x: 29, z: -56, r: 6 },
+  { position: [CAFE.x, 0, CAFE.z], rotation: CAFE.rotation, w: 10, d: 7, floors: 2, sign: 'International Café' },
 ];

@@ -76,18 +76,18 @@ Deps: F01 · Tools: vitest, @playwright/test (validate) · Known issues: resolve
 | F02.8 | **+** Clean-clone check: `git clone` into a temp folder → `npm ci && npm run build` | Exit 0 | REG-03 | COMPLETED |
 | F02.9 | **+** npm scripts `test`, `test:e2e`, `check` (build + lint + test) | `npm run check` green | — | COMPLETED |
 
-### F03 · Central world configuration — PENDING
+### F03 · Central world configuration — COMPLETED
 Deps: F02 · Tools: zustand (validate) · Known issues: today's `SHOPS`/`HOUSES`/`PLACES` arrays don't follow the spec's schema.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| F03.1 | Types: `Location`, `RouteNode`/`RouteEdge`, `SoundZone`, `Activity`, `AssetEntry` | Typecheck passes | — | PENDING |
-| F03.2 | `locations.ts` with all 17 spec IDs (reserved included) | All present, no duplicates | LOC-01 | PENDING |
-| F03.3 | Layout-rule tests: no bonfire in the square; stage beside the tree; community hall separate (≥ 30 m); spring behind the café | Unit tests pass | LOC-03 | PENDING |
-| F03.4 | Colliders, spawn point and building placement derived from config | Screenshots unchanged | REG-02 | PENDING |
-| F03.5 | Labels and the "You are at" readout driven by the registry; reserved places say "(coming)" | Visual check | LOC-02 | PENDING |
-| F03.6 | Settings store + settings panel shell (quality tier, reduced motion, volume placeholders), persisted | Survives reload; keyboard accessible | A11Y-01, A11Y-03 | PENDING |
-| F03.7 | **+** Dev-only debug overlay (colliders, location bounds, coordinates) | Toggle works; excluded from the production build | — | PENDING |
+| F03.1 | Types: `Location`, `RouteNode`/`RouteEdge`, `SoundZone`, `Activity`, `AssetEntry` | Typecheck passes | — | COMPLETED |
+| F03.2 | `locations.ts` with all 17 spec IDs (reserved included) | All present, no duplicates | LOC-01 | COMPLETED |
+| F03.3 | Layout-rule tests: no bonfire in the square; stage beside the tree; community hall separate (≥ 30 m); spring behind the café | Unit tests pass | LOC-03 | COMPLETED |
+| F03.4 | Colliders, spawn point and building placement derived from config | Screenshots unchanged | REG-02 | COMPLETED |
+| F03.5 | Labels and the "You are at" readout driven by the registry; reserved places say "(coming)" | Visual check | LOC-02 | COMPLETED |
+| F03.6 | Settings store + settings panel shell (quality tier, reduced motion, volume placeholders), persisted | Survives reload; keyboard accessible | A11Y-01, A11Y-03 | COMPLETED |
+| F03.7 | **+** Dev-only debug overlay (colliders, location bounds, coordinates) | Toggle works; excluded from the production build | — | COMPLETED |
 
 ### F04 · Free asset pipeline and licensing — PENDING
 Deps: F01 · Tools: Python 3.10, Pillow, pygltflib
