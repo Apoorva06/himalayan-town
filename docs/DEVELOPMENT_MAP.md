@@ -102,14 +102,14 @@ Deps: F01 · Tools: Python 3.10, standard library only (Pillow and pygltflib not
 | F04.6 | **+** `tools/requirements.txt` + venv instructions | Fresh venv runs the audit | — | COMPLETED |
 | F04.7 | **+** Licence snapshot procedure: URL, date and a saved copy of each licence page in `assets-src/licences/` | Procedure documented | ASSET-02 | COMPLETED |
 
-### G1 · Foundation gate — PENDING
+### G1 · Foundation gate — COMPLETED (30 Nov 2026)
 `npm run check` green; screenshots match; clean-clone build; audit passes on an empty manifest; user sign-off.
 
 ---
 
 # Layer 2: Visual Quality Experiment
 
-### V01 · Install and configure Blender — PENDING
+### V01 · Install and configure Blender — IN_PROGRESS
 Deps: F04 · Tools: Blender LTS (user installs), glTF Validator (free) · Known issues: not installed yet.
 
 | # | Subtask | Done when | Tests | Status |
