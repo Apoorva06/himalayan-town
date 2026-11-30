@@ -7,9 +7,23 @@ A browser-based 3D social town (an imaginary Himalayan Indian town) built with R
 - `docs/PRODUCT_SPEC.md`: *what* to build (§3 layout, §4 interactions, §5 sound, §7 phases).
 - `docs/TECHNICAL_SPEC.md`: *how* (§3 libraries, §4 architecture, §5 world, §6 audio, §7 Blender, §8 avatars, §9 assets, §12 roadmap).
 - `docs/TESTING_BOOK.md`: test IDs and pass criteria. Record results in §13.
+- `docs/DEVELOPMENT_MAP.md`: 73 milestones with numbered subtasks and layer gates (G1–G10). Read only the milestone you're working on.
 - `docs/PROGRESS.md`: current status. Read the top and §3 at the start of each session; update it at the end.
 
 If documents conflict, ask.
+
+## Mandatory development protocol
+
+1. Work on only one approved feature at a time.
+2. Don't start the next feature automatically.
+3. Before implementing, check the feature's dependencies and acceptance criteria in `DEVELOPMENT_MAP.md`.
+4. Implement the feature and run the relevant tests. Every subtask needs a recorded result before the milestone is `READY_FOR_REVIEW`. After a layer's last milestone, run its gate before starting the next layer.
+5. Report the actual results and mark the feature `READY_FOR_REVIEW`.
+6. Stop and wait for the user's review.
+7. Fix any issues the user reports (`NEEDS_FIX`) and repeat the tests.
+8. Only after the user's explicit approval: mark it `COMPLETED`, update the docs and make a git commit.
+9. Stop again and wait for permission to begin the next feature.
+10. Keep token usage low: read only the relevant files and document sections.
 
 ## Rules
 

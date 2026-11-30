@@ -1,0 +1,911 @@
+# Master Development Map — Himalayan Virtual Town
+
+Version 2.0 • 30 November 2026 • **10 layers • 73 parent milestones • numbered subtasks • 10 layer gates**
+Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md`
+
+## How this map works
+
+- **Milestone** (e.g. `F02`): the unit of review, approval and commit (protocol in `CLAUDE.md`).
+- **Subtask** (e.g. `F02.3`): a small, independently testable feature. Its "done when" column is its test checklist. A milestone becomes `READY_FOR_REVIEW` only when **every subtask has a recorded result**.
+- **Layer gate** (`G1`…`G10`): after a layer's last milestone, the whole layer is tested and fixed **before the next layer starts**. Each gate checks:
+  1. Build, lint, unit and e2e tests all green.
+  2. Screenshot regression against the last approved baseline.
+  3. FPS on the Dell at the standard poses, with no regression > 10%.
+  4. The layer's TESTING_BOOK IDs re-run.
+  5. Asset audit clean.
+  6. User walkthrough and sign-off.
+  7. Any fixes logged as `NEEDS_FIX` and re-tested.
+- **+** marks a feature I added beyond the earlier lists.
+
+**Statuses:**
+- `PENDING`: not started.
+- `IN_PROGRESS`: being built.
+- `READY_FOR_REVIEW`: built and tested, waiting for the user.
+- `NEEDS_FIX`: the user reported issues.
+- `APPROVED`: the user approved; docs and commit still to do.
+- `COMPLETED`: approved, documented and committed.
+
+**Applies everywhere:**
+- Zero spend.
+- Assets must be CC0, CC-BY, OFL, own work or Mixamo terms, each with a manifest entry.
+- Each new library needs a licence/size/need check and approval before it is installed.
+- Agreed creative decisions are never reversed.
+- Performance device: Dell Inspiron 15 3511 (i5-1135G7, Iris Xe, 16 GB).
+
+## Development order
+
+1. **L1 Foundation** F01→F04 → **G1**
+2. **L2 Visual** V01→V07 → **G2** (visual quality gate)
+3. **S01: early two-player multiplayer proof of concept** (before the physical town)
+4. **L3 Town** W01→W12, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)**
+5. **L5 Audio** A01→A06 (including the ginger-crushing sound) → **G5**
+6. P05–P06 → **G4 (part 2)**
+7. **L6** S02→S07 → **G6**
+8. **L7** N01→N09 → **G7**
+9. **L8** E01→E07 → **G8**
+10. **L9** M01→M08 (no real checkout before fulfilment is validated) → **G9**
+11. **L10** D01→D07 → **G10**
+
+---
+
+# Layer 1: Foundation
+
+### F01 · Git baseline and existing build verification — COMPLETED
+Deps: — · Tools: git, npm · Known issues: build checked in place (the clean-clone check moved to F02.8). Commit `20b6271`.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| F01.1 | Initialise the git repo on `main` | Repo exists; identity set | — | COMPLETED |
+| F01.2 | `.gitignore` covers secrets, `node_modules`, `dist`, raw assets, test outputs; `.gitattributes` sets LF | No ignored-class files staged | — | COMPLETED |
+| F01.3 | Baseline build, lint and typecheck recorded (bundle 1,299 KB / 366 KB gzip) | All exit 0 | REG-03 (partial) | COMPLETED |
+| F01.4 | Baseline commit; clean tree | `git status` empty | — | COMPLETED |
+
+### F02 · Modular code structure — IN_PROGRESS
+Deps: F01 · Tools: vitest, @playwright/test (validate) · Known issues: headless Chrome gave a blank canvas on 30 Nov.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| F02.1 | Validate Vitest + Playwright (licence, size, need); install after approval | Report approved; installed as dev dependencies | — | PENDING |
+| F02.2 | Sample unit test + e2e smoke test with a **non-blank canvas** check (pixel variance) | `npm test` and `npm run test:e2e` green | REG-01 | PENDING |
+| F02.3 | Test-only URL flag (`?test=1`): freezes snow, flames and auto-rotate; fixed camera poses | Deterministic frames; no effect without the flag | REG-01 | PENDING |
+| F02.4 | Baseline screenshots at 7 poses (tour, entrance, square→tree, square→stage, lane, café, spring, bonfire) | PNGs committed and reviewed | REG-01 | PENDING |
+| F02.5 | Split `App.tsx` into the TECHNICAL_SPEC §4.1 modules with no behaviour change | Build and lint pass | REG-03 | PENDING |
+| F02.6 | Regression check after the split | Diff ≤ 1% per pose; manual walk, tour and joystick unchanged | REG-02, REG-04, REG-05 | PENDING |
+| F02.7 | Remove template leftovers; set the page title; write a real README (setup, run, limitations) | DOC-01 checklist met | DOC-01 | PENDING |
+| F02.8 | **+** Clean-clone check: `git clone` into a temp folder → `npm ci && npm run build` | Exit 0 | REG-03 | PENDING |
+| F02.9 | **+** npm scripts `test`, `test:e2e`, `check` (build + lint + test) | `npm run check` green | — | PENDING |
+
+### F03 · Central world configuration — PENDING
+Deps: F02 · Tools: zustand (validate) · Known issues: today's `SHOPS`/`HOUSES`/`PLACES` arrays don't follow the spec's schema.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| F03.1 | Types: `Location`, `RouteNode`/`RouteEdge`, `SoundZone`, `Activity`, `AssetEntry` | Typecheck passes | — | PENDING |
+| F03.2 | `locations.ts` with all 17 spec IDs (reserved included) | All present, no duplicates | LOC-01 | PENDING |
+| F03.3 | Layout-rule tests: no bonfire in the square; stage beside the tree; community courtyard separate (≥ 30 m); spring behind the café | Unit tests pass | LOC-03 | PENDING |
+| F03.4 | Colliders, spawn point and building placement derived from config | Screenshots unchanged | REG-02 | PENDING |
+| F03.5 | Labels and the "You are at" readout driven by the registry; reserved places say "(coming)" | Visual check | LOC-02 | PENDING |
+| F03.6 | Settings store + settings panel shell (quality tier, reduced motion, volume placeholders), persisted | Survives reload; keyboard accessible | A11Y-01, A11Y-03 | PENDING |
+| F03.7 | **+** Dev-only debug overlay (colliders, location bounds, coordinates) | Toggle works; excluded from the production build | — | PENDING |
+
+### F04 · Free asset pipeline and licensing — PENDING
+Deps: F01 · Tools: Python 3.10, Pillow, pygltflib
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| F04.1 | Folder convention: `assets-src/` (raw, git-ignored), `public/assets/` (served) | Documented in the README | — | PENDING |
+| F04.2 | `assets.manifest.json` schema + licence allowlist (CC0, CC-BY-4.0, OFL, own-work, mixamo, pixabay); NC/ND/unknown blocked | Schema validated | ASSET-02 | PENDING |
+| F04.3 | `check_assets.py`: missing, orphan, licence and budget checks + fixture tests | Fails on each bad fixture; passes when clean | ASSET-01, ASSET-02 | PENDING |
+| F04.4 | `ATTRIBUTION.md` generator | Output matches the manifest | ASSET-03 | PENDING |
+| F04.5 | `budgets.json` (sizes, tris, texture dimensions, audio) | Used by the audit | PERF-05 | PENDING |
+| F04.6 | **+** `tools/requirements.txt` + venv instructions | Fresh venv runs the audit | — | PENDING |
+| F04.7 | **+** Licence snapshot procedure: URL, date and a saved copy of each licence page in `assets-src/licences/` | Procedure documented | ASSET-02 | PENDING |
+
+### G1 · Foundation gate — PENDING
+`npm run check` green; screenshots match; clean-clone build; audit passes on an empty manifest; user sign-off.
+
+---
+
+# Layer 2: Visual Quality Experiment
+
+### V01 · Install and configure Blender — PENDING
+Deps: F04 · Tools: Blender LTS (user installs), glTF Validator (free) · Known issues: not installed yet.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V01.1 | User installs Blender LTS; version pinned in `tools/blender/README.md` | `blender --version` recorded | — | PENDING |
+| V01.2 | **+** Wrapper script that finds Blender and runs scripts headless | One command works from the project root | — | PENDING |
+| V01.3 | `hello.py` exports a cube GLB | File passes the glTF validator | ASSET-05 | PENDING |
+| V01.4 | Determinism: two runs produce the same geometry hash | Hashes equal | ASSET-06 | PENDING |
+
+### V02 · Generate authentic Kath-Kuni house — PENDING
+Deps: V01 · Tools: Blender Python (bpy)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V02.1 | **+** Reference board: Kath-Kuni / Kashmiri reference images (Wikimedia Commons, reference only, not shipped) | User agrees on the target look | VIS-05 | PENDING |
+| V02.2 | `params.py` dataclasses + `buildings.json` variants with seeds | Variants build | ASSET-06 | PENDING |
+| V02.3 | Stone plinth (0.5–0.9 m) + alternating stone/timber courses | Visual check | VIS-05 | PENDING |
+| V02.4 | Interlocking corner timbers protruding 5–12 cm (the key signature) | Visible at 10 m | VIS-05 | PENDING |
+| V02.5 | Upper timber storey + projecting gallery with railing | Visual check | VIS-05 | PENDING |
+| V02.6 | Slate roof (gable/hipped), 0.6–0.9 m overhang, ridge, snow cap, chimney | Visual check | VIS-05 | PENDING |
+| V02.7 | Small deep-reveal windows; door | Visual check | VIS-05 | PENDING |
+| V02.8 | Anchors: `SIGN_ANCHOR`, `WINDOW_GLOW`, `LANTERN_*`, `SMOKE_*`, `SEAT_*`, `DOOR_*` | Present in the GLB | — | PENDING |
+| V02.9 | LOD1 (~40% of LOD0's tris) + budgets | LOD0 ≤ 12k tris | ASSET-05 | PENDING |
+
+### V03 · Apply realistic stone, timber and slate textures — PENDING
+Deps: V02, F04 · Tools: Poly Haven, ambientCG (CC0); @gltf-transform/cli, KTX-Software `toktx` (validate) · Known issues: `toktx` install needed.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03.1 | Download the CC0 set: stone wall, deodar timber, slate, carved wood, plaster, snow, forest ground; licence verified; manifest entries | Audit passes | ASSET-01, ASSET-02 | PENDING |
+| V03.2 | Resize to 1K/2K; pack ORM maps | Power-of-two sizes | ASSET-04 | PENDING |
+| V03.3 | World-scale box UVs (~512 px/m) | No visible stretching | VIS-05 | PENDING |
+| V03.4 | Shared material library across the kit | ≤ 6 shared materials + `WINDOW_GLOW` | PERF-02 | PENDING |
+| V03.5 | Validate and install gltf-transform + toktx; optimise with meshopt + KTX2 | Optimised GLB loads | ASSET-04 | PENDING |
+| V03.6 | Budget check | GLB ≤ 1 MB (shared textures excluded) | ASSET-05, PERF-05 | PENDING |
+
+### V04 · Integrate GLB model into existing town — PENDING
+Deps: V03, F03 · Tools: drei useGLTF, KTX2Loader, Meshopt decoder
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V04.1 | Self-host decoders in `public/decoders/` | No CDN requests | ASSET-07 | PENDING |
+| V04.2 | GLB building component + `buildingSource` flag (procedural ↔ GLB) | Both modes render | REG-04 | PENDING |
+| V04.3 | Signs placed at `SIGN_ANCHOR`; window glow controllable | Visual check | VIS-06 | PENDING |
+| V04.4 | Colliders from config match the GLB footprint | Cannot walk through walls | COL-04 | PENDING |
+| V04.5 | **+** Loading fallback, plus an error fallback to the procedural house if the GLB fails | Simulated 404 still renders | — | PENDING |
+| V04.6 | Rollback test: flag off = baseline | Screenshot equals baseline | REG-02 | PENDING |
+
+### V05 · Golden dusk lighting and lantern glow — PENDING
+Deps: V04 · Tools: @react-three/postprocessing (validate)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V05.1 | Dusk keyframe: sun, sky, fog, hemisphere, directional | Mood review | VIS-01 | PENDING |
+| V05.2 | Window glow emissive level | Warm, not blown out | VIS-06 | PENDING |
+| V05.3 | Lanterns and string lights as emissive meshes; ≤ 8 dynamic point lights | Light count verified | PERF-02 | PENDING |
+| V05.4 | Bloom on the High tier only | Off on Low and Medium | VIS-06, VIS-07 | PENDING |
+| V05.5 | **+** Colour management check (sRGB output, tone mapping consistent with Blender renders) | Side-by-side review | VIS-05 | PENDING |
+| V05.6 | Readability of paths and goods at dusk | Reviewer agrees | VIS-01 | PENDING |
+
+### V06 · Create one beautiful café street — PENDING
+Deps: V05 · Tools: Blender generator, Pillow, Poly Haven HDRI
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V06.1 | `cafe_international` variant (two storeys, gallery) | Budgets met | ASSET-05 | PENDING |
+| V06.2 | Kashmiri carved door kit piece | Visual check | VIS-05 | PENDING |
+| V06.3 | Procedural pinjrakari lattice alpha mask (our own asset) | Manifest marks it `own-work` | ASSET-02 | PENDING |
+| V06.4 | `shop_open_front` with counter and goods | Visual check | VIS-05 | PENDING |
+| V06.5 | Street dressing: woodpile, lanterns, benches, handwritten signs (Kalam), chimney smoke anchor | Visual check | VIS-05 | PENDING |
+| V06.6 | Blender look-dev renders at dusk / twilight / night | 6 renders reviewed | VIS-05 | PENDING |
+| V06.7 | Street assembled in-app on the café lane | Walkable; collisions correct | COL-04, NAV-10 | PENDING |
+
+### V07 · Approve visual quality and performance — PENDING
+Deps: V06 · Tools: r3f-perf (validate)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V07.1 | Dev-only performance overlay | Excluded from the production build | — | PENDING |
+| V07.2 | FPS: 60 s scripted walk on the Dell (Chrome + Edge), median and 5th percentile | Median ≥ 30 on Medium (target) | PERF-03 | PENDING |
+| V07.3 | Draw calls and tris at 8 poses | ≤ 250 calls, ≤ 600k tris | PERF-02 | PENDING |
+| V07.4 | Cold-cache load time at 10 Mbps | Recorded (≤ 8 s target) | PERF-04 | PENDING |
+| V07.5 | Kath-Kuni checklist review (ideally including someone who knows Himachal) | Checklist complete | VIS-05 | PENDING |
+| V07.6 | Decision recorded: go / iterate / change approach | In PROGRESS | — | PENDING |
+
+### G2 · Visual gate — PENDING
+Full regression; the dusk look approved; Dell performance within budget; rollback flag works; user sign-off.
+
+---
+
+# Layer 3: Physical Town
+*(S01 runs before this layer; see Layer 6.)*
+
+### W01 · Terrain, hills and flat gathering spaces — PENDING
+Deps: F03 · Tools: simplex-noise (validate) or own noise · Known issues: the ground is flat today.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors | Unit tested | NAV-09 | PENDING |
+| W01.2 | Plateaus from location elevations (square 0, café 0.5, bonfire +3, community +2, spring −0.5, stars +6) with smoothstep blending | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
+| W01.3 | Terrain mesh (220 m, ~1 m grid) + skirt to the mountains | No seams; good FPS | PERF-02 | PENDING |
+| W01.4 | Player, camera and props follow `heightAt` | Nothing floating or sunken | NAV-09, CAM-02 | PENDING |
+| W01.5 | **+** Snow ground material from CC0 textures | Visual check | VIS-05 | PENDING |
+
+### W02 · Roads, pathways and connecting lanes — PENDING
+Deps: W01
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W02.1 | Route graph data: main / secondary / trail edges | Graph valid | NAV-01 | PENDING |
+| W02.2 | Reachability and loops (few dead ends) | All public places reachable | NAV-02 | PENDING |
+| W02.3 | Corridor flattening; main routes step-free | Gradient ≤ 8.3% | NAV-03, A11Y-06 | PENDING |
+| W02.4 | Path splat material: snow / packed earth / stone paving | Paths match the routes | VIS-05 | PENDING |
+| W02.5 | Distances: square → bonfire 45–68 m; spring only via the café rear | Unit tests pass | NAV-05, NAV-06 | PENDING |
+| W02.6 | **+** Snow-edge blending and footprints along paths (decals, Medium/High tiers) | Visual check | VIS-07 | PENDING |
+
+### W03 · Central square and Christmas tree — PENDING
+Deps: W02, V07
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W03.1 | Paved, flat square plateau with gathering space; **no bonfire** | Rule test passes | LOC-03 | PENDING |
+| W03.2 | Himalayan fir tree model with handmade ornaments (Blender) | Budgets met | ASSET-05 | PENDING |
+| W03.3 | Tree lighting (one point light + emissive ornaments) | Light budget kept | PERF-02 | PENDING |
+| W03.4 | Landmark visibility from every lane mouth and the entrance | Screenshot checklist | VIS-03, NAV-10 | PENDING |
+| W03.5 | Reserved spots for the wishing wall and photo point | In config | LOC-02 | PENDING |
+
+### W04 · Professional music stage — PENDING
+Deps: W03
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W04.1 | Open wooden stage (Kath-Kuni language) beside the tree | Visual check | VIS-05 | PENDING |
+| W04.2 | Flat audience area | Slope ≤ 2% | NAV-04 | PENDING |
+| W04.3 | Sightline: tree does not block it from 5 audience points | Ray test passes | VIS-02 | PENDING |
+| W04.4 | Stage lights and string lights | Light budget kept | PERF-02 | PENDING |
+| W04.5 | **+** Stage sound-source and performer anchors | In config | — | PENDING |
+
+### W05 · International Café and smaller cafés — PENDING
+Deps: W02, V06
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W05.1 | Walkable café interior with a communal chai table, small tables and window seating | Can walk in and out | COL-04 | PENDING |
+| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | PENDING |
+| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | PENDING |
+| W05.4 | Rear door and path to the spring | Route exists | NAV-06 | PENDING |
+| W05.5 | Smaller cafés with chess, carrom and card-table placeholders | Visual check | LOC-01 | PENDING |
+| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | PENDING |
+
+### W06 · Artisan market and shops — PENDING
+Deps: W02, V07
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W06.1 | Kit types: open-front, carved boutique, covered textile stall, working studio | Budgets met | ASSET-05 | PENDING |
+| W06.2 | All shops placed from config (Kutch, Channapatna, blue pottery, Madhubani, Dhokra, papier-mâché, Pattachitra, Chikankari, bamboo, bakery, gifts, poetry, art) | Matches the registry | LOC-01 | PENDING |
+| W06.3 | Distinct product displays and handwritten signs | Visual check | VIS-05 | PENDING |
+| W06.4 | Mingling space outside each shop; paths not blocked | Collision walk passes | NAV-08 | PENDING |
+| W06.5 | **+** Signature details: portrait easel and seat, poetry desk with ink, hanging shawls, toy-shop spinning tops (animated) | Visual check | VIS-05 | PENDING |
+
+### W07 · Forest clearing and main bonfire — PENDING
+Deps: W02 · Known issues: walk time not measured yet.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W07.1 | Deodar clearing on an elevated plateau (+3 m) with a view toward the town | Visual check | NAV-04 | PENDING |
+| W07.2 | Incomplete ring of logs and benches (gap invites people in) | Visual check | — | PENDING |
+| W07.3 | Fire shader, flicker light, smoke | ≤ 1 dynamic light | PERF-02 | PENDING |
+| W07.4 | Chai counter | Visual check | — | PENDING |
+| W07.5 | Walk time from the square | 10–15 s by stopwatch | NAV-05 | PENDING |
+
+### W08 · Hidden spring and smaller bonfire — PENDING
+Deps: W05 · Tools: CC0 water normal map
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W08.1 | Spring pool and stream with water material (scrolling normal map) | Visual check | VIS-05 | PENDING |
+| W08.2 | Mossy rocks, footbridge, secluded seats | Visual check | — | PENDING |
+| W08.3 | Small bonfire, distinct from the main one | Visual check | — | PENDING |
+| W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |
+
+### W09 · Community performance courtyard — PENDING
+Deps: W02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W09.1 | Courtyard plateau with a small visitor stage and seating | Visual check | NAV-04 | PENDING |
+| W09.2 | Canopy and community-piano placeholder | Visual check | — | PENDING |
+| W09.3 | ≥ 30 m from the main stage; own sound zone | Rule test passes | LOC-03, AUD-02 | PENDING |
+
+### W10 · Harsingar courtyard and hidden bookshop — PENDING
+Deps: W02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W10.1 | Harsingar tree, fallen-flower ground, falling petals | Visual check | — | PENDING |
+| W10.2 | **+** Chinar tree in the sheltered courtyard | Visual check | — | PENDING |
+| W10.3 | Hidden bookshop / reading nook, discoverable but not signposted | Tester finds it unaided | T10 | PENDING |
+
+### W11 · Trees, flowers, animals and decorative props — PENDING
+Deps: W01 · Tools: drei Instances/Detailed; Quaternius/Kenney CC0 or Blender · Known issues: ~680 tree draw calls today.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W11.1 | Instanced deodar, blue pine and fir | All trees in < 10 draw calls | PERF-02 | PENDING |
+| W11.2 | Tree LOD: model near, billboard far | Tier distances respected | PERF-02 | PENDING |
+| W11.3 | Rocks, ferns, moss, pinecones, fallen leaves, icicles (instanced) | Within budget | PERF-02 | PENDING |
+| W11.4 | Hidden flowers: Bergenia, primula, Buransh, camellia (sparse) | Not everywhere | VIS-05 | PENDING |
+| W11.5 | Animals: mountain dog (idle), sleeping cat, occasional birds | Visual check | — | PENDING |
+| W11.6 | Props: woodpiles, lanterns, textiles, benches | Within budget | PERF-02 | PENDING |
+| W11.7 | **+** Better mountain silhouettes and forest-edge layering | Visual check | VIS-05 | PENDING |
+
+### W12 · Snowfall, mist and evening-to-night transition — PENDING
+Deps: V05 · Known issues: CPU snow and a CDN font today.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W12.1 | GPU snow (Low 800 / Medium 2,000 / High 4,000 particles) | ≤ 1 ms per frame on the Dell | PERF-08, VIS-04 | PENDING |
+| W12.2 | GPU Harsingar petals | Visual check | — | PENDING |
+| W12.3 | Low mist in hollows (spring, forest) | Visual check | VIS-07 | PENDING |
+| W12.4 | Time-of-day arc dusk → twilight → night: keyframes, dev slider, auto-cycle (90 min default) | Three moods distinct | VIS-01, VIS-06 | PENDING |
+| W12.5 | Stars and moon at night | Visual check | VIS-01 | PENDING |
+| W12.6 | Quality tiers + auto-detect (drop once, no oscillation) | Behaves correctly | PERF-07, VIS-07 | PENDING |
+| W12.7 | Self-hosted fonts (Kalam, Noto Sans and Noto Sans Devanagari) | No third-party requests | ASSET-07 | PENDING |
+| W12.8 | Reduced-effects and reduced-motion settings (respects the OS setting) | Behaves correctly | A11Y-03 | PENDING |
+| W12.9 | **+** Chimney smoke sprites | Within budget | PERF-02 | PENDING |
+
+### G3 · Town gate — PENDING
+Full regression; scripted walk visits every location; all NAV/LOC/VIS tests pass; FPS on the Dell; user walkthrough.
+
+---
+
+# Layer 4: Avatar and Movement
+
+### P01 · Realistic human avatar — PENDING
+Deps: V01 · Tools: Blender, MPFB2, Mixamo (free Adobe account) · Known issues: Mixamo terms need re-reading.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| P01.1 | Install MPFB2; create 3 test bodies (different skin tones and body types) | Exported | — | PENDING |
+| P01.2 | Rig choice: MakeHuman game-engine rig vs Mixamo auto-rig; one shared skeleton | Decision noted | AV-07 | PENDING |
+| P01.3 | Re-read the Mixamo terms; save a snapshot with the date | Licence checklist complete | AV-06 | PENDING |
+| P01.4 | Export and optimise to budget | ≤ 15k tris, ≤ 1.5 MB, ≤ 2 materials | AV-01 | PENDING |
+| P01.5 | 30-avatar FPS test on the Dell | Median ≥ 30 (target) | AV-02 | PENDING |
+| P01.6 | Representation review (≥ 3 Indian reviewers from different regions) | No unresolved objections | AV-05 | PENDING |
+| P01.7 | Comparison table + decision (fallback: Quaternius CC0) | In PROGRESS | AV-07, T16 | PENDING |
+
+### P02 · Walking and running — PENDING
+Deps: P01, W01
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| P02.1 | Pure `step(state, input, dt, world)` controller | Unit tested | COL-02 | PENDING |
+| P02.2 | Terrain-following Y | Within ±5 cm | NAV-09 | PENDING |
+| P02.3 | Shared animation GLB: idle, walk, run with blending | Smooth transitions | AV-04 | PENDING |
+| P02.4 | dt clamp; no tunnelling at run speed | Unit test passes | COL-03 | PENDING |
+| P02.5 | **+** Speed tuning so walks feel natural and spec timings still hold | Bonfire walk 10–15 s | NAV-05 | PENDING |
+
+### P03 · Camera and controls — PENDING
+Deps: P02 · Known issues: the camera clips walls today.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| P03.1 | Third-person camera rig | Smooth follow | — | PENDING |
+| P03.2 | Camera collision (pulls in at walls; stays above terrain) | Never inside a collider | CAM-01, CAM-02 | PENDING |
+| P03.3 | **+** Drag or right-mouse look and touch-drag look | Works on the Dell and a phone | INP-02 | PENDING |
+| P03.4 | Keyboard controls; held keys cleared on focus loss | e2e passes | INP-01 | PENDING |
+| P03.5 | Touch joystick: multi-touch safe; no page scroll | Phone test passes | INP-02 | PENDING |
+| P03.6 | Left-handed option; touch targets ≥ 44 px | Behaves correctly | A11Y-05, INP-03 | PENDING |
+
+### P04 · Physics and collision detection — PENDING
+Deps: P02 · Tools: own code; @react-three/rapier only if justified · Known issues: only 90° rotations supported today.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| P04.1 | Oriented-box colliders | Correct at 0/30/45/90° | COL-01 | PENDING |
+| P04.2 | Spatial hash broadphase | Matches brute force on 10k queries | COL-05 | PENDING |
+| P04.3 | Wall sliding preserved | Unit test passes | COL-02 | PENDING |
+| P04.4 | World bounds; fires and pool blocked | Unit test passes | COL-04 | PENDING |
+| P04.5 | Rapier needed? Written evaluation | Decision noted | — | PENDING |
+
+### G4 (part 1) · Movement gate — after P01–P04
+COL/CAM/INP tests pass; scripted walk runs without getting stuck; phone touch test; user sign-off.
+
+### P05 · Sitting and gestures — PENDING
+Deps: P01, W05 · Known issues: namaste must be keyed by hand.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| P05.1 | Sit/stand on `SEAT_*` anchors (enter and exit) | Alignment ≤ 5 cm | AV-03 | PENDING |
+| P05.2 | Mixamo gestures: wave, clap, dance, warm hands by the fire | Play correctly | AV-04 | PENDING |
+| P05.3 | Hand-keyed namaste and holding-chai poses (Blender) | Reviewed | AV-05 | PENDING |
+| P05.4 | Give-flower/gift gesture and pose-for-photo | Play correctly | — | PENDING |
+| P05.5 | Gesture menu (keyboard and touch accessible) | Accessible | A11Y-01 | PENDING |
+| P05.6 | **+** Smile/laugh expression (if facial rig allows; otherwise noted as later) | Decision noted | T16 | PENDING |
+
+### P06 · Clothing selection — PENDING
+Deps: P01 · Tools: Blender, MPFB2
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| P06.1 | 8–12 inclusive bodies (skin tones, faces, body types, ages) | Review passed | AV-05 | PENDING |
+| P06.2 | Indian winter wear: pheran, shawl, kurta, woollen saree, Himachali/Kashmiri caps | No clipping | AV-04 | PENDING |
+| P06.3 | Contemporary wear: coats, sweaters, boots, scarves; fusion outfits | No clipping | AV-04 | PENDING |
+| P06.4 | Avatar selection / quick-entry screen with a ready-made default | ≤ 3 clicks to enter | T10, A11Y-01 | PENDING |
+| P06.5 | **+** Remember the chosen avatar locally | Survives reload | — | PENDING |
+
+### G4 (part 2) · Avatar gate — PENDING
+AV tests pass; T16 review; FPS with 30 avatars; user sign-off.
+
+---
+
+# Layer 5: Audio and Soundscape
+
+### A01 · Environmental sound engine — PENDING
+Deps: F03 · Tools: Web Audio API; numpy, scipy, soundfile, pyloudnorm; ffmpeg (may need install)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| A01.1 | AudioContext + buses (master, music, ambient, voice, ui) | Graph correct | — | PENDING |
+| A01.2 | Gesture unlock + visible "Sound on" control | Silent before the gesture; no errors | AUD-05 | PENDING |
+| A01.3 | Loop and one-shot players; Opus/MP3 format selection | Plays in Chrome, Edge, Firefox | AUD-08 | PENDING |
+| A01.4 | Pure, seeded scheduler framework | Unit tested | — | PENDING |
+| A01.5 | **+** Pause scheduling when the tab is hidden; no burst on return | e2e passes | ADK-F5 | PENDING |
+| A01.6 | Python tools: `analyse.py` (LUFS, true peak, spectrum, spectrograms), `normalise.py`, ffmpeg transcode | Fixtures pass | ADK-S5 | PENDING |
+| A01.7 | Audio CPU budget measured | ≤ 32 voices; ≤ 2 ms per frame | AUD-09 | PENDING |
+
+### A02 · Bonfire, wind and spring sounds — PENDING
+Deps: A01 · Tools: own recordings, Freesound CC0/CC-BY, Sonniss, Pixabay
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| A02.1 | Fire crackle in two sizes (main and small bonfire) | Seamless loops | AUD-07 | PENDING |
+| A02.2 | Wind through deodars (gusting, layered) | Seamless loops | AUD-07 | PENDING |
+| A02.3 | Spring water and trickle | Seamless loops | AUD-07 | PENDING |
+| A02.4 | **+** Market chatter, distant town chatter, occasional night owl | Seamless loops | AUD-07 | PENDING |
+| A02.5 | Licences and manifest entries | Audit passes | ASSET-02 | PENDING |
+| A02.6 | Safari playback | Plays | AUD-08 | PENDING |
+
+### A03 · Ginger crushing (adrak kutne ki awaaz), kettle and chai sounds — PENDING
+Deps: A01, W05 · Tools: phone, Audacity, pyloudnorm, PannerNode · Known issues: needs the user for recording (~1 hour) and a listening panel of 6–8 people.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| A03.1 | **Recording session:** steel, brass and stone mortars; fresh ginger; 40+ strikes + scrapes each; 48 kHz WAV | Raw files in `assets-src/` | ADK-P1 | PENDING |
+| A03.2 | Edit (trim, 5 ms fades, gentle noise reduction) → ≥ 8 strikes + 3 scrapes per mortar | Pool built | — | PENDING |
+| A03.3 | **Spectral checks:** rumble < 70 Hz, thud 150–400 Hz, crunch 2–6 kHz, ≥ 40% energy above 300 Hz, no harsh 3–4 kHz peak | All files pass | ADK-S1…S5 | PENDING |
+| A03.4 | **Level checks:** true peak ≤ −1 dBTP; strikes within ±1.5 LU of each other | All files pass | ADK-V1 | PENDING |
+| A03.5 | **Chai-cycle scheduler:** bouts of 6–14 strikes, 0.45–0.75 s apart, gap 60–300 s, never the same sample twice in a row, jitter on gain/rate/timing, kettle/pour 10–30 s after | Unit tests pass | ADK-N1, ADK-N2, ADK-N6, ADK-F1…F3 | PENDING |
+| A03.6 | Kettle boil, bubbling, pour, cups, spoon stir, café room tone, soft café music | Assets licensed | ASSET-02 | PENDING |
+| A03.7 | Counter panner + wall occlusion (−12 dB, low-pass) | Mixer maths pass | ADK-V2 | PENDING |
+| A03.8 | **Volume in-browser:** meter at counter, table, door, lane and spring; < 1 LU impact; inaudible at the spring | Recorded | ADK-V3, ADK-V4 | PENDING |
+| A03.9 | Playback on laptop speakers, phone speaker and headphones | Recognisable everywhere | ADK-S6 | PENDING |
+| A03.10 | **Listening panel (blind):** naturalness, unprompted recognition, frequency, volume | Realism ≥ 3.5; ≥ 60% recognise; ≥ 70% "about right" | ADK-N3, ADK-N4, ADK-F4, ADK-V6 | PENDING |
+| A03.11 | 10-minute soak test in the café | No mechanical pattern | ADK-N5 | PENDING |
+| A03.12 | Final tuned parameters recorded | TESTING_BOOK §13 entry | — | PENDING |
+
+### A04 · Footsteps and wind chimes — PENDING
+Deps: A01, P02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| A04.1 | Footsteps by surface (snow, stone, wood), synced to the walk cycle | Correct surface | AUD-06 | PENDING |
+| A04.2 | Wind chimes at selected houses | Not fatiguing | — | PENDING |
+| A04.3 | Clock-tower chime marking key moments | Triggers on schedule | — | PENDING |
+| A04.4 | **+** Wooden-bridge creak at the spring footbridge | Plays | — | PENDING |
+
+### A05 · Spatial audio zones — PENDING
+Deps: A02, W09
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| A05.1 | Sound-zone config (beds, music allowance, priority, quiet flag) | Typecheck passes | — | PENDING |
+| A05.2 | Pure mixer: listener position → gains | Unit tested | AUD-01 | PENDING |
+| A05.3 | Stage-music bleed limits; quiet zones at 0 | Numbers pass | AUD-01, T01 | PENDING |
+| A05.4 | Community stage and main stage isolated from each other | ≤ −24 dB | AUD-02 | PENDING |
+| A05.5 | Zone crossfades (1.5 s) with no clicks or jumps | Behaves correctly | AUD-06 | PENDING |
+
+### A06 · Volume controls and audio transitions — PENDING
+Deps: A05
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| A06.1 | Music / Ambient / Voice sliders + Mute all, persisted | Independent | AUD-03, T02 | PENDING |
+| A06.2 | Ginger-crushing follows the Ambient slider only | Behaves correctly | ADK-V5 | PENDING |
+| A06.3 | Sound captions (e.g. "[ginger being crushed]") | Zone-aware | AUD-10, ADK-P2, A11Y-04 | PENDING |
+| A06.4 | Ducking hook (−6 dB on voice activity), ready for S04 | Envelope unit test passes | AUD-04 | PENDING |
+| A06.5 | Audio settings fully keyboard accessible | Passes | A11Y-01 | PENDING |
+
+### G5 · Audio gate — PENDING
+All AUD and ADK tests have results; full walk with sound on the Dell; user listening sign-off.
+
+---
+
+# Layer 6: Multiplayer and Social
+
+### S01 · Two-player multiplayer proof of concept (EARLY, after G2) — PENDING
+Deps: F02 · Tools: colyseus + client SDK (validate), cloudflared quick tunnel (free) · Known issues: tunnel and free-tier limits to note. Throwaway branch, kept off `main`.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S01.1 | Validate Colyseus (licence, size, need) | Approved | — | PENDING |
+| S01.2 | Minimal room server in `server/` on the Dell | Starts locally | — | PENDING |
+| S01.3 | Client connects; position and heading sent at 10–15 Hz | Two tabs see each other | T17 | PENDING |
+| S01.4 | Interpolation of remote players | Smooth movement | — | PENDING |
+| S01.5 | Second device on the LAN; then a remote friend via the tunnel | Works | T17 | PENDING |
+| S01.6 | Measure RTT, bandwidth per client and server CPU | Recorded | T17 | PENDING |
+| S01.7 | Drop for 10 s → rejoin | Rejoins | T17 | PENDING |
+| S01.8 | Feasibility decision record | In PROGRESS | — | PENDING |
+
+### S02 · Synchronised avatar movement — PENDING
+Deps: S01, P02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S02.1 | Authoritative server movement validation | Impossible moves rejected | T17 | PENDING |
+| S02.2 | Interpolation and animation-state sync | Smooth | AV-04 | PENDING |
+| S02.3 | **+** Interest management (sync nearby avatars at full rate, far ones less often) | Bandwidth reduced | T17 | PENDING |
+| S02.4 | Reconnect tokens; room capacity; overflow rooms | Auto-rejoin ≤ 10 s | T17 | PENDING |
+| S02.5 | 50 simulated clients; 30 rendered avatars on the Dell | Stable; FPS ≥ 30 | AV-02, PERF-03 | PENDING |
+
+### S03 · Guest entry and profiles — PENDING
+Deps: S02 · Tools: Supabase free tier (validate) · Known issues: the free tier pauses idle projects.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S03.1 | Guest entry with a display name and no registration | Works | T10 | PENDING |
+| S03.2 | Optional profile: broad location, interests | Optional | — | PENDING |
+| S03.3 | Status modes: open to conversation / with friends / exploring | Visible to others | T18 | PENDING |
+| S03.4 | Optional auth; public profile separate from private account (RLS) | RLS tests pass | T13 | PENDING |
+| S03.5 | **+** Terms and privacy notice at entry; minimal data collection | Reviewed | T13 | PENDING |
+
+### S04 · Proximity voice conversations — PENDING
+Deps: S02, A05 · Tools: LiveKit (validate) · Known issues: free-tier minute limits.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S04.1 | Voice feasibility spike: 2–4 people; mouth-to-ear latency measured | < 300 ms (target) | T03 | PENDING |
+| S04.2 | Group voice bubbles; only group members hear each other | Enforced server-side | T13 | PENDING |
+| S04.3 | Distance attenuation within the group | Behaves correctly | T01 | PENDING |
+| S04.4 | Consent-based mic (no forced voice) + push-to-talk/mute | Behaves correctly | T13 | PENDING |
+| S04.5 | Music and ambient ducking (ginger-crushing ducked under speech) | −6 dB, speech intelligible | AUD-04, ADK-V7, T02 | PENDING |
+| S04.6 | **+** Echo/headphone prompt; mic-permission error handling | Clear messages | — | PENDING |
+
+### S05 · Text chat and private conversations — PENDING
+Deps: S02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S05.1 | Group text chat (text alternative to voice) | Delivered | T13 | PENDING |
+| S05.2 | Chat bubbles above avatars | Visual check | — | PENDING |
+| S05.3 | Private conversation spots: socially quiet, **with no confidentiality claim** | Wording reviewed | T13 | PENDING |
+| S05.4 | **+** Rate limiting, flood protection, profanity filter | Attack tests pass | T13 | PENDING |
+| S05.5 | **+** Attack tests: HTML/script injection in messages and names; oversized and malformed payloads | All rejected or escaped | T13 | PENDING |
+
+### S06 · Friend invitations — PENDING
+Deps: S03
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S06.1 | Invite link that brings the group in together | Group spawns together | T18 | PENDING |
+| S06.2 | Mutual friend requests | Works | T13 | PENDING |
+| S06.3 | No personal contacts exposed without consent | Privacy test passes | T13 | PENDING |
+
+### S07 · Moderation, mute, block and report — PENDING
+Deps: S03
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| S07.1 | Mute and block (local and server-side) | Effective | T13 | PENDING |
+| S07.2 | Report flow + report queue | Report reaches the hosts | T13 | PENDING |
+| S07.3 | Host roles: kick, temporary ban, moderation panel | Works | T13 | PENDING |
+| S07.4 | **+** Abuse attack tests: impersonating host names, spam bots, rapid join/leave, unauthorised host commands | All blocked | T13 | PENDING |
+
+### G6 · Social gate — PENDING
+Session with 3–4 friends; T13/T17 results; attack tests pass; user sign-off.
+
+---
+
+# Layer 7: Navigation and Activities
+
+### N01 · Interactive town map — PENDING
+Deps: F03, W02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N01.1 | Map generated from the registry; reserved areas marked | Every location shown | LOC-02, ACC-A7 | PENDING |
+| N01.2 | Minimap with you-are-here | Accurate | — | PENDING |
+| N01.3 | **+** Hidden places stay off the map until discovered | Behaves correctly | T10 | PENDING |
+
+### N02 · Activity directory — PENDING
+Deps: F03
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N02.1 | Activity model + mock adapter, visibly labelled "Demo data" | No unlabelled fake states | T09 | PENDING |
+| N02.2 | Directory UI: location, status, capacity, queue; Watch / Take me there / Participate / Join queue | Usable | T10 | PENDING |
+| N02.3 | Optional entry interests (never forced) | Skippable | T10 | PENDING |
+| N02.4 | Contextual activity buttons at venues | Appear in range | T10 | PENDING |
+| N02.5 | Local mock token queue (draw, notify, accept/decline, timeout) | Fairness unit tests pass | T09 | PENDING |
+
+### N03 · Take me to destination — PENDING
+Deps: W02, N01
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N03.1 | A* over the route graph | Shortest path | NAV-07 | PENDING |
+| N03.2 | Lantern-dot guidance path; following is optional | Updates on deviation | NAV-07 | PENDING |
+| N03.3 | Return-to-square shortcut | Works | — | PENDING |
+| N03.4 | Scripted guided walk e2e | No stalls | NAV-08 | PENDING |
+| N03.5 | **+** Optional instant travel (off by default) | Flag works | — | PENDING |
+
+### N04 · Sitting and holding chai — PENDING
+Deps: P05, W05
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N04.1 | Communal chai ritual at the café and main bonfire (hold a cup, sip) | Works | T18 | PENDING |
+| N04.2 | Open-chair indicator | Visible | T18 | PENDING |
+| N04.3 | Conversation cards (optional prompts) | Usable | T18 | PENDING |
+| N04.4 | Optional host introductions | Works | T18 | PENDING |
+
+### N05 · Flower collection and garland competition — PENDING
+Deps: W10, P05
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N05.1 | Collect fallen Harsingar flowers | Works | T10 | PENDING |
+| N05.2 | Make a garland | Works | T10 | PENDING |
+| N05.3 | Exchange and gift garlands | Works | T18 | PENDING |
+| N05.4 | Competition with a prize (demo-labelled until real) | Works | T10 | PENDING |
+
+### N06 · Card games and chess — PENDING
+Deps: S02, W05
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N06.1 | Chess (2 players, synced) | A game completes | T10 | PENDING |
+| N06.2 | Carrom | A game completes | T10 | PENDING |
+| N06.3 | Card games | A game completes | T10 | PENDING |
+| N06.4 | **+** Server-side move validation (anti-cheat) | Illegal moves rejected | T13 | PENDING |
+
+### N07 · Wishing wall and photographs — PENDING
+Deps: W03
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N07.1 | Wishing wall/tree with moderation | Moderated | T13 | PENDING |
+| N07.2 | Photo capture (`canvas.toBlob`), saved locally, no auto-upload | Works | — | PENDING |
+| N07.3 | Group photo at the tree | Works | T18 | PENDING |
+
+### N08 · Hidden discoveries — PENDING
+Deps: W11
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N08.1 | Forest trail with the friendly mountain-dog guide | Dog leads | T10 | PENDING |
+| N08.2 | Hidden poetry, mystery door, hidden artisan | Findable unaided | T10 | PENDING |
+| N08.3 | Viewpoints and the stargazing terrace | Reachable | NAV-02 | PENDING |
+| N08.4 | Optional fireflies (magical, not realistic) | Off by default | — | PENDING |
+
+### N09 · Community piano and collaborative activities — PENDING
+Deps: S02, W09
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| N09.1 | Community piano (playable, synced) | Latency acceptable | T03 | PENDING |
+| N09.2 | Collaborative painting at the art studio | Canvas syncs | T10 | PENDING |
+| N09.3 | Collective travelling story | Works | T10 | PENDING |
+
+### G7 · Activities gate — PENDING
+Testers find ≥ 3 activities unaided in 10 minutes; mock data clearly labelled; user sign-off.
+
+---
+
+# Layer 8: Live Entertainment
+
+### E01 · Professional live music streaming — PENDING
+Deps: S04, A05 · Tools: LiveKit · Known issues: rights and artist fees open (T04/T05) under the zero-spend constraint.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E01.1 | Broadcast track into the positional stage source | Plays | — | PENDING |
+| E01.2 | Bleed limits hold live; no music at the spring | Measured | T01 | PENDING |
+| E01.3 | Now-playing cards (artist, song, region, English context) | Understood by international testers | T07 | PENDING |
+| E01.4 | Backup recording failover | Within 10 s | T06 | PENDING |
+| E01.5 | Rights clearance and artist agreements (business) | Written permissions stored | T04, T05 | PENDING |
+
+### E02 · Host controls and announcements — PENDING
+Deps: S07
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E02.1 | Town-wide announcements for authorised hosts only | Others blocked | T13 | PENDING |
+| E02.2 | Event schedule controls + clock-tower cues | Works | — | PENDING |
+
+### E03 · Community performance tokens — PENDING
+Deps: N02, S04
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E03.1 | Request participation → receive a token → keep exploring | Works | T09 | PENDING |
+| E03.2 | Host draws or selects → notify → guide to the venue | Works | T09 | PENDING |
+| E03.3 | Accept/decline, timeout, no-show handling | Fair | T09 | PENDING |
+| E03.4 | Community stage audio isolated from the main stage | Measured | T01 | PENDING |
+
+### E04 · Song dedications and applause — PENDING
+Deps: E01, S07
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E04.1 | Dedications, moderated before display | Works | T13 | PENDING |
+| E04.2 | Applause gesture + crowd applause sound | Works | — | PENDING |
+
+### E05 · Storytelling and Antakshari — PENDING
+Deps: S04, W07
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E05.1 | Storyteller spot at the bonfire | Works | — | PENDING |
+| E05.2 | Turn-based Antakshari (latency-tolerant) | Works across 2 countries | T03 | PENDING |
+
+### E06 · Group Nati dance — PENDING
+Deps: P05, S02 · Known issues: Nati animation must be made by hand.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E06.1 | Hand-keyed Nati animation | Reviewed | T16 | PENDING |
+| E06.2 | Invite-to-dance + synced group trigger | In sync | — | PENDING |
+| E06.3 | Respects reduced motion (camera) | Behaves correctly | A11Y-03 | PENDING |
+
+### E07 · Closing lantern ritual — PENDING
+Deps: E01, N07, W12
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| E07.1 | Evening arc schedule: arrival → main set → closing | Dry-run follows it | T20 | PENDING |
+| E07.2 | Host invites everyone to the tree; final gentle song; lanterns | Works | T18 | PENDING |
+| E07.3 | Wishes, goodbyes, group photo; visitors can leave earlier | Works | T18 | PENDING |
+
+### G8 · Live gate — PENDING
+Rehearsal with one performer; failover tested; bleed measured; user sign-off.
+
+---
+
+# Layer 9: Marketplace
+*No real checkout before fulfilment is validated (spec §6).*
+
+### M01 · Virtual shop interiors — PENDING
+Deps: W06
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M01.1 | Selected explorable interiors | Walkable | — | PENDING |
+| M01.2 | Craft demonstration animations | Visual check | — | PENDING |
+
+### M02 · Product catalogue — PENDING
+Deps: M01
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M02.1 | Demand and artisan validation (business: interviews, survey) | Recorded | T15 | PENDING |
+| M02.2 | Static catalogue labelled as demo; product panel in shops | Works | T15 | PENDING |
+| M02.3 | Catalogue backend with access control (RLS) | Tested | T13 | PENDING |
+
+### M03 · Artisan onboarding — PENDING
+Deps: S03, M02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M03.1 | Artisan profile + verification | Works | T15 | PENDING |
+| M03.2 | Product listing flow | An artisan lists a product | T15 | PENDING |
+
+### M04 · Personalised poems, portraits and gifts — PENDING
+Deps: M02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M04.1 | Commission flow: portrait, poem, handwritten letter, postcard | Request → deliver | T15 | PENDING |
+| M04.2 | Gift messages and wrapping | Works | — | PENDING |
+| M04.3 | Digital flower gifts and keepsakes (independent of orders) | Works | T18 | PENDING |
+
+### M05 · Shipping eligibility — PENDING
+Deps: M02
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M05.1 | Rules by destination, seller and product | Unit tests pass | T14 | PENDING |
+| M05.2 | Shipping cost and lead time shown | Shown | T14 | PENDING |
+| M05.3 | Customs and food restrictions (bakery: local only) | Enforced | T14 | PENDING |
+| M05.4 | Never promises worldwide shipping | Copy reviewed | T14 | PENDING |
+
+### M06 · Shopping cart — PENDING
+Deps: M05
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M06.1 | Cart with eligibility enforced | Works | T14 | PENDING |
+
+### M07 · Payments and order management — PENDING
+Deps: M06 · Tools: Razorpay/Stripe test mode (per-transaction fees only)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M07.1 | Test-mode checkout, end to end | Works | T14 | PENDING |
+| M07.2 | Orders, fulfilment tracking, support | Works | T15 | PENDING |
+| M07.3 | Refund and returns policy | Written | — | PENDING |
+| M07.4 | **+** Payment security tests (webhook signature verification, no card data stored) | Pass | T13 | PENDING |
+| M07.5 | Live mode only after fulfilment is validated + user approval | Decision recorded | T15 | PENDING |
+
+### M08 · Musician tips and paid dedications — PENDING
+Deps: M07, E04
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| M08.1 | Tip jar | Test mode works | T13 | PENDING |
+| M08.2 | Paid dedications, moderated | Works | T13 | PENDING |
+| M08.3 | Reconciliation report | Matches the payments | — | PENDING |
+
+### G9 · Marketplace gate — PENDING
+Test-mode purchase journey; eligibility checks; payment security tests; user sign-off.
+
+---
+
+# Layer 10: Deployment and Launch
+
+### D01 · Hosting and public access — PENDING
+Deps: F02 · Tools: GitHub Pages / Cloudflare Pages / Netlify (free); free tiers or self-host for servers
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D01.1 | Private static preview deployment | Loads | PERF-04 | PENDING |
+| D01.2 | **+** CI on GitHub Actions free tier (build, lint, unit tests on push) | Green | REG-03 | PENDING |
+| D01.3 | Server hosting for multiplayer and voice | Reachable | T17 | PENDING |
+| D01.4 | Secrets management (env vars, nothing in the client) | Scan clean | T13 | PENDING |
+| D01.5 | Same-origin assets only | Verified | ASSET-07 | PENDING |
+
+### D02 · Security testing — PENDING
+Deps: S07 · Tools: `/security-review`, OWASP ZAP (free), `npm audit`
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D02.1 | Dependency audit | No high/critical issues | T13 | PENDING |
+| D02.2 | Secret scanning of the repo history | Clean | T13 | PENDING |
+| D02.3 | Auth/RLS penetration checks (access other users' data) | Blocked | T13 | PENDING |
+| D02.4 | Attack tests: XSS, websocket flooding, malformed messages, replay, privilege escalation to host | All blocked | T13 | PENDING |
+| D02.5 | OWASP ZAP baseline scan | No high findings | T13 | PENDING |
+| D02.6 | Privacy notice, consent flows, data retention | Reviewed | T13 | PENDING |
+
+### D03 · Mobile compatibility — PENDING
+Deps: D01 · Tools: Playwright, axe-core (validate) · Known issues: 1.3 MB bundle today.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D03.1 | Loading screen + progressive loading + code-splitting | ≤ 15 MB before entry; main JS ≤ 450 KB gzip | PERF-01, PERF-04 | PENDING |
+| D03.2 | **+** WebGL-unsupported and context-lost fallback | Clear message and recovery | — | PENDING |
+| D03.3 | Device and browser matrix (Chrome, Edge, Firefox, Safari, Android) | All rows pass | AUD-08, INP-02, PERF-03 | PENDING |
+| D03.4 | Accessibility pass (axe + manual) | No critical violations | A11Y-01…06, T19 | PENDING |
+| D03.5 | Slow-network test (Fast 4G) | Recorded | PERF-04 | PENDING |
+
+### D04 · Multiplayer load testing — PENDING
+Deps: S02, D01 · Tools: Colyseus load-test tool (free)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D04.1 | Simulated clients up to the target room capacity | Stable | T17 | PENDING |
+| D04.2 | Voice capacity against free-tier limits | Recorded | T17 | PENDING |
+| D04.3 | Reconnect under load | ≤ 10 s | T17 | PENDING |
+
+### D05 · Complete visitor journey testing — PENDING
+Deps: all previous layers
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D05.1 | End to end: invitation → avatar → square → explore → socialise → closing ritual | Passes | ACC-A*, T10 | PENDING |
+| D05.2 | **+** Privacy-friendly session metrics (time stayed, groups formed) for the success signals | No personal data | T18 | PENDING |
+| D05.3 | **+** Error monitoring (free tier, validate) | Errors captured without personal data | T17 | PENDING |
+
+### D06 · Private event rehearsal — PENDING
+Deps: D05
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D06.1 | Rehearsal with 3–4 friends | Issues logged and fixed | T17, T18 | PENDING |
+| D06.2 | Rehearsal with 30–50 people | Stability recorded | T11, T17 | PENDING |
+| D06.3 | Artist dropout drill + host runbook | Failover ≤ 10 s | T06 | PENDING |
+| D06.4 | Feedback survey | Recorded | T18 | PENDING |
+
+### D07 · Public launch — PENDING
+Deps: D06
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| D07.1 | Go/no-go review against actual readiness | User decision recorded | T20 | PENDING |
+| D07.2 | Launch checklist + incident plan | Ready | — | PENDING |
+| D07.3 | Post-event survey and retrospective | Recorded | T18 | PENDING |
+
+### G10 · Launch gate — PENDING
+All gates passed; security tests clean; rehearsal successful; user go decision.
