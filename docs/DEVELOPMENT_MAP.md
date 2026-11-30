@@ -154,6 +154,8 @@ Deps: V01 · Tools: Blender Python (bpy) · Known issues: LOD0 file 1,276 KB and
 | V02.11 | **+** Benchmark 10 / 20 / 40 houses with automatic LOD on the Dell; recommend a measured budget | Report written; no visual reduction without approval | PERF-02, PERF-03, PERF-05 | COMPLETED |
 
 ### V03 · Apply realistic stone, timber and slate textures — PENDING
+**Owner: the second agent**, in its own working copy `.claude/worktrees/v03-materials` (branch `worktree-v03-materials`, started from `2d61881`). This session does not touch V03; its work joins `main` after the user approves it.
+
 Deps: V02, F04 · Tools: Poly Haven, ambientCG (CC0); @gltf-transform/cli, KTX-Software `toktx` (validate) · Known issues: `toktx` install needed.
 
 | # | Subtask | Done when | Tests | Status |
