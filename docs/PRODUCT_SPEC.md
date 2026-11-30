@@ -21,13 +21,13 @@ Audience: Indians abroad, encouraged to bring friends including non-Indians, reg
 - Golden dusk at arrival, blue twilight in the middle, starry winter night at closing. Gentle snowfall, not a blizzard. Keep paths and merchandise visible. Proposed low-cost visual effects and reduced-effects setting for weaker devices.
 
 ## 3. World layout and location inventory
-The following adjacency plan is agreed in principle; precise dimensions, orientation, coordinates and shop counts are proposed and adjustable after walking the prototype. Keep the playable area compact, with looping streets, visible landmarks and few dead ends. Mountains outside the playable area are scenery.
+The following adjacency plan is agreed in principle; precise dimensions, orientation, coordinates and shop counts are proposed and adjustable after walking the prototype. Keep the playable area compact, with looping streets, visible landmarks and few dead ends. Mountains outside the playable area are scenery. Design reference images supplied by the user live in `docs/references/<location-id>/` and guide the look of that area.
 
 ```text
                          MOUNTAINS / FOREST
        Main forest bonfire --- Forest trail --- Stargazing terrace
                  |                                   |
-       Community courtyard                  Hidden spring + small fire
+       Community hall                       Hidden spring + small fire
                  |                                   |
        Art / poetry lane     Harsingar court     International café
                  |                |                  |
@@ -47,7 +47,7 @@ Diagram is schematic, not a surveyed map. The hidden spring is specifically behi
 | entrance | Town entrance | Welcome host, orientation, avatar setup access, map, activity directory, invite/join friends. |
 | square | Central square | Large Himalayan fir Christmas tree, handmade ornaments, wishing wall/tree, photos, public gathering, closing ritual; no central bonfire. |
 | stage | Professional main stage | Wooden open stage beside tree, audience space, folk/indie live music, dedications, applause, tips, group Nati, artist-invited singalong. |
-| community | Community performance courtyard | Separate visitor stage for singing, poetry, guitar, comedy and open mic; host-managed tokens. Community piano/instruments may be placed here or under a canopy near square (proposed). |
+| community | Kashmiri community performance hall | **Agreed 30 Nov 2026:** a community hall in Kashmiri carved-wood style, replacing the open courtyard. Separate, acoustically isolated visitor stage for singing, poetry, guitar, comedy and open mic; host-managed tokens; community piano and instruments inside the hall. Hall-specific sound design (room acoustics, applause, isolation from the main stage). Exact design follows the user's reference images (`docs/references/community/`). |
 | fire_main | Main forest bonfire | Large fire in nearby deodar clearing, incomplete ring of benches/logs, chai counter, storytelling, Antakshari, informal singing, open-chair conversations. |
 | cafe_main | International café | Communal chai table, small tables, window seating, welcoming host, conversations across countries; rear path to spring. |
 | cafes | Smaller cafés | Card games, chess, carrom, quiet conversations, table seating. |
@@ -57,8 +57,8 @@ Diagram is schematic, not a surveyed map. The hidden spring is specifically behi
 | books | Bookshop / reading corner | Books, literary conversation, quiet reading; secret bookshop discovery may be a separate nook. |
 | gifts | Gift shops | Keepsakes, postcards, wrapping, gift messages, surprise gifts. |
 | flowers | Harsingar courtyard | Fallen flowers, collect and make garlands, competition with prize, exchange garlands, photo opportunity. |
-| trail | Forest trail | Friendly hairy Himalayan mountain dog leading visitors, hidden poetry, mystery door, hidden artisan, viewpoints and discoveries. |
-| spring | Hidden freshwater spring | Behind café, mossy rocks, flowing water, footbridge, secluded seating and photography. |
+| trail | Forest trail | Friendly hairy Himalayan mountain dog leading visitors, hidden poetry, mystery door, hidden artisan, viewpoints and discoveries. Fireflies appear gradually as dusk turns to night. |
+| spring | Hidden freshwater spring | Behind café, mossy rocks, flowing water, footbridge, secluded seating and photography. Fireflies gather here as dusk turns to night. |
 | fire_small | Small spring bonfire | Intimate gatherings and quiet conversations, distinct from main bonfire. |
 | stars | Stargazing terrace | Quiet seating, mountain views, night sky. |
 
@@ -66,7 +66,7 @@ Diagram is schematic, not a surveyed map. The hidden spring is specifically behi
 Prefer permanent little shops belonging to the town, not identical stalls. Proposed reusable building types: open-front artisan shop, enclosed carved-wood boutique, covered textile stall and working artisan studio. Most shops should open toward the street; a few special interiors are explorable (proposed). Distinguish with signs, product displays, regional textiles and workspaces. Portrait shop has easel/seat; textile shop hanging shawls; poetry shop desk, ink and paper; toy shop wooden spinning tops and moving displays. Provide space outside each shop for visitors to mingle without blocking paths.
 
 ### Natural environment
-Use Himalayan vegetation: deodar, blue pine, fir, chinar near sheltered courtyards; moss, ferns, pinecones, fallen leaves, snowy rocks, icicles, water ripples and footprints. Hidden flowers and natural discoveries rather than decoration everywhere. Candidate flowers: Bergenia, wild primulas, Buransh and sheltered winter camellias. Harsingar is retained for the garland activity as a deliberate storybook exception; several of these plants do not bloom in snowy December and camellias are a garden choice, not a claim of native Himalayan winter flora. Validate botanical details if strict realism is desired. Mountain dog, sleeping cat, occasional birds; fireflies are an optional magical discovery, not a realistic winter requirement.
+Use Himalayan vegetation: deodar, blue pine, fir, chinar near sheltered courtyards; moss, ferns, pinecones, fallen leaves, snowy rocks, icicles, water ripples and footprints. Hidden flowers and natural discoveries rather than decoration everywhere. Candidate flowers: Bergenia, wild primulas, Buransh and sheltered winter camellias. Harsingar is retained for the garland activity as a deliberate storybook exception; several of these plants do not bloom in snowy December and camellias are a garden choice, not a claim of native Himalayan winter flora. Validate botanical details if strict realism is desired. Mountain dog, sleeping cat, occasional birds; **Fireflies are a confirmed feature (agreed 30 Nov 2026)** around the hidden spring and along the forest trail. They appear gradually as dusk turns into night, adding a quiet magical moment. Like Harsingar, they are a deliberate storybook exception, not a claim of realistic winter fauna.
 
 ## 4. Visitor journey and interaction requirements
 1. Open website; see invitation and enter town. Optional interests: music, singing, poetry, stories, games, shopping, meeting people or exploring. Never force registration for activities.
@@ -89,19 +89,30 @@ Arrival: calm instrumentals, fire crackling. Middle: main folk or indie set, gen
 |---|---|
 | Square/stage | Clear live music, softer along nearby lanes, absent at distant edges. |
 | Main bonfire | Crackling, local storytelling/singing/Antakshari, distant stage music at low volume. |
-| Community stage | Visitor performances, independent host queue; avoid interference with main stage. |
+| Community hall | Indoor hall acoustics (warm wooden-room reverb), visitor performances, applause, independent host queue; isolated from the main stage. Detailed ambience designed with the hall's reference images. |
 | Cafés | Cups, kettle, soft background music, table/group conversations. |
 | Market | Gentle chatter and artisan voices nearby. |
 | Spring/reading/stars | Water, wind, quiet fire; no intrusive stage music. |
 
 Ambient sound: wind through deodars, chimes, kettle, snow footsteps, distant chatter. Clock tower chime proposed to mark key moments. Now-playing cards with artist/song/region and brief English context. Group voice bubbles with distance attenuation within permitted groups; optional open proximity conversation only with consent. Music ducks when group member speaks. Only authorised hosts broadcast announcements town-wide. Separate music/ambient/voice volume sliders and mute all; browser audio unlocked by user gesture. Turn-based singing to manage latency. Use original, licensed or public-domain material with appropriate rights; no unlicensed streaming. Tip jar and dedications subject to moderation and payment integration.
 
+### Song dedications (agreed 30 Nov 2026)
+Visitors choose from a **curated, rights-cleared song catalogue**, never free-text song requests or unlicensed tracks. Under "Dedicate a song", the catalogue is organised into categories. The proposed categories are:
+- Love & affection
+- Friendship
+- Missing someone
+- Home & nostalgia
+- Celebration
+- Peace & healing
+
+The flow: the visitor selects a category, selects a song, and optionally adds a personal message. Messages are moderated before they are shown or read out. Every song in the catalogue needs a recorded rights clearance (T04). Paid dedications, if any, follow the marketplace rules (§6).
+
 ## 6. Marketplace and fulfilment (pending validation)
 Real physical products, not merely virtual props. Social experience remains primary. Categories to test: personalised portraits, poems, handwritten letters, illustrated postcards, gifts, Kutch embroidery, Channapatna toys, Jaipur blue pottery, Madhubani, Dhokra, Kashmir papier-mâché, Pattachitra, Northeast bamboo/cane, miniature paintings, chikankari, textiles and books. Winter bakery is optional and local delivery only unless safe feasible fulfilment established. Books may have domestic or selected international delivery. Do not promise worldwide shipping. Show delivery eligibility based on destination, shipping cost, lead time, seller and product availability; real checkout only after fulfilment and policies validated. Digital flower gifts and virtual keepsakes may exist independently of physical orders. Future virtual try-on of real artisan clothing, premium stall placement and city-specific delivery markets are ideas, not first prototype requirements. Revenue/commission/pricing not decided.
 
 ## 7. Development plan and engineering handoff
 ### Phase A — first walkable prototype (start here)
-Build a local browser app with Himalayan terrain, compact connected streets, Kath-Kuni placeholder buildings, central tree, main stage, market lane, one café, main forest bonfire, hidden spring behind café and small fire. Reserve space for all other locations, including community courtyard. Golden dusk, gentle snowfall, distant mountains, basic human avatar and camera/movement. Use labelled procedural geometry or legally reusable assets until quality models are available. No accounts, real payments, voice servers or production multiplayer required for this phase. The prototype is for internal exploration, not a public event.
+Build a local browser app with Himalayan terrain, compact connected streets, Kath-Kuni placeholder buildings, central tree, main stage, market lane, one café, main forest bonfire, hidden spring behind café and small fire. Reserve space for all other locations, including the community hall. Golden dusk, gentle snowfall, distant mountains, basic human avatar and camera/movement. Use labelled procedural geometry or legally reusable assets until quality models are available. No accounts, real payments, voice servers or production multiplayer required for this phase. The prototype is for internal exploration, not a public event.
 
 ### Phase B — interactive world
 Add avatar selection/outfits, sitting and gestures, activity directory, route guidance, shop interactions, garland collection, wishes, basic photo capability, ambient sound zones and controls. Mock activity status and token queues locally, explicitly labelled as demo data. Refine geometry, sightlines, mobile controls and assets after walking the world.
@@ -144,7 +155,7 @@ Keep world locations data-driven: stable ID, display name, position, orientation
 ## 8. Testing Book — separate validation backlog
 | ID | Test / concern |
 |---|---|
-| T01 | Audio bleed between stage, community courtyard, bonfires and quiet areas. |
+| T01 | Audio bleed between stage, community hall, bonfires and quiet areas. |
 | T02 | Music ducking and independent volume controls. |
 | T03 | Voice latency, turn-taking and Antakshari. |
 | T04 | Copyright, live covers, recordings and performance rights. |
