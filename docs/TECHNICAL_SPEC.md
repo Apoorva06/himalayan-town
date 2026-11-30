@@ -458,6 +458,8 @@ Licence allowlist: `CC0-1.0`, `CC-BY-4.0` (attribution text required), `OFL-1.1`
 
 ### 9.2 Budgets (proposed; validated in TESTING_BOOK T12)
 
+Phones (iPhone and Android browsers) are a target: V02 and V03 assets must respect these budgets with phones in mind. They are first validated on a real phone at V07.
+
 | Budget | Target |
 |---|---|
 | Initial download before "Enter the town" | ≤ 15 MB (compressed) |

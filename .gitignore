@@ -49,3 +49,7 @@ test-results/
 playwright-report/
 tests/artifacts/
 coverage/
+
+# Third-party reference photos (kept local)
+docs/visual-references/**/*.jpg
+docs/references/**/*.pdf

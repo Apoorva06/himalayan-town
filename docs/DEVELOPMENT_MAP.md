@@ -26,6 +26,7 @@ Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md
 - `COMPLETED`: approved, documented and committed.
 
 **Applies everywhere:**
+- **Phones (iPhone and Android, in the browser):** design for them from the start (size budgets, small screens, landscape first with usable portrait). Real-phone testing starts at V07; full testing is D03. Until a real-phone test is recorded, phone support is "not tested yet".
 - Zero spend.
 - Assets must be CC0, CC-BY, OFL, own work or Mixamo terms, each with a manifest entry.
 - Each new library needs a licence/size/need check and approval before it is installed.
@@ -123,7 +124,7 @@ Deps: V01 · Tools: Blender Python (bpy)
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V02.1 | **+** Reference board: Kath-Kuni / Kashmiri reference images (Wikimedia Commons, reference only, not shipped) | User agrees on the target look | VIS-05 | PENDING |
+| V02.1 | **+** Reference board: Kath-Kuni / Kashmiri reference images (Wikimedia Commons, reference only, not shipped) | User agrees on the target look | VIS-05 | COMPLETED |
 | V02.2 | `params.py` dataclasses + `buildings.json` variants with seeds | Variants build | ASSET-06 | PENDING |
 | V02.3 | Stone plinth (0.5–0.9 m) + alternating stone/timber courses | Visual check | VIS-05 | PENDING |
 | V02.4 | Interlocking corner timbers protruding 5–12 cm (the key signature) | Visible at 10 m | VIS-05 | PENDING |
@@ -193,6 +194,7 @@ Deps: V06 · Tools: r3f-perf (validate)
 | V07.4 | Cold-cache load time at 10 Mbps | Recorded (≤ 8 s target) | PERF-04 | PENDING |
 | V07.5 | Kath-Kuni checklist review (ideally including someone who knows Himachal) | Checklist complete | VIS-05 | PENDING |
 | V07.6 | Decision recorded: go / iterate / change approach | In PROGRESS | — | PENDING |
+| V07.7 | **First real-phone test** (user, over the local network): appearance, FPS, joystick, screen fit, 20-minute heat and battery check. Phone model recorded. Done before the V07.6 decision | Results recorded | INP-02, INP-03, PERF-03, PERF-06 | PENDING |
 
 ### G2 · Visual gate — PENDING
 Full regression; the dusk look approved; Dell performance within budget; rollback flag works; user sign-off.
