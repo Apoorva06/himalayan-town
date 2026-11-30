@@ -114,6 +114,7 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | VIS-05 | Architecture review against the Kath-Kuni checklist (TECHNICAL_SPEC §7.2): alternating courses, corner timbers, slate roofs, galleries, selected Kashmiri carving; nothing generic-Western or booth-like | M (ideally someone familiar with Himachal) | Checklist complete |
 | VIS-06 | Window glow, lanterns and fires read as warm at night without blowing out (High tier bloom) | M | Pass |
 | VIS-07 | Reduced-effects and Low tier still look coherent | M | Pass |
+| VEG-01 | Instanced vegetation looks identical to the original: same views with old and new versions, pixel difference | A (screenshots in real Chrome) + e2e baselines | ≤ 0.01% of pixels visibly changed; baselines pass without updating |
 | VIS-08 | Compression or adaptive resolution: side-by-side screenshots (same view, uncompressed vs compressed, full vs adaptive resolution), enlarged details and a pixel-difference measure | A + M | No difference the user notices; user approves before adoption |
 | LOD-01 | Automatic level choice matches `THREE.LOD` and does not flicker near a switching distance (hysteresis) | U | Pass |
 | LOD-02 | Visible change at each switch: share of pixels that change between neighbouring levels at the switching distance | A (screenshots) + M | ≤ 5% and no obvious pop to the user |
@@ -291,6 +292,8 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-01 | VEG-01 | DEV-2 Dell, Chrome 158 (Iris Xe) | `node tools/bench/run.mjs trees` (visual part) + `npx playwright test` | Pass: 0.0000–0.0013% of pixels visibly changed in 4 views (largest single-pixel change at edges); 8/8 baselines pass without updating; 24/24 unit tests including exact matrix match | `docs/benchmarks/trees-results.json` |
+| 2026-12-01 | PERF-02, PERF-03 (trees) | DEV-2 Dell, mains for the first 18 runs, **battery for the last 6** (all slowed 2–3×) | 24 runs, old and instanced trees alternating, two rounds | Draw calls: tour view 935 → 529, walking 230 → 104. Render-call time lower in 12/12 pairs; frame time lower in 10/12 (one outlier, one tie). 60 Hz tour view late frames 14.7% → 1.9% and 11.7% → 3.4%. **PERF-02 still fails** (529 calls > 300) | `docs/benchmarks/house-lod-report.md` |
 | 2026-11-30 | LOD-02 (after fix) | DEV-2 Dell, Chrome | `node tools/bench/run.mjs visual`, glowing-pixel count in each half | 25 m switch: window glow area 1,073 vs 1,089 px (was about 1.8×). 55 m switch: distant windows 2.4× the glowing area by a strict threshold, same average colour; 2.3% of pixels change. Fixed by window bars, frames and pillars as shapes; LOD0 hash unchanged | `docs/benchmarks/images/` (local) |
 | 2026-11-30 | PERF-02, PERF-03 (houses), PERF-05 | DEV-2 Dell, Chrome 158 visible, Iris Xe, mains, Balanced, 33 other Chrome processes | `node tools/bench/run.mjs bench` (28 runs) | 40 houses with LOD alone: 325 / 302 fps uncapped, 60 fps capped, 37–42 draw calls. Town today: 145 / 79 fps, 938 draw calls in the tour view, 29.5% late frames at 60 Hz (fails PERF-02 ≤ 250 calls, not caused by houses). Tour-view repeat varied 47 vs 63 fps. Phone not tested | `docs/benchmarks/house-lod-report.md` |
 | 2026-11-30 | LOD-01 | DEV-2 Dell, Vitest | `npm test` | Pass: 22/22, including frame-by-frame match with `THREE.LOD` | `tests/unit/bench-logic.test.ts` |
@@ -318,3 +321,17 @@ Add newest entries first. One row per test run.
 | 2026-11-30 | REG-03 (partial) | DEV-2 Dell, Node 26.13 | `npm run build` (in-place, not a clean clone) | Pass, exit 0 | session output |
 | 2026-11-30 | REG-01 | DEV-2 Dell, headless Chrome | `chrome --headless=new --screenshot` against `vite preview` | Blocked: overlay OK, 3D canvas blank | `tests/baseline/README.md` |
 | 2026-11-30 | (baseline, not a book test) | DEV-1, Node 26.13 | `npx tsc -b` / `npx oxlint` / `npx vite build` | All exit 0; bundle 1,299 KB (366 KB gzip); >500 KB chunk warning | Console output in session of 30 Nov 2026 |
+
+## 14. Open performance uncertainties
+
+Keep this list current; each item names how it will be resolved.
+
+- **Phones:** nothing has run on a phone yet. Phone budgets are unknown (first test V07.7; full matrix D03).
+- **Other browsers:** Safari and Firefox are untested; all results are from Chrome 158.
+- **Battery power and heat:** during the tree benchmark the laptop switched to battery, which slowed everything 2–3 times. Long sessions (20–30 min) and battery use are untested.
+- **Noise:** the tour view varies by up to a third between identical runs. The user's own Chrome (29–33 processes) was open. Only paired, alternating runs are reliable comparisons.
+- **Camera paths:** "town + N houses" runs see more of the town for bigger villages, so they mix house cost with town cost.
+- **Benchmark page, not the town app:** the houses and LOD switching have not been put into the real town yet (V04). Switching was checked in still images, not while moving.
+- **Missing features:** shadows, bloom, the V03 textures, terrain, more vegetation, avatars, sound and multiplayer will all add cost.
+- **Compression and adaptive resolution:** only file sizes were measured; their visual impact is unverified (VIS-08 before adoption).
+- **Remaining draw calls:** the tour view still makes 529 calls (budget 300), mostly from the placeholder houses and shops (one call per part), ornaments, string-light bulbs, labels and mountains.

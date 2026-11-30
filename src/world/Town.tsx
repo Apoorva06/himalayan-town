@@ -8,6 +8,7 @@ import { Stage } from './landmarks/Stage';
 import { StringLights } from './landmarks/StringLights';
 import { Bonfire } from './landmarks/Bonfire';
 import { Spring } from './landmarks/Spring';
+import type { ReactNode } from 'react';
 import { Forest } from './vegetation/Forest';
 import { Falling } from './weather/Falling';
 import { Label } from './Label';
@@ -15,7 +16,8 @@ import { SHOPS, HOUSES } from './config/town';
 import { LOCATIONS } from './config/locations';
 import { TREE, STAGE, MAIN_FIRE, SMALL_FIRE, SPRING } from './config/landmarks';
 
-export function Town() {
+/** forest: lets the benchmark page compare tree versions; the app always uses the default. */
+export function Town({ forest = <Forest /> }: { forest?: ReactNode }) {
   const shops = SHOPS;
   const houses = HOUSES;
   return (
@@ -34,7 +36,7 @@ export function Town() {
       <Bonfire position={[MAIN_FIRE.x, 0, MAIN_FIRE.z]} scale={MAIN_FIRE.scale} />
       <Spring position={[SPRING.x, 0, SPRING.z]} />
       <Bonfire position={[SMALL_FIRE.x, 0, SMALL_FIRE.z]} scale={SMALL_FIRE.scale} />
-      <Forest />
+      {forest}
       <Mountains />
       <Falling count={3500} color="#ffffff" size={0.14} speed={1.3} area={[-70, 70, -90, 70]} />
       <Falling count={160} color="#fff6e6" size={0.32} speed={0.5} area={[-6, 6, -29, -17]} height={8} />

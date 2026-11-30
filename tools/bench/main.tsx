@@ -6,6 +6,7 @@ import { Sky } from '@react-three/drei';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Town } from '../../src/world/Town';
+import { ClassicForest } from './ClassicForest';
 import { frameStats, houseLayout, median, overviewCamera, pickLevel, walkCamera, type Level, type Pose, type Spot } from './logic';
 
 const q = new URLSearchParams(window.location.search);
@@ -14,10 +15,11 @@ const CONFIG = {
   n: number('n', 10),
   mode: q.get('mode') ?? 'lod', // lod (THREE.LOD) | inst (instanced) | all0 (no switching) | force
   town: q.get('town') === '1',
-  view: q.get('view'), // null = benchmark | overview | compare
+  view: q.get('view'), // null = benchmark | overview | walk | compare
   level: number('level', 0) as Level,
   distance: number('distance', 25),
   tint: q.get('tint') === '1',
+  classicTrees: q.get('trees') === 'classic', // the forest as it was before instancing
   inspect: q.get('inspect') === '1', // extra fill light, only for comparing detail
   thresholds: [number('d1', 25), number('d2', 55)] as [number, number],
   hysteresis: number('h', 0.08),
@@ -204,7 +206,8 @@ function Runner({ levels, loadMs }: { levels: Part[][]; loadMs: number }) {
       if (CONFIG.view === 'compare') {
         const flat = Math.sqrt(CONFIG.distance ** 2 - 16);
         place({ position: [flat * 0.55, 4, flat * Math.sqrt(1 - 0.55 ** 2)], target: [0, 3.8, 0] });
-      } else place(overviewCamera(0, CONFIG.n));
+      } else if (CONFIG.view === 'walk') place(walkCamera(Number(q.get('at') ?? 4), CONFIG.n));
+      else place(overviewCamera(0, CONFIG.n));
       village.update(camera);
       if (t > 3) window.__done = true;
       return;
@@ -274,7 +277,7 @@ function App() {
       <directionalLight position={[-60, 25, -30]} intensity={1.3} color="#ffb066" />
       <ambientLight intensity={0.15} />
       {CONFIG.inspect && <directionalLight position={[40, 35, 60]} intensity={2.2} color="#fff1dc" />}
-      {CONFIG.town ? <Town /> : (
+      {CONFIG.town ? <Town forest={CONFIG.classicTrees ? <ClassicForest /> : undefined} /> : (
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[500, 500]} />
           <meshStandardMaterial color="#e9e7f0" />

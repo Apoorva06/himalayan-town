@@ -147,6 +147,61 @@ try {
     fs.writeFileSync(`${OUT}/images/levels-tinted-40.png`, Buffer.from(shots.tint, 'base64'))
     fs.writeFileSync(`${OUT}/images/switch-differences.json`, JSON.stringify(differences, null, 1))
     console.log('share of pixels that visibly change at each switch', JSON.stringify(differences))
+  } else if (task === 'trees') {
+    // 1. same view with the old and the instanced forest: how many pixels differ?
+    const shot = async (query, size) => {
+      const { browser, page, errors } = await open(query, { uncapped: false, ...size })
+      const png = (await page.screenshot()).toString('base64')
+      await browser.close()
+      if (errors.length) throw new Error(errors.join('; '))
+      return png
+    }
+    const views = [['tour view', 'n=0&town=1&view=overview&test=1', {}], ['eye level, lane', 'n=0&town=1&view=walk&at=4&test=1', {}],
+      ['eye level, forest edge', 'n=0&town=1&view=walk&at=11&test=1', {}], ['tour view 1080p', 'n=0&town=1&view=overview&test=1', { width: 1920, height: 1080 }]]
+    const composer = await chromium.launch()
+    const sheet = await composer.newPage()
+    const visual = {}
+    for (const [name, query, size] of views) {
+      const before = await shot(`${query}&trees=classic`, size)
+      const after = await shot(query, size)
+      visual[name] = await sheet.evaluate(async ([a, b]) => {
+        const load = async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height).data }
+        const [p, q] = [await load(a), await load(b)]
+        let any = 0, visible = 0, max = 0
+        for (let i = 0; i < p.length; i += 4) {
+          const d = Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2])
+          if (d > 0) any++
+          if (d > 30) visible++
+          max = Math.max(max, d)
+        }
+        const n = p.length / 4
+        return { pixelsChangedAtAll: any / n, pixelsChangedVisibly: visible / n, largestChange: max }
+      }, [before, after])
+      if (name === 'tour view') {
+        fs.writeFileSync(`${OUT}/images/trees-before.png`, Buffer.from(before, 'base64'))
+        fs.writeFileSync(`${OUT}/images/trees-after.png`, Buffer.from(after, 'base64'))
+      }
+      console.log('visual', name, JSON.stringify(visual[name]))
+    }
+    await composer.close()
+
+    // 2. speed: old and instanced trees alternate, twice, so drift and noise hit both equally
+    const configs = [['town today', 'n=0&mode=lod&town=1', {}], ['town + 40 houses', 'n=40&mode=lod&town=1', {}],
+      ['60Hz town today', 'n=0&mode=lod&town=1', { uncapped: false }], ['60Hz town + 40 houses', 'n=40&mode=lod&town=1', { uncapped: false }],
+      ['1080p town today', 'n=0&mode=lod&town=1', { width: 1920, height: 1080 }], ['1080p town + 40 houses', 'n=40&mode=lod&town=1', { width: 1920, height: 1080 }]]
+    const report = { environment: environment(), visual, runs: [] }
+    for (const round of [1, 2]) {
+      for (const [label, query, options] of configs) {
+        for (const [variant, extra] of [['old trees', '&trees=classic'], ['instanced trees', '']]) {
+          const run = await measure(`${label} | ${variant} | round ${round}`, query + extra, options)
+          report.runs.push({ ...run, config: label, variant, round })
+          fs.writeFileSync(`${OUT}/trees-results.json`, JSON.stringify(report, null, 1))
+        }
+      }
+    }
+    report.environmentAtEnd = environment()
+    fs.writeFileSync(`${OUT}/trees-results.json`, JSON.stringify(report, null, 1))
+    console.log('TREES COMPLETE', report.runs.length, 'runs')
   } else throw new Error(`unknown task ${task}`)
 } finally {
   server.httpServer.close()

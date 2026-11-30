@@ -33,6 +33,23 @@ Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md
 - Agreed creative decisions are never reversed.
 - Performance device: Dell Inspiron 15 3511 (i5-1135G7, Iris Xe, 16 GB).
 
+## Performance evidence (Dell laptop) and open uncertainties
+
+Full reports: `docs/benchmarks/house-lod-report.md` and the tree section in it. Budgets in TECHNICAL_SPEC §9.2 are provisionally approved (30 Nov 2026), pending mobile testing.
+
+- **Houses:** 40 detailed houses with automatic LOD alone run at a steady 60 fps (37–42 draw calls); houses are not the bottleneck.
+- **Trees (W11.1, pulled forward on 30 Nov 2026):** instancing the 170 deodars cut the town's draw calls from 935 to 529 in the tour view and 230 to 104 while walking, with a visually identical picture (≤ 0.0013% of pixels changed). At 60 Hz the tour view's late frames fell from 12–15% to 2–3%.
+- **Still open:**
+- **Phones:** nothing has run on a phone yet. Phone budgets are unknown (first test V07.7; full matrix D03).
+- **Other browsers:** Safari and Firefox are untested; all results are from Chrome 158.
+- **Battery power and heat:** during the tree benchmark the laptop switched to battery, which slowed everything 2–3 times. Long sessions (20–30 min) and battery use are untested.
+- **Noise:** the tour view varies by up to a third between identical runs. The user's own Chrome (29–33 processes) was open. Only paired, alternating runs are reliable comparisons.
+- **Camera paths:** "town + N houses" runs see more of the town for bigger villages, so they mix house cost with town cost.
+- **Benchmark page, not the town app:** the houses and LOD switching have not been put into the real town yet (V04). Switching was checked in still images, not while moving.
+- **Missing features:** shadows, bloom, the V03 textures, terrain, more vegetation, avatars, sound and multiplayer will all add cost.
+- **Compression and adaptive resolution:** only file sizes were measured; their visual impact is unverified (VIS-08 before adoption).
+- **Remaining draw calls:** the tour view still makes 529 calls (budget 300), mostly from the placeholder houses and shops (one call per part), ornaments, string-light bulbs, labels and mountains.
+
 ## Development order
 
 1. **L1 Foundation** F01→F04 → **G1**
@@ -316,11 +333,11 @@ Deps: W02
 | W10.3 | Hidden bookshop / reading nook, discoverable but not signposted | Tester finds it unaided | T10 | PENDING |
 
 ### W11 · Trees, flowers, animals and decorative props — PENDING
-Deps: W01 · Tools: drei Instances/Detailed; Quaternius/Kenney CC0 or Blender · Known issues: ~680 tree draw calls today (counted from the code, not measured). More forest trail means this milestone matters more.
+Deps: W01 · Tools: drei Instances/Detailed; Quaternius/Kenney CC0 or Blender · Known issues: deodars are instanced (4 draw calls instead of about 680, measured as 935 → 529 calls in the tour view); the forest is culled as one whole, so off-screen trees are still drawn (about 30k extra triangles, negligible). More forest trail means this milestone matters more.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W11.1 | Instanced deodar, blue pine and fir | All trees in < 10 draw calls | PERF-02 | PENDING |
+| W11.1 | Instanced deodar (done early, 30 Nov 2026); blue pine and fir when they are added | All trees in < 10 draw calls; picture unchanged | PERF-02, VEG-01 | COMPLETED (deodar; approved 1 Dec 2026) |
 | W11.2 | Tree LOD: model near, billboard far | Tier distances respected | PERF-02 | PENDING |
 | W11.3 | Rocks, ferns, moss, pinecones, fallen leaves, icicles (instanced) | Within budget | PERF-02 | PENDING |
 | W11.4 | Hidden flowers: Bergenia, primula, Buransh, camellia (sparse) | Not everywhere | VIS-05 | PENDING |

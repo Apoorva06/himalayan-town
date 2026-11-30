@@ -118,3 +118,28 @@ The size test files pass the official validator but **haven't been checked visua
 - **Camera paths:** the circling view is wider for a bigger village, so it sees more of the town. "Town + N houses" therefore mixes the cost of the houses with the cost of the extra town in view. The houses-alone runs are the clean comparison.
 - **Uncapped runs:** frames can queue up ahead of the graphics chip, so their worst-1% numbers aren't meaningful. Use the 60 Hz runs for smoothness.
 - **Graphics-process memory counter:** it includes Chrome's own baseline and varied run to run. The scene-data estimate above covers our assets.
+
+---
+
+## Tree instancing (1 Dec 2026)
+
+The 170 deodars were drawn as about 680 separate parts. They now use instancing: one draw call per part type, so 4 in total, with the same shapes, colours, positions and sizes. A unit test confirms every part's position matches the old nested version exactly. The old version is kept on the benchmark page only (`?trees=classic`) for comparisons.
+
+**Looks:** in real Chrome, 0.0000–0.0013% of pixels changed visibly across four views (a few edge pixels). The 8 saved town screenshots pass without updating.
+
+**Speed:** old and instanced trees alternated, in two rounds. Raw data is in `trees-results.json`.
+
+| On mains power (round 1) | Old trees | Instanced trees |
+|---|---|---|
+| Draw calls, walking / tour view | 230 / 935 | 104 / 529 |
+| 60 Hz, town today: tour view late frames | 14.7% | **1.9%** |
+| 60 Hz, town + 40 houses: tour view | 36 fps, 99% late | **56 fps, 6% late** |
+| Uncapped, town + 40 houses: walk / tour | 66 / 38 fps | 94 / 57 fps |
+| Full-screen 1080p, town + 40 houses: walk / tour | 63 / 35 fps | 78 / 49 fps |
+| Scene geometry memory / JavaScript memory | 2.9 MB / about 60 MB | 1.1 MB / about 35 MB |
+
+- **Round 2:** the first three pairs confirm the gains: the tour view's frame time fell 18–21%. The laptop then switched to battery, and the last six runs slowed 2–3 times for both versions. Those still compare old against new fairly, with instanced 13–19% faster in 1080p, but their absolute numbers aren't valid.
+- **Outlier:** one pair went the other way, with instanced trees slower in the round 1 "town today" tour view. Its round 2 repeat was 18% faster.
+
+**What is left:** 529 draw calls in the tour view, against the 300 budget. They come mostly from the placeholder houses and shops (one call per part), the Christmas-tree ornaments, string-light bulbs, labels and mountains. They weren't changed: this task covered trees only.
+

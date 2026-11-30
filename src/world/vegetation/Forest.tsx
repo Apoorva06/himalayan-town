@@ -1,29 +1,32 @@
-import { C } from '../config/palette';
+import { useEffect, useMemo } from 'react';
+import * as THREE from 'three';
 import { TREES } from '../config/trees';
+import { DEODAR_PARTS, treePartMatrix } from './treeParts';
 
-export function Deodar({ x, z, s = 1 }: { x: number; z: number; s?: number }) {
-  return (
-    <group position={[x, 0, z]} scale={s}>
-      <mesh position={[0, 1, 0]}>
-        <cylinderGeometry args={[0.2, 0.32, 2]} />
-        <meshStandardMaterial color="#3a2416" />
-      </mesh>
-      <mesh position={[0, 3, 0]}>
-        <coneGeometry args={[2, 3.2, 8]} />
-        <meshStandardMaterial color={C.pine} />
-      </mesh>
-      <mesh position={[0, 4.8, 0]}>
-        <coneGeometry args={[1.5, 2.8, 8]} />
-        <meshStandardMaterial color="#244432" />
-      </mesh>
-      <mesh position={[0, 6.4, 0]}>
-        <coneGeometry args={[0.9, 2.2, 8]} />
-        <meshStandardMaterial color="#e9eef2" />
-      </mesh>
-    </group>
-  );
-}
-
+/**
+ * All deodars with instancing: one draw call per tree part (4 in total) instead of one per part
+ * per tree (about 680). Same geometry, colours, positions and sizes as before.
+ */
 export function Forest() {
-  return <>{TREES.map((t, i) => <Deodar key={i} {...t} />)}</>;
+  const meshes = useMemo(() => {
+    const matrix = new THREE.Matrix4();
+    return DEODAR_PARTS.map((part) => {
+      const mesh = new THREE.InstancedMesh(part.geometry(), new THREE.MeshStandardMaterial({ color: part.color }), TREES.length);
+      mesh.name = `deodar-${part.name}`;
+      TREES.forEach((tree, i) => mesh.setMatrixAt(i, treePartMatrix(tree, part.y, matrix)));
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere(); // whole-forest culling bounds, from every instance
+      return mesh;
+    });
+  }, []);
+
+  useEffect(() => () => {
+    for (const mesh of meshes) {
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+      mesh.dispose();
+    }
+  }, [meshes]);
+
+  return <>{meshes.map((mesh) => <primitive key={mesh.name} object={mesh} />)}</>;
 }
