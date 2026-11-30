@@ -60,20 +60,20 @@ Deps: — · Tools: git, npm · Known issues: build checked in place (the clean-
 | F01.3 | Baseline build, lint and typecheck recorded (bundle 1,299 KB / 366 KB gzip) | All exit 0 | REG-03 (partial) | COMPLETED |
 | F01.4 | Baseline commit; clean tree | `git status` empty | — | COMPLETED |
 
-### F02 · Modular code structure — IN_PROGRESS
-Deps: F01 · Tools: vitest, @playwright/test (validate) · Known issues: headless Chrome gave a blank canvas on 30 Nov.
+### F02 · Modular code structure — COMPLETED
+Deps: F01 · Tools: vitest, @playwright/test (validate) · Known issues: resolved; Playwright renders the scene. Lesson: `src/index.css` is required (full-height, zero-margin layout); removing it shifted the canvas and the regression test caught it. Vitest needs `scripts/vitest.mjs` on Windows (lowercase drive-letter bug). Approved by the user on 30 Nov 2026.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| F02.1 | Validate Vitest + Playwright (licence, size, need); install after approval | Report approved; installed as dev dependencies | — | PENDING |
-| F02.2 | Sample unit test + e2e smoke test with a **non-blank canvas** check (pixel variance) | `npm test` and `npm run test:e2e` green | REG-01 | PENDING |
-| F02.3 | Test-only URL flag (`?test=1`): freezes snow, flames and auto-rotate; fixed camera poses | Deterministic frames; no effect without the flag | REG-01 | PENDING |
-| F02.4 | Baseline screenshots at 7 poses (tour, entrance, square→tree, square→stage, lane, café, spring, bonfire) | PNGs committed and reviewed | REG-01 | PENDING |
-| F02.5 | Split `App.tsx` into the TECHNICAL_SPEC §4.1 modules with no behaviour change | Build and lint pass | REG-03 | PENDING |
-| F02.6 | Regression check after the split | Diff ≤ 1% per pose; manual walk, tour and joystick unchanged | REG-02, REG-04, REG-05 | PENDING |
-| F02.7 | Remove template leftovers; set the page title; write a real README (setup, run, limitations) | DOC-01 checklist met | DOC-01 | PENDING |
-| F02.8 | **+** Clean-clone check: `git clone` into a temp folder → `npm ci && npm run build` | Exit 0 | REG-03 | PENDING |
-| F02.9 | **+** npm scripts `test`, `test:e2e`, `check` (build + lint + test) | `npm run check` green | — | PENDING |
+| F02.1 | Validate Vitest + Playwright (licence, size, need); install after approval | Report approved; installed as dev dependencies | — | COMPLETED |
+| F02.2 | Sample unit test + e2e smoke test with a **non-blank canvas** check (pixel variance) | `npm test` and `npm run test:e2e` green | REG-01 | COMPLETED |
+| F02.3 | Test-only URL flag (`?test=1`): freezes snow, flames and auto-rotate; fixed camera poses | Deterministic frames; no effect without the flag | REG-01 | COMPLETED |
+| F02.4 | Baseline screenshots at 7 poses (tour, entrance, square→tree, square→stage, lane, café, spring, bonfire) | PNGs committed and reviewed | REG-01 | COMPLETED |
+| F02.5 | Split `App.tsx` into the TECHNICAL_SPEC §4.1 modules with no behaviour change | Build and lint pass | REG-03 | COMPLETED |
+| F02.6 | Regression check after the split | Diff ≤ 1% per pose; manual walk, tour and joystick unchanged | REG-02, REG-04, REG-05 | COMPLETED |
+| F02.7 | Remove template leftovers; set the page title; write a real README (setup, run, limitations) | DOC-01 checklist met | DOC-01 | COMPLETED |
+| F02.8 | **+** Clean-clone check: `git clone` into a temp folder → `npm ci && npm run build` | Exit 0 | REG-03 | COMPLETED |
+| F02.9 | **+** npm scripts `test`, `test:e2e`, `check` (build + lint + test) | `npm run check` green | — | COMPLETED |
 
 ### F03 · Central world configuration — PENDING
 Deps: F02 · Tools: zustand (validate) · Known issues: today's `SHOPS`/`HOUSES`/`PLACES` arrays don't follow the spec's schema.
@@ -82,7 +82,7 @@ Deps: F02 · Tools: zustand (validate) · Known issues: today's `SHOPS`/`HOUSES`
 |---|---|---|---|---|
 | F03.1 | Types: `Location`, `RouteNode`/`RouteEdge`, `SoundZone`, `Activity`, `AssetEntry` | Typecheck passes | — | PENDING |
 | F03.2 | `locations.ts` with all 17 spec IDs (reserved included) | All present, no duplicates | LOC-01 | PENDING |
-| F03.3 | Layout-rule tests: no bonfire in the square; stage beside the tree; community courtyard separate (≥ 30 m); spring behind the café | Unit tests pass | LOC-03 | PENDING |
+| F03.3 | Layout-rule tests: no bonfire in the square; stage beside the tree; community hall separate (≥ 30 m); spring behind the café | Unit tests pass | LOC-03 | PENDING |
 | F03.4 | Colliders, spawn point and building placement derived from config | Screenshots unchanged | REG-02 | PENDING |
 | F03.5 | Labels and the "You are at" readout driven by the registry; reserved places say "(coming)" | Visual check | LOC-02 | PENDING |
 | F03.6 | Settings store + settings panel shell (quality tier, reduced motion, volume placeholders), persisted | Survives reload; keyboard accessible | A11Y-01, A11Y-03 | PENDING |
@@ -291,14 +291,15 @@ Deps: W05 · Tools: CC0 water normal map
 | W08.3 | Small bonfire, distinct from the main one | Visual check | — | PENDING |
 | W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |
 
-### W09 · Community performance courtyard — PENDING
-Deps: W02
+### W09 · Kashmiri community performance hall — PENDING
+Deps: W02, V06 (Kashmiri carved kit pieces) · Known issues: waiting for the user's reference images (`docs/references/community/`); the design will be updated from them.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W09.1 | Courtyard plateau with a small visitor stage and seating | Visual check | NAV-04 | PENDING |
-| W09.2 | Canopy and community-piano placeholder | Visual check | — | PENDING |
-| W09.3 | ≥ 30 m from the main stage; own sound zone | Rule test passes | LOC-03, AUD-02 | PENDING |
+| W09.1 | Design brief from the user's reference images (form, carving, colours, layout) | Brief approved by the user | VIS-05 | PENDING |
+| W09.2 | Hall building via the Blender generator: Kashmiri carved wood, khatamband ceiling, pinjrakari windows, step-free entrance | Budgets met; matches the brief | VIS-05, ASSET-05 | PENDING |
+| W09.3 | Interior: small visitor stage, audience seating with `SEAT_*` anchors, community piano and instruments | Walkable; seats work | COL-04, AV-03 | PENDING |
+| W09.4 | ≥ 30 m from the main stage; its own sound zone and audio anchors | Rule test passes | LOC-03, AUD-02 | PENDING |
 
 ### W10 · Harsingar courtyard and hidden bookshop — PENDING
 Deps: W02
@@ -336,6 +337,7 @@ Deps: V05 · Known issues: CPU snow and a CDN font today.
 | W12.7 | Self-hosted fonts (Kalam, Noto Sans and Noto Sans Devanagari) | No third-party requests | ASSET-07 | PENDING |
 | W12.8 | Reduced-effects and reduced-motion settings (respects the OS setting) | Behaves correctly | A11Y-03 | PENDING |
 | W12.9 | **+** Chimney smoke sprites | Within budget | PERF-02 | PENDING |
+| W12.10 | **Fireflies (confirmed)** around the hidden spring and along the forest trail; they fade in gradually from dusk to night (GPU particles, counts per tier; off under reduced effects) | Absent at golden dusk, gradual fade-in, full at night; only in those areas | FX-01, PERF-08 | PENDING |
 
 ### G3 · Town gate — PENDING
 Full regression; scripted walk visits every location; all NAV/LOC/VIS tests pass; FPS on the Dell; user walkthrough.
@@ -487,6 +489,7 @@ Deps: A02, W09
 | A05.3 | Stage-music bleed limits; quiet zones at 0 | Numbers pass | AUD-01, T01 | PENDING |
 | A05.4 | Community stage and main stage isolated from each other | ≤ −24 dB | AUD-02 | PENDING |
 | A05.5 | Zone crossfades (1.5 s) with no clicks or jumps | Behaves correctly | AUD-06 | PENDING |
+| A05.6 | **Community hall soundscape:** room tone, warm wooden-room reverb (ConvolverNode with our own generated impulse response), applause, muffled sound outside the doors; final ambience tuned to the reference images | Isolation ≤ −24 dB from the main stage; listening review | AUD-02, AUD-06, HALL-01 | PENDING |
 
 ### A06 · Volume controls and audio transitions — PENDING
 Deps: A05
@@ -669,7 +672,7 @@ Deps: W11
 | N08.1 | Forest trail with the friendly mountain-dog guide | Dog leads | T10 | PENDING |
 | N08.2 | Hidden poetry, mystery door, hidden artisan | Findable unaided | T10 | PENDING |
 | N08.3 | Viewpoints and the stargazing terrace | Reachable | NAV-02 | PENDING |
-| N08.4 | Optional fireflies (magical, not realistic) | Off by default | — | PENDING |
+| N08.4 | Firefly moments along the trail and at the spring (visuals built in W12.10) | Testers notice them at night | FX-01, T10 | PENDING |
 
 ### N09 · Community piano and collaborative activities — PENDING
 Deps: S02, W09
@@ -721,8 +724,10 @@ Deps: E01, S07
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| E04.1 | Dedications, moderated before display | Works | T13 | PENDING |
-| E04.2 | Applause gesture + crowd applause sound | Works | — | PENDING |
+| E04.1 | **Curated, rights-cleared dedication catalogue** in categories: Love & affection, Friendship, Missing someone, Home & nostalgia, Celebration, Peace & healing | Every song has a rights record | DED-01, T04 | PENDING |
+| E04.2 | "Dedicate a song" flow: choose a category → choose a song → optional personal message | Works on desktop and touch | DED-02, A11Y-01 | PENDING |
+| E04.3 | Message moderation (length limit, filter, host approval) before display or read-out | Unsafe messages never shown | DED-03, T13 | PENDING |
+| E04.4 | Applause gesture + crowd applause sound | Works | — | PENDING |
 
 ### E05 · Storytelling and Antakshari — PENDING
 Deps: S04, W07

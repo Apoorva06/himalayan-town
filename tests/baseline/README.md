@@ -1,9 +1,9 @@
-# Baseline screenshots (REG-01)
+# Baseline screenshots (REG-01 / REG-02)
 
-Automated headless capture was tried on 2026-11-30 (Chrome `--headless=new --screenshot`, with both SwiftShader and the hardware GPU). The HTML overlay rendered, but **the 3D canvas came out blank**, so no images were committed. Playwright (step A2) will automate this with real waits.
+These are the approved reference views of the town, captured by Playwright (`tests/e2e/baseline.spec.ts`) using `?test=1`, which freezes snow, flames and auto-rotation. Viewport 1366×768; Chromium with the SwiftShader software renderer, which is deterministic.
 
-Manual capture for now: run `npm run build && npm run preview`, open http://localhost:4173 in Chrome on the Dell laptop at 1366×768 and save these as PNGs here:
+The views are `tour`, `entrance`, `square-tree`, `square-stage`, `lane`, `cafe`, `spring` and `bonfire`. `npm run test:e2e` fails if any view differs by more than 1% of pixels.
 
-1. `tour.png`: the initial tour view, after waiting 5 s.
-2. `walk-entrance.png`: click "Enter the town" and wait 2 s.
-3. `walk-square.png`: hold W until "You are at: Central square" appears.
+Re-capture only after an approved visual change: `npx playwright test --update-snapshots`.
+
+History: on 30 Nov 2026, a single-shot headless Chrome capture gave a blank canvas. Playwright with real waits works.

@@ -80,11 +80,11 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 |---|---|---|---|
 | LOC-01 | Every spec §3 location ID exists in `locations.ts` with a name, position, bounds, sound zone, phase and status | U | All 17 IDs present; no duplicates |
 | LOC-02 | Reserved locations show a "(coming)" label and appear in the dev map | M | Visually confirmed |
-| LOC-03 | Layout rules: the tree is inside the square; **no bonfire inside the square**; the stage is beside the tree; the community courtyard ≠ the stage location and ≥ 30 m away; **the spring lies behind the café** (on the opposite side of the café's front facing direction, within 25 m) | U | All assertions pass |
+| LOC-03 | Layout rules: the tree is inside the square; **no bonfire inside the square**; the stage is beside the tree; the community hall ≠ the stage location and ≥ 30 m away; **the spring lies behind the café** (on the opposite side of the café's front facing direction, within 25 m) | U | All assertions pass |
 | NAV-01 | Route graph is valid: edges reference existing nodes; no isolated nodes | U | Pass |
 | NAV-02 | Every non-reserved location is reachable from `entrance` by `main` + `secondary` edges | U | Pass |
 | NAV-03 | Gradient on every `main` edge ≤ 8.3% (1:12), sampled every 0.5 m along `heightAt` | U | Max gradient reported; ≤ 8.3% |
-| NAV-04 | Gathering plateaus (square, café terrace, bonfire clearing, community courtyard) have slope ≤ 2% within their radius | U | Pass |
+| NAV-04 | Gathering plateaus (square, café terrace, bonfire clearing, community hall) have slope ≤ 2% within their radius | U | Pass |
 | NAV-05 | Square edge → main bonfire route length gives a 10–15 s walk at 4.5 m/s (45–68 m) | U + M | Computed length in range; manual stopwatch walk agrees within ±2 s |
 | NAV-06 | The spring is reachable via the rear café path; no route reaches it through the main square directly | U | Pass |
 | NAV-07 | A* returns the shortest path; the guidance overlay follows it and updates as the player deviates | U + M | Pass |
@@ -114,6 +114,11 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | VIS-05 | Architecture review against the Kath-Kuni checklist (TECHNICAL_SPEC §7.2): alternating courses, corner timbers, slate roofs, galleries, selected Kashmiri carving; nothing generic-Western or booth-like | M (ideally someone familiar with Himachal) | Checklist complete |
 | VIS-06 | Window glow, lanterns and fires read as warm at night without blowing out (High tier bloom) | M | Pass |
 | VIS-07 | Reduced-effects and Low tier still look coherent | M | Pass |
+| FX-01 | Fireflies: none at golden dusk; gradual fade-in through twilight; full at night; only around the hidden spring and forest trail; off under reduced effects | E (time-of-day slider screenshots) + M | All conditions met; ≤ 0.5 ms per frame on the Dell |
+| HALL-01 | Community hall acoustics: reverb sounds warm and natural; speech and singing stay clear; outside the doors it is muffled; no main-stage bleed inside (≤ −24 dB) | L (3 listeners) + U (mixer) | Listeners rate "natural" ≥ 4/5; limits met |
+| DED-01 | Dedication catalogue: every song has a rights record; all 6 categories present; no song without clearance can be selected | U + B | 100% of songs cleared |
+| DED-02 | Dedicate flow: category → song → optional message works by keyboard and touch | E | Pass |
+| DED-03 | Dedication messages: length limit, filter and host approval; script/HTML injection escaped | U + E | No unsafe message displayed |
 
 ## 7. Audio (T01, T02, café soundscape and adrak kutna)
 
@@ -121,7 +126,7 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 
 | ID | Test | Method | Pass criteria |
 |---|---|---|---|
-| AUD-01 / **T01** | Audio bleed: the pure mixer gives stage music gain at listener positions: square 1.0× (reference), main bonfire ≤ −18 dB, community courtyard ≤ −24 dB, café ≤ −14 dB, **spring/reading/stars ≤ −60 dB (inaudible)** | U | All positions within limits |
+| AUD-01 / **T01** | Audio bleed: the pure mixer gives stage music gain at listener positions: square 1.0× (reference), main bonfire ≤ −18 dB, community hall ≤ −24 dB, café ≤ −14 dB, **spring/reading/stars ≤ −60 dB (inaudible)** | U | All positions within limits |
 | AUD-02 / **T01** | The community stage source does not reach the main stage audience above −24 dB, and the reverse also holds | U | Pass |
 | AUD-03 / **T02** | Music, Ambient (and later Voice) sliders are independent; Mute all silences everything; settings persist after reload | E + M | Pass |
 | AUD-04 / **T02** | Ducking (Phase C): music and ambient dip ~6 dB within 150 ms of voice activity and recover within 1 s after | U (envelope logic) + R | N/A-phase until voice |
@@ -251,7 +256,7 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 
 | ID | Concern | Phase | Method | Detailed tests | Status |
 |---|---|---|---|---|---|
-| T01 | Audio bleed between stage, community courtyard, bonfires, quiet areas | A (mixer) / C (live) | U, M, R | AUD-01, AUD-02 | Pending |
+| T01 | Audio bleed between stage, community hall, bonfires, quiet areas | A (mixer) / C (live) | U, M, R | AUD-01, AUD-02 | Pending |
 | T02 | Music ducking and independent volume controls | A (sliders) / C (ducking) | E, U, R | AUD-03, AUD-04 | Pending |
 | T03 | Voice latency, turn-taking and Antakshari | C | D, R: measure mouth-to-ear latency (target < 300 ms, to validate); scripted Antakshari with 4 friends across 2 countries | — | N/A-phase |
 | T04 | Copyright, live covers, recordings, performance rights | C | B: confirm licensing with performers/rights bodies before any public stream; written permissions stored | — | N/A-phase |
@@ -278,6 +283,11 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-11-30 | REG-03 | DEV-2 Dell, clean copy of the working tree in a temp dir | `npm ci && npm run build && npm test` | Pass | session output |
+| 2026-11-30 | REG-02 | DEV-2 Dell, Playwright Chromium (SwiftShader) | `npm run test:e2e` after the `App.tsx` split | First run: Fail, 6–10% of pixels shifted because `index.css` had been removed. Fixed by restoring it. Re-run: **Pass, 8/8 views within 1%** | `tests/baseline/*.png` |
+| 2026-11-30 | REG-01 | DEV-2 Dell, Playwright Chromium (SwiftShader) | `npx playwright test --update-snapshots` + verification run | Pass: 8 views captured, non-blank (variance > 15), reproducible | `tests/baseline/` |
+| 2026-11-30 | (unit) | DEV-2 Dell, Vitest 5.1.2 | `npm test` | Pass: 6/6 (seeded random, collision) | `tests/unit/collision.test.ts` |
+| 2026-11-30 | REG-04, REG-05 | DEV-2 Dell, `npm run dev` | Manual tour and walk, checked by the user | Accepted: the user approved F02 after being asked to run this check (no itemised results; phone touch not covered, see INP-02) | user approval in session |
 | 2026-11-30 | REG-03 (partial) | DEV-2 Dell, Node 26.13 | `npm run build` (in-place, not a clean clone) | Pass, exit 0 | session output |
 | 2026-11-30 | REG-01 | DEV-2 Dell, headless Chrome | `chrome --headless=new --screenshot` against `vite preview` | Blocked: overlay OK, 3D canvas blank | `tests/baseline/README.md` |
 | 2026-11-30 | (baseline, not a book test) | DEV-1, Node 26.13 | `npx tsc -b` / `npx oxlint` / `npx vite build` | All exit 0; bundle 1,299 KB (366 KB gzip); >500 KB chunk warning | Console output in session of 30 Nov 2026 |

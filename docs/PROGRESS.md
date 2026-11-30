@@ -1,6 +1,6 @@
 # Progress — Himalayan Virtual Town
 
-Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 IN_PROGRESS
+Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • Next: F03 (awaiting permission)
 
 Status legend:
 - ✅ Done (with evidence)
@@ -17,6 +17,7 @@ Status legend:
 | 2026-11-29 | Prototype created (Vite React-TS template + single-file `src/App.tsx` town) | Yes | Not recorded |
 | 2026-11-30 | Read the product spec; inspected the prototype; wrote `CLAUDE.md`, `docs/TECHNICAL_SPEC.md`, `docs/TESTING_BOOK.md`, `docs/PROGRESS.md` | **No** (documents only) | `tsc -b` ✅, `oxlint` ✅ (exit 0), `vite build` ✅ (1,299 KB JS / 366 KB gzip, chunk-size warning) |
 | 2026-11-30 | Rename spec → `PRODUCT_SPEC.md`; roadmap reordered (Blender experiment first); Dell laptop set as test device; CLAUDE.md shortened; 4 manual skills added; `.gitignore` extended; `git init` + baseline commit (A0) | **No** app code | `npm run build` ✅ (1,299 KB / 366 KB gzip). Headless screenshots ❌ (canvas blank, see `tests/baseline/README.md`) |
+| 2026-11-30 | F02: Vitest + Playwright installed (approved); test mode `?test=1`; 8 baseline screenshots; `App.tsx` split into 27 modules; template leftovers removed; README; clean-copy check | **Yes** (refactor, no behaviour change) | unit 6/6 ✅, e2e 9/9 ✅ (screenshots within 1%), clean-copy build ✅, `npm run check` ✅. F02 approved by the user. Docs also updated: song dedication catalogue, Kashmiri community hall, confirmed fireflies |
 
 ---
 
@@ -66,7 +67,7 @@ This is from an inspection of `src/App.tsx` on 30 Nov 2026. Items are marked don
 5. Snow is updated on the CPU every frame.
 6. drei `<Text>` fetches its default font from the network, so it won't work offline. Fonts should be self-hosted.
 7. The JS bundle is over 500 KB (warning).
-8. Leftover template files: `src/App.css`, `src/assets/*`, the empty `src/index.css`, the README, and the page `<title>`.
+8. Leftover template files: `src/App.css`, `src/assets/*`, the README, and the page `<title>`.
 9. ~~Spec file double extension.~~ Renamed to `PRODUCT_SPEC.md`.
 
 ---

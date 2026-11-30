@@ -27,7 +27,7 @@ Constraint summary:
 | Dependencies | `three@0.187`, `@react-three/fiber@9.8`, `@react-three/drei@10.7`, `react@19.3`, `vite@8.4`, `typescript@~7.0`, `oxlint`. Node 26.13, npm 11.20. |
 | Health | `tsc -b` passes. `oxlint` exits 0. `vite build` passes, with a 1.30 MB JS bundle (366 KB gzip) and a >500 KB chunk warning. |
 | Missing vs Phase A | Terrain is flat (no slopes, elevated bonfire or stargazing height). No data-driven registry or route graph. No camera collision. No time-of-day arc. No audio. No asset pipeline, manifest or tests. The README is still the Vite template. |
-| Leftovers | `src/App.css`, `src/assets/{hero.png,react.svg,vite.svg}` are unused. `src/index.css` is empty. The page title is "himalayan-town". |
+| Leftovers | `src/App.css`, `src/assets/{hero.png,react.svg,vite.svg}` are unused. (`src/index.css` is NOT a leftover: it sets full-height, zero-margin layout.) The page title is "himalayan-town". |
 | Tools on machine | Python 3.10.8 and Git 2.47 are installed. **Blender is not installed.** |
 
 **Preservation rule.** The prototype is the regression baseline. The first engineering step is `git init` plus a baseline commit, then baseline screenshots (TESTING_BOOK `REG-01`). After that comes a behaviour-preserving split of `App.tsx` into modules (§4). Feature work starts only after that.
@@ -199,7 +199,7 @@ interface AssetEntry {        // public/assets/assets.manifest.json
   - Plus **plateaus**: each location has an `elevation` and a flat radius, blended with smoothstep falloff.
   - Plus **route corridors**: flattened across their width, with the gradient along them capped.
   - Plus low-amplitude noise outside the playable corridors.
-- Proposed elevations (validate by walking the prototype): square 0 m; market 0 to −1 m (gentle fall toward the entrance); café 0.5 m; **main bonfire +3 m** (spec: slightly elevated, view of the town); community courtyard +2 m; spring −0.5 m (a hollow behind the café); stargazing terrace +6 m; forest trail rises to +5 m.
+- Proposed elevations (validate by walking the prototype): square 0 m; market 0 to −1 m (gentle fall toward the entrance); café 0.5 m; **main bonfire +3 m** (spec: slightly elevated, view of the town); community hall +2 m; spring −0.5 m (a hollow behind the café); stargazing terrace +6 m; forest trail rises to +5 m.
 - **Step-free rule:** the gradient on `main` route edges is ≤ 1:12 (8.3%), the common accessibility ramp limit. Gathering plateaus are ≤ 2%. Both are enforced by unit test `NAV-03`.
 - Mesh: a 220 × 220 m `PlaneGeometry` at ~1 m resolution, displaced on the CPU at load. Beyond it, a low-poly skirt reaches the mountain ring.
 - Ground material: `MeshStandardMaterial` with a small shader extension (`onBeforeCompile`). It blends **snow / packed-earth path / stone paving** using a splat texture generated at startup from the route graph, so paths always match the routes.
@@ -281,7 +281,7 @@ UI clicks ───────────────────────�
 - Independent sliders for **Music / Ambient / Voice** (spec §5), plus **Mute all**. Settings persist in `localStorage`.
 - **Unlock on user gesture:** the AudioContext resumes on "Enter the town". Until then the scene is silent and shows a visible "Sound on" control.
 - **Zone mixer (pure function):** `mix(listenerPos, zones, sources) → { bedGains, musicGain, sourceGains }`. Beds crossfade over 1.5 s.
-  - Stage music gain = distance attenuation × `musicAllowance` of the listener's zone. Allowances: square 1.0, lanes 0.5, main bonfire 0.15, café 0.2, community courtyard 0.1, **spring / reading / stars 0**.
+  - Stage music gain = distance attenuation × `musicAllowance` of the listener's zone. Allowances: square 1.0, lanes 0.5, main bonfire 0.15, café 0.2, community hall 0.1, **spring / reading / stars 0**.
   - Because the mixer is pure, audio-bleed requirement T01 is unit-testable in numbers.
 - **Ducking hook** (Phase C): `music` and `ambient` dip −6 dB while a group member speaks.
 - **Formats:** Opus in `.webm` as primary, MP3 fallback, chosen by `canPlayType`. Loops are trimmed to sample-accurate loop points (`loopStart` / `loopEnd`) so encoder padding causes no clicks. Validate Safari playback (`AUD-08`).

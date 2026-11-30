@@ -1,32 +1,64 @@
-# React + TypeScript + Vite
+# Himalayan Virtual Town
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A browser-based 3D social town: an imaginary Himalayan Indian town for "an Indian cultural evening for people across the world". The current stage is **Phase A, a single-player walkable prototype** for internal exploration only.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 22+ (developed on Node 26) and npm.
+- No accounts, paid services or credentials are needed.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install            # first time only
+npm run dev            # open http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Click **Enter the town** to walk:
+- **W/S** or the arrow keys move; **A/D** turn; **Shift** runs.
+- On touch screens, use the on-screen joystick.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Typecheck and production build (must pass) |
+| `npm run lint` | Lint (oxlint) |
+| `npm test` | Unit tests (Vitest) |
+| `npx playwright install chromium` | One-off browser download for the browser tests |
+| `npm run test:e2e` | Browser tests: scene renders, and 8 screenshots compared with `tests/baseline/` (≤ 1% difference) |
+| `npx playwright test --update-snapshots` | Re-capture the baselines. Only after an approved visual change. |
+| `npm run check` | Build + lint + unit tests |
+
+Test-only mode: `?test=1` freezes snow, flames and auto-rotation. `?test=1&pose=square-tree` (also `entrance`, `square-stage`, `lane`, `cafe`, `spring`, `bonfire`) starts walking at a fixed viewpoint.
+
+## Code layout
+
+```text
+src/app/        App shell, tour camera, test mode
+src/world/      Town scene: buildings, landmarks, terrain, vegetation, weather, labels
+src/world/config/  Town data (shops, houses, places, trees, colours)
+src/physics/    Collision (pure functions, unit tested)
+src/player/     Avatar, movement, keyboard and joystick input
+tests/unit/     Vitest    tests/e2e/  Playwright    tests/baseline/  approved screenshots
+docs/           Product spec, technical spec, testing book, development map, progress
+```
+
+## Assets and licences
+
+Everything is currently procedural geometry made in code, so there are no third-party assets. Future assets must be free and commercially usable (CC0, CC-BY with attribution, OFL, or own work) and recorded in `public/assets/assets.manifest.json` (see `docs/TECHNICAL_SPEC.md` §9–10).
+
+## Known limitations
+
+- The terrain is flat, with no slopes or elevated bonfire yet.
+- The camera can pass through buildings.
+- Collision only handles buildings rotated in 90° steps.
+- About 700 draw calls, and snow is animated on the CPU. Performance hasn't been measured on the Dell yet.
+- 3D text loads its font from a CDN, so it doesn't work offline.
+- The JS bundle is 1.3 MB (366 KB gzip).
+
+## Progress
+
+- Status: `docs/PROGRESS.md`
+- Roadmap: `docs/DEVELOPMENT_MAP.md`
+- Test results: `docs/TESTING_BOOK.md` §13
