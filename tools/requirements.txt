@@ -1,0 +1,2 @@
+# Python tools in tools/ use only the standard library (Python 3.10+).
+# Nothing to install. Add pinned packages here only after approval.

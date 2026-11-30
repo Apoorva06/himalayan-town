@@ -44,4 +44,5 @@ export interface AssetEntry {
   source: string; author: string;
   license: 'CC0-1.0' | 'CC-BY-4.0' | 'OFL-1.1' | 'own-work' | 'mixamo-adobe-terms' | 'pixabay-content-license';
   attributionText?: string; modifications?: string; addedOn: string;
+  budget?: string; // budget class in tools/audit/budgets.json
 }

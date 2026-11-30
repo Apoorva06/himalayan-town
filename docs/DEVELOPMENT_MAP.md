@@ -89,18 +89,18 @@ Deps: F02 · Tools: zustand (validate) · Known issues: today's `SHOPS`/`HOUSES`
 | F03.6 | Settings store + settings panel shell (quality tier, reduced motion, volume placeholders), persisted | Survives reload; keyboard accessible | A11Y-01, A11Y-03 | COMPLETED |
 | F03.7 | **+** Dev-only debug overlay (colliders, location bounds, coordinates) | Toggle works; excluded from the production build | — | COMPLETED |
 
-### F04 · Free asset pipeline and licensing — PENDING
-Deps: F01 · Tools: Python 3.10, Pillow, pygltflib
+### F04 · Free asset pipeline and licensing — COMPLETED
+Deps: F01 · Tools: Python 3.10, standard library only (Pillow and pygltflib not needed) · Known issues: `public/favicon.svg` (appears to be the starter template logo) and the unused `public/icons.svg` have no provenance and sit outside the audited folder
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| F04.1 | Folder convention: `assets-src/` (raw, git-ignored), `public/assets/` (served) | Documented in the README | — | PENDING |
-| F04.2 | `assets.manifest.json` schema + licence allowlist (CC0, CC-BY-4.0, OFL, own-work, mixamo, pixabay); NC/ND/unknown blocked | Schema validated | ASSET-02 | PENDING |
-| F04.3 | `check_assets.py`: missing, orphan, licence and budget checks + fixture tests | Fails on each bad fixture; passes when clean | ASSET-01, ASSET-02 | PENDING |
-| F04.4 | `ATTRIBUTION.md` generator | Output matches the manifest | ASSET-03 | PENDING |
-| F04.5 | `budgets.json` (sizes, tris, texture dimensions, audio) | Used by the audit | PERF-05 | PENDING |
-| F04.6 | **+** `tools/requirements.txt` + venv instructions | Fresh venv runs the audit | — | PENDING |
-| F04.7 | **+** Licence snapshot procedure: URL, date and a saved copy of each licence page in `assets-src/licences/` | Procedure documented | ASSET-02 | PENDING |
+| F04.1 | Folder convention: `assets-src/` (raw, git-ignored), `public/assets/` (served) | Documented in the README | — | COMPLETED |
+| F04.2 | `assets.manifest.json` schema + licence allowlist (CC0, CC-BY-4.0, OFL, own-work, mixamo, pixabay); NC/ND/unknown blocked | Schema validated | ASSET-02 | COMPLETED |
+| F04.3 | `check_assets.py`: missing, orphan, licence and budget checks + fixture tests | Fails on each bad fixture; passes when clean | ASSET-01, ASSET-02 | COMPLETED |
+| F04.4 | `ATTRIBUTION.md` generator | Output matches the manifest | ASSET-03 | COMPLETED |
+| F04.5 | `budgets.json` (sizes, tris, texture dimensions, audio) | Used by the audit | PERF-05 | COMPLETED |
+| F04.6 | **+** `tools/requirements.txt` + venv instructions | Fresh venv runs the audit | — | COMPLETED |
+| F04.7 | **+** Licence snapshot procedure: URL, date and a saved copy of each licence page in `assets-src/licences/` | Procedure documented | ASSET-02 | COMPLETED |
 
 ### G1 · Foundation gate — PENDING
 `npm run check` green; screenshots match; clean-clone build; audit passes on an empty manifest; user sign-off.
@@ -420,6 +420,7 @@ Deps: P01 · Tools: Blender, MPFB2
 | P06.3 | Contemporary wear: coats, sweaters, boots, scarves; fusion outfits | No clipping | AV-04 | PENDING |
 | P06.4 | Avatar selection / quick-entry screen with a ready-made default | ≤ 3 clicks to enter | T10, A11Y-01 | PENDING |
 | P06.5 | **+** Remember the chosen avatar locally | Survives reload | — | PENDING |
+| P06.6 | **+** "Continue where you left off": returns near the last spot on the same device, with a choice to start at the entrance; remembers the display name | Works after reload; invalid saved spots fall back to the entrance | RLD-01 | PENDING |
 
 ### G4 (part 2) · Avatar gate — PENDING
 AV tests pass; T16 review; FPS with 30 avatars; user sign-off.
@@ -535,6 +536,7 @@ Deps: S01, P02
 | S02.3 | **+** Interest management (sync nearby avatars at full rate, far ones less often) | Bandwidth reduced | T17 | PENDING |
 | S02.4 | Reconnect tokens; room capacity; overflow rooms | Auto-rejoin ≤ 10 s | T17 | PENDING |
 | S02.5 | 50 simulated clients; 30 rendered avatars on the Dell | Stable; FPS ≥ 30 | AV-02, PERF-03 | PENDING |
+| S02.6 | **+** After a reload, rejoin friends/group if the room is still available; sound may need one tap; the microphone stays off until turned on | Behaves as described | RLD-02, T17 | PENDING |
 
 ### S03 · Guest entry and profiles — PENDING
 Deps: S02 · Tools: Supabase free tier (validate) · Known issues: the free tier pauses idle projects.
@@ -815,6 +817,7 @@ Deps: M05
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | M06.1 | Cart with eligibility enforced | Works | T14 | PENDING |
+| M06.2 | **+** Cart survives reload; price, stock and delivery eligibility re-checked before payment | Works after reload | RLD-03, T14 | PENDING |
 
 ### M07 · Payments and order management — PENDING
 Deps: M06 · Tools: Razorpay/Stripe test mode (per-transaction fees only)
@@ -826,6 +829,9 @@ Deps: M06 · Tools: Razorpay/Stripe test mode (per-transaction fees only)
 | M07.3 | Refund and returns policy | Written | — | PENDING |
 | M07.4 | **+** Payment security tests (webhook signature verification, no card data stored) | Pass | T13 | PENDING |
 | M07.5 | Live mode only after fulfilment is validated + user approval | Decision recorded | T15 | PENDING |
+| M07.6 | **+** Orders saved on the server and payment confirmed there; an order is recorded even if the page is closed after paying | Nothing lost | RLD-04, T15 | PENDING |
+| M07.7 | **+** Returning from the payment page shows the order status and returns to the shop, not the start screen; private order link or receipt to find the order again (no forced registration) | Works | RLD-04, T13 | PENDING |
+| M07.8 | **+** No double charge or duplicate order from reload, back button or repeated clicks | Attack-style tests pass | RLD-05, T13 | PENDING |
 
 ### M08 · Musician tips and paid dedications — PENDING
 Deps: M07, E04

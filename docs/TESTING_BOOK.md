@@ -115,6 +115,11 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | VIS-06 | Window glow, lanterns and fires read as warm at night without blowing out (High tier bloom) | M | Pass |
 | VIS-07 | Reduced-effects and Low tier still look coherent | M | Pass |
 | FX-01 | Fireflies: none at golden dusk; gradual fade-in through twilight; full at night; only around the hidden spring and forest trail; off under reduced effects | E (time-of-day slider screenshots) + M | All conditions met; ≤ 0.5 ms per frame on the Dell |
+| RLD-01 | Reload: "Continue where you left off" and "start at entrance" both work; a blocked or invalid saved spot falls back to the entrance | U + E | Pass |
+| RLD-02 | Reload in multiplayer: rejoins the group if the room exists, clear message if not; microphone stays off | E + M | Pass |
+| RLD-03 | Cart survives reload; changed price, stock or eligibility is shown before payment | E | Pass |
+| RLD-04 | Pay, then close or reload before returning: the order exists on the server, and the buyer can find it with their order link or receipt (test mode) | E + M | 0 lost orders |
+| RLD-05 | Reload, back button, double click and repeated payment confirmations create exactly one order and one charge (test mode) | U + E | Pass |
 | HALL-01 | Community hall acoustics: reverb sounds warm and natural; speech and singing stay clear; outside the doors it is muffled; no main-stage bleed inside (≤ −24 dB) | L (3 listeners) + U (mixer) | Listeners rate "natural" ≥ 4/5; limits met |
 | DED-01 | Dedication catalogue: every song has a rights record; all 6 categories present; no song without clearance can be selected | U + B | 100% of songs cleared |
 | DED-02 | Dedicate flow: category → song → optional message works by keyboard and touch | E | Pass |
@@ -283,6 +288,9 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-11-30 | ASSET-01, ASSET-02, ASSET-03 | DEV-2 Dell, Python 3.10 | `npm run test:audit` and `npm run audit:assets` | Pass: 17/17 fixture tests; real manifest (0 assets) has 0 problems | `tools/audit/` |
+| 2026-11-30 | PERF-05, ASSET-04, ASSET-05 (checker only) | same | fixture tests | The checker rejects over-budget fixtures. No real assets exist yet, so asset compliance is untested | same |
+| 2026-11-30 | F04.6 | DEV-2 Dell, fresh venv | `pip install -r tools/requirements.txt`, then the audit | Pass | session output |
 | 2026-11-30 | LOC-01, LOC-02, LOC-03 | DEV-2 Dell, Vitest | `npm run check` (build, lint, tests) | Pass: 17/17 unit tests | `tests/unit/locations.test.ts` |
 | 2026-11-30 | REG-02 | DEV-2 Dell, Playwright (SwiftShader) | `npx playwright test` after F03 | Pass: 8/8 views within 1% (baselines not updated), 10/10 browser tests | `tests/e2e/` |
 | 2026-11-30 | A11Y-01 (settings only), A11Y-03 (setting only) | DEV-2 Dell, Playwright | `tests/e2e/settings.spec.ts` | Partial pass: keyboard use and persistence work. No axe scan; tour stop and OS preference not automatically tested | same |

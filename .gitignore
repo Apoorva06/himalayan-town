@@ -53,3 +53,6 @@ coverage/
 # Third-party reference photos (kept local)
 docs/visual-references/**/*.jpg
 docs/references/**/*.pdf
+
+.venv/
+__pycache__/

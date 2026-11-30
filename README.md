@@ -30,9 +30,13 @@ The **Settings** button saves your choices in this browser. In `npm run dev` onl
 | `npx playwright install chromium` | One-off browser download for the browser tests |
 | `npm run test:e2e` | Browser tests: scene renders, and 8 screenshots compared with `tests/baseline/` (≤ 1% difference) |
 | `npx playwright test --update-snapshots` | Re-capture the baselines. Only after an approved visual change. |
-| `npm run check` | Build + lint + unit tests |
+| `npm run check` | Build + lint + unit tests + asset audit and its tests |
 
 Test-only mode: `?test=1` freezes snow, flames and auto-rotation. `?test=1&pose=square-tree` (also `entrance`, `square-stage`, `lane`, `cafe`, `spring`, `bonfire`) starts walking at a fixed viewpoint.
+
+## Asset pipeline
+
+Raw files go in `assets-src/` (not in git); served files go in `public/assets/`. See `tools/README.md` for how to add an asset. `npm run check` also runs the asset audit and its tests (needs Python 3.10+).
 
 ## Code layout
 

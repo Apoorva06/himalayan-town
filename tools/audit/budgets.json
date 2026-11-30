@@ -1,0 +1,12 @@
+{
+  "totalBytes": 41943040,
+  "assets": {
+    "building": { "kind": "model", "maxBytes": 1048576, "maxTriangles": 12000 },
+    "avatar": { "kind": "model", "maxBytes": 1572864, "maxTriangles": 15000, "maxMaterials": 2 },
+    "texture": { "kind": "texture", "maxBytes": 2097152, "maxDimension": 2048 },
+    "audio-oneshot": { "kind": "audio", "maxBytes": 61440 },
+    "audio-bed": { "kind": "audio", "maxBytes": 614400 },
+    "font": { "kind": "font", "maxBytes": 524288 },
+    "hdri": { "kind": "hdri", "maxBytes": 4194304 }
+  }
+}

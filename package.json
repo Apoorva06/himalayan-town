@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test": "node scripts/vitest.mjs",
     "test:e2e": "playwright test",
-    "check": "npm run build && npm run lint && npm test"
+    "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run audit:assets",
+    "audit:assets": "python tools/audit/check_assets.py",
+    "test:audit": "python -m unittest discover -s tools/audit"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
