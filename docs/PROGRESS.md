@@ -1,0 +1,111 @@
+# Progress — Himalayan Virtual Town
+
+Last updated: **30 November 2026** • Current phase: **Phase A: first walkable prototype** • Next step: **A1, the Blender architecture experiment (needs a Blender install)**
+
+Status legend:
+- ✅ Done (with evidence)
+- 🟡 Partial or placeholder
+- ⬜ Not started
+- ⏸ Deferred to a later phase
+
+---
+
+## 1. Session log
+
+| Date | Work | Code changed? | Tests run |
+|---|---|---|---|
+| 2026-11-29 | Prototype created (Vite React-TS template + single-file `src/App.tsx` town) | Yes | Not recorded |
+| 2026-11-30 | Read the product spec; inspected the prototype; wrote `CLAUDE.md`, `docs/TECHNICAL_SPEC.md`, `docs/TESTING_BOOK.md`, `docs/PROGRESS.md` | **No** (documents only) | `tsc -b` ✅, `oxlint` ✅ (exit 0), `vite build` ✅ (1,299 KB JS / 366 KB gzip, chunk-size warning) |
+| 2026-11-30 | Rename spec → `PRODUCT_SPEC.md`; roadmap reordered (Blender experiment first); Dell laptop set as test device; CLAUDE.md shortened; 4 manual skills added; `.gitignore` extended; `git init` + baseline commit (A0) | **No** app code | `npm run build` ✅ (1,299 KB / 366 KB gzip). Headless screenshots ❌ (canvas blank, see `tests/baseline/README.md`) |
+
+---
+
+## 2. What the existing prototype already does
+
+This is from an inspection of `src/App.tsx` on 30 Nov 2026. Items are marked done because the code is present; **none has been verified by the TESTING_BOOK tests yet**.
+
+| Spec item | State | Notes |
+|---|---|---|
+| Local app runs with `npm run dev` | ✅ | Build passes. The README is still the Vite template. |
+| Tour mode (orbit camera, auto-rotate) | ✅ | |
+| Walk mode: keyboard (WASD/arrows, Shift run) + touch joystick | ✅ | Tank-style turning. Touch not yet tested on a real phone. |
+| Basic human avatar | 🟡 | Procedural: coat, shawl, Himachali cap, leg swing. No arms or gestures. |
+| Third-person camera | 🟡 | Follows the player. **No camera collision**, so it can go inside buildings. |
+| Collision | 🟡 | Axis-aligned boxes (90° rotations only) + circles + world bounds, with wall sliding. No terrain height. |
+| Kath-Kuni placeholder buildings | 🟡 | Procedural timber/stone bands, slate roof, snow ridge, glowing windows, sign, balcony on two-storey buildings. No corner-timber interlock or Kashmiri carving yet. |
+| Open-front artisan shops (6) | 🟡 | Kutch, Channapatna, Jaipur pottery, Madhubani, Dhokra, papier-mâché. Plus signed houses: Pattachitra, Chikankari, Bamboo & cane, Winter bakery. |
+| Central square + Christmas tree | ✅ | Tree at (−5, −5) with ornaments, star and warm light. |
+| Main stage beside the tree | ✅ | At (13, −3) facing the tree. The sightline hasn't been tested (VIS-02). |
+| Market / artisan lane | ✅ | Lane south of the square with string lights. |
+| International café | 🟡 | A large two-storey house with a sign. No interior, seating or counter. |
+| Hidden spring behind the café | ✅ | At (31, −38), behind the café (25, −22): pool, stream, footbridge, mossy rocks, bench. |
+| Small spring bonfire | ✅ | At (37, −42). |
+| Main forest bonfire | 🟡 | At (−22, −53) in a deodar clearing with an incomplete log ring. **Not elevated** (flat terrain). Walking time from the square not measured (NAV-05). |
+| Community courtyard, Harsingar court, stargazing, forest trail | 🟡 | Reserved positions with "(coming)" labels. The Harsingar court has falling petals. |
+| Art studio, poetry, bookshop, chess & carrom | 🟡 | Signed placeholder houses. |
+| Entrance gate | ✅ | Welcome arch with string lights. |
+| Himalayan terrain (slopes, elevation) | ⬜ | The ground is a flat plane. Paths are flat coloured strips. |
+| Distant mountains, forest edge | ✅ | Low-poly cones; ~170 deodars (not instanced). |
+| Golden dusk | ✅ | Static dusk sky and fog. No twilight or night arc. |
+| Gentle snowfall | ✅ | 3,500 particles, updated on the CPU every frame (performance concern). |
+| Location labels / readout | ✅ | Billboard labels + "You are at" readout. No map. |
+| Data-driven location registry | 🟡 | `SHOPS`, `HOUSES`, `PLACES` arrays exist but don't follow the spec's schema. |
+| Route graph / guidance | ⬜ | |
+| Audio | ⬜ | |
+| Quality tiers / reduced effects | ⬜ | |
+| Asset provenance | ✅ (trivially) | No external assets are used; everything is procedural geometry. |
+| Tests | ⬜ | No test framework is set up. |
+| Version control | ✅ | Git repository with a baseline commit (30 Nov 2026). |
+
+### Known issues observed in code (not yet fixed; no code changed)
+
+1. ~~Not under version control.~~ Fixed 30 Nov 2026 (A0).
+2. The camera can clip into buildings.
+3. Collision only supports 90° building rotations.
+4. ~700+ draw calls from the non-instanced trees, ornaments and string lights. Not measured on devices yet.
+5. Snow is updated on the CPU every frame.
+6. drei `<Text>` fetches its default font from the network, so it won't work offline. Fonts should be self-hosted.
+7. The JS bundle is over 500 KB (warning).
+8. Leftover template files: `src/App.css`, `src/assets/*`, the empty `src/index.css`, the README, and the page `<title>`.
+9. ~~Spec file double extension.~~ Renamed to `PRODUCT_SPEC.md`.
+
+---
+
+## 3. Phase A plan and status
+
+This is the reordered roadmap; detail is in TECHNICAL_SPEC §12.
+
+| Step | Description | Status | Verification |
+|---|---|---|---|
+| A0 | `git init`, `.gitignore` check, build check, baseline commit, baseline screenshots | ✅ except screenshots 🟡 | REG-03 ✅ (build). REG-01 🟡: headless capture blank; manual capture steps in `tests/baseline/README.md` |
+| A1 | **Blender architecture experiment:** generator v1 (`house_2f`, `shop_open_front`, `cafe_international`), Poly Haven/ambientCG textures, dusk renders, GLB budget check; visual go/no-go | ⬜ needs a Blender install by the user | VIS-05, ASSET-05/06 |
+| A2 | Vitest + Playwright (after dependency check); behaviour-preserving split of `App.tsx`; README | ⬜ | REG-01 (automated), REG-02…05 |
+| A3 | Integrate A1 GLBs behind a flag; in-app review | ⬜ | VIS-05, PERF-02 |
+| A4 | Location registry + route graph | ⬜ | LOC-*, NAV-01/02/05/06 |
+| A5 | Terrain, plateaus, step-free routes | ⬜ | NAV-03/04/08/09 |
+| A6 | Collision upgrade + camera collision | ⬜ | COL-*, CAM-* |
+| A7 | Performance: instancing, GPU snow, quality tiers, fonts | ⬜ | PERF-* on the Dell laptop |
+| A8 | Time-of-day arc | ⬜ | VIS-01/06 |
+| A9 | Audio + café soundscape + adrak kutna (user records samples; listening panel) | ⬜ | AUD-*, ADK-* |
+| A10 | Avatar spike (MakeHuman + Mixamo; needs a free Adobe account) | ⬜ | AV-* |
+| A11 | Phase A acceptance | ⬜ | TESTING_BOOK §3 |
+
+---
+
+## 4. Later phases (backlog, not started)
+
+- **Phase B ⏸:** avatar selection and outfits, sitting and gestures, activity directory (mock data labelled as demo), guided walking, shop interactions, Harsingar garland collection, wishes wall, photo capture, full sound zones, mobile control refinement, left-handed joystick.
+- **Phase C ⏸:** Colyseus multiplayer, reconnect, LiveKit group voice/text, consent and moderation, hosts, live stage audio, queues and notifications, 3–4-friend test, then a 30–50-person pilot.
+- **Phase D ⏸:** sellers, catalogue, delivery eligibility, checkout, orders, fulfilment.
+
+---
+
+## 5. Decisions
+
+| ID | Decision | Status |
+|---|---|---|
+| D0 | Git initialised | ✅ 30 Nov 2026 |
+| D1 | Stack approved for Phase A; validate each dependency before install | ✅ 30 Nov 2026 |
+| D2 | Performance device: Dell Inspiron 15 3511 (i5-1135G7, Iris Xe, 16 GB) | ✅ 30 Nov 2026 |
+| D3 | Spec renamed to `docs/PRODUCT_SPEC.md` | ✅ 30 Nov 2026 |
+| D4 | Blender experiment moved to step A1 (visual-quality gate) | ✅ 30 Nov 2026 |

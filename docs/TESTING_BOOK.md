@@ -1,0 +1,283 @@
+# Testing Book — Himalayan Virtual Town
+
+Version 0.1 • 30 November 2026 • **No tests in this book have been executed yet**, unless the Results Log (§13) says otherwise.
+
+This book covers every testing requirement. It keeps the product spec's backlog IDs **T01–T20** unchanged and adds detailed, executable checks under area prefixes. Technical references point to `docs/TECHNICAL_SPEC.md`.
+
+## 1. How to use this book
+
+**Status values:**
+- `Pending`: not run.
+- `Pass` / `Fail`: has dated evidence.
+- `Blocked`: needs something not available yet.
+- `N/A-phase`: not needed until a later phase.
+
+**Methods:**
+
+| Code | Method | Tooling |
+|---|---|---|
+| U | Unit test (automated, Node) | Vitest |
+| E | Browser test (automated) | Playwright (Chromium, Firefox, WebKit) |
+| A | Offline audit script | Python (`tools/audit`, `tools/audio`) |
+| M | Manual developer check with a checklist | the app in dev or preview mode |
+| D | Real-device measurement | target devices (§2) |
+| L | Listening test with people | §7 protocol |
+| R | User research / pilot observation | Phase B–C sessions |
+| B | Business / legal validation | desk research, contracts |
+
+**Evidence rule:** a test counts as Pass only with a dated entry in §13 giving the command or device, the result, and a link to any artefact (log, screenshot, CSV, spectrogram). "Should work" is not evidence.
+
+**Automated test commands** (planned, not yet set up):
+```bash
+npm test                 # Vitest unit tests
+npm run test:e2e         # Playwright
+python tools/audit/check_assets.py
+python tools/audio/analyse.py public/assets/audio/cafe/adrak/
+```
+
+## 2. Test environments and devices
+
+| ID | Device / browser | Role | Status |
+|---|---|---|---|
+| DEV-1 | Same Dell laptop as DEV-2 (development use) | Primary dev | Available |
+| DEV-2 | **Dell Inspiron 15 3511** (i5-1135G7, Intel Iris Xe integrated GPU, 16 GB RAM, Windows 11), Chrome + Edge | Initial performance device; 30 FPS target | Available |
+| DEV-3 | Mid-range phone (Android Chrome) | Touch input, mobile performance | To be named |
+| DEV-4 | iPhone / iPad Safari, or Playwright WebKit as a partial stand-in | Safari audio and WebGL quirks | To be named |
+| NET-1 | Chrome DevTools throttling: "Fast 4G" and 10 Mbps custom | Load-time tests | Available |
+
+---
+
+## 3. Phase A acceptance checklist (spec §7)
+
+| # | Criterion | Tests | Status |
+|---|---|---|---|
+| ACC-A1 | App starts locally with documented commands; no paid credentials | REG-03, M | Pending |
+| ACC-A2 | Move and navigate without falling through terrain or passing through solid objects; camera usable | NAV-*, COL-*, CAM-* | Pending |
+| ACC-A3 | Tree and stage visible from the square; tree does not block the stage sightline | VIS-02, VIS-03 | Pending |
+| ACC-A4 | Main fire nearby; hidden spring reachable behind the café | NAV-05, NAV-06 | Pending |
+| ACC-A5 | Main routes continuous; flat gathering areas usable | NAV-02, NAV-03, NAV-04 | Pending |
+| ACC-A6 | Golden dusk, light snowfall, warm timber/stone, mountains recognisable; no flat exhibition hall look | VIS-01, VIS-04, VIS-05 | Pending |
+| ACC-A7 | Labels/map let a developer verify each required location; reserved areas identified | LOC-01, LOC-02 | Pending |
+| ACC-A8 | Desktop and basic touch input tested; FPS/load measured on real devices | INP-*, PERF-* | Pending |
+| ACC-A9 | README, asset provenance, known limitations, test results, next steps exist; build/typecheck passes | REG-03, ASSET-01, DOC-01 | Pending |
+
+---
+
+## 4. Regression: preserving the working prototype
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| REG-01 | Baseline capture of the current prototype before any code change: screenshots from fixed camera poses (tour view, entrance, square facing the tree, square facing the stage, artisan lane, café, spring, main bonfire); record build output and bundle size | E + M | Images and log saved under `tests/baseline/` and committed |
+| REG-02 | After the behaviour-preserving refactor (step A1), the same poses render the same | E | Pixel diff ≤ 1% per image (snow particles disabled through a test flag); differences reviewed by eye |
+| REG-03 | `npm install && npm run build && npm run lint` succeed from a clean clone | M/E | Exit code 0 |
+| REG-04 | Tour mode: drag rotates, scroll zooms, auto-rotate works; "Enter the town" switches to walk mode at the entrance facing the town | E + M | All behave as before |
+| REG-05 | Walk mode: W/S/A/D, arrows, Shift to run; joystick moves; "You are at" readout updates | E + M | As before |
+| REG-06 | Run REG-02 to REG-05 again after every step that touches rendering code | — | — |
+
+## 5. World: locations, navigation, terrain, collision, camera (T08, T11)
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| LOC-01 | Every spec §3 location ID exists in `locations.ts` with a name, position, bounds, sound zone, phase and status | U | All 17 IDs present; no duplicates |
+| LOC-02 | Reserved locations show a "(coming)" label and appear in the dev map | M | Visually confirmed |
+| LOC-03 | Layout rules: the tree is inside the square; **no bonfire inside the square**; the stage is beside the tree; the community courtyard ≠ the stage location and ≥ 30 m away; **the spring lies behind the café** (on the opposite side of the café's front facing direction, within 25 m) | U | All assertions pass |
+| NAV-01 | Route graph is valid: edges reference existing nodes; no isolated nodes | U | Pass |
+| NAV-02 | Every non-reserved location is reachable from `entrance` by `main` + `secondary` edges | U | Pass |
+| NAV-03 | Gradient on every `main` edge ≤ 8.3% (1:12), sampled every 0.5 m along `heightAt` | U | Max gradient reported; ≤ 8.3% |
+| NAV-04 | Gathering plateaus (square, café terrace, bonfire clearing, community courtyard) have slope ≤ 2% within their radius | U | Pass |
+| NAV-05 | Square edge → main bonfire route length gives a 10–15 s walk at 4.5 m/s (45–68 m) | U + M | Computed length in range; manual stopwatch walk agrees within ±2 s |
+| NAV-06 | The spring is reachable via the rear café path; no route reaches it through the main square directly | U | Pass |
+| NAV-07 | A* returns the shortest path; the guidance overlay follows it and updates as the player deviates | U + M | Pass |
+| NAV-08 | Scripted walk e2e: the bot walks entrance → square → café → spring → back → bonfire and never gets stuck (position changes ≥ 0.5 m every 2 s) | E | Completes in < 3 min with no stalls |
+| NAV-09 | Player Y follows the terrain within ±5 cm everywhere on routes; never below terrain | U | Pass over 10,000 random route samples |
+| NAV-10 | Visibility: from the square, the café sign, the stage and the lane entrances are visible; the tree is visible from every lane mouth (landmark) | M | Screenshot checklist |
+| COL-01 | Oriented-box collision correct at 0°, 30°, 45°, 90° | U | Pass |
+| COL-02 | Wall sliding: moving diagonally into a wall slides along it rather than sticking | U | Pass |
+| COL-03 | No tunnelling at run speed and 50 ms frames (dt clamp) through 0.3 m thin walls (shop sides) | U | Pass |
+| COL-04 | Player cannot leave the world boundary or enter the bonfires/spring pool | U | Pass |
+| COL-05 | Spatial hash returns the same result as a brute-force check for 10,000 random queries | U | 100% match |
+| CAM-01 | The camera never renders from inside a building (pulls in on collision) | E + M | Scripted walk alongside walls: no frames with the camera inside a collider |
+| CAM-02 | The camera stays above the terrain on slopes | U/E | Pass |
+| INP-01 | Keyboard controls; focus loss (alt-tab) clears held keys | E | Pass |
+| INP-02 | Touch joystick on a phone: multi-touch safe; the page does not scroll or zoom while steering | D (DEV-3) | Pass |
+| INP-03 | UI buttons usable at 360 × 640 viewport | E | No overlap; buttons ≥ 44 px |
+| T11 | Crowd distribution, empty areas, walking distances and social density | R (Phase C) plus heatmap of pilot positions | N/A-phase |
+
+## 6. Visual direction (T12 visual part)
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| VIS-01 | Golden dusk at arrival, blue twilight in the middle, starry night at the end (time-of-day slider at 0%, 50%, 100%) | E screenshots + M review | All three moods clearly distinct; paths and merchandise readable in all |
+| VIS-02 | Stage sightline: from 5 audience points in front of the stage, a ray to stage centre does not hit the tree collider | U + screenshot | Pass |
+| VIS-03 | Tree visible from the square's edges and from the entrance approach | M | Pass |
+| VIS-04 | Snowfall gentle: particles do not obscure shop fronts at 10 m | M | Reviewer agrees |
+| VIS-05 | Architecture review against the Kath-Kuni checklist (TECHNICAL_SPEC §7.2): alternating courses, corner timbers, slate roofs, galleries, selected Kashmiri carving; nothing generic-Western or booth-like | M (ideally someone familiar with Himachal) | Checklist complete |
+| VIS-06 | Window glow, lanterns and fires read as warm at night without blowing out (High tier bloom) | M | Pass |
+| VIS-07 | Reduced-effects and Low tier still look coherent | M | Pass |
+
+## 7. Audio (T01, T02, café soundscape and adrak kutna)
+
+### 7.1 General audio
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| AUD-01 / **T01** | Audio bleed: the pure mixer gives stage music gain at listener positions: square 1.0× (reference), main bonfire ≤ −18 dB, community courtyard ≤ −24 dB, café ≤ −14 dB, **spring/reading/stars ≤ −60 dB (inaudible)** | U | All positions within limits |
+| AUD-02 / **T01** | The community stage source does not reach the main stage audience above −24 dB, and the reverse also holds | U | Pass |
+| AUD-03 / **T02** | Music, Ambient (and later Voice) sliders are independent; Mute all silences everything; settings persist after reload | E + M | Pass |
+| AUD-04 / **T02** | Ducking (Phase C): music and ambient dip ~6 dB within 150 ms of voice activity and recover within 1 s after | U (envelope logic) + R | N/A-phase until voice |
+| AUD-05 | Autoplay: no sound before the user gesture; sound starts on "Enter the town" or "Sound on"; no console errors | E (Chromium + WebKit) | Pass |
+| AUD-06 | Zone crossfade: walking café → lane → square has no clicks, gaps or level jumps > 3 dB within 1 s | M + recorded meter | Pass |
+| AUD-07 | Loops are seamless: no click at the loop point for each bed | A (sample-continuity check at the boundary) + M | Pass |
+| AUD-08 | Format support: Opus/webm plays in Chrome, Edge, Firefox; Safari plays (Opus or MP3 fallback) | E (WebKit) + D (DEV-4) | Pass |
+| AUD-09 | Audio CPU: ≤ 32 concurrent voices; audio adds ≤ 2 ms per frame on DEV-2 | D | Measured and recorded |
+| AUD-10 | Sound captions toggle shows text for notable sounds | E | Pass |
+
+### 7.2 Adrak kutne ki awaaz: naturalness, frequency, volume
+
+**Scope:** the ginger-crushing (mortar and pestle) layer at the café chai counter (TECHNICAL_SPEC §6.2). "Frequency" is tested in **both** senses: **occurrence** (how often it happens) and **spectral** (which pitch ranges it contains).
+
+**Starting parameters** (tune them, then record the final values in §13): gap mean 150 s, clamped 60–300 s; 6–14 strikes per bout; 0.45–0.75 s between strikes ±40 ms; pool of ≥ 8 strikes + 3 scrapes; gain ±2 dB; rate ±4%; peak 4–8 dB above the café bed at 2 m.
+
+#### A. Naturalness
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| ADK-N1 | Scheduler variation: the same sample never plays twice in a row; across 200 simulated bouts no two bouts have an identical sample/timing sequence; gain/rate/timing jitter stay within configured ranges | U (seeded) | Pass |
+| ADK-N2 | Bout shape: interval shortens slightly mid-bout; the final strike is quieter than the bout median; the scrape tail appears in 35–65% of 1,000 bouts | U | Pass |
+| ADK-N3 | **Blind listening test.** Three 2-minute café clips in random order: (a) naive loop of one crushing recording, (b) our scheduler, (c) an uncut real recording of someone making adrak chai. ≥ 6 listeners, ≥ 3 of whom grew up hearing this in Indian kitchens. Each rates realism 1–5 and answers "Did anything sound repeated or mechanical?" | L | Mean realism of (b) ≥ 3.5 **and** within 0.7 of (c); ≤ 1 in 6 report repetition for (b); (b) beats (a) |
+| ADK-N4 | **Unprompted recognition:** play clip (b) and ask "What sounds do you hear?" (no hint) | L | ≥ 60% of the Indian listeners mention ginger / spice crushing / mortar / chai preparation |
+| ADK-N5 | **10-minute soak:** a tester sits in the café for 10 minutes in-world and notes any audible pattern, clipping or fatigue | M | No mechanical pattern noticed; no fatigue |
+| ADK-N6 | Context: crushing is followed by kettle/boil/pour within 10–30 s in ≥ 95% of cycles | U | Pass |
+
+#### B. Frequency of occurrence
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| ADK-F1 | 8-hour seeded simulation: mean gap between bouts 120–180 s; min ≥ 60 s; max ≤ 300 s; strikes per bout always 6–14 | U | Pass; histogram saved |
+| ADK-F2 | Duty cycle: crushing audible ≤ 10% of café time | U | Pass |
+| ADK-F3 | Two café sources (if a second counter is added) never crush at the same time | U | Pass |
+| ADK-F4 | **Perceived frequency questionnaire** after a 10-minute café stay: "Too rare / About right / Too often", plus annoyance on a 1–5 scale | L (same panel as N3) | ≥ 70% "About right"; mean annoyance ≤ 2; nobody rates 5 |
+| ADK-F5 | Pause behaviour: when the tab is hidden, scheduling pauses; on return, no burst of queued strikes | E | Pass |
+
+#### C. Spectral frequency content
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| ADK-S1 | Rumble: energy below 70 Hz ≥ 30 dB under the sample's peak band | A (`tools/audio/analyse.py`, FFT per file) | Every file passes |
+| ADK-S2 | Character bands present: "thud" ≈150–400 Hz and "crunch/click" ≈2–6 kHz each within 12 dB of the strongest 1/3-octave band | A | Every strike file passes |
+| ADK-S3 | Small-speaker audibility: ≥ 40% of the strike's energy is above 300 Hz | A | Pass |
+| ADK-S4 | Harshness: no 1/3-octave band in 2.5–4.5 kHz exceeds its neighbours by > 8 dB | A | Pass |
+| ADK-S5 | Spectrograms (PNG) generated for every sample and reviewed next to a real reference recording | A + M | Saved under `tests/artifacts/audio/`; reviewer sign-off |
+| ADK-S6 | Device playback: recognisable and not boomy or harsh on laptop speakers, phone speaker and headphones | D + L (3 listeners) | Recognisable on all three |
+
+#### D. Volume
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| ADK-V1 | Per file: true peak ≤ −1 dBTP; each strike's short-term loudness within ±1.5 LU of the pool median | A (pyloudnorm) | Every file passes |
+| ADK-V2 | Mixer maths at listener positions: 2 m from counter → strike peak 4–8 dB above the café bed; café table at 5 m → 0–5 dB above the bed; café door → below the bed; outside café wall → wall attenuation (−12 dB + low-pass) applied; **at the spring → contribution ≤ −60 dB** | U | Pass |
+| ADK-V3 | In-browser meter (dev AnalyserNode, recorded at master): peak/RMS at counter, table, door, lane and spring | E/M | Table recorded in §13; agrees with V2 within ±2 dB |
+| ADK-V4 | Loudness impact: integrated loudness of a 3-minute café recording with adrak on vs off differs by < 1 LU | A (MediaRecorder capture → pyloudnorm) | Pass |
+| ADK-V5 | Controls: Ambient slider at 0 → silent; Mute all → silent; the Music slider does not affect it | E | Pass |
+| ADK-V6 | **Perceived volume questionnaire:** "Too soft / About right / Too loud"; "Did it ever cover what people were saying?" (clip includes a background conversation) | L | ≥ 70% "About right"; nobody reports masking speech |
+| ADK-V7 | Phase C: with live voice active, crushing is ducked and speech intelligibility is unaffected | R | N/A-phase |
+
+#### E. Provenance and accessibility
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| ADK-P1 | Every adrak file has a manifest entry: `own-work` (with recording date, mortar type) or CC0/CC-BY with attribution | A | Pass |
+| ADK-P2 | With captions enabled, "[ginger being crushed]" appears during bouts while the player is inside the café zone | E | Pass |
+
+**Listening-test protocol (N3, N4, F4, V6, S6):**
+- Use headphones plus one speaker condition.
+- Normalise playback level to a comfortable fixed volume before starting.
+- Randomise the clip order and do not tell listeners which clip is which.
+- Record the listener's background (grew up with this sound: yes/no) but no personal data beyond that.
+- Store answers as CSV in `tests/artifacts/listening/YYYY-MM-DD.csv`.
+- Six to eight friends or family members are enough for Phase A, and it costs nothing.
+
+## 8. Performance and loading (T12)
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| PERF-01 | Bundle: main JS gzip size recorded per build | A (build output) | ≤ 450 KB; baseline 366 KB on 30 Nov 2026 (record only) |
+| PERF-02 | Draw calls and triangles at 8 standard poses (from the r3f-perf overlay) | E/M | ≤ 250 calls, ≤ 600k tris on Medium |
+| PERF-03 | FPS: 60-second scripted walk; record median and 5th-percentile FPS per tier | D (DEV-1, DEV-2, DEV-3) | DEV-2 median ≥ 30 on Low/Medium (target, to validate) |
+| PERF-04 | Load time to interactive at 10 Mbps and Fast 4G, cold cache | D + NET-1 | ≤ 8 s at 10 Mbps (target) |
+| PERF-05 | Asset budgets (TECHNICAL_SPEC §9.2) | A (`check_assets.py`) | No violations |
+| PERF-06 | Memory: GPU texture memory and JS heap after 10 minutes; no growth > 10% (leak check) | D (Chrome DevTools) | Pass |
+| PERF-07 | Auto quality tier: on an FPS drop the tier steps down once and does not oscillate | E (CPU throttle) | Pass |
+| PERF-08 | Snow cost: the GPU snow system adds ≤ 1 ms per frame on DEV-2 | D | Recorded |
+
+## 9. Avatars (T16) and spike AV-1
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| AV-01 | Budget: each avatar ≤ 15k tris, ≤ 1.5 MB, ≤ 2 materials, shared skeleton | A | Pass |
+| AV-02 | 30 avatars idle/walking on DEV-2 | D | Median FPS ≥ 30 (target) |
+| AV-03 | Sit alignment on a bench and chair (`SEAT_*` anchor) | M (measure in Blender/app) | Hips/hands error ≤ 5 cm; no sinking into the seat |
+| AV-04 | Clothing clipping during walk, run, sit, wave, clap for pheran, kurta + shawl, coat | M | No visible clipping at normal camera distance |
+| AV-05 | Representation review: skin tones, faces, body types and clothing judged respectful and recognisable by ≥ 3 Indian reviewers from different regions | L | No objections unresolved |
+| AV-06 | Licence checklist: MakeHuman assets used are CC0 stock (or CC-BY with attribution); Mixamo terms snapshot recorded | B/A | Pass |
+| AV-07 | MakeHuman vs Mixamo comparison table filled with measured values (TECHNICAL_SPEC §8) | M | Decision recorded in PROGRESS |
+| T16 | Avatar quality, clothing fit, sitting and animation realism | Summary of AV-01…05 | Pending |
+
+## 10. Accessibility (T19)
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| A11Y-01 | All UI reachable by keyboard; visible focus | E (axe-core with Playwright, free) + M | No critical axe violations |
+| A11Y-02 | Text contrast ≥ 4.5:1 on HUD over bright dusk sky and dark night | A/M | Pass |
+| A11Y-03 | Reduced-motion setting (and OS `prefers-reduced-motion`) disables auto-rotate and camera bob, and slows snow | E | Pass |
+| A11Y-04 | Audio alternatives: captions for notable sounds; no information carried only by sound | M | Pass |
+| A11Y-05 | Touch targets ≥ 44 px; joystick usable left-handed (setting to swap sides; Phase B) | M | Pass |
+| A11Y-06 | Step-free main routes (= NAV-03) | U | Pass |
+
+## 11. Assets and licensing
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| ASSET-01 | Every file under `public/assets/` has a manifest entry, and every entry's file exists | A | 0 mismatches |
+| ASSET-02 | Licence in allowlist (TECHNICAL_SPEC §9.1); CC-BY entries have attribution text | A | 0 violations |
+| ASSET-03 | `ATTRIBUTION.md` regenerated from the manifest and up to date | A | Diff empty |
+| ASSET-04 | Textures: power-of-two dimensions, ≤ tier max size, KTX2 in shipped models | A | Pass |
+| ASSET-05 | GLB: triangle count and size within budget; no embedded uncompressed textures | A | Pass |
+| ASSET-06 | Blender generator determinism: same params and seed → same geometry hash | A (runs Blender headless twice) | Hashes equal |
+| ASSET-07 | No network fetches to third-party CDNs at runtime (fonts, decoders self-hosted) | E (record requests) | Only same-origin requests |
+| DOC-01 | README has setup/run commands, asset provenance link, known limitations, latest test results, next steps | M | Pass |
+
+## 12. Spec backlog T01–T20 (from `PRODUCT_SPEC.md` §8)
+
+| ID | Concern | Phase | Method | Detailed tests | Status |
+|---|---|---|---|---|---|
+| T01 | Audio bleed between stage, community courtyard, bonfires, quiet areas | A (mixer) / C (live) | U, M, R | AUD-01, AUD-02 | Pending |
+| T02 | Music ducking and independent volume controls | A (sliders) / C (ducking) | E, U, R | AUD-03, AUD-04 | Pending |
+| T03 | Voice latency, turn-taking and Antakshari | C | D, R: measure mouth-to-ear latency (target < 300 ms, to validate); scripted Antakshari with 4 friends across 2 countries | — | N/A-phase |
+| T04 | Copyright, live covers, recordings, performance rights | C | B: confirm licensing with performers/rights bodies before any public stream; written permissions stored | — | N/A-phase |
+| T05 | Artist fees, availability, willingness, technical setup | C | B | — | N/A-phase |
+| T06 | Artist connectivity failure, authorised backup recording | C | R: simulate dropout during rehearsal; backup plays within 10 s | — | N/A-phase |
+| T07 | English context, international visitor inclusion | B | L: non-Indian testers understand now-playing cards and activities without help | — | N/A-phase |
+| T08 | Navigation, slopes, collision, route guidance, visibility | A | U, E, M | NAV-*, COL-*, CAM-* | Pending |
+| T09 | Tokens, queue fairness, notifications, no-shows, host controls | B (mock) / C | U (mock queue logic: FIFO/draw fairness, timeout); R | — | N/A-phase |
+| T10 | Independent activity discovery, willingness to participate | B–C | R: % of testers who find ≥ 3 activities unaided within 10 min | — | N/A-phase |
+| T11 | Crowd distribution, empty areas, walking distances, social density | C | R + position heatmaps | NAV-05 (distances) | N/A-phase |
+| T12 | Mobile/desktop performance, asset sizes, snow, lighting, slow internet | A | D, A, E | PERF-*, VIS-* | Pending |
+| T13 | Consent, moderation, abuse reports, blocking, privacy | C | U, R, security review | — | N/A-phase |
+| T14 | Shipping, customs, food restrictions, delivery costs | D | B | — | N/A-phase |
+| T15 | Product demand, artisan participation, fulfilment reliability | D | B, R | — | N/A-phase |
+| T16 | Avatar quality, clothing fit, sitting, animation realism | A spike / B | see §9 | AV-* | Pending |
+| T17 | Multiplayer reconnect, room capacity, audio reliability | C | D: kill network 10 s → auto-rejoin; load test with simulated clients | — | N/A-phase |
+| T18 | Belonging, return, inviting friends vs physical events | C | R: post-session survey; return/invite rate | — | N/A-phase |
+| T19 | Accessibility | A–B | see §10 | A11Y-* | Pending |
+| T20 | Feasibility of the December event; scope based on actual pilot readiness | — | B: go/no-go review on a date set by the user, based on PROGRESS evidence | — | Pending |
+
+## 13. Results log
+
+Add newest entries first. One row per test run.
+
+| Date | Test ID | Environment | Command / procedure | Result | Evidence |
+|---|---|---|---|---|---|
+| 2026-11-30 | REG-03 (partial) | DEV-2 Dell, Node 26.13 | `npm run build` (in-place, not a clean clone) | Pass, exit 0 | session output |
+| 2026-11-30 | REG-01 | DEV-2 Dell, headless Chrome | `chrome --headless=new --screenshot` against `vite preview` | Blocked: overlay OK, 3D canvas blank | `tests/baseline/README.md` |
+| 2026-11-30 | (baseline, not a book test) | DEV-1, Node 26.13 | `npx tsc -b` / `npx oxlint` / `npx vite build` | All exit 0; bundle 1,299 KB (366 KB gzip); >500 KB chunk warning | Console output in session of 30 Nov 2026 |

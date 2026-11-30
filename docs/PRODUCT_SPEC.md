@@ -1,0 +1,174 @@
+# Himalayan Virtual Town
+## Master product requirements, world design and engineering handoff
+Version 1.0 • 29 November 2026 • Working title; brand name not decided
+
+This document consolidates the initial design decisions through Question 9. It is the source of truth for the prototype, not a promise that every feature will ship at the first event. **Agreed** means the creative direction is settled for now; **Proposed** means a design or implementation recommendation; **Validate** means test before committing. Do not reopen agreed creative decisions without a concrete reason.
+
+## 1. Product vision
+Build an independent, persistent, browser-based 3D social town where people across the world can spend an Indian cultural evening together. No VR headset or installation required. People can walk through streets, meet strangers or friends, sit in cafés, attend performances, discover hidden natural places, interact with artisans and buy real physical products. The first town is an imaginary Himalayan Indian town, not a replica of a particular village. Longer-term vision: international cafés, country-themed streets, city-specific markets, event halls, performers, hidden places and eventually private homes. These expansions are not first-release requirements.
+
+Primary value: social connection and belonging. Secondary value: cultural discovery and handicraft commerce. This is neither a virtual trade fair, a webinar, a dating app nor a children's game. Positioning: **An Indian cultural evening for people across the world.** The reason to attend online is to share an experience across geographic boundaries, not to reproduce a physical market more conveniently.
+
+Audience: Indians abroad, encouraged to bring friends including non-Indians, regardless of whether they have family in India; separated friends and families; Indians in India seeking new connections; later international cultural explorers and craft enthusiasts. The town is inclusive, secular, pan-Indian and welcoming. Heritage roots with a living present; lived-in but loved, not a postcard. Core values: hospitality, craft, gathering and diversity.
+
+## 2. Emotional and artistic direction
+- Belonging is primary; wonder and curiosity are essential. Joy should be participatory, affection expressed through meaningful gifts, and quiet moments available without pressure to socialise. Nostalgia is subtle rather than the entire theme.
+- Visitors contribute to the town rather than merely consume content. Encourage spontaneous discoveries and encounters.
+- First occasion: an Indian winter evening, not a specific religious festival. A large Christmas tree is a seasonal landmark, not a requirement that everyone celebrate Christmas.
+- Dominant architecture: Himachali Kath-Kuni stone-and-timber construction, with selected Kashmiri carved wooden doors, lattice windows and balconies. Consistent architectural language; artisans may come from all regions of India.
+- One- and two-storey buildings, dark timber, slate roofs, stone foundations, warm amber windows, handwritten signs, stacked firewood, textiles, lanterns, chimney smoke and wooden bridges. Avoid generic exhibition booths and generic Western Christmas village architecture.
+- Himalayan terrain: gently sloping lanes, selected hillside elevations, distant mountain silhouettes and forested edges. Main square, gathering terraces and seating areas remain relatively flat and spacious. Provide step-free main routes; slopes connect places, not obstruct gathering.
+- Golden dusk at arrival, blue twilight in the middle, starry winter night at closing. Gentle snowfall, not a blizzard. Keep paths and merchandise visible. Proposed low-cost visual effects and reduced-effects setting for weaker devices.
+
+## 3. World layout and location inventory
+The following adjacency plan is agreed in principle; precise dimensions, orientation, coordinates and shop counts are proposed and adjustable after walking the prototype. Keep the playable area compact, with looping streets, visible landmarks and few dead ends. Mountains outside the playable area are scenery.
+
+```text
+                         MOUNTAINS / FOREST
+       Main forest bonfire --- Forest trail --- Stargazing terrace
+                 |                                   |
+       Community courtyard                  Hidden spring + small fire
+                 |                                   |
+       Art / poetry lane     Harsingar court     International café
+                 |                |                  |
+       Art studio / gifts --- CENTRAL SQUARE --- Café / bookshop lane
+                             Christmas tree
+                             Main stage (side)
+                 |                |                  |
+           Artisan shops ----- Market loop ----- Craft shops
+                                  |
+                         Entrance / welcome
+```
+
+Diagram is schematic, not a surveyed map. The hidden spring is specifically behind the main café. Main bonfire should be close to the square (proposed 10–15 seconds of avatar walking), slightly elevated, with a view toward the town and distant stage sound. Main stage sits to the side of the Christmas tree with clear sightlines; community performance space is separate and acoustically isolated. Quiet spring must not receive loud stage music. Exact routes and distances require testing.
+
+| ID | Place | Design and activities |
+|---|---|---|
+| entrance | Town entrance | Welcome host, orientation, avatar setup access, map, activity directory, invite/join friends. |
+| square | Central square | Large Himalayan fir Christmas tree, handmade ornaments, wishing wall/tree, photos, public gathering, closing ritual; no central bonfire. |
+| stage | Professional main stage | Wooden open stage beside tree, audience space, folk/indie live music, dedications, applause, tips, group Nati, artist-invited singalong. |
+| community | Community performance courtyard | Separate visitor stage for singing, poetry, guitar, comedy and open mic; host-managed tokens. Community piano/instruments may be placed here or under a canopy near square (proposed). |
+| fire_main | Main forest bonfire | Large fire in nearby deodar clearing, incomplete ring of benches/logs, chai counter, storytelling, Antakshari, informal singing, open-chair conversations. |
+| cafe_main | International café | Communal chai table, small tables, window seating, welcoming host, conversations across countries; rear path to spring. |
+| cafes | Smaller cafés | Card games, chess, carrom, quiet conversations, table seating. |
+| market | Artisan lane / market loop | Open-front shops, craft demonstrations, real merchandise, social terraces. |
+| art | Art studio | Portrait commissions, easels, collaborative painting, art displays. |
+| poetry | Poetry and letter shop | Resident poet, original personalised handwritten poems and letters, physical delivery where supported. |
+| books | Bookshop / reading corner | Books, literary conversation, quiet reading; secret bookshop discovery may be a separate nook. |
+| gifts | Gift shops | Keepsakes, postcards, wrapping, gift messages, surprise gifts. |
+| flowers | Harsingar courtyard | Fallen flowers, collect and make garlands, competition with prize, exchange garlands, photo opportunity. |
+| trail | Forest trail | Friendly hairy Himalayan mountain dog leading visitors, hidden poetry, mystery door, hidden artisan, viewpoints and discoveries. |
+| spring | Hidden freshwater spring | Behind café, mossy rocks, flowing water, footbridge, secluded seating and photography. |
+| fire_small | Small spring bonfire | Intimate gatherings and quiet conversations, distinct from main bonfire. |
+| stars | Stargazing terrace | Quiet seating, mountain views, night sky. |
+
+### Shop architecture
+Prefer permanent little shops belonging to the town, not identical stalls. Proposed reusable building types: open-front artisan shop, enclosed carved-wood boutique, covered textile stall and working artisan studio. Most shops should open toward the street; a few special interiors are explorable (proposed). Distinguish with signs, product displays, regional textiles and workspaces. Portrait shop has easel/seat; textile shop hanging shawls; poetry shop desk, ink and paper; toy shop wooden spinning tops and moving displays. Provide space outside each shop for visitors to mingle without blocking paths.
+
+### Natural environment
+Use Himalayan vegetation: deodar, blue pine, fir, chinar near sheltered courtyards; moss, ferns, pinecones, fallen leaves, snowy rocks, icicles, water ripples and footprints. Hidden flowers and natural discoveries rather than decoration everywhere. Candidate flowers: Bergenia, wild primulas, Buransh and sheltered winter camellias. Harsingar is retained for the garland activity as a deliberate storybook exception; several of these plants do not bloom in snowy December and camellias are a garden choice, not a claim of native Himalayan winter flora. Validate botanical details if strict realism is desired. Mountain dog, sleeping cat, occasional birds; fireflies are an optional magical discovery, not a realistic winter requirement.
+
+## 4. Visitor journey and interaction requirements
+1. Open website; see invitation and enter town. Optional interests: music, singing, poetry, stories, games, shopping, meeting people or exploring. Never force registration for activities.
+2. Choose a ready-made human avatar or customise appearance and outfit. Enter alone or with invited friends/family. Provide quick entry.
+3. Arrive at welcoming square; discover tree, host, stage, activity board and surrounding lanes. Explore freely or select a destination.
+4. Discover activities in three ways: optional entry interests, contextual buttons at activity locations, or global activity directory. Directory shows location, status, capacity/queue where relevant, and actions such as Watch, Take me there, I want to participate, Join queue.
+5. Guided walking is preferred (proposed): highlight a route, optionally follow it; do not force movement. Optional instant travel later. Keep tree as landmark and provide return-to-square guidance.
+6. Individual performances: choose activity, request participation, receive token, continue exploring, host draws/selects token, notify visitor, guide to correct venue, allow accept/decline and timeout. Group activities allow direct joining when capacity permits. Professional stage accepts dedications, not unsolicited visitor microphone access.
+7. Socialise, shop, discover hidden places, participate or simply watch. No forced introductions. At closing, host invites everyone to tree, final gentle song, wishes, goodbyes and group photo. Allow visitors to leave earlier.
+
+### Avatars and social mechanics
+Agreed: realistic human 3D avatars, selectable clothing. Proposed implementation: natural proportions and stylised-realistic rendering rather than expensive photorealism. Inclusive skin tones, faces, hair, body types; traditional Indian winter wear (pherans, shawls, kurtas, woollen sarees), contemporary coats, sweaters, boots, scarves, regional caps and fusion outfits. Ready-made options. Gestures: walk/run, sit correctly on chairs/benches, wave, smile/laugh, namaste, hold chai, clap, dance, give flower/gift, pose, warm hands by fire; instrument playing and other gestures later. Optional profiles with display name, broad location and interests; open to conversation / with friends / exploring modes. Open-chair indicator, conversation cards, communal chai ritual, optional introductions by hosts. Mutual friend requests, invitations and photo sharing later; never expose personal contacts without consent.
+
+Social-first activities: chess, carrom, cards, garland competition, collaborative painting, storytelling, Antakshari, open mic, song dedications, collective travelling story, group photographs, flower gifts, wishes and shared exploration. Human hosts initially welcome, introduce and moderate. Mute/block/report, consent-based microphones, no forced voice, text alternative. Private conversation spots are socially quiet, not a guarantee of confidentiality; group audio access must be enforced separately.
+
+## 5. Music, sound and evening arc
+Arrival: calm instrumentals, fire crackling. Middle: main folk or indie set, gentle Nati dance as energy peak. Closing: soft lullaby-like song, lanterns and communal farewell. Music is part of the town, not a nonstop concert. Scheduled anchors plus spontaneous activities. Candidate genres: gentle Pahari folk from Himachal/Uttarakhand, soft Kashmiri folk with santoor, indie-folk guitar songs about mountains/journeys/home, Northeast acoustic including English. One or two independent paid performers proposed for first event; candidates previously discussed include Ady Manral, Yuvraj and Group, Pandavaas, Pragnya Wakhlu, Taba Chake and Bipul Chettri; availability, fees and suitability not verified. Original town melody using flute/santoor/guitar is a proposed future brand asset.
+
+| Sound zone | Behaviour |
+|---|---|
+| Square/stage | Clear live music, softer along nearby lanes, absent at distant edges. |
+| Main bonfire | Crackling, local storytelling/singing/Antakshari, distant stage music at low volume. |
+| Community stage | Visitor performances, independent host queue; avoid interference with main stage. |
+| Cafés | Cups, kettle, soft background music, table/group conversations. |
+| Market | Gentle chatter and artisan voices nearby. |
+| Spring/reading/stars | Water, wind, quiet fire; no intrusive stage music. |
+
+Ambient sound: wind through deodars, chimes, kettle, snow footsteps, distant chatter. Clock tower chime proposed to mark key moments. Now-playing cards with artist/song/region and brief English context. Group voice bubbles with distance attenuation within permitted groups; optional open proximity conversation only with consent. Music ducks when group member speaks. Only authorised hosts broadcast announcements town-wide. Separate music/ambient/voice volume sliders and mute all; browser audio unlocked by user gesture. Turn-based singing to manage latency. Use original, licensed or public-domain material with appropriate rights; no unlicensed streaming. Tip jar and dedications subject to moderation and payment integration.
+
+## 6. Marketplace and fulfilment (pending validation)
+Real physical products, not merely virtual props. Social experience remains primary. Categories to test: personalised portraits, poems, handwritten letters, illustrated postcards, gifts, Kutch embroidery, Channapatna toys, Jaipur blue pottery, Madhubani, Dhokra, Kashmir papier-mâché, Pattachitra, Northeast bamboo/cane, miniature paintings, chikankari, textiles and books. Winter bakery is optional and local delivery only unless safe feasible fulfilment established. Books may have domestic or selected international delivery. Do not promise worldwide shipping. Show delivery eligibility based on destination, shipping cost, lead time, seller and product availability; real checkout only after fulfilment and policies validated. Digital flower gifts and virtual keepsakes may exist independently of physical orders. Future virtual try-on of real artisan clothing, premium stall placement and city-specific delivery markets are ideas, not first prototype requirements. Revenue/commission/pricing not decided.
+
+## 7. Development plan and engineering handoff
+### Phase A — first walkable prototype (start here)
+Build a local browser app with Himalayan terrain, compact connected streets, Kath-Kuni placeholder buildings, central tree, main stage, market lane, one café, main forest bonfire, hidden spring behind café and small fire. Reserve space for all other locations, including community courtyard. Golden dusk, gentle snowfall, distant mountains, basic human avatar and camera/movement. Use labelled procedural geometry or legally reusable assets until quality models are available. No accounts, real payments, voice servers or production multiplayer required for this phase. The prototype is for internal exploration, not a public event.
+
+### Phase B — interactive world
+Add avatar selection/outfits, sitting and gestures, activity directory, route guidance, shop interactions, garland collection, wishes, basic photo capability, ambient sound zones and controls. Mock activity status and token queues locally, explicitly labelled as demo data. Refine geometry, sightlines, mobile controls and assets after walking the world.
+
+### Phase C — social pilot
+Implement multiplayer authoritative movement/state, rooms, reconnect, group voice/text, consent and moderation, hosts, live stage audio, queues and notifications. Test with 3–4 friends before inviting 30–50 people (proposed pilot targets). Prioritise social interaction and reliable audio over elaborate commerce. Implement only the activities needed for a credible pilot; reserve others.
+
+### Phase D — marketplace and ongoing town
+Seller onboarding, catalogue, delivery eligibility, secure checkout, orders, commissions, fulfilment and support. Expand persistent identity, friendships, events, virtual clothing, new districts and international markets after evidence of demand.
+
+### Proposed technical stack (not locked)
+React + TypeScript + Vite; Three.js through React Three Fiber and Drei; Blender and licensed GLB/glTF assets; optional physics library such as Rapier if collision requirements justify it. Later Colyseus for multiplayer, LiveKit for voice and live audio, Supabase/Postgres for persistence/auth. Use browser-first responsive controls, keyboard/mouse and touch; no VR dependency. Evaluate alternatives before locking services. User is a Python/data engineer; provide clear setup instructions and explain unfamiliar frontend/3D concepts.
+
+### Proposed code organisation
+```text
+src/
+  app/             # entry, UI shell, settings
+  world/           # scene, terrain, buildings, vegetation, lighting, weather
+  world/config/    # location registry, paths, zones, spawn, asset manifests
+  player/          # avatar, camera, movement, collision, input
+  activities/      # directory, participation, queue state, guidance
+  audio/           # zones, settings, later voice integration
+  social/          # later multiplayer, groups, moderation
+  marketplace/     # later catalogue, fulfilment and checkout
+  ui/              # reusable accessible interface components
+public/assets/     # licensed models, textures, sounds and attribution
+```
+
+Keep world locations data-driven: stable ID, display name, position, orientation, bounds, elevation, linked path nodes, activity IDs, sound zone, visibility and phase. Use a route graph for guidance, not hard-coded UI destinations. Activity model: ID, venue ID, type, status, capacity, participation mode, host, start/end, queue. Later server-authoritative tokens and notifications. Separate public profile from private account information. Never expose secrets in client code. Use explicit mock adapters rather than fake successful purchases or live connections.
+
+### Prototype acceptance criteria
+- App starts locally with documented commands; no paid credentials required for Phase A.
+- Visitor can enter, move and navigate without falling through terrain or passing through major solid objects; camera remains usable.
+- Tree and stage visible from square; stage sightline not blocked by tree. Main fire nearby; hidden spring accessible behind café. Main routes are continuous and flat gathering areas are usable.
+- Golden dusk, light snowfall, warm timber/stone visual direction and mountains are recognisable; no generic flat exhibition hall.
+- Location labels/map allow developer to verify each required location; reserved areas are clearly identified.
+- Responsive desktop and basic touch input tested; measure frame rate/load time on actual target devices rather than claiming performance. Proposed target 30 FPS on representative lower-end devices, to validate.
+- README, asset provenance, known limitations, test results and next steps included. Build/typecheck passes. Do not claim tests that were not run.
+
+## 8. Testing Book — separate validation backlog
+| ID | Test / concern |
+|---|---|
+| T01 | Audio bleed between stage, community courtyard, bonfires and quiet areas. |
+| T02 | Music ducking and independent volume controls. |
+| T03 | Voice latency, turn-taking and Antakshari. |
+| T04 | Copyright, live covers, recordings and performance rights. |
+| T05 | Artist fees, availability, willingness and technical setup. |
+| T06 | Artist connectivity failure and authorised backup recording. |
+| T07 | English context and international visitor inclusion. |
+| T08 | Navigation, slopes, collision, route guidance and visibility. |
+| T09 | Tokens, queue fairness, notifications, no-shows and host controls. |
+| T10 | Independent activity discovery and willingness to participate. |
+| T11 | Crowd distribution, empty areas, walking distances and social density. |
+| T12 | Mobile/desktop performance, asset sizes, snow, lighting and slow internet. |
+| T13 | Consent, moderation, abuse reports, blocking and privacy. |
+| T14 | Domestic/international shipping, customs, food restrictions and delivery costs. |
+| T15 | Product demand, artisan participation and fulfilment reliability. |
+| T16 | Avatar quality, clothing fit, sitting and animation realism. |
+| T17 | Multiplayer reconnect, room capacity and audio reliability. |
+| T18 | Whether visitors feel belonging, return and invite friends; test against physical-event alternatives. |
+| T19 | Accessibility: touch, keyboard, readable controls, reduced motion, audio alternatives. |
+| T20 | Feasibility of December event; scope based on actual pilot readiness. |
+
+All tests pending unless documented otherwise. T16–T20 are additional proposed engineering/experience tests. Do not treat this backlog as completed work.
+
+## 9. Decision tracker and open business questions
+Q1 audience, Q2 Indian identity, Q3 emotions/activities, Q4 architecture, Q5 environment, Q7 social mechanics, Q8 music and Q9 initial layout: settled initial direction. Q6 merchandise: pending validation. Q10 date/duration/time zones, Q11 marketing, Q12 revenue/pricing, Q13 success criteria: pending. Q14 technology: proposed stack ready for prototype. Tentative event 19–20 December 2026; earlier ideas include 8:30 pm IST for India/UK/Gulf, separate US session if needed, free entry, 90 minutes, 20-minute music set. These are not final commitments. Candidate success signals: people stay 30+ minutes, form groups, buy where supported, ask about next event. No final metrics or budget. Three weeks is an ambitious timeline for a public multiplayer event; do not promise it based on a single-player prototype.
+
+## 10. Instructions to Claude / coding agent
+Read this entire specification before writing code. Inspect the existing repository if one exists; do not overwrite working files without understanding them. Start with Phase A only. Preserve all later requirements in a backlog and location registry. Propose a concise implementation plan and then create the runnable project in small verifiable steps. Use reusable components, data-driven world configuration, legally usable assets and clearly identified placeholders. Do not replace the Himalayan architecture with a generic city, remove the Christmas tree, place the main bonfire in the square, merge professional and visitor stages, or move the hidden spring away from behind the café. Keep the social-first vision. Ask only for decisions that block implementation; otherwise state assumptions and proceed. Provide exact installation/run commands, files changed, tests actually executed, limitations and next milestone. Prioritise a working walkable world over speculative backend complexity. Do not attempt to implement the whole product in one response.
