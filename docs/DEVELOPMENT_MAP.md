@@ -109,17 +109,17 @@ Deps: F01 · Tools: Python 3.10, standard library only (Pillow and pygltflib not
 
 # Layer 2: Visual Quality Experiment
 
-### V01 · Install and configure Blender — IN_PROGRESS
-Deps: F04 · Tools: Blender LTS (user installs), glTF Validator (free) · Known issues: not installed yet.
+### V01 · Install and configure Blender — COMPLETED
+Deps: F04 · Tools: Blender LTS (user installs), glTF Validator (free) · Known issues: Blender 5.2.5 LTS installed. `gltf-validator` approved and installed.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V01.1 | User installs Blender LTS; version pinned in `tools/blender/README.md` | `blender --version` recorded | — | PENDING |
-| V01.2 | **+** Wrapper script that finds Blender and runs scripts headless | One command works from the project root | — | PENDING |
-| V01.3 | `hello.py` exports a cube GLB | File passes the glTF validator | ASSET-05 | PENDING |
-| V01.4 | Determinism: two runs produce the same geometry hash | Hashes equal | ASSET-06 | PENDING |
+| V01.1 | User installs Blender LTS; version pinned in `tools/blender/README.md` | `blender --version` recorded | — | COMPLETED |
+| V01.2 | **+** Wrapper script that finds Blender and runs scripts headless | One command works from the project root | — | COMPLETED |
+| V01.3 | `hello.py` exports a cube GLB | File passes the glTF validator | ASSET-05 | COMPLETED |
+| V01.4 | Determinism: two runs produce the same geometry hash | Hashes equal | ASSET-06 | COMPLETED |
 
-### V02 · Generate authentic Kath-Kuni house — PENDING
+### V02 · Generate authentic Kath-Kuni house — IN_PROGRESS
 Deps: V01 · Tools: Blender Python (bpy)
 
 | # | Subtask | Done when | Tests | Status |

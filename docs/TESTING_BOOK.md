@@ -288,6 +288,8 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-11-30 | ASSET-05 (format check, test cube) | DEV-2 Dell, gltf-validator 2.0.0-dev.3.10 | `npm run validate:glb` on the cube and on a truncated copy | Pass: cube 0 errors, 0 warnings; broken copy rejected (exit 1). `npm run check` passes | session output |
+| 2026-11-30 | ASSET-06 (test cube) | DEV-2 Dell, Blender 5.2.5 LTS | `tools/blender/run.py hello.py` twice, SHA-256 compare | Pass: identical files; our reader finds 12 triangles; a crashing script exits 1. Official glTF validator not run yet | session output |
 | 2026-11-30 | G1 gate (REG-01…03, ASSET-01…03) | DEV-2 Dell | `git clone` → `npm ci` → `npm run check`; `npx playwright test` in the working copy | Pass: clean-clone check exit 0; 10/10 browser tests, 8/8 views within 1%. FPS not part of G1 baseline (no measurement yet) | session output |
 | 2026-11-30 | ASSET-01, ASSET-02, ASSET-03 | DEV-2 Dell, Python 3.10 | `npm run test:audit` and `npm run audit:assets` | Pass: 17/17 fixture tests; real manifest (0 assets) has 0 problems | `tools/audit/` |
 | 2026-11-30 | PERF-05, ASSET-04, ASSET-05 (checker only) | same | fixture tests | The checker rejects over-budget fixtures. No real assets exist yet, so asset compliance is untested | same |

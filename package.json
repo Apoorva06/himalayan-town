@@ -12,7 +12,8 @@
     "test:e2e": "playwright test",
     "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run audit:assets",
     "audit:assets": "python tools/audit/check_assets.py",
-    "test:audit": "python -m unittest discover -s tools/audit"
+    "test:audit": "python -m unittest discover -s tools/audit",
+    "validate:glb": "node tools/blender/validate.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
