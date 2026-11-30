@@ -63,3 +63,6 @@ tools/bench/dist/
 # Review renders and benchmark images (large, regenerable)
 docs/renders/
 docs/benchmarks/images/*.png
+
+# Other agents' working copies (git worktrees); each has its own branch
+.claude/worktrees/

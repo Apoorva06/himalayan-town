@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 // Browser tests run against the production build (vite preview).
 export default defineConfig({
   testDir: 'tests/e2e',
+  testIgnore: ['**/.claude/**'],
   timeout: 90_000,
   retries: 0,
   workers: 1,
