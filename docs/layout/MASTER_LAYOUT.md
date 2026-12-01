@@ -76,12 +76,12 @@ The plan now shows contours every 1 m, a spot height at each place, every existi
 | Welcome garden | +0.3 | | Secret spring (in a hollow) | +1.5 |
 | Naula pocket | +1.0 | | Bookshop | +2.6 |
 | Christmas square, stage, Mountain Table | +1.8 | | Harsingar garden | +3.0 |
-| Side lane courtyard | +1.3 | | Kashmiri hall | +4.0 |
+| Side lane courtyard | +1.3 | | Kashmiri hall (forecourt entrance +3.5) | +3.8 |
 | Scenic viewpoint | +1.0 | | Forest bonfire | +5.0 |
 | | | | Stargazing terrace | +8.0 |
 | | | | Hidden trail, highest point | +9.0 |
 
-- **Step-free:** every main route stays within 8.3% on average. The steepest are bookshop to hall (8.2%) and square to garden (7.1%). The app's terrain must grade each path evenly between places, as TECHNICAL_SPEC §5.1 already plans; the contours on the plan are only a drawing aid.
+- **Step-free:** every main route stays within 8.3% on average. The steepest are the lane up to the Kashmiri hall (7.4%) and the path up to the bonfire (7.3%). The app's terrain must grade each path evenly between places, as TECHNICAL_SPEC §5.1 already plans; the contours on the plan are only a drawing aid.
 - **Final.** These heights are now the final values in TECHNICAL_SPEC §5.1 (it previously had older, square-based numbers). The side views show every route's grade.
 
 **Trees:**
@@ -97,7 +97,7 @@ The plan now shows contours every 1 m, a spot height at each place, every existi
 | International café | `docs/cafe/` round 3c: 12 × 9 m, stream balcony, footbridge, spring screen | Footprint, balcony, stream and screen drawn; centre unchanged |
 | The Mountain Table Khel Khilona | `docs/cafe/MOUNTAIN_TABLE_PLAN.md`: 9 × 7 m, door and porch facing the square, no terrace | Footprint, doorstep and the scenic lane's bend applied |
 | Chitthi Ghar | `docs/chitti_ghar/FLOOR_PLAN.md` (proposed): 8.8 × 6.4 m, street front unchanged | Footprint applied; **the scenic lane now starts further east** so it clears the building |
-| Kashmiri hall + kahwa forecourt | `tools/blender/kashmiri_courtyard.py`: one venue, 15 × 23 m | **Placed for the first time:** entrance arch on the lane at (−23, −31), the venue running west to the hall. Needs your OK |
+| Kashmiri hall + kahwa forecourt | `tools/blender/kashmiri_courtyard.py`: one venue, 15 × 23 m | **Placed as in your drawing (approved 2 Dec 2026):** west side, between the bookshop and the bonfire. Entered from the south (arch at (−31, −21.5)), the hall's performer end towards the forest; a short lane branches to it |
 
 ## Rule checks
 
@@ -107,11 +107,11 @@ The plan now shows contours every 1 m, a spot height at each place, every existi
 | Square to bonfire 40–60 m, visible | 58 m, bonfire at +5 m | ✅ |
 | The artisan street is the shortest way in | Street 45 m; scenic lane 85 m; side lane 19 m longer | ✅ |
 | A live stall in view from the welcome garden | Chitthi Ghar 8 m | ✅ |
-| Kashmiri hall at least 30 m from the main stage | 45 m | ✅ |
+| Kashmiri hall at least 30 m from the main stage | 48 m | ✅ |
 | Spring behind the café, within 25 m | 17 m, on the far side from the square | ✅ |
 | Tree in the square; no bonfire there | Nearest fire is the welcome angithi, 47 m away | ✅ |
 | Quiet places at least 30 m from the stage | Garden 30 m, bookshop 35 m, spring 39 m, stars 55 m | ✅ |
-| Step-free main routes (≤ 8.3%) | Steepest average grade 8.2% (bookshop to hall); all others 7.1% or less | ✅ planned; re-measure in W01 |
+| Step-free main routes (≤ 8.3%) | Steepest average grade 7.4% (lane up to the Kashmiri hall) | ✅ planned; re-measure in W01 |
 
 Elevations relative to the gate: square +1.8 m, café +2.5 m, spring +1.5 m (in a hollow), hall +4 m, bonfire +5 m, stars +8 m, trail up to +9 m. The stone steps between the spring and the stars are not step-free; the lower trail is.
 
@@ -134,12 +134,12 @@ Free time (no stage event). "Near" = other visitors within 25 m, where faces bec
 |---|---|---|---|---|---|
 | Junctions / unintended dead ends | 2 / 9 | 10 / 0 | 12 / 2 | 7 / 0 | **8 / 0** |
 | Square area (people it needs) | 804 m² (29) | 804 m² (29) | 396 m² (14) | 396 m² (14) | **317 m² (11)** |
-| Paved paths | 264 m | 539 m | 465 m | 383 m | 487 m |
+| Paved paths | 264 m | 539 m | 465 m | 383 m | 497 m |
 | Arrival to square | 50 m | 50 m | 44 m | 52 m | 53 m |
-| Square to bonfire / café / hall | 80 / 44 / 63 m | 78 / 41 / 63 m | 39 / 36 / 61 m | 55 / 31 / 51 m | **58 / 34 / 41 m** |
-| 15 visitors: near / in square / seen on arrival | 3.3 / 3.5 / 7.5 | 3.3 / 3.1 / 7.2 | 5.0 / 2.8 / 9.8 | 3.7 / 2.6 / 7.0 | **4.3 / 2.9 / 8.9** |
-| 30 visitors: near / in square / seen on arrival | 6.8 / 7.0 / 15.1 | 6.9 / 6.2 / 14.4 | 10.4 / 5.7 / 19.6 | 7.7 / 5.1 / 13.9 | **8.9 / 5.8 / 17.8** |
-| 50 visitors: near / in square / seen on arrival | 11.4 / 11.7 / 25.2 | 11.6 / 10.4 / 24.0 | 17.6 / 9.6 / 32.6 | 12.9 / 8.4 / 23.1 | **14.9 / 9.7 / 29.7** |
+| Square to bonfire / café / hall | 80 / 44 / 63 m | 78 / 41 / 63 m | 39 / 36 / 61 m | 55 / 31 / 51 m | **58 / 34 / 42 m** |
+| 15 visitors: near / in square / seen on arrival | 3.3 / 3.5 / 7.5 | 3.3 / 3.1 / 7.2 | 5.0 / 2.8 / 9.8 | 3.7 / 2.6 / 7.0 | **4.2 / 2.9 / 8.9** |
+| 30 visitors: near / in square / seen on arrival | 6.8 / 7.0 / 15.1 | 6.9 / 6.2 / 14.4 | 10.4 / 5.7 / 19.6 | 7.7 / 5.1 / 13.9 | **8.7 / 5.8 / 17.8** |
+| 50 visitors: near / in square / seen on arrival | 11.4 / 11.7 / 25.2 | 11.6 / 10.4 / 24.0 | 17.6 / 9.6 / 32.6 | 12.9 / 8.4 / 23.1 | **14.7 / 9.7 / 29.5** |
 
 What this says:
 - **C-final beats C** on every social measure: about 15% more people within 25 m, and about 28% more people seen on arrival.

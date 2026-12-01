@@ -216,12 +216,12 @@ interface AssetEntry {        // public/assets/assets.manifest.json
   | Secret spring (water in a hollow) | +1.5 | −0.3 |
   | Bookshop & reading room | +2.6 | +0.8 |
   | Harsingar garden | +3.0 | +1.2 |
-  | Kashmiri hall and forecourt | +4.0 | +2.2 |
+  | Kashmiri hall (forecourt entrance +3.5) | +3.8 | +2.0 |
   | Forest bonfire | +5.0 | +3.2 |
   | Stargazing terrace | +8.0 | +6.2 |
   | Hidden scenic trail (highest point) | +9.0 | +7.2 |
 
-  Source of truth: `HEIGHTS` in `tools/layout/review.py` (W00.1 copies it into `src/world/config/`). Every main route's average grade is ≤ 8.3% (steepest: bookshop → hall 8.2%). The café's rear path to the spring is 10.1% straight, so it uses the café design's switchback (8%).
+  Source of truth: `HEIGHTS` in `tools/layout/review.py` (W00.1 copies it into `src/world/config/`). Every main route's average grade is ≤ 8.3% (steepest: the lane up to the Kashmiri hall, 7.4%). The café's rear path to the spring is 10.1% straight, so it uses the café design's switchback (8%).
 - **Step-free rule:** the gradient on `main` route edges is ≤ 1:12 (8.3%), the common accessibility ramp limit. Gathering plateaus are ≤ 2%. Both are enforced by unit test `NAV-03`.
 - Mesh: a 220 × 220 m `PlaneGeometry` at ~1 m resolution, displaced on the CPU at load. Beyond it, a low-poly skirt reaches the mountain ring.
 - Ground material: `MeshStandardMaterial` with a small shader extension (`onBeforeCompile`). It blends **snow / packed-earth path / stone paving** using a splat texture generated at startup from the route graph, so paths always match the routes.

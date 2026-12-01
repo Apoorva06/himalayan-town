@@ -132,15 +132,15 @@ CF = layout(
            'sq_ne': (6, -9), 'art': (-10, -2), 'games': (8.2, 10), 'bend': (8.3, 5.2), 'sl1': (-7, 19.5), 'aangan': (-18, 17), 'sl2': (-14, 9),
            'sc1': (14.5, 42.5), 'view': (23, 27), 'sc3': (20, 4), 'sc4': (21, -8), 'cl': (15, -16), 'cafe': (25, -22), 'rear': (27, -29),
            'spring': (31, -38), 'smallfire': (37, -42), 'stars': (29, -56), 'lt1': (14, -61), 'lt2': (-6, -60), 'wl': (-15, -11),
-           'books': (-20, -16), 'hall': (-22, -31), 'garden': (-7, -26), 'ul2': (-13, -39), 'bonfire': (-22, -53),
+           'books': (-20, -16), 'hl': (-21, -22), 'hall': (-31, -21.5), 'garden': (-7, -26), 'ul2': (-13, -39), 'bonfire': (-22, -53),
            'v1': (-34, -66), 'v2': (-20, -73), 'v3': (-4, -77), 'v4': (11, -73), 'v5': (21, -66)},
     edges=[('gate', 'chowk', 'main'), ('chowk', 'b1', 'main'), ('b1', 'naula', 'main'), ('naula', 'b2', 'main'), ('b2', 'sq_s', 'main'),
            ('sq_s', 'sq', 'main'), ('chowk', 'welcome', 'secondary'), ('b1', 'letters', 'main'), ('naula', 'fortune', 'main'),
            ('naula', 'sl1', 'secondary'), ('sl1', 'aangan', 'secondary'), ('aangan', 'sl2', 'secondary'), ('sl2', 'sq_sw', 'secondary'),
            ('sq_sw', 'sq', 'main'), ('chowk', 'sc1', 'secondary'), ('sc1', 'view', 'secondary'), ('view', 'sc3', 'secondary'),
            ('sc3', 'bend', 'secondary'), ('bend', 'games', 'secondary'), ('games', 'sq', 'main'), ('sc3', 'sc4', 'secondary'), ('sc4', 'cafe', 'secondary'),
-           ('sq', 'art', 'main'), ('sq', 'sq_nw', 'main'), ('sq_nw', 'wl', 'main'), ('wl', 'books', 'main'), ('books', 'hall', 'main'),
-           ('hall', 'bonfire', 'main'), ('sq', 'sq_n', 'main'), ('sq_n', 'garden', 'main'), ('garden', 'ul2', 'main'), ('ul2', 'bonfire', 'main'),
+           ('sq', 'art', 'main'), ('sq', 'sq_nw', 'main'), ('sq_nw', 'wl', 'main'), ('wl', 'books', 'main'), ('books', 'hl', 'main'), ('hl', 'hall', 'main'),
+           ('hl', 'bonfire', 'main'), ('sq', 'sq_n', 'main'), ('sq_n', 'garden', 'main'), ('garden', 'ul2', 'main'), ('ul2', 'bonfire', 'main'),
            ('sq', 'sq_ne', 'main'), ('sq_ne', 'cl', 'main'), ('cl', 'cafe', 'main'), ('cafe', 'rear', 'secondary'), ('rear', 'spring', 'secondary'),
            ('spring', 'smallfire', 'secondary'), ('spring', 'stars', 'secondary'), ('stars', 'lt1', 'main'), ('lt1', 'lt2', 'main'),
            ('lt2', 'bonfire', 'main'), ('bonfire', 'v1', 'trail'), ('v1', 'v2', 'trail'), ('v2', 'v3', 'trail'), ('v3', 'v4', 'trail'),
@@ -451,7 +451,7 @@ def decorate():
                 (11, -7, -24, 'Harsingar garden (+ hidden nook)', None), (12, -22, -50, 'Main bonfire +5 m', ('6', 'Bonfire')),
                 (13, 21, -23, 'International cafe + terrace', ('7', 'International cafe')), (14, 30, -38, 'Hidden spring + small fire', None),
                 (15, 28, -56, 'Stargazing terrace +8 m', None), (16, -20, -71, 'Forest trail discoveries', None)],
-        notes=['Elevations relative to the gate (0 m): square +1.8,', 'cafe +2.5, spring +1.5 (hollow), hall +4,', 'bonfire +5, stars +8, trail up to +9.'],
+        notes=['Elevations relative to the gate (0 m): square +1.8,', 'cafe +2.5, spring +1.5 (hollow), hall +3.8,', 'bonfire +5, stars +8, trail up to +9.'],
     )
     B.update(
         hidden_nodes={'spring', 'stars', 'tr1', 'tr2', 'view'},
@@ -482,7 +482,7 @@ def decorate():
         plazas=[('#e2cfaa', CF_SQUARE)],
         areas=[('welcome garden', 0, 45, 18, 9, '#d5e6c8'), ('naula pocket', -2, 25, 11, 8, '#e6d6b6'), ('aangan', -19, 18, 11, 9, '#e6d6b6'),
                ('garden', -7, -26, 11, 9, '#d5e6c8'), ('bonfire', -22, -53, 16, 14, '#e6d7b7'), ('stars', 29, -56, 11, 9, '#e6d7b7'),
-               ('spring', 31, -38, 9, 8, '#9cc6dc'), ('hall court', -29.8, -31, 13.6, 15, '#e6d6b6'), ('cafe balcony', 32.3, -18.55, 2.6, 8.5, '#d9c39b'),
+               ('spring', 31, -38, 9, 8, '#9cc6dc'), ('hall court', -31, -28.3, 15, 13.6, '#e6d6b6'), ('cafe balcony', 32.3, -18.55, 2.6, 8.5, '#d9c39b'),
                ('viewpoint', 25, 27, 5, 5, '#e6d6b6')],
         buildings=[(-9, 45, 4, 4, BUILDING),                                   # welcome host's house
                    (8.65, 37.2, 8.8, 6.4, LIVE), (-10.5, 24.5, 5, 6, LIVE),       # Chitthi Ghar, Fortune cabin
@@ -490,9 +490,9 @@ def decorate():
                    (6.5, 30.5, 4, 5, BUILDING), (7.5, 24, 4, 5, BUILDING), (6.5, 16.5, 4, 5, BUILDING),      # craft shops, east row
                    (13, -3, 5, 8, '#5c3a22'), (14, 10, 9, 7, CAFE), (-13, -2, 6, 7, BUILDING),             # stage, The Mountain Table, art studio
                    (2, -13.5, 6, 4, BUILDING), (-10, -14, 4, 4, BUILDING),                                  # north edge of the square
-                   (-24, -16, 6, 6, BUILDING), (-41.3, -31, 9.4, 15, HALL), (25, -22, 12, 9, CAFE), (11, -73, 4, 4, BUILDING),
+                   (-24, -16, 6, 6, BUILDING), (-31, -39.8, 15, 9.4, HALL), (25, -22, 12, 9, CAFE), (11, -73, 4, 4, BUILDING),
                    (6.5, 44.5, 2, 1.5, CART), (1.5, 22.5, 1.5, 1.5, CART), (-4.5, 7.5, 1.5, 1.5, CART)],  # Town Life carts: chai, chestnuts, balloons
-        reserved=[(-25, 18, 5, 6), (-19, 24.5, 6, 4), (14, 24, 5, 5), (-17, -24, 5, 5)],
+        reserved=[(-25, 18, 5, 6), (-19, 24.5, 6, 4), (14, 24, 5, 5), (-15, -25, 5, 5)],
         swatches=[(BUILDING, 'Building (shops: lit, "Opening soon")', False), (LIVE, 'Live stall (staffed at events)', False),
                   (CAFE, 'Cafe', False), (HALL, 'Kashmiri hall', False), (CART, 'Town Life cart (spot reserved, built at the end)', False),
                   ('#2f5d3f', 'Existing tree (from the app)', False), ('#d23a2a', 'Existing tree in the way', False),
@@ -514,7 +514,7 @@ def decorate():
                 (8, 14, 10, 'The Mountain Table Khel Khilona: 9 x 7 m, porch to the square', ('6', 'The Mountain Table Khel Khilona')),
                 (9, -13, -2, 'Art studio: shared canvas, art & poetry', ('7', 'Art studio', 'left')),
                 (10, -24, -16, 'Bookshop & reading room (quiet)', ('8', 'Bookshop')),
-                (11, -38, -31, 'Kashmiri hall + kahwa forecourt (venue 15 x 23 m): open mic', ('9', 'Kashmiri hall')),
+                (11, -31, -36, 'Kashmiri hall + kahwa forecourt (15 x 23 m, entered from the south): open mic', ('9', 'Kashmiri hall')),
                 (12, -7, -26, 'Harsingar garden: quiet storytelling', ('10', 'Harsingar garden')),
                 (13, -22, -53, 'Forest bonfire (+5 m): group singing', ('11', 'Forest bonfire')),
                 (14, 25, -22, 'International cafe 12 x 9 m + stream balcony', ('12', 'International cafe')),
@@ -525,7 +525,7 @@ def decorate():
                 (19, 23, 27, 'Scenic lane: valley viewpoint', None),
                 (20, 9, 46.5, 'Town Life: chai stall by the angithi', None), (21, 2, 20, 'Town Life: chestnut seller', None),
                 (22, -7, 4.5, 'Town Life: balloon cart at the street mouth', None)],
-        notes=['Elevations relative to the gate (0 m): square +1.8,', 'cafe +2.5, spring +1.5 (hollow), hall +4,', 'bonfire +5, stars +8, trail up to +9.',
+        notes=['Elevations relative to the gate (0 m): square +1.8,', 'cafe +2.5, spring +1.5 (hollow), hall +3.8,', 'bonfire +5, stars +8, trail up to +9.',
                'Side and scenic lanes: narrower, dimmer, longer;', 'the artisan street is the obvious way in.'],
     )
 
@@ -543,7 +543,7 @@ def legend_a():
 HEIGHTS = [
     (0, 52, 0.0, 5), (0, 44, 0.3, 7), (1, 35, 0.6, 3), (-2, 25, 1.0, 5), (1, 17, 1.4, 3), (0, 0, 1.8, 9.5), (14, 10, 1.8, 5.5),
     (13, -3, 1.8, 4), (-13, -2, 2.0, 4), (-18, 17, 1.3, 5), (25, 27, 1.0, 3), (21, -8, 2.2, 2), (15, -16, 2.2, 2), (25, -22, 2.5, 7),
-    (31, -38, 1.5, 4), (37, -42, 1.6, 3), (-15, -11, 2.2, 2), (-22, -16, 2.6, 4), (-34.5, -31, 4.0, 9), (-7, -26, 3.0, 5),
+    (31, -38, 1.5, 4), (37, -42, 1.6, 3), (-15, -11, 2.2, 2), (-22, -16, 2.6, 4), (-31, -33, 3.8, 8), (-7, -26, 3.0, 5),
     (-13, -39, 4.0, 2), (-22, -53, 5.0, 8), (-6, -60, 6.0, 2), (14, -61, 7.0, 2), (29, -56, 8.0, 5), (-34, -66, 7.0, 2),
     (-20, -73, 8.5, 2), (-4, -77, 9.0, 2), (11, -73, 9.0, 2), (21, -66, 8.5, 2),
     # surroundings: mountains rise to the north, the valley falls away to the east and south
@@ -636,12 +636,12 @@ def tree_conflicts(lay):
 
 
 # planned trees: chinars by sheltered courtyards (TECHNICAL_SPEC 5.5) and the spring screen from the cafe design (tools/cafe/cafe_round3c.py)
-CHINARS = [(-12.5, -22.5), (-1.5, -31), (-25, 12.5), (-9, 50.5), (-28, -42)]
+CHINARS = [(-12.5, -22.5), (-1.5, -31), (-25, 12.5), (-9, 50.5), (-41, -26)]
 SPRING_SCREEN = [(23.2, -31.4, 1.4), (25.6, -32.2, 1.5), (28.1, -32.6, 1.5), (30.6, -32.7, 1.5), (33.1, -32.8, 1.5),
                  (35.2, -33.0, 1.2), (36.75, -33.1, 0.6), (21.0, -30.4, 1.3)]
 STREAM = [(33.9, -36.8), (36.0, -34.5), (36.2, -31.0), (35.5, -28.6), (34.5, -26.6), (34.6, -14.3), (35.5, -11.6)]
 FOOTBRIDGE = ((33.7, -28.6), (37.3, -28.6))
-SPOTS = [(0, 52), (0, 44), (-2, 25), (0, 0), (25, -22), (31, -38), (-22, -16), (-34.5, -31), (-7, -26), (-22, -53), (29, -56),
+SPOTS = [(0, 52), (0, 44), (-2, 25), (0, 0), (25, -22), (31, -38), (-22, -16), (-31, -33), (-7, -26), (-22, -53), (29, -56),
          (-4, -77), (-18, 17), (25, 27), (14, 10)]
 
 
@@ -726,8 +726,8 @@ PROFILES = [
      [('gate', 'Portal'), ('chowk', 'Welcome garden'), ('b1', 'Chitthi Ghar'), ('naula', 'Naula / Fortune cabin'), ('b2', ''), ('sq_s', ''),
       ('sq', 'Christmas square'), ('sq_n', ''), ('garden', 'Harsingar garden'), ('ul2', ''), ('bonfire', 'Forest bonfire'), ('lt2', ''),
       ('lt1', ''), ('stars', 'Stargazing terrace')]),
-    ('West: square, art studio lane, bookshop, Kashmiri hall, bonfire',
-     [('sq', 'Square'), ('sq_nw', ''), ('wl', ''), ('books', 'Bookshop'), ('hall', 'Kashmiri hall'), ('bonfire', 'Forest bonfire')]),
+    ('West: square, art studio lane, bookshop, Kashmiri hall',
+     [('sq', 'Square'), ('sq_nw', ''), ('wl', ''), ('books', 'Bookshop'), ('hl', 'Hall lane'), ('hall', 'Kashmiri hall forecourt')]),
     ('East: square, café lane, International café, rear path, secret spring (hidden), steps to the stars',
      [('sq', 'Square'), ('sq_ne', ''), ('cl', ''), ('cafe', 'International café'), ('rear', ''), ('spring', 'Secret spring'), ('stars', 'Stars (stone steps)')]),
 ]
@@ -822,8 +822,8 @@ def cf_report():
         'West market loop: square, street, naula, side lane, back to the square': ['sq', 'sq_s', 'b2', 'naula', 'sl1', 'aangan', 'sl2', 'sq_sw', 'sq'],
         'Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table': ['sq', 'sq_s', 'b2', 'naula', 'b1', 'chowk', 'sc1', 'view', 'sc3', 'bend', 'games', 'sq'],
         'Cafe loop: square, International cafe, valley edge, The Mountain Table': ['sq', 'sq_ne', 'cl', 'cafe', 'sc4', 'sc3', 'bend', 'games', 'sq'],
-        'Garden loop: square, Harsingar garden, bonfire, hall, bookshop, art lane': ['sq', 'sq_n', 'garden', 'ul2', 'bonfire', 'hall', 'books', 'wl', 'sq_nw', 'sq'],
-        'Village loop: art lane, hall, bonfire, lower trail, stars, spring, cafe': ['sq', 'sq_nw', 'wl', 'books', 'hall', 'bonfire', 'lt2', 'lt1', 'stars', 'spring', 'rear', 'cafe', 'cl', 'sq_ne', 'sq'],
+        'Garden loop: square, Harsingar garden, bonfire, hall, bookshop, art lane': ['sq', 'sq_n', 'garden', 'ul2', 'bonfire', 'hl', 'books', 'wl', 'sq_nw', 'sq'],
+        'Village loop: art lane, hall, bonfire, lower trail, stars, spring, cafe': ['sq', 'sq_nw', 'wl', 'books', 'hl', 'bonfire', 'lt2', 'lt1', 'stars', 'spring', 'rear', 'cafe', 'cl', 'sq_ne', 'sq'],
         'Forest loop: bonfire, hidden scenic trail, stars, lower trail': ['bonfire', 'v1', 'v2', 'v3', 'v4', 'v5', 'stars', 'lt1', 'lt2', 'bonfire'],
     }
     print()

@@ -263,7 +263,7 @@ Full regression; the dusk look approved; Dell performance within budget; rollbac
 *(W00 comes first; S01 follows it. See the development order.)*
 
 ### W00 · C-final layout in the town (greybox) — PENDING (next)
-Deps: F03, approved C-final layout · Plan: `docs/layout/MASTER_LAYOUT.md`, data in `tools/layout/review.py` · Known issues: the Kashmiri venue's position and the Chitti Ghar floor plan still need approval; building shapes are placeholders.
+Deps: F03, approved C-final layout · Plan: `docs/layout/MASTER_LAYOUT.md`, data in `tools/layout/review.py` · Known issues: the Chitti Ghar floor plan still needs approval; building shapes are placeholders.
 
 A plain-block version of the whole approved town that can be walked, so distances, heights and sightlines are judged before detailed building work. Single-player; activity spots are stored as data for multiplayer later.
 
@@ -289,7 +289,7 @@ Deps: F03 · Tools: simplex-noise (validate) or own noise · Known issues: the g
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors | Unit tested | NAV-09 | PENDING |
-| W01.2 | Plateaus from the **final C-final heights** (TECHNICAL_SPEC §5.1: gate 0, square +1.8, café +2.5, spring +1.5, hall +4, bonfire +5, stars +8, trail to +9) with smoothstep blending; W00.4 builds the first version | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
+| W01.2 | Plateaus from the **final C-final heights** (TECHNICAL_SPEC §5.1: gate 0, square +1.8, café +2.5, spring +1.5, hall +3.8, bonfire +5, stars +8, trail to +9) with smoothstep blending; W00.4 builds the first version | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
 | W01.3 | Terrain mesh (220 m, ~1 m grid) + skirt to the mountains | No seams; good FPS | PERF-02 | PENDING |
 | W01.4 | Player, camera and props follow `heightAt` | Nothing floating or sunken | NAV-09, CAM-02 | PENDING |
 | W01.5 | **+** Snow ground material from CC0 textures | Visual check | VIS-05 | PENDING |
@@ -395,7 +395,7 @@ Deps: W05 · Tools: CC0 water normal map
 | W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |
 
 ### W09 · Kashmiri community performance hall — PENDING (venue concept exists)
-Deps: W02, V06 (Kashmiri carved kit pieces) · Concept: `tools/blender/kashmiri_courtyard.py` (mehfil hall + kahwa forecourt, one 15 × 23 m venue; browser preview in `tools/venue-preview/`) · Known issues: its position on the C-final plan (entrance at (−23, −31), running west) needs the user's approval; references in `docs/visual-references/05-kashmiri-hall/`.
+Deps: W02, V06 (Kashmiri carved kit pieces) · Concept: `tools/blender/kashmiri_courtyard.py` (mehfil hall + kahwa forecourt, one 15 × 23 m venue; browser preview in `tools/venue-preview/`) · Position: as in the user's drawing (approved 2 Dec 2026), west side between the bookshop and the bonfire, entered from the south at (−31, −21.5); references in `docs/visual-references/05-kashmiri-hall/`.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
