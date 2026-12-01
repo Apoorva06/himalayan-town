@@ -284,7 +284,7 @@ UI clicks ───────────────────────�
 - **Zone mixer (pure function):** `mix(listenerPos, zones, sources) → { bedGains, musicGain, sourceGains }`. Beds crossfade over 1.5 s.
   - Stage music gain = distance attenuation × `musicAllowance` of the listener's zone. Allowances: square 1.0, lanes 0.5, main bonfire 0.15, café 0.2, community hall 0.1, **spring / reading / stars 0**.
   - Because the mixer is pure, audio-bleed requirement T01 is unit-testable in numbers.
-- **Ducking hook** (Phase C): `music` and `ambient` dip −6 dB while a group member speaks.
+- **Ducking hook** (Phase C): `music` and `ambient` dip −6 dB while someone you can hear is speaking (voice rules in §6.4).
 - **Formats:** Opus in `.webm` as primary, MP3 fallback, chosen by `canPlayType`. Loops are trimmed to sample-accurate loop points (`loopStart` / `loopEnd`) so encoder padding causes no clicks. Validate Safari playback (`AUD-08`).
 - **Captions (accessibility, T19):** optional small sound captions for notable sounds, e.g. "[ginger being crushed]", "[kettle whistling]".
 
@@ -349,6 +349,24 @@ Fire crackle (bonfires, two sizes), wind through deodars (gusting, layered), chi
 Music: only original, public-domain or properly licensed tracks (spec §5). For the prototype, use silence or a CC0 instrumental placeholder clearly labelled as such.
 
 ---
+
+### 6.4 Voice (Phase C; agreed 2 Dec 2026)
+
+Voice has four rules. Each venue in `src/world/config/` declares which one applies.
+
+| Situation | What you hear | Who hears you |
+|---|---|---|
+| **Walking around** (open town) | People within about **8–10 m**: louder when closer, fading to silence by 10 m. Soft background music keeps playing underneath. | People within the same 8–10 m |
+| **At a game table** (Chai & Games tables; also the Fortune cabin's one-to-one) | **Only your table**, at a steady level wherever you sit | Only your table. People walking past hear nothing, and the table hears nothing from them |
+| **During a performance** (Kashmiri hall open mic; main stage audience area) | **The performer**, clearly, everywhere inside the venue | Nobody: the **audience is muted** while the performance runs. Applause and Wah are sound effects, not microphones |
+| **Microphone** | — | The mic **starts off**. One tap turns it on or off, with a clear on/off indicator. It is off again after a reload or a rejoin, so there's no accidental noise from someone's kitchen |
+
+Implementation notes:
+- **Routing as a pure function:** `voiceGain(listener, speaker, venues) → 0…1` decides who hears whom, so the rules are unit-tested in numbers (VOI-01…VOI-05). Proximity uses a smooth falloff that is full volume up to about 2 m and reaches 0 at 10 m.
+- **Privacy is enforced on the server, not only by volume.** Table isolation and audience muting are applied as LiveKit subscription and publish permissions, so a muted or isolated track never reaches other people's browsers.
+- **Background music under voice** plays on the music bus and ducks −6 dB while someone you can hear is speaking (AUD-04).
+- **Venue boundaries** come from the venue bounds in the config, with a little hysteresis (about 1 m) so stepping on the edge doesn't flicker between rules.
+- **Hosts** can broadcast announcements town-wide (spec §5); that is the only exception to the rules above.
 
 ## 7. Custom Himalayan architecture: Blender + Python pipeline
 
@@ -505,7 +523,7 @@ Verify the licence on each asset page at download time. Licences can change and 
 ## 11. Later-phase design notes (Deferred)
 
 - **Phase B:** zustand-driven activity directory with **mock adapters** (`activities/mockAdapter.ts`, every item `demo: true`, visible "Demo data" badge); guided walking; sitting via GLB `SEAT_*` anchors; garland collection; wishes wall; photo capture with `canvas.toBlob`; audio sound zones and controls; mobile control refinement.
-- **Phase C:** Colyseus authoritative rooms (movement validated server-side, ~10–15 Hz state sync, client interpolation); reconnect tokens; LiveKit rooms per conversation group plus a broadcast track for the stage; consent-based mic; mute/block/report; host roles; server-side queues/tokens. Separate the public profile from the private account (Supabase RLS).
+- **Phase C:** Colyseus authoritative rooms (movement validated server-side, ~10–15 Hz state sync, client interpolation); reconnect tokens; LiveKit voice following §6.4: proximity voice in the open town, private rooms per game table and the Fortune cabin, performer-only broadcast in the hall and stage area; mic off by default; mute/block/report; host roles; server-side queues/tokens. Separate the public profile from the private account (Supabase RLS).
 - **Phase D:** catalogue, delivery eligibility rules, checkout through a payment provider, orders. **No real checkout before fulfilment is validated** (spec §6).
 
 ---

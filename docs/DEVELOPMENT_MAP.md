@@ -584,11 +584,12 @@ Deps: S02, A05 · Tools: LiveKit (validate) · Known issues: free-tier minute li
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | S04.1 | Voice feasibility spike: 2–4 people; mouth-to-ear latency measured | < 300 ms (target) | T03 | PENDING |
-| S04.2 | Group voice bubbles; only group members hear each other | Enforced server-side | T13 | PENDING |
-| S04.3 | Distance attenuation within the group | Behaves correctly | T01 | PENDING |
-| S04.4 | Consent-based mic (no forced voice) + push-to-talk/mute | Behaves correctly | T13 | PENDING |
+| S04.2 | Game tables (and the Fortune cabin): you hear only your table; people walking past don't hear you (TECHNICAL_SPEC §6.4) | Enforced server-side | VOI-03, T13 | PENDING |
+| S04.3 | Walking: hear people within about 8–10 m, louder when closer and fading away; soft background music underneath | Gain curve unit-tested; walkthrough | VOI-01, VOI-02, T01 | PENDING |
+| S04.4 | Mic starts off; one tap turns it on or off, with a clear indicator; off again after a reload | Nothing sent while off | VOI-05, RLD-02, T13 | PENDING |
 | S04.5 | Music and ambient ducking (ginger-crushing ducked under speech) | −6 dB, speech intelligible | AUD-04, ADK-V7, T02 | PENDING |
 | S04.6 | **+** Echo/headphone prompt; mic-permission error handling | Clear messages | — | PENDING |
+| S04.7 | Performance mode (Kashmiri hall open mic, main stage area): everyone in the venue hears the performer; the audience is muted | Enforced server-side | VOI-04 | PENDING |
 
 ### S05 · Text chat and private conversations — PENDING
 Deps: S02

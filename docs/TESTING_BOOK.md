@@ -211,6 +211,16 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 - Store answers as CSV in `tests/artifacts/listening/YYYY-MM-DD.csv`.
 - Six to eight friends or family members are enough for Phase A, and it costs nothing.
 
+### 7.3 Voice (Phase C; rules in TECHNICAL_SPEC §6.4)
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| VOI-01 | Walking: proximity gain from `voiceGain` | U + M (3 people) | Full up to ~2 m, falls smoothly, 0 at 10 m and beyond; in the walkthrough a speaker at 8 m is faint and at 12 m silent |
+| VOI-02 | Background music stays under conversation | R + M | Music audible while walking; ducks ~6 dB while someone in range speaks (AUD-04); speech stays intelligible |
+| VOI-03 | Game table isolation | U + M | Players at a table hear each other at a steady level; a person 1 m outside the table hears nothing and is not heard; the server denies the subscription (checked in the LiveKit room) |
+| VOI-04 | Performance mode | U + M | During a performance everyone inside the venue hears the performer; audience mics are muted by the server, and an audience member's speech never reaches others |
+| VOI-05 | Microphone default | E + M | The mic is off on entry and after a reload; one tap turns it on with a visible indicator; while off, no audio track is published |
+
 ## 8. Performance and loading (T12)
 
 | ID | Test | Method | Pass criteria |
