@@ -20,13 +20,13 @@ Numbers match the plan.
 | 5 | Artisan street | 6 craft shops, lit, with goods in the windows and an "Opening soon" story sign; a 2–3 item preview and a Notify me button | Always (shops open later) |
 | 6 | Christmas square | Meeting point; the tree, nightly tree lighting and the clock chime | Always |
 | 7 | Main stage | Scheduled performances and host announcements | Events |
-| 8 | **The Mountain Table Khel Khilona** | Chai, cards, chess and ludo; carrom later; terrace facing the stage | Always |
+| 8 | **The Mountain Table Khel Khilona** | Chai, cards, chess and ludo; carrom later; a porch with two benches facing the square | Always |
 | 9 | Art studio | Art & poetry: a shared canvas people draw on together | Always |
 | 10 | Bookshop & reading room | Quiet browsing and reading | Always |
 | 11 | Kashmiri hall | Open mic: sign-up list, the host calls people up, only the performer's mic is on | Events (not at the same time as the stage) |
 | 12 | Harsingar garden | Quiet storytelling in small circles | Always |
 | 13 | Forest bonfire | Group singing and conversation in voice circles | Always; singing at events |
-| 14 | International café | The main café, with a valley terrace | Always |
+| 14 | International café | The main café, with a balcony over the stream | Always |
 | 15 | Secret spring + small fire | Hidden; quiet one-to-one talks; fireflies at dusk | Hidden until found |
 | 16 | Stargazing terrace | Stars with Indian nakshatra names | Always (night) |
 | 17 | Hidden scenic trail | A walk with five small discoveries | Hidden until found |
@@ -49,7 +49,7 @@ The full Town Life list is in `PRODUCT_SPEC.md` §3; new items wait in the backl
 |---|---|---|
 | 1. Smaller square, edged by buildings | The round 27 m square became an irregular 18.5 × 19.5 m one. The stage forms its east edge, The Mountain Table the south-east corner, the art studio the west edge, and two buildings the north edge. | 317 m²: feels alive with about **11 people** (C: 14; today: 29) |
 | 2. A social arrival | The welcome host, an angithi with benches, Chitthi Ghar just ahead and the Fortune cabin queue further up the street | Chitthi Ghar **8 m** from the welcome garden; Fortune cabin 20 m |
-| 3. The artisan street is the main route | The side lane and the scenic lane are narrower, dimmer and longer, and are left off the visitor map | Street 45 m to the square; scenic lane **+29 m**; side lane +19 m |
+| 3. The artisan street is the main route | The side lane and the scenic lane are narrower, dimmer and longer, and are left off the visitor map | Street 45 m to the square; scenic lane **+40 m**; side lane +19 m |
 | 4. A lined street | 6 craft shops and the 2 live stalls stand shoulder to shoulder, about 8 m between fronts | 8 buildings along 25 m of street |
 
 Also from the review:
@@ -60,9 +60,44 @@ Also from the review:
 
 1. **Chitthi Ghar is on the artisan street,** as your plan says ("put it on the main path so everyone passes it"). The literary café's old plot on the west side becomes the **Bookshop & reading room**. That plot is 35 m from the stage, so the bookshop can be truly quiet (in A it was only 20 m away).
 2. **The Fortune cabin is at the naula pocket,** halfway up the street, where the side lane begins. Its queue is visible from the street.
-3. **The Mountain Table is on the square's south-east corner,** not the east side, because the stage takes the east edge. The scenic lane arrives between the two buildings.
-4. **Existing positions are kept** for the tree, stage, International café, spring, small fire, stars and bonfire. The café keeps the 11 × 8 m size from the café design proposal.
+3. **The Mountain Table is on the square's south-east corner,** not the east side, because the stage takes the east edge. The scenic lane arrives between the two buildings and bends round the café's porch.
+4. **Existing positions are kept** for the tree, stage, International café, spring, small fire, stars and bonfire.
 5. **The visitor map shows 13 places,** more than the review's suggested 7–9, because the two live stalls need to be easy to find. Arrival and the welcome garden could be merged into one spot.
+
+## Elevations, trees and water (added 2 December 2026)
+
+The plan now shows contours every 1 m, a spot height at each place, every existing tree in the app, the planned trees, and the stream.
+
+**Heights** are in metres above the gate, the datum the café designs already use:
+
+| Place | Height | | Place | Height |
+|---|---|---|---|---|
+| Gate | 0 | | International café floor | +2.5 |
+| Welcome garden | +0.3 | | Secret spring (in a hollow) | +1.5 |
+| Naula pocket | +1.0 | | Bookshop | +2.6 |
+| Christmas square, stage, Mountain Table | +1.8 | | Harsingar garden | +3.0 |
+| Side lane courtyard | +1.3 | | Kashmiri hall | +4.0 |
+| Scenic viewpoint | +1.0 | | Forest bonfire | +5.0 |
+| | | | Stargazing terrace | +8.0 |
+| | | | Hidden trail, highest point | +9.0 |
+
+- **Step-free:** every main route stays within 8.3% on average. The steepest are bookshop to hall (8.2%) and square to garden (7.1%). The app's terrain must grade each path evenly between places, as TECHNICAL_SPEC §5.1 already plans; the contours on the plan are only a drawing aid.
+- **TECHNICAL_SPEC §5.1 needs updating.** It uses the square as 0 and older values: café +0.5 (here +0.7 above the square), spring −0.5 (−0.3), hall +2 (+2.2), bonfire +3 (+3.2), stars +6 (+6.2), trail +5 (here up to +7.2), entrance −1 (here −1.8). I propose switching §5.1 to these C-final values.
+
+**Trees:**
+- **Existing:** the app has 170 trees, all outside the town's core. **6 are in the way of C-final:** 4 on the hidden scenic trail (the trail needs a narrow corridor), 1 on the Kashmiri venue's plot and 1 by a path. They are red on the plan; the tree list in `src/world/config/trees.ts` needs those clearings when the layout is built.
+- **Planned:** chinars at the Harsingar garden (2), the side lane courtyard, the welcome garden and beside the Kashmiri hall, as TECHNICAL_SPEC §5.5 asks ("near sheltered courtyards"); and the café design's 8-tree screen that hides the spring.
+
+**Water:** the stream beside the café, its wide calm reach and the footbridge come from the café design (round 3c).
+
+## Alignment with the place designs in progress
+
+| Place | Design | Change to this layout |
+|---|---|---|
+| International café | `docs/cafe/` round 3c: 12 × 9 m, stream balcony, footbridge, spring screen | Footprint, balcony, stream and screen drawn; centre unchanged |
+| The Mountain Table Khel Khilona | `docs/cafe/MOUNTAIN_TABLE_PLAN.md`: 9 × 7 m, door and porch facing the square, no terrace | Footprint, doorstep and the scenic lane's bend applied |
+| Chitthi Ghar | `docs/chitti_ghar/FLOOR_PLAN.md` (proposed): 8.8 × 6.4 m, street front unchanged | Footprint applied; **the scenic lane now starts further east** so it clears the building |
+| Kashmiri hall + kahwa forecourt | `tools/blender/kashmiri_courtyard.py`: one venue, 15 × 23 m | **Placed for the first time:** entrance arch on the lane at (−23, −31), the venue running west to the hall. Needs your OK |
 
 ## Rule checks
 
@@ -70,13 +105,13 @@ Also from the review:
 |---|---|---|
 | Square 18–20 m across, edged by buildings | 18.5 × 19.5 m, 317 m² | ✅ |
 | Square to bonfire 40–60 m, visible | 58 m, bonfire at +5 m | ✅ |
-| The artisan street is the shortest way in | Street 45 m; scenic lane 75 m; side lane 19 m longer | ✅ |
+| The artisan street is the shortest way in | Street 45 m; scenic lane 85 m; side lane 19 m longer | ✅ |
 | A live stall in view from the welcome garden | Chitthi Ghar 8 m | ✅ |
 | Kashmiri hall at least 30 m from the main stage | 45 m | ✅ |
 | Spring behind the café, within 25 m | 17 m, on the far side from the square | ✅ |
 | Tree in the square; no bonfire there | Nearest fire is the welcome angithi, 47 m away | ✅ |
 | Quiet places at least 30 m from the stage | Garden 30 m, bookshop 35 m, spring 39 m, stars 55 m | ✅ |
-| Step-free main routes | Planned with the elevations below; **measured only once the terrain exists (W01)** | — |
+| Step-free main routes (≤ 8.3%) | Steepest average grade 8.2% (bookshop to hall); all others 7.1% or less | ✅ planned; re-measure in W01 |
 
 Elevations relative to the gate: square +1.8 m, café +2.5 m, spring +1.5 m (in a hollow), hall +4 m, bonfire +5 m, stars +8 m, trail up to +9 m. The stone steps between the spring and the stars are not step-free; the lower trail is.
 
@@ -85,8 +120,8 @@ Elevations relative to the gate: square +1.8 m, café +2.5 m, spring +1.5 m (in 
 | Loop | Length | At 2.2 m/s (proposed walk) |
 |---|---|---|
 | West market loop: square, street, naula pocket, side lane, back to the square | 70 m | 32 s |
-| Café loop: square, International café, valley edge, The Mountain Table | 82 m | 37 s |
-| Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table | 120 m | 54 s |
+| Café loop: square, International café, valley edge, The Mountain Table | 90 m | 41 s |
+| Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table | 130 m | 59 s |
 | Garden loop: square, Harsingar garden, bonfire, hall, bookshop, art studio | 121 m | 55 s |
 | Forest loop: bonfire, hidden trail, stars, lower trail | 144 m | 65 s |
 | Village loop: art studio, hall, bonfire, lower trail, stars, spring, café | 186 m | 84 s |
@@ -99,16 +134,16 @@ Free time (no stage event). "Near" = other visitors within 25 m, where faces bec
 |---|---|---|---|---|---|
 | Junctions / unintended dead ends | 2 / 9 | 10 / 0 | 12 / 2 | 7 / 0 | **8 / 0** |
 | Square area (people it needs) | 804 m² (29) | 804 m² (29) | 396 m² (14) | 396 m² (14) | **317 m² (11)** |
-| Paved paths | 264 m | 539 m | 465 m | 383 m | 476 m |
+| Paved paths | 264 m | 539 m | 465 m | 383 m | 487 m |
 | Arrival to square | 50 m | 50 m | 44 m | 52 m | 53 m |
 | Square to bonfire / café / hall | 80 / 44 / 63 m | 78 / 41 / 63 m | 39 / 36 / 61 m | 55 / 31 / 51 m | **58 / 34 / 41 m** |
-| 15 visitors: near / in square / seen on arrival | 3.3 / 3.5 / 7.5 | 3.3 / 3.1 / 7.2 | 5.0 / 2.8 / 9.8 | 3.7 / 2.6 / 7.0 | **4.2 / 3.0 / 8.8** |
-| 30 visitors: near / in square / seen on arrival | 6.8 / 7.0 / 15.1 | 6.9 / 6.2 / 14.4 | 10.4 / 5.7 / 19.6 | 7.7 / 5.1 / 13.9 | **8.6 / 6.1 / 17.7** |
-| 50 visitors: near / in square / seen on arrival | 11.4 / 11.7 / 25.2 | 11.6 / 10.4 / 24.0 | 17.6 / 9.6 / 32.6 | 12.9 / 8.4 / 23.1 | **14.6 / 10.1 / 29.4** |
+| 15 visitors: near / in square / seen on arrival | 3.3 / 3.5 / 7.5 | 3.3 / 3.1 / 7.2 | 5.0 / 2.8 / 9.8 | 3.7 / 2.6 / 7.0 | **4.3 / 2.9 / 8.9** |
+| 30 visitors: near / in square / seen on arrival | 6.8 / 7.0 / 15.1 | 6.9 / 6.2 / 14.4 | 10.4 / 5.7 / 19.6 | 7.7 / 5.1 / 13.9 | **8.9 / 5.8 / 17.8** |
+| 50 visitors: near / in square / seen on arrival | 11.4 / 11.7 / 25.2 | 11.6 / 10.4 / 24.0 | 17.6 / 9.6 / 32.6 | 12.9 / 8.4 / 23.1 | **14.9 / 9.7 / 29.7** |
 
 What this says:
-- **C-final beats C** on every social measure: 12–14% more people within 25 m, and about 25% more people seen on arrival.
-- **The square fills up.** With 30 visitors in free time, the square holds 55% of what it needs, against 36% in C and 24% today. With 50 visitors it is nearly full (10 of 11).
+- **C-final beats C** on every social measure: about 15% more people within 25 m, and about 28% more people seen on arrival.
+- **The square fills up.** With 30 visitors in free time, the square holds 53% of what it needs, against 36% in C and 24% today. With 50 visitors it is nearly full (about 10 of 11).
 - **B is still the densest,** but it has the most junctions and the weakest quiet places; the review explains why C's family was chosen.
 - **Caveats:** part of the gain comes from the two live stalls drawing people onto the street. The simulation also ignores walls and camera view, so the greybox walkthrough has the final say.
 

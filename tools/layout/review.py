@@ -1,6 +1,7 @@
 """Design review: four layouts measured the same way, plus labelled plans and visitor maps.
 
-    python tools/layout/review.py
+    python tools/layout/review.py               # plans + all measurements (several minutes)
+    python tools/layout/review.py --plans-only  # redraw the plans only
 
 Coordinates are metres in the app's frame: x east, z south (the forest and mountains are at negative z).
 Standard library only. Writes SVGs to docs/layout/review/ and prints metrics as Markdown tables.
@@ -128,8 +129,8 @@ CF = layout(
     'C-final. Your concept + four fixes',
     nodes={'gate': (0, 52), 'chowk': (0, 44), 'welcome': (-8, 45), 'letters': (3.5, 36.5), 'b1': (1, 35), 'naula': (-2, 25),
            'fortune': (-7, 25), 'b2': (1, 17), 'sq_s': (0, 10), 'sq': (0, 0), 'sq_sw': (-7, 7), 'sq_nw': (-7, -8), 'sq_n': (-3, -10),
-           'sq_ne': (6, -9), 'art': (-10, -2), 'games': (9.5, 6), 'sl1': (-7, 19.5), 'aangan': (-18, 17), 'sl2': (-14, 9),
-           'sc1': (11, 40), 'view': (23, 27), 'sc3': (20, 4), 'sc4': (21, -8), 'cl': (15, -16), 'cafe': (25, -22), 'rear': (27, -29),
+           'sq_ne': (6, -9), 'art': (-10, -2), 'games': (8.2, 10), 'bend': (8.3, 5.2), 'sl1': (-7, 19.5), 'aangan': (-18, 17), 'sl2': (-14, 9),
+           'sc1': (14.5, 42.5), 'view': (23, 27), 'sc3': (20, 4), 'sc4': (21, -8), 'cl': (15, -16), 'cafe': (25, -22), 'rear': (27, -29),
            'spring': (31, -38), 'smallfire': (37, -42), 'stars': (29, -56), 'lt1': (14, -61), 'lt2': (-6, -60), 'wl': (-15, -11),
            'books': (-20, -16), 'hall': (-22, -31), 'garden': (-7, -26), 'ul2': (-13, -39), 'bonfire': (-22, -53),
            'v1': (-34, -66), 'v2': (-20, -73), 'v3': (-4, -77), 'v4': (11, -73), 'v5': (21, -66)},
@@ -137,7 +138,7 @@ CF = layout(
            ('sq_s', 'sq', 'main'), ('chowk', 'welcome', 'secondary'), ('b1', 'letters', 'main'), ('naula', 'fortune', 'main'),
            ('naula', 'sl1', 'secondary'), ('sl1', 'aangan', 'secondary'), ('aangan', 'sl2', 'secondary'), ('sl2', 'sq_sw', 'secondary'),
            ('sq_sw', 'sq', 'main'), ('chowk', 'sc1', 'secondary'), ('sc1', 'view', 'secondary'), ('view', 'sc3', 'secondary'),
-           ('sc3', 'games', 'secondary'), ('games', 'sq', 'main'), ('sc3', 'sc4', 'secondary'), ('sc4', 'cafe', 'secondary'),
+           ('sc3', 'bend', 'secondary'), ('bend', 'games', 'secondary'), ('games', 'sq', 'main'), ('sc3', 'sc4', 'secondary'), ('sc4', 'cafe', 'secondary'),
            ('sq', 'art', 'main'), ('sq', 'sq_nw', 'main'), ('sq_nw', 'wl', 'main'), ('wl', 'books', 'main'), ('books', 'hall', 'main'),
            ('hall', 'bonfire', 'main'), ('sq', 'sq_n', 'main'), ('sq_n', 'garden', 'main'), ('garden', 'ul2', 'main'), ('ul2', 'bonfire', 'main'),
            ('sq', 'sq_ne', 'main'), ('sq_ne', 'cl', 'main'), ('cl', 'cafe', 'main'), ('cafe', 'rear', 'secondary'), ('rear', 'spring', 'secondary'),
@@ -321,6 +322,7 @@ def draw_plan(key, title, legend, visitor=False):
         d = ' '.join(f'{"M" if i == 0 else "L"}{px(*p)[0]:.1f},{px(*p)[1]:.1f}' for i, p in enumerate(poly)) + ' Z'
         o.append(f'<path d="{d}" fill="#ece4d3"/>')
     if not visitor:
+        o += lay.get('svg_under', [])
         for kind, x, z, r in lay['zones']:
             c, alpha = ZONE[kind]
             cx, cz = px(x, z)
@@ -367,6 +369,8 @@ def draw_plan(key, title, legend, visitor=False):
             tx, tz = px(*sight[3]) if len(sight) > 3 else ((p0[0] + p1[0]) / 2 + 6, (p0[1] + p1[1]) / 2)
             o.append(f'<line x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}" stroke="#8a2b8f" stroke-width="2" stroke-dasharray="2 4" marker-end="url(#ar)"/>'
                      f'<text x="{tx:.1f}" y="{tz:.1f}" font-size="11" fill="#8a2b8f">{esc(text)}</text>')
+    if not visitor:
+        o += lay.get('svg_over', [])
     for item in lay['labels']:
         n, x, z, text, show_visitor = item
         cx, cz = px(x, z)
@@ -472,25 +476,28 @@ def decorate():
         notes=['A ring lane with radial lanes: 8 ring junctions.', 'Every place within about 40 m of the square.'],
     )
     CF.update(
-        hidden_nodes={'spring', 'rear', 'smallfire'}, hidden_areas=('spring', 'aangan', 'viewpoint', 'cafe terrace'),
+        hidden_nodes={'spring', 'rear', 'smallfire'}, hidden_areas=('spring', 'aangan', 'viewpoint', 'cafe balcony', 'hall court'),
         tree=(-5, -5), fires=[(-22, -53), (37, -42), (3, 46.5)],
-        ground=[[(-30, 60), (30, 60), (34, 30), (34, -30), (42, -46), (12, -68), (-30, -62), (-34, -24), (-32, 10)]],
+        ground=[[(-30, 60), (30, 60), (34, 30), (34, -30), (42, -46), (12, -68), (-30, -62), (-48, -40), (-48, -22), (-34, -12), (-32, 10)]],
         plazas=[('#e2cfaa', CF_SQUARE)],
         areas=[('welcome garden', 0, 45, 18, 9, '#d5e6c8'), ('naula pocket', -2, 25, 11, 8, '#e6d6b6'), ('aangan', -19, 18, 11, 9, '#e6d6b6'),
                ('garden', -7, -26, 11, 9, '#d5e6c8'), ('bonfire', -22, -53, 16, 14, '#e6d7b7'), ('stars', 29, -56, 11, 9, '#e6d7b7'),
-               ('spring', 31, -38, 9, 8, '#9cc6dc'), ('hall court', -22, -31, 6, 6, '#e6d6b6'), ('cafe terrace', 32.5, -21, 4, 7, '#e6d6b6'),
+               ('spring', 31, -38, 9, 8, '#9cc6dc'), ('hall court', -29.8, -31, 13.6, 15, '#e6d6b6'), ('cafe balcony', 32.3, -18.55, 2.6, 8.5, '#d9c39b'),
                ('viewpoint', 25, 27, 5, 5, '#e6d6b6')],
         buildings=[(-9, 45, 4, 4, BUILDING),                                   # welcome host's house
-                   (6.5, 36.5, 4.5, 5, LIVE), (-10.5, 24.5, 5, 6, LIVE),       # Chitthi Ghar, Fortune cabin
+                   (8.65, 37.2, 8.8, 6.4, LIVE), (-10.5, 24.5, 5, 6, LIVE),       # Chitthi Ghar, Fortune cabin
                    (-6, 36.5, 4, 5, BUILDING), (-6.5, 31, 4, 4.5, BUILDING), (-6, 16.5, 4, 5, BUILDING),     # craft shops, west row
                    (6.5, 30.5, 4, 5, BUILDING), (7.5, 24, 4, 5, BUILDING), (6.5, 16.5, 4, 5, BUILDING),      # craft shops, east row
-                   (13, -3, 5, 8, '#5c3a22'), (14, 10, 6, 5, CAFE), (-13, -2, 6, 7, BUILDING),             # stage, The Mountain Table, art studio
+                   (13, -3, 5, 8, '#5c3a22'), (14, 10, 9, 7, CAFE), (-13, -2, 6, 7, BUILDING),             # stage, The Mountain Table, art studio
                    (2, -13.5, 6, 4, BUILDING), (-10, -14, 4, 4, BUILDING),                                  # north edge of the square
-                   (-24, -16, 6, 6, BUILDING), (-30, -33, 9, 12, HALL), (25, -22, 11, 8, CAFE), (11, -73, 4, 4, BUILDING),
+                   (-24, -16, 6, 6, BUILDING), (-41.3, -31, 9.4, 15, HALL), (25, -22, 12, 9, CAFE), (11, -73, 4, 4, BUILDING),
                    (6.5, 44.5, 2, 1.5, CART), (1.5, 22.5, 1.5, 1.5, CART), (-4.5, 7.5, 1.5, 1.5, CART)],  # Town Life carts: chai, chestnuts, balloons
         reserved=[(-25, 18, 5, 6), (-19, 24.5, 6, 4), (14, 24, 5, 5), (-17, -24, 5, 5)],
         swatches=[(BUILDING, 'Building (shops: lit, "Opening soon")', False), (LIVE, 'Live stall (staffed at events)', False),
                   (CAFE, 'Cafe', False), (HALL, 'Kashmiri hall', False), (CART, 'Town Life cart (spot reserved, built at the end)', False),
+                  ('#2f5d3f', 'Existing tree (from the app)', False), ('#d23a2a', 'Existing tree in the way', False),
+                  ('#c98a3a', 'Planned chinar', False), ('#5f9e5a', 'Planned spring screen (cafe design)', False),
+                  ('#6fa8cf', 'Stream + footbridge (cafe design)', False), ('#9c7b52', 'Contour every 1 m; +n = m above the gate', False),
                   (None, 'Reserved plot for future places', True)],
         zones=[('active', 0, 0, 16), ('active', 0, 29, 14), ('active', -22, -53, 11), ('intimate', 0, 45, 9), ('intimate', 13, 9, 7),
                ('intimate', -17, -8, 9), ('intimate', 25, -21, 9), ('quiet', 31, -40, 9), ('quiet', 29, -56, 8), ('quiet', -7, -26, 7),
@@ -499,18 +506,18 @@ def decorate():
                 ((31, -20), (46, -16), 'valley view'), ((26, 27), (44, 31), 'valley view')],
         labels=[(1, 0, 52, 'Arrival portal (skippable)', ('1', 'Arrival')),
                 (2, -3, 44.5, 'Welcome garden: host, map, shawl colours; angithi + benches', ('2', 'Welcome garden')),
-                (3, 6.5, 36.5, 'Chitthi Ghar: live letter-writer, red post box (live stall)', ('3', 'Chitthi Ghar')),
+                (3, 8.65, 37.2, 'Chitthi Ghar: 8.8 x 6.4 m letter house, red post box (live)', ('3', 'Chitthi Ghar')),
                 (4, -10.5, 24.5, 'Fortune cabin: tarot + astrology "for fun", queue outside', ('4', 'Fortune cabin')),
                 (5, 7.5, 24, 'Artisan street: 6 craft shops, lit, "Opening soon" + Notify me', None),
                 (6, 1, 2.5, 'Christmas square: tree, nightly lighting, clock chime', ('5', 'Christmas square')),
                 (7, 13, -3, 'Main stage: scheduled performances', None),
-                (8, 14, 10, 'The Mountain Table Khel Khilona: chai, cards, chess, ludo (carrom later)', ('6', 'The Mountain Table Khel Khilona')),
+                (8, 14, 10, 'The Mountain Table Khel Khilona: 9 x 7 m, porch to the square', ('6', 'The Mountain Table Khel Khilona')),
                 (9, -13, -2, 'Art studio: shared canvas, art & poetry', ('7', 'Art studio', 'left')),
                 (10, -24, -16, 'Bookshop & reading room (quiet)', ('8', 'Bookshop')),
-                (11, -30, -33, 'Kashmiri hall: open mic, sign-up list (+4 m)', ('9', 'Kashmiri hall')),
+                (11, -38, -31, 'Kashmiri hall + kahwa forecourt (venue 15 x 23 m): open mic', ('9', 'Kashmiri hall')),
                 (12, -7, -26, 'Harsingar garden: quiet storytelling', ('10', 'Harsingar garden')),
                 (13, -22, -53, 'Forest bonfire (+5 m): group singing', ('11', 'Forest bonfire')),
-                (14, 25, -22, 'International cafe + valley terrace', ('12', 'International cafe')),
+                (14, 25, -22, 'International cafe 12 x 9 m + stream balcony', ('12', 'International cafe')),
                 (15, 31, -38, 'Secret spring + small fire (hidden)', None),
                 (16, 27, -56, 'Stargazing terrace: nakshatra names (+8 m)', ('13', 'Stargazing terrace')),
                 (17, -20, -73, 'Hidden scenic trail: five discoveries', None),
@@ -530,6 +537,190 @@ def legend_a():
 
 
 
+# ------------------------------------------------------------------ C-final terrain and trees
+# Heights in metres above the gate (the datum the cafe designs use). TECHNICAL_SPEC 5.1 uses the square as 0: subtract 1.8.
+# Each anchor is (x, z, height, flat radius): the ground is flat within the radius and blends between anchors (inverse distance).
+HEIGHTS = [
+    (0, 52, 0.0, 5), (0, 44, 0.3, 7), (1, 35, 0.6, 3), (-2, 25, 1.0, 5), (1, 17, 1.4, 3), (0, 0, 1.8, 9.5), (14, 10, 1.8, 5.5),
+    (13, -3, 1.8, 4), (-13, -2, 2.0, 4), (-18, 17, 1.3, 5), (25, 27, 1.0, 3), (21, -8, 2.2, 2), (15, -16, 2.2, 2), (25, -22, 2.5, 7),
+    (31, -38, 1.5, 4), (37, -42, 1.6, 3), (-15, -11, 2.2, 2), (-22, -16, 2.6, 4), (-34.5, -31, 4.0, 9), (-7, -26, 3.0, 5),
+    (-13, -39, 4.0, 2), (-22, -53, 5.0, 8), (-6, -60, 6.0, 2), (14, -61, 7.0, 2), (29, -56, 8.0, 5), (-34, -66, 7.0, 2),
+    (-20, -73, 8.5, 2), (-4, -77, 9.0, 2), (11, -73, 9.0, 2), (21, -66, 8.5, 2),
+    # surroundings: mountains rise to the north, the valley falls away to the east and south
+    (-58, -82, 13, 0), (0, -86, 12, 0), (58, -82, 13, 0), (-58, 0, 3, 0), (58, 0, -3, 0), (58, -40, 0, 0), (58, 40, -3, 0),
+    (-58, 62, -1, 0), (0, 64, -1, 0), (58, 62, -2, 0)]
+
+
+def height_at(x, z):
+    num = den = 0.0
+    for hx, hz, h, r in HEIGHTS:
+        d = max(math.hypot(x - hx, z - hz) - r, 0.0)
+        if d < 1e-6:
+            return h
+        w = 1 / d ** 2
+        num, den = num + w * h, den + w
+    return num / den
+
+
+def route_gradients(lay, kinds=('main',)):
+    """Average grade of each path between its two places. The app's terrain grades path corridors evenly (TECHNICAL_SPEC 5.1);
+    the contour model here is only a drawing aid and bunches the climb between flat places."""
+    out = []
+    for a, b, kind in lay['edges']:
+        if kind in kinds:
+            length = math.dist(lay['nodes'][a], lay['nodes'][b])
+            out.append((a, b, kind, length, abs(height_at(*lay['nodes'][a]) - height_at(*lay['nodes'][b])) / length))
+    return out
+
+
+def app_trees():
+    """The town's existing trees, reproduced from src/world/config/trees.ts (same seeded generator)."""
+    s = 42
+
+    def r():
+        nonlocal s
+        s = (s * 16807) % 2147483647
+        return (s - 1) / 2147483646
+
+    def clear(x, z, cx, cz, rad):
+        return (x - cx) ** 2 + (z - cz) ** 2 < rad * rad
+
+    out, i = [], 0
+    while i < 700 and len(out) < 170:
+        i += 1
+        x = (r() - 0.5) * 150
+        z = -95 + r() * 165
+        in_town = abs(x) < 38 and -46 < z < 54
+        if in_town or clear(x, z, -22, -53, 10) or clear(x, z, 31, -38, 8) or clear(x, z, 37, -42, 5) or clear(x, z, 29, -56, 7):
+            continue
+        if abs(z + 60) < 2.5 and -24 < x < 32:
+            continue
+        if abs(x - 32) < 3 and -40 < z < -16:
+            continue
+        if abs(x + 25) < 3 and -50 < z < -30:
+            continue
+        if abs(x - 30) < 3.5 and -60 < z < -36:
+            continue
+        if -26 < x < -6 and -64 < z < -48:
+            continue
+        out.append((x, z, 0.8 + r() * 0.7))
+    return out
+
+
+def seg_dist(p, a, b):
+    (qx, qz), (ax, az), (bx, bz) = p, a, b
+    dx, dz = bx - ax, bz - az
+    t = max(0.0, min(1.0, ((qx - ax) * dx + (qz - az) * dz) / (dx * dx + dz * dz or 1)))
+    return math.hypot(qx - ax - t * dx, qz - az - t * dz)
+
+
+TRUNK_CLEAR = 1.5  # keep trunks this far from a path edge (canopies may overhang)
+HALF_WIDTH = {'main': 1.6, 'secondary': 0.9, 'trail': 0.8}
+
+
+def tree_conflicts(lay):
+    """Existing trees that stand on a C-final path, building, plaza or open space."""
+    hits = []
+    rects = [(bx, bz, bw, bd) for bx, bz, bw, bd, _ in lay['buildings']] + [(ax, az, aw, ad) for _, ax, az, aw, ad, _ in lay.get('areas', [])]
+    for x, z, sc in app_trees():
+        why = None
+        for a, b, kind in lay['edges']:
+            if seg_dist((x, z), lay['nodes'][a], lay['nodes'][b]) < HALF_WIDTH[kind] + TRUNK_CLEAR:
+                why = 'trail' if kind == 'trail' else 'path'
+                break
+        if not why and any(abs(x - bx) < bw / 2 + 0.5 and abs(z - bz) < bd / 2 + 0.5 for bx, bz, bw, bd in rects):
+            why = 'building or open space'
+        if why:
+            hits.append((x, z, sc, why))
+    return hits
+
+
+# planned trees: chinars by sheltered courtyards (TECHNICAL_SPEC 5.5) and the spring screen from the cafe design (tools/cafe/cafe_round3c.py)
+CHINARS = [(-12.5, -22.5), (-1.5, -31), (-25, 12.5), (-9, 50.5), (-28, -42)]
+SPRING_SCREEN = [(23.2, -31.4, 1.4), (25.6, -32.2, 1.5), (28.1, -32.6, 1.5), (30.6, -32.7, 1.5), (33.1, -32.8, 1.5),
+                 (35.2, -33.0, 1.2), (36.75, -33.1, 0.6), (21.0, -30.4, 1.3)]
+STREAM = [(33.9, -36.8), (36.0, -34.5), (36.2, -31.0), (35.5, -28.6), (34.5, -26.6), (34.6, -14.3), (35.5, -11.6)]
+FOOTBRIDGE = ((33.7, -28.6), (37.3, -28.6))
+SPOTS = [(0, 52), (0, 44), (-2, 25), (0, 0), (25, -22), (31, -38), (-22, -16), (-34.5, -31), (-7, -26), (-22, -53), (29, -56),
+         (-4, -77), (-18, 17), (25, 27), (14, 10)]
+
+
+_GRID = {}
+
+
+def height_grid(step):
+    if step not in _GRID:
+        xs = [X0 + i * step for i in range(int((X1 - X0) / step) + 1)]
+        zs = [Z0 + 2 + j * step for j in range(int((Z1 - Z0 - 4) / step) + 1)]
+        _GRID[step] = (xs, zs, [[height_at(x, z) for x in xs] for z in zs])
+    return _GRID[step]
+
+
+def contour_segments(level, step=1.0):
+    """Marching squares on a 1 m grid: line segments where the ground crosses the given height."""
+    segs = []
+    xs, zs, grid = height_grid(step)
+    for j in range(len(zs) - 1):
+        for i in range(len(xs) - 1):
+            c = [(xs[i], zs[j], grid[j][i]), (xs[i + 1], zs[j], grid[j][i + 1]), (xs[i + 1], zs[j + 1], grid[j + 1][i + 1]), (xs[i], zs[j + 1], grid[j + 1][i])]
+            pts = []
+            for k in range(4):
+                (xa, za, ha), (xb, zb, hb) = c[k], c[(k + 1) % 4]
+                if (ha < level) != (hb < level):
+                    t = (level - ha) / (hb - ha)
+                    pts.append((xa + (xb - xa) * t, za + (zb - za) * t))
+            if len(pts) >= 2:
+                segs.append((pts[0], pts[1]))
+            if len(pts) == 4:
+                segs.append((pts[2], pts[3]))
+    return segs
+
+
+def cf_terrain_layers():
+    under, over = [], []
+    for level in range(-3, 14):
+        d = ''.join(f'M{px(*a)[0]:.1f},{px(*a)[1]:.1f}L{px(*b)[0]:.1f},{px(*b)[1]:.1f}' for a, b in contour_segments(level))
+        if d:
+            under.append(f'<path d="{d}" stroke="#9c7b52" stroke-width="{1.5 if level % 5 == 0 else 0.7}" stroke-opacity="0.6" fill="none"/>')
+    pts = ' '.join(f'{px(*q)[0]:.1f},{px(*q)[1]:.1f}' for q in STREAM)
+    under.append(f'<polyline points="{pts}" fill="none" stroke="#6fa8cf" stroke-width="{1.6 * S:.1f}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>')
+    a, b = px(*FOOTBRIDGE[0]), px(*FOOTBRIDGE[1])
+    under.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#7a5236" stroke-width="7"/>')
+    conflicts = {(round(x, 3), round(z, 3)) for x, z, _, _ in tree_conflicts(CF)}
+    for x, z, sc in app_trees():
+        if not (X0 + 2 < x < X1 - 2 and Z0 + 4 < z < Z1 - 2):
+            continue
+        cx, cz = px(x, z)
+        hit = (round(x, 3), round(z, 3)) in conflicts
+        over.append(f'<circle cx="{cx:.1f}" cy="{cz:.1f}" r="{1.3 * sc * S:.1f}" fill="{"#d23a2a" if hit else "#2f5d3f"}" fill-opacity="{0.9 if hit else 0.75}" stroke="#1d3a27" stroke-width="0.6"/>')
+    for x, z in CHINARS:
+        cx, cz = px(x, z)
+        over.append(f'<circle cx="{cx:.1f}" cy="{cz:.1f}" r="{3.2 * S:.1f}" fill="#c98a3a" fill-opacity="0.55" stroke="#8a5a1f" stroke-dasharray="3 2"/>')
+    for x, z, rr in SPRING_SCREEN:
+        cx, cz = px(x, z)
+        over.append(f'<circle cx="{cx:.1f}" cy="{cz:.1f}" r="{rr * S:.1f}" fill="#5f9e5a" fill-opacity="0.8" stroke="#2f5d2a" stroke-dasharray="3 2"/>')
+    for x, z in SPOTS:
+        cx, cz = px(x, z)
+        over.append(f'<text x="{cx + 13:.1f}" y="{cz - 9:.1f}" font-size="11" font-weight="700" fill="#5b3b16" stroke="#f6f1e7" stroke-width="3" paint-order="stroke">+{height_at(x, z):.1f}</text>')
+    return under, over
+
+
+def cf_terrain_report():
+    print('| Main route | Length | Average grade | Step-free (≤ 8.3%) |')
+    print('|---|---|---|---|')
+    for a, b, kind, length, worst in route_gradients(CF):
+        if worst > 0.04:
+            print(f'| {a}–{b} | {length:.0f} m | {worst * 100:.1f}% | {"pass" if worst <= 0.083 else "FAIL"} |')
+    worst_all = max(w for *_, w in route_gradients(CF))
+    print(f'\nSteepest main-route stretch anywhere: {worst_all * 100:.1f}% (routes under 4% not listed)')
+    hits = tree_conflicts(CF)
+    kinds = {}
+    for *_, why in hits:
+        kinds[why] = kinds.get(why, 0) + 1
+    print(f'Existing trees: {len(app_trees())}; in the way of C-final: {len(hits)} {kinds}')
+    print('Spot heights:', ', '.join(f'({x}, {z}) +{height_at(x, z):.1f}' for x, z in SPOTS))
+
+
 def walk(lay, seq):
     """Length of a route through consecutive nodes; every step must be an existing edge."""
     pairs = {frozenset((a, b)) for a, b, _ in lay['edges']}
@@ -546,7 +737,7 @@ def cf_report():
     xs, zs = [p[0] for p in CF_SQUARE], [p[1] for p in CF_SQUARE]
     sq_bonfire = shortest(adj, 'sq', 'bonfire')
     street = walk(CF, ['chowk', 'b1', 'naula', 'b2', 'sq_s', 'sq'])
-    scenic = walk(CF, ['chowk', 'sc1', 'view', 'sc3', 'games', 'sq'])
+    scenic = walk(CF, ['chowk', 'sc1', 'view', 'sc3', 'bend', 'games', 'sq'])
     side = walk(CF, ['naula', 'sl1', 'aangan', 'sl2', 'sq_sw', 'sq'])
     side_street = walk(CF, ['naula', 'b2', 'sq_s', 'sq'])
     checks = [
@@ -567,8 +758,8 @@ def cf_report():
         print(f'| {name} | {result} | {"pass" if ok else "FAIL"} |')
     loops = {
         'West market loop: square, street, naula, side lane, back to the square': ['sq', 'sq_s', 'b2', 'naula', 'sl1', 'aangan', 'sl2', 'sq_sw', 'sq'],
-        'Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table': ['sq', 'sq_s', 'b2', 'naula', 'b1', 'chowk', 'sc1', 'view', 'sc3', 'games', 'sq'],
-        'Cafe loop: square, International cafe, valley edge, The Mountain Table': ['sq', 'sq_ne', 'cl', 'cafe', 'sc4', 'sc3', 'games', 'sq'],
+        'Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table': ['sq', 'sq_s', 'b2', 'naula', 'b1', 'chowk', 'sc1', 'view', 'sc3', 'bend', 'games', 'sq'],
+        'Cafe loop: square, International cafe, valley edge, The Mountain Table': ['sq', 'sq_ne', 'cl', 'cafe', 'sc4', 'sc3', 'bend', 'games', 'sq'],
         'Garden loop: square, Harsingar garden, bonfire, hall, bookshop, art lane': ['sq', 'sq_n', 'garden', 'ul2', 'bonfire', 'hall', 'books', 'wl', 'sq_nw', 'sq'],
         'Village loop: art lane, hall, bonfire, lower trail, stars, spring, cafe': ['sq', 'sq_nw', 'wl', 'books', 'hall', 'bonfire', 'lt2', 'lt1', 'stars', 'spring', 'rear', 'cafe', 'cl', 'sq_ne', 'sq'],
         'Forest loop: bonfire, hidden scenic trail, stars, lower trail': ['bonfire', 'v1', 'v2', 'v3', 'v4', 'v5', 'stars', 'lt1', 'lt2', 'bonfire'],
@@ -587,6 +778,7 @@ if __name__ == '__main__':
     A.update(hidden_nodes={'stars', 'spring', 'steps_top', 'rear', 'smallfire', 'lt1', 'lt2', 'nook'}, labels=[(1, 0, 50, '', ('1', 'Entrance')), (2, 0, 28, '', ('2', 'Artisan lane')), (3, 0, 0, '', ('3', 'Town square')),
                      (4, 25, -15, '', ('4', 'Cafe lane')), (5, -26, -19, '', ('5', 'Poetry lane & hall')), (6, -22, -50, '', ('6', 'Bonfire')),
                      (7, 0, -22, '', ('7', 'Harsingar courtyard'))])
+    CF['svg_under'], CF['svg_over'] = cf_terrain_layers()
     plans = {'C': ('C. Unfolding mountain town (recommended)', [f'{n}  {t}' for n, x, z, t, v in C['labels']]),
              'B': ('B. Compact mixed-use village', [f'{n}  {t}' for n, x, z, t, v in B['labels']]),
              'C-final': ('C-final: your concept + four fixes (proposed master layout)', [f'{n}  {t}' for n, x, z, t, v in CF['labels']])}
@@ -594,6 +786,8 @@ if __name__ == '__main__':
         (OUT / f'{key}-plan.svg').write_text(draw_plan(key, title, legend), encoding='utf-8')
     for key in ('A', 'B', 'C', 'C-final'):
         (OUT / f'{key}-visitor-map.svg').write_text(draw_plan(key, f'{LAYOUTS[key]["name"]}: visitor map', [], visitor=True), encoding='utf-8')
+    if '--plans-only' in __import__('sys').argv:
+        raise SystemExit(0)
     print('| Measure | ' + ' | '.join(LAYOUTS) + ' |')
     print('|---|' + '---|' * len(LAYOUTS))
     rows = {k: metrics(k) for k in LAYOUTS}
@@ -625,3 +819,5 @@ if __name__ == '__main__':
             print(f"| {n} | {'stage event' if event else 'free time'} | " + ' | '.join(cells) + ' |')
     print()
     cf_report()
+    print()
+    cf_terrain_report()
