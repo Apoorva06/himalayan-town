@@ -1,0 +1,218 @@
+{
+  "comment": "Reusable house looks made by the user in the Material Playground (values copied exactly). snow is each look's default snow setting (carried over from the old slate snow value). Any building that uses the shared kit materials can use these.",
+  "format": "himalayan-town/house-presets",
+  "version": 1,
+  "default": "heritage-house",
+  "houses": [
+    {
+      "id": "heritage-house",
+      "name": "Heritage House",
+      "source": "presets/user-current.json: heritage_weathered_01 (user's own settings, 1 Dec 2026)",
+      "description": "Weathered grey-brown deodar, grey stone, irregular slate. The default look.",
+      "materials": {
+        "timber": {
+          "texture": "timber-weathered",
+          "color": "#c9b6a4",
+          "brightness": 0.44,
+          "saturation": 1.49,
+          "grainScale": 5.4,
+          "grainAngle": 34,
+          "roughness": 1.5,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.09,
+          "cracks": 0.78,
+          "knots": 1,
+          "scratches": 1,
+          "moss": 0.06,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "carved-wood",
+          "color": "#a07a5c",
+          "brightness": 0.8,
+          "saturation": 1.04,
+          "grainScale": 5.15,
+          "grainAngle": 80,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.21,
+          "cracks": 0.26,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#c6bcbc",
+          "brightness": 1.3,
+          "scale": 1.05,
+          "roughness": 1.37,
+          "depth": 0.98,
+          "weathering": 0.25,
+          "moss": 0.12,
+          "moisture": 0.92
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#798698",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.06
+        }
+      },
+      "snow": {
+        "coverage": 0.22,
+        "thickness": 1.0,
+        "distribution": 0.5,
+        "softness": 0.25,
+        "ledges": 0.0
+      }
+    },
+    {
+      "id": "warm-welcoming-house",
+      "name": "Warm Welcoming House",
+      "source": "presets/user-current.json: warm_honey_01 (user's own settings, 1 Dec 2026)",
+      "description": "Honey-toned timber and warm stone.",
+      "materials": {
+        "timber": {
+          "texture": "timber-honey",
+          "color": "#a4570d",
+          "brightness": 0.44,
+          "saturation": 1.49,
+          "grainScale": 5.4,
+          "grainAngle": 34,
+          "roughness": 1.14,
+          "polish": 0.23,
+          "depth": 3,
+          "ageing": 0.18,
+          "cracks": 0.12,
+          "knots": 0.41,
+          "scratches": 0.65,
+          "moss": 0.06,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "timber-honey",
+          "color": "#bc7640",
+          "brightness": 1.07,
+          "saturation": 1.1,
+          "grainScale": 2.6,
+          "grainAngle": 80,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.24,
+          "cracks": 0.36,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#d68e8e",
+          "brightness": 1.54,
+          "scale": 1,
+          "roughness": 0.98,
+          "depth": 1.02,
+          "weathering": 0.21,
+          "moss": 0.12,
+          "moisture": 0.49
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#9e7d8e",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.09
+        }
+      },
+      "snow": {
+        "coverage": 0.18,
+        "thickness": 1.0,
+        "distribution": 0.5,
+        "softness": 0.25,
+        "ledges": 0.0
+      }
+    },
+    {
+      "id": "winter-cottage",
+      "name": "Winter Cottage",
+      "source": "presets/user-current.json: winter_walnut_01 (user's own settings, 1 Dec 2026)",
+      "description": "Dark aged timber, cool grey stone and slate.",
+      "materials": {
+        "timber": {
+          "texture": "timber-dark",
+          "color": "#594032",
+          "brightness": 0.49,
+          "saturation": 1.49,
+          "grainScale": 3.65,
+          "grainAngle": 65,
+          "roughness": 1.14,
+          "polish": 0.21,
+          "depth": 3,
+          "ageing": 0.46,
+          "cracks": 0.12,
+          "knots": 0.41,
+          "scratches": 0.7,
+          "moss": 0,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "timber-dark",
+          "color": "#c08b62",
+          "brightness": 1.07,
+          "saturation": 1.1,
+          "grainScale": 2.6,
+          "grainAngle": 80,
+          "roughness": 0.88,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0,
+          "cracks": 0.36,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#777873",
+          "brightness": 1.54,
+          "scale": 1,
+          "roughness": 1.5,
+          "depth": 1.49,
+          "weathering": 0.21,
+          "moss": 0.02,
+          "moisture": 0.49
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#454950",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.09
+        }
+      },
+      "snow": {
+        "coverage": 0.18,
+        "thickness": 1.0,
+        "distribution": 0.5,
+        "softness": 0.25,
+        "ledges": 0.0
+      }
+    }
+  ]
+}

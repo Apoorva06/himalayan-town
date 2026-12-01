@@ -35,3 +35,20 @@ Optional fields: `attributionText` (required for CC-BY), `modifications`, and `b
 5. Run the audit with `--write-attribution`.
 
 The audit checks records, not truth: it cannot confirm that a stated licence is correct. That is what steps 1 and 2 are for.
+
+## Textures (V03)
+
+```bash
+python tools/textures/fetch.py --snapshots                 # Poly Haven -> assets-src/textures/raw (+ licence PDFs via Chrome)
+python tools/blender/run.py tools/textures/process.py      # 2K + 1K, ORM packing (Blender's Python and numpy)
+python tools/textures/manifest.py                          # manifest entries for public/assets/textures
+python tools/audit/check_assets.py --write-attribution
+```
+
+Compression (V03.5): `python tools/textures/compress.py` writes `.ktx2` next to the JPEGs and meshopt-compressed house models into `assets-src/models/buildings/compressed/`. The settings are in `src/world/config/compression.json`; `--profile etc1s|etc1s-all|uastc` writes comparison variants to `assets-src/compare/`. It needs **KTX-Software 4.4.2** (`toktx`). Without admin rights: download `KTX-Software-4.4.2-Windows-x64.exe` from the GitHub release, don't run it, and extract `toktx.exe`, `ktx.exe` and `ktx.dll` into `%LOCALAPPDATA%\Programs\KTX-Software.4.2in` (or set `TOKTX` to `toktx.exe`). Running the installer instead also works but asks for admin rights.
+
+The set is listed in `textures/textures.json`. Image processing runs inside Blender because the standard library cannot decode JPEG and nothing new needs installing.
+
+## Material Playground (developer only)
+
+`npm run dev`, then open `/?playground=1`. It loads `assets-src/models/buildings/house_2f_a_lod0.glb` (build it first, see `blender/README.md`) and the 1K textures. Production builds don't include it.

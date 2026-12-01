@@ -1,0 +1,16 @@
+{
+  "comment": "Snow settings, separate from material looks. coverage 0-1 (shown as %), thickness = how white/opaque, distribution 0 = noise-driven patches .. 1 = only upward faces, softness = edge blur, ledges = how much snow also settles on timber and stone ledges (0 keeps snow on the roof, as approved). A town-wide setting can be overridden per house.",
+  "defaults": {
+    "coverage": 0.0,
+    "thickness": 1.0,
+    "distribution": 0.5,
+    "softness": 0.25,
+    "ledges": 0.0
+  },
+  "picks": {
+    "none": 0.0,
+    "light": 0.12,
+    "moderate": 0.25,
+    "heavy": 0.45
+  }
+}

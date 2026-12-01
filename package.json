@@ -10,20 +10,23 @@
     "preview": "vite preview",
     "test": "node scripts/vitest.mjs",
     "test:e2e": "playwright test",
-    "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run audit:assets",
+    "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run test:blender && npm run audit:assets",
     "audit:assets": "python tools/audit/check_assets.py",
     "test:audit": "python -m unittest discover -s tools/audit",
-    "validate:glb": "node tools/blender/validate.mjs"
+    "validate:glb": "node tools/blender/validate.mjs",
+    "test:blender": "python -m unittest discover -s tools/blender -p \"test_*.py\""
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "leva": "^0.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",

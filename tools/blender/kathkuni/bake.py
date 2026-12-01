@@ -4,6 +4,10 @@ Each panel is a straight-on picture of part of LOD0, lit evenly from every side,
 colour plus soft shading in crevices, with no sun direction baked in. The parts are recorded
 while LOD0 is being built, so textures show the very same stones, slates and carvings.
 All pictures are packed into one atlas: one material, so one draw call per distant house.
+
+V03: a second atlas, the same layout, holds material weights (red timber, green carved wood, blue stone,
+alpha slate). The app uses it to repaint the distant houses with the same shared textures, presets and snow
+as the detailed house, so the look does not jump when the version switches.
 """
 import math
 import os
@@ -107,13 +111,19 @@ def house_panels(house):
     return panels
 
 
-def _render(builder, panel, ppm, width, height, glow_pass, path):
+# weight passes: which material each pixel shows, as pure emission colours (no shading)
+WEIGHT_A = {'timber': (1, 0, 0, 1), 'carved': (0, 1, 0, 1), 'stone': (0, 0, 1, 1)}
+WEIGHT_B = {'slate': (1, 0, 0, 1)}
+WEIGHT_KEYS = ('timber', 'carved', 'stone', 'slate')
+
+
+def _render(builder, panel, ppm, width, height, glow_pass, path, weights=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
     scene.cycles.seed = 0
-    scene.cycles.samples = 8 if glow_pass else SAMPLES
+    scene.cycles.samples = 8 if glow_pass or weights is not None else SAMPLES
     scene.cycles.use_denoising = False
     scene.cycles.use_adaptive_sampling = False
     scene.render.film_transparent = True
@@ -128,7 +138,7 @@ def _render(builder, panel, ppm, width, height, glow_pass, path):
     world.use_nodes = True
     background = world.node_tree.nodes['Background']
     background.inputs['Color'].default_value = (1, 1, 1, 1)
-    background.inputs['Strength'].default_value = 0.0 if glow_pass else 1.0
+    background.inputs['Strength'].default_value = 0.0 if glow_pass or weights is not None else 1.0
 
     materials = {}
     for section in panel.sections:
@@ -141,7 +151,10 @@ def _render(builder, panel, ppm, width, height, glow_pass, path):
                 nodes = material.node_tree.nodes
                 nodes.clear()
                 colour = _linear(MATERIALS[key][1])
-                if glow_pass:
+                if weights is not None:
+                    shader = nodes.new('ShaderNodeEmission')
+                    shader.inputs['Color'].default_value = weights.get(key, (0, 0, 0, 1))
+                elif glow_pass:
                     shader = nodes.new('ShaderNodeEmission')
                     shader.inputs['Color'].default_value = colour if key == 'glow' else (0, 0, 0, 1)
                 else:
@@ -250,34 +263,46 @@ def _save(pixels, path):
 
 
 def bake_atlas(house, builder, folder, size=1024):
-    """Writes atlas_colour.png and atlas_glow.png. Returns (atlas, colour path, glow path)."""
+    """Writes atlas_colour.png, atlas_glow.png and atlas_weights.png. Returns (atlas, colour path, glow path)."""
     os.makedirs(folder, exist_ok=True)
     atlas = Atlas(house_panels(house), size)
     colour = np.zeros((size, size, 4), dtype=np.float32)
     glow = np.zeros((size, size, 4), dtype=np.float32)
     glow[..., 3] = 1
+    weights = np.zeros((size, size, 4), dtype=np.float32)
     scratch = os.path.join(folder, '_panel.png')
     for name, panel in atlas.panels.items():
         x, y, w, h = atlas.places[name]
         picture = _dilate(_render(builder, panel, atlas.ppm, w, h, False, scratch))
         if not panel.cutout:
             picture[..., 3] = 1
+        a = _render(builder, panel, atlas.ppm, w, h, True, scratch, WEIGHT_A)
+        b = _render(builder, panel, atlas.ppm, w, h, True, scratch, WEIGHT_B)
+        mix = np.concatenate([a[..., :3], b[..., :1]], axis=2)
+        # spread into see-through pixels like the colour picture, so mipmaps keep the right material
+        cover = a[..., 3:4]
+        spread = _dilate(np.concatenate([mix[..., :3], cover], axis=2))
+        slate = _dilate(np.concatenate([np.repeat(mix[..., 3:4], 3, axis=2), cover], axis=2))
+        mix = np.concatenate([spread[..., :3], slate[..., :1]], axis=2)
         light = _render(builder, panel, atlas.ppm, w, h, True, scratch)
         light[..., 3] = 1
         pad = ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0))
         box = (slice(y - GUTTER, y + h + GUTTER), slice(x - GUTTER, x + w + GUTTER))
         colour[box] = np.pad(picture, pad, mode='edge')
         glow[box] = np.pad(light, pad, mode='edge')
+        weights[box] = np.pad(mix, pad, mode='edge')
         print('baked', name, f'{w}x{h}')
     for key, (x, y) in atlas.swatches.items():
         rgb = [int(MATERIALS[key][1][i:i + 2], 16) / 255 for i in (1, 3, 5)]
         box = (slice(y - GUTTER, y + SWATCH + GUTTER), slice(x - GUTTER, x + SWATCH + GUTTER))
         colour[box] = rgb + [1.0]
         glow[box] = (rgb if key == 'glow' else [0, 0, 0]) + [1.0]
+        weights[box] = [1.0 if key == k else 0.0 for k in WEIGHT_KEYS]
     os.remove(scratch)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     colour_path = os.path.join(folder, 'atlas_colour.png')
     glow_path = os.path.join(folder, 'atlas_glow.png')
     _save(colour, colour_path)
     _save(glow, glow_path)  # full size: halving it blurred the window bars (it is mostly black, so the file stays small)
+    _save(weights, os.path.join(folder, 'atlas_weights.png'))
     return atlas, colour_path, glow_path

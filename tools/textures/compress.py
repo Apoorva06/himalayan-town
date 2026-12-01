@@ -1,0 +1,123 @@
+"""Compress textures to KTX2 and house models with meshopt (V03.5). Standard library only; calls toktx and gltf-transform.
+
+    python tools/textures/compress.py                    # settings from src/world/config/compression.json
+    python tools/textures/compress.py --profile etc1s    # comparison variants into assets-src/compare/
+    python tools/textures/compress.py --profile uastc
+
+toktx: KTX-Software 4.4.2, found through the TOKTX variable, PATH, or the per-user folder
+%LOCALAPPDATA%\\Programs\\KTX-Software\\4.4.2\\bin (extracted from the signed installer, no admin rights).
+gltf-transform: npm devDependency (npx).
+
+Encodings: ETC1S is small to download but blurs fine detail; UASTC keeps detail and is larger to download.
+Both are transcoded in the browser to a GPU format (BC7 on the Dell) of 1 byte per pixel, a quarter of a JPEG's memory.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[2]
+CONFIG = PROJECT / 'src' / 'world' / 'config' / 'compression.json'
+TEXTURES = PROJECT / 'public' / 'assets' / 'textures'
+MODELS = PROJECT / 'assets-src' / 'models' / 'buildings'
+COMPARE = PROJECT / 'assets-src' / 'compare'
+DEFAULT_BIN = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs' / 'KTX-Software' / '4.4.2' / 'bin'
+UASTC = {'encode': 'uastc', 'uastcQuality': 2, 'rdo': 1.0, 'zstd': 18}
+PROFILES = {
+    'etc1s': {k: {'encode': 'etc1s', 'etc1sQuality': 255, 'etc1sLevel': 4} for k in ('colour', 'orm')},
+    'uastc': {k: dict(UASTC) for k in ('colour', 'orm')},
+}
+for profile in PROFILES.values():
+    profile['normal'] = dict(UASTC)
+    profile['atlas'] = dict(UASTC)
+# everything ETC1S, normals too: smallest download, lowest quality
+PROFILES['etc1s-all'] = dict(PROFILES['etc1s'], normal={'encode': 'etc1s', 'etc1sQuality': 255, 'etc1sLevel': 4})
+
+
+def tool(name):
+    found = os.environ.get(name.upper()) or shutil.which(name) or (DEFAULT_BIN / f'{name}.exe')
+    if not Path(found).is_file():
+        sys.exit(f'{name} not found: install KTX-Software 4.4.2 (see tools/README.md) or set {name.upper()}')
+    return str(found)
+
+
+def toktx_args(setting, colour, flip=True):
+    # flip: tiling textures are loaded upright like the JPEGs (flipY); glTF atlases are not flipped
+    args = ['--t2', '--genmipmap', '--assign_oetf', 'srgb' if colour else 'linear']
+    if flip:
+        args.append('--lower_left_maps_to_s0t0')
+    if setting['encode'] == 'etc1s':
+        args += ['--encode', 'etc1s', '--clevel', str(setting['etc1sLevel']), '--qlevel', str(setting['etc1sQuality'])]
+    else:
+        args += ['--encode', 'uastc', '--uastc_quality', str(setting['uastcQuality']), '--zcmp', str(setting['zstd'])]
+        if setting.get('rdo'):
+            args += ['--uastc_rdo_l', str(setting['rdo'])]  # rate-distortion: small quality cost, much smaller download
+    return args
+
+
+def encode(source, target, setting, colour, flip=True):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([tool('toktx'), *toktx_args(setting, colour, flip), str(target), str(source)], check=True, capture_output=True)
+    return target.stat().st_size
+
+
+def compress_textures(settings, out_root):
+    jobs = []
+    for jpg in sorted(TEXTURES.rglob('*_1k.jpg')):
+        kind = jpg.stem.split('_')[-2]  # color / normal / orm
+        setting = settings['colour' if kind == 'color' else kind]
+        jobs.append((jpg, out_root / jpg.parent.name / (jpg.stem + '.ktx2'), setting, kind == 'color'))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return sum(pool.map(lambda job: encode(*job), jobs))
+
+
+def npx(*args, env=None):
+    subprocess.run(['npx', 'gltf-transform', *args], check=True, cwd=PROJECT, shell=os.name == 'nt', capture_output=True, env=env)
+
+
+def compress_models(settings, out_root):
+    """meshopt geometry for both GLBs; the far GLB's embedded atlas textures become KTX2 UASTC; the weights atlas too."""
+    out_root.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, PATH=str(Path(tool('toktx')).parent) + os.pathsep + os.environ.get('PATH', ''))
+    level = settings.get('geometry', {}).get('level', 'medium')
+    for glb in sorted(MODELS.glob('*.glb')):
+        target = out_root / glb.name
+        source = glb
+        if glb.stem.endswith('_far'):  # textures first: a later step would drop the meshopt compression
+            npx('uastc', str(glb), str(target), '--level', str(settings['textures']['atlas']['uastcQuality']),
+                '--zstd', str(settings['textures']['atlas']['zstd']), env=env)
+            source = target
+        npx('meshopt', str(source), str(target), '--level', level, env=env)
+        print(f'{target.relative_to(PROJECT)}  {target.stat().st_size} bytes')
+    for weights in sorted(MODELS.glob('textures/*/atlas_weights.png')):
+        target = out_root / f'{weights.parent.name}_far_weights.ktx2'
+        encode(weights, target, settings['textures']['atlas'], False, flip=False)
+        print(f'{target.relative_to(PROJECT)}  {target.stat().st_size} bytes')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--profile', choices=sorted(PROFILES))
+    parser.add_argument('--models-only', action='store_true')
+    args = parser.parse_args(argv)
+    config = json.loads(CONFIG.read_text(encoding='utf-8'))
+    if not config['enabled'] and not args.profile:
+        print('compression is off in compression.json: nothing to do')
+        return 0
+    if args.profile:
+        textures = dict(config['textures'], **PROFILES[args.profile])
+        total = compress_textures(textures, COMPARE / args.profile / 'textures')
+        print(f'{args.profile}: textures {total} bytes')
+        return 0
+    if not args.models_only:
+        print(f'textures: {compress_textures(config["textures"], TEXTURES)} bytes')
+    compress_models(config, MODELS / 'compressed')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

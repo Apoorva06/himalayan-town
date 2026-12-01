@@ -21,6 +21,7 @@ Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md
 - `PENDING`: not started.
 - `IN_PROGRESS`: being built.
 - `READY_FOR_REVIEW`: built and tested, waiting for the user.
+- `PENDING_APPROVAL`: blocked on a user decision (e.g. a new dependency).
 - `NEEDS_FIX`: the user reported issues.
 - `APPROVED`: the user approved; docs and commit still to do.
 - `COMPLETED`: approved, documented and committed.
@@ -120,7 +121,7 @@ Deps: F04 · Tools: Blender LTS (user installs), glTF Validator (free) · Known 
 | V01.4 | Determinism: two runs produce the same geometry hash | Hashes equal | ASSET-06 | COMPLETED |
 
 ### V02 · Generate authentic Kath-Kuni house — COMPLETED
-Deps: V01 · Tools: Blender Python (bpy) · Known issues: LOD0 file 1,276 KB and the LOD1+LOD2 file 1,211 KB are over the 400 KB compressed download budget until compression is adopted (V03.5–V03.6); at the 55 m switch the distant windows still look slightly brighter than the medium ones; switching checked in still images only; not yet in the town or on a phone
+Deps: V01 · Tools: Blender Python (bpy) · Known issues: side galleries floated past the back wall (found in the V03 review; fixed under V03.14, 1 Dec 2026); LOD0 file 1,276 KB and the LOD1+LOD2 file 1,211 KB are over the 400 KB compressed download budget until compression is adopted (V03.5–V03.6); at the 55 m switch the distant windows still look slightly brighter than the medium ones; switching checked in still images only; not yet in the town or on a phone
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
@@ -136,17 +137,25 @@ Deps: V01 · Tools: Blender Python (bpy) · Known issues: LOD0 file 1,276 KB and
 | V02.10 | **+** Medium (LOD1) and distant (LOD2) versions; fine detail baked into one 1024 px texture from LOD0 (own work). Window bars, frames and gallery pillars kept as shapes so windows match LOD0 | LOD0 unchanged; LOD1 4,423 tris, LOD2 572, 1 draw call each; 2.7% / 2.3% of pixels change at the 25 m / 55 m switches | ASSET-05, LOD-01, LOD-02 | COMPLETED |
 | V02.11 | **+** Benchmark 10 / 20 / 40 houses with automatic LOD on the Dell; recommend a measured budget | Report written; no visual reduction without approval | PERF-02, PERF-03, PERF-05 | COMPLETED |
 
-### V03 · Apply realistic stone, timber and slate textures — PENDING
-Deps: V02, F04 · Tools: Poly Haven, ambientCG (CC0); @gltf-transform/cli, KTX-Software `toktx` (validate) · Known issues: `toktx` install needed.
+### V03 · Apply realistic stone, timber and slate textures — COMPLETED (approved 1 Dec 2026)
+Deps: V02, F04 · Tools: Poly Haven (CC0), Blender's Python for image processing, Leva (approved 1 Dec 2026, playground only), @gltf-transform/cli 4.5.1 and KTX-Software 4.4.2 `toktx` (approved 1 Dec 2026; toktx extracted to a per-user folder, no admin) · Known issues: the 25 m switch (detailed → medium) changes 4.0–5.3% of pixels with the user's looks (2.6% with heavy snow; V02 plain colours: 2.7%), mostly roof snow on modelled slates vs a flat roof; textures become ready ≈0.2 s later with KTX2 (browser transcoding); the glTF validator build warns about `image/ktx2` (standard KHR_texture_basisu); phone not tested. Plaster (CC0, downloaded) is left out of the kit until a building needs it (user decision 1 Dec 2026). Scope extended by the user on 1 Dec 2026: Material Playground (V03.7–V03.9), house looks, snow, lighting preview, LOD consistency (V03.10–V03.13)
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V03.1 | Download the CC0 set: stone wall, deodar timber, slate, carved wood, plaster, snow, forest ground; licence verified; manifest entries | Audit passes | ASSET-01, ASSET-02 | PENDING |
-| V03.2 | Resize to 1K/2K; pack ORM maps | Power-of-two sizes | ASSET-04 | PENDING |
-| V03.3 | World-scale box UVs (~512 px/m) | No visible stretching | VIS-05 | PENDING |
-| V03.4 | Shared material library across the kit | ≤ 6 shared materials + `WINDOW_GLOW` | PERF-02 | PENDING |
-| V03.5 | Validate and install gltf-transform + toktx; optimise with meshopt + KTX2. **Configurable** (off / on, quality level); adopt only after a side-by-side visual check | Optimised GLB loads; no noticeable visual loss versus uncompressed | ASSET-04, VIS-08 | PENDING |
-| V03.6 | Budget check | GLB ≤ 1 MB (shared textures excluded) | ASSET-05, PERF-05 | PENDING |
+| V03.1 | Download the CC0 set: stone wall, deodar timber, slate, carved wood, plaster, snow, forest ground; licence verified; manifest entries | Audit passes. 11 Poly Haven sets (`tools/textures/fetch.py`), licence PDFs in `assets-src/licences/2026-12-01_*.pdf`; 66 manifest entries (JPEG + KTX2); audit 0 problems | ASSET-01, ASSET-02 | COMPLETED |
+| V03.2 | Resize to 1K/2K; pack ORM maps | Power-of-two sizes. 2K kept in `assets-src/textures/2k`, 1K served; ORM = AO / roughness / 0 (`tools/textures/process.py`) | ASSET-04 | COMPLETED |
+| V03.3 | World-scale box UVs (~512 px/m) | No visible stretching. Per-face planar UVs in metres, grain along the beams (`kathkuni/uv.py`); flat faces ≤ 0.18% stretch. Texel density is now set per look (the user's scales) | VIS-05 | COMPLETED |
+| V03.4 | Shared material library across the kit | ≤ 6 shared materials + `WINDOW_GLOW` (`src/world/config/materials/library.json`) | PERF-02 | COMPLETED |
+| V03.5 | Validate and install gltf-transform + toktx; optimise with meshopt + KTX2. **Configurable** (off / on, quality level); adopt only after a side-by-side visual check | Chosen from a 6-way comparison: meshopt + KTX2 ETC1S (download −22%, texture GPU memory 80 → 20 MB, 0.11% of pixels change close up). `src/world/config/compression.json`; report `docs/benchmarks/v03-compression-report.md`. Adoption in the town waits on the user's VIS-08 approval | ASSET-04, VIS-08 | COMPLETED |
+| V03.6 | Budget check | GLB ≤ 1 MB (shared textures excluded): LOD0 560,504 B (24,385 tris), far 735,624 B: pass (after the V03.14 gallery fix) | ASSET-05, PERF-05 | COMPLETED |
+| V03.7 | **+** Material schema and registry (kind → parameter definitions → builder); presets with import sanitising; unit tests | New kinds register without other changes; unit tests pass | — | COMPLETED |
+| V03.8 | **+** Procedural wear in the shader (ageing, cracks, knots, scratches, moss, moisture, sun-bleaching, snow) instead of extra texture downloads | Visible in the playground; no extra maps | VIS-05 | COMPLETED |
+| V03.9 | **+** Developer-only Material Playground (`/?playground=1`, dev server only), Leva through a schema adapter, A/B split, resets, presets, stats | Main bundle unchanged (1,308,819 B); 14/14 scripted interactions; e2e 11/11 | REG-02 | COMPLETED |
+| V03.10 | **+** Reusable house looks from the user's own settings: Heritage House (default), Warm Welcoming House, Winter Cottage (`src/world/config/materials/houses.json`), values copied exactly; the user's other presets kept; subtle per-house seed variation (seed 0 = exactly as approved) | Unit test compares every value with `presets/user-current.json` | VIS-05 | COMPLETED |
+| V03.11 | **+** Snow settings separate from looks: coverage with none/light/moderate/heavy, thickness, distribution, edge softness, ledges; town-wide setting with per-house overrides (`snow.json`, `snow.ts`) | Two houses with the same look show different snow; old slate snow carried over | VIS-04 | COMPLETED |
+| V03.12 | **+** Lighting preview: golden dusk, blue twilight, starry night (warm amber windows); daylight labelled developer inspection only | Renders of all four | VIS-01 | COMPLETED |
+| V03.13 | **+** Medium and distant versions repainted live from a baked material-weights atlas, so looks, variation and snow match all three detail levels (1 draw call each) | Each look rendered at both switch distances; 55 m switch ≤ 0.36% of pixels | LOD-02 | COMPLETED |
+| V03.14 | **V02 geometry fix found in the V03 review (NEEDS_FIX, 1 Dec 2026):** the left and right galleries ran 0.85 m past the back wall with no joists under them, so they floated. They now stop at the back wall's plane and are closed by a railing bay, a post against the wall, the deck edge and the head beam; the end pillars' capitals stop at the head beam's end. A diagonal joist and strut sit under each front gallery corner. The roof eaves still cover the galleries. Same rule in all three versions (`House.gallery_span/gallery_ends/gallery_corners`). All other parts of the house are unchanged from V02 (section-by-section comparison; the V02 gallery's random numbers are replayed so the roof slates don't shift) | Nothing past the back wall beyond the 4.5 cm beam profile (was 0.98 m); LOD0 24,597 → 24,385 tris; LOD1 4,423 → 4,407; LOD2 572 → 580 | VIS-05, ASSET-05, ASSET-06 | COMPLETED |
 
 ### V04 · Integrate GLB model into existing town — PENDING
 Deps: V03, F03 · Tools: drei useGLTF, KTX2Loader, Meshopt decoder

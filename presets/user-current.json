@@ -1,0 +1,311 @@
+{
+  "format": "himalayan-town/material-presets",
+  "version": 1,
+  "presets": [
+    {
+      "name": "winter_walnut_01",
+      "slots": {
+        "timber": {
+          "texture": "timber-dark",
+          "color": "#594032",
+          "brightness": 0.49,
+          "saturation": 1.49,
+          "grainScale": 3.65,
+          "grainAngle": 65,
+          "roughness": 1.14,
+          "polish": 0.21,
+          "depth": 3,
+          "ageing": 0.46,
+          "cracks": 0.12,
+          "knots": 0.41,
+          "scratches": 0.7,
+          "moss": 0,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "timber-dark",
+          "color": "#c08b62",
+          "brightness": 1.07,
+          "saturation": 1.1,
+          "grainScale": 2.6,
+          "grainAngle": 80,
+          "roughness": 0.88,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0,
+          "cracks": 0.36,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#777873",
+          "brightness": 1.54,
+          "scale": 1,
+          "roughness": 1.5,
+          "depth": 1.49,
+          "weathering": 0.21,
+          "moss": 0.02,
+          "moisture": 0.49
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#454950",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.09,
+          "snow": 0.18
+        }
+      }
+    },
+    {
+      "name": "warm_honey_01",
+      "slots": {
+        "timber": {
+          "texture": "timber-honey",
+          "color": "#a4570d",
+          "brightness": 0.44,
+          "saturation": 1.49,
+          "grainScale": 5.4,
+          "grainAngle": 34,
+          "roughness": 1.14,
+          "polish": 0.23,
+          "depth": 3,
+          "ageing": 0.18,
+          "cracks": 0.12,
+          "knots": 0.41,
+          "scratches": 0.65,
+          "moss": 0.06,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "timber-honey",
+          "color": "#bc7640",
+          "brightness": 1.07,
+          "saturation": 1.1,
+          "grainScale": 2.6,
+          "grainAngle": 80,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.24,
+          "cracks": 0.36,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#d68e8e",
+          "brightness": 1.54,
+          "scale": 1,
+          "roughness": 0.98,
+          "depth": 1.02,
+          "weathering": 0.21,
+          "moss": 0.12,
+          "moisture": 0.49
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#9e7d8e",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.09,
+          "snow": 0.18
+        }
+      }
+    },
+    {
+      "name": "heritage_weathered_01",
+      "slots": {
+        "timber": {
+          "texture": "timber-weathered",
+          "color": "#c9b6a4",
+          "brightness": 0.44,
+          "saturation": 1.49,
+          "grainScale": 5.4,
+          "grainAngle": 34,
+          "roughness": 1.5,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.09,
+          "cracks": 0.78,
+          "knots": 1,
+          "scratches": 1,
+          "moss": 0.06,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "carved-wood",
+          "color": "#a07a5c",
+          "brightness": 0.8,
+          "saturation": 1.04,
+          "grainScale": 5.15,
+          "grainAngle": 80,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.21,
+          "cracks": 0.26,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#c6bcbc",
+          "brightness": 1.3,
+          "scale": 1.05,
+          "roughness": 1.37,
+          "depth": 0.98,
+          "weathering": 0.25,
+          "moss": 0.12,
+          "moisture": 0.92
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#798698",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.06,
+          "snow": 0.22
+        }
+      }
+    },
+    {
+      "name": "mylook2",
+      "slots": {
+        "timber": {
+          "texture": "timber-weathered",
+          "color": "#c9b6a4",
+          "brightness": 0.44,
+          "saturation": 1.49,
+          "grainScale": 5.4,
+          "grainAngle": 34,
+          "roughness": 1.5,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.09,
+          "cracks": 0.78,
+          "knots": 1,
+          "scratches": 1,
+          "moss": 0.06,
+          "moisture": 0.06,
+          "fade": 0.05
+        },
+        "carved": {
+          "texture": "carved-wood",
+          "color": "#a07a5c",
+          "brightness": 0.8,
+          "saturation": 1.04,
+          "grainScale": 5.15,
+          "grainAngle": 80,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 3,
+          "ageing": 0.21,
+          "cracks": 0.26,
+          "knots": 0.45,
+          "scratches": 0.31,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.36
+        },
+        "stone": {
+          "texture": "stone-grey",
+          "color": "#c6bcbc",
+          "brightness": 1.3,
+          "scale": 1.05,
+          "roughness": 1.37,
+          "depth": 0.98,
+          "weathering": 0.25,
+          "moss": 0.12,
+          "moisture": 0.92
+        },
+        "slate": {
+          "texture": "slate-tiles",
+          "color": "#798698",
+          "scale": 6,
+          "depth": 3,
+          "roughness": 1.5,
+          "weathering": 0.06,
+          "snow": 0.22
+        }
+      }
+    },
+    {
+      "name": "My tlook1imber look",
+      "slots": {
+        "timber": {
+          "texture": "timber-weathered",
+          "color": "#c9b6a4",
+          "brightness": 0.38,
+          "saturation": 1,
+          "grainScale": 2,
+          "grainAngle": 0,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 1,
+          "ageing": 0.2,
+          "cracks": 0.25,
+          "knots": 0.2,
+          "scratches": 0.1,
+          "moss": 0.05,
+          "moisture": 0.1,
+          "fade": 0.15
+        },
+        "carved": {
+          "texture": "carved-wood",
+          "color": "#a07a5c",
+          "brightness": 0.9,
+          "saturation": 0.75,
+          "grainScale": 2,
+          "grainAngle": 0,
+          "roughness": 1,
+          "polish": 0,
+          "depth": 1,
+          "ageing": 0.1,
+          "cracks": 0.1,
+          "knots": 0,
+          "scratches": 0.1,
+          "moss": 0,
+          "moisture": 0.1,
+          "fade": 0.15
+        },
+        "stone": {
+          "texture": "rock-surface",
+          "color": "#ffffff",
+          "brightness": 1.3,
+          "scale": 2,
+          "roughness": 1,
+          "depth": 1,
+          "weathering": 0.2,
+          "moss": 0.15,
+          "moisture": 0.2
+        },
+        "slate": {
+          "texture": "rock-surface",
+          "color": "#7d8590",
+          "scale": 2,
+          "depth": 1,
+          "roughness": 1,
+          "weathering": 0.2,
+          "snow": 0.15
+        }
+      }
+    }
+  ]
+}

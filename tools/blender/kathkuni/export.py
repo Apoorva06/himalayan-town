@@ -1,7 +1,14 @@
-"""Turns builder output into Blender objects and exports a GLB. Plain colours only: textures arrive in V03."""
+"""Turns builder output into Blender objects and exports a GLB.
+
+The GLB carries world-scale UVs (kathkuni/uv.py, 1 unit = 1 m) and plain-colour materials whose names match the shared
+material library (src/world/config/materials/library.json). Textures are not embedded: the app and render.py attach the
+shared tiling textures by material name, so every building uses the same few textures.
+"""
 import os
 
 import bpy
+
+from .uv import mesh_uvs
 
 # key: (material name, sRGB hex, roughness, emission strength). Six shared materials plus WINDOW_GLOW.
 MATERIALS = {
@@ -43,7 +50,13 @@ def export_glb(builder, anchors, name, path, **options):
         verts, faces = builder.parts[key]
         mesh = bpy.data.meshes.new(f'{name}_{key}')
         mesh.from_pydata(verts, [], faces)
+        if len(mesh.polygons) != len(faces):
+            raise RuntimeError(f'{key}: polygon count changed, texture coordinates would not line up')
         mesh.materials.append(_material(key))
+        layer = mesh.uv_layers.new(name='UVMap')
+        for polygon, uvs in zip(mesh.polygons, mesh_uvs(verts, faces, key)):
+            for loop, uv in zip(polygon.loop_indices, uvs):
+                layer.uv[loop].vector = uv
         mesh.update()
         obj = bpy.data.objects.new(f'{name}_{key}', mesh)
         obj.parent = root
@@ -54,4 +67,4 @@ def export_glb(builder, anchors, name, path, **options):
         empty.parent = root
         scene.collection.objects.link(empty)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True, export_texcoords=False, **options)
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True, export_texcoords=True, **options)

@@ -1,0 +1,75 @@
+{
+  "comment": "Shared building-kit materials (V03.4): at most 6 shared materials plus WINDOW_GLOW. Keys are the generator's material keys; gltfName is the material name inside every kit GLB. The four editable slots (timber, carved, stone, slate) default to Heritage House (houses.json); these values are used by Blender review renders and as fallbacks. UVs are in metres; tileMetres is metres per texture tile.",
+  "textureRoot": "assets/textures",
+  "textureSize": "1k",
+  "shared": {
+    "stone": {
+      "gltfName": "stone",
+      "texture": "stone-grey",
+      "tileMetres": 1.05,
+      "tint": "#c6bcbc",
+      "brightness": 1.3,
+      "roughness": 1.37,
+      "normalScale": 0.98
+    },
+    "timber": {
+      "gltfName": "deodar_dark",
+      "texture": "timber-weathered",
+      "tileMetres": 5.4,
+      "tint": "#c9b6a4",
+      "brightness": 0.44,
+      "roughness": 1.5,
+      "normalScale": 3
+    },
+    "carved": {
+      "gltfName": "deodar_warm",
+      "texture": "carved-wood",
+      "tileMetres": 5.15,
+      "tint": "#a07a5c",
+      "brightness": 0.8,
+      "roughness": 1,
+      "normalScale": 3
+    },
+    "slate": {
+      "gltfName": "slate",
+      "texture": "slate-tiles",
+      "tileMetres": 6,
+      "tint": "#798698",
+      "brightness": 1.0,
+      "roughness": 1.5,
+      "normalScale": 3
+    },
+    "snow": {
+      "gltfName": "snow",
+      "texture": "snow",
+      "tileMetres": 2.0,
+      "tint": "#ffffff",
+      "brightness": 1.0,
+      "roughness": 1.0,
+      "normalScale": 0.6
+    },
+    "shadow": {
+      "gltfName": "shadow_gap",
+      "texture": null,
+      "tileMetres": 2.0,
+      "tint": "#1b140f",
+      "brightness": 1.0,
+      "roughness": 1.0,
+      "normalScale": 1.0
+    }
+  },
+  "emissive": {
+    "glow": {
+      "gltfName": "WINDOW_GLOW",
+      "color": "#ffb648",
+      "emissiveIntensity": 2.2
+    }
+  },
+  "notInKit": {
+    "plaster-clay": "Downloaded (CC0) but left out of the kit until a building needs plaster (user decision 1 Dec 2026).",
+    "ground-forest": "Terrain, not a building material.",
+    "rock-surface": "Plain rock surface, selectable for stone and slate in the playground.",
+    "alternatives": "timber-weathered, timber-dark, timber-honey, carved-wood, stone-rustic, stone-grey, slate-tiles are all selectable per slot."
+  },
+  "texelDensityTarget": 512
+}
