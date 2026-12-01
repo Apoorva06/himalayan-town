@@ -15,6 +15,10 @@ import { POSE } from './testMode';
 
 // the condition lets the production build drop the overlay completely
 const DebugOverlay = import.meta.env.DEV ? lazy(() => import('../dev/DebugOverlay')) : null;
+// multiplayer (S01) loads only with ?mp=1, in its own chunk, so the normal town is unchanged
+const MP = new URLSearchParams(window.location.search).get('mp') === '1';
+const RemoteGuests = MP ? lazy(() => import('../net/Multiplayer').then((m) => ({ default: m.RemoteGuests }))) : null;
+const MultiplayerStatus = MP ? lazy(() => import('../net/Multiplayer').then((m) => ({ default: m.MultiplayerStatus }))) : null;
 
 export default function App() {
   const [mode, setMode] = useState<'tour' | 'walk'>(POSE ? 'walk' : 'tour');
@@ -44,6 +48,7 @@ export default function App() {
         <Town />
         {DebugOverlay && debug.on && <Suspense fallback={null}><DebugOverlay /></Suspense>}
         {mode === 'tour' ? <TourCamera /> : <Player />}
+        {RemoteGuests && <Suspense fallback={null}><RemoteGuests /></Suspense>}
       </Canvas>
 
       <div style={{ position: 'fixed', top: 16, left: 16, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
@@ -64,6 +69,7 @@ export default function App() {
 
       {mode === 'walk' && <Joystick />}
       <SettingsPanel />
+      {MultiplayerStatus && <Suspense fallback={null}><MultiplayerStatus /></Suspense>}
       {debug.on && (
         <div style={{ position: 'fixed', top: 120, left: 16, color: '#fff', background: '#000a', padding: '4px 8px', fontFamily: 'monospace' }}>{debug.coords}</div>
       )}

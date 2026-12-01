@@ -1,0 +1,14 @@
+{
+  "name": "himalayan-town-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Multiplayer room server (S01). Runs on Node 26 with built-in TypeScript type stripping.",
+  "scripts": {
+    "start": "node index.ts"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.18.30",
+    "@colyseus/ws-transport": "^0.18.5"
+  }
+}

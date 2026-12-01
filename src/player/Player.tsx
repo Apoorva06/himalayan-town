@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Avatar } from './Avatar';
-import { input, player } from './input';
+import { input, player, spawnOverride } from './input';
 import { blocked } from '../physics/collision';
 import { POSE } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
@@ -17,7 +17,7 @@ export function Player() {
   const look = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
-    const start = POSE ?? SPAWN;
+    const start = POSE ?? spawnOverride.value ?? SPAWN;
     player.x = start.x;
     player.z = start.z;
     player.heading = start.heading;

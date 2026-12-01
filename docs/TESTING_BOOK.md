@@ -221,6 +221,19 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | VOI-04 | Performance mode | U + M | During a performance everyone inside the venue hears the performer; audience mics are muted by the server, and an audience member's speech never reaches others |
 | VOI-05 | Microphone default | E + M | The mic is off on entry and after a reload; one tap turns it on with a visible indicator; while off, no audio track is published |
 
+### 7.4 Multiplayer foundation (S01)
+
+| ID | Test | Method | Pass criteria |
+|---|---|---|---|
+| MP-01 | Display names are cleaned (control and direction-override characters removed, single spaces, ≤ 20 characters, "Guest" fallback) | U | Pass |
+| MP-02 | The server refuses junk, positions outside the town and moves faster than 1.5 × running speed (+0.5 m) | U | Pass |
+| MP-03 | Remote players are interpolated between updates (turning the short way), hold the last position when updates stop, ignore late updates | U | Pass |
+| MP-04 | The browser connects to the same address as the page (`/mp`, `wss` on https) | U | Pass |
+| MP-05 | Real server + two clients: both appear in the guest list; a move reaches the other; a teleport is refused | U (in-process server) | Pass |
+| MP-06 | A dropped guest is hidden, reconnects automatically and returns with the same identity | U (in-process server) | Pass |
+| MP-07 | Round trip on the same machine < 100 ms | U | Pass |
+| MP-08 | Two browsers with `?mp=1`: connected, 2 in town, B sees A where A is (≤ 5 cm), count drops when A leaves | E (two browser contexts) | Pass |
+
 ## 8. Performance and loading (T12)
 
 | ID | Test | Method | Pass criteria |
@@ -302,6 +315,7 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-02 | MP-01…MP-08, REG-02 (S01) | DEV-2 Dell, worktree `s01-multiplayer`; Node 26; Playwright Chromium (SwiftShader) on port 4183 | `npm test`; `E2E_PORT=4183 npx playwright test`; `node tools/mp/bots.ts 30 65` | **Pass:** 81/81 unit (incl. real server with 2 clients, drop and rejoin), 12/12 browser tests (8 baseline screenshots unchanged, two-browser multiplayer test). Load: 30 guests, server CPU 7–9% of a core, ~12 KB/s per guest, RTT median 2 ms (same machine) | `docs/MULTIPLAYER.md`; screenshot `test-results/mp-two-guests.png` (not committed) |
 | 2026-12-01 | REG-02, REG-03 (after V03.14) | DEV-2 Dell, Playwright Chromium (SwiftShader) | `npm run check`; `npx playwright test` | Pass: 63/63 unit, 18/18 audit, 7/7 UV tests, audit 0 problems; main bundle unchanged (1,308,819 B). e2e 11/11, 8/8 views within 1%. A first e2e run overlapped GPU captures and timed out on the tour view (90 s); run alone it passed | session output |
 | 2026-12-01 | (playground, LOD-02, after V03.14) | DEV-2 Dell, Chrome headless, Iris Xe | `interact2.cjs`, `lod.cjs` | Pass 14/14. Switch changes unchanged: 25 m 4.0–5.3% (heavy snow 2.7%), 55 m 0.27–0.34%. A run during the e2e suite showed 10.2% for one case; re-run alone: 4.04% (load timing) | session output |
 | 2026-12-01 | ASSET-05, ASSET-06, PERF-05 (V03.14) | DEV-2 Dell, Blender 5.2.5 | build twice, `stats.py`, `check_budget`, `validate:glb` | Pass: identical hashes (LOD0 `cf7f6cf76f951723`, far `d985a9437f6db6da`, weights atlas identical). LOD0 24,385 tris (was 24,597), 1,638 KB raw / 560,504 B compressed; far 4,987 tris, 735,624 B compressed; LOD1 4,407 / LOD2 580 tris. Validator: 0 errors (compressed far: 4 `image/ktx2` warnings as before) | session output |

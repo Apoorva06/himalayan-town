@@ -613,19 +613,21 @@ All AUD and ADK tests have results; full walk with sound on the Dell; user liste
 
 # Layer 6: Multiplayer and Social
 
-### S01 · Two-player multiplayer proof of concept (EARLY, after G2) — PENDING
-Deps: F02 · Tools: colyseus + client SDK (validate), cloudflared quick tunnel (free) · Known issues: tunnel and free-tier limits to note. Throwaway branch, kept off `main`.
+### S01 · Multiplayer foundation: see each other walk — IN_PROGRESS
+Deps: F02 · Tools: Colyseus 0.18 (`@colyseus/core`, `@colyseus/ws-transport` on the server; `@colyseus/sdk` in the browser), cloudflared quick tunnel (free) · Branch `s01-multiplayer` (worktree), merged only after review · Guide: [MULTIPLAYER.md](MULTIPLAYER.md) · Started 2 Dec 2026 at the user's request, in parallel with other sessions. Town-wide foundation, not a throwaway.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| S01.1 | Validate Colyseus (licence, size, need) | Approved | — | PENDING |
-| S01.2 | Minimal room server in `server/` on the Dell | Starts locally | — | PENDING |
-| S01.3 | Client connects; position and heading sent at 10–15 Hz | Two tabs see each other | T17 | PENDING |
-| S01.4 | Interpolation of remote players | Smooth movement | — | PENDING |
-| S01.5 | Second device on the LAN; then a remote friend via the tunnel | Works | T17 | PENDING |
-| S01.6 | Measure RTT, bandwidth per client and server CPU | Recorded | T17 | PENDING |
-| S01.7 | Drop for 10 s → rejoin | Rejoins | T17 | PENDING |
-| S01.8 | Feasibility decision record | In PROGRESS | — | PENDING |
+| S01.1 | Validate Colyseus (licence, size, need) | Approved | — | READY_FOR_REVIEW (MIT; 89 server packages, all permissive, 21 MB server-only; browser part 56 KB compressed, loaded only with `?mp=1`) |
+| S01.2 | Room server in `server/` on the Dell | Starts locally | MP-05 | READY_FOR_REVIEW |
+| S01.3 | Client connects; position and heading sent at 12 Hz | Two tabs see each other | MP-05, MP-08, T17 | READY_FOR_REVIEW |
+| S01.4 | Interpolation of remote players | Smooth movement | MP-03 | READY_FOR_REVIEW |
+| S01.5 | Second device on the LAN; then a remote friend via the tunnel | Works | T17 | PENDING (needs your phone or a friend; steps in MULTIPLAYER.md) |
+| S01.6 | Measure RTT, bandwidth per client and server CPU | Recorded | T17 | PARTLY: 30 simulated guests: server CPU 7–9% of a core, ~12 KB/s per guest, RTT 2 ms on the same machine; real-network RTT waits for S01.5 |
+| S01.7 | Drop → rejoin | Rejoins | MP-06, T17 | READY_FOR_REVIEW (place kept 20 s; back in ~0.2 s) |
+| S01.8 | Feasibility decision record | In PROGRESS | — | PENDING (after S01.5) |
+| S01.9 | **+** Server checks every move (no teleports, nothing outside the town); safe display names | Unit tests pass | MP-01, MP-02 | READY_FOR_REVIEW |
+| S01.10 | **+** Normal town unchanged without `?mp=1` | Baseline screenshots pass | REG-02 | READY_FOR_REVIEW (12/12 browser tests) |
 
 ### S02 · Synchronised avatar movement — PENDING
 Deps: S01, P02

@@ -3,6 +3,8 @@ import { SPAWN } from '../world/config/landmarks';
 
 export const input = { forward: 0, turn: 0, run: false, joyForward: 0, joyTurn: 0 };
 export const player = { ...SPAWN };
+/** Set by multiplayer so arrivals stand apart; used when walk mode starts. */
+export const spawnOverride: { value: { x: number; z: number; heading: number } | null } = { value: null };
 
 export function useKeyboard() {
   useEffect(() => {

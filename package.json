@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "mp:server": "node server/index.ts",
+    "mp:install": "npm --prefix server ci",
     "test": "node scripts/vitest.mjs",
     "test:e2e": "playwright test",
     "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run test:blender && npm run audit:assets",
@@ -17,6 +19,7 @@
     "test:blender": "python -m unittest discover -s tools/blender -p \"test_*.py\""
   },
   "dependencies": {
+    "@colyseus/sdk": "^0.18.10",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "leva": "^0.10.1",
