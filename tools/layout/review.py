@@ -121,7 +121,7 @@ C = layout(
 # ------------------------------------------------------------------ C-final: the user's concept with the four review fixes
 # Fixes: (1) square about 18-19 m, edged by buildings; (2) a social arrival (host, angithi, benches, a live stall in view);
 # (3) the artisan street is the dominant route, the side and scenic lanes are narrower and longer; (4) shops shoulder to shoulder.
-# Names and activities follow the user's place plan (Chitthi Ghar, Fortune cabin, Chai & Games, open-mic hall).
+# Names and activities follow the user's place plan (Chitthi Ghar, Fortune cabin, The Mountain Table, open-mic hall).
 # Existing app positions are reused where they fit: tree, stage, International cafe, spring, small fire, stars, bonfire.
 CF_SQUARE = [(-9.5, -1), (-8.5, -7.5), (-4, -10), (4, -10), (8.5, -6.5), (9, 1), (8, 8), (3, 9.5), (-4, 9.5), (-8.5, 7)]
 CF = layout(
@@ -484,7 +484,7 @@ def decorate():
                    (6.5, 36.5, 4.5, 5, LIVE), (-10.5, 24.5, 5, 6, LIVE),       # Chitthi Ghar, Fortune cabin
                    (-6, 36.5, 4, 5, BUILDING), (-6.5, 31, 4, 4.5, BUILDING), (-6, 16.5, 4, 5, BUILDING),     # craft shops, west row
                    (6.5, 30.5, 4, 5, BUILDING), (7.5, 24, 4, 5, BUILDING), (6.5, 16.5, 4, 5, BUILDING),      # craft shops, east row
-                   (13, -3, 5, 8, '#5c3a22'), (14, 10, 6, 5, CAFE), (-13, -2, 6, 7, BUILDING),             # stage, Chai & Games, art studio
+                   (13, -3, 5, 8, '#5c3a22'), (14, 10, 6, 5, CAFE), (-13, -2, 6, 7, BUILDING),             # stage, The Mountain Table, art studio
                    (2, -13.5, 6, 4, BUILDING), (-10, -14, 4, 4, BUILDING),                                  # north edge of the square
                    (-24, -16, 6, 6, BUILDING), (-30, -33, 9, 12, HALL), (25, -22, 11, 8, CAFE), (11, -73, 4, 4, BUILDING),
                    (6.5, 44.5, 2, 1.5, CART), (1.5, 22.5, 1.5, 1.5, CART), (-4.5, 7.5, 1.5, 1.5, CART)],  # Town Life carts: chai, chestnuts, balloons
@@ -504,7 +504,7 @@ def decorate():
                 (5, 7.5, 24, 'Artisan street: 6 craft shops, lit, "Opening soon" + Notify me', None),
                 (6, 1, 2.5, 'Christmas square: tree, nightly lighting, clock chime', ('5', 'Christmas square')),
                 (7, 13, -3, 'Main stage: scheduled performances', None),
-                (8, 14, 10, 'Chai & Games: chai, cards, chess, ludo (carrom later)', ('6', 'Chai & Games')),
+                (8, 14, 10, 'The Mountain Table: chai & games; cards, chess, ludo (carrom later)', ('6', 'The Mountain Table')),
                 (9, -13, -2, 'Art studio: shared canvas, art & poetry', ('7', 'Art studio', 'left')),
                 (10, -24, -16, 'Bookshop & reading room (quiet)', ('8', 'Bookshop')),
                 (11, -30, -33, 'Kashmiri hall: open mic, sign-up list (+4 m)', ('9', 'Kashmiri hall')),
@@ -567,8 +567,8 @@ def cf_report():
         print(f'| {name} | {result} | {"pass" if ok else "FAIL"} |')
     loops = {
         'West market loop: square, street, naula, side lane, back to the square': ['sq', 'sq_s', 'b2', 'naula', 'sl1', 'aangan', 'sl2', 'sq_sw', 'sq'],
-        'Scenic loop: square, street, welcome garden, scenic lane, Chai & Games': ['sq', 'sq_s', 'b2', 'naula', 'b1', 'chowk', 'sc1', 'view', 'sc3', 'games', 'sq'],
-        'Cafe loop: square, International cafe, valley edge, Chai & Games': ['sq', 'sq_ne', 'cl', 'cafe', 'sc4', 'sc3', 'games', 'sq'],
+        'Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table': ['sq', 'sq_s', 'b2', 'naula', 'b1', 'chowk', 'sc1', 'view', 'sc3', 'games', 'sq'],
+        'Cafe loop: square, International cafe, valley edge, The Mountain Table': ['sq', 'sq_ne', 'cl', 'cafe', 'sc4', 'sc3', 'games', 'sq'],
         'Garden loop: square, Harsingar garden, bonfire, hall, bookshop, art lane': ['sq', 'sq_n', 'garden', 'ul2', 'bonfire', 'hall', 'books', 'wl', 'sq_nw', 'sq'],
         'Village loop: art lane, hall, bonfire, lower trail, stars, spring, cafe': ['sq', 'sq_nw', 'wl', 'books', 'hall', 'bonfire', 'lt2', 'lt1', 'stars', 'spring', 'rear', 'cafe', 'cl', 'sq_ne', 'sq'],
         'Forest loop: bonfire, hidden scenic trail, stars, lower trail': ['bonfire', 'v1', 'v2', 'v3', 'v4', 'v5', 'stars', 'lt1', 'lt2', 'bonfire'],

@@ -20,7 +20,7 @@ Numbers match the plan.
 | 5 | Artisan street | 6 craft shops, lit, with goods in the windows and an "Opening soon" story sign; a 2–3 item preview and a Notify me button | Always (shops open later) |
 | 6 | Christmas square | Meeting point; the tree, nightly tree lighting and the clock chime | Always |
 | 7 | Main stage | Scheduled performances and host announcements | Events |
-| 8 | **Chai & Games** | Chai, cards, chess and ludo; carrom later; terrace facing the stage | Always |
+| 8 | **The Mountain Table** (chai & games) | Chai, cards, chess and ludo; carrom later; terrace facing the stage | Always |
 | 9 | Art studio | Art & poetry: a shared canvas people draw on together | Always |
 | 10 | Bookshop & reading room | Quiet browsing and reading | Always |
 | 11 | Kashmiri hall | Open mic: sign-up list, the host calls people up, only the performer's mic is on | Events (not at the same time as the stage) |
@@ -47,7 +47,7 @@ The full Town Life list is in `PRODUCT_SPEC.md` §3; new items wait in the backl
 
 | Fix | What changed | Measured |
 |---|---|---|
-| 1. Smaller square, edged by buildings | The round 27 m square became an irregular 18.5 × 19.5 m one. The stage forms its east edge, Chai & Games the south-east corner, the art studio the west edge, and two buildings the north edge. | 317 m²: feels alive with about **11 people** (C: 14; today: 29) |
+| 1. Smaller square, edged by buildings | The round 27 m square became an irregular 18.5 × 19.5 m one. The stage forms its east edge, The Mountain Table the south-east corner, the art studio the west edge, and two buildings the north edge. | 317 m²: feels alive with about **11 people** (C: 14; today: 29) |
 | 2. A social arrival | The welcome host, an angithi with benches, Chitthi Ghar just ahead and the Fortune cabin queue further up the street | Chitthi Ghar **8 m** from the welcome garden; Fortune cabin 20 m |
 | 3. The artisan street is the main route | The side lane and the scenic lane are narrower, dimmer and longer, and are left off the visitor map | Street 45 m to the square; scenic lane **+29 m**; side lane +19 m |
 | 4. A lined street | 6 craft shops and the 2 live stalls stand shoulder to shoulder, about 8 m between fronts | 8 buildings along 25 m of street |
@@ -60,7 +60,7 @@ Also from the review:
 
 1. **Chitthi Ghar is on the artisan street,** as your plan says ("put it on the main path so everyone passes it"). The literary café's old plot on the west side becomes the **Bookshop & reading room**. That plot is 35 m from the stage, so the bookshop can be truly quiet (in A it was only 20 m away).
 2. **The Fortune cabin is at the naula pocket,** halfway up the street, where the side lane begins. Its queue is visible from the street.
-3. **Chai & Games is on the square's south-east corner,** not the east side, because the stage takes the east edge. The scenic lane arrives between the two buildings.
+3. **The Mountain Table is on the square's south-east corner,** not the east side, because the stage takes the east edge. The scenic lane arrives between the two buildings.
 4. **Existing positions are kept** for the tree, stage, International café, spring, small fire, stars and bonfire. The café keeps the 11 × 8 m size from the café design proposal.
 5. **The visitor map shows 13 places,** more than the review's suggested 7–9, because the two live stalls need to be easy to find. Arrival and the welcome garden could be merged into one spot.
 
@@ -85,8 +85,8 @@ Elevations relative to the gate: square +1.8 m, café +2.5 m, spring +1.5 m (in 
 | Loop | Length | At 2.2 m/s (proposed walk) |
 |---|---|---|
 | West market loop: square, street, naula pocket, side lane, back to the square | 70 m | 32 s |
-| Café loop: square, International café, valley edge, Chai & Games | 82 m | 37 s |
-| Scenic loop: square, street, welcome garden, scenic lane, Chai & Games | 120 m | 54 s |
+| Café loop: square, International café, valley edge, The Mountain Table | 82 m | 37 s |
+| Scenic loop: square, street, welcome garden, scenic lane, The Mountain Table | 120 m | 54 s |
 | Garden loop: square, Harsingar garden, bonfire, hall, bookshop, art studio | 121 m | 55 s |
 | Forest loop: bonfire, hidden trail, stars, lower trail | 144 m | 65 s |
 | Village loop: art studio, hall, bonfire, lower trail, stars, spring, café | 186 m | 84 s |
@@ -116,7 +116,7 @@ What this says:
 
 These names and activities come from your place plan. They are now in `PRODUCT_SPEC.md` §3 (approved 1 December 2026):
 - **Cafés: four become two, plus Chitthi Ghar.**
-  - The Game café absorbs Chai & cards and becomes **Chai & Games**.
+  - The Game café absorbs Chai & cards and becomes **The Mountain Table** (chai & games; name agreed 2 Dec 2026).
   - The literary café's role passes to **Chitthi Ghar**, which also fits the spec's "poetry and letter shop".
   - The International café stays as the main café.
 - **New:** the **Fortune cabin**.
