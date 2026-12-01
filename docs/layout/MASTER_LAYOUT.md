@@ -2,7 +2,7 @@
 
 Status: **APPROVED 1 December 2026.** This is the layout we will follow: your concept drawing, the four fixes from the design review, and the place names and activities from your place plan. Nothing in the app has changed yet.
 
-- **Plan:** [review/C-final-plan.png](review/C-final-plan.png) · **Visitor map:** [review/C-final-visitor-map.png](review/C-final-visitor-map.png). North is up; you arrive at the bottom.
+- **Plan:** [review/C-final-plan.png](review/C-final-plan.png) · **Side views (elevations):** [review/C-final-elevation.png](review/C-final-elevation.png) · **Visitor map:** [review/C-final-visitor-map.png](review/C-final-visitor-map.png). North is up; you arrive at the bottom.
 - **Source and measurements:** `python tools/layout/review.py`. It reproduces every number below and compares C-final with today's town and alternatives A, B and C.
 - **Background:** [DESIGN_REVIEW.md](DESIGN_REVIEW.md) explains the research and the alternatives. The first proposal (41 places) is kept as [ALTERNATIVE_A.md](ALTERNATIVE_A.md).
 - **Growing later:** each place will be developed one at a time. Four reserved plots are marked on the plan for places you add later, and new lanes can branch from the square or the street.
@@ -82,7 +82,7 @@ The plan now shows contours every 1 m, a spot height at each place, every existi
 | | | | Hidden trail, highest point | +9.0 |
 
 - **Step-free:** every main route stays within 8.3% on average. The steepest are bookshop to hall (8.2%) and square to garden (7.1%). The app's terrain must grade each path evenly between places, as TECHNICAL_SPEC §5.1 already plans; the contours on the plan are only a drawing aid.
-- **TECHNICAL_SPEC §5.1 needs updating.** It uses the square as 0 and older values: café +0.5 (here +0.7 above the square), spring −0.5 (−0.3), hall +2 (+2.2), bonfire +3 (+3.2), stars +6 (+6.2), trail +5 (here up to +7.2), entrance −1 (here −1.8). I propose switching §5.1 to these C-final values.
+- **Final.** These heights are now the final values in TECHNICAL_SPEC §5.1 (it previously had older, square-based numbers). The side views show every route's grade.
 
 **Trees:**
 - **Existing:** the app has 170 trees, all outside the town's core. **6 are in the way of C-final:** 4 on the hidden scenic trail (the trail needs a narrow corridor), 1 on the Kashmiri venue's plot and 1 by a path. They are red on the plan; the tree list in `src/world/config/trees.ts` needs those clearings when the layout is built.

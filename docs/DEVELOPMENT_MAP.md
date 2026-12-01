@@ -1,6 +1,6 @@
 # Master Development Map — Himalayan Virtual Town
 
-Version 2.0 • 30 November 2026 • **10 layers • 73 parent milestones • numbered subtasks • 10 layer gates** • plus a backlog at the end (Town Life and new ideas)
+Version 2.1 • 2 December 2026 (C-final layout, place designs and status update) • **10 layers • 73 parent milestones • numbered subtasks • 10 layer gates** • plus a backlog at the end (Town Life and new ideas)
 Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md`
 
 ## How this map works
@@ -25,6 +25,7 @@ Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md
 - `NEEDS_FIX`: the user reported issues.
 - `APPROVED`: the user approved; docs and commit still to do.
 - `COMPLETED`: approved, documented and committed.
+- `SUPERSEDED`: replaced by another milestone (kept for the record).
 
 **Applies everywhere:**
 - **Phones (iPhone and Android, in the browser):** design for them from the start (size budgets, small screens, landscape first with usable portrait). Real-phone testing starts at V07; full testing is D03. Until a real-phone test is recorded, phone support is "not tested yet".
@@ -53,17 +54,26 @@ Full reports: `docs/benchmarks/house-lod-report.md` and the tree section in it. 
 
 ## Development order
 
-1. **L1 Foundation** F01→F04 → **G1**
-2. **L2 Visual** V01→V07 → **G2** (visual quality gate)
-3. **S01: early two-player multiplayer proof of concept** (before the physical town)
-4. **L3 Town** W01→W12, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)**
-5. **L5 Audio** A01→A06 (including the ginger-crushing sound) → **G5**
-6. P05–P06 → **G4 (part 2)**
-7. **L6** S02→S07 → **G6**
-8. **L7** N01→N09 → **G7**
-9. **L8** E01→E07 → **G8**
-10. **L9** M01→M08 (no real checkout before fulfilment is validated) → **G9**
-11. **L10** D01→D07 → **G10**
+Updated 2 December 2026 for the approved C-final layout (`docs/layout/MASTER_LAYOUT.md`).
+
+| # | Step | Status |
+|---|---|---|
+| 1 | **L1 Foundation** F01→F04 → **G1** | ✅ COMPLETED |
+| 2 | **L2 Visual, first part:** V01 Blender, V02 Kath-Kuni house, V03 materials | ✅ COMPLETED |
+| 3 | **Town plan:** C-final master layout with elevations, trees, Town Life, voice rules | ✅ COMPLETED (approved 1–2 Dec 2026; no milestone ID) |
+| 4 | **W00 · C-final layout in the town (greybox):** every place as simple blocks at the approved positions and heights, behind a switch | **NEXT** (waiting for the go-ahead) |
+| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c Chitti Ghar (proposed), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
+| 6 | **S01 · Multiplayer foundation, town-wide:** guests see each other walk anywhere; reused by café tables, courtyard and bonfire. Sitting, cards, voice and chess build on it | PENDING (after W00) |
+| 7 | **L2 Visual, second part:** V04 GLB into the town, V05 dusk lighting, V06 café street, V07 approval → **G2** | PENDING |
+| 8 | **L3 Town** W01→W12 on the C-final layout, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)** | PENDING |
+| 9 | **L5 Audio** A01→A06 (including the ginger-crushing sound) → **G5** | PENDING |
+| 10 | P05–P06 → **G4 (part 2)** | PENDING |
+| 11 | **L6** S02→S07 → **G6** | PENDING |
+| 12 | **L7** N01→N09 → **G7** | PENDING |
+| 13 | **L8** E01→E07 → **G8** | PENDING |
+| 14 | **L9** M01→M08 (no real checkout before fulfilment is validated) → **G9** | PENDING |
+| 15 | **L10** D01→D07 → **G10** | PENDING |
+| — | **Backlog:** Town Life additions and new ideas, checked at the end | PENDING |
 
 ---
 
@@ -191,6 +201,9 @@ Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, loo
 | V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass | — | PENDING |
 | V03b.11 | Placement proposal on the C-final layout (doc only): which type goes where and why | User approves the placement | LOC-03 | PENDING |
 
+### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
+Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
+
 ### V04 · Integrate GLB model into existing town — PENDING
 Deps: V03, F03 · Tools: drei useGLTF, KTX2Loader, Meshopt decoder
 
@@ -247,7 +260,28 @@ Full regression; the dusk look approved; Dell performance within budget; rollbac
 ---
 
 # Layer 3: Physical Town
-*(S01 runs before this layer; see Layer 6.)*
+*(W00 comes first; S01 follows it. See the development order.)*
+
+### W00 · C-final layout in the town (greybox) — PENDING (next)
+Deps: F03, approved C-final layout · Plan: `docs/layout/MASTER_LAYOUT.md`, data in `tools/layout/review.py` · Known issues: the Kashmiri venue's position and the Chitti Ghar floor plan still need approval; building shapes are placeholders.
+
+A plain-block version of the whole approved town that can be walked, so distances, heights and sightlines are judged before detailed building work. Single-player; activity spots are stored as data for multiplayer later.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W00.1 | C-final data into `src/world/config/`: places, buildings, areas, route graph, square outline, heights (generated from `tools/layout/review.py`, one source) | Config matches the plan: positions, sizes, 0 dead ends | LOC-01…03, NAV-01 | PENDING |
+| W00.2 | Switch `?town=cfinal`; today's town stays the default until the user approves the walkthrough | Default screenshots unchanged | REG-01…02 | PENDING |
+| W00.3 | Greybox blocks: each building at its footprint and storey height, labelled; the square, street, pockets and lanes as paved shapes | Screenshot checklist | VIS-03 | PENDING |
+| W00.4 | First terrain: pure `heightAt` with the final C-final heights (TECHNICAL_SPEC §5.1), paths graded evenly | Main routes ≤ 8.3%; places flat ≤ 2% | NAV-03, NAV-04, NAV-09 | PENDING |
+| W00.5 | Collision from the blocks; every place reachable on foot | All public places reachable | NAV-02, COL-04 | PENDING |
+| W00.6 | Activity spots as data: queues (Chitthi Ghar, Fortune cabin), seats, open-mic spot, voice venues (TECHNICAL_SPEC §6.4), Town Life cart spots | Names and counts tested | LOC-02 | PENDING |
+| W00.7 | An honest info card per place ("Open mic: sign-up opens at events"); no fake queues or numbers | Every place has a card | T09 | PENDING |
+| W00.8 | Trees: clear the 6 in the way; placeholder chinars and spring screen | No tree on a path or plot | VEG-01 | PENDING |
+| W00.9 | Names: "You are here" readout and labels use the C-final names; visitor map positions | Readout test passes | LOC-03 | PENDING |
+| W00.10 | Keep the Mountain Table model (W05b) at its C-final spot; other places stay blocks | Model sits on its plot | COL-04 | PENDING |
+| W00.11 | Walkthrough on the Dell: every loop walked, times recorded at 2.2 and 4.5 m/s, FPS at the standard poses | Recorded in TESTING_BOOK §13 | NAV-05, PERF-02 | PENDING |
+| W00.12 | User walkthrough; on approval C-final becomes the default town | User sign-off | T08, T11 | PENDING |
+
 
 ### W01 · Terrain, hills and flat gathering spaces — PENDING
 Deps: F03 · Tools: simplex-noise (validate) or own noise · Known issues: the ground is flat today.
@@ -255,7 +289,7 @@ Deps: F03 · Tools: simplex-noise (validate) or own noise · Known issues: the g
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors | Unit tested | NAV-09 | PENDING |
-| W01.2 | Plateaus from location elevations (square 0, café 0.5, bonfire +3, community +2, spring −0.5, stars +6) with smoothstep blending | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
+| W01.2 | Plateaus from the **final C-final heights** (TECHNICAL_SPEC §5.1: gate 0, square +1.8, café +2.5, spring +1.5, hall +4, bonfire +5, stars +8, trail to +9) with smoothstep blending; W00.4 builds the first version | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
 | W01.3 | Terrain mesh (220 m, ~1 m grid) + skirt to the mountains | No seams; good FPS | PERF-02 | PENDING |
 | W01.4 | Player, camera and props follow `heightAt` | Nothing floating or sunken | NAV-09, CAM-02 | PENDING |
 | W01.5 | **+** Snow ground material from CC0 textures | Visual check | VIS-05 | PENDING |
@@ -265,20 +299,21 @@ Deps: W01
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W02.1 | Route graph data: main / secondary / trail edges | Graph valid | NAV-01 | PENDING |
+| W02.1 | Route graph data from C-final: main / secondary / trail edges (W00.1) | Graph valid | NAV-01 | PENDING |
 | W02.2 | Reachability and loops (few dead ends) | All public places reachable | NAV-02 | PENDING |
 | W02.3 | Corridor flattening; main routes step-free | Gradient ≤ 8.3% | NAV-03, A11Y-06 | PENDING |
 | W02.4 | Path splat material: snow / packed earth / stone paving | Paths match the routes | VIS-05 | PENDING |
-| W02.5 | Distances: square → bonfire 45–68 m; spring only via the café rear | Unit tests pass | NAV-05, NAV-06 | PENDING |
+| W02.5 | Distances: square → bonfire 40–60 m (C-final: 58 m); spring only via the café rear | Unit tests pass | NAV-05, NAV-06 | PENDING |
 | W02.6 | **+** Snow-edge blending and footprints along paths (decals, Medium/High tiers) | Visual check | VIS-07 | PENDING |
-| W02.7 | **+** Richer forest trail (user decision 30 Nov 2026: fewer houses, more trail): a winding route that loops back, with resting spots and viewpoints; length and route agreed with the user first | User approves the route; no new dead ends; bonfire walk time unchanged | NAV-02, NAV-05, NAV-08 | PENDING |
+| W02.7 | **+** Richer forest trail (user decision 30 Nov 2026: fewer houses, more trail). **Route agreed in C-final:** lower trail bonfire → stars, and the hidden scenic trail with five discoveries | Route built as planned; 4 trees cleared | NAV-02 | PENDING |
+| W02.8 | **+** Arrival portal and welcome garden: host spot, map, shawl colours, angithi and benches (C-final) | Visual check | VIS-05 | PENDING |
 
 ### W03 · Central square and Christmas tree — PENDING
 Deps: W02, V07
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W03.1 | Paved, flat square plateau with gathering space; **no bonfire** | Rule test passes | LOC-03 | PENDING |
+| W03.1 | Paved, flat square plateau, **C-final outline 18.5 × 19.5 m (317 m²)**, edged by the stage, The Mountain Table, the art studio and two north buildings; **no bonfire** | Rule test passes | LOC-03 | PENDING |
 | W03.2 | Himalayan fir tree model with handmade ornaments (Blender) | Budgets met | ASSET-05 | PENDING |
 | W03.3 | Tree lighting (one point light + emissive ornaments) | Light budget kept | PERF-02 | PENDING |
 | W03.4 | Landmark visibility from every lane mouth and the entrance | Screenshot checklist | VIS-03, NAV-10 | PENDING |
@@ -295,8 +330,8 @@ Deps: W03
 | W04.4 | Stage lights and string lights | Light budget kept | PERF-02 | PENDING |
 | W04.5 | **+** Stage sound-source and performer anchors | In config | — | PENDING |
 
-### W05 · International Café and smaller cafés — PENDING
-Deps: W02, V06
+### W05 · International Café — PENDING (design round 3c in progress)
+Deps: W02, V06 · Design: `docs/cafe/` round 3c: 12 × 9 m, balcony over the stream, footbridge, spring screen; five open differences from the spec need the user's decision
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
@@ -304,8 +339,27 @@ Deps: W02, V06
 | W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | PENDING |
 | W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | PENDING |
 | W05.4 | Rear door and path to the spring | Route exists | NAV-06 | PENDING |
-| W05.5 | Smaller cafés with chess, carrom and card-table placeholders | Visual check | LOC-01 | PENDING |
+| W05.5 | Smaller cafés: **superseded** by W05b The Mountain Table Khel Khilona (C-final merged the games and card cafés) | — | — | SUPERSEDED |
 | W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | PENDING |
+
+### W05b · The Mountain Table Khel Khilona (games café) — IN_PROGRESS
+Deps: W02 (flat ground is enough for the structure pass) · Plan, checks and screenshots: [cafe/MOUNTAIN_TABLE_PLAN.md](cafe/MOUNTAIN_TABLE_PLAN.md) · Data: `src/world/config/mountainTable.json` · Started 2 Dec 2026 at the user's request. **Order agreed 2 Dec 2026:** visuals first; the town-wide multiplayer foundation (S01/S02, reused by the café tables, the courtyard and the bonfire) comes next; sitting, cards, voice and chess follow. This replaces the separate game café and Chai & cards ideas: one building, not two.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| W05b.1 | Floor plan: 22 seats in six areas, half-circle fireside, open floor inside the entrance, porch and benches, no terrace | All plan checks pass | LOC-01, COL-04 | APPROVED (2 Dec 2026, with the half circle and open-floor rules) |
+| W05b.2 | Exterior structure: Kath-Kuni stone and timber courses, snowy slate roof, carved door with open leaves, porch with two benches, lanterns, amber windows, hand-painted sign | Screenshots reviewed | VIS-05 | READY_FOR_REVIEW |
+| W05b.3 | Interior structure and furniture: beams, stone fireplace, rugs, pendant lamps, shelves, chai counter, boards on the tables | Screenshots reviewed | VIS-05 | READY_FOR_REVIEW |
+| W05b.4 | Wall and furniture collision; every one of the 22 seats can be reached with all seats taken | Unit test uses the app's own `blocked()` | COL-04 | READY_FOR_REVIEW |
+| W05b.5 | Indoor camera: closer and higher, hides the roof, ceiling and porch roof, walls in the way drop to a stub | Screenshots; walking test | CAM-01 | READY_FOR_REVIEW |
+| W05b.6 | Eight anchor points kept in the data file for later (chai maker, attendant, fire, kettle, cups, cards, chess, wind) | Names and count tested | — | READY_FOR_REVIEW |
+| W05b.7 | Two real lights only (fire, room); lamps and lanterns glow without lighting | Within the 8-light budget | PERF-02 | READY_FOR_REVIEW |
+| W05b.8 | Materials and details from the user's reference images (`reference_images/game_cafe/`) | Reviewed against the images | VIS-05 | PENDING (waiting for the images) |
+| W05b.9 | Sit at all 22 seats (`SEAT_*` ids are in the data) | Alignment ≤ 5 cm | AV-03 | PENDING (needs P05) |
+| W05b.10 | Card engine and the two decks (Strangers to Stories, Postcards from Somewhere), at least 40 cards each in a separate data file | A game completes | T10 | PENDING (needs the multiplayer foundation) |
+| W05b.11 | Per-table voice, mute and block | Rules in TECHNICAL_SPEC §6.4 | VOI-03, T13 | PENDING (S04, S07) |
+| W05b.12 | Chess, then Ludo if time allows | A game completes | T10 | PENDING (N06) |
+| W05b.13 | **+** Reserved for later: chai maker, attendant, card shuffling and sipping gestures; fire, kettle, cups, cards, chess and wind sounds | Anchors exist (W05b.6) | — | PENDING (Town Life backlog) |
 
 ### W06 · Artisan market and shops — PENDING
 Deps: W02, V07 · Note (user, 30 Nov 2026): fewer plain filler houses for now; places listed in the spec stay
@@ -313,34 +367,35 @@ Deps: W02, V07 · Note (user, 30 Nov 2026): fewer plain filler houses for now; p
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | W06.1 | Kit types: open-front, carved boutique, covered textile stall, working studio | Budgets met | ASSET-05 | PENDING |
-| W06.2 | All shops placed from config (Kutch, Channapatna, blue pottery, Madhubani, Dhokra, papier-mâché, Pattachitra, Chikankari, bamboo, bakery, gifts, poetry, art) | Matches the registry | LOC-01 | PENDING |
+| W06.2 | Shops placed from config: **6 craft shops lit as "Opening soon"** (story sign, preview, Notify me) along the artisan street; gifts, poetry and art have their own places in C-final | Matches the registry | LOC-01 | PENDING |
 | W06.3 | Distinct product displays and handwritten signs | Visual check | VIS-05 | PENDING |
 | W06.4 | Mingling space outside each shop; paths not blocked | Collision walk passes | NAV-08 | PENDING |
 | W06.5 | **+** Signature details: portrait easel and seat, poetry desk with ink, hanging shawls, toy-shop spinning tops (animated) | Visual check | VIS-05 | PENDING |
+| W06.6 | **Fortune cabin** (live stall at the naula pocket): tarot and astrology "for fun", visible queue with a "Now serving" board, private one-to-one voice inside | Visual check; queue spot in data | VIS-05, VOI-03 | PENDING |
 
 ### W07 · Forest clearing and main bonfire — PENDING
 Deps: W02 · Known issues: walk time not measured yet.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W07.1 | Deodar clearing on an elevated plateau (+3 m) with a view toward the town | Visual check | NAV-04 | PENDING |
+| W07.1 | Deodar clearing on an elevated plateau (**+5 m above the gate, +3.2 above the square**) with a view toward the town | Visual check | NAV-04 | PENDING |
 | W07.2 | Incomplete ring of logs and benches (gap invites people in) | Visual check | — | PENDING |
 | W07.3 | Fire shader, flicker light, smoke | ≤ 1 dynamic light | PERF-02 | PENDING |
 | W07.4 | Chai counter | Visual check | — | PENDING |
-| W07.5 | Walk time from the square | 10–15 s by stopwatch | NAV-05 | PENDING |
+| W07.5 | Walk from the square: 58 m (26 s at 2.2 m/s, 13 s at 4.5 m/s) | Stopwatch matches the plan | NAV-05 | PENDING |
 
 ### W08 · Hidden spring and smaller bonfire — PENDING
 Deps: W05 · Tools: CC0 water normal map
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W08.1 | Spring pool and stream with water material (scrolling normal map) | Visual check | VIS-05 | PENDING |
+| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | PENDING |
 | W08.2 | Mossy rocks, footbridge, secluded seats | Visual check | — | PENDING |
 | W08.3 | Small bonfire, distinct from the main one | Visual check | — | PENDING |
 | W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |
 
-### W09 · Kashmiri community performance hall — PENDING
-Deps: W02, V06 (Kashmiri carved kit pieces) · Known issues: waiting for the user's reference images (`docs/references/community/`); the design will be updated from them.
+### W09 · Kashmiri community performance hall — PENDING (venue concept exists)
+Deps: W02, V06 (Kashmiri carved kit pieces) · Concept: `tools/blender/kashmiri_courtyard.py` (mehfil hall + kahwa forecourt, one 15 × 23 m venue; browser preview in `tools/venue-preview/`) · Known issues: its position on the C-final plan (entrance at (−23, −31), running west) needs the user's approval; references in `docs/visual-references/05-kashmiri-hall/`.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
@@ -349,14 +404,14 @@ Deps: W02, V06 (Kashmiri carved kit pieces) · Known issues: waiting for the use
 | W09.3 | Interior: small visitor stage, audience seating with `SEAT_*` anchors, community piano and instruments | Walkable; seats work | COL-04, AV-03 | PENDING |
 | W09.4 | ≥ 30 m from the main stage; its own sound zone and audio anchors | Rule test passes | LOC-03, AUD-02 | PENDING |
 
-### W10 · Harsingar courtyard and hidden bookshop — PENDING
+### W10 · Harsingar garden and Bookshop & reading room — PENDING
 Deps: W02
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | W10.1 | Harsingar tree, fallen-flower ground, falling petals | Visual check | — | PENDING |
-| W10.2 | **+** Chinar tree in the sheltered courtyard | Visual check | — | PENDING |
-| W10.3 | Hidden bookshop / reading nook, discoverable but not signposted | Tester finds it unaided | T10 | PENDING |
+| W10.2 | **+** Chinar trees: 2 at the garden, plus the side-lane courtyard, welcome garden and hall (C-final plan) | Visual check | — | PENDING |
+| W10.3 | Bookshop & reading room in the quiet west plot (C-final, 35 m from the stage); a hidden reading nook stays optional | Visual check; quiet-zone rule | LOC-03 | PENDING |
 
 ### W11 · Trees, flowers, animals and decorative props — PENDING
 Deps: W01 · Tools: drei Instances/Detailed; Quaternius/Kenney CC0 or Blender · Known issues: deodars are instanced (4 draw calls instead of about 680, measured as 935 → 529 calls in the tour view); the forest is culled as one whole, so off-screen trees are still drawn (about 30k extra triangles, negligible). More forest trail means this milestone matters more.

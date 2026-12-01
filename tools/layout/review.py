@@ -720,6 +720,68 @@ def cf_terrain_report():
     print(f'Existing trees: {len(app_trees())}; in the way of C-final: {len(hits)} {kinds}')
     print('Spot heights:', ', '.join(f'({x}, {z}) +{height_at(x, z):.1f}' for x, z in SPOTS))
 
+# ------------------------------------------------------------------ C-final elevation (side view along the main routes)
+PROFILES = [
+    ('Main route: portal, artisan street, square, Harsingar garden, bonfire, lower trail, stargazing terrace',
+     [('gate', 'Portal'), ('chowk', 'Welcome garden'), ('b1', 'Chitthi Ghar'), ('naula', 'Naula / Fortune cabin'), ('b2', ''), ('sq_s', ''),
+      ('sq', 'Christmas square'), ('sq_n', ''), ('garden', 'Harsingar garden'), ('ul2', ''), ('bonfire', 'Forest bonfire'), ('lt2', ''),
+      ('lt1', ''), ('stars', 'Stargazing terrace')]),
+    ('West: square, art studio lane, bookshop, Kashmiri hall, bonfire',
+     [('sq', 'Square'), ('sq_nw', ''), ('wl', ''), ('books', 'Bookshop'), ('hall', 'Kashmiri hall'), ('bonfire', 'Forest bonfire')]),
+    ('East: square, café lane, International café, rear path, secret spring (hidden), steps to the stars',
+     [('sq', 'Square'), ('sq_ne', ''), ('cl', ''), ('cafe', 'International café'), ('rear', ''), ('spring', 'Secret spring'), ('stars', 'Stars (stone steps)')]),
+]
+
+
+def draw_profiles():
+    w, top, band, vx, hx = 1500, 70, 250, 14.0, 6.0   # vertical exaggeration: 14 px per metre up, 6 px per metre along
+    h = top + band * len(PROFILES) + 40
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Segoe UI, Arial, sans-serif">',
+         f'<rect width="{w}" height="{h}" fill="#f6f1e7"/>',
+         '<text x="30" y="32" font-size="20" font-weight="700" fill="#2b2140">C-final elevations: side views along the main routes</text>',
+         '<text x="30" y="54" font-size="12.5" fill="#555">Heights in metres above the gate. Vertical scale exaggerated about 2.3× so the slopes can be seen. '
+         'Grades are averages between places (all step-free routes ≤ 8.3%).</text>']
+    for k, (title, stops) in enumerate(PROFILES):
+        y0 = top + band * k
+        base = y0 + band - 50
+        o.append(f'<text x="30" y="{y0 + 22}" font-size="14" font-weight="700" fill="#2b2140">{esc(title)}</text>')
+        dist, pts = 0.0, []
+        for i, (node, label) in enumerate(stops):
+            if i:
+                dist += math.dist(CF['nodes'][stops[i - 1][0]], CF['nodes'][node])
+            pts.append((dist, height_at(*CF['nodes'][node]), node, label))
+        X = lambda d: 60 + d * hx
+        Y = lambda m: base - m * vx
+        for m in range(0, 11):
+            if Y(m) < y0 + 30:
+                break
+            o.append(f'<line x1="50" y1="{Y(m):.1f}" x2="{X(dist) + 20:.1f}" y2="{Y(m):.1f}" stroke="#ddd2bd" stroke-width="{1.2 if m % 5 == 0 else 0.6}"/>'
+                     f'<text x="44" y="{Y(m) + 4:.1f}" font-size="10" text-anchor="end" fill="#777">{m}</text>')
+        ground = ' '.join(f'{X(d):.1f},{Y(hh):.1f}' for d, hh, _, _ in pts)
+        o.append(f'<polygon points="{X(0):.1f},{base + 12} {ground} {X(dist):.1f},{base + 12}" fill="#e3d6bb" stroke="none"/>')
+        o.append(f'<polyline points="{ground}" fill="none" stroke="#8a6a3e" stroke-width="3"/>')
+        for i in range(1, len(pts)):
+            (d0, h0, n0, _), (d1, h1, n1, _) = pts[i - 1], pts[i]
+            grade = abs(h1 - h0) / max(d1 - d0, 0.01) * 100
+            steps = {frozenset(('spring', 'stars'))}
+            note = 'steps' if frozenset((n0, n1)) in steps else f'{grade:.1f}%'
+            if frozenset((n0, n1)) == frozenset(('rear', 'spring')):
+                note += ' → switchback 8% (café design)'
+            colour = '#2f7d32' if grade <= 8.3 or note == 'steps' else '#b26a00'
+            o.append(f'<text x="{(X(d0) + X(d1)) / 2:.1f}" y="{(Y(h0) + Y(h1)) / 2 + 16:.1f}" font-size="10" text-anchor="middle" fill="{colour}">{note}</text>')
+        shown = 0
+        for d, hh, node, label in pts:
+            o.append(f'<circle cx="{X(d):.1f}" cy="{Y(hh):.1f}" r="{5 if label else 3}" fill="{"#2b2140" if label else "#8a6a3e"}"/>')
+            if label:
+                up, down = (12, 28) if shown % 2 == 0 else (30, 42)
+                shown += 1
+                o.append(f'<line x1="{X(d):.1f}" y1="{Y(hh) - 6:.1f}" x2="{X(d):.1f}" y2="{Y(hh) - up + 4:.1f}" stroke="#2b2140" stroke-width="0.6"/>'
+                         f'<text x="{X(d):.1f}" y="{Y(hh) - up:.1f}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b2140">{esc(label)}</text>'
+                         f'<text x="{X(d):.1f}" y="{base + down:.1f}" font-size="10.5" text-anchor="middle" fill="#5b3b16">+{hh:.1f} m · {d:.0f} m</text>')
+        o.append(f'<line x1="{X(0):.1f}" y1="{base + 12}" x2="{X(dist):.1f}" y2="{base + 12}" stroke="#bbb"/>')
+    o.append('</svg>')
+    return '\n'.join(o)
+
 
 def walk(lay, seq):
     """Length of a route through consecutive nodes; every step must be an existing edge."""
@@ -786,6 +848,7 @@ if __name__ == '__main__':
         (OUT / f'{key}-plan.svg').write_text(draw_plan(key, title, legend), encoding='utf-8')
     for key in ('A', 'B', 'C', 'C-final'):
         (OUT / f'{key}-visitor-map.svg').write_text(draw_plan(key, f'{LAYOUTS[key]["name"]}: visitor map', [], visitor=True), encoding='utf-8')
+    (OUT / 'C-final-elevation.svg').write_text(draw_profiles(), encoding='utf-8')
     if '--plans-only' in __import__('sys').argv:
         raise SystemExit(0)
     print('| Measure | ' + ' | '.join(LAYOUTS) + ' |')

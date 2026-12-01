@@ -200,7 +200,28 @@ interface AssetEntry {        // public/assets/assets.manifest.json
   - Plus **plateaus**: each location has an `elevation` and a flat radius, blended with smoothstep falloff.
   - Plus **route corridors**: flattened across their width, with the gradient along them capped.
   - Plus low-amplitude noise outside the playable corridors.
-- Proposed elevations (validate by walking the prototype): square 0 m; market 0 to −1 m (gentle fall toward the entrance); café 0.5 m; **main bonfire +3 m** (spec: slightly elevated, view of the town); community hall +2 m; spring −0.5 m (a hollow behind the café); stargazing terrace +6 m; forest trail rises to +5 m.
+- **Final elevations (C-final, 2 Dec 2026).** Datum: the gate = 0 m (the café and venue designs use the same datum); the square is +1.8 m. Side views: `docs/layout/review/C-final-elevation.png`.
+
+  | Place | Above the gate | Above the square |
+  |---|---|---|
+  | Gate / arrival portal | 0.0 | −1.8 |
+  | Welcome garden | +0.3 | −1.5 |
+  | Chitthi Ghar (street) | +0.6 | −1.2 |
+  | Naula pocket, Fortune cabin | +1.0 | −0.8 |
+  | Side lane courtyard | +1.3 | −0.5 |
+  | Scenic lane viewpoint | +1.0 | −0.8 |
+  | Christmas square, main stage, The Mountain Table | +1.8 | 0 |
+  | Art studio | +2.0 | +0.2 |
+  | International café floor | +2.5 | +0.7 |
+  | Secret spring (water in a hollow) | +1.5 | −0.3 |
+  | Bookshop & reading room | +2.6 | +0.8 |
+  | Harsingar garden | +3.0 | +1.2 |
+  | Kashmiri hall and forecourt | +4.0 | +2.2 |
+  | Forest bonfire | +5.0 | +3.2 |
+  | Stargazing terrace | +8.0 | +6.2 |
+  | Hidden scenic trail (highest point) | +9.0 | +7.2 |
+
+  Source of truth: `HEIGHTS` in `tools/layout/review.py` (W00.1 copies it into `src/world/config/`). Every main route's average grade is ≤ 8.3% (steepest: bookshop → hall 8.2%). The café's rear path to the spring is 10.1% straight, so it uses the café design's switchback (8%).
 - **Step-free rule:** the gradient on `main` route edges is ≤ 1:12 (8.3%), the common accessibility ramp limit. Gathering plateaus are ≤ 2%. Both are enforced by unit test `NAV-03`.
 - Mesh: a 220 × 220 m `PlaneGeometry` at ~1 m resolution, displaced on the CPU at load. Beyond it, a low-poly skirt reaches the mountain ring.
 - Ground material: `MeshStandardMaterial` with a small shader extension (`onBeforeCompile`). It blends **snow / packed-earth path / stone paving** using a splat texture generated at startup from the route graph, so paths always match the routes.
@@ -210,7 +231,7 @@ interface AssetEntry {        // public/assets/assets.manifest.json
 - `config/locations.ts` holds every location in the spec §3 table, including reserved ones (`community`, `cafes`, `art`, `poetry`, `books`, `gifts`, `flowers`, `trail`, `stars`), with `status: 'reserved'`. Labels and the minimap render from it.
 - `config/routes.ts` defines nodes and edges for the main loop, the market loop, the lanes and the forest trail. A* finds the shortest path. The guidance overlay draws a soft glowing path (lantern dots) along it. Following is optional.
 - Spec checks become tests:
-  - The main bonfire is a 10–15 s walk from the square edge at 4.5 m/s (route length 45–68 m) — `NAV-05`.
+  - The main bonfire is 40–60 m from the square and visible from it (C-final: 58 m) — `NAV-05`.
   - The spring is reachable only via the path behind the café — `NAV-06`.
   - Every non-reserved location is reachable from the entrance — `NAV-02`.
 
@@ -356,12 +377,13 @@ Voice has four rules. Each venue in `src/world/config/` declares which one appli
 
 | Situation | What you hear | Who hears you |
 |---|---|---|
-| **Walking around** (open town) | People within about **8–10 m**: louder when closer, fading to silence by 10 m. Soft background music keeps playing underneath. | People within the same 8–10 m |
+| **Walking around** (open town) | People within about **8–10 m**: louder when closer, fading to silence by 10 m. Soft background music keeps playing underneath, each place with its own, heard locally. | People within the same 8–10 m |
 | **At a game table** (The Mountain Table Khel Khilona's game tables; also the Fortune cabin's one-to-one) | **Only your table**, at a steady level wherever you sit | Only your table. People walking past hear nothing, and the table hears nothing from them |
-| **During a performance** (Kashmiri hall open mic; main stage audience area) | **The performer**, clearly, everywhere inside the venue | Nobody: the **audience is muted** while the performance runs. Applause and Wah are sound effects, not microphones |
+| **During a performance** (Kashmiri hall open mic; main stage audience area) | **The performer**, clearly, everywhere inside the venue, **including the hall's forecourt courtyard** (agreed 2 Dec 2026: the performer is heard across the courtyard; whether people standing in the courtyard are muted during a performance is still to be decided) | Nobody: the **audience is muted** while the performance runs. Applause and Wah are sound effects, not microphones |
 | **Microphone** | — | The mic **starts off**. One tap turns it on or off, with a clear on/off indicator. It is off again after a reload or a rejoin, so there's no accidental noise from someone's kitchen |
 
 Implementation notes:
+- **Soft local background music (agreed 2 Dec 2026):** each venue and area plays its own quiet background music on the music bus, audible only near it, and it ducks −6 dB while someone you can hear is speaking. It is separate from the main stage music.
 - **Routing as a pure function:** `voiceGain(listener, speaker, venues) → 0…1` decides who hears whom, so the rules are unit-tested in numbers (VOI-01…VOI-05). Proximity uses a smooth falloff that is full volume up to about 2 m and reaches 0 at 10 m.
 - **Privacy is enforced on the server, not only by volume.** Table isolation and audience muting are applied as LiveKit subscription and publish permissions, so a muted or isolated track never reaches other people's browsers.
 - **Background music under voice** plays on the music bus and ducks −6 dB while someone you can hear is speaking (AUD-04).
