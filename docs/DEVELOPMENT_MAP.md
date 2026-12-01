@@ -174,6 +174,23 @@ Deps: V02, F04 · Tools: Poly Haven (CC0), Blender's Python for image processing
 | V03.13 | **+** Medium and distant versions repainted live from a baked material-weights atlas, so looks, variation and snow match all three detail levels (1 draw call each) | Each look rendered at both switch distances; 55 m switch ≤ 0.36% of pixels | LOD-02 | COMPLETED |
 | V03.14 | **V02 geometry fix found in the V03 review (NEEDS_FIX, 1 Dec 2026):** the left and right galleries ran 0.85 m past the back wall with no joists under them, so they floated. They now stop at the back wall's plane and are closed by a railing bay, a post against the wall, the deck edge and the head beam; the end pillars' capitals stop at the head beam's end. A diagonal joist and strut sit under each front gallery corner. The roof eaves still cover the galleries. Same rule in all three versions (`House.gallery_span/gallery_ends/gallery_corners`). All other parts of the house are unchanged from V02 (section-by-section comparison; the V02 gallery's random numbers are replayed so the roof slates don't shift) | Nothing past the back wall beyond the 4.5 cm beam profile (was 0.98 m); LOD0 24,597 → 24,385 tris; LOD1 4,423 → 4,407; LOD2 572 → 580 | VIS-05, ASSET-05, ASSET-06 | COMPLETED |
 
+### V03b · Additional house types — IN_PROGRESS
+Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, looks, snow and compression · Known issues: — · Added 2 Dec 2026 at the user's request (types chosen 1 Dec 2026), done **before V04**. One Koti-banal tower is an approved exception to PRODUCT_SPEC's "one- and two-storey buildings" (1 Dec 2026).
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03b.1 | Reference notes per type (cottage, farmhouse with byre, granary, Koti-banal tower): links + key proportions and details, nothing copied into the repo | User approves the reference notes | — | PENDING |
+| V03b.2 | Generator split into shared parts (walls, openings, roof, gallery, stair) + a `type` parameter; each type in its own module | Existing gallery house builds **byte-identical** (same hash) | ASSET-06, REG-02 | PENDING |
+| V03b.3 | **Stone cottage**: single storey, low and wide, deep-set small windows, firewood stack, chimney | LOD0/1/2 build; renders reviewed | ASSET-05, VIS-05 | PENDING |
+| V03b.4 | **Kullu farmhouse**: open stone byre/store below (hay, baskets, wooden gate), living floor above via outside stair and balcony | As above | ASSET-05, VIS-05 | PENDING |
+| V03b.5 | **Granary**: small raised timber store on a stone/timber base, carved door; cheap enough to repeat in clusters (instancing-ready) | As above | ASSET-05, PERF-02 | PENDING |
+| V03b.6 | **Koti-banal tower**: 3–4 storeys of stone and timber, top gallery, steep slate roof; one landmark | As above | ASSET-05, VIS-05 | PENDING |
+| V03b.7 | Variation: slate or wooden-shingle roof, gallery on 0–3 sides, seed-based small differences; no two neighbours alike | Renders of 3 seeds per type | VIS-05 | PENDING |
+| V03b.8 | All types use the V03 material library, the three looks, per-house snow, the weights-atlas LODs and meshopt+KTX2 compression | Looks and snow match at all 3 LODs | LOD-02, ASSET-04 | PENDING |
+| V03b.9 | Budgets (provisional, compressed LOD0): granary ≤ 0.3 MB, cottage ≤ 0.8 MB, farmhouse ≤ 1 MB, tower ≤ 1.5 MB; textures shared | Budget check passes | ASSET-05, PERF-05 | PENDING |
+| V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass | — | PENDING |
+| V03b.11 | Placement proposal on the C-final layout (doc only): which type goes where and why | User approves the placement | LOC-03 | PENDING |
+
 ### V04 · Integrate GLB model into existing town — PENDING
 Deps: V03, F03 · Tools: drei useGLTF, KTX2Loader, Meshopt decoder
 
