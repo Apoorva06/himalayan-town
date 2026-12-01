@@ -212,8 +212,135 @@ class House(Ornament):
         step = (length - 0.14) / bays
         return bays, index, -length / 2 + 0.07 + step * (index + 0.5)
 
+    # --- gallery layout (shared by every detail level) ---
+    ORDER = ('front', 'right', 'back', 'left')
+
+    def gallery_span(self, name):
+        """(u0, u1) of a gallery side along its outer face. A side stops at the plane of a neighbouring
+        wall that has no gallery, so nothing projects into the air (V02 fix found in the V03 review)."""
+        sides, reach = self.p.gallery_sides, self.p.gallery_reach
+        i = self.ORDER.index(name)
+        length = self.faces(self.hw + reach, self.hd + reach)[i][3]
+        u0 = 0.0 if self.ORDER[i - 1] in sides else reach
+        u1 = length if self.ORDER[(i + 1) % 4] in sides else length - reach
+        return u0, u1
+
+    def gallery_ends(self):
+        """Faces closing a gallery where it stops at a wall without a gallery.
+
+        Each is (face, wall_at_start): a face in that wall's plane, reach long, between the gallery's
+        outer corner and the wall; wall_at_start says which end touches the wall.
+        """
+        sides, reach = self.p.gallery_sides, self.p.gallery_reach
+        walls = self.faces(self.hw, self.hd)
+        ends = []
+        for i, name in enumerate(self.ORDER):
+            if name not in sides:
+                continue
+            for j, after in (((i + 1) % 4, True), ((i - 1) % 4, False)):
+                if self.ORDER[j] in sides:
+                    continue
+                (sx, sy), (ax, ay), normal, length = walls[j]
+                if after:   # the gallery ends where wall j begins: the end lies just before its start
+                    ends.append((((sx - ax * reach, sy - ay * reach), (ax, ay), normal, reach), False))
+                else:       # the gallery starts where wall j ends: the end lies just past its end
+                    ends.append((((sx + ax * length, sy + ay * length), (ax, ay), normal, reach), True))
+        return ends
+
+    def capital_reach(self, name, u):
+        """How far a pillar's capital spreads before/after the post: up to the head beam's end where the side stops."""
+        reach, (u0, u1) = self.p.gallery_reach, self.gallery_span(name)
+        length = self.faces(self.hw + reach, self.hd + reach)[self.ORDER.index(name)][3]
+        before = min(0.2, u - u0 + 0.045) if u0 > 0 else 0.2
+        after = min(0.2, u1 - u + 0.045) if u1 < length else 0.2
+        return before, after
+
+    def gallery_corners(self):
+        """Outer corners where two galleries meet: (x sign, y sign). They get a diagonal joist."""
+        sides = self.p.gallery_sides
+        signs = {('front', 'right'): (1, -1), ('right', 'back'): (1, 1), ('back', 'left'): (-1, 1), ('left', 'front'): (-1, -1)}
+        return [sign for (a, b), sign in signs.items() if a in sides and b in sides]
+
+    def corner_joist(self, sx, sy, material_strut='carved'):
+        """A diagonal joist under the deck corner plus a strut down to the wall corner."""
+        reach, z = self.p.gallery_reach, self.floor
+        cx, cy = sx * self.hw, sy * self.hd
+        ox, oy = sx * (self.hw + reach + 0.08), sy * (self.hd + reach + 0.08)
+        self.g.beam('timber', (cx, cy, z - 0.095), (ox, oy, z - 0.095), 0.16, 0.15)
+        mx, my = cx + (ox - cx) * 0.55, cy + (oy - cy) * 0.55
+        self.g.beam(material_strut, (cx, cy, z - 0.5), (mx, my, z - 0.18), 0.1, 0.1)
+
     def gallery(self):
-        """Wraparound gallery: joists, deck, carved railing, turned pillars, cusped arches."""
+        """Wraparound gallery: joists, deck, carved railing, turned pillars, cusped arches.
+
+        The random numbers the rest of the house uses (roof slates, stair, details) must not shift when the
+        gallery changes, or the approved V02 house would change too. So the V02 gallery's draws are replayed
+        on a throwaway builder first, and the house continues from that same random state afterwards.
+        """
+        start = self.rng.getstate()
+        builder, self.g = self.g, Builder()
+        self._v02_gallery()
+        self.g = builder
+        after = self.rng.getstate()
+        self.rng.setstate(start)
+        self._gallery()
+        self.rng.setstate(after)
+
+    def _gallery(self):
+        p, reach = self.p, self.p.gallery_reach
+        hw, hd = self.hw + reach, self.hd + reach
+        z = self.floor
+        rail = z + 0.92
+        head = self.eave - 0.12
+        faces = dict(zip(self.ORDER, self.faces(hw, hd)))
+        walls = dict(zip(self.ORDER, self.faces(self.hw, self.hd)))
+        for number, name in enumerate(p.gallery_sides):
+            face, wall = faces[name], walls[name]
+            u0, u1 = self.gallery_span(name)
+            length = u1 - u0
+            count = max(3, round(wall[3] / (1.15 if self.lod == 0 else 2.2)))
+            for k in range(count + 1):
+                u = 0.08 + (wall[3] - 0.16) * k / count
+                self.hewn(wall, 'timber', u - 0.08, u + 0.08, z - 0.17, z - 0.02, -0.05, reach + 0.1)
+                self.on_face(wall, 'carved', u - 0.065, u + 0.065, z - 0.31, z - 0.17, 0.0, reach * 0.58, skip=('back',))
+                self.on_face(wall, 'carved', u - 0.052, u + 0.052, z - 0.43, z - 0.31, 0.0, reach * 0.3, skip=('back',))
+            self.on_face(face, 'carved', u0, u1, z - 0.02, z + 0.06, -reach - 0.02, 0)
+            self.hewn(face, 'timber', u0, u1, z - 0.11, z + 0.08, -0.11, 0.045)
+            self.hewn(face, 'timber', u0, u1, head, head + 0.17, -0.17, 0.045)
+            bays = max(2, round(length / p.bay_width))
+            posts = [u0 + 0.07 + (length - 0.14) * k / bays for k in range(bays + 1)]
+            for u in posts:
+                self.turned_pillar(face, u, z + 0.06, head, -0.075, self.capital_reach(name, u))
+            open_bay = self.stair_bay()[1] if name == 'front' else None
+            for k in range(bays):
+                a, b = posts[k] + 0.065, posts[k + 1] - 0.065
+                self.cusped_arch(face, a, b, head, 0.52, -0.1, -0.045)
+                if k == open_bay:  # the way in from the stair
+                    continue
+                self.hewn(face, 'timber', a - 0.02, b + 0.02, rail, rail + 0.095, -0.13, 0.02)
+                self.hewn(face, 'timber', a - 0.02, b + 0.02, z + 0.19, z + 0.26, -0.1, -0.025)
+                self.railing_panel(face, a + 0.01, b - 0.01, z + 0.26, rail, (k + number) % 2)
+            if self.lod == 0:  # hanging carved valance below the gallery edge
+                self.valance(face, u0, u1)
+        for number, (end, wall_first) in enumerate(self.gallery_ends()):
+            # closing end: deck edge and head beam run to the wall, a post stands against the wall,
+            # and a railing bay fills the gap between it and the gallery's corner pillar
+            self.hewn(end, 'timber', 0, reach, z - 0.11, z + 0.08, -0.11, 0.045)
+            self.hewn(end, 'timber', 0, reach, head, head + 0.17, -0.17, 0.045)
+            post = (0.0, 0.11) if wall_first else (reach - 0.11, reach)
+            self.hewn(end, 'timber', post[0], post[1], z + 0.06, head, -0.14, 0.0)
+            a, b = (post[1] + 0.01, reach - 0.14) if wall_first else (0.14, post[0] - 0.01)
+            self.cusped_arch(end, a, b, head, 0.52, -0.1, -0.045)
+            self.hewn(end, 'timber', a - 0.02, b + 0.02, rail, rail + 0.095, -0.13, 0.02)
+            self.hewn(end, 'timber', a - 0.02, b + 0.02, z + 0.19, z + 0.26, -0.1, -0.025)
+            self.railing_panel(end, a + 0.01, b - 0.01, z + 0.26, rail, number % 2)
+            if self.lod == 0:
+                self.valance(end, 0, reach)
+        for sx, sy in self.gallery_corners():
+            self.corner_joist(sx, sy)
+
+    def _v02_gallery(self):
+        """The V02 gallery, kept only to replay its random numbers (see gallery()). Its geometry is thrown away."""
         p, reach = self.p, self.p.gallery_reach
         hw, hd = self.hw + reach, self.hd + reach
         z = self.floor
@@ -254,6 +381,17 @@ class House(Ornament):
                     shape = [(-0.1, 0), (-0.092, -drop * 0.6), (-0.05, -drop * 0.92), (0, -drop), (0.05, -drop * 0.92), (0.092, -drop * 0.6), (0.1, 0)]
                     pts = [self.pt(face, u + du, z - 0.1 + dz, 0.04) for du, dz in shape]
                     self.g.poly('timber' if k % 2 else 'carved', pts, [tuple(range(len(shape)))])
+
+    def valance(self, face, u0, u1):
+        """Hanging carved valance below the gallery edge."""
+        z, length = self.floor, u1 - u0
+        count = max(2, int(length / 0.24))
+        for k in range(count):
+            u = u0 + length * (k + 0.5) / count
+            drop = 0.13 + 0.05 * (k % 2) + self.rng.uniform(-0.012, 0.012)
+            shape = [(-0.1, 0), (-0.092, -drop * 0.6), (-0.05, -drop * 0.92), (0, -drop), (0.05, -drop * 0.92), (0.092, -drop * 0.6), (0.1, 0)]
+            pts = [self.pt(face, u + du, z - 0.1 + dz, 0.04) for du, dz in shape]
+            self.g.poly('timber' if k % 2 else 'carved', pts, [tuple(range(len(shape)))])
 
     def roof(self):
         """Gable roof of overlapping slates, ridge along X, flatter flared skirt at the eaves."""

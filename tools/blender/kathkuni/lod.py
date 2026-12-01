@@ -8,6 +8,8 @@ import math
 
 import bpy
 
+from .uv import face_uvs
+
 from .geometry import Builder
 
 NAMES = ('front', 'right', 'back', 'left')
@@ -19,17 +21,19 @@ class UvBuilder(Builder):
     def __init__(self, atlas):
         self.atlas = atlas
         self.verts, self.faces, self.uvs = [], [], []
+        self.materials = []  # material key per face, or None for atlas pictures (mixed materials)
 
-    def _add(self, points, faces, uv_of):
+    def _add(self, points, faces, uv_of, material=None):
         base = len(self.verts)
         self.verts.extend(tuple(round(c, 5) for c in p) for p in points)
         for face in faces:
             self.faces.append(tuple(base + i for i in face))
             self.uvs.append([uv_of(i) for i in face])
+            self.materials.append(material)
 
     def poly(self, material, points, faces):
         uv = self.atlas.swatch_uv(material)
-        self._add(points, faces, lambda _: uv)
+        self._add(points, faces, lambda _: uv, material)
 
     def textured(self, panel, points, mirror=None):
         """mirror: axis (0 = x, 1 = y) flipped before looking up the picture, to reuse it opposite."""
@@ -242,19 +246,26 @@ def gallery_fronts(h, g):
 
     for name in p.gallery_sides:
         face = outer[name]
-        length = face[3]
+        u0, u1 = h.gallery_span(name)
+        length = u1 - u0
         bays = max(2, round(length / p.bay_width))
-        posts = [0.07 + (length - 0.14) * k / bays for k in range(bays + 1)]
+        posts = [u0 + 0.07 + (length - 0.14) * k / bays for k in range(bays + 1)]
         for u in posts:
             flat(face, 'carved', u - 0.08, u + 0.08, z + 0.06, head, -0.04)
-        flat(face, 'timber', 0, length, head, head + 0.17, -0.03)
+        flat(face, 'timber', u0, u1, head, head + 0.17, -0.03)
         open_bay = h.stair_bay()[1] if name == 'front' else None
         for k in range(bays):
             if k != open_bay:
                 flat(face, 'timber', posts[k] + 0.06, posts[k + 1] - 0.06, rail, rail + 0.095, -0.03)
+    for end, wall_first in h.gallery_ends():  # the closed ends against the back wall
+        post = (0.0, 0.11) if wall_first else (reach - 0.11, reach)
+        flat(end, 'carved', post[0], post[1], z + 0.06, head, -0.04)
+        flat(end, 'timber', 0, reach, head, head + 0.17, -0.03)
+        flat(end, 'carved', 0, reach, z + 0.26, rail, -0.06)
+        flat(end, 'timber', 0, reach, rail, rail + 0.095, -0.03)
 
 
-def pillar(h, g, face, u, z0, z1, d):
+def pillar(h, g, face, u, z0, z1, d, capital=(0.2, 0.2)):
     """A four-sided version of the turned pillar with the same outline."""
     height = z1 - z0
     h.on_face(face, 'timber', u - 0.085, u + 0.085, z0, z0 + 0.2, d - 0.085, d + 0.085, skip=('bottom',))
@@ -274,7 +285,7 @@ def pillar(h, g, face, u, z0, z1, d):
             faces.append((a, b, b + 4, a + 4))
     g.poly('carved', points, faces)
     h.on_face(face, 'timber', u - 0.09, u + 0.09, z1 - 0.2, z1 - 0.11, d - 0.09, d + 0.09)
-    h.on_face(face, 'carved', u - 0.2, u + 0.2, z1 - 0.11, z1, d - 0.075, d + 0.085, skip=('top',))
+    h.on_face(face, 'carved', u - capital[0], u + capital[1], z1 - 0.11, z1, d - 0.075, d + 0.085, skip=('top',))
 
 
 def lattice(h, g, face, a, b, z0, z1, pattern):
@@ -307,22 +318,24 @@ def gallery_medium(h, g):
     p, reach, z = h.p, h.p.gallery_reach, h.floor
     outer = dict(zip(NAMES, h.faces(h.hw + reach, h.hd + reach)))
     walls = dict(zip(NAMES, h.faces(h.hw, h.hd)))
+    head, rail = h.eave - 0.12, z + 0.92
     for number, name in enumerate(p.gallery_sides):
         face, wall, panel = outer[name], walls[name], f'gallery_{name}'
-        length, head, rail = face[3], h.eave - 0.12, z + 0.92
+        u0, u1 = h.gallery_span(name)
+        length = u1 - u0
         count = max(3, round(wall[3] / 1.15))
         for k in range(count + 1):  # joist ends and their brackets
             u = 0.08 + (wall[3] - 0.16) * k / count
             h.on_face(wall, 'timber', u - 0.08, u + 0.08, z - 0.17, z - 0.02, reach - 0.15, reach + 0.1, skip=('back',))
             points = [h.pt(wall, u + du, zz, dd) for du in (-0.065, 0.065) for zz, dd in ((z - 0.17, 0), (z - 0.43, 0), (z - 0.17, reach * 0.6))]
             g.poly('carved', points, [(0, 1, 2), (3, 5, 4), (1, 4, 5, 2)])
-        h.on_face(face, 'carved', 0, length, z - 0.02, z + 0.06, -reach - 0.02, 0, skip=('back',))
-        h.on_face(face, 'timber', 0, length, z - 0.11, z + 0.08, -0.11, 0.045, skip=('back',))
-        h.on_face(face, 'timber', 0, length, head, head + 0.17, -0.17, 0.045)
+        h.on_face(face, 'carved', u0, u1, z - 0.02, z + 0.06, -reach - 0.02, 0, skip=('back',))
+        h.on_face(face, 'timber', u0, u1, z - 0.11, z + 0.08, -0.11, 0.045, skip=('back',))
+        h.on_face(face, 'timber', u0, u1, head, head + 0.17, -0.17, 0.045)
         bays = max(2, round(length / p.bay_width))
-        posts = [0.07 + (length - 0.14) * k / bays for k in range(bays + 1)]
+        posts = [u0 + 0.07 + (length - 0.14) * k / bays for k in range(bays + 1)]
         for u in posts:
-            pillar(h, g, face, u, z + 0.06, head, -0.075)
+            pillar(h, g, face, u, z + 0.06, head, -0.075, h.capital_reach(name, u))
         open_bay = h.stair_bay()[1] if name == 'front' else None
         for k in range(bays):
             a, b = posts[k] + 0.065, posts[k + 1] - 0.065
@@ -332,7 +345,18 @@ def gallery_medium(h, g):
             h.on_face(face, 'timber', a - 0.02, b + 0.02, rail, rail + 0.095, -0.13, 0.02, skip=('back',))
             h.on_face(face, 'timber', a - 0.02, b + 0.02, z + 0.19, z + 0.26, -0.1, -0.025, skip=('back',))
             lattice(h, g, face, a + 0.01, b - 0.01, z + 0.26, rail, (k + number) % 2)
-        wall_quad(h, g, face, panel, 0, length, z - 0.3, z - 0.095, 0.045)  # fringe
+        wall_quad(h, g, face, panel, u0, u1, z - 0.3, z - 0.095, 0.045)  # fringe
+    for number, (end, wall_first) in enumerate(h.gallery_ends()):  # the closed ends against the back wall
+        h.on_face(end, 'timber', 0, reach, z - 0.11, z + 0.08, -0.11, 0.045, skip=('back',))
+        h.on_face(end, 'timber', 0, reach, head, head + 0.17, -0.17, 0.045)
+        post = (0.0, 0.11) if wall_first else (reach - 0.11, reach)
+        h.on_face(end, 'timber', post[0], post[1], z + 0.06, head, -0.14, 0.0)
+        a, b = (post[1] + 0.01, reach - 0.14) if wall_first else (0.14, post[0] - 0.01)
+        h.on_face(end, 'timber', a - 0.02, b + 0.02, rail, rail + 0.095, -0.13, 0.02, skip=('back',))
+        h.on_face(end, 'timber', a - 0.02, b + 0.02, z + 0.19, z + 0.26, -0.1, -0.025, skip=('back',))
+        lattice(h, g, end, a + 0.01, b - 0.01, z + 0.26, rail, number % 2)
+    for sx, sy in h.gallery_corners():
+        h.corner_joist(sx, sy)
 
 
 def details_medium(h, g):
@@ -378,8 +402,9 @@ def build_distant(h, tagged, atlas):
     outer = dict(zip(NAMES, h.faces(h.hw + reach, h.hd + reach)))
     for name in p.gallery_sides:
         face = outer[name]
-        wall_quad(h, g, face, f'gallery_{name}', 0, face[3], z - 0.45, h.eave + 0.08, -0.06)
-        h.on_face(face, 'carved', 0, face[3], z - 0.08, z + 0.06, -reach, -0.08, skip=('back',))
+        u0, u1 = h.gallery_span(name)
+        wall_quad(h, g, face, f'gallery_{name}', u0, u1, z - 0.45, h.eave + 0.08, -0.06)
+        h.on_face(face, 'carved', u0, u1, z - 0.08, z + 0.06, -reach, -0.08, skip=('back',))
     roof(h, g, tagged, medium=False)
     _, _, x = h.stair_bay()
     edge_y = -h.hd - reach
@@ -436,6 +461,19 @@ def export_far(meshes, colour_path, glow_path, path, **options):
         for polygon, uvs in zip(mesh.polygons, g.uvs):
             for loop, uv in zip(polygon.loop_indices, uvs):
                 layer.uv[loop].vector = uv
+        # V03: world-scale UVs in metres (TEXCOORD_1) and a grain flag (TEXCOORD_2, u = 1 where the
+        # detailed house turns timber grain to run along the face), so the app can repaint the distant
+        # house with the same shared textures as the detailed one
+        world = mesh.uv_layers.new(name='WorldUV')
+        grain = mesh.uv_layers.new(name='Grain')
+        for polygon, face, key in zip(mesh.polygons, g.faces, g.materials):
+            points = [g.verts[i] for i in face]
+            plain = face_uvs(points)
+            turned = face_uvs(points, 'timber')
+            flag = 1.0 if turned != plain else 0.0
+            for loop, uv in zip(polygon.loop_indices, plain):
+                world.uv[loop].vector = uv
+                grain.uv[loop].vector = (flag, 0.0)
         mesh.update()
         scene.collection.objects.link(bpy.data.objects.new(name, mesh))
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_yup=True, export_texcoords=True, **options)

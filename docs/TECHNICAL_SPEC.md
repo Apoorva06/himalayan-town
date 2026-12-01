@@ -64,7 +64,7 @@ Every item below is free. Licences were checked against each project's published
 | 3D text / signs | drei `<Text>` (troika) with **self-hosted** fonts | MIT + OFL | Proposed change | By default troika fetches a font over the network, so we self-host instead. Fonts: **Kalam** (Latin + Devanagari handwriting, OFL) for shop signs; **Noto Sans / Noto Sans Devanagari** (OFL) for UI. |
 | Audio | Native **Web Audio API** + own `AudioEngine` (buses, zones, PannerNode sources, schedulers) | browser | Proposed | Howler.js (MIT) was considered but isn't needed: we need bus routing, zone mixing and spatial panning, which Web Audio provides directly. |
 | Model loading | `GLTFLoader` + Meshopt/Draco decoders + `KTX2Loader` (Basis transcoder self-hosted under `public/decoders/`) | MIT / Apache-2 | Proposed | Self-hosting avoids CDN dependencies. |
-| Asset optimisation (CLI) | `@gltf-transform/cli` (dedup, prune, weld, meshopt, resize, KTX2) | MIT | Proposed (devDependency) | KTX2 encoding needs **KTX-Software `toktx`** (Apache-2, free install). |
+| Asset optimisation (CLI) | `@gltf-transform/cli` 4.5.1 (meshopt, KTX2) + **KTX-Software 4.4.2 `toktx`** | MIT / Apache-2 | Adopted 1 Dec 2026 (user approval; devDependency) | toktx extracted to a per-user folder (the installer needs admin). Settings in `src/world/config/compression.json`; choice in `docs/benchmarks/v03-compression-report.md`. |
 | Architecture authoring | **Blender** (latest LTS, headless) + Python generator scripts | GPL (tool only; our outputs are ours) | Proposed | Install needed. See §7. |
 | Textures | **Poly Haven, ambientCG** | CC0 | Proposed | See §10. |
 | Avatars | **MakeHuman (MPFB2 for Blender) + Mixamo** hybrid | CC0 assets / Adobe terms | **Validate** (spike AV-1) | See §8. |
@@ -75,6 +75,7 @@ Every item below is free. Licences were checked against each project's published
 | Unit tests | Vitest | MIT | Proposed | Shares Vite config. |
 | Browser tests | Playwright (Chromium/Firefox/WebKit) | Apache-2 | Proposed | Smoke tests, screenshots, scripted walks, FPS sampling. |
 | Perf overlay (dev) | `r3f-perf` or `stats-gl` | MIT | Proposed | Dev builds only. |
+| Material Playground GUI (dev) | **Leva** 0.10.1 | MIT | Adopted 1 Dec 2026 (user approval) | ~677 KB unpacked; peer React 18/19; brings zustand v3, @stitches/react, Radix. Loaded only by the lazy `/?playground=1` route on the dev server; production builds drop it. Bound through a schema adapter (`src/playground/gui/`), so it can be swapped. |
 | Lint | oxlint | MIT | Adopted | — |
 | Version control | Git (local; GitHub free optional) | — | **Proposed, first step** | — |
 | Static hosting (later) | GitHub Pages / Cloudflare Pages / Netlify free tier | free tier | Deferred | Not needed for local Phase A. |

@@ -1,0 +1,20 @@
+{
+  "comment": "V03 texture set. All from Poly Haven (CC0-1.0). role = the shared material slot the set feeds; ids become file names.",
+  "licence": "CC0-1.0",
+  "licencePage": "https://polyhaven.com/license",
+  "sizes": [1024, 2048],
+  "ship": 1024,
+  "sets": [
+    { "id": "stone-rustic", "polyhaven": "rustic_stone_wall_02", "role": "stone", "label": "Rustic dry-stone wall" },
+    { "id": "stone-grey", "polyhaven": "castle_wall_slates", "role": "stone", "label": "Grey stacked stone" },
+    { "id": "timber-weathered", "polyhaven": "rough_wood", "role": "timber", "label": "Weathered grey-brown timber" },
+    { "id": "timber-dark", "polyhaven": "dark_wood", "role": "timber", "label": "Dark aged timber" },
+    { "id": "timber-honey", "polyhaven": "oak_veneer_01", "role": "timber", "label": "Warm honey timber" },
+    { "id": "carved-wood", "polyhaven": "smoked_walnut_veneer", "role": "carved", "label": "Fine-grain carved wood" },
+    { "id": "rock-surface", "polyhaven": "rock_surface", "role": "stone, slate", "label": "Plain rock surface (for individually modelled stones and slates)" },
+    { "id": "slate-tiles", "polyhaven": "roof_slates_02", "role": "slate", "label": "Irregular slate tiles (for flat roof shapes)" },
+    { "id": "plaster-clay", "polyhaven": "clay_plaster", "role": "plaster", "label": "Clay plaster" },
+    { "id": "snow", "polyhaven": "snow_02", "role": "snow", "label": "Snow" },
+    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" }
+  ]
+}

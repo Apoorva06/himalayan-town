@@ -69,7 +69,7 @@ class Ornament:
         pts = [self.pt(face, u, z, d1) for u, z in corners] + [self.pt(face, u, z, d0) for u, z in corners]
         self.g.poly(material, pts, [(0, 1, 2, 3), (4, 5, 1, 0), (3, 2, 6, 7)])
 
-    def turned_pillar(self, face, u, z0, z1, d):
+    def turned_pillar(self, face, u, z0, z1, d, capital=(0.2, 0.2)):
         """Square plinth block, waisted octagonal shaft with a pot-shaped swelling, bracket capital."""
         h = z1 - z0
         self.hewn(face, 'timber', u - 0.085, u + 0.085, z0, z0 + 0.2, d - 0.085, d + 0.085)
@@ -93,7 +93,8 @@ class Ornament:
                 faces.append((a, b, b + sides, a + sides))
         self.g.poly('carved', pts, faces)
         self.hewn(face, 'timber', u - 0.09, u + 0.09, z1 - 0.2, z1 - 0.11, d - 0.09, d + 0.09)
-        self.hewn(face, 'carved', u - 0.2, u + 0.2, z1 - 0.11, z1, d - 0.075, d + 0.085)  # spreading capital
+        # spreading capital; capital = reach before/after the post (shortened where a gallery ends at a wall)
+        self.hewn(face, 'carved', u - capital[0], u + capital[1], z1 - 0.11, z1, d - 0.075, d + 0.085)
 
     def cusped_arch(self, face, a, b, head, spring, d0, d1):
         """A carved scalloped arch filling the top of a bay between u=a and u=b."""
