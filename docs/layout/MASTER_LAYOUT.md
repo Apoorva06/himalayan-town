@@ -20,7 +20,7 @@ Numbers match the plan.
 | 5 | Artisan street | 6 craft shops, lit, with goods in the windows and an "Opening soon" story sign; a 2–3 item preview and a Notify me button | Always (shops open later) |
 | 6 | Christmas square | Meeting point; the tree, nightly tree lighting and the clock chime | Always |
 | 7 | Main stage | Scheduled performances and host announcements | Events |
-| 8 | **The Mountain Table** (chai & games) | Chai, cards, chess and ludo; carrom later; terrace facing the stage | Always |
+| 8 | **The Mountain Table Khel Khilona** | Chai, cards, chess and ludo; carrom later; terrace facing the stage | Always |
 | 9 | Art studio | Art & poetry: a shared canvas people draw on together | Always |
 | 10 | Bookshop & reading room | Quiet browsing and reading | Always |
 | 11 | Kashmiri hall | Open mic: sign-up list, the host calls people up, only the performer's mic is on | Events (not at the same time as the stage) |
@@ -116,7 +116,7 @@ What this says:
 
 These names and activities come from your place plan. They are now in `PRODUCT_SPEC.md` §3 (approved 1 December 2026):
 - **Cafés: four become two, plus Chitthi Ghar.**
-  - The Game café absorbs Chai & cards and becomes **The Mountain Table** (chai & games; name agreed 2 Dec 2026).
+  - The Game café absorbs Chai & cards and becomes **The Mountain Table** (full name agreed 2 Dec 2026).
   - The literary café's role passes to **Chitthi Ghar**, which also fits the spec's "poetry and letter shop".
   - The International café stays as the main café.
 - **New:** the **Fortune cabin**.

@@ -357,7 +357,7 @@ Voice has four rules. Each venue in `src/world/config/` declares which one appli
 | Situation | What you hear | Who hears you |
 |---|---|---|
 | **Walking around** (open town) | People within about **8–10 m**: louder when closer, fading to silence by 10 m. Soft background music keeps playing underneath. | People within the same 8–10 m |
-| **At a game table** (The Mountain Table's game tables; also the Fortune cabin's one-to-one) | **Only your table**, at a steady level wherever you sit | Only your table. People walking past hear nothing, and the table hears nothing from them |
+| **At a game table** (The Mountain Table Khel Khilona's game tables; also the Fortune cabin's one-to-one) | **Only your table**, at a steady level wherever you sit | Only your table. People walking past hear nothing, and the table hears nothing from them |
 | **During a performance** (Kashmiri hall open mic; main stage audience area) | **The performer**, clearly, everywhere inside the venue | Nobody: the **audience is muted** while the performance runs. Applause and Wah are sound effects, not microphones |
 | **Microphone** | — | The mic **starts off**. One tap turns it on or off, with a clear on/off indicator. It is off again after a reload or a rejoin, so there's no accidental noise from someone's kitchen |
 

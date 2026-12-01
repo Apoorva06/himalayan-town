@@ -504,7 +504,7 @@ def decorate():
                 (5, 7.5, 24, 'Artisan street: 6 craft shops, lit, "Opening soon" + Notify me', None),
                 (6, 1, 2.5, 'Christmas square: tree, nightly lighting, clock chime', ('5', 'Christmas square')),
                 (7, 13, -3, 'Main stage: scheduled performances', None),
-                (8, 14, 10, 'The Mountain Table: chai & games; cards, chess, ludo (carrom later)', ('6', 'The Mountain Table')),
+                (8, 14, 10, 'The Mountain Table Khel Khilona: chai, cards, chess, ludo (carrom later)', ('6', 'The Mountain Table Khel Khilona')),
                 (9, -13, -2, 'Art studio: shared canvas, art & poetry', ('7', 'Art studio', 'left')),
                 (10, -24, -16, 'Bookshop & reading room (quiet)', ('8', 'Bookshop')),
                 (11, -30, -33, 'Kashmiri hall: open mic, sign-up list (+4 m)', ('9', 'Kashmiri hall')),
