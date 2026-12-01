@@ -1,6 +1,6 @@
 # Master Development Map — Himalayan Virtual Town
 
-Version 2.0 • 30 November 2026 • **10 layers • 73 parent milestones • numbered subtasks • 10 layer gates**
+Version 2.0 • 30 November 2026 • **10 layers • 73 parent milestones • numbered subtasks • 10 layer gates** • plus a backlog at the end (Town Life and new ideas)
 Sources: `PRODUCT_SPEC.md`, `TECHNICAL_SPEC.md`, `TESTING_BOOK.md`, `PROGRESS.md`
 
 ## How this map works
@@ -944,3 +944,27 @@ Deps: D06
 
 ### G10 · Launch gate — PENDING
 All gates passed; security tests clean; rehearsal successful; user go decision.
+
+# Backlog: Town Life and new ideas (check and add at the end)
+
+Added 1 December 2026. Items already in the map stay in their milestones and order: chimney smoke (V06.5, W12.9), sleeping cat (W11.5), wind (A02.2), wind chimes (A04.2), kettles (A03.6), holding a cup (N04.1) and the wishing tree (N07.1). The items below are reviewed together at the end, then each one is placed into the right milestone (or pulled earlier if you decide). New ideas are added here first.
+
+### TL · Town Life additions — PENDING
+Spots for TL.1–TL.3 are reserved on the C-final plan (`docs/layout/MASTER_LAYOUT.md`).
+
+| # | Item | Done when | Tests | Status |
+|---|---|---|---|---|
+| TL.1 | Chai stall in the welcome garden, by the angithi: kettle, steam, warm glow | Visual check | — | PENDING |
+| TL.2 | Chestnut seller at the naula pocket: roasting pan glow, smoke wisp, crackle sound | Visual check | — | PENDING |
+| TL.3 | Balloon cart where the street meets the square; balloons sway gently | Visual check | — | PENDING |
+| TL.4 | Chai-pouring animation at the chai stall and café counters, in time with the pour sound of the chai cycle (A03.5) | Visual check | — | PENDING |
+| TL.5 | Distant temple bells: occasional and faint. **To decide:** a small shrine on the hidden trail, or a sound from the valley | Not fatiguing | — | PENDING |
+| TL.6 | Wah button. **Proposed:** a brief "Wah!" above your avatar with a soft voice, for performances, poetry and the open mic; rate-limited; next to applause (E04.4) | Works | — | PENDING |
+| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation | Moderated | T13 | PENDING |
+
+### New ideas
+Add new ideas here, one line each, with the date. They are checked and placed at the end, like the Town Life items.
+
+| Date | Idea | Notes |
+|---|---|---|
+

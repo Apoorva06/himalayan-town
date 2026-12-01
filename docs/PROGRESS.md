@@ -1,6 +1,6 @@
 # Progress — Himalayan Virtual Town
 
-Last updated: **1 December 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • V02.1 reference photos approved (pillar coverage thin) • F03 COMPLETED (user approved 30 Nov 2026) • F04 COMPLETED (user approved) • Gate G1 passed • V01 COMPLETED • V02 COMPLETED (detailed house + medium/distant LODs; budgets provisionally approved pending mobile testing) • Tree instancing (W11.1) COMPLETED (commit `a2d9845`; `88b51ff` holds only the worktree exclusions despite its message) • V03 owned by the second agent (worktree `v03-materials`) • This session: master layout proposal awaiting approval • Further performance work deferred until new buildings and materials are integrated • Layout: fewer houses, more forest trail
+Last updated: **1 December 2026** • Current phase: **Phase A: first walkable prototype** • Milestone tracking: **`docs/DEVELOPMENT_MAP.md`** (73 milestones, which supersede the §3 step list) • F01 COMPLETED (approved 30 Nov 2026) • F02 COMPLETED (approved 30 Nov 2026) • V02.1 reference photos approved (pillar coverage thin) • F03 COMPLETED (user approved 30 Nov 2026) • F04 COMPLETED (user approved) • Gate G1 passed • V01 COMPLETED • V02 COMPLETED (detailed house + medium/distant LODs; budgets provisionally approved pending mobile testing) • Tree instancing (W11.1) COMPLETED (commit `a2d9845`; `88b51ff` holds only the worktree exclusions despite its message) • V03 owned by the second agent (worktree `v03-materials`) • Master layout **C-final** COMPLETED (approved 1 Dec 2026): `docs/layout/MASTER_LAYOUT.md`; alternative A kept as `docs/layout/ALTERNATIVE_A.md` • Town Life backlog added at the end of the development map • Next proposed (awaiting go-ahead): greybox of all C-final places, single-player, then the S01 multiplayer test • Further performance work deferred until new buildings and materials are integrated • Layout: fewer houses, more forest trail
 
 Status legend:
 - ✅ Done (with evidence)
@@ -112,3 +112,5 @@ This is the reordered roadmap; detail is in TECHNICAL_SPEC §12.
 | D2 | Performance device: Dell Inspiron 15 3511 (i5-1135G7, Iris Xe, 16 GB) | ✅ 30 Nov 2026 |
 | D3 | Spec renamed to `docs/PRODUCT_SPEC.md` | ✅ 30 Nov 2026 |
 | D4 | Blender experiment moved to step A1 (visual-quality gate) | ✅ 30 Nov 2026 |
+| D5 | Master layout: C-final (your concept drawing + the four design-review fixes, names from your place plan) | ✅ 1 Dec 2026 |
+| D6 | Town Life category; new items and new ideas wait in a backlog at the end of the development map | ✅ 1 Dec 2026 |

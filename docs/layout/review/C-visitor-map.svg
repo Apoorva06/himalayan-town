@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="1018" viewBox="0 0 804 1018" font-family="Segoe UI, Arial, sans-serif">
+<defs><pattern id="tr" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#d3dfcb"/><path d="M5 14 l4 -8 l4 8 z M13 19 l3 -7 l3 7 z" fill="#8fab88"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a2b8f"/></marker></defs>
+<rect width="804" height="1018" fill="#f6f1e7"/>
+<text x="30" y="26" font-size="20" font-weight="700" fill="#2b2140">C. Unfolding mountain town: visitor map</text>
+<rect x="17.6" y="76.4" width="768.8" height="892.8" fill="url(#tr)"/>
+<rect x="17.6" y="64.0" width="768.8" height="12.4" fill="#bcc3d2"/>
+<path d="M216.0,956.8 L588.0,956.8 L612.8,770.8 L612.8,398.8 L650.0,299.6 L476.4,175.6 L216.0,212.8 L191.2,436.0 L203.6,646.8 Z" fill="#ece4d3"/>
+<line x1="402.0" y1="907.2" x2="402.0" y2="857.6" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="402.0" y1="907.2" x2="402.0" y2="857.6" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="402.0" y1="857.6" x2="395.8" y2="795.6" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="402.0" y1="857.6" x2="395.8" y2="795.6" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="395.8" y1="795.6" x2="389.6" y2="733.6" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="395.8" y1="795.6" x2="389.6" y2="733.6" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="389.6" y1="733.6" x2="395.8" y2="690.2" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="389.6" y1="733.6" x2="395.8" y2="690.2" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="395.8" y1="690.2" x2="402.0" y2="653.0" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="395.8" y1="690.2" x2="402.0" y2="653.0" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="402.0" y1="653.0" x2="402.0" y2="584.8" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="402.0" y1="653.0" x2="402.0" y2="584.8" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="389.6" y1="733.6" x2="284.2" y2="715.0" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="389.6" y1="733.6" x2="284.2" y2="715.0" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="284.2" y1="715.0" x2="346.2" y2="646.8" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="284.2" y1="715.0" x2="346.2" y2="646.8" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="346.2" y1="646.8" x2="402.0" y2="584.8" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="346.2" y1="646.8" x2="402.0" y2="584.8" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="402.0" y1="584.8" x2="340.0" y2="572.4" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="402.0" y1="584.8" x2="340.0" y2="572.4" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="340.0" y1="572.4" x2="284.2" y2="578.6" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="340.0" y1="572.4" x2="284.2" y2="578.6" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="284.2" y1="578.6" x2="284.2" y2="510.4" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="284.2" y1="578.6" x2="284.2" y2="510.4" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="284.2" y1="510.4" x2="278.0" y2="436.0" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="284.2" y1="510.4" x2="278.0" y2="436.0" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="278.0" y1="436.0" x2="265.6" y2="386.4" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="278.0" y1="436.0" x2="265.6" y2="386.4" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="265.6" y1="386.4" x2="265.6" y2="274.8" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="265.6" y1="386.4" x2="265.6" y2="274.8" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="402.0" y1="584.8" x2="389.6" y2="504.2" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="402.0" y1="584.8" x2="389.6" y2="504.2" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="389.6" y1="504.2" x2="358.6" y2="436.0" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="389.6" y1="504.2" x2="358.6" y2="436.0" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="358.6" y1="436.0" x2="321.4" y2="361.6" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="358.6" y1="436.0" x2="321.4" y2="361.6" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="321.4" y1="361.6" x2="265.6" y2="274.8" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="321.4" y1="361.6" x2="265.6" y2="274.8" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="402.0" y1="584.8" x2="451.6" y2="504.2" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="402.0" y1="584.8" x2="451.6" y2="504.2" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="451.6" y1="504.2" x2="482.6" y2="491.8" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="451.6" y1="504.2" x2="482.6" y2="491.8" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<line x1="482.6" y1="491.8" x2="526.0" y2="448.4" stroke="#a9875d" stroke-width="22.8" stroke-linecap="round"/><line x1="482.6" y1="491.8" x2="526.0" y2="448.4" stroke="#dcc196" stroke-width="19.8" stroke-linecap="round"/>
+<rect x="346.2" y="516.6" width="111.6" height="136.4" rx="27.9" fill="#e2cfaa" stroke="#b49a72"/>
+<rect x="352.4" y="826.6" width="99.2" height="62.0" rx="15.5" fill="#e6d6b6" stroke="#b49a72"/>
+<rect x="349.3" y="705.7" width="80.6" height="55.8" rx="14.0" fill="#e6d6b6" stroke="#b49a72"/>
+<rect x="247.0" y="684.0" width="74.4" height="62.0" rx="15.5" fill="#e6d6b6" stroke="#b49a72"/>
+<rect x="324.5" y="408.1" width="68.2" height="55.8" rx="14.0" fill="#d5e6c8" stroke="#b49a72"/>
+<rect x="216.0" y="231.4" width="99.2" height="86.8" rx="21.7" fill="#e6d7b7" stroke="#b49a72"/>
+<rect x="247.0" y="367.8" width="37.2" height="37.2" rx="9.3" fill="#e6d6b6" stroke="#b49a72"/>
+<circle cx="371.0" cy="553.8" r="22.3" fill="#2f6b45" stroke="#1d4a2e" stroke-width="2"/><path d="M371.0,541.8 l4,8 l-8,0 z" fill="#ffe08a"/>
+<circle cx="265.6" cy="274.8" r="8.7" fill="#f08a2a" stroke="#a34d0c" stroke-width="1.5"/>
+<circle cx="402.0" cy="907.2" r="15" fill="#2b2140"/><text x="402.0" y="912.2" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="422.0" y="912.2" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">Entrance</text>
+<circle cx="389.6" cy="733.6" r="15" fill="#2b2140"/><text x="389.6" y="738.6" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="409.6" y="738.6" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">Bazaar</text>
+<circle cx="402.0" cy="584.8" r="15" fill="#2b2140"/><text x="402.0" y="589.8" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="422.0" y="589.8" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">Town square</text>
+<circle cx="253.2" cy="591.0" r="15" fill="#2b2140"/><text x="253.2" y="596.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="273.2" y="596.0" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">Poets' lane</text>
+<circle cx="216.0" cy="380.2" r="15" fill="#2b2140"/><text x="216.0" y="385.2" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="236.0" y="385.2" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">Community hall</text>
+<circle cx="265.6" cy="274.8" r="15" fill="#2b2140"/><text x="265.6" y="279.8" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text><text x="285.6" y="279.8" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">Bonfire</text>
+<circle cx="532.2" cy="442.2" r="15" fill="#2b2140"/><text x="532.2" y="447.2" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text><text x="552.2" y="447.2" font-size="15" font-weight="700" fill="#2b2140" stroke="#f6f1e7" stroke-width="4" paint-order="stroke">International cafe</text>
+<text x="402.0" y="933.2" font-size="14" font-weight="700" text-anchor="middle" fill="#b0451f">You arrive here</text>
+<text x="30" y="1006" font-size="13" fill="#444">Visitor map: main routes and named places only. Hidden places appear once discovered. "Return to the square" is always one tap away.</text>
+<rect x="54.8" y="951.8" width="124.0" height="5" fill="#333"/><text x="54.8" y="967.8" font-size="11">0 — 20 m (9 s at 2.2 m/s)</text>
+<text x="724.4" y="336.8" font-size="15" font-weight="700" text-anchor="middle">N ↑</text>
+</svg>

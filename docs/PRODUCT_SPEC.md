@@ -25,6 +25,8 @@ The following adjacency plan is agreed in principle; precise dimensions, orienta
 
 **Layout direction (agreed 30 Nov 2026):** for now, build **fewer houses** and give **more space and attention to the forest trail**. This is understood to reduce plain filler houses only: the café, artisan shops, studios and other venues in the table below stay unless decided otherwise. Keep the playable area compact with looping routes and few dead ends; the main bonfire stays a short walk from the square.
 
+**Master layout (approved 1 Dec 2026):** C-final, your concept drawing with the design review's four fixes. See `docs/layout/MASTER_LAYOUT.md`. The diagram below is the earlier schematic; where they differ, the master layout wins.
+
 ```text
                          MOUNTAINS / FOREST
        Main forest bonfire --- Forest trail --- Stargazing terrace
@@ -46,29 +48,48 @@ Diagram is schematic, not a surveyed map. The hidden spring is specifically behi
 
 | ID | Place | Design and activities |
 |---|---|---|
-| entrance | Town entrance | Welcome host, orientation, avatar setup access, map, activity directory, invite/join friends. |
+| entrance | Town entrance | Welcome host, orientation, avatar setup access, map, activity directory, invite/join friends. **C-final (approved 1 Dec 2026):** a welcome garden where the host greets newcomers, hands out the map and offers shawl colours, with an angithi and benches. |
 | square | Central square | Large Himalayan fir Christmas tree, handmade ornaments, wishing wall/tree, photos, public gathering, closing ritual; no central bonfire. |
-| stage | Professional main stage | Wooden open stage beside tree, audience space, folk/indie live music, dedications, applause, tips, group Nati, artist-invited singalong. |
+| stage | Professional main stage | Wooden open stage beside tree, audience space, folk/indie live music, dedications, applause, tips, group Nati, artist-invited singalong. The open mic is in the Kashmiri hall; the two are scheduled one after the other, not at the same time. |
 | community | Kashmiri community performance hall | **Agreed 30 Nov 2026:** a community hall in Kashmiri carved-wood style, replacing the open courtyard. Separate, acoustically isolated visitor stage for singing, poetry, guitar, comedy and open mic; host-managed tokens; community piano and instruments inside the hall. Hall-specific sound design (room acoustics, applause, isolation from the main stage). Exact design follows the user's reference images (`docs/references/community/`). |
 | fire_main | Main forest bonfire | Large fire in nearby deodar clearing, incomplete ring of benches/logs, chai counter, storytelling, Antakshari, informal singing, open-chair conversations. |
 | cafe_main | International café | Communal chai table, small tables, window seating, welcoming host, conversations across countries; rear path to spring. |
-| cafes | Smaller cafés | Card games, chess, carrom, quiet conversations, table seating. |
-| market | Artisan lane / market loop | Open-front shops, craft demonstrations, real merchandise, social terraces. |
-| art | Art studio | Portrait commissions, easels, collaborative painting, art displays. |
-| poetry | Poetry and letter shop | Resident poet, original personalised handwritten poems and letters, physical delivery where supported. |
-| books | Bookshop / reading corner | Books, literary conversation, quiet reading; secret bookshop discovery may be a separate nook. |
+| cafes | Chai & Games | **C-final (approved 1 Dec 2026):** replaces the separate Chai & cards and game cafés. Chai, cards, chess and ludo; carrom later (it needs physics). On the square's south-east corner, terrace facing the stage. |
+| market | Artisan lane / market loop | Open-front shops, craft demonstrations, real merchandise, social terraces. **First event (approved 1 Dec 2026):** craft shops are lit "Opening soon" fronts with a story sign, a 2–3 item preview and a Notify me button; no seller dashboard, payments or stock yet; never show fake numbers. Two live stalls on the street: Chitthi Ghar and the Fortune cabin. |
+| art | Art studio | Portrait commissions, easels, collaborative painting, art displays. Art & poetry: a shared canvas people draw on together. |
+| poetry | Chitthi Ghar (poetry and letter shop) | Resident poet, original personalised handwritten poems and letters, physical delivery where supported. **C-final (approved 1 Dec 2026):** a live letter-writer's desk on the artisan street, with a lantern, inkpot and red post box; visitors order poem-letters, delivered as a digital scroll. Replaces the literary café. |
+| fortune | Fortune cabin | **New (approved 1 Dec 2026):** tarot and astrology, labelled "for fun"; a visible queue with a "Now serving" board and a private one-to-one voice bubble inside. On the artisan street. |
+| books | Bookshop / reading corner | Books, literary conversation, quiet reading; secret bookshop discovery may be a separate nook. C-final: the Bookshop & reading room in the quiet west plot, 35 m from the stage. |
 | gifts | Gift shops | Keepsakes, postcards, wrapping, gift messages, surprise gifts. |
 | flowers | Harsingar courtyard | Fallen flowers, collect and make garlands, competition with prize, exchange garlands, photo opportunity. |
 | trail | Forest trail | Friendly hairy Himalayan mountain dog leading visitors, hidden poetry, mystery door, hidden artisan, viewpoints and discoveries. Fireflies appear gradually as dusk turns to night. |
 | spring | Hidden freshwater spring | Behind café, mossy rocks, flowing water, footbridge, secluded seating and photography. Fireflies gather here as dusk turns to night. |
 | fire_small | Small spring bonfire | Intimate gatherings and quiet conversations, distinct from main bonfire. |
-| stars | Stargazing terrace | Quiet seating, mountain views, night sky. |
+| stars | Stargazing terrace | Quiet seating, mountain views, night sky. Stars with Indian nakshatra names. |
 
 ### Shop architecture
 Prefer permanent little shops belonging to the town, not identical stalls. Proposed reusable building types: open-front artisan shop, enclosed carved-wood boutique, covered textile stall and working artisan studio. Most shops should open toward the street; a few special interiors are explorable (proposed). Distinguish with signs, product displays, regional textiles and workspaces. Portrait shop has easel/seat; textile shop hanging shawls; poetry shop desk, ink and paper; toy shop wooden spinning tops and moving displays. Provide space outside each shop for visitors to mingle without blocking paths.
 
 ### Natural environment
 Use Himalayan vegetation: deodar, blue pine, fir, chinar near sheltered courtyards; moss, ferns, pinecones, fallen leaves, snowy rocks, icicles, water ripples and footprints. Hidden flowers and natural discoveries rather than decoration everywhere. Candidate flowers: Bergenia, wild primulas, Buransh and sheltered winter camellias. Harsingar is retained for the garland activity as a deliberate storybook exception; several of these plants do not bloom in snowy December and camellias are a garden choice, not a claim of native Himalayan winter flora. Validate botanical details if strict realism is desired. Mountain dog, sleeping cat, occasional birds; **Fireflies are a confirmed feature (agreed 30 Nov 2026)** around the hidden spring and along the forest trail. They appear gradually as dusk turns into night, adding a quiet magical moment. Like Harsingar, they are a deliberate storybook exception, not a claim of realistic winter fauna.
+
+### Town Life (agreed 1 Dec 2026)
+"Town Life" covers everything that makes the town feel lived-in but isn't a main place. Items already planned stay in their existing milestones and order. New items wait in the backlog at the end of `DEVELOPMENT_MAP.md`, to be checked and added at the end.
+
+| Group | Item | Status |
+|---|---|---|
+| Stalls and carts | Chai stall (welcome garden, by the angithi) | New, backlog TL.1 |
+| | Chestnut seller (naula pocket on the artisan street) | New, backlog TL.2 |
+| | Balloon cart (where the street meets the square) | New, backlog TL.3 |
+| Ambient animations | Chai being poured | New, backlog TL.4 (pour sound already in A03.6) |
+| | Cat on a wall | Planned: W11.5 (sleeping cat) |
+| | Smoke from chimneys | Planned: V06.5, W12.9 |
+| Ambient sounds | Kettles | Planned: A03.6 |
+| | Wind | Planned: A02.2 (also wind chimes, A04.2) |
+| | Distant temple bells | New, backlog TL.5 |
+| Small interactions | Holding a cup | Planned: N04.1 |
+| | The Wah button | New, backlog TL.6 |
+| | Tying a wish ribbon | New, backlog TL.7 (extends the wishing tree, N07.1) |
 
 ## 4. Visitor journey and interaction requirements
 1. Open website; see invitation and enter town. Optional interests: music, singing, poetry, stories, games, shopping, meeting people or exploring. Never force registration for activities.
