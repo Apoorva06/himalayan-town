@@ -11,7 +11,13 @@ import { nearestPlace } from '../world/places';
 import { player } from '../player/input';
 import { SettingsPanel } from '../ui/SettingsPanel';
 import { useDebugToggle } from '../dev/useDebugToggle';
-import { POSE } from './testMode';
+import { PARAMS, POSE } from './testMode';
+
+/** ?town=new: the V04 town (opt-in until the user approves it; the original town stays the default). Loaded on demand,
+ * so the default town's bundle and behaviour are unchanged. */
+const NEW_TOWN = PARAMS.get('town') === 'new';
+const NewTownScene = lazy(() => import('../world/town/NewTownScene').then((m) => ({ default: m.NewTownScene })));
+const NewTownUi = lazy(() => import('../world/town/NewTownScene').then((m) => ({ default: m.NewTownUi })));
 
 // the condition lets the production build drop the overlay completely
 const DebugOverlay = import.meta.env.DEV ? lazy(() => import('../dev/DebugOverlay')) : null;
@@ -36,14 +42,18 @@ export default function App() {
   return (
     <div style={{ width: '100vw', height: '100vh', background: '#1d1b3a' }}>
       <Canvas camera={{ position: [45, 32, 70], fov: 50, far: 900 }}>
-        <Sky sunPosition={[-120, 6, -60]} turbidity={9} rayleigh={3.5} mieCoefficient={0.01} mieDirectionalG={0.9} />
-        <fog attach="fog" args={['#caa7a6', 60, 260]} />
-        <hemisphereLight args={['#ffcf9e', '#3a2f4a', 0.75]} />
-        <directionalLight position={[-60, 25, -30]} intensity={1.3} color="#ffb066" />
-        <ambientLight intensity={0.15} />
-        <Town />
+        {NEW_TOWN ? <Suspense fallback={null}><NewTownScene /></Suspense> : (
+          <>
+            <Sky sunPosition={[-120, 6, -60]} turbidity={9} rayleigh={3.5} mieCoefficient={0.01} mieDirectionalG={0.9} />
+            <fog attach="fog" args={['#caa7a6', 60, 260]} />
+            <hemisphereLight args={['#ffcf9e', '#3a2f4a', 0.75]} />
+            <directionalLight position={[-60, 25, -30]} intensity={1.3} color="#ffb066" />
+            <ambientLight intensity={0.15} />
+            <Town />
+          </>
+        )}
         {DebugOverlay && debug.on && <Suspense fallback={null}><DebugOverlay /></Suspense>}
-        {mode === 'tour' ? <TourCamera /> : <Player />}
+        {mode === 'tour' ? (NEW_TOWN && PARAMS.has('cam') ? null : <TourCamera />) : <Player />}
       </Canvas>
 
       <div style={{ position: 'fixed', top: 16, left: 16, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
@@ -63,6 +73,7 @@ export default function App() {
       </button>
 
       {mode === 'walk' && <Joystick />}
+      {NEW_TOWN && <Suspense fallback={null}><NewTownUi edit={PARAMS.has('edit')} /></Suspense>}
       <SettingsPanel />
       {debug.on && (
         <div style={{ position: 'fixed', top: 120, left: 16, color: '#fff', background: '#000a', padding: '4px 8px', fontFamily: 'monospace' }}>{debug.coords}</div>

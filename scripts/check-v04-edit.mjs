@@ -1,0 +1,43 @@
+// V04 placement tool check (?town=new&edit=1, dev server): select, move by key, undo, change look, snap, Save and Copy JSON.
+// Save is intercepted (the endpoint itself is checked with curl), so the config file is not changed by this script.
+//   node scripts/check-v04-edit.mjs [baseUrl]
+import { chromium } from '@playwright/test'
+const base = process.argv.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1:5190/'
+const b = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
+const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, permissions: ['clipboard-read', 'clipboard-write'] })
+const p = await ctx.newPage()
+let saved = null
+await p.route('**/__town/save', async (r) => { saved = JSON.parse(r.request().postData()); await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"file":"(intercepted)"}' }) })
+await p.goto(`${base}?town=new&edit=1&light=dusk`, { waitUntil: 'domcontentloaded', timeout: 120000 })
+await p.waitForFunction(() => window.__town?.ready, null, { timeout: 60000 })
+await p.evaluate(() => window.__town.ready())
+const get = () => p.evaluate(() => { const s = window.__town.store.getState(); const g = s.buildings.find((x) => x.id === 'gallery_house_1'); return { x: g.x, z: g.z, r: g.rotationY, look: g.look, history: s.history.length, selected: s.selected } })
+const checks = {}
+await p.selectOption('[aria-label="building"]', 'gallery_house_1')
+const start = await get()
+checks.select = start.selected === 'gallery_house_1'
+await p.keyboard.press('l'); await p.keyboard.press('i'); await p.keyboard.press('u')
+const moved = await get()
+checks.moveKeys = moved.x === 2.5 && moved.z === -15 && moved.r === 20
+await p.keyboard.press('Control+z')
+checks.undo = (await get()).r === 15
+await p.selectOption('[aria-label="look"]', 'winter-cottage')
+checks.look = (await get()).look === 'winter-cottage'
+await p.click('text=Snap (0.25 m, 5°)')
+await p.evaluate(() => document.activeElement?.blur()) // keys typed in a form control do not move buildings
+await p.keyboard.press('Alt+l')
+checks.fineMoveNoSnap = Math.abs((await get()).x - 2.6) < 1e-9
+await p.click('text=Save')
+await p.waitForSelector('[data-testid="edit-message"]:has-text("Saved")')
+const g = saved?.buildings.find((x) => x.id === 'gallery_house_1')
+checks.saveBody = !!g && g.x === 2.6 && g.look === 'winter-cottage' && saved.edited === true && saved.buildings.length === 25
+await p.click('text=Copy JSON')
+await p.waitForSelector('[data-testid="edit-message"]:has-text("copied")')
+const clip = JSON.parse(await p.evaluate(() => navigator.clipboard.readText()))
+checks.copyJson = clip.buildings.find((x) => x.id === 'gallery_house_1').x === 2.6
+await p.keyboard.press('Escape')
+checks.deselect = (await get()).selected === null
+const ok = Object.values(checks).every(Boolean)
+console.log(JSON.stringify({ ok, checks }))
+await b.close()
+process.exit(ok ? 0 : 1)

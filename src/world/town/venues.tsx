@@ -1,0 +1,255 @@
+/**
+ * Venue adapters (V04): thin wrappers that drop each venue, built by its own session, onto its spot in the town.
+ *
+ * The venues' code is read-only here. Each adapter finds the venue's modules with import.meta.glob, so the town builds and
+ * runs whether or not a venue is present: a missing venue (or one that fails) is drawn as a greybox with a footprint
+ * collider. A present venue is drawn at its layout spot by a group carrying it from where it was built (its native pose)
+ * and brings its own colliders and camera room (colliders.ts placeVenue).
+ *
+ * The hooks each venue module must keep exporting are listed in ADAPTER_HOOKS below (and in TESTING_BOOK §13, V04).
+ */
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import type { Box, Circle } from '../../physics/collision';
+import { venueDelta, type TownBuilding } from './layout';
+import { buildingById, useTown } from './store';
+import { Greybox } from './Greybox';
+import type { VenueColliders } from './colliders';
+import { drawDetail } from './dressing';
+import { libraryMap } from '../../materials/textureCache';
+import { prepareLibraryProp } from './prepareLibraryProp';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Mod = Record<string, any>;
+const COMPONENTS = import.meta.glob<Mod>(['../buildings/mountainTable/MountainTable.tsx', '../buildings/internationalCafe/InternationalCafe.tsx', '../buildings/chitthiGhar/ChitthiGhar.tsx']);
+const CONFIGS = import.meta.glob<Mod>(['../config/mountainTable.ts', '../config/internationalCafe.ts', '../config/chitthiGhar.ts', '../config/cafeStream.ts', '../areas.ts']);
+const cfg = (name: string) => CONFIGS[`../config/${name}.ts`]?.() ?? Promise.reject(new Error(`no ${name}`));
+
+/** What the town reads from each venue's modules (the adapter hooks). */
+export const ADAPTER_HOOKS = {
+  mountain_table: 'buildings/mountainTable/MountainTable.tsx: MountainTable (no props). config/mountainTable.ts: MT (centre, wall, wallHeight), MT_OUTER, MT_WALLS, MT_ROUNDED, MT_CIRCLES.',
+  international_cafe: 'buildings/internationalCafe/InternationalCafe.tsx: InternationalCafe. config/internationalCafe.ts: IC (centre, wall), IC_OUTER, IC_WALLS, IC_ROUNDED, IC_CIRCLES, BALCONY_GATE, onWalkway; config/cafeStream.ts: inTrench; areas.ts: isClosed.',
+  chitthi_ghar: 'buildings/chitthiGhar/ChitthiGhar.tsx: ChitthiGhar({ y, streetMouth }). config/chitthiGhar.ts: CG (site.centre, interior), ROT_Y, COLLIDERS (local [x0, x1, z0, z1]), HX, HZ, T, WH.',
+  kashmiri_hall: 'assets-src/venues/kashmiri/venue.glb + venue.json (nav.boxes in Blender x/y; dev server only until the hall is exported to public/assets).',
+};
+
+export interface LoadedVenue { Component: ComponentType; colliders: VenueColliders }
+type Loader = () => Promise<LoadedVenue | null>;
+
+const inset = (b: Box, m: number): Box => ({ minX: b.minX + m, maxX: b.maxX - m, minZ: b.minZ + m, maxZ: b.maxZ - m });
+const roomOf = (b: Box, ceiling: number) => ({ box: { x: (b.minX + b.maxX) / 2, z: (b.minZ + b.maxZ) / 2, hw: (b.maxX - b.minX) / 2, hd: (b.maxZ - b.minZ) / 2, rot: 0 }, ceiling });
+
+const LOADERS: Record<string, Loader> = {
+  mountain_table: async () => {
+    const load = COMPONENTS['../buildings/mountainTable/MountainTable.tsx'];
+    if (!load) return null;
+    const [m, c] = await Promise.all([load(), cfg('mountainTable')]);
+    return {
+      Component: m.MountainTable,
+      colliders: {
+        native: { x: c.MT.centre.x, z: c.MT.centre.z, rotationY: -90 },
+        boxes: c.MT_WALLS, rounded: c.MT_ROUNDED, circles: c.MT_CIRCLES as Circle[],
+        rooms: [roomOf(inset(c.MT_OUTER, c.MT.wall), c.MT.wallHeight - 0.26)],
+      },
+    };
+  },
+  international_cafe: async () => {
+    const load = COMPONENTS['../buildings/internationalCafe/InternationalCafe.tsx'];
+    if (!load) return null;
+    const [m, c, stream, areas] = await Promise.all([load(), cfg('internationalCafe'), cfg('cafeStream'), CONFIGS['../areas.ts']?.() ?? Promise.resolve({ isClosed: () => false })]);
+    const g = c.BALCONY_GATE as Box;
+    return {
+      Component: m.InternationalCafe,
+      colliders: {
+        native: { x: c.IC.centre.x, z: c.IC.centre.z, rotationY: -90 },
+        rounded: [...c.IC_ROUNDED, ...c.IC_WALLS], circles: c.IC_CIRCLES as Circle[],
+        extra: [
+          (x, z, r) => areas.isClosed('cafe_balcony') && x > g.minX - r && x < g.maxX + r && z > g.minZ - r && z < g.maxZ + r,
+          (x, z, r) => stream.inTrench(x, z, r) && !c.onWalkway(x, z),
+        ],
+        rooms: [roomOf(inset(c.IC_OUTER, c.IC.wall), 2.7)],
+      },
+    };
+  },
+  chitthi_ghar: async () => {
+    const load = COMPONENTS['../buildings/chitthiGhar/ChitthiGhar.tsx'];
+    if (!load) return null;
+    const [m, c] = await Promise.all([load(), cfg('chitthiGhar')]);
+    const [cx, cz] = c.CG.site.centre as [number, number];
+    const toW = c.toWorld as (x: number, z: number) => { x: number; z: number };
+    const local = (b: [number, number, number, number]) => {
+      const p = toW((b[0] + b[1]) / 2, (b[2] + b[3]) / 2);
+      return { x: p.x, z: p.z, hw: (b[1] - b[0]) / 2, hd: (b[3] - b[2]) / 2, rot: c.ROT_Y as number };
+    };
+    // its own floor pad height and its layout-D signpost belong to its old site: flat ground and no signpost here
+    // its own interior culling stays on: its lights are drawn through the town's light director, so hiding them no longer
+    // changes the light count (which made every material recompile)
+    const Placed = () => <m.ChitthiGhar y={0} streetMouth={false} />;
+    return {
+      Component: Placed,
+      colliders: {
+        native: { x: cx, z: cz, rotationY: (c.ROT_Y as number) / (Math.PI / 180) - 90 },
+        oriented: (c.COLLIDERS as [number, number, number, number][]).map(local),
+        rooms: [{ box: { ...toW(0, 0), hw: c.HX - c.T, hd: c.HZ - c.T, rot: c.ROT_Y }, ceiling: c.WH }],
+      },
+    };
+  },
+  kashmiri_hall: async () => {
+    if (!import.meta.env.DEV) return null; // the hall's export lives in git-ignored assets-src for now
+    const base = '/assets-src/venues/kashmiri';
+    const res = await fetch(`${base}/venue.json`).catch(() => null);
+    if (!res?.ok || !(res.headers.get('content-type') ?? '').includes('json')) return null;
+    const info = await res.json() as { nav: { boxes: { x0: number; x1: number; y0: number; y1: number }[] }; textures: Record<string, { set: string; tile: number }> };
+    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${base}/venue.glb`);
+    const scene = gltf.scene;
+    prepareLibraryProp(gltf);
+    // the preview's own backdrop (mountain ridges, a 60 m snow field, falling snow) is the town's job: leave it out
+    const drop: THREE.Object3D[] = [];
+    scene.traverse((o) => { if (/^far__|^main__snow$|^main__snowflake/.test(o.name)) drop.push(o); });
+    drop.forEach((o) => o.removeFromParent());
+    scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mat = mesh.material as THREE.MeshStandardMaterial;
+      const t = info.textures[mat.name];
+      if (t && !mat.map) {
+        libraryMap(t.set, 'color').ready.then((tex) => {
+          const c = tex.clone(); c.repeat.setScalar(1 / t.tile); c.needsUpdate = true;
+          mat.map = c; mat.needsUpdate = true;
+        }).catch(() => {});
+      }
+    });
+    const Hall = () => <primitive object={scene} />;
+    return {
+      Component: Hall,
+      colliders: {
+        // the hall's centre is 10.4 m behind the export's origin (the forecourt's middle); Blender y is -z here
+        native: { x: 0, z: -10.4, rotationY: 0 },
+        boxes: info.nav.boxes.map((b) => ({ minX: b.x0, maxX: b.x1, minZ: -b.y1, maxZ: -b.y0 })),
+        rooms: [{ box: { x: 0, z: -10.4, hw: 7, hd: 4.4, rot: 0 }, ceiling: 4.1 }],
+      },
+    };
+  },
+};
+
+const cache = new Map<string, Promise<LoadedVenue | null>>();
+export const VENUE_IDS = Object.keys(LOADERS);
+
+/** Venues whose content has mounted (past their Suspense boundary): the town is revealed when all present ones have. */
+const mounted = new Set<string>();
+export const mountedVenues: ReadonlySet<string> = mounted;
+const mountListeners = new Set<() => void>();
+function Mounted({ id }: { id: string }) {
+  useEffect(() => { mounted.add(id); mountListeners.forEach((l) => l()); }, [id]);
+  return null;
+}
+/** Resolves when every present venue has mounted (or after the timeout, so a slow venue never holds the town back). */
+export async function venuesMounted(timeoutMs: number): Promise<void> {
+  const present = (await Promise.all(VENUE_IDS.map(async (id) => ((await loadVenue(id)) ? id : null)))).filter(Boolean) as string[];
+  await new Promise<void>((resolve) => {
+    const check = () => { if (present.every((id) => mounted.has(id))) { mountListeners.delete(check); resolve(); } };
+    mountListeners.add(check);
+    setTimeout(() => { mountListeners.delete(check); resolve(); }, timeoutMs);
+    check();
+  });
+}
+/** A venue's modules, loaded once (null = not present or failed). */
+export function loadVenue(id: string): Promise<LoadedVenue | null> {
+  let p = cache.get(id);
+  if (!p) {
+    p = (LOADERS[id]?.() ?? Promise.resolve(null)).catch((e) => { console.warn(`venue ${id} could not be loaded; greybox instead`, e); return null; });
+    cache.set(id, p);
+  }
+  return p;
+}
+
+/** Keeps the town standing if a venue throws while rendering. */
+class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(e: unknown) { console.warn('venue failed while drawing; greybox instead', e); }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
+
+/** The group that carries a venue from its native pose to its live layout spot (follows the placement tool). */
+function Carried({ building, native, children }: { building: TownBuilding; native: VenueColliders['native']; children: ReactNode }) {
+  const ref = useRef<THREE.Group>(null!);
+  useEffect(() => {
+    const apply = () => {
+      const b = buildingById(building.id);
+      if (!b || !ref.current) return;
+      const d = venueDelta(native, b);
+      const o = d.apply(0, 0); // where the native world origin lands
+      ref.current.position.set(o.x, 0, o.z);
+      ref.current.rotation.set(0, THREE.MathUtils.degToRad(d.yawDeg), 0);
+    };
+    apply();
+    return useTown.subscribe((s, p) => { if (s.version !== p.version) apply(); });
+  }, [building.id, native]);
+  useDetailCulling(ref, building.id);
+  return <group ref={ref} name={`venue-${building.id}`}>{children}</group>;
+}
+
+function useDetailCulling(ref: React.RefObject<THREE.Group | null>, id: string) {
+  const camera = useThree((s) => s.camera);
+  const list = useRef<{ mesh: THREE.Object3D; radius: number; hidden: boolean }[] | null>(null);
+  const frame = useRef(0);
+  const sphere = useMemo(() => new THREE.Sphere(), []);
+  useFrame(() => {
+    const root = ref.current;
+    if (!root || frame.current++ % 15) return;
+    if (!list.current || frame.current % 300 === 1) {
+      // (re)collect: venues may add meshes after their models load
+      const old = new Map(list.current?.map((e) => [e.mesh, e]) ?? []);
+      list.current = [];
+      root.updateMatrixWorld();
+      root.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || !m.geometry) return;
+        if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+        sphere.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld);
+        list.current!.push(old.get(m) ?? { mesh: m, radius: (m as THREE.InstancedMesh).isInstancedMesh ? 99 : sphere.radius, hidden: false });
+      });
+    }
+    const b = buildingById(id);
+    if (!b) return;
+    const d = Math.hypot(camera.position.x - b.x, camera.position.z - b.z);
+    for (const e of list.current) {
+      const draw = drawDetail(e.radius, d);
+      if (draw && e.hidden) { e.mesh.visible = true; e.hidden = false; }
+      else if (!draw && !e.hidden && e.mesh.visible) { e.mesh.visible = false; e.hidden = true; }
+    }
+  });
+}
+
+/** One venue at its spot: the venue itself if present, else a greybox. onColliders reports its own colliders. */
+export function Venue({ building, onColliders }: { building: TownBuilding; onColliders: (id: string, c: VenueColliders | undefined) => void }) {
+  const [venue, setVenue] = useState<LoadedVenue | null | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    loadVenue(building.venue!).then((v) => { if (live) { setVenue(v); onColliders(building.venue!, v?.colliders); } });
+    return () => { live = false; };
+  }, [building.venue, onColliders]);
+  const live = useTown((s) => s.buildings.find((b) => b.id === building.id)!);
+  const fallback = <Greybox building={live} storeys={building.id === 'kashmiri_hall' ? 2 : 1} />;
+  if (!venue) return fallback;
+  return (
+    <Guard fallback={fallback}>
+      <Suspense fallback={fallback}>
+        <Carried building={building} native={venue.colliders.native}><venue.Component /><Mounted id={building.venue!} /></Carried>
+      </Suspense>
+    </Guard>
+  );
+}
+
+/** Which venues are present (for the stats panel and the report). */
+export function useVenueStatus(): Record<string, 'venue' | 'greybox' | 'loading'> {
+  const [status, setStatus] = useState<Record<string, 'venue' | 'greybox' | 'loading'>>(() => Object.fromEntries(Object.keys(LOADERS).map((k) => [k, 'loading'])));
+  useEffect(() => {
+    for (const id of Object.keys(LOADERS)) loadVenue(id).then((v) => setStatus((s) => ({ ...s, [id]: v ? 'venue' : 'greybox' })));
+  }, []);
+  return status;
+}

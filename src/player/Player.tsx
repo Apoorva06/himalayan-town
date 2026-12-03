@@ -6,6 +6,7 @@ import { input, player } from './input';
 import { blocked } from '../physics/collision';
 import { POSE } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
+import { cameraRooms, clampIntoRoom } from './cameraRooms';
 
 export function Player() {
   const body = useRef<THREE.Group>(null!);
@@ -55,6 +56,12 @@ export function Player() {
       4,
       player.z - Math.cos(player.heading) * 7,
     );
+    // inside a walk-in venue (new town only): a closer camera that stays inside the room and under its ceiling
+    const room = cameraRooms.at?.(player.x, player.z);
+    if (room) {
+      const c = clampIntoRoom(room, player.x - Math.sin(player.heading) * 3.2, player.z - Math.cos(player.heading) * 3.2);
+      camPos.set(c.x, Math.min(2.4, room.ceiling - 0.3), c.z);
+    }
     camera.position.lerp(camPos, 1 - Math.pow(0.001, dt));
     look.set(player.x, 1.6, player.z);
     camera.lookAt(look);

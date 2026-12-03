@@ -1,0 +1,120 @@
+/**
+ * Entry points of the V04 town, loaded on demand by App when the URL has ?town=new:
+ * - NewTownScene (inside the canvas): sets up the loaders (self-hosted decoders), the town, the stats probe and, on the
+ *   dev server with ?edit=1, the placement tool's 3D part;
+ * - NewTownUi (page overlay): the evening light picker and, in edit mode, the placement panel.
+ * ?light=dusk|twilight|night picks the starting light.
+ */
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
+import { libraryTextureStats } from '../../materials/textureCache';
+import { loadVenue, mountedVenues } from './venues';
+import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
+import { NewTown, townStats } from './NewTown';
+import { houseStats } from './HouseBatches';
+import { useTown, type Light } from './store';
+import { PARAMS } from '../../app/testMode';
+
+// the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
+const EDIT = import.meta.env.DEV && PARAMS.has('edit');
+const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
+const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
+
+const start = PARAMS.get('light');
+if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
+
+/** Live numbers for automated checks and the report (window.__town). */
+const stats = { fps: 0, calls: 0, triangles: 0, programs: 0, frames: 0, since: performance.now(), houses: houseStats, town: townStats };
+/** Resolves when every house model, venue and library map requested so far has loaded (for screenshots and tests). */
+async function ready() {
+  const ids = ['mountain_table', 'international_cafe', 'chitthi_ghar', 'kashmiri_hall'];
+  const venues = await Promise.all(ids.map((id) => loadVenue(id)));
+  if (!useTown.getState().revealed) await new Promise<void>((r) => { const off = useTown.subscribe((s) => { if (s.revealed) { off(); r(); } }); });
+  const houses = await loadedHouses();
+  await libraryMaterialsReady();
+  return {
+    venues: Object.fromEntries(ids.map((id, i) => [id, venues[i] ? 'venue' : 'greybox'])),
+    houses: houses.map((h) => ({ model: h.model, triangles: h.triangles, bytes: h.bytes, drawCalls: [h.near.length, 1, 1] })),
+    town: { ...townStats },
+    textures: libraryTextureStats(),
+  };
+}
+(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues };
+
+/** ?cam=x,y,z,tx,ty,tz (test screenshots): a fixed camera instead of the tour or the walk. */
+const CAM = PARAMS.get('cam')?.split(',').map(Number);
+const cam = { at: CAM };
+(window as unknown as { __town: { setCam?: (c: number[]) => void } }).__town.setCam = (c) => { cam.at = c; };
+function FixedCamera() {
+  const camera = useThree((s) => s.camera);
+  useFrame(() => {
+    const c = cam.at;
+    if (!c || c.length < 6) return;
+    camera.position.set(c[0], c[1], c[2]);
+    camera.lookAt(c[3], c[4], c[5]);
+  });
+  return null;
+}
+export const FIXED_CAMERA = !!CAM;
+
+function Probe() {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  Object.assign((window as unknown as { __town: object }).__town, { scene, camera });
+  useFrame(() => {
+    stats.frames++;
+    const now = performance.now();
+    stats.calls = gl.info.render.calls;
+    stats.triangles = gl.info.render.triangles;
+    stats.programs = gl.info.programs?.length ?? 0;
+    if (now - stats.since >= 1000) { stats.fps = (stats.frames * 1000) / (now - stats.since); stats.frames = 0; stats.since = now; }
+  });
+  return null;
+}
+
+export function NewTownScene() {
+  const gl = useThree((s) => s.gl);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    initLibraryTextures(gl, { transcoderPath: DECODER_PATH });
+    initHouseLoaders(gl);
+    setReady(true);
+  }, [gl]);
+  if (!ready) return null;
+  return (
+    <>
+      <NewTown />
+      <Probe />
+      {CAM && <FixedCamera />}
+      {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
+    </>
+  );
+}
+
+const LIGHTS: { id: Light; label: string }[] = [{ id: 'dusk', label: 'Golden dusk' }, { id: 'twilight', label: 'Blue twilight' }, { id: 'night', label: 'Starry night' }];
+
+export function NewTownUi({ edit }: { edit: boolean }) {
+  const light = useTown((s) => s.light);
+  const revealed = useTown((s) => s.revealed);
+  const setLight = useTown((s) => s.setLight);
+  const bar: CSSProperties = { position: 'fixed', bottom: 16, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 6, fontFamily: 'Georgia, serif' };
+  const btn = (on: boolean): CSSProperties => ({
+    padding: '7px 12px', borderRadius: 18, border: '1px solid #f3e9d855', cursor: 'pointer', fontSize: 13,
+    background: on ? '#f28c28' : '#1d1b3acc', color: on ? '#3b1406' : '#f3e9d8',
+  });
+  return (
+    <>
+      {!revealed && (
+        <div style={{ position: 'fixed', top: '46%', width: '100%', textAlign: 'center', color: '#f3e9d8', font: '20px Georgia, serif', textShadow: '0 1px 6px #000' }}>
+          Lighting the lanterns…
+        </div>
+      )}
+      <div style={bar} data-testid="light-picker">
+        {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
+      </div>
+      {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
+    </>
+  );
+}
