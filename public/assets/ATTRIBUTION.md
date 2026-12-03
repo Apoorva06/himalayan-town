@@ -2,6 +2,15 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## font-kalam-regular
+
+- File: `fonts/kalam/Kalam-Regular.ttf`
+- Author: Indian Type Foundry
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/kalam
+- Credit: Kalam by Indian Type Foundry, SIL Open Font License 1.1 (licence text: docs/licenses/Kalam-OFL.txt)
+- Changes: None (unmodified Kalam-Regular.ttf, Latin + Devanagari). Used for handwritten wish ribbons (wishing ritual POC).
+
 ## tex-candle-wax-color-256
 
 - File: `textures/candle-wax/candle-wax_color_256.jpg`

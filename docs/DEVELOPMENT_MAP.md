@@ -798,6 +798,10 @@ Deps: W03
 | N07.2 | Photo capture (`canvas.toBlob`), saved locally, no auto-upload | Works | — | PENDING |
 | N07.3 | Group photo at the tree | Works | T18 | PENDING |
 
+<!-- BEGIN wishing-ritual pointer (4 Dec 2026) -->
+> **Wishing ritual (approved 4 Dec 2026):** N07.1 and TL.7 follow the approved ritual in `PRODUCT_SPEC.md` §4.1 (bridge → spring reflection → cloth ribbon → carried to the square → tied on the great fir → light flower → closing-ceremony glow). Tests RIT-01…RIT-13 in `TESTING_BOOK.md`. A dev-only proof of concept exists (`?ritual=1`, `src/ritual/`, READY_FOR_REVIEW); the bridge, trail and spring themselves belong to the stream work. Placement is decided at terrain integration.
+<!-- END wishing-ritual pointer -->
+
 ### N08 · Hidden discoveries — PENDING
 Deps: W11
 
@@ -1068,7 +1072,7 @@ Spots for TL.1–TL.3 are reserved on the C-final plan (`docs/layout/MASTER_LAYO
 | TL.4 | Chai-pouring animation at the chai stall and café counters, in time with the pour sound of the chai cycle (A03.5) | Visual check | — | PENDING |
 | TL.5 | Distant temple bells: occasional and faint. **To decide:** a small shrine on the hidden trail, or a sound from the valley | Not fatiguing | — | PENDING |
 | TL.6 | Wah button. **Proposed:** a brief "Wah!" above your avatar with a soft voice, for performances, poetry and the open mic; rate-limited; next to applause (E04.4) | Works | — | PENDING |
-| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation | Moderated | T13 | PENDING |
+| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation. Approved ritual: `PRODUCT_SPEC.md` §4.1 | Moderated | T13 | PENDING |
 
 ### New ideas
 Add new ideas here, one line each, with the date. They are checked and placed at the end, like the Town Life items.

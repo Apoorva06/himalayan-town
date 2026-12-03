@@ -10,9 +10,12 @@ const params = new URLSearchParams(window.location.search)
 const Playground = import.meta.env.DEV && params.has('playground')
   ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
   : null
+// Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
+const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
+    {Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
+      : Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
   </StrictMode>,
 )

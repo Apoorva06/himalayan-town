@@ -49,7 +49,7 @@ Diagram is schematic, not a surveyed map. The hidden spring is specifically behi
 | ID | Place | Design and activities |
 |---|---|---|
 | entrance | Town entrance | Welcome host, orientation, avatar setup access, map, activity directory, invite/join friends. **C-final (approved 1 Dec 2026):** a welcome garden where the host greets newcomers, hands out the map and offers shawl colours, with an angithi and benches. |
-| square | Central square | Large Himalayan fir Christmas tree, handmade ornaments, wishing wall/tree, photos, public gathering, closing ritual; no central bonfire. |
+| square | Central square | Large Himalayan fir Christmas tree, handmade ornaments, wishing wall/tree, photos, public gathering, closing ritual; no central bonfire. **Wishing ritual (approved 4 Dec 2026):** the great fir is the town's single wishing tree; see [§4.1 Approved creative direction: town wishing ritual](#41-approved-creative-direction-town-wishing-ritual). |
 | stage | Professional main stage | Wooden open stage beside tree, audience space, folk/indie live music, dedications, applause, tips, group Nati, artist-invited singalong. The open mic is in the Kashmiri hall; the two are scheduled one after the other, not at the same time. |
 | community | Kashmiri community performance hall | **Agreed 30 Nov 2026:** a community hall in Kashmiri carved-wood style, replacing the open courtyard. Separate, acoustically isolated visitor stage for singing, poetry, guitar, comedy and open mic; host-managed tokens; community piano and instruments inside the hall. Hall-specific sound design (room acoustics, applause, isolation from the main stage). Exact design follows the user's reference images (`docs/references/community/`). |
 | fire_main | Main forest bonfire | Large fire in nearby deodar clearing, incomplete ring of benches/logs, chai counter, storytelling, Antakshari, informal singing, open-chair conversations. |
@@ -89,7 +89,7 @@ Use Himalayan vegetation: deodar, blue pine, fir, chinar near sheltered courtyar
 | | Distant temple bells | New, backlog TL.5 |
 | Small interactions | Holding a cup | Planned: N04.1 |
 | | The Wah button | New, backlog TL.6 |
-| | Tying a wish ribbon | New, backlog TL.7 (extends the wishing tree, N07.1) |
+| | Tying a wish ribbon | New, backlog TL.7 (extends the wishing tree, N07.1); full ritual in [§4.1 Approved creative direction: town wishing ritual](#41-approved-creative-direction-town-wishing-ritual) |
 
 ## 4. Visitor journey and interaction requirements
 1. Open website; see invitation and enter town. Optional interests: music, singing, poetry, stories, games, shopping, meeting people or exploring. Never force registration for activities.
@@ -99,6 +99,49 @@ Use Himalayan vegetation: deodar, blue pine, fir, chinar near sheltered courtyar
 5. Guided walking is preferred (proposed): highlight a route, optionally follow it; do not force movement. Optional instant travel later. Keep tree as landmark and provide return-to-square guidance.
 6. Individual performances: choose activity, request participation, receive token, continue exploring, host draws/selects token, notify visitor, guide to correct venue, allow accept/decline and timeout. Group activities allow direct joining when capacity permits. Professional stage accepts dedications, not unsolicited visitor microphone access.
 7. Socialise, shop, discover hidden places, participate or simply watch. No forced introductions. At closing, host invites everyone to tree, final gentle song, wishes, goodbyes and group photo. Allow visitors to leave earlier.
+
+<!-- BEGIN wishing-ritual (added 4 Dec 2026, worktree-ritual) -->
+### 4.1 Approved creative direction: town wishing ritual
+Approved by the user on 4 Dec 2026. Extends the wishing tree (DEVELOPMENT_MAP N07.1) and the wish ribbon (TL.7). Mood: realistic, relatable, dreamy, misty; palette mostly green, white and warm amber, with occasional pink and red.
+
+**Journey**
+1. **The explorers' bridge.** Near the International café, an old rustic footbridge, the town's only stream crossing, visible from the café balcony. Sign: "For the Curious — जिज्ञासुओं के लिए". It leads along the explorers' trail to the still spring pool (the hidden spring behind the café).
+2. **The reflection.** At the still spring the visitor sees **their avatar's reflection** in the calm water. Natural seating rocks around the pool. No webcam, ever.
+3. **The wish.** The visitor writes a wish on a small, beautiful **cloth ribbon**, a nod to the Himachali *mannat* thread tied at sacred trees. Handwritten look (Latin and Devanagari).
+4. **The walk back.** The ribbon is carried back to the square, visible in the avatar's hand.
+5. **The tree.** The visitor ties it on the town's **single wishing tree: the great Himalayan fir in the central square**.
+6. **The light flower.** Beside the wish, a small **flower of light** appears: a warm closed bud that slowly opens (about 2–3 s) into a glowing, cherry-flower-shaped blossom, soft pink-amber. Over the evening the dark fir fills with glowing flowers.
+7. **The closing ceremony.** At the close, everyone's wishes glow together (a gentle wave, then all at once), as part of the closing gathering at the tree (§4 step 7).
+
+**Privacy**
+- Participation is optional; no visitor is prompted repeatedly or shown as "not participating".
+- Wishes are **private by default**: only the writer can read their own ribbon; others see a plain ribbon and a flower.
+- Public sharing is **opt-in only, anonymous and moderated**: nothing becomes public before moderation; no name or profile is attached; a shared wish can be withdrawn.
+
+**Device fallback**
+- High tier: a real planar reflection at the spring (one extra render of the nearby scene).
+- Lower-end devices: a lightweight alternative instead of planar reflection, either a static environment capture or a stylised reflection (a mirrored, dimmed stand-in under a translucent surface). Chosen automatically, with a manual override in settings.
+- Wishes use emissive materials plus a lightweight glow (camera-facing sprites or a cheap bloom-friendly emissive), drawn with instancing. **No dynamic light per wish.**
+
+**Space reservations** (final placement decided at terrain integration)
+- Around the tree: a clear visitor ring (proof of concept: 6 m from the trunk, standing spots 1.2 m apart, about 40 people on two rings) so many visitors can tie wishes at once without blocking each other or the main stage beside the tree.
+- At the spring: the reflection spot and seating rocks sit to the side of the pool, never on the bridge or the trail line.
+- The explorers' trail stays mysterious and peaceful: no stage music, no signs beyond the bridge sign, soft light only.
+
+**Later (not in Phase A)**
+- Persistent wishes (they survive the evening and return next visit).
+- Shared tree state across multiplayer (everyone sees everyone's flowers, live).
+- Personalised, shareable keepsakes (for example a card of your ribbon and flower).
+
+**Still to be reviewed with the user**
+- The exact ribbon design (cloth, colours, knot, text placement).
+- The reflection interaction (how you "look into" the water; camera; what the reflection shows).
+- The tree animation (bud and bloom timing, sparkle, sway) and where on the fir wishes go (only reachable lower boughs, or the whole tree).
+- The ceremony choreography (who triggers it, the wave, music cue, duration).
+- Final placement and scope at terrain integration.
+
+Proof of concept (dev only, `?ritual=1`): `src/ritual/`; tests RIT-01…RIT-13 in `TESTING_BOOK.md`.
+<!-- END wishing-ritual -->
 
 ### Avatars and social mechanics
 Agreed: realistic human 3D avatars, selectable clothing. Proposed implementation: natural proportions and stylised-realistic rendering rather than expensive photorealism. Inclusive skin tones, faces, hair, body types; traditional Indian winter wear (pherans, shawls, kurtas, woollen sarees), contemporary coats, sweaters, boots, scarves, regional caps and fusion outfits. Ready-made options. Gestures: walk/run, sit correctly on chairs/benches, wave, smile/laugh, namaste, hold chai, clap, dance, give flower/gift, pose, warm hands by fire; instrument playing and other gestures later. Optional profiles with display name, broad location and interests; open to conversation / with friends / exploring modes. Open-chair indicator, conversation cards, communal chai ritual, optional introductions by hosts. Mutual friend requests, invitations and photo sharing later; never expose personal contacts without consent.
