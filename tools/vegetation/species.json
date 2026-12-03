@@ -1,0 +1,1412 @@
+{
+  "comment": "Shared Himalayan vegetation library: species and variants for tools/vegetation/build.py. Each species has an archetype (archetypes.py), defaults and variants that override any default. Units metres and degrees. bark_set = shared texture set in public/assets/textures (bark_tint multiplies it). cell = picture in the shared atlas (layout.py). Seeds are fixed so builds are reproducible. impostor: the far version is a billboard baked at load time; otherwise far plants are simply not drawn (lod2 'none').",
+  "species": {
+    "deodar": {
+      "round": 1,
+      "label": "Deodar",
+      "latin": "Cedrus deodara",
+      "archetype": "conifer",
+      "impostor": true,
+      "lod": [
+        35,
+        90
+      ],
+      "note": "Hero tree of Kullu: tiered, gently drooping branches, nodding leader, dense blue-green needles; snow rests on the flat tiers.",
+      "defaults": {
+        "bark_set": "bark-deodar",
+        "bark_tint": "#ffffff",
+        "bark_tile": 1.2,
+        "cell": "deodar",
+        "foliage_style": "spray",
+        "crown_base": 0.12,
+        "crown_top": 0.97,
+        "shape": [
+          1.0,
+          0.18
+        ],
+        "whorl_spacing": 0.4,
+        "per_whorl": [
+          4,
+          6
+        ],
+        "pitch": [
+          -4,
+          16
+        ],
+        "droop": 0.4,
+        "tip_up": 0.0,
+        "spray_width": 1.45,
+        "spray_length": 1.3,
+        "shoots_per_m": 2.0,
+        "tier": 2.1,
+        "tier_fill": 0.72,
+        "nod": 0.9,
+        "bend": 0.18,
+        "roll": 0.3,
+        "flare": 0.4,
+        "taper": 0.9,
+        "branch_thickness": 0.34,
+        "missing": 0.08,
+        "irregular": 0.35,
+        "trunk_sides": 10
+      },
+      "variants": {
+        "young": {
+          "seed": 3,
+          "age": "young",
+          "height": 6.5,
+          "trunk_radius": 0.11,
+          "crown_radius": 2.1,
+          "crown_base": 0.04,
+          "whorl_spacing": 0.3,
+          "tier": 0,
+          "spray_width": 0.9,
+          "spray_length": 0.8,
+          "nod": 0.45,
+          "shoots_per_m": 1.6
+        },
+        "mature_a": {
+          "seed": 11,
+          "age": "mature",
+          "height": 19,
+          "trunk_radius": 0.42,
+          "crown_radius": 6.0
+        },
+        "mature_b": {
+          "seed": 23,
+          "age": "mature",
+          "height": 16,
+          "trunk_radius": 0.38,
+          "crown_radius": 6.4,
+          "lean": 3,
+          "shape": [
+            0.8,
+            0.3
+          ],
+          "missing": 0.15,
+          "tier": 2.5
+        },
+        "giant": {
+          "seed": 37,
+          "age": "old temple-grove giant",
+          "height": 29,
+          "trunk_radius": 0.95,
+          "crown_radius": 9.0,
+          "crown_base": 0.22,
+          "shape": [
+            0.55,
+            0.35
+          ],
+          "crown_top": 0.93,
+          "missing": 0.22,
+          "stubs": 12,
+          "roots": 7,
+          "nod": 0.25,
+          "whorl_spacing": 0.5,
+          "spray_width": 1.6,
+          "spray_length": 1.45,
+          "tier": 2.8,
+          "trunk_sides": 12
+        }
+      }
+    },
+    "bluepine": {
+      "round": 1,
+      "label": "Himalayan blue pine (kail)",
+      "latin": "Pinus wallichiana",
+      "archetype": "conifer",
+      "impostor": true,
+      "lod": [
+        35,
+        90
+      ],
+      "note": "Long, soft, drooping grey-blue needle bunches; open crown; long hanging cones; snow caught in the bunches.",
+      "defaults": {
+        "bark_set": "bark-pine",
+        "bark_tint": "#b4aea8",
+        "bark_tile": 1.0,
+        "cell": "pine",
+        "foliage_style": "tuft",
+        "crown_base": 0.3,
+        "shape": [
+          0.7,
+          0.4
+        ],
+        "whorl_spacing": 0.8,
+        "per_whorl": [
+          4,
+          6
+        ],
+        "pitch": [
+          8,
+          34
+        ],
+        "droop": 0.25,
+        "tip_up": 0.25,
+        "tuft_length": 0.85,
+        "tuft_width": 0.65,
+        "tuft_droop": 0.72,
+        "twigs_per_m": 3.0,
+        "cone_chance": 0.35,
+        "missing": 0.18,
+        "irregular": 0.7,
+        "branch_thickness": 0.3,
+        "taper": 0.8,
+        "trunk_sides": 9
+      },
+      "variants": {
+        "young": {
+          "seed": 5,
+          "age": "young",
+          "height": 6,
+          "trunk_radius": 0.1,
+          "crown_radius": 1.9,
+          "crown_base": 0.08,
+          "whorl_spacing": 0.6,
+          "cone_chance": 0,
+          "tuft_length": 0.6,
+          "tuft_width": 0.45
+        },
+        "mature": {
+          "seed": 17,
+          "age": "mature",
+          "height": 17,
+          "trunk_radius": 0.36,
+          "crown_radius": 4.6
+        },
+        "old": {
+          "seed": 29,
+          "age": "old, leaning",
+          "height": 22,
+          "trunk_radius": 0.5,
+          "crown_radius": 5.4,
+          "crown_base": 0.45,
+          "lean": 4,
+          "missing": 0.3,
+          "stubs": 10,
+          "shape": [
+            0.5,
+            0.45
+          ],
+          "roots": 4
+        }
+      }
+    },
+    "silverfir": {
+      "round": 1,
+      "label": "Himalayan silver fir (tosh)",
+      "latin": "Abies pindrow",
+      "archetype": "conifer",
+      "impostor": true,
+      "lod": [
+        35,
+        80
+      ],
+      "note": "Tall, narrow, dark, very symmetric spire with natural irregularity; the misty forest wall behind the town.",
+      "defaults": {
+        "bark_set": "bark-fir",
+        "bark_tint": "#c8c8c8",
+        "bark_tile": 1.0,
+        "cell": "fir",
+        "foliage_style": "spray",
+        "crown_base": 0.07,
+        "shape": [
+          1.05,
+          0.04
+        ],
+        "whorl_spacing": 0.42,
+        "per_whorl": [
+          4,
+          6
+        ],
+        "pitch": [
+          -14,
+          6
+        ],
+        "droop": 0.22,
+        "tip_up": 0.18,
+        "spray_width": 0.85,
+        "spray_length": 0.85,
+        "shoots_per_m": 1.4,
+        "bend": 0.06,
+        "roll": 0.2,
+        "missing": 0.05,
+        "irregular": 0.18,
+        "branch_thickness": 0.3,
+        "bare_inner": 0.1,
+        "nod": 0,
+        "trunk_sides": 9
+      },
+      "variants": {
+        "young": {
+          "seed": 7,
+          "age": "young",
+          "height": 5.5,
+          "trunk_radius": 0.09,
+          "crown_radius": 1.3,
+          "crown_base": 0.03,
+          "whorl_spacing": 0.3
+        },
+        "mature": {
+          "seed": 19,
+          "age": "mature",
+          "height": 22,
+          "trunk_radius": 0.42,
+          "crown_radius": 3.3
+        },
+        "tall": {
+          "seed": 31,
+          "age": "old, tall",
+          "height": 30,
+          "trunk_radius": 0.6,
+          "crown_radius": 3.6,
+          "crown_base": 0.16,
+          "shape": [
+            0.8,
+            0.05
+          ],
+          "missing": 0.12,
+          "stubs": 10,
+          "irregular": 0.3
+        }
+      }
+    },
+    "cherry": {
+      "round": 1,
+      "label": "Himalayan wild cherry (padam)",
+      "latin": "Prunus cerasoides",
+      "archetype": "broadleaf",
+      "impostor": true,
+      "lod": [
+        30,
+        80
+      ],
+      "note": "Flowers October to December on bare branches: dark glossy bark with horizontal lenticels, sparse-to-moderate pale-to-deep pink blossom, a light dusting of snow.",
+      "defaults": {
+        "bark_set": "bark-cherry",
+        "bark_tint": "#ffffff",
+        "bark_tile": 0.8,
+        "trunk_sides": 9,
+        "levels": 4,
+        "children": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "length_ratio": [
+          1.5,
+          0.66,
+          0.6,
+          0.55
+        ],
+        "spread": [
+          42,
+          38,
+          34,
+          30
+        ],
+        "gravity": [
+          0.35,
+          0.15,
+          0.05,
+          -0.05
+        ],
+        "radius_ratio": 0.64,
+        "kink": 0.13,
+        "snow_shadow": 0.2,
+        "cards": [
+          {
+            "cell": "twig",
+            "size": 0.9,
+            "count": 2,
+            "density": 0.9,
+            "from": 0.5,
+            "snow": 0.4
+          },
+          {
+            "cell": "cherry",
+            "size": 0.8,
+            "count": 3,
+            "density": 0.6,
+            "from": 0.3,
+            "snow": 0.25
+          }
+        ],
+        "wood_snow": 0.45
+      },
+      "variants": {
+        "young": {
+          "seed": 2,
+          "age": "young",
+          "height": 4.5,
+          "fork_height": 1.1,
+          "trunk_radius": 0.08,
+          "levels": 3,
+          "length_ratio": [
+            1.3,
+            0.65,
+            0.6
+          ],
+          "children": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        "mature": {
+          "seed": 13,
+          "age": "mature, spreading",
+          "height": 8,
+          "fork_height": 1.7,
+          "trunk_radius": 0.19
+        },
+        "old": {
+          "seed": 41,
+          "age": "old, gnarled",
+          "height": 9,
+          "fork_height": 1.4,
+          "trunk_radius": 0.32,
+          "kink": 0.2,
+          "lean": 6,
+          "roots": 4,
+          "cards": [
+            {
+              "cell": "twig",
+              "size": 0.9,
+              "count": 2,
+              "density": 0.9,
+              "from": 0.5,
+              "snow": 0.4
+            },
+            {
+              "cell": "cherry",
+              "size": 0.8,
+              "count": 2,
+              "density": 0.5,
+              "from": 0.3,
+              "snow": 0.25
+            }
+          ]
+        },
+        "leaning": {
+          "seed": 53,
+          "age": "mature, leaning (Chitthi Ghar entrance proposal)",
+          "height": 7,
+          "fork_height": 1.9,
+          "trunk_radius": 0.17,
+          "lean": 16
+        }
+      }
+    },
+    "chinar": {
+      "round": 2,
+      "label": "Chinar (bare in winter)",
+      "latin": "Platanus orientalis",
+      "archetype": "broadleaf",
+      "impostor": true,
+      "lod": [
+        40,
+        100
+      ],
+      "note": "Kashmir's great plane tree; in December bare, with mottled bark and seed balls still hanging.",
+      "defaults": {
+        "bark_set": "bark-chinar",
+        "bark_tint": "#ffffff",
+        "bark_tile": 1.4,
+        "trunk_sides": 11,
+        "levels": 4,
+        "children": [
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "length_ratio": [
+          2.2,
+          0.68,
+          0.6,
+          0.55
+        ],
+        "spread": [
+          52,
+          40,
+          35,
+          30
+        ],
+        "gravity": [
+          0.25,
+          0.08,
+          0.0,
+          -0.06
+        ],
+        "radius_ratio": 0.62,
+        "kink": 0.1,
+        "seed_balls": 2,
+        "snow_shadow": 0.1,
+        "cards": [
+          {
+            "cell": "twig",
+            "size": 1.0,
+            "count": 2,
+            "density": 0.95,
+            "from": 0.4
+          }
+        ]
+      },
+      "variants": {
+        "young": {
+          "seed": 4,
+          "age": "young",
+          "height": 8,
+          "fork_height": 2.2,
+          "trunk_radius": 0.2,
+          "levels": 3,
+          "length_ratio": [
+            1.8,
+            0.65,
+            0.6
+          ]
+        },
+        "mature": {
+          "seed": 14,
+          "age": "mature",
+          "height": 18,
+          "fork_height": 3.2,
+          "trunk_radius": 0.65
+        },
+        "old": {
+          "seed": 44,
+          "age": "old giant (Kashmiri courtyard)",
+          "height": 22,
+          "fork_height": 3.6,
+          "trunk_radius": 1.05,
+          "roots": 6,
+          "lean": 3,
+          "children": [
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      }
+    },
+    "poplar": {
+      "round": 2,
+      "label": "Lombardy poplar (bare in winter)",
+      "latin": "Populus nigra 'Italica' (planted along roads and streams in Kashmir and Kullu)",
+      "archetype": "broadleaf",
+      "impostor": true,
+      "lod": [
+        40,
+        100
+      ],
+      "note": "Tall column of upswept bare branches, in rows along water channels.",
+      "defaults": {
+        "bark_set": "bark-willow",
+        "bark_tint": "#d8d8d0",
+        "bark_tile": 1.0,
+        "trunk_sides": 8,
+        "levels": 3,
+        "children": [
+          [
+            7,
+            10
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "length_ratio": [
+          5.0,
+          0.45,
+          0.5
+        ],
+        "spread": [
+          14,
+          16,
+          20
+        ],
+        "child_start": 0.15,
+        "gravity": [
+          1.4,
+          1.0,
+          0.7
+        ],
+        "radius_ratio": 0.55,
+        "kink": 0.06,
+        "snow_shadow": 0.1,
+        "cards": [
+          {
+            "cell": "twig",
+            "size": 0.7,
+            "count": 2,
+            "density": 0.95,
+            "from": 0.4,
+            "up": 1.2
+          }
+        ]
+      },
+      "variants": {
+        "young": {
+          "seed": 6,
+          "age": "young",
+          "height": 9,
+          "fork_height": 0.9,
+          "trunk_radius": 0.12,
+          "length_ratio": [
+            3.5,
+            0.45,
+            0.5
+          ]
+        },
+        "mature": {
+          "seed": 16,
+          "age": "mature",
+          "height": 18,
+          "fork_height": 1.2,
+          "trunk_radius": 0.3
+        },
+        "old": {
+          "seed": 46,
+          "age": "old, ragged",
+          "height": 22,
+          "fork_height": 1.5,
+          "trunk_radius": 0.42,
+          "kink": 0.1,
+          "children": [
+            [
+              6,
+              8
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      }
+    },
+    "willow": {
+      "round": 2,
+      "label": "Willow (bare in winter)",
+      "latin": "Salix spp. (weeping willow by Kashmir's lakes; pollarded willows by Kullu streams)",
+      "archetype": "broadleaf",
+      "impostor": true,
+      "lod": [
+        35,
+        90
+      ],
+      "note": "Bare: long olive-gold drooping twigs; the stream willows are pollarded into knuckled heads.",
+      "defaults": {
+        "bark_set": "bark-willow",
+        "bark_tint": "#ffffff",
+        "bark_tile": 0.9,
+        "trunk_sides": 9,
+        "snow_shadow": 0.1,
+        "kink": 0.12,
+        "radius_ratio": 0.6
+      },
+      "variants": {
+        "weeping": {
+          "seed": 8,
+          "age": "mature, weeping",
+          "height": 9,
+          "fork_height": 2.2,
+          "trunk_radius": 0.38,
+          "levels": 3,
+          "lean": 5,
+          "children": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "length_ratio": [
+            1.6,
+            0.6,
+            0.5
+          ],
+          "spread": [
+            50,
+            45,
+            40
+          ],
+          "gravity": [
+            0.5,
+            0.1,
+            -0.3
+          ],
+          "cards": [
+            {
+              "cell": "willow",
+              "size": 2.3,
+              "count": 3,
+              "hang": 0.97,
+              "width": 0.55,
+              "from": 0.3
+            }
+          ]
+        },
+        "pollard": {
+          "seed": 18,
+          "age": "old, pollarded (stream)",
+          "height": 5,
+          "fork_height": 2.3,
+          "trunk_radius": 0.3,
+          "levels": 1,
+          "leader": false,
+          "children": [
+            [
+              14,
+              20
+            ]
+          ],
+          "length_ratio": [
+            1.1
+          ],
+          "spread": [
+            38
+          ],
+          "gravity": [
+            0.9,
+            0.6
+          ],
+          "child_start": 0.9,
+          "cards": [
+            {
+              "cell": "willow",
+              "size": 0.9,
+              "count": 1,
+              "density": 0.9,
+              "up": 1.5,
+              "crossed": true
+            }
+          ]
+        },
+        "young": {
+          "seed": 28,
+          "age": "young, weeping",
+          "height": 5,
+          "fork_height": 1.4,
+          "trunk_radius": 0.14,
+          "levels": 2,
+          "children": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "length_ratio": [
+            1.5,
+            0.6
+          ],
+          "spread": [
+            45,
+            40
+          ],
+          "gravity": [
+            0.4,
+            -0.2
+          ],
+          "cards": [
+            {
+              "cell": "willow",
+              "size": 1.6,
+              "count": 3,
+              "hang": 0.97,
+              "width": 0.45,
+              "from": 0.3
+            }
+          ]
+        }
+      }
+    },
+    "viburnum": {
+      "round": 2,
+      "label": "Himalayan viburnum",
+      "latin": "Viburnum grandiflorum",
+      "archetype": "shrub",
+      "impostor": false,
+      "lod": [
+        25,
+        55
+      ],
+      "note": "Leafless multi-stemmed shrub; pink flower clusters open on bare twigs in late winter. Blossom kept to the variant marked for review (see SEASONS.md).",
+      "defaults": {
+        "bark_set": "bark-cherry",
+        "bark_tint": "#9a8a80",
+        "height": 2.4,
+        "stems": [
+          6,
+          9
+        ],
+        "stem_tilt": [
+          4,
+          24
+        ],
+        "arch": 0.12,
+        "stem_radius": 0.035,
+        "base_spread": 0.15,
+        "cards": [
+          {
+            "cell": "twig",
+            "size": 0.5,
+            "count": 3,
+            "density": 0.9,
+            "up": 0.6
+          }
+        ]
+      },
+      "variants": {
+        "buds": {
+          "seed": 9,
+          "age": "December: bare, fat pink buds",
+          "cards": [
+            {
+              "cell": "twig",
+              "size": 0.5,
+              "count": 4,
+              "density": 0.9,
+              "up": 0.6
+            }
+          ]
+        },
+        "blossom": {
+          "seed": 19,
+          "age": "late-winter blossom (only if verified)",
+          "cards": [
+            {
+              "cell": "twig",
+              "size": 0.5,
+              "count": 3,
+              "density": 0.9,
+              "up": 0.6
+            },
+            {
+              "cell": "viburnum",
+              "size": 0.35,
+              "count": 3,
+              "density": 0.55,
+              "up": 0.6
+            }
+          ]
+        },
+        "small": {
+          "seed": 39,
+          "age": "young, bare",
+          "height": 1.4,
+          "stems": [
+            4,
+            6
+          ],
+          "cards": [
+            {
+              "cell": "twig",
+              "size": 0.4,
+              "count": 3,
+              "density": 0.9,
+              "up": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "cotoneaster": {
+      "round": 2,
+      "label": "Cotoneaster with red berries",
+      "latin": "Cotoneaster microphyllus / C. bacillaris",
+      "archetype": "shrub",
+      "impostor": false,
+      "lod": [
+        20,
+        45
+      ],
+      "note": "Low evergreen mound of tiny leaves and red berries through winter.",
+      "defaults": {
+        "bark_set": "bark-cherry",
+        "bark_tint": "#8a7a70",
+        "height": 0.7,
+        "stems": [
+          7,
+          11
+        ],
+        "stem_tilt": [
+          45,
+          75
+        ],
+        "arch": 0.35,
+        "stem_radius": 0.02,
+        "base_spread": 0.1,
+        "cards": [
+          {
+            "cell": "cotoneaster",
+            "size": 0.38,
+            "count": 6,
+            "density": 0.95,
+            "from": 0.2,
+            "up": 0.5
+          }
+        ]
+      },
+      "variants": {
+        "mound": {
+          "seed": 10,
+          "age": "mature mound"
+        },
+        "spreading": {
+          "seed": 20,
+          "age": "spreading over stone",
+          "height": 0.45,
+          "stem_tilt": [
+            60,
+            85
+          ],
+          "stems": [
+            9,
+            13
+          ]
+        },
+        "upright": {
+          "seed": 30,
+          "age": "upright (C. bacillaris form)",
+          "height": 1.6,
+          "stem_tilt": [
+            10,
+            35
+          ],
+          "arch": 0.25,
+          "cards": [
+            {
+              "cell": "cotoneaster",
+              "size": 0.42,
+              "count": 6,
+              "density": 0.9,
+              "from": 0.3,
+              "up": 0.4
+            }
+          ]
+        }
+      }
+    },
+    "rose": {
+      "round": 2,
+      "label": "Wild rose with hips",
+      "latin": "Rosa macrophylla / R. webbiana",
+      "archetype": "shrub",
+      "impostor": false,
+      "lod": [
+        20,
+        45
+      ],
+      "note": "Bare arching canes carrying red hips in winter (no flowers).",
+      "defaults": {
+        "bark_set": "bark-cherry",
+        "bark_tint": "#8a6a58",
+        "height": 1.7,
+        "stems": [
+          5,
+          8
+        ],
+        "stem_tilt": [
+          12,
+          38
+        ],
+        "arch": 0.6,
+        "stem_radius": 0.018,
+        "cards": [
+          {
+            "cell": "rosehip",
+            "size": 0.45,
+            "count": 4,
+            "density": 0.85,
+            "from": 0.35,
+            "up": 0.0
+          }
+        ]
+      },
+      "variants": {
+        "arching": {
+          "seed": 12
+        },
+        "thicket": {
+          "seed": 22,
+          "stems": [
+            9,
+            13
+          ],
+          "height": 1.3
+        },
+        "small": {
+          "seed": 32,
+          "height": 0.9,
+          "stems": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    "harsingar": {
+      "round": 2,
+      "label": "Harsingar / parijat (storytelling garden, poetic exception)",
+      "latin": "Nyctanthes arbor-tristis",
+      "archetype": "broadleaf",
+      "impostor": true,
+      "lod": [
+        25,
+        70
+      ],
+      "note": "Small rough-leaved tree; white night flowers with orange tubes that fall at dawn. Not native to the Kullu valley at this height: a deliberate exception for the sheltered garden.",
+      "defaults": {
+        "bark_set": "bark-fir",
+        "bark_tint": "#a09a90",
+        "bark_tile": 0.6,
+        "trunk_sides": 7,
+        "levels": 3,
+        "children": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "length_ratio": [
+          1.3,
+          0.65,
+          0.6
+        ],
+        "spread": [
+          45,
+          40,
+          35
+        ],
+        "gravity": [
+          0.4,
+          0.15,
+          0.0
+        ],
+        "radius_ratio": 0.6,
+        "kink": 0.15,
+        "snow_shadow": 0.5,
+        "cards": [
+          {
+            "cell": "harsingar",
+            "size": 0.5,
+            "count": 5,
+            "density": 1.0,
+            "from": 0.2
+          }
+        ]
+      },
+      "variants": {
+        "small": {
+          "seed": 15,
+          "age": "young",
+          "height": 3,
+          "fork_height": 0.8,
+          "trunk_radius": 0.07,
+          "levels": 2,
+          "length_ratio": [
+            1.2,
+            0.6
+          ]
+        },
+        "mature": {
+          "seed": 25,
+          "age": "mature",
+          "height": 4.5,
+          "fork_height": 1.0,
+          "trunk_radius": 0.13
+        },
+        "fallen": {
+          "seed": 35,
+          "archetype": "ground",
+          "ground": "patch",
+          "cell": "petals:R",
+          "pieces": [
+            6,
+            9
+          ],
+          "spread": 0.9,
+          "size": 0.7,
+          "age": "fallen flowers beneath (ground)"
+        }
+      }
+    },
+    "sarcococca": {
+      "round": 3,
+      "label": "Sweet box",
+      "latin": "Sarcococca saligna",
+      "archetype": "shrub",
+      "impostor": false,
+      "lod": [
+        18,
+        40
+      ],
+      "note": "Low evergreen shrub of the forest edge; small fragrant white flowers in winter.",
+      "defaults": {
+        "bark_set": "bark-cherry",
+        "bark_tint": "#5a6a48",
+        "height": 0.9,
+        "stems": [
+          7,
+          11
+        ],
+        "stem_tilt": [
+          4,
+          22
+        ],
+        "arch": 0.12,
+        "stem_radius": 0.012,
+        "cards": [
+          {
+            "cell": "sarcococca",
+            "size": 0.32,
+            "count": 7,
+            "density": 0.95,
+            "from": 0.2,
+            "up": 0.3
+          }
+        ]
+      },
+      "variants": {
+        "clump": {
+          "seed": 21
+        },
+        "tall": {
+          "seed": 31,
+          "height": 1.3
+        },
+        "low": {
+          "seed": 41,
+          "height": 0.6,
+          "stems": [
+            5,
+            8
+          ]
+        }
+      }
+    },
+    "fern": {
+      "round": 3,
+      "label": "Frosted fern",
+      "latin": "Dryopteris / Polystichum spp.",
+      "archetype": "ground",
+      "impostor": false,
+      "lod": [
+        15,
+        30
+      ],
+      "note": "Winter-worn fern crowns with frost on the fronds.",
+      "defaults": {
+        "ground": "fan",
+        "cell": "fern",
+        "blades": [
+          7,
+          11
+        ],
+        "pitch": [
+          18,
+          48
+        ],
+        "height": 0.7,
+        "width": 0.26,
+        "bend": 0.35
+      },
+      "variants": {
+        "clump": {
+          "seed": 1
+        },
+        "large": {
+          "seed": 11,
+          "height": 0.95,
+          "blades": [
+            9,
+            13
+          ]
+        },
+        "small": {
+          "seed": 21,
+          "height": 0.45,
+          "blades": [
+            5,
+            8
+          ]
+        }
+      }
+    },
+    "grass": {
+      "round": 3,
+      "label": "Dry golden mountain grass",
+      "latin": "Themeda / Chrysopogon-type tussock grass",
+      "archetype": "ground",
+      "impostor": false,
+      "lod": [
+        15,
+        30
+      ],
+      "note": "Dry golden winter tussocks poking through snow.",
+      "defaults": {
+        "ground": "fan",
+        "cell": "grass",
+        "blades": [
+          6,
+          9
+        ],
+        "pitch": [
+          55,
+          82
+        ],
+        "height": 0.5,
+        "width": 0.4,
+        "bend": 0.22,
+        "upright": true
+      },
+      "variants": {
+        "tussock": {
+          "seed": 2
+        },
+        "tall": {
+          "seed": 12,
+          "height": 0.75
+        },
+        "short": {
+          "seed": 22,
+          "height": 0.32,
+          "blades": [
+            4,
+            6
+          ]
+        }
+      }
+    },
+    "moss": {
+      "round": 3,
+      "label": "Moss on stone and ground",
+      "latin": "Bryophytes",
+      "archetype": "ground",
+      "impostor": false,
+      "lod": [
+        15,
+        35
+      ],
+      "note": "Moss cushions on stones (spring, bonfire clearing) and mats on shaded ground.",
+      "defaults": {
+        "ground": "rock",
+        "cell": "moss",
+        "bark_set": "rock-surface",
+        "bark_tint": "#9a9690",
+        "size": 0.5,
+        "pieces": [
+          3,
+          5
+        ]
+      },
+      "variants": {
+        "stone": {
+          "seed": 3
+        },
+        "boulder": {
+          "seed": 13,
+          "size": 0.9,
+          "pieces": [
+            4,
+            6
+          ]
+        },
+        "mat": {
+          "seed": 23,
+          "ground": "patch",
+          "pieces": [
+            4,
+            6
+          ],
+          "spread": 0.35,
+          "size": 0.55,
+          "lift": 0.01
+        }
+      }
+    },
+    "litter": {
+      "round": 3,
+      "label": "Fallen cones, leaves and petals",
+      "latin": "-",
+      "archetype": "ground",
+      "impostor": false,
+      "lod": [
+        12,
+        25
+      ],
+      "note": "Ground details: blue-pine cones, dry leaves, cherry petals on snow.",
+      "defaults": {
+        "bark_set": "bark-pine",
+        "bark_tint": "#ffffff"
+      },
+      "variants": {
+        "pinecones": {
+          "seed": 4,
+          "ground": "cones",
+          "pieces": [
+            4,
+            7
+          ],
+          "spread": 0.5,
+          "size": 0.22
+        },
+        "leaves": {
+          "seed": 14,
+          "ground": "patch",
+          "cell": "leaves",
+          "pieces": [
+            4,
+            7
+          ],
+          "spread": 0.45,
+          "size": 0.6
+        },
+        "petals": {
+          "seed": 24,
+          "ground": "patch",
+          "cell": "petals:L",
+          "pieces": [
+            5,
+            8
+          ],
+          "spread": 0.6,
+          "size": 0.6
+        }
+      }
+    },
+    "shrub": {
+      "round": 3,
+      "label": "Small mountain shrub (bare)",
+      "latin": "Berberis / Indigofera-type twiggy shrubs",
+      "archetype": "shrub",
+      "impostor": false,
+      "lod": [
+        18,
+        40
+      ],
+      "note": "Low twiggy shrubs that break up path edges and stone walls in winter.",
+      "defaults": {
+        "bark_set": "bark-cherry",
+        "bark_tint": "#7a6a60",
+        "height": 1.0,
+        "stems": [
+          6,
+          10
+        ],
+        "stem_tilt": [
+          10,
+          40
+        ],
+        "arch": 0.25,
+        "stem_radius": 0.012,
+        "cards": [
+          {
+            "cell": "twig",
+            "size": 0.45,
+            "count": 4,
+            "density": 0.9,
+            "up": 0.5
+          }
+        ]
+      },
+      "variants": {
+        "round": {
+          "seed": 5
+        },
+        "low": {
+          "seed": 15,
+          "height": 0.6
+        },
+        "wide": {
+          "seed": 25,
+          "stems": [
+            10,
+            14
+          ],
+          "stem_tilt": [
+            30,
+            60
+          ]
+        }
+      }
+    }
+  }
+}

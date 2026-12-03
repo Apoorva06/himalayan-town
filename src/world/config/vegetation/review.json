@@ -1,0 +1,4 @@
+{
+  "comment": "Review status per vegetation item (READY_FOR_REVIEW, approved, rejected). Nothing is placed in the town until approved. Mirrored in docs/assets/VEGETATION.md.",
+  "items": {}
+}

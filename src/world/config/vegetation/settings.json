@@ -1,0 +1,10 @@
+{
+  "comment": "Shared vegetation library settings (read by src/world/vegetation/library). snow: default amount 0..1 (separate from the plants, like the houses' snow). wind: off by default; one shared vertex-shader sway, no per-tree animation. profiles: quality presets; 'low' is the mobile stand-in until a phone is measured. impostorPx: billboard bake height in pixels.",
+  "snow": { "default": 0.55, "color": "#eef3f8" },
+  "wind": { "enabled": false, "strength": 1.0 },
+  "foliage": { "alphaTest": 0.5, "alphaToCoverage": false, "mipAlphaBoost": 0.25, "translucency": 0.55 },
+  "profiles": {
+    "high": { "lodScale": 1.0, "shadows": true, "dpr": 1.5, "impostorPx": 512, "alphaToCoverage": false },
+    "low": { "lodScale": 0.6, "shadows": false, "dpr": 1.0, "impostorPx": 256, "alphaToCoverage": false }
+  }
+}
