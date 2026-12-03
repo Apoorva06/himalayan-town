@@ -5,12 +5,12 @@
       "file": "candle-wax_color_256.jpg",
       "size": 256,
       "meanLinear": [
-        0.8494,
-        0.76915,
-        0.59507
+        0.84919,
+        0.76796,
+        0.59533
       ],
-      "lumP05": 0.7524,
-      "lumP95": 0.7953
+      "lumP05": 0.7448,
+      "lumP95": 0.7993
     },
     "carved-wood": {
       "file": "carved-wood_color_1k.jpg",
@@ -27,12 +27,12 @@
       "file": "ceramic-glaze_color_512.jpg",
       "size": 512,
       "meanLinear": [
-        0.80295,
-        0.79512,
-        0.77553
+        0.8022,
+        0.79437,
+        0.7735
       ],
-      "lumP05": 0.7459,
-      "lumP95": 0.8313
+      "lumP05": 0.7384,
+      "lumP95": 0.8394
     },
     "copper-aged": {
       "file": "copper-aged_color_512.jpg",
@@ -44,6 +44,17 @@
       ],
       "lumP05": 0.1715,
       "lumP95": 0.2437
+    },
+    "deodar-weathered": {
+      "file": "deodar-weathered_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.21174,
+        0.13633,
+        0.09083
+      ],
+      "lumP05": 0.0753,
+      "lumP95": 0.1873
     },
     "floor-boards": {
       "file": "floor-boards_color_1k.jpg",
@@ -82,23 +93,67 @@
       "file": "metal-worn_color_512.jpg",
       "size": 512,
       "meanLinear": [
-        0.84692,
-        0.84692,
-        0.84692
+        0.84954,
+        0.84954,
+        0.84954
       ],
       "lumP05": 0.7231,
-      "lumP95": 0.9047
+      "lumP95": 0.9131
     },
     "parchment": {
       "file": "parchment_color_512.jpg",
       "size": 512,
       "meanLinear": [
-        0.81258,
-        0.69147,
-        0.47708
+        0.81221,
+        0.69116,
+        0.47676
       ],
       "lumP05": 0.6754,
       "lumP95": 0.7261
+    },
+    "pattern-blanket": {
+      "file": "pattern-blanket_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.22127,
+        0.1933,
+        0.16532
+      ],
+      "lumP05": 0.0901,
+      "lumP95": 0.2588
+    },
+    "pattern-kullu": {
+      "file": "pattern-kullu_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.63342,
+        0.52376,
+        0.445
+      ],
+      "lumP05": 0.0811,
+      "lumP95": 0.759
+    },
+    "pattern-lattice": {
+      "file": "pattern-lattice_color_512.jpg",
+      "size": 512,
+      "meanLinear": [
+        0.52433,
+        0.52433,
+        0.52433
+      ],
+      "lumP05": 0.2623,
+      "lumP95": 0.6939
+    },
+    "pattern-sozni": {
+      "file": "pattern-sozni_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.75693,
+        0.68486,
+        0.55776
+      ],
+      "lumP05": 0.1186,
+      "lumP95": 0.7947
     },
     "plaster-clay": {
       "file": "plaster-clay_color_1k.jpg",
@@ -115,12 +170,12 @@
       "file": "plaster-lime_color_1k.jpg",
       "size": 1024,
       "meanLinear": [
-        0.74233,
-        0.68367,
-        0.59422
+        0.74438,
+        0.68579,
+        0.59624
       ],
-      "lumP05": 0.6434,
-      "lumP95": 0.7442
+      "lumP05": 0.6503,
+      "lumP95": 0.7517
     },
     "rock-surface": {
       "file": "rock-surface_color_1k.jpg",
@@ -132,6 +187,28 @@
       ],
       "lumP05": 0.0883,
       "lumP95": 0.1774
+    },
+    "rug-dhurrie": {
+      "file": "rug-dhurrie_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.35961,
+        0.26218,
+        0.18409
+      ],
+      "lumP05": 0.0377,
+      "lumP95": 0.4115
+    },
+    "rug-kashmiri": {
+      "file": "rug-kashmiri_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.20511,
+        0.09633,
+        0.0938
+      ],
+      "lumP05": 0.0318,
+      "lumP95": 0.6747
     },
     "slate-tiles": {
       "file": "slate-tiles_color_1k.jpg",
@@ -220,6 +297,39 @@
       ],
       "lumP05": 0.0536,
       "lumP95": 0.2252
+    },
+    "weave-pile": {
+      "file": "weave-pile_color_512.jpg",
+      "size": 512,
+      "meanLinear": [
+        0.78592,
+        0.78592,
+        0.78592
+      ],
+      "lumP05": 0.6939,
+      "lumP95": 0.855
+    },
+    "weave-plain": {
+      "file": "weave-plain_color_512.jpg",
+      "size": 512,
+      "meanLinear": [
+        0.81405,
+        0.81405,
+        0.81405
+      ],
+      "lumP05": 0.7231,
+      "lumP95": 0.8632
+    },
+    "weave-twill": {
+      "file": "weave-twill_color_512.jpg",
+      "size": 512,
+      "meanLinear": [
+        0.80965,
+        0.80965,
+        0.80965
+      ],
+      "lumP05": 0.7758,
+      "lumP95": 0.8388
     }
   }
 }

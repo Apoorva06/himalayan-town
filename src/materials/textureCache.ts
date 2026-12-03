@@ -92,10 +92,11 @@ export function libraryMap(set: string, role: MapRole): Entry {
 }
 
 /** A clone of a shared map with its own repeat (same GPU copy), made once the map has loaded (no placeholder reaches the GPU). */
-export function tiledMap(set: string, role: MapRole, repeat: number): Promise<THREE.Texture> {
+export function tiledMap(set: string, role: MapRole, repeat: number | [number, number]): Promise<THREE.Texture> {
   return libraryMap(set, role).ready.then((t) => {
     const clone = t.clone();
-    clone.repeat.set(repeat, repeat);
+    const [ru, rv] = typeof repeat === 'number' ? [repeat, repeat] : repeat;
+    clone.repeat.set(ru, rv);
     clone.needsUpdate = true;
     return clone;
   });

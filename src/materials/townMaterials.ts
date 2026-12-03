@@ -47,7 +47,7 @@ function track<T>(p: Promise<T>): Promise<T> {
   return p;
 }
 
-function assign(material: THREE.Material, slot: 'map' | 'normalMap' | 'roughnessMap' | 'aoMap' | 'metalnessMap', set: string, role: MapRole, repeat: number): void {
+function assign(material: THREE.Material, slot: 'map' | 'normalMap' | 'roughnessMap' | 'aoMap' | 'metalnessMap', set: string, role: MapRole, repeat: number | [number, number]): void {
   // the map is attached when it has loaded (the material renders untextured for that moment, never with an empty texture)
   track(tiledMap(set, role, repeat).then((texture) => {
     (material as unknown as Record<string, THREE.Texture | null>)[slot] = texture;
@@ -60,13 +60,21 @@ function patch(material: TownMaterial, def: MaterialDef): void {
   const at = def.antiTiling;
   const defines: Record<string, string> = {};
   const uniforms: Record<string, THREE.IUniform> = {};
-  if (at && def.maps.color) {
+  if (at && at.macro > 0 && def.maps.color) {
     defines.ML_ANTITILE = '';
     if (at.detail > 0) defines.ML_DETAIL = '';
     if (at.detail > 0 && ROTATING_KINDS.has(def.kind)) defines.ML_DETAIL_ROTATE = '';
     uniforms.mlMacroMap = { value: NEUTRAL_MACRO };
     track(tiledMap('macro-variation', 'orm', 1).then((t) => { uniforms.mlMacroMap.value = t; }));
-    uniforms.mlMacro = { value: new THREE.Vector3(def.tileMetres / at.macroMetres, at.macro, at.detail) };
+    uniforms.mlMacro = { value: new THREE.Vector3((def.mapMetres?.color ?? def.tileMetres) / at.macroMetres, at.macro, at.detail) };
+  }
+  if (at?.micro && def.maps.normal) {
+    defines.ML_MICRO = '';
+    uniforms.mlMicro = { value: new THREE.Vector2(4.7, at.micro) };
+  }
+  if (def.textile?.sheen) {
+    defines.ML_FUZZ = '';
+    uniforms.mlFuzz = { value: def.textile.sheen * 0.6 };
   }
   if (def.wax) {
     defines.ML_WAX = '';
@@ -85,7 +93,17 @@ uniform vec3 mlMacro;
 #endif
 #ifdef ML_WAX
 uniform vec3 mlWax;
+#endif
+#ifdef ML_MICRO
+uniform vec2 mlMicro;
+#endif
+#ifdef ML_FUZZ
+uniform float mlFuzz;
 #endif`)
+      .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', `mapN.xy *= normalScale;
+#if defined(ML_MICRO) && defined(USE_NORMALMAP_TANGENTSPACE)
+  mapN.xy += (texture2D(normalMap, vNormalMapUv * mlMicro.x + 0.31).xy * 2.0 - 1.0) * mlMicro.y;
+#endif`))
       .replace('#include <map_fragment>', `#include <map_fragment>
 #if defined(ML_ANTITILE) && defined(USE_MAP)
   vec3 mlM = texture2D(mlMacroMap, vMapUv * mlMacro.x).rgb;
@@ -110,6 +128,11 @@ uniform vec3 mlWax;
 #ifdef ML_WAX
   float mlRim = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
   totalEmissiveRadiance += mlWax * (0.35 + 0.65 * mlRim * mlRim);
+#endif
+#ifdef ML_FUZZ
+  // fibres standing off the cloth catch light at grazing angles: brighten the diffuse colour towards the silhouette
+  float mlEdge = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
+  diffuseColor.rgb *= 1.0 + mlFuzz * mlEdge * mlEdge;
 #endif`);
   };
   material.customProgramCacheKey = () => 'ml-town-v1';
@@ -121,7 +144,11 @@ export function createTownMaterial(id: string, options: TownMaterialOptions = {}
   const cached = !options.colorMap && materials.get(key);
   if (cached) return cached;
   const def = resolveMaterial(id, options.venue, options.local, options.override);
-  const repeat = 1 / def.tileMetres;
+  // repeat per map: tileMetres, a per-map scale, or (colour of a fitted object such as a rug) once over its size
+  const repeatFor = (role: MapRole): number | [number, number] => {
+    if (role === 'color' && def.fit) return [1 / def.fit.sizeMetres[0], 1 / def.fit.sizeMetres[1]];
+    return 1 / (def.mapMetres?.[role] ?? def.tileMetres);
+  };
   const colour = new THREE.Color().setRGB(...srgbToLinear(def.tint), THREE.LinearSRGBColorSpace).multiplyScalar(def.brightness);
   let material: TownMaterial;
   if (def.glass) {
@@ -136,12 +163,12 @@ export function createTownMaterial(id: string, options: TownMaterialOptions = {}
   material.vertexColors = !!options.vertexColors;
   material.normalScale.setScalar(def.normalScale);
   if (options.colorMap) material.map = options.colorMap;
-  else if (def.maps.color) assign(material, 'map', def.maps.color, 'color', repeat);
-  if (def.maps.normal) assign(material, 'normalMap', def.maps.normal, 'normal', repeat);
+  else if (def.maps.color) assign(material, 'map', def.maps.color, 'color', repeatFor('color'));
+  if (def.maps.normal) assign(material, 'normalMap', def.maps.normal, 'normal', repeatFor('normal'));
   if (def.maps.orm) {
-    assign(material, 'roughnessMap', def.maps.orm, 'orm', repeat);
-    if (def.aoIntensity > 0) assign(material, 'aoMap', def.maps.orm, 'orm', repeat);
-    if (def.metalness > 0) assign(material, 'metalnessMap', def.maps.orm, 'orm', repeat);
+    assign(material, 'roughnessMap', def.maps.orm, 'orm', repeatFor('orm'));
+    if (def.aoIntensity > 0) assign(material, 'aoMap', def.maps.orm, 'orm', repeatFor('orm'));
+    if (def.metalness > 0) assign(material, 'metalnessMap', def.maps.orm, 'orm', repeatFor('orm'));
   }
   if (!options.colorMap) patch(material, def);
   material.userData.library = { id, venue: options.venue ?? null, kind: def.kind };

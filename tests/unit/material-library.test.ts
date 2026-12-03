@@ -5,8 +5,9 @@ import {
   applyOverride, checkOverride, colourReport, COLOUR_SPACE, gpuBytes, MAX_RESOLUTION, mapFile, oklch, RESOLUTION_BUDGET, srgbToLinear,
   validateCatalogue, type Catalogue,
 } from '../../src/materials/rules';
+import { screenColour } from '../../src/materials/tone';
 import {
-  CATALOGUE, catalogueErrors, getMaterial, resolveMaterial, texturesFor, venueGpuBytes, venueMaterialIds, venueTextureFiles,
+  CATALOGUE, GLOW_BY_LIGHT, catalogueErrors, getMaterial, resolveMaterial, texturesFor, venueGpuBytes, venueMaterialIds, venueTextureFiles,
 } from '../../src/materials/catalogue';
 import type { MapRole, MaterialDef, TextileDef } from '../../src/materials/types';
 import textiles from '../../src/world/config/materials/catalogue/textiles.json';
@@ -43,6 +44,9 @@ describe('catalogue schema and validation (ML1)', () => {
     for (const id of ['deodar-aged', 'timber-structural-dark', 'wood-polished-walnut', 'wood-weathered-exterior', 'stone-wall', 'slate-roof', 'floorboards',
       'plaster-mud', 'plaster-lime', 'brass-antique', 'copper-aged', 'iron-wrought', 'parchment', 'ceramic-glazed', 'glass-clear', 'glass-frosted',
       'candle-wax', 'leather-aged']) expect(ids).toContain(id);
+    // ML1 review fix (3 Dec 2026): the deodar woods use the weathered deodar set, not the furniture veneers
+    expect(getMaterial('deodar-aged').maps.color).toBe('deodar-weathered');
+    expect(getMaterial('timber-structural-dark').maps.color).toBe('deodar-weathered');
     for (const id of ['window-glow', 'lamp-flame', 'fairy-lights', 'fire', 'candle-flame']) expect(CATALOGUE.emissive.map((e) => e.id)).toContain(id);
   });
 
@@ -78,12 +82,33 @@ describe('catalogue schema and validation (ML1)', () => {
     expect(validateCatalogue(cat).join()).toMatch(/antiTiling/);
   });
 
-  it('the textile schema (phase 2) is declared and its example has every material field', () => {
-    expect(textiles.textiles).toEqual([]);
-    const example = textiles.example as unknown as TextileDef;
-    const keys = Object.keys(getMaterial('leather-aged')).filter((k) => !['scaleNote', 'tintNote', 'envMapIntensity', 'dusk', 'twilight', 'rich'].includes(k));
-    for (const k of keys) expect(example).toHaveProperty(k);
-    expect(Object.keys(example.textile).sort()).toEqual(['fringe', 'palette', 'pattern', 'pile', 'sheen', 'threadMetres', 'weave']);
+  it('textiles (phase 2): every textile has a valid textile block, real thread scale and in-band colourways', () => {
+    const tex = CATALOGUE.materials.filter((m) => m.kind === 'textile') as TextileDef[];
+    expect(tex.map((m) => m.id).sort()).toEqual(['blanket-wool', 'cotton-soft', 'cushion-upholstery', 'kashmiri-sozni', 'kullu-shawl-border',
+      'linen-natural', 'rug-dhurrie', 'rug-kashmiri-pile', 'wool-himalayan']);
+    for (const m of tex) {
+      expect(m.textile.threadMetres).toBeLessThan(0.01);
+      expect(Object.keys(textiles.textiles[0])).toEqual(expect.arrayContaining(['id', 'maps', 'tileMetres', 'textile', 'dusk', 'twilight']));
+      for (const hex of Object.values(m.textile.palette ?? {})) expect(colourReport({ ...m, tint: hex }, CATALOGUE.stats).ok, `${m.id} ${hex}`).toBe(true);
+    }
+    // a too-bright dye in a palette is rejected
+    const cat = clone();
+    (cat.materials.find((x) => x.id === 'wool-himalayan') as TextileDef).textile.palette = { neon: '#ff00a0' };
+    expect(validateCatalogue(cat).join()).toMatch(/palette neon/);
+  });
+
+  it('textile scale rules: pattern scale, fitted rugs and missing textile blocks', () => {
+    const cat = clone();
+    const rug = cat.materials.find((x) => x.id === 'rug-kashmiri-pile')!;
+    rug.fit = { sizeMetres: [8, 1.4] };
+    const wool = cat.materials.find((x) => x.id === 'wool-himalayan')!;
+    delete (wool as Partial<TextileDef>).textile;
+    const kullu = cat.materials.find((x) => x.id === 'kullu-shawl-border')!;
+    kullu.mapMetres = { color: 2 };
+    const errors = validateCatalogue(cat).join('\n');
+    expect(errors).toMatch(/rug-kashmiri-pile: tileMetres 8 is 4.0x/);
+    expect(errors).toMatch(/wool-himalayan: textiles \(and only textiles\) need a textile block/);
+    expect(errors).toMatch(/kullu-shawl-border: tileMetres 2 is 8.0x/);
   });
 });
 
@@ -155,7 +180,7 @@ describe('venues and loading', () => {
   it('resolves a venue override without changing the library material', () => {
     const before = JSON.stringify(getMaterial('deodar-aged'));
     expect(resolveMaterial('deodar-aged', 'mountain-table', 'ceiling').tileMetres).toBe(2.4);
-    expect(resolveMaterial('deodar-aged', 'mountain-table', 'timber').tileMetres).toBe(2.6);
+    expect(resolveMaterial('deodar-aged', 'mountain-table', 'timber').tileMetres).toBe(getMaterial('deodar-aged').tileMetres);
     expect(JSON.stringify(getMaterial('deodar-aged'))).toBe(before);
     expect(applyOverride(getMaterial('floorboards'), { tint: '#eeeeee' }).tint).toBe('#eeeeee');
   });
@@ -180,10 +205,18 @@ describe('venues and loading', () => {
     expect(gpuBytes({ size: 1024, maps: ['color', 'normal', 'orm'] as MapRole[], source: '', sourceMetres: 1, licence: 'CC0-1.0', use: 'large' })).toBe(3 * Math.round(1024 * 1024 * 4 / 3));
   });
 
-  it('the house kit window glow and the library standard are the same', () => {
+  it('window glow stays warm amber on screen at dusk, twilight and night (after ACES tone mapping)', () => {
     const glow = CATALOGUE.emissive.find((e) => e.id === 'window-glow')!;
-    expect(glow.emissive).toBe(library.emissive.glow.color);
-    expect(glow.intensity).toBe(library.emissive.glow.emissiveIntensity);
+    for (const sky of ['dusk', 'twilight', 'night'] as const) {
+      const c = screenColour(glow.emissive, glow.intensity * GLOW_BY_LIGHT[sky]);
+      expect({ sky, amber: c.h >= 25 && c.h <= 42 && c.s >= 0.55 }, `hue ${c.h.toFixed(1)} sat ${c.s.toFixed(2)}`).toEqual({ sky, amber: true });
+    }
+    // the kit's value (kept on the houses until V04) renders cream: the reason for the change
+    expect(screenColour(library.emissive.glow.color, library.emissive.glow.emissiveIntensity * GLOW_BY_LIGHT.twilight).s).toBeLessThan(0.35);
+    expect(screenColour('#d88a3a', 0.55 * GLOW_BY_LIGHT.night).s).toBeGreaterThan(0.55); // the dim variant too
+    // fire reads orange, not white (the venues' #ff7a1c x 2.6 rendered pale yellow-white)
+    const fire = CATALOGUE.emissive.find((e) => e.id === 'fire')!;
+    for (const sky of ['dusk', 'twilight', 'night'] as const) expect(screenColour(fire.emissive, fire.intensity * GLOW_BY_LIGHT[sky]).s).toBeGreaterThan(0.6);
   });
 
   it('every material declares where its look comes from (no silent defaults)', () => {

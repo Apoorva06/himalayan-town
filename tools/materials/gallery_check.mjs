@@ -56,10 +56,10 @@ async function measure(view, light, mode, variant, ms = 4000) {
 }
 
 // warm-up: visit every station once in both variants so shader compiles and uploads are not measured
-for (const variant of ['rich', 'town']) for (const view of ['interior', 'wall', 'table', 'window', 'overview']) await measure(view, 'dusk', 'single', variant, 300)
+for (const variant of ['rich', 'town']) for (const view of ['interior', 'wall', 'table', 'window', 'overview', 'rugs', 'cushions']) await measure(view, 'dusk', 'single', variant, 300)
 const perf = []
 for (let round = 1; round <= 2; round++) {
-  for (const view of ['interior', 'wall', 'table', 'window', 'overview']) perf.push({ round, ...(await measure(view, 'dusk', 'single', 'town', 2000)) })
+  for (const view of ['interior', 'wall', 'table', 'window', 'overview', 'rugs', 'cushions', 'blanket']) perf.push({ round, ...(await measure(view, 'dusk', 'single', 'town', 2000)) })
   perf.push({ round, ...(await measure('interior', 'twilight', 'single', 'town', 2000)) })
   perf.push({ round, ...(await measure('table', 'dusk', 'side', 'town', 2000)) })
   for (const view of ['interior', 'wall', 'table']) perf.push({ round, ...(await measure(view, 'dusk', 'single', 'rich', 2000)) })
@@ -76,6 +76,13 @@ if (shots) {
       await g('setLight', light)
       await settle(v.id.includes(':') ? 150 : 250)
       await page.screenshot({ path: resolve(OUT, `${v.id.replace(':', '_')}__${light}.png`) })
+      count++
+    }
+    if (['window', 'overview', 'e:window-glow', 'e:window-glow-dim'].includes(v.id)) { // the window glow also at night
+      await g('setMode', 'single')
+      await g('setLight', 'night')
+      await settle(250)
+      await page.screenshot({ path: resolve(OUT, `${v.id.replace(':', '_')}__night.png`) })
       count++
     }
     if (!v.id.includes(':')) {

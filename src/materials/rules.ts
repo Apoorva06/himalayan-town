@@ -32,7 +32,8 @@ export const CHROMA_BANDS: Record<Kind, Band> = {
   metal: { c: [0.04, 0.12], s: 0.17, y: [0.15, 0.95] },
   'metal-dark': { c: [0, 0.03], s: 0.08, y: [0.01, 0.2] },
   glass: { c: [0, 0.03], s: 0.04, y: [0.3, 1] },
-  textile: { c: [0, 0.16], s: 0.3, y: [0.01, 0.85] },
+  // dyed textiles are legitimately colourful (Kullu, Kashmiri): a wider cap, still under the poster-colour range (C > 0.2)
+  textile: { c: [0, 0.17], s: 0.4, y: [0.01, 0.85] },
 };
 
 /** How far a venue may move a library material (ratios to the library value; tint is checked through the band). */
@@ -141,15 +142,31 @@ export function validateCatalogue(cat: Catalogue): string[] {
     if (!(m.tileMetres > 0)) errors.push(`${where}: tileMetres must be positive`);
     const scaleSet = cat.sets[m.maps.color ?? m.maps.normal ?? ''];
     if (scaleSet) {
-      const factor = Math.max(m.tileMetres / scaleSet.sourceMetres, scaleSet.sourceMetres / m.tileMetres);
-      if (factor > SCALE_NOTE_FACTOR + 1e-9 && !m.scaleNote) errors.push(`${where}: tileMetres ${m.tileMetres} is ${factor.toFixed(1)}x the scan's ${scaleSet.sourceMetres} m; add a scaleNote`);
+      const metres = m.maps.color ? (m.mapMetres?.color ?? m.fit?.sizeMetres[0] ?? m.tileMetres) : m.tileMetres;
+      const factor = Math.max(metres / scaleSet.sourceMetres, scaleSet.sourceMetres / metres);
+      if (factor > SCALE_NOTE_FACTOR + 1e-9 && !m.scaleNote) errors.push(`${where}: tileMetres ${metres} is ${factor.toFixed(1)}x the scan's ${scaleSet.sourceMetres} m; add a scaleNote`);
     }
     if (m.roughness < 0 || m.roughness > 1.5) errors.push(`${where}: roughness factor outside 0..1.5`);
     if (m.metalness < 0 || m.metalness > 1) errors.push(`${where}: metalness outside 0..1`);
     if (m.kind.startsWith('metal') !== m.metalness > 0.5) errors.push(`${where}: only metals may be metallic, and metals must be`);
     if (m.kind === 'glass' && !m.glass) errors.push(`${where}: glass needs glass parameters`);
-    if (m.antiTiling && (m.antiTiling.macro < 0 || m.antiTiling.macro > 0.3 || m.antiTiling.detail < 0 || m.antiTiling.detail > 1 || !(m.antiTiling.macroMetres > m.tileMetres)))
-      errors.push(`${where}: antiTiling needs macro 0..0.3, detail 0..1 and macroMetres larger than tileMetres`);
+    if ((m.kind === 'textile') !== !!m.textile) errors.push(`${where}: textiles (and only textiles) need a textile block`);
+    if (m.textile) {
+      const t = m.textile;
+      if (!['plain', 'twill', 'pile', 'felt', 'knit'].includes(t.weave)) errors.push(`${where}: unknown weave ${t.weave}`);
+      if (!(t.threadMetres > 0 && t.threadMetres < 0.01)) errors.push(`${where}: threadMetres must be a real thread size (0-10 mm)`);
+      if (t.sheen < 0 || t.sheen > 1 || t.pile < 0 || t.pile > 1) errors.push(`${where}: sheen and pile are 0..1`);
+      for (const [name, hex] of Object.entries(t.palette ?? {})) {
+        if (!HEX.test(hex)) errors.push(`${where}: palette ${name} must be #rrggbb`);
+        else if (m.maps.color && cat.stats[m.maps.color] && !colourReport({ ...m, tint: hex }, cat.stats).ok) errors.push(`${where}: palette ${name} ${hex} is out of the textile band`);
+      }
+    }
+    for (const [role, metres] of Object.entries(m.mapMetres ?? {})) if (!(metres > 0) || !(role in m.maps)) errors.push(`${where}: mapMetres.${role} must be positive and name a map it has`);
+    if (m.fit && !(m.fit.sizeMetres[0] > 0 && m.fit.sizeMetres[1] > 0)) errors.push(`${where}: fit.sizeMetres must be positive`);
+    if (m.antiTiling && (m.antiTiling.macro < 0 || m.antiTiling.macro > 0.3 || m.antiTiling.detail < 0 || m.antiTiling.detail > 1 || !(m.antiTiling.macroMetres > m.tileMetres)
+      || (m.antiTiling.micro ?? 0) < 0 || (m.antiTiling.micro ?? 0) > 1))
+      errors.push(`${where}: antiTiling needs macro 0..0.3, detail 0..1, micro 0..1 and macroMetres larger than tileMetres`);
+    if (m.antiTiling?.micro && !m.maps.normal) errors.push(`${where}: micro detail needs a normal map`);
     if (m.antiTiling && !m.maps.color) errors.push(`${where}: antiTiling needs a colour map`);
     if (m.maps.color && !cat.stats[m.maps.color]) errors.push(`${where}: no measurement for ${m.maps.color} (run tools/materials/measure.py)`);
     else {

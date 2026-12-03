@@ -201,7 +201,7 @@ Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, loo
 | V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass | — | PENDING |
 | V03b.11 | Placement proposal on the C-final layout (doc only): which type goes where and why | User approves the placement | LOC-03 | PENDING |
 
-### ML1 · Shared material library, phase 1 — READY_FOR_REVIEW
+### ML1 · Shared material library, phase 1 — REVIEWED and committed (3 Dec 2026, `1c508c7`); review fixes READY_FOR_REVIEW
 Deps: V03 (textures, playground material system, compression), V03b's library additions (hay, produce) · Tools: Poly Haven (CC0) via `tools/textures/`, Blender's Python (numpy) for own-work procedural maps, KTX-Software `toktx`, Playwright (existing) · Approved by the user 2 Dec 2026 (visual direction: dreamy, cinematic, intimate, culturally authentic, semi-realistic). Worktree `material-library`. Phase 2 = textiles (schema declared here). Known issues: the gallery's FPS is a headless reading, not a full-screen benchmark; venues are not migrated yet (MIGRATION.md is the plan; each venue's owner migrates)
 
 | # | Subtask | Done when | Tests | Status |
@@ -215,6 +215,19 @@ Deps: V03 (textures, playground material system, compression), V03b's library ad
 | ML1.7 | Lightweight town builders (`src/materials/`): MeshStandard / MeshPhysical (glass only) + optional cheap anti-tiling and wax chunks; rich playground variant for comparison | FPS of town vs rich measured | PERF-02 | READY_FOR_REVIEW |
 | ML1.8 | Material gallery (`/?playground=1&gallery=1`, dev only): wall corner, floorboards, table with brass lamp and ceramics, window with clear and frosted glass, candle, leather chair, parchment on a desk, slate roof edge, hearth, fairy lights, swatch row; day / dusk / twilight + lanterns; side by side | Headless check: no errors, screenshots of every material under 3 lights | REG-02 | READY_FOR_REVIEW |
 | ML1.9 | Docs: `docs/materials/CATALOGUE.md` (generated), `docs/materials/MIGRATION.md` | Written | — | READY_FOR_REVIEW |
+| ML1.10 | **Review fixes (3 Dec 2026):** window glow warm amber after tone mapping at dusk, twilight and night (`#ff7f1e` x 1.1; the kit's `#ffb648` x 2.2 rendered cream); café glass neutral with the glow behind; houses keep deodar at 5.4 m; lime plaster's worn patches softened and broken up (larger macro variation, rotated detail blend); stone at near-real scale (dry-stone 2.0 m, scan 2.5 m) and crisper (micro-normal layer), plain rock as individual stones; deodar and dark structural timber on a new own-work weathered-deodar texture (raised grain, checks, knots, adze marks, silvering) instead of furniture veneers; `fft_noise` anisotropy fixed (it stretched features across the intended axis: candle drips and glaze runs ran sideways) and all procedural sets regenerated | Unit test with the renderer's ACES curve (hue 25–42°, saturation ≥ 0.55); gallery screenshots incl. night | unit, VIS-05 | READY_FOR_REVIEW |
+
+### ML2 · Shared material library, phase 2: textiles — READY_FOR_REVIEW
+Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, toktx, Playwright (existing) · Requested 3 Dec 2026. Venue migration is planned for V04. Known issues: fringes are left to the venues; one rug size (2.0 x 1.4 m, larger rugs repeat the design); FPS readings headless and noisy
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| ML2.1 | Weave relief sets (own work, 512): plain (linen, cotton), 2/2 twill (wool), knotted pile (carpets) at real thread scale | Seamless (unit test); in the gallery | unit | READY_FOR_REVIEW |
+| ML2.2 | Own-design patterns: Kullu-style border band, Kashmiri sozni/aari-style field (paisleys, chinar leaves, vines, raised stitches), Himalayan dhurrie and Kashmiri pile rug (whole rugs), cushion lattice, Gaddi-style blanket check | Reviewed renders; no motif copied | VIS-05 | READY_FOR_REVIEW |
+| ML2.3 | 9 textile materials (linen, cotton, Himalayan wool, Kullu border, sozni, dhurrie, Kashmiri pile, cushion upholstery, woollen blanket) with colourways; per-map scale (`mapMetres`), whole-rug fit, cheap fibre-fuzz rim | Catalogue valid; palettes in the textile band | unit | READY_FOR_REVIEW |
+| ML2.4 | Venue mappings replace the duplicated canvas weave/rug/embroidery/shawl drawings and the Kashmiri carpet; load lists updated | MIGRATION.md tables; download and GPU per venue | — | READY_FOR_REVIEW |
+| ML2.5 | Gallery stations: cushions on a bench, rugs on floorboards, blanket over a chair, shawl on a rail, embroidered panel (+ linen, cotton) under the three lights | Headless check: no errors, screenshots | REG-02 | READY_FOR_REVIEW |
+| ML2.6 | Docs: CATALOGUE (textiles section) and MIGRATION updated | Written | — | READY_FOR_REVIEW |
 
 ### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
 Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.

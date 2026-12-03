@@ -14,6 +14,10 @@ PROJECT = Path(__file__).resolve().parents[2]
 CATALOGUE = PROJECT / 'src' / 'world' / 'config' / 'materials' / 'catalogue' / 'textures.json'
 MANIFEST = PROJECT / 'public' / 'assets' / 'assets.manifest.json'
 ADDED_ON = '2026-12-02'
+# sets added after the first ML1 batch (review fix and phase 2 textiles)
+ADDED_LATER = {'deodar-weathered': '2026-12-03', 'weave-plain': '2026-12-03', 'weave-twill': '2026-12-03', 'weave-pile': '2026-12-03',
+               'pattern-kullu': '2026-12-03', 'pattern-sozni': '2026-12-03', 'rug-dhurrie': '2026-12-03', 'rug-kashmiri': '2026-12-03',
+               'pattern-lattice': '2026-12-03', 'pattern-blanket': '2026-12-03'}
 HOW = {
     'plaster-lime': 'Lime-wash colour map computed from the CC0 Poly Haven clay_plaster colour map (its detail kept as luminance under a '
                     'pale lime coat, worn through in small patches) by tools/materials/procedural.py',
@@ -33,12 +37,13 @@ def entries(sets):
                 file = f'textures/{set_id}/{set_id}_{role}_{tag(s["size"])}.{ext}'
                 if not (PROJECT / 'public' / 'assets' / file).exists():
                     continue
-                how = HOW.get(set_id, f'Procedural {role} map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds)')
+                tool = 'textiles.py' if set_id in ADDED_LATER and set_id != 'deodar-weathered' else 'procedural.py'
+                how = HOW.get(set_id, f'Procedural {role} map generated with numpy by tools/materials/{tool} (own design, fixed seeds)')
                 if ext == 'ktx2':
                     how += '; encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py'
                 yield {
                     'id': f'tex-{set_id}-{role}-{tag(s["size"])}' + ('-ktx2' if ext == 'ktx2' else ''), 'file': file, 'kind': 'texture',
-                    'source': 'own-work', 'author': 'Himalayan Town project (own work)', 'license': 'own-work', 'addedOn': ADDED_ON,
+                    'source': 'own-work', 'author': 'Himalayan Town project (own work)', 'license': 'own-work', 'addedOn': ADDED_LATER.get(set_id, ADDED_ON),
                     'modifications': how + '.', 'budget': 'texture',
                 }
 

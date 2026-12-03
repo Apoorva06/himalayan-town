@@ -1,9 +1,9 @@
 {
-  "comment": "ML1 shared emissive standards: one definition each, so venues stop redefining window glow, flames, fairy lights and fire. color = the surface's base colour, emissive x intensity = its glow. light = a suggested companion point light (three.js physical units: intensity in candela, distance in metres, decay 2). byLight multiplies the glow for each sky (the same factors as the playground). window-glow keeps the kit's WINDOW_GLOW values (library.json emissive.glow) so the houses are unchanged.",
+  "comment": "ML1 shared emissive standards: one definition each, so venues stop redefining window glow, flames, fairy lights and fire. color = the surface's base colour, emissive x intensity = its glow. light = a suggested companion point light (three.js physical units: intensity in candela, distance in metres, decay 2). byLight multiplies the glow for each sky (the same factors as the playground). window-glow is warm amber after tone mapping in every sky (unit test with the renderer's ACES curve); the house kit keeps its own WINDOW_GLOW until V04.",
   "byLight": { "day": 0.5, "dusk": 1.0, "twilight": 1.4, "night": 1.8 },
   "emissive": [
-    { "id": "window-glow", "label": "Window glow (warm amber)", "gltfName": "WINDOW_GLOW", "color": "#ffd9a0", "emissive": "#ffb648", "intensity": 2.2, "roughness": 0.6,
-      "use": "Lit windows seen from outside (house kit WINDOW_GLOW, venue windows)." },
+    { "id": "window-glow", "label": "Window glow (warm amber)", "gltfName": "WINDOW_GLOW", "color": "#5a3414", "emissive": "#ff7f1e", "intensity": 1.1, "roughness": 0.6,
+      "use": "Lit windows seen from outside (venue windows; the house kit adopts it in V04). Tuned 3 Dec 2026 so the tone-mapped colour stays warm amber at dusk, twilight and night (the kit value #ffb648 x 2.2 rendered cream)." },
     { "id": "window-glow-dim", "label": "Window glow, dim", "gltfName": "WINDOW_GLOW_DIM", "color": "#b8742f", "emissive": "#d88a3a", "intensity": 0.55, "roughness": 0.7,
       "use": "Back rooms, upper floors, curtained windows: a quieter amber for variety." },
     { "id": "lamp-flame", "label": "Lamp / lantern flame", "color": "#ffe2a8", "emissive": "#ffb347", "intensity": 2.4,
@@ -14,7 +14,7 @@
       "use": "Candles and diyas." },
     { "id": "fairy-lights", "label": "Fairy lights", "color": "#fff2d0", "emissive": "#ffcf7a", "intensity": 3.2,
       "use": "Bulb strings on eaves, balconies, trees (no per-bulb lights: one or two shared point lights per string at most)." },
-    { "id": "fire", "label": "Fire", "color": "#ffffff", "emissive": "#ff7a1c", "intensity": 2.4, "opacity": 0.85,
+    { "id": "fire", "label": "Fire", "color": "#401808", "emissive": "#ff6010", "intensity": 1.2, "opacity": 0.85,
       "light": { "color": "#ff8a3a", "intensity": 6, "distance": 8 },
       "use": "Hearths, bukhari stoves, bonfire flames (flame cards or cones; animate scale or UV, not the material)." }
   ]

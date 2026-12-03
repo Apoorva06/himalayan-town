@@ -9,7 +9,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -20,7 +20,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -31,7 +31,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -42,7 +42,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -53,7 +53,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -64,7 +64,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -141,7 +141,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -152,7 +152,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -163,7 +163,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -174,7 +174,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -185,7 +185,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -196,7 +196,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -207,7 +207,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -218,7 +218,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -229,7 +229,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -240,7 +240,73 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-deodar-weathered-color-1k",
+      "file": "textures/deodar-weathered/deodar-weathered_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-deodar-weathered-color-1k-ktx2",
+      "file": "textures/deodar-weathered/deodar-weathered_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-deodar-weathered-normal-1k",
+      "file": "textures/deodar-weathered/deodar-weathered_normal_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-deodar-weathered-normal-1k-ktx2",
+      "file": "textures/deodar-weathered/deodar-weathered_normal_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-deodar-weathered-orm-1k",
+      "file": "textures/deodar-weathered/deodar-weathered_orm_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-deodar-weathered-orm-1k-ktx2",
+      "file": "textures/deodar-weathered/deodar-weathered_orm_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -317,7 +383,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -328,7 +394,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -339,7 +405,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -350,7 +416,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -493,7 +559,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -504,7 +570,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -515,7 +581,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -526,7 +592,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -537,7 +603,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -548,7 +614,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -559,7 +625,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -570,7 +636,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -581,7 +647,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -592,7 +658,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -603,7 +669,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -614,7 +680,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -625,7 +691,7 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).",
       "budget": "texture"
     },
     {
@@ -636,7 +702,139 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-02",
-      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-blanket-color-1k",
+      "file": "textures/pattern-blanket/pattern-blanket_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-blanket-color-1k-ktx2",
+      "file": "textures/pattern-blanket/pattern-blanket_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-kullu-color-1k",
+      "file": "textures/pattern-kullu/pattern-kullu_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-kullu-color-1k-ktx2",
+      "file": "textures/pattern-kullu/pattern-kullu_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-lattice-color-512",
+      "file": "textures/pattern-lattice/pattern-lattice_color_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-lattice-color-512-ktx2",
+      "file": "textures/pattern-lattice/pattern-lattice_color_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-color-1k",
+      "file": "textures/pattern-sozni/pattern-sozni_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-color-1k-ktx2",
+      "file": "textures/pattern-sozni/pattern-sozni_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-normal-1k",
+      "file": "textures/pattern-sozni/pattern-sozni_normal_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-normal-1k-ktx2",
+      "file": "textures/pattern-sozni/pattern-sozni_normal_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-orm-1k",
+      "file": "textures/pattern-sozni/pattern-sozni_orm_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-orm-1k-ktx2",
+      "file": "textures/pattern-sozni/pattern-sozni_orm_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -791,6 +989,50 @@
       "license": "CC0-1.0",
       "addedOn": "2026-12-01",
       "modifications": "Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_rock-surface.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-dhurrie-color-1k",
+      "file": "textures/rug-dhurrie/rug-dhurrie_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-dhurrie-color-1k-ktx2",
+      "file": "textures/rug-dhurrie/rug-dhurrie_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-kashmiri-color-1k",
+      "file": "textures/rug-kashmiri/rug-kashmiri_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-kashmiri-color-1k-ktx2",
+      "file": "textures/rug-kashmiri/rug-kashmiri_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
     {
@@ -1319,6 +1561,204 @@
       "license": "CC0-1.0",
       "addedOn": "2026-12-01",
       "modifications": "Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_timber-weathered.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-pile-color-512",
+      "file": "textures/weave-pile/weave-pile_color_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-pile-color-512-ktx2",
+      "file": "textures/weave-pile/weave-pile_color_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-pile-normal-512",
+      "file": "textures/weave-pile/weave-pile_normal_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-pile-normal-512-ktx2",
+      "file": "textures/weave-pile/weave-pile_normal_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-pile-orm-512",
+      "file": "textures/weave-pile/weave-pile_orm_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-pile-orm-512-ktx2",
+      "file": "textures/weave-pile/weave-pile_orm_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-plain-color-512",
+      "file": "textures/weave-plain/weave-plain_color_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-plain-color-512-ktx2",
+      "file": "textures/weave-plain/weave-plain_color_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-plain-normal-512",
+      "file": "textures/weave-plain/weave-plain_normal_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-plain-normal-512-ktx2",
+      "file": "textures/weave-plain/weave-plain_normal_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-plain-orm-512",
+      "file": "textures/weave-plain/weave-plain_orm_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-plain-orm-512-ktx2",
+      "file": "textures/weave-plain/weave-plain_orm_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-twill-color-512",
+      "file": "textures/weave-twill/weave-twill_color_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-twill-color-512-ktx2",
+      "file": "textures/weave-twill/weave-twill_color_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-twill-normal-512",
+      "file": "textures/weave-twill/weave-twill_normal_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-twill-normal-512-ktx2",
+      "file": "textures/weave-twill/weave-twill_normal_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-twill-orm-512",
+      "file": "textures/weave-twill/weave-twill_orm_512.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-weave-twill-orm-512-ktx2",
+      "file": "textures/weave-twill/weave-twill_orm_512.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-03",
+      "modifications": "Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     }
   ]

@@ -28,8 +28,10 @@ def fft_noise(n, beta, seed, aniso=(1.0, 1.0), low=1.0):
     """Tileable fractal noise, 0..1. beta: spectral slope (higher = smoother). aniso stretches features (x, y)."""
     rng = np.random.default_rng(seed)
     white = rng.standard_normal((n, n))
-    fy = np.fft.fftfreq(n)[:, None] * n / aniso[1]
-    fx = np.fft.fftfreq(n)[None, :] * n / aniso[0]
+    # multiplying a direction's frequencies attenuates change along it, so features stretch along that axis
+    # (fixed 3 Dec 2026: this divided, which stretched features across the intended axis)
+    fy = np.fft.fftfreq(n)[:, None] * n * aniso[1]
+    fx = np.fft.fftfreq(n)[None, :] * n * aniso[0]
     f = np.sqrt(fx * fx + fy * fy)
     f[0, 0] = 1.0
     amp = 1.0 / np.maximum(f, low) ** beta
@@ -89,6 +91,40 @@ def smooth(e0, e1, x):
 
 # ---------------------------------------------------------------- the sets
 
+def deodar(n=1024):
+    """Weathered deodar beam face (ML1 fix, 3 Dec 2026): continuous grain along v with no plank joints, raised latewood
+    (weathering erodes the soft earlywood), long fibres, drying checks, a few knots, faint adze scallops across the grain and
+    patches of silver-grey weathering. Neutral warm brown; the material's tint sets the final colour."""
+    x = np.linspace(0, 1, n, endpoint=False)[None, :]  # across the grain
+    y = np.linspace(0, 1, n, endpoint=False)[:, None]  # along the grain
+    warp = fft_noise(n, 2.2, 81, aniso=(1.0, 6.0))
+    warp2 = fft_noise(n, 1.6, 82, aniso=(1.0, 3.0))
+    f1, _ = worley(n, 4, 86)
+    knot_core = (1 - smooth(0.0, 0.1, f1)) * (fft_noise(n, 1.0, 87) > 0.58)
+    knot_field = np.exp(-f1 * 7.0) * (fft_noise(n, 1.0, 87) > 0.58)
+    phase = x * 36 + 8.0 * warp + 2.5 * warp2 + 1.5 * knot_field  # irregular ring widths
+    ring = phase - np.floor(phase)
+    latewood = smooth(0.55, 0.85, ring) * (1 - smooth(0.93, 1.0, ring))
+    fibres = fft_noise(n, 0.7, 83, aniso=(1.0, 25.0))
+    streaks = fft_noise(n, 1.2, 90, aniso=(1.0, 14.0))  # broad tone changes running along the beam
+    ridge = 1 - np.abs(2 * fft_noise(n, 1.7, 84, aniso=(1.0, 30.0)) - 1)
+    crack = smooth(0.955, 0.99, ridge) * smooth(0.45, 0.6, fft_noise(n, 2.0, 85, aniso=(1.0, 5.0)))
+    scallop = y * 14 + 2.5 * warp2
+    adze = (scallop - np.floor(scallop) - 0.5) ** 2 * smooth(0.55, 0.7, fft_noise(n, 2.4, 89))
+    silver = smooth(0.5, 0.8, fft_noise(n, 2.0, 88, aniso=(1.0, 5.0)) * 0.8 + fibres * 0.2)
+    height = 0.6 * latewood + 0.3 * fibres + 0.25 * streaks - 1.6 * crack - 0.5 * adze + 0.4 * knot_core
+    col = mix(srgb('#8a6a50'), srgb('#4a3224'), np.clip(latewood * 0.75 + (fibres - 0.5) * 0.5, 0, 1))
+    col *= (0.72 + 0.5 * streaks)[..., None]
+    col = mix(col, srgb('#8a867f') * (0.75 + 0.4 * fibres)[..., None], silver * 0.55)
+    col *= (1 - 0.85 * crack)[..., None] * (1 - 0.55 * knot_core)[..., None] * (1 - 0.18 * (1 - latewood) * adze * 4)[..., None]
+    return {
+        'color': encode_srgb(col),
+        'normal': normal_from_height(height, 5.0),
+        'orm': np.stack([np.clip(1 - 0.7 * crack - 0.15 * (1 - latewood) * 0.5 - 0.3 * knot_core, 0, 1),
+                         np.clip(0.78 + 0.18 * silver + 0.08 * fibres - 0.1 * knot_core, 0, 1), np.zeros_like(x + y)], axis=2),
+    }
+
+
 def plaster_lime(n=1024):
     """Lime-wash over mud plaster: the clay plaster's own detail under a pale lime coat, worn through in patches."""
     clay = load(os.path.join(TEXTURES, 'plaster-clay', 'plaster-clay_color_1k.jpg'))
@@ -100,9 +136,11 @@ def plaster_lime(n=1024):
     coats = fft_noise(n, 1.6, 11, aniso=(4.0, 1.0))
     lime *= (0.94 + 0.08 * coats)[..., None]
     # several small worn patches per tile (one large patch would repeat visibly), concentrated where a second field is high
-    worn = smooth(0.66, 0.74, fft_noise(n, 1.5, 12, low=4.0) * 0.8 + fft_noise(n, 1.0, 13) * 0.2) * smooth(0.45, 0.7, fft_noise(n, 2.4, 15))
+    # ML1 fix (3 Dec 2026): fewer, smaller, softer-edged patches at lower strength, so their repeat is not noticed on wide walls;
+    # the large-scale variation comes from the material's macro map instead
+    worn = smooth(0.70, 0.80, fft_noise(n, 1.3, 12, low=6.0) * 0.75 + fft_noise(n, 1.0, 13) * 0.25) * smooth(0.55, 0.8, fft_noise(n, 2.4, 15))
     grime = fft_noise(n, 2.6, 14)
-    col = mix(lime, clay_lin * 1.05, worn * 0.9)
+    col = mix(lime, mix(lime, clay_lin * 1.05, 0.7), worn * 0.75)  # the mud shows through softly, never as bare clay
     col *= (0.92 + 0.10 * grime)[..., None]
     return {'color': encode_srgb(col)}
 
@@ -232,6 +270,7 @@ def save(rgb, path, quality):
 
 SETS = {
     'plaster-lime': lambda: {'plaster-lime': plaster_lime()},
+    'deodar-weathered': lambda: {'deodar-weathered': deodar()},
     'metal-worn': metal,  # also writes copper-aged
     'ceramic-glaze': lambda: {'ceramic-glaze': ceramic()},
     'parchment': lambda: {'parchment': parchment()},

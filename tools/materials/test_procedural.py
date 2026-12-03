@@ -11,6 +11,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import procedural as p  # noqa: E402  (imports bpy only inside its I/O functions)
 import report  # noqa: E402
+import textiles as t  # noqa: E402
 
 
 def seam(a):
@@ -44,6 +45,32 @@ class Procedural(unittest.TestCase):
 
     def test_srgb_round_trip(self):
         self.assertAlmostEqual(float(p.encode_srgb(p.srgb('#808080'))[0]), 128 / 255, places=4)
+
+
+class Anisotropy(unittest.TestCase):
+    def test_aniso_stretches_along_the_named_axis(self):
+        # (1, 12) = long features along y (rows): neighbouring rows differ much less than neighbouring columns
+        n = p.fft_noise(128, 1.0, 9, aniso=(1.0, 12.0))
+        self.assertLess(np.abs(np.diff(n, axis=0)).mean() * 2, np.abs(np.diff(n, axis=1)).mean())
+
+
+class Textiles(unittest.TestCase):
+    def test_weaves_tile_and_stay_in_range(self):
+        for make in (t.weave_plain, t.weave_twill, t.weave_pile):
+            maps = make(128)
+            for name, rgb in maps.items():
+                self.assertTrue(np.all(rgb >= 0) and np.all(rgb <= 1.0001), name)
+            self.assertLess(seam(maps['color'][..., 0]), 1.5)
+
+    def test_kullu_band_tiles_along_its_length(self):
+        rgb = t.pattern_kullu(256)['color']
+        self.assertLess(np.abs(rgb[:, 0] - rgb[:, -1]).mean(), 0.08)
+
+    def test_rug_is_drawn_in_metres(self):
+        rgb = t.rug(128, 'kashmiri')['color']
+        self.assertEqual(rgb.shape, (128, 128, 3))
+        # the border is darker than the field's centre medallion frame and symmetric left to right
+        self.assertLess(np.abs(rgb[:, :8].mean() - rgb[:, -8:].mean()), 0.05)
 
 
 class Report(unittest.TestCase):

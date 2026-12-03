@@ -1,4 +1,4 @@
-# Moving the venues onto the shared material library (ML1)
+# Moving the venues onto the shared material library (ML1 + ML2 textiles)
 
 The library (`src/materials/`, data in `src/world/config/materials/catalogue/`) sets the **quality baseline**: real-world texture
 scale, correct colour spaces, a chroma band that stops the orange-brown drift, anti-tiling, shared texture instances and one
@@ -50,11 +50,13 @@ setGlowForLight('twilight');                                                    
 | walnut | carved-wood, `#b08868` x0.8 | `wood-polished-walnut` | none (old tint C 0.08 was outside the band) |
 | rock | rock-surface, `#9a968f` | `stone-rock` | brightness 1.2 |
 | dark (iron) | flat `#1b1613`, metal 0.3 | `iron-wrought` | none |
-| window_pane | flat `#ffe2b0`, opacity 0.2, self-lit | `glass-clear` | none: the warm read comes from `window-glow` behind the glass (see open question 2) |
-| glow / glowDim | `WINDOW_GLOW` / `WINDOW_GLOW_DIM` | `window-glow` / `window-glow-dim` | per-venue `extras.windowGlow` -> `createEmissiveMaterial(id, { scale })` |
+| window_pane | flat `#ffe2b0`, opacity 0.2, self-lit | `glass-clear` | none: neutral glass, the warm read comes from `window-glow` behind it (user decision 3 Dec 2026; no warm-glass exception) |
+| glow / glowDim | `WINDOW_GLOW` / `WINDOW_GLOW_DIM` | `window-glow` / `window-glow-dim` | per-venue `extras.windowGlow` -> `createEmissiveMaterial(id, { scale })`. The library glow is now warm amber after tone mapping (`#ff7f1e` x 1.1; the old `#ffb648` x 2.2 rendered cream), so drop any local boost first and compare |
 | lamp | `#ffb347` x`lampGlow` | `lamp-flame` | `{ scale: extras.lampGlow / 2.4 }` |
 | fire | `#ff7a1c` x2.6 | `fire` | none |
-| stays venue-owned | timber/carved/stone/slate exterior slots (kit look), snow, bank, painted, fabric (phase 2), leaf/foliage/fir, water, signs, world map | | |
+| fabric (cushions, seat pads) | flat colour x vertex colour | `cushion-upholstery` | palette colourway as tint (madder, indigo, moss, saffron, plum) |
+| fabric (curtains, napkins) | flat colour | `linen-natural` | palette `natural` / `bleached` / `oat` |
+| stays venue-owned | timber/carved/stone/slate exterior slots (kit look), snow, bank, painted, leaf/foliage/fir, water, signs, world map | | |
 
 ```ts
 // before
@@ -80,7 +82,12 @@ floor: createTownMaterial('floorboards', { venue: 'international-cafe', vertexCo
 | paper | `parchment` | lettering via `colorMap` |
 | window_pane | `glass-clear` | none |
 | glow, fairy_lights, fire | `window-glow`, `fairy-lights`, `fire` | glow used 1.6, the standard is 2.2: `{ scale: 0.73 }` keeps today's look |
-| stays venue-owned | embroidered, fabric, sheepskin (phase 2), fir/pine, snow, icicles, painted, firebox, all canvas art (weave, rugs, signs, chess, ludo, cards, map) | |
+| fabric (`weaveTexture()`: cushions, upholstery) | `cushion-upholstery` | colourway tint per piece (keep the venue's vertex colours for tone variation) |
+| blankets over the armchairs | `blanket-wool` | none |
+| embroidered (`embroideryTexture()`) | `kashmiri-sozni` | none |
+| rugs (`rugTexture(style)`, all styles) | `rug-dhurrie` | rug UVs in metres from a corner; the library rug is 2.0 x 1.4 m |
+| table runners | `linen-natural` | none |
+| stays venue-owned | sheepskin (alpha-cut fleece), fir/pine, snow, icicles, painted, firebox, canvas art (signs, chess, ludo, cards, map) | |
 
 The Mountain Table already uses standard materials for speed (surfaces.ts, 2 Dec 2026); the library keeps that approach, so the
 migration does not change its frame rate. `surfaceColour()` and the per-material `UV` table are replaced by the library's
@@ -95,6 +102,10 @@ the material **under** the art:
 const plank = createTownMaterial('wood-weathered-exterior', { colorMap: servicePlankTexture(i) }); // wood relief + roughness
 const letter = createTownMaterial('parchment', { colorMap: letterTexture(i) });                   // paper fibre + roughness
 const postbox = createTownMaterial('iron-wrought');
+// the shawl (`shawlTexture()`): a wool ground and Kullu-style border bands on the two end strips
+const shawl = createTownMaterial('wool-himalayan', { venue: 'chitthi-ghar', local: 'shawl (ground)', side: THREE.DoubleSide });
+const shawlBand = createTownMaterial('kullu-shawl-border', { side: THREE.DoubleSide });   // strip UV v = 0..0.25 m
+const deskCloth = createTownMaterial('linen-natural');
 ```
 
 When `colorMap` is given the material is not cached and gets no anti-tiling (the art is not a tiling texture).
@@ -114,16 +125,19 @@ The Blender concept uses 30 flat/noise materials. When it becomes a game venue:
 | stone0..3 | `stone-rock` | vertex colours for the four tones |
 | glass | `glass-clear` | none |
 | window_glow, window_dim*, lamp_glow, bulb | `window-glow`, `window-glow-dim`, `lamp-flame`, `fairy-lights` | |
-| stays venue-owned | crimson, ivory, winter_blue, carpet, fringe (phase 2 textiles); pinjrakari and khatamband (pattern art over `wood-polished-walnut`); chinar, leaves, deodar, peak; kahwa, ink | |
+| carpet (procedural image) | `rug-kashmiri-pile` | none (2.0 x 1.4 m rug; a larger carpet repeats its design: phase 3 could add sizes) |
+| crimson / ivory / winter_blue (cushions) | `wool-himalayan` | tint = the palette colourway (`crimson`, `ivory`, `winter-blue`) |
+| embroidered panels, shawls on display | `kashmiri-sozni` | none |
+| stays venue-owned | crimson_dark (deeper than the textile band; light it instead), carpet_fringe (alpha card); pinjrakari and khatamband (pattern art over `wood-polished-walnut`); chinar, leaves, deodar, peak; kahwa, ink | |
 
 For Blender bakes, export the library values with the material: tint x brightness as base colour, roughness factor x the ORM
 mean, and the same texture files (`public/assets/textures/<set>/`).
 
 ## Houses (building kit)
 
-Unchanged in ML1: the kit keeps `library.json`, the approved Heritage House look and the playground's surface shader. The
+Unchanged in ML1: the kit keeps `library.json`, the approved Heritage House look (deodar on `timber-weathered` at 5.4 m, user decision 3 Dec 2026) and the playground's surface shader. Its `WINDOW_GLOW` (`#ffb648` x 2.2) differs from the library's warm-amber standard until V04 adopts it. The
 mapping in `venues.json` (`houses`) documents which library material each kit slot corresponds to, so new kit parts and LOD
-bakes can use the library, and `WINDOW_GLOW` is the same value in both (a unit test checks it).
+bakes can use the library. Interior blankets and rugs for houses (future) map to `blanket-wool` and `rug-dhurrie`.
 
 ## Duplicates resolved
 
@@ -134,5 +148,15 @@ bakes can use the library, and `WINDOW_GLOW` is the same value in both (a unit t
 | Kashmiri (Blender) | own | own (+dim) | - | own | own | own (bulb) | own (flat) | - | - |
 | **Library** | `glass-clear`, `glass-frosted` | `window-glow`, `window-glow-dim` | `fire` | `lamp-flame`, `candle-flame` | `iron-wrought` | `fairy-lights` | `brass-antique`, `copper-aged` | `ceramic-glazed`, `leather-aged`, `parchment` | `floorboards` |
 
-Rugs and fabric (drawn in the café and the Mountain Table, carpets in the Kashmiri concept) are phase 2: the textile schema is
-in `catalogue/textiles.json` and `src/materials/types.ts` (`TextileDef`).
+Textiles (phase 2, ML2) resolve the second group of duplicates:
+
+| Defined in | Weave / fabric | Rugs | Embroidery | Shawl | Cushions |
+|---|---|---|---|---|---|
+| Café | flat `fabric` | - | - | - | flat `fabric` |
+| Mountain Table | canvas `weaveTexture()` | canvas `rugTexture()` | canvas `embroideryTexture()` | - | `weaveTexture()` x colour |
+| Chitthi Ghar | - | - | - | canvas `shawlTexture()` | - |
+| Kashmiri (Blender) | flat crimson/ivory/blue | procedural `carpet()` | - | - | flat colours |
+| **Library** | `linen-natural`, `cotton-soft`, `wool-himalayan` | `rug-dhurrie`, `rug-kashmiri-pile` | `kashmiri-sozni` | `wool-himalayan` + `kullu-shawl-border` | `cushion-upholstery`, `blanket-wool` |
+
+All textile geometry follows the same rule as the rest of the library: UVs in metres. For cloth seen from both sides pass
+`side: THREE.DoubleSide`. Rugs: UVs from 0 at one corner to 2.0 x 1.4 at the other. Migration of all venues is planned for V04.

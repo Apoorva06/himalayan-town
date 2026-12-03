@@ -53,6 +53,7 @@ def colour(m, stats):
 def main():
     load = lambda n: json.loads((CAT / n).read_text(encoding='utf-8'))
     sets, materials, emissive, venues = load('textures.json')['sets'], load('materials.json')['materials'], load('emissive.json'), load('venues.json')['venues']
+    materials = materials + load('textiles.json')['textiles']  # ML2 textiles are library materials too
     stats = load('texture-stats.json')['sets']
     sizes = report.report()
     check = json.loads(CHECK.read_text(encoding='utf-8')) if CHECK.exists() else None
@@ -140,9 +141,26 @@ def main():
         w('| Round | View | Light | Mode | Variant | FPS (min) | Draw calls | Triangles |\n|---|---|---|---|---|---|---|---|')
         for p in check['perf']:
             w(f'| {p.get("round", 1)} | {p["view"]} | {p["light"]} | {p["mode"]} | {p["variant"]} | {p["fps"]} ({p.get("fpsMin", "-")}) | {p["calls"]} | {p["triangles"]:,} |')
-    w('\n## Phase 2 (textiles)\n')
-    w('Schema declared now: `TextileDef` in `src/materials/types.ts` and the example in `catalogue/textiles.json` (weave, thread scale, pile, '
-      'sheen, venue pattern atlas, fringe, named colourways). Phase 2 replaces the venues\' canvas-drawn weave, rugs and the Kashmiri carpets.')
+    w('\n## Textiles (phase 2, ML2)\n')
+    w('Library materials of kind `textile` (file `catalogue/textiles.json`). The weave relief comes from three shared own-work weave sets '
+      '(plain, twill, pile; 512 px) at the real thread scale; patterned textiles add an own-design colour map at its own scale '
+      '(`mapMetres.color`) or, for rugs, once over the whole rug (`fit`, UVs in metres from a corner). `sheen` drives a cheap fibre-fuzz rim '
+      'term (brighter towards the silhouette; no MeshPhysical sheen). The designs are our own, drawn procedurally after studying the '
+      'reference photos (Kullu shawl borders, Kashmiri sozni and aari work, Himalayan dhurries, Kashmiri carpets, Gaddi blankets); no motif '
+      'is copied. Colourways (`palette`) are checked against the textile band. The band is judged on the mean colour, so a patterned '
+      'textile\'s mean is calm (Kullu C 0.03) while single motifs reach about C 0.17 by design. Fringes are left to the venues.\n')
+    w('| id | Weave | Thread (mm) | Weave repeat (m) | Pattern | Fuzz (sheen) | Palette |\n|---|---|---|---|---|---|---|')
+    for m in materials:
+        t = m.get('textile')
+        if not t:
+            continue
+        if m.get('fit'):
+            pat = f'{m["maps"]["color"]} over {m["fit"]["sizeMetres"][0]} x {m["fit"]["sizeMetres"][1]} m (whole rug)'
+        elif m.get('mapMetres', {}).get('color'):
+            pat = f'{m["maps"]["color"]} every {m["mapMetres"]["color"]} m'
+        else:
+            pat = 'tinted weave' if t['pattern'] == 'none' else f'{m["maps"]["color"]} every {m["tileMetres"]} m'
+        w(f'| `{m["id"]}` | {t["weave"]} | {t["threadMetres"] * 1000:.1f} | {m["tileMetres"]} | {pat} | {t["sheen"]} | {", ".join(t.get("palette", {}).keys()) or "-"} |')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
     print('wrote', OUT.relative_to(PROJECT))

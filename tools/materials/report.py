@@ -23,6 +23,7 @@ def tag(size):
 def load():
     sets = json.loads((CAT / 'textures.json').read_text(encoding='utf-8'))['sets']
     materials = json.loads((CAT / 'materials.json').read_text(encoding='utf-8'))['materials']
+    materials += json.loads((CAT / 'textiles.json').read_text(encoding='utf-8'))['textiles']  # ML2
     venues = json.loads((CAT / 'venues.json').read_text(encoding='utf-8'))['venues']
     return sets, materials, venues
 

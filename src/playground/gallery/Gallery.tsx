@@ -18,7 +18,7 @@ import { defaults } from '../materials/schema';
 import { applySurface, createSurfaceMaterial, SURFACE_MAPPERS } from '../materials/builders';
 import { initTextures, setTextureVariant, textureMemoryBytes } from '../materials/textures';
 import { buildGallery, type Gallery } from './scene';
-import { GALLERY_LIGHTS, LIGHT_ORDER, type GalleryLight } from './lights';
+import { ALL_LIGHTS, GALLERY_LIGHTS, LIGHT_ORDER, type GalleryLight } from './lights';
 
 type Mode = 'single' | 'side';
 type Variant = 'town' | 'rich';
@@ -30,7 +30,7 @@ const pick = <T extends string>(key: string, options: readonly T[], fallback: T)
 
 /** Live state, kept out of React (read every frame). */
 const state = {
-  light: pick<GalleryLight>('light', LIGHT_ORDER, 'dusk'),
+  light: pick<GalleryLight>('light', ALL_LIGHTS, 'dusk'),
   mode: pick<Mode>('mode', ['single', 'side'], 'single'),
   variant: pick<Variant>('variant', ['town', 'rich'], 'town'),
   fps: 0, calls: 0, triangles: 0, frames: 0, since: performance.now(), ready: false, errors: [] as string[],
@@ -217,7 +217,7 @@ function Overlay() {
     <>
       <div style={{ position: 'fixed', top: 10, left: 10, display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', maxWidth: 'calc(100vw - 20px)' }} data-testid="ml-gallery-controls">
         <strong style={{ color: '#f2ead8', font: '600 13px sans-serif', marginRight: 6 }}>Material gallery</strong>
-        {LIGHT_ORDER.map((l) => (
+        {ALL_LIGHTS.map((l) => (
           <button key={l} style={btn(s.mode === 'single' && s.light === l)} onClick={set(() => { state.mode = 'single'; state.light = l; })}>{GALLERY_LIGHTS[l].label}</button>
         ))}
         <button style={btn(s.mode === 'side')} onClick={set(() => { state.mode = 'side'; })}>Side by side (3 lights)</button>

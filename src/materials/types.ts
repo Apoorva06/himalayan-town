@@ -28,6 +28,8 @@ export interface AntiTiling {
   macro: number;
   /** Blend of a second, rotated and scaled sample of the colour map where the macro field is high (0 = off). */
   detail: number;
+  /** Crispness: the material's own normal map added again at 4.7x frequency with this strength (0 or absent = off). */
+  micro?: number;
 }
 
 export interface GlassParams { opacity: number; ior: number; specularIntensity: number; envMapIntensity: number }
@@ -60,22 +62,34 @@ export interface MaterialDef {
   wax?: WaxParams;
   dusk: string;
   twilight: string;
+  /** Per-map scale (metres per repeat) where one map tiles differently from tileMetres, e.g. a pattern over a finer weave. */
+  mapMetres?: Partial<Record<MapRole, number>>;
+  /** The colour map covers the whole object once (a rug): its size in metres, with the object's UVs in metres from a corner. */
+  fit?: { sizeMetres: [number, number] };
+  /** Phase 2: present on textiles. */
+  textile?: TextileBlock;
   /** The playground's rich surface-shader variant (dev comparison only). */
   rich: { kind: string; params: Record<string, number | string> } | null;
 }
 
-/** Phase 2 (textiles): a material with a textile block. Declared now so the schema is stable. */
-export interface TextileDef extends MaterialDef {
-  textile: {
-    weave: 'plain' | 'twill' | 'pile' | 'felt' | 'knit';
-    threadMetres: number;
-    pile: number;
-    sheen: number;
-    pattern: 'none' | 'venue' | string;
-    fringe: boolean;
-    palette: Record<string, string>;
-  };
+/** Textile details (ML2). sheen drives a cheap fibre-fuzz rim term (velvety edges), not a MeshPhysical sheen. */
+export interface TextileBlock {
+  weave: 'plain' | 'twill' | 'pile' | 'felt' | 'knit';
+  /** Thread (or tuft) spacing in metres: the real scale the weave relief is checked against. */
+  threadMetres: number;
+  /** 0 flat .. 1 deep pile. */
+  pile: number;
+  /** 0..1: strength of the fuzz rim. */
+  sheen: number;
+  /** none = plain cloth; own = the library's own design in the colour map; venue = the venue supplies the colour map. */
+  pattern: 'none' | 'own' | 'venue';
+  fringe: boolean;
+  /** Named colourways a venue may pick as tints (each must stay in the textile band). */
+  palette?: Record<string, string>;
 }
+
+/** A library material with its textile block (phase 2). */
+export interface TextileDef extends MaterialDef { textile: TextileBlock }
 
 export interface EmissiveDef {
   id: string;

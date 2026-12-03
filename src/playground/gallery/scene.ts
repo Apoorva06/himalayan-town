@@ -8,6 +8,7 @@
  */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CATALOGUE, createEmissiveLight, createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../materials';
 
 type Axis = 'x' | 'y' | 'z';
@@ -109,8 +110,8 @@ export function buildGallery(): Gallery {
     const x = 0;
     add(box(3.6, 0.02, 3.6), M('floorboards'), [x + 1.8, 0, 1.8]);
     // left wall along z (mud plaster), right wall along x (lime plaster); stone plinth below both
-    add(box(0.45, 0.8, 3.6, 'z'), M('stone-wall'), [x, 0, 1.8]);
-    add(box(3.6, 0.8, 0.45, 'x'), M('stone-wall'), [x + 1.8, 0, 0]);
+    add(box(0.45, 0.8, 3.6), M('stone-wall'), [x, 0, 1.8]); // stone: no grain axis, courses stay horizontal
+    add(box(3.6, 0.8, 0.45), M('stone-wall'), [x + 1.8, 0, 0]);
     add(box(0.4, 1.9, 3.6), M('plaster-mud'), [x, 0.8, 1.8]);
     add(box(3.6, 1.9, 0.4), M('plaster-lime'), [x + 1.8, 0.8, 0]);
     for (const y of [0.8, 1.75, 2.7]) {
@@ -156,7 +157,7 @@ export function buildGallery(): Gallery {
     add(box(1.0, 2.6, 0.4), wallMat, [x + 1.3, 0, 0]);
     add(box(1.6, 0.9, 0.4), wallMat, [x, 0, 0]);
     add(box(1.6, 0.5, 0.4), wallMat, [x, 2.1, 0]);
-    add(box(3.6, 0.4, 0.5, 'x'), M('stone-wall'), [x, -0.39, 0]);
+    add(box(3.6, 0.4, 0.5), M('stone-wall'), [x, -0.39, 0]);
     // frame and mullion
     const frame = M('wood-weathered-exterior');
     add(box(1.6, 0.08, 0.14, 'x'), frame, [x, 0.9, 0.15]);
@@ -229,17 +230,20 @@ export function buildGallery(): Gallery {
     add(box(3.6, 0.14, 0.16, 'x'), M('deodar-aged'), [0, -0.16, 0.42], [0, 0, 0], roof);
     for (let i = -1.5; i <= 1.5; i += 0.6) add(box(0.1, 0.12, 0.6, 'z'), M('deodar-aged'), [i, -0.13, 0.3], [0, 0, 0], roof);
     add(box(3.4, 0.03, 0.03, 'x'), M('iron-wrought'), [0, 0.12, 0.38], [0, 0, 0], roof);
-    add(box(3.4, 2.3, 0.45), M('stone-rock'), [x, 0, -0.7]);
+    // a Kath-Kuni wall under the eave: dry-stone courses between deodar beams (as in the references)
+    for (const [y0, h] of [[0, 0.55], [0.73, 0.55], [1.46, 0.6]] as [number, number][]) {
+      add(box(3.4, h, 0.45), M('stone-wall'), [x, y0, -0.7]);
+      add(box(3.5, 0.18, 0.5, 'x'), M('deodar-aged'), [x, y0 + h, -0.7]);
+    }
     views.push({ id: 'roof', label: 'Slate roof edge', position: [x + 2.6, 1.7, 3.4], target: [x, 2.3, 0] });
   }
 
   /* ---- 7. hearth with fire, and fairy lights over the whole gallery ---- */
   {
     const x = 35;
-    add(box(1.6, 0.35, 1.0), M('stone-rock'), [x, 0, 0]);
-    add(box(1.6, 1.4, 0.3), M('stone-rock'), [x, 0.35, -0.4]);
-    add(box(0.3, 1.0, 0.7), M('stone-rock'), [x - 0.65, 0.35, 0.05]);
-    add(box(0.3, 1.0, 0.7), M('stone-rock'), [x + 0.65, 0.35, 0.05]);
+    // individual stones (the plain-rock material's intended use), merged into one mesh: one draw call
+    add(stoneBlocks([[-0.8, 0, -0.5, 1.6, 0.35, 1.0], [-0.8, 0.35, -0.55, 1.6, 1.4, 0.3], [-0.8, 0.35, -0.25, 0.3, 1.0, 0.6], [0.5, 0.35, -0.25, 0.3, 1.0, 0.6]], 7),
+      M('stone-rock'), [x, 0, 0]);
     add(box(1.8, 0.14, 1.0, 'x'), M('deodar-aged'), [x, 1.35, -0.1]);
     add(box(1.0, 0.04, 0.6), M('iron-wrought'), [x, 0.35, 0.05]);
     for (const [dx, h, s] of [[0, 0.42, 0.11], [-0.14, 0.3, 0.08], [0.15, 0.33, 0.085]] as [number, number, number][]) {
@@ -263,6 +267,90 @@ export function buildGallery(): Gallery {
     wire.position.set(18, 3.0, 3.0);
     root.add(wire);
     views.push({ id: 'overview', label: 'Overview', position: [18, 6.5, 14], target: [18, 1, 0] });
+  }
+
+  /* ---- textiles (ML2): cushions on a bench, rugs on floorboards, a blanket over a chair, a shawl on a rail, an embroidered panel ---- */
+  const cloth = (id: string, override?: Record<string, number | string>) => {
+    const key = `${id}:cloth:${JSON.stringify(override ?? {})}`;
+    if (!mats.has(key)) mats.set(key, createTownMaterial(id, { side: THREE.DoubleSide, override }));
+    return mats.get(key)!;
+  };
+  {
+    const x = 41;
+    add(box(3.0, 0.02, 2.4), M('floorboards'), [x, 0, 0.6]);
+    add(box(1.8, 0.08, 0.5, 'x'), M('deodar-aged'), [x, 0.4, 0.2]);
+    for (const dx of [-0.8, 0.8]) add(box(0.1, 0.4, 0.45, 'y'), M('deodar-aged'), [x + dx, 0, 0.2]);
+    add(box(1.8, 0.5, 0.08, 'x'), M('deodar-aged'), [x, 0.48, -0.05]);
+    const cushion = (w: number, h: number, d: number) => metreUv(new RoundedBoxGeometry(w, h, d, 5, Math.min(h, d) * 0.45).translate(0, h / 2, 0));
+    add(cushion(0.55, 0.09, 0.42), cloth('cushion-upholstery'), [x - 0.45, 0.48, 0.22]);
+    add(cushion(0.55, 0.09, 0.42), cloth('cushion-upholstery', { tint: '#6a7f9a', brightness: 1.3 }), [x + 0.15, 0.48, 0.22]);
+    add(cushion(0.42, 0.38, 0.12), cloth('kashmiri-sozni'), [x - 0.1, 0.56, 0.04], [-0.15, 0.1, 0]);
+    add(cushion(0.42, 0.38, 0.12), cloth('wool-himalayan', { tint: '#8f1425', brightness: 1.0 }), [x + 0.5, 0.56, 0.04], [-0.12, -0.12, 0]);
+    add(metreRound(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 24).rotateZ(Math.PI / 2), 0.57, 0.5), cloth('linen-natural'), [x + 0.75, 0.57, 0.25]);
+    views.push({ id: 'cushions', label: 'Cushions on a deodar bench', position: [x + 0.4, 1.15, 1.9], target: [x, 0.55, 0.2] });
+  }
+  {
+    const x = 47;
+    add(box(4.6, 0.02, 3.4), M('floorboards'), [x, 0, 0.6]);
+    // rugs: their UVs run in metres from one corner, so each rug's design lands on it once
+    const rug = (id: string, px: number, pz: number, ry: number) => {
+      const g = new THREE.BoxGeometry(2.0, 0.012, 1.4).translate(1.0, 0.006, 0.7);
+      metreUv(g);
+      add(g, cloth(id), [px, 0.02, pz], [0, ry, 0]);
+    };
+    rug('rug-kashmiri-pile', x - 2.15, -0.25, 0);
+    rug('rug-dhurrie', x + 0.15, 0.05, -0.08);
+    views.push({ id: 'rugs', label: 'Rugs on floorboards', position: [x + 0.2, 2.6, 3.2], target: [x, 0, 0.5] });
+  }
+  {
+    const x = 53;
+    add(box(3.0, 0.02, 2.6), M('floorboards'), [x, 0, 0.6]);
+    const frame = M('wood-polished-walnut');
+    for (const [dx, dz] of [[-0.26, -0.24], [0.26, -0.24], [-0.26, 0.24], [0.26, 0.24]]) add(box(0.05, 0.45, 0.05, 'y'), frame, [x + dx, 0, 0.6 + dz]);
+    add(box(0.58, 0.05, 0.54), frame, [x, 0.45, 0.6]);
+    for (const dx of [-0.26, 0.26]) add(box(0.05, 0.6, 0.05, 'y'), frame, [x + dx, 0.5, 0.36]);
+    add(box(0.58, 0.07, 0.05, 'x'), frame, [x, 1.05, 0.36]);
+    // a blanket thrown over the back and seat, hanging in front: a drape along a path in the y-z plane
+    const path: [number, number][] = [[0.05, 0.95], [0.45, 0.92], [0.52, 0.85], [0.52, 0.42], [1.06, 0.4], [1.12, 0.33], [1.14, 0.2]]; // front hem, seat, up the back, over
+    add(drape(path, 0.7, 0, Infinity, 0.02), cloth('blanket-wool'), [x, 0, 0.0]);
+    views.push({ id: 'blanket', label: 'Woollen blanket over a chair', position: [x + 1.3, 1.2, 2.2], target: [x, 0.6, 0.6] });
+  }
+  {
+    const x = 59;
+    add(box(3.0, 0.02, 2.4), M('floorboards'), [x, 0, 0.6]);
+    for (const dx of [-0.6, 0.6]) add(box(0.07, 1.5, 0.07, 'y'), M('deodar-aged'), [x + dx, 0, 0.3]);
+    add(metreRound(new THREE.CylinderGeometry(0.025, 0.025, 1.3, 16).rotateZ(Math.PI / 2), 0.16, 1.3), M('wood-polished-walnut'), [x, 1.42, 0.3]);
+    // a shawl over the rail: Himalayan wool ground with Kullu-style border bands at both ends
+    const path: [number, number][] = [[0.25, 0.42], [1.38, 0.35], [1.48, 0.32], [1.5, 0.3], [1.48, 0.28], [1.38, 0.25], [0.25, 0.18]];
+    const band = 0.25;
+    const length = pathLength(path);
+    add(drape(path, 0.9, 0, band), cloth('kullu-shawl-border'), [x, 0, 0]);
+    add(drape(path, 0.9, band, length - band), cloth('wool-himalayan', { tint: '#e9ddc3', brightness: 1.0 }), [x, 0, 0]);
+    add(drape(path, 0.9, length - band, length), cloth('kullu-shawl-border'), [x, 0, 0]);
+    views.push({ id: 'shawl', label: 'Kullu-style shawl on a rail', position: [x + 0.7, 1.2, 2.0], target: [x, 0.9, 0.3] });
+  }
+  {
+    const x = 65;
+    add(box(3.2, 2.6, 0.3), M('plaster-lime'), [x, 0, -0.3]);
+    add(box(3.2, 0.02, 2.4), M('floorboards'), [x, 0, 0.9]);
+    // a framed sozni panel, a linen-covered table and a cotton curtain
+    const panel = new THREE.PlaneGeometry(0.9, 0.65);
+    metreUv(panel);
+    add(panel, cloth('kashmiri-sozni'), [x - 0.6, 1.45, -0.13]);
+    const frame = M('wood-polished-walnut');
+    add(box(1.0, 0.05, 0.04, 'x'), frame, [x - 0.6, 1.1, -0.13]);
+    add(box(1.0, 0.05, 0.04, 'x'), frame, [x - 0.6, 1.775, -0.13]);
+    for (const dx of [-0.475, 0.475]) add(box(0.05, 0.725, 0.04, 'y'), frame, [x - 0.6 + dx, 1.1, -0.13]);
+    add(box(0.7, 0.72, 0.5), M('wood-polished-honey'), [x + 0.7, 0, 0.25]);
+    const cover: [number, number][] = [[0.5, 0.27], [0.74, 0.27], [0.74, -0.27], [0.5, -0.27]];
+    add(drape(cover, 0.84, 0, Infinity, 0.004), cloth('linen-natural'), [x + 0.7, 0, 0.25]);
+    const curtain = new THREE.PlaneGeometry(0.8, 1.6, 40, 1);
+    const cp = curtain.attributes.position;
+    for (let i = 0; i < cp.count; i++) cp.setZ(i, 0.04 * Math.sin(cp.getX(i) * 30) + 0.01 * Math.sin(cp.getX(i) * 71));
+    curtain.computeVertexNormals();
+    metreUv(curtain);
+    add(curtain, cloth('cotton-soft'), [x + 1.15, 1.6, -0.08]);
+    views.push({ id: 'embroidery', label: 'Embroidered panel, linen, cotton', position: [x + 0.2, 1.4, 2.6], target: [x, 1.1, 0] });
   }
 
   /* ---- swatch row: one sphere and one flat panel per material, labelled ---- */
@@ -290,6 +378,90 @@ export function buildGallery(): Gallery {
   });
 
   return { root, views, lamps, lanterns, materials: mats, fireMeshes };
+}
+
+/** Length of a polyline in the y-z plane. */
+function pathLength(path: [number, number][]): number {
+  let l = 0;
+  for (let i = 1; i < path.length; i++) l += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+  return l;
+}
+
+/**
+ * A cloth draped along a path of [y, z] points (the cloth's length), `width` metres wide in x and centred on x = 0, from
+ * s0 to s1 metres along the path. UVs in metres (u across, v along from s0 + vOffset). Soft folds across the width; `lift`
+ * pushes the cloth off the surface it lies on, to the left of the direction of travel in the y-z plane (so a path should run
+ * upwards on the side facing +z).
+ */
+function drape(path: [number, number][], width: number, s0: number, s1: number, lift = 0.015, vOffset = 0): THREE.BufferGeometry {
+  const total = pathLength(path);
+  const a = Math.max(0, s0), b = Math.min(total, s1);
+  const seg = Math.max(8, Math.round((b - a) / 0.02));
+  const g = new THREE.PlaneGeometry(width, b - a, 30, seg);
+  const p = g.attributes.position as THREE.BufferAttribute;
+  const uv = g.attributes.uv as THREE.BufferAttribute;
+  const at = (s: number) => {
+    let acc = 0;
+    for (let i = 1; i < path.length; i++) {
+      const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+      if (acc + l >= s || i === path.length - 1) {
+        const t = Math.min(1, (s - acc) / l);
+        const y = path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, z = path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t;
+        const ny = -(path[i][1] - path[i - 1][1]) / l, nz = (path[i][0] - path[i - 1][0]) / l; // the side the cloth lifts to
+        return [y, z, ny, nz];
+      }
+      acc += l;
+    }
+    return [path[0][0], path[0][1], 0, 1];
+  };
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const s = a + (p.getY(i) + (b - a) / 2);
+    const [y, z, ny, nz] = at(s);
+    const fold = lift + 0.012 * Math.sin(x * 23 + s * 3) * Math.min(1, s * 4) + 0.006 * Math.sin(x * 57);
+    p.setXYZ(i, x, y + ny * fold, z + nz * fold);
+    uv.setXY(i, x + width / 2, s - a + vOffset);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * Dry-laid stones filling boxes [x, y, z, w, h, d] (min corner + size): courses 12-22 cm high, stones 22-50 cm long with 1 cm
+ * gaps, each slightly turned and with its own UV offset so no two stones show the same patch of texture. One merged geometry.
+ */
+function stoneBlocks(boxes: [number, number, number, number, number, number][], seed: number): THREE.BufferGeometry {
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const parts: THREE.BufferGeometry[] = [];
+  for (const [bx, by, bz, bw, bh, bd] of boxes) {
+    for (let y = by; y < by + bh - 0.05;) {
+      const h = Math.min(0.1 + rnd() * 0.14, by + bh - y);
+      for (let x = bx + (rnd() * 0.15); x < bx + bw - 0.08;) {
+        const w = Math.min(0.22 + rnd() * 0.28, bx + bw - x);
+        // rounded, slightly irregular stones (not bricks): chamfered edges, uneven faces, varied depth
+        const r = Math.min(0.035, (h - 0.012) * 0.3);
+        const g = new RoundedBoxGeometry(w - 0.012, h - 0.012, bd * (0.9 + rnd() * 0.1), 2, r);
+        const pos = g.attributes.position as THREE.BufferAttribute;
+        const bump = rnd() * 6;
+        for (let i = 0; i < pos.count; i++) {
+          const k = 1 + 0.06 * Math.sin(pos.getX(i) * 31 + bump) * Math.cos(pos.getY(i) * 23 + bump);
+          pos.setXYZ(i, pos.getX(i) * (1 + 0.04 * Math.sin(pos.getY(i) * 40 + bump)), pos.getY(i) * k, pos.getZ(i));
+        }
+        g.computeVertexNormals();
+        metreUv(g);
+        const uv = g.attributes.uv as THREE.BufferAttribute;
+        const du = rnd() * 3, dv = rnd() * 3;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv);
+        g.rotateY((rnd() - 0.5) * 0.06).rotateZ((rnd() - 0.5) * 0.04);
+        g.translate(x + w / 2, y + h / 2, bz + bd / 2 + (rnd() - 0.5) * 0.03);
+        parts.push(g.index ? g.toNonIndexed() : g);
+        x += w;
+      }
+      y += h;
+    }
+  }
+  return mergeGeometries(parts);
 }
 
 function label(text: string, p: [number, number, number]): THREE.Sprite {

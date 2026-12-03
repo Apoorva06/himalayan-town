@@ -8,7 +8,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-candle-wax-color-256-ktx2
 
@@ -16,7 +16,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-candle-wax-normal-256
 
@@ -24,7 +24,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-candle-wax-normal-256-ktx2
 
@@ -32,7 +32,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-candle-wax-orm-256
 
@@ -40,7 +40,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-candle-wax-orm-256-ktx2
 
@@ -48,7 +48,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-carved-wood-color-1k
 
@@ -104,7 +104,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-ceramic-glaze-color-512-ktx2
 
@@ -112,7 +112,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-ceramic-glaze-normal-512
 
@@ -120,7 +120,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-ceramic-glaze-normal-512-ktx2
 
@@ -128,7 +128,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-ceramic-glaze-orm-512
 
@@ -136,7 +136,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-ceramic-glaze-orm-512-ktx2
 
@@ -144,7 +144,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-copper-aged-color-512
 
@@ -152,7 +152,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-copper-aged-color-512-ktx2
 
@@ -160,7 +160,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-copper-aged-orm-512
 
@@ -168,7 +168,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-copper-aged-orm-512-ktx2
 
@@ -176,7 +176,55 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-deodar-weathered-color-1k
+
+- File: `textures/deodar-weathered/deodar-weathered_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
+
+## tex-deodar-weathered-color-1k-ktx2
+
+- File: `textures/deodar-weathered/deodar-weathered_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-deodar-weathered-normal-1k
+
+- File: `textures/deodar-weathered/deodar-weathered_normal_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
+
+## tex-deodar-weathered-normal-1k-ktx2
+
+- File: `textures/deodar-weathered/deodar-weathered_normal_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-deodar-weathered-orm-1k
+
+- File: `textures/deodar-weathered/deodar-weathered_orm_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
+
+## tex-deodar-weathered-orm-1k-ktx2
+
+- File: `textures/deodar-weathered/deodar-weathered_orm_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-floor-boards-color-1k
 
@@ -232,7 +280,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-glass-old-normal-256-ktx2
 
@@ -240,7 +288,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-glass-old-orm-256
 
@@ -248,7 +296,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-glass-old-orm-256-ktx2
 
@@ -256,7 +304,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-ground-forest-color-1k
 
@@ -360,7 +408,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-macro-variation-orm-256-ktx2
 
@@ -368,7 +416,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-metal-worn-color-512
 
@@ -376,7 +424,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-metal-worn-color-512-ktx2
 
@@ -384,7 +432,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-metal-worn-normal-512
 
@@ -392,7 +440,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-metal-worn-normal-512-ktx2
 
@@ -400,7 +448,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-metal-worn-orm-512
 
@@ -408,7 +456,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-metal-worn-orm-512-ktx2
 
@@ -416,7 +464,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-parchment-color-512
 
@@ -424,7 +472,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-parchment-color-512-ktx2
 
@@ -432,7 +480,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural color map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-parchment-normal-512
 
@@ -440,7 +488,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-parchment-normal-512-ktx2
 
@@ -448,7 +496,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural normal map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-parchment-orm-512
 
@@ -456,7 +504,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds).
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds).
 
 ## tex-parchment-orm-512-ktx2
 
@@ -464,7 +512,103 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
-- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (tileable, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+- Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-blanket-color-1k
+
+- File: `textures/pattern-blanket/pattern-blanket_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-blanket-color-1k-ktx2
+
+- File: `textures/pattern-blanket/pattern-blanket_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-kullu-color-1k
+
+- File: `textures/pattern-kullu/pattern-kullu_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-kullu-color-1k-ktx2
+
+- File: `textures/pattern-kullu/pattern-kullu_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-lattice-color-512
+
+- File: `textures/pattern-lattice/pattern-lattice_color_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-lattice-color-512-ktx2
+
+- File: `textures/pattern-lattice/pattern-lattice_color_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-sozni-color-1k
+
+- File: `textures/pattern-sozni/pattern-sozni_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-sozni-color-1k-ktx2
+
+- File: `textures/pattern-sozni/pattern-sozni_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-sozni-normal-1k
+
+- File: `textures/pattern-sozni/pattern-sozni_normal_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-sozni-normal-1k-ktx2
+
+- File: `textures/pattern-sozni/pattern-sozni_normal_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-sozni-orm-1k
+
+- File: `textures/pattern-sozni/pattern-sozni_orm_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-sozni-orm-1k-ktx2
+
+- File: `textures/pattern-sozni/pattern-sozni_orm_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-plaster-clay-color-1k
 
@@ -577,6 +721,38 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/rock_surface
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_rock-surface.pdf
+
+## tex-rug-dhurrie-color-1k
+
+- File: `textures/rug-dhurrie/rug-dhurrie_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-rug-dhurrie-color-1k-ktx2
+
+- File: `textures/rug-dhurrie/rug-dhurrie_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-rug-kashmiri-color-1k
+
+- File: `textures/rug-kashmiri/rug-kashmiri_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-rug-kashmiri-color-1k-ktx2
+
+- File: `textures/rug-kashmiri/rug-kashmiri_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-slate-tiles-color-1k
 
@@ -961,3 +1137,147 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/rough_wood
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_timber-weathered.pdf
+
+## tex-weave-pile-color-512
+
+- File: `textures/weave-pile/weave-pile_color_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-pile-color-512-ktx2
+
+- File: `textures/weave-pile/weave-pile_color_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-pile-normal-512
+
+- File: `textures/weave-pile/weave-pile_normal_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-pile-normal-512-ktx2
+
+- File: `textures/weave-pile/weave-pile_normal_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-pile-orm-512
+
+- File: `textures/weave-pile/weave-pile_orm_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-pile-orm-512-ktx2
+
+- File: `textures/weave-pile/weave-pile_orm_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-plain-color-512
+
+- File: `textures/weave-plain/weave-plain_color_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-plain-color-512-ktx2
+
+- File: `textures/weave-plain/weave-plain_color_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-plain-normal-512
+
+- File: `textures/weave-plain/weave-plain_normal_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-plain-normal-512-ktx2
+
+- File: `textures/weave-plain/weave-plain_normal_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-plain-orm-512
+
+- File: `textures/weave-plain/weave-plain_orm_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-plain-orm-512-ktx2
+
+- File: `textures/weave-plain/weave-plain_orm_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-twill-color-512
+
+- File: `textures/weave-twill/weave-twill_color_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-twill-color-512-ktx2
+
+- File: `textures/weave-twill/weave-twill_color_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-twill-normal-512
+
+- File: `textures/weave-twill/weave-twill_normal_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-twill-normal-512-ktx2
+
+- File: `textures/weave-twill/weave-twill_normal_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural normal map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-weave-twill-orm-512
+
+- File: `textures/weave-twill/weave-twill_orm_512.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-weave-twill-orm-512-ktx2
+
+- File: `textures/weave-twill/weave-twill_orm_512.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.

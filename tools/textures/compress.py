@@ -61,6 +61,7 @@ def toktx_args(setting, colour, flip=True):
 
 def encode(source, target, setting, colour, flip=True):
     target.parent.mkdir(parents=True, exist_ok=True)
+    target.unlink(missing_ok=True)  # ML1: toktx sometimes fails (exit 2) when the output file already exists
     subprocess.run([tool('toktx'), *toktx_args(setting, colour, flip), str(target), str(source)], check=True, capture_output=True)
     return target.stat().st_size
 

@@ -6,12 +6,14 @@ import materialsFile from '../world/config/materials/catalogue/materials.json';
 import emissiveFile from '../world/config/materials/catalogue/emissive.json';
 import venuesFile from '../world/config/materials/catalogue/venues.json';
 import statsFile from '../world/config/materials/catalogue/texture-stats.json';
+import textilesFile from '../world/config/materials/catalogue/textiles.json';
 import { applyOverride, mapFile, validateCatalogue, type Catalogue } from './rules';
 import type { EmissiveDef, MapRole, MaterialDef, Override, TextureSetDef, TextureStats, VenueDef } from './types';
 
 export const CATALOGUE: Catalogue = {
   sets: texturesFile.sets as Record<string, TextureSetDef>,
-  materials: materialsFile.materials as MaterialDef[],
+  // textiles (phase 2) are library materials too, kept in their own file
+  materials: [...(materialsFile.materials as MaterialDef[]), ...(textilesFile.textiles as unknown as MaterialDef[])],
   emissive: emissiveFile.emissive as EmissiveDef[],
   venues: venuesFile.venues as Record<string, VenueDef>,
   stats: statsFile.sets as unknown as Record<string, TextureStats>,
