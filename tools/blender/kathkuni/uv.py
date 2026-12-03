@@ -11,6 +11,9 @@ The material decides how many metres one texture tile covers (1K over 2 m = 512 
 import math
 
 GRAIN = frozenset({'timber', 'carved'})
+# lumpy organic shapes (V03b hay): one world box projection, so the texture runs on across neighbouring faces instead
+# of turning with every small triangle; the straw's fibres hide the slight stretch on slanted faces
+BOX = frozenset({'hay'})
 
 
 def _sub(a, b):
@@ -53,6 +56,11 @@ def face_axes(normal):
 def face_uvs(points, material=''):
     """UV for each corner of one face, in metres."""
     normal = face_normal(points)
+    if material in BOX:
+        axis = max(range(3), key=lambda i: abs(normal[i]))
+        if axis == 2:
+            return [(round(p[0], 5), round(p[1], 5)) for p in points]
+        return [(round(p[1 - axis], 5), round(p[2], 5)) for p in points]  # x or y along, z up: fibres run vertically
     u_axis, v_axis = face_axes(normal)
     uvs = [(round(_dot(p, u_axis), 5), round(_dot(p, v_axis), 5)) for p in points]
     if material in GRAIN:

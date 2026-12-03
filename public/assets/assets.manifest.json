@@ -530,6 +530,72 @@
       "budget": "texture"
     },
     {
+      "id": "tex-straw-color-1k",
+      "file": "textures/straw/straw_color_1k.jpg",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/reed_roof_04",
+      "author": "Rob Tuytel (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-02",
+      "modifications": "Resized from the 2K JPEG to 1024x1024 (2x2 average), re-encoded as JPEG. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-straw-color-1k-ktx2",
+      "file": "textures/straw/straw_color_1k.ktx2",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/reed_roof_04",
+      "author": "Rob Tuytel (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-02",
+      "modifications": "Resized from the 2K JPEG to 1024x1024 (2x2 average), re-encoded as JPEG; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-straw-normal-1k",
+      "file": "textures/straw/straw_normal_1k.jpg",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/reed_roof_04",
+      "author": "Rob Tuytel (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-02",
+      "modifications": "Resized from the 2K OpenGL normal map to 1024x1024, vectors renormalised, re-encoded as JPEG. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-straw-normal-1k-ktx2",
+      "file": "textures/straw/straw_normal_1k.ktx2",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/reed_roof_04",
+      "author": "Rob Tuytel (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-02",
+      "modifications": "Resized from the 2K OpenGL normal map to 1024x1024, vectors renormalised, re-encoded as JPEG; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-straw-orm-1k",
+      "file": "textures/straw/straw_orm_1k.jpg",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/reed_roof_04",
+      "author": "Rob Tuytel (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-02",
+      "modifications": "Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-straw-orm-1k-ktx2",
+      "file": "textures/straw/straw_orm_1k.ktx2",
+      "kind": "texture",
+      "source": "https://polyhaven.com/a/reed_roof_04",
+      "author": "Rob Tuytel (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-02",
+      "modifications": "Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf",
+      "budget": "texture"
+    },
+    {
       "id": "tex-timber-dark-color-1k",
       "file": "textures/timber-dark/timber-dark_color_1k.jpg",
       "kind": "texture",

@@ -10,6 +10,6 @@ import check_assets as audit  # noqa: E402
 for path in sys.argv[1:]:
     data = open(path, 'rb').read()
     doc = audit.read_glb_json(data)
-    anchors = sorted(n['name'] for n in doc['nodes'] if 'mesh' not in n and n['name'].split('_')[0] in ('DOOR', 'SIGN', 'SEAT', 'SMOKE', 'LANTERN', 'STAIR'))
+    anchors = sorted(n['name'] for n in doc['nodes'] if 'mesh' not in n and n['name'].split('_')[0] in ('DOOR', 'SIGN', 'SEAT', 'SMOKE', 'LANTERN', 'STAIR', 'ANIMALS'))
     print(f'{os.path.basename(path)}: {len(data) // 1024} KB, {audit.count_triangles(doc)} triangles, '
           f'materials {[m["name"] for m in doc["materials"]]}, anchors {anchors}, sha256 {hashlib.sha256(data).hexdigest()[:16]}')

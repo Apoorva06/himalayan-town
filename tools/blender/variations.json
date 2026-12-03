@@ -1,0 +1,15 @@
+{
+  "cottage_v1": {"type": "cottage", "seed": 11, "vary": true},
+  "cottage_v2": {"type": "cottage", "seed": 12, "vary": true, "roof_covering": "shingle"},
+  "cottage_v3": {"type": "cottage", "seed": 13, "vary": true, "door_position": 0.62},
+  "farmhouse_v1": {"type": "farmhouse", "seed": 21, "vary": true},
+  "farmhouse_v2": {"type": "farmhouse", "seed": 22, "vary": true, "gallery_sides": ["front", "right"], "roof_covering": "shingle"},
+  "farmhouse_v3": {"type": "farmhouse", "seed": 23, "vary": true, "gallery_sides": ["front", "left", "right"]},
+  "granary_v1": {"type": "granary", "seed": 31, "vary": true},
+  "granary_v2": {"type": "granary", "seed": 32, "vary": true, "roof_covering": "shingle"},
+  "granary_v3": {"type": "granary", "seed": 33, "vary": true, "width": 3.0},
+  "tower_v1": {"type": "tower", "seed": 41, "vary": true},
+  "tower_v2": {"type": "tower", "seed": 42, "vary": true, "storeys": 3, "gallery_sides": ["front", "right", "left"]},
+  "tower_v3": {"type": "tower", "seed": 43, "vary": true, "roof_covering": "shingle", "gallery_sides": ["front", "back"]},
+  "farmhouse_garden_slope20": {"type": "farmhouse", "seed": 4, "farm": "garden", "animal_spot": true, "garden_slope": 0.2, "slope_ready": "front downhill as farmhouse_a; with garden_slope > 0 the ground must also fall away to the left (west) of the house, where the terraces step down"}
+}

@@ -69,13 +69,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--size', default='2k', help='Poly Haven resolution to download (default 2k)')
     parser.add_argument('--snapshots', action='store_true')
+    parser.add_argument('--only', nargs='*', help='fetch only these set ids (sources.json keeps the other sets)')
     args = parser.parse_args(argv)
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
     today = datetime.date.today().isoformat()
-    sources = {}
-    if args.snapshots:
+    sources = json.loads((RAW / 'sources.json').read_text(encoding='utf-8')) if args.only and (RAW / 'sources.json').exists() else {}
+    if args.snapshots and not args.only:
         snapshot(config['licencePage'], LICENCES / f'{today}_polyhaven-license.pdf')
     for entry in config['sets']:
+        if args.only and entry['id'] not in args.only:
+            continue
         ph = entry['polyhaven']
         info, files = get_json(f'{API}/info/{ph}'), get_json(f'{API}/files/{ph}')
         record = {'polyhaven': ph, 'page': f'https://polyhaven.com/a/{ph}', 'name': info['name'],

@@ -386,6 +386,54 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/rustic_stone_wall_02
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_stone-rustic.pdf
 
+## tex-straw-color-1k
+
+- File: `textures/straw/straw_color_1k.jpg`
+- Author: Rob Tuytel (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/reed_roof_04
+- Changes: Resized from the 2K JPEG to 1024x1024 (2x2 average), re-encoded as JPEG. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf
+
+## tex-straw-color-1k-ktx2
+
+- File: `textures/straw/straw_color_1k.ktx2`
+- Author: Rob Tuytel (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/reed_roof_04
+- Changes: Resized from the 2K JPEG to 1024x1024 (2x2 average), re-encoded as JPEG; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf
+
+## tex-straw-normal-1k
+
+- File: `textures/straw/straw_normal_1k.jpg`
+- Author: Rob Tuytel (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/reed_roof_04
+- Changes: Resized from the 2K OpenGL normal map to 1024x1024, vectors renormalised, re-encoded as JPEG. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf
+
+## tex-straw-normal-1k-ktx2
+
+- File: `textures/straw/straw_normal_1k.ktx2`
+- Author: Rob Tuytel (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/reed_roof_04
+- Changes: Resized from the 2K OpenGL normal map to 1024x1024, vectors renormalised, re-encoded as JPEG; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf
+
+## tex-straw-orm-1k
+
+- File: `textures/straw/straw_orm_1k.jpg`
+- Author: Rob Tuytel (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/reed_roof_04
+- Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf
+
+## tex-straw-orm-1k-ktx2
+
+- File: `textures/straw/straw_orm_1k.ktx2`
+- Author: Rob Tuytel (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/reed_roof_04
+- Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_straw.pdf
+
 ## tex-timber-dark-color-1k
 
 - File: `textures/timber-dark/timber-dark_color_1k.jpg`
