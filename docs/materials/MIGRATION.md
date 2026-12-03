@@ -42,6 +42,32 @@ setGlowForLight('twilight');                                                    
 * Interior "inside" self-light (the venues' `INSIDE` / `WARM` emissive trick) is not part of a material. Keep it in the venue
   until interior lighting exists; add it with `material.emissive.set(...)` on a venue-owned clone only if still needed.
 
+## Library props: `prepareLibraryProp` (every venue)
+
+Every GLB prop from `public/assets/models/props/` goes through one helper after loading. It is where the town's material rules
+live, so all venues get the same, cheap result:
+
+```ts
+import { prepareLibraryProp } from '../../../materials';
+const gltf = await loader.loadAsync('/assets/models/props/lantern-kerosene.glb');
+const report = prepareLibraryProp(gltf.scene, { litGlass: true });   // litGlass: a lit lamp's glass glows faintly warm
+// report.replacedTransmission -> ['Lantern_01_brass']
+```
+
+**Rule 1: no transmission in town assets** (4 Dec 2026). A transmissive glass (`KHR_materials_transmission`, MeshPhysicalMaterial
+`transmission > 0`) makes three.js render the whole scene again into a transmission buffer. The café measured it on the
+kerosene lantern: 1,063 draw calls and 823k triangles with it, 565 and 426k without, about twice the frame time and multi-second
+shader-compile stalls. The helper replaces such a material with a transparent MeshStandardMaterial (same colour, maps and
+roughness; opacity 1 - 0.85 x transmission, at least 0.15; no depth write; optional faint lamp-flame emissive). Shared source
+materials get one shared replacement. The asset audit (`npm run audit:assets`) fails on any GLB under `public/assets` that still
+uses `KHR_materials_transmission`, so the fix should also be made at the source (re-export without the extension).
+
+Text for `docs/assets/LIBRARY.md` (that file is not in the material-library worktree; add this line when it is committed):
+
+> **No transmission in town assets.** Glass uses plain transparency (opacity, no depth write) and, for lit lanterns, a little
+> emissive. `KHR_materials_transmission` renders the scene twice (measured 565 -> 1,063 draw calls); the asset audit rejects it and
+> `prepareLibraryProp()` (src/materials/props.ts) replaces it at load time.
+
 ## International café (`src/world/buildings/internationalCafe/materials.ts`)
 
 | Local | Today | Library id | Override (personality) |

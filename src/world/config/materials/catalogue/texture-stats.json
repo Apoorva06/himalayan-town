@@ -148,12 +148,34 @@
       "file": "pattern-sozni_color_1k.jpg",
       "size": 1024,
       "meanLinear": [
-        0.54277,
-        0.46615,
-        0.36317
+        0.34141,
+        0.26472,
+        0.1737
       ],
-      "lumP05": 0.0604,
-      "lumP95": 0.7693
+      "lumP05": 0.0754,
+      "lumP95": 0.3609
+    },
+    "pattern-sozni-charcoal": {
+      "file": "pattern-sozni-charcoal_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.10034,
+        0.07457,
+        0.05208
+      ],
+      "lumP05": 0.0352,
+      "lumP95": 0.2346
+    },
+    "pattern-sozni-maroon": {
+      "file": "pattern-sozni-maroon_color_1k.jpg",
+      "size": 1024,
+      "meanLinear": [
+        0.13593,
+        0.06384,
+        0.0459
+      ],
+      "lumP05": 0.0342,
+      "lumP95": 0.2346
     },
     "plaster-clay": {
       "file": "plaster-clay_color_1k.jpg",
@@ -368,11 +390,11 @@
       "file": "weave-twill_color_512.jpg",
       "size": 512,
       "meanLinear": [
-        0.80965,
-        0.80965,
-        0.80965
+        0.78549,
+        0.78549,
+        0.78549
       ],
-      "lumP05": 0.7758,
+      "lumP05": 0.7305,
       "lumP95": 0.8388
     }
   }

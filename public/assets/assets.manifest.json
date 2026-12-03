@@ -772,6 +772,28 @@
       "budget": "texture"
     },
     {
+      "id": "tex-pattern-sozni-charcoal-color-1k",
+      "file": "textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-charcoal-color-1k-ktx2",
+      "file": "textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
       "id": "tex-pattern-sozni-color-1k",
       "file": "textures/pattern-sozni/pattern-sozni_color_1k.jpg",
       "kind": "texture",
@@ -790,6 +812,28 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-03",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-maroon-color-1k",
+      "file": "textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-maroon-color-1k-ktx2",
+      "file": "textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
       "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },

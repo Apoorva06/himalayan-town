@@ -293,10 +293,20 @@ export function buildGallery(): Gallery {
     add(cushion(0.55, 0.09, 0.42), cloth('cushion-upholstery'), [x - 0.45, 0.48, 0.22]);
     add(cushion(0.55, 0.09, 0.42), cloth('cushion-upholstery', { tint: '#6a7f9a', brightness: 1.3 }), [x + 0.15, 0.48, 0.22]);
     add(cushion(0.42, 0.38, 0.12), cloth('kashmiri-sozni'), [x - 0.1, 0.56, 0.04], [-0.15, 0.1, 0]);
-    add(cushion(0.42, 0.38, 0.12), cloth('wool-himalayan', { tint: '#8f1425', brightness: 1.0 }), [x + 0.5, 0.56, 0.04], [-0.12, -0.12, 0]);
+    const plain = cloth('wool-himalayan', { tint: '#7d2a2a', brightness: 1.0 }); // the muted madder colourway
+    const back = add(cushion(0.42, 0.38, 0.12), plain, [x + 0.5, 0.56, 0.04], [-0.12, -0.12, 0]);
+    // piping round the face seam and a tufted button: cheap details that make a plain cushion read as made, not moulded
+    const piping = new THREE.Mesh(new THREE.TubeGeometry(roundedRectPath(0.42, 0.38, 0.05), 96, 0.006, 6, true), cloth('wool-himalayan', { tint: '#5a0d1b', brightness: 0.8 }));
+    piping.position.set(0, 0.19, 0);
+    back.add(piping);
+    const button = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 8).scale(1, 1, 0.5), cloth('wool-himalayan', { tint: '#5a0d1b', brightness: 0.8 }));
+    button.position.set(0, 0.19, 0.06);
+    back.add(button);
+    add(cushion(0.42, 0.38, 0.12), cloth('kashmiri-sozni-charcoal'), [x - 0.62, 0.56, 0.05], [-0.14, 0.18, 0]);
     add(metreRound(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 24).rotateZ(Math.PI / 2), 0.57, 0.5), cloth('linen-natural'), [x + 0.75, 0.57, 0.25]);
     hangingLantern([x + 0.95, 1.55, 0.75]);
     views.push({ id: 'cushions', label: 'Cushions on a deodar bench', position: [x + 0.4, 1.15, 1.9], target: [x, 0.55, 0.2] });
+    views.push({ id: 'cushions-1.5m', label: 'Cushions at 1.5 m (sozni and plain wool)', position: [x + 0.35, 1.05, 1.5], target: [x + 0.15, 0.65, 0.1] });
   }
   {
     // the rug room (behind the stations): every library rug in its three sizes, each with the shared fringe
@@ -405,6 +415,21 @@ export function buildGallery(): Gallery {
   });
 
   return { root, views, lamps, lanterns, materials: mats, fireMeshes };
+}
+
+/** A rounded rectangle in the x-y plane (width w, height h, corner radius r), closed: for piping round a cushion face. */
+function roundedRectPath(w: number, h: number, r: number): THREE.CurvePath<THREE.Vector3> {
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  const x = w / 2 - r, y = h / 2 - r;
+  const pts: [number, number][] = [];
+  for (const [cx, cy, a0] of [[x, y, 0], [-x, y, Math.PI / 2], [-x, -y, Math.PI], [x, -y, 1.5 * Math.PI]] as [number, number, number][]) {
+    for (let i = 0; i <= 6; i++) { const a = a0 + (i / 6) * (Math.PI / 2); pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+    path.add(new THREE.LineCurve3(new THREE.Vector3(ax, ay, 0), new THREE.Vector3(bx, by, 0)));
+  }
+  return path;
 }
 
 /** Length of a polyline in the y-z plane. */

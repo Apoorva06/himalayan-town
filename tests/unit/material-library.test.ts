@@ -85,7 +85,7 @@ describe('catalogue schema and validation (ML1)', () => {
 
   it('textiles (phase 2): every textile has a valid textile block, real thread scale and in-band colourways', () => {
     const tex = CATALOGUE.materials.filter((m) => m.kind === 'textile') as TextileDef[];
-    expect(tex.map((m) => m.id).sort()).toEqual(['blanket-wool', 'cotton-soft', 'cushion-upholstery', 'kashmiri-sozni', 'kullu-shawl-border',
+    expect(tex.map((m) => m.id).sort()).toEqual(['blanket-wool', 'cotton-soft', 'cushion-upholstery', 'kashmiri-sozni', 'kashmiri-sozni-charcoal', 'kashmiri-sozni-maroon', 'kullu-shawl-border',
       'linen-natural', 'rug-dhurrie', 'rug-dhurrie-large', 'rug-dhurrie-runner', 'rug-fringe', 'rug-kashmiri-pile', 'rug-kashmiri-pile-large',
       'rug-kashmiri-pile-runner', 'wool-himalayan']);
     for (const m of tex) {
@@ -149,7 +149,7 @@ describe('catalogue schema and validation (ML1)', () => {
 
   it('silk embroidery is the only textile on MeshPhysical (sheen); sozni at a stitch-resolving scale', () => {
     const silk = CATALOGUE.materials.filter((m) => (m as TextileDef).textile?.silk).map((m) => m.id);
-    expect(silk).toEqual(['kashmiri-sozni']);
+    expect(silk).toEqual(['kashmiri-sozni', 'kashmiri-sozni-charcoal', 'kashmiri-sozni-maroon']);
     const set = CATALOGUE.sets[getMaterial('kashmiri-sozni').maps.color!];
     expect((getMaterial('kashmiri-sozni').tileMetres / set.size) * 1000).toBeLessThan(0.3); // mm per pixel: a 0.8 mm stitch spans 3 px or more
   });

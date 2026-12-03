@@ -80,6 +80,8 @@ def main():
         w(f'| {k} | {c[0]}-{c[1]} | {s} | {y[0]}-{y[1]} |')
     w('\n* **Anti-tiling.** Large surfaces get macro variation (brightness, saturation and roughness change over `macroMetres`); wood, stone and '
       'plaster can also blend in a second sample of their own colour map (rotated for stone and plaster, never for wood, so the grain keeps its direction).')
+    w('* **No transmission.** Town glass is plain transparency (opacity, no depth write, a little emissive when lit). '
+      '`KHR_materials_transmission` renders the scene twice; the asset audit rejects it and `prepareLibraryProp()` replaces it in loaded props.')
     w('* **One cache.** Each map file is loaded once; materials that tile it differently share the image on the GPU. Materials are cached by id + venue + override.')
     w('* **Compression.** KTX2 ETC1S with mipmaps through `tools/textures/compress.py` (the project setting); JPEG kept for comparisons.')
     w('* **Sources.** Poly Haven (CC0) with licence snapshots in `assets-src/licences/` and manifest entries, or own work (`tools/materials/procedural.py`, '
@@ -156,6 +158,13 @@ def main():
       'large 3.6 x 2.6 m) with their own drawings, all ending in the shared fringe (`createRugFringe`, material `rug-fringe`: wool tassels, '
       'one merged mesh per rug). Dreamy pass: softer, warmer fibre fuzz on wool, blanket, cushions, Kullu band and pile carpet, judged under '
       'lantern light at dusk and at night.\n')
+    w('**Realism pass (4 Dec 2026).** The sozni is now a jaal: an ogee trellis of stitched vines (with a chain-stitch echo) holding a '
+      'different kairi in each cell (own size, bend, tip curl, mirror and jitter; concentric chain echoes; an inner leaf spray and flower), '
+      'chinar leaves at the nodes, leaf sprays and small kairi buds, and few flowers. Muted vegetable dyes (madder, indigo, mustard, moss, '
+      'ivory), each worked in three tonal steps within a motif and slightly faded towards the cloth. The ground is a raffal / pashmina twill '
+      '(1.2 mm ribs) with heathered fibres and fuzz, in three colourways sharing one normal and ORM map: `kashmiri-sozni` (oatmeal), '
+      '`kashmiri-sozni-charcoal`, `kashmiri-sozni-maroon`. Plain wool (`wool-himalayan`) now has heathered yarn, a stronger weave relief and '
+      'macro variation, so plain cushions read as woven wool; the gallery cushions show piping and a tufted button.\n')
     w('**Named band exceptions** (`bandExceptions` in `textiles.json`): colours approved outside or at the edge of their band, each with its '
       'own limit, reason and approval date; the validator accepts them only for that material and that exact tint.\n')
     w('| Name | Material | Tint | Own limit (C / s) | Approved | Reason |\n|---|---|---|---|---|---|')

@@ -562,6 +562,22 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: own-work
 - Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
+## tex-pattern-sozni-charcoal-color-1k
+
+- File: `textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-sozni-charcoal-color-1k-ktx2
+
+- File: `textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
 ## tex-pattern-sozni-color-1k
 
 - File: `textures/pattern-sozni/pattern-sozni_color_1k.jpg`
@@ -573,6 +589,22 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 ## tex-pattern-sozni-color-1k-ktx2
 
 - File: `textures/pattern-sozni/pattern-sozni_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-pattern-sozni-maroon-color-1k
+
+- File: `textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-pattern-sozni-maroon-color-1k-ktx2
+
+- File: `textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.ktx2`
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work
