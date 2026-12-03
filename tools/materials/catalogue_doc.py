@@ -149,6 +149,19 @@ def main():
       'reference photos (Kullu shawl borders, Kashmiri sozni and aari work, Himalayan dhurries, Kashmiri carpets, Gaddi blankets); no motif '
       'is copied. Colourways (`palette`) are checked against the textile band. The band is judged on the mean colour, so a patterned '
       'textile\'s mean is calm (Kullu C 0.03) while single motifs reach about C 0.17 by design. Fringes are left to the venues.\n')
+    w('**ML2 follow-up (4 Dec 2026).** Kashmiri embroidery reworked to read as real sozni/aari work: a dense vine lattice of paisleys and chinar '
+      'leaves packed with flowers and leaflets (0.25 m tile, 0.24 mm per pixel), satin fills whose stitch direction follows each motif, aari '
+      'chain-stitch outlines, raised relief, silk-low roughness on the stitches (0.46 against 0.93 on the wool ground) and a MeshPhysical '
+      'sheen (warm, roughness 0.35): the only textile on MeshPhysical. Rugs in three sizes per design (runner 2.6 x 0.8, medium 2.0 x 1.4, '
+      'large 3.6 x 2.6 m) with their own drawings, all ending in the shared fringe (`createRugFringe`, material `rug-fringe`: wool tassels, '
+      'one merged mesh per rug). Dreamy pass: softer, warmer fibre fuzz on wool, blanket, cushions, Kullu band and pile carpet, judged under '
+      'lantern light at dusk and at night.\n')
+    w('**Named band exceptions** (`bandExceptions` in `textiles.json`): colours approved outside or at the edge of their band, each with its '
+      'own limit, reason and approval date; the validator accepts them only for that material and that exact tint.\n')
+    w('| Name | Material | Tint | Own limit (C / s) | Approved | Reason |\n|---|---|---|---|---|---|')
+    for e in load('textiles.json').get('bandExceptions', []):
+        w(f'| {e["name"]} | `{e["material"]}` | {e["tint"]} | {e["limit"]["c"]} / {e["limit"]["s"]} | {e["approved"]} | {e["reason"]} |')
+    w('')
     w('| id | Weave | Thread (mm) | Weave repeat (m) | Pattern | Fuzz (sheen) | Palette |\n|---|---|---|---|---|---|---|')
     for m in materials:
         t = m.get('textile')
@@ -161,6 +174,29 @@ def main():
         else:
             pat = 'tinted weave' if t['pattern'] == 'none' else f'{m["maps"]["color"]} every {m["tileMetres"]} m'
         w(f'| `{m["id"]}` | {t["weave"]} | {t["threadMetres"] * 1000:.1f} | {m["tileMetres"]} | {pat} | {t["sheen"]} | {", ".join(t.get("palette", {}).keys()) or "-"} |')
+    w('\n## Visual refinement backlog\n')
+    w('Recorded 4 Dec 2026 at the user\'s request; **not implemented yet**. Each item becomes its own milestone when approved.\n')
+    w('### VR.1 Shared furniture materials (fabric colour variants)\n')
+    w('* Every furniture part gets its own material slot: upholstery, cushions, wooden frame, legs, metal fittings. No upholstery colour '
+      'is hard-coded or baked into geometry (vertex colours may vary tone, never hue).')
+    w('* Sofa and armchair colours are refined later through the library: reusable fabric materials (`cushion-upholstery`, '
+      '`wool-himalayan`, `linen-natural`, `cotton-soft`, `kashmiri-sozni`) plus **colour variants**.')
+    w('* Planned catalogue mechanism: a `variants` map per fabric (name -> tint, optional brightness/roughness), extending today\'s '
+      '`palette`; each variant checked against the textile band (or a named band exception). A piece of furniture refers to '
+      '`{ material: "cushion-upholstery", variant: "indigo" }`; venues and houses pick variants in data, not code. '
+      '`createTownMaterial(id, { variant })` returns the shared, cached instance per variant.')
+    w('* Compatibility rule for new models now: keep upholstery, cushion, frame and fitting as separate material slots (separate glTF '
+      'materials or mesh groups) so the variants can be applied without remodelling.\n')
+    w('### VR.2 Shared book asset library\n')
+    w('* Replace the generic coloured books on today\'s shelves with a reusable system shared by The Mountain Table, the Literary Café '
+      'and Chitthi Ghar.')
+    w('* Readable **original** titles and author names on the spines (our own invented books; no copyrighted cover or spine art), with '
+      'varied sizes, typography (OFL fonts), colours and binding (cloth, leather, paper), and natural arrangement: leaning, stacked, '
+      'gaps, a few lying flat.')
+    w('* Planned as a shared spine texture atlas (own work, KTX2, 1K-2K for a whole set) plus instanced book geometry (one draw call per '
+      'shelf group); per-book UV rectangle, size and tilt in data. Book materials reuse `leather-aged`, `linen-natural` and paper.')
+    w('* Curated per venue: The Mountain Table\'s books around mountains, travel, literature, culture and human connection; other venues get '
+      'their own lists.\n')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text('\n'.join(L) + '\n', encoding='utf-8', newline='\n')
     print('wrote', OUT.relative_to(PROJECT))

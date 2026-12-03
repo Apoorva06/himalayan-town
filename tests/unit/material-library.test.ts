@@ -2,10 +2,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  applyOverride, checkOverride, colourReport, COLOUR_SPACE, gpuBytes, MAX_RESOLUTION, mapFile, oklch, RESOLUTION_BUDGET, srgbToLinear,
+  applyOverride, checkOverride, colourAllowed, colourReport, COLOUR_SPACE, gpuBytes, MAX_RESOLUTION, mapFile, oklch, RESOLUTION_BUDGET, srgbToLinear,
   validateCatalogue, type Catalogue,
 } from '../../src/materials/rules';
 import { screenColour } from '../../src/materials/tone';
+import { createRugFringe } from '../../src/materials/fringe';
 import {
   CATALOGUE, GLOW_BY_LIGHT, catalogueErrors, getMaterial, resolveMaterial, texturesFor, venueGpuBytes, venueMaterialIds, venueTextureFiles,
 } from '../../src/materials/catalogue';
@@ -85,16 +86,72 @@ describe('catalogue schema and validation (ML1)', () => {
   it('textiles (phase 2): every textile has a valid textile block, real thread scale and in-band colourways', () => {
     const tex = CATALOGUE.materials.filter((m) => m.kind === 'textile') as TextileDef[];
     expect(tex.map((m) => m.id).sort()).toEqual(['blanket-wool', 'cotton-soft', 'cushion-upholstery', 'kashmiri-sozni', 'kullu-shawl-border',
-      'linen-natural', 'rug-dhurrie', 'rug-kashmiri-pile', 'wool-himalayan']);
+      'linen-natural', 'rug-dhurrie', 'rug-dhurrie-large', 'rug-dhurrie-runner', 'rug-fringe', 'rug-kashmiri-pile', 'rug-kashmiri-pile-large',
+      'rug-kashmiri-pile-runner', 'wool-himalayan']);
     for (const m of tex) {
       expect(m.textile.threadMetres).toBeLessThan(0.01);
       expect(Object.keys(textiles.textiles[0])).toEqual(expect.arrayContaining(['id', 'maps', 'tileMetres', 'textile', 'dusk', 'twilight']));
-      for (const hex of Object.values(m.textile.palette ?? {})) expect(colourReport({ ...m, tint: hex }, CATALOGUE.stats).ok, `${m.id} ${hex}`).toBe(true);
+      for (const hex of Object.values(m.textile.palette ?? {})) expect(colourAllowed({ ...m, tint: hex }, CATALOGUE.stats, CATALOGUE.exceptions), `${m.id} ${hex}`).toBe(true);
     }
     // a too-bright dye in a palette is rejected
     const cat = clone();
     (cat.materials.find((x) => x.id === 'wool-himalayan') as TextileDef).textile.palette = { neon: '#ff00a0' };
     expect(validateCatalogue(cat).join()).toMatch(/palette neon/);
+  });
+
+  it('named band exception crimson-dark (4 Dec 2026): allowed only for its material and tint, within its own limit', () => {
+    const e = CATALOGUE.exceptions!.find((x) => x.name === 'crimson-dark')!;
+    expect(e).toMatchObject({ material: 'wool-himalayan', tint: '#5a0d1b' });
+    expect(e.reason.length).toBeGreaterThan(40);
+    const wool = getMaterial('wool-himalayan');
+    // the hall's crimson_dark is allowed on the wool, as a palette colourway and as a venue override
+    expect(colourAllowed({ ...wool, tint: '#5a0d1b' }, CATALOGUE.stats, CATALOGUE.exceptions)).toBe(true);
+    expect(checkOverride(wool, { tint: '#5a0d1b', brightness: 0.6 }, CATALOGUE.stats, CATALOGUE.exceptions)).toEqual([]);
+    // the mechanism: an out-of-band tint passes only when named, only for its material and exact tint, within its own limit
+    const loud = { ...e, name: 'test-loud', tint: '#c0001a', limit: { c: 0.25, s: 0.7 } };
+    expect(colourAllowed({ ...wool, tint: '#c0001a' }, CATALOGUE.stats, [])).toBe(false);
+    expect(colourAllowed({ ...wool, tint: '#c0001a' }, CATALOGUE.stats, [loud])).toBe(true);
+    expect(colourAllowed({ ...wool, tint: '#c0001b' }, CATALOGUE.stats, [loud])).toBe(false);
+    expect(colourAllowed({ ...getMaterial('cotton-soft'), tint: '#c0001a' }, CATALOGUE.stats, [loud])).toBe(false);
+    expect(colourAllowed({ ...wool, tint: '#c0001a' }, CATALOGUE.stats, [{ ...loud, limit: { c: 0.1, s: 0.3 } }])).toBe(false);
+    // an exception without a reason is invalid
+    const cat = clone();
+    cat.exceptions = [{ ...e, reason: '' }];
+    expect(validateCatalogue(cat).join()).toMatch(/needs a reason/);
+  });
+
+  it('rugs come in three sizes with their own drawings, all fringed by the shared fringe', () => {
+    const sizes = (prefix: string) => CATALOGUE.materials.filter((m) => m.id.startsWith(prefix) && m.fit).map((m) => m.fit!.sizeMetres.join('x')).sort();
+    expect(sizes('rug-dhurrie')).toEqual(['2.6x0.8', '2x1.4', '3.6x2.6']);
+    expect(sizes('rug-kashmiri-pile')).toEqual(['2.6x0.8', '2x1.4', '3.6x2.6']);
+    const colourSets = CATALOGUE.materials.filter((m) => m.fit).map((m) => m.maps.color);
+    expect(new Set(colourSets).size).toBe(colourSets.length); // no size reuses another's stretched drawing
+    for (const m of CATALOGUE.materials.filter((x) => x.fit)) expect((m as TextileDef).textile.fringe).toBe(true);
+  });
+
+  it('fringe geometry: tassels at both short ends, outside the rug, lying near the floor, one merged mesh', () => {
+    const g = createRugFringe([2.0, 1.4], { spacing: 0.012, length: 0.07 });
+    const p = g.attributes.position;
+    let minX = Infinity, maxX = -Infinity, maxY = -Infinity, inside = 0;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i);
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); maxY = Math.max(maxY, p.getY(i));
+      if (x > 0.001 && x < 1.999) inside++;
+    }
+    expect(inside).toBe(0);
+    expect(minX).toBeLessThan(-0.05);
+    expect(maxX).toBeGreaterThan(2.05);
+    expect(maxY).toBeLessThan(0.016);
+    expect(g.attributes.uv).toBeDefined();
+    // about 1.4 / 0.012 = 116 tassels per end, two ribbons each
+    expect(p.count / 6 / 5).toBeCloseTo(2 * 2 * 116, -1);
+  });
+
+  it('silk embroidery is the only textile on MeshPhysical (sheen); sozni at a stitch-resolving scale', () => {
+    const silk = CATALOGUE.materials.filter((m) => (m as TextileDef).textile?.silk).map((m) => m.id);
+    expect(silk).toEqual(['kashmiri-sozni']);
+    const set = CATALOGUE.sets[getMaterial('kashmiri-sozni').maps.color!];
+    expect((getMaterial('kashmiri-sozni').tileMetres / set.size) * 1000).toBeLessThan(0.3); // mm per pixel: a 0.8 mm stitch spans 3 px or more
   });
 
   it('textile scale rules: pattern scale, fitted rugs and missing textile blocks', () => {

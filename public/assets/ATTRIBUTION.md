@@ -738,6 +738,38 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: own-work
 - Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
+## tex-rug-dhurrie-large-color-1k
+
+- File: `textures/rug-dhurrie-large/rug-dhurrie-large_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-rug-dhurrie-large-color-1k-ktx2
+
+- File: `textures/rug-dhurrie-large/rug-dhurrie-large_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-rug-dhurrie-runner-color-1k
+
+- File: `textures/rug-dhurrie-runner/rug-dhurrie-runner_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-rug-dhurrie-runner-color-1k-ktx2
+
+- File: `textures/rug-dhurrie-runner/rug-dhurrie-runner_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
 ## tex-rug-kashmiri-color-1k
 
 - File: `textures/rug-kashmiri/rug-kashmiri_color_1k.jpg`
@@ -749,6 +781,38 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 ## tex-rug-kashmiri-color-1k-ktx2
 
 - File: `textures/rug-kashmiri/rug-kashmiri_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-rug-kashmiri-large-color-1k
+
+- File: `textures/rug-kashmiri-large/rug-kashmiri-large_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-rug-kashmiri-large-color-1k-ktx2
+
+- File: `textures/rug-kashmiri-large/rug-kashmiri-large_color_1k.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-rug-kashmiri-runner-color-1k
+
+- File: `textures/rug-kashmiri-runner/rug-kashmiri-runner_color_1k.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).
+
+## tex-rug-kashmiri-runner-color-1k-ktx2
+
+- File: `textures/rug-kashmiri-runner/rug-kashmiri-runner_color_1k.ktx2`
 - Author: Himalayan Town project (own work)
 - Licence: own-work
 - Source: own-work

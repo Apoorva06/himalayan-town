@@ -246,104 +246,294 @@ def chinar(cv, cx, cy, size, angle, fill, vein, relief=1.0):
         cv.paint(idx, aa(np.maximum(dv, d), px), vein, relief * 1.1)
 
 
-SOZNI = {'ground': '#ece3d0', 'maroon': '#7d2230', 'rose': '#b84a52', 'leaf': '#4f6b3a', 'gold': '#c99a3e', 'blue': '#3b5a7a',
-         'brown': '#6b4a32'}
+# ---------------------------------------------------------------- sozni (ML2 follow-up, 4 Dec 2026): stitched, not printed
+
+class Stitches:
+    """Per-pixel stitch data on top of a Canvas: kind (0 ground, 1 satin fill, 2 chain outline) and a phase whose integer
+    steps are individual stitches (satin) or chain loops (aari). The relief, sheen and thread shading are made from these."""
+
+    def __init__(self, cv):
+        self.cv = cv
+        self.kind = np.zeros((cv.n, cv.n), dtype=np.int8)
+        self.phase = np.zeros((cv.n, cv.n))
+        self.height = np.zeros((cv.n, cv.n))
+
+    def satin(self, idx, mask, colour, phase, raised=1.0):
+        m = np.clip(mask, 0, 1)
+        self.cv.paint(idx, m, colour)
+        on = m > 0.5
+        k, p, h = self.kind[idx], self.phase[idx], self.height[idx]
+        k[on], p[on], h[on] = 1, np.broadcast_to(phase, m.shape)[on], raised
+        self.kind[idx], self.phase[idx], self.height[idx] = k, p, h
+
+    def chain(self, idx, mask, colour, along, raised=1.15):
+        m = np.clip(mask, 0, 1)
+        self.cv.paint(idx, m, colour)
+        on = m > 0.5
+        k, p, h = self.kind[idx], self.phase[idx], self.height[idx]
+        k[on], p[on], h[on] = 2, np.broadcast_to(along, m.shape)[on], raised
+        self.kind[idx], self.phase[idx], self.height[idx] = k, p, h
+
+
+SATIN = 0.0008   # metres between satin stitches (silk floss)
+LOOP = 0.0019    # metres per chain-stitch loop (aari hook)
+
+
+def sz_paisley(st, cx, cy, size, angle, fill, edge, inner):
+    """Paisley: satin fill fanning from the belly, an aari chain outline, an inner chain echo and a satin rosette."""
+    cv = st.cv
+    px = cv.w / cv.n
+    idx, lx, ly = cv.window(cx, cy, size * 1.25, size * 1.25)
+    ca, sa = math.cos(angle), math.sin(angle)
+    x, y = lx * ca + ly * sa, -lx * sa + ly * ca
+    d = np.full(np.broadcast(x, y).shape, 9.0)
+    for t in np.linspace(0, 1, 40):
+        r = size * 0.42 * (1 - t) ** 0.85 + px * 0.5
+        d = np.minimum(d, np.hypot(x - size * 0.42 * t ** 2.4, y - size * (-0.35 + 1.05 * t)) - r)
+    bx, by = 0.0, -size * 0.18
+    th = np.arctan2(y - by, x - bx)
+    rr = np.hypot(x - bx, y - by)
+    circ = 2 * math.pi * size * 0.3
+    st.satin(idx, aa(d + size * 0.05, px), fill, th / (2 * math.pi) * circ / SATIN)
+    st.chain(idx, aa(np.abs(d + size * 0.025) - size * 0.022, px), edge, th / (2 * math.pi) * 2 * math.pi * size * 0.45 / LOOP)
+    st.chain(idx, aa(np.abs(d + size * 0.15) - size * 0.016, px), inner, th / (2 * math.pi) * 2 * math.pi * size * 0.3 / LOOP)
+    st.chain(idx, aa(np.abs(d + size * 0.24) - size * 0.012, px), edge, th / (2 * math.pi) * 2 * math.pi * size * 0.22 / LOOP)
+    for j in range(6):  # rosette in the belly: six satin petals, stitches across each petal
+        a = j * math.pi / 3
+        ex, ey = math.cos(a), math.sin(a)
+        u = (x - bx) * ex + (y - by) * ey - size * 0.09
+        v = -(x - bx) * ey + (y - by) * ex
+        st.satin(idx, aa(np.hypot(u / 1.6, v) - size * 0.045, px), inner, u / SATIN, 1.1)
+    st.satin(idx, aa(rr - size * 0.04, px), edge, (x - bx) / SATIN, 1.2)
+
+
+def sz_chinar(st, cx, cy, size, angle, fill, vein):
+    """Chinar leaf: five lobes in satin, stitches fanning from the stem; chain-stitched veins and stem."""
+    cv = st.cv
+    px = cv.w / cv.n
+    idx, lx, ly = cv.window(cx, cy, size * 1.3, size * 1.3)
+    ca, sa = math.cos(angle), math.sin(angle)
+    x, y = lx * ca + ly * sa, -lx * sa + ly * ca
+    th = np.arctan2(y, x) - math.pi / 2
+    lobes = 0.5 + 0.5 * np.abs(np.cos(2.5 * th)) ** 1.6
+    r = size * (0.45 + 0.55 * lobes) * (1 - 0.25 * (np.cos(th) < -0.6))
+    d = np.hypot(x, y) - r * 0.6
+    st.satin(idx, aa(d, px), fill, (np.arctan2(y, x) / (2 * math.pi)) * 2 * math.pi * size * 0.35 / SATIN)
+    along = np.hypot(x, y) / LOOP
+    st.chain(idx, aa(segment(x, y, 0, -size * 0.25, size * 0.04, -size * 0.8) - size * 0.02, px), vein, -y / LOOP)
+    for k in range(5):
+        a = math.pi / 2 + (k - 2) * 0.55
+        ex, ey = math.cos(a), math.sin(a)
+        t = np.clip(x * ex + y * ey, 0, size * 0.5)
+        dv = np.hypot(x - t * ex, y - t * ey) - size * 0.016
+        st.chain(idx, aa(np.maximum(dv, d + size * 0.02), px), vein, along)
+
+
+def sz_leaflet(st, cx, cy, length, angle, colour):
+    """A small leaf on a vine: satin stitches laid across its width, so the ridges step along its axis."""
+    cv = st.cv
+    px = cv.w / cv.n
+    idx, lx, ly = cv.window(cx, cy, length, length)
+    ca, sa = math.cos(angle), math.sin(angle)
+    x, y = lx * ca + ly * sa, -lx * sa + ly * ca
+    d = np.hypot(x / (length * 0.5), y / (length * 0.22)) - 1
+    st.satin(idx, aa(d * length * 0.22, px), colour, x / SATIN, 0.9)
+
+
+def sz_flower(st, cx, cy, r, petals, colour, centre):
+    cv = st.cv
+    px = cv.w / cv.n
+    idx, lx, ly = cv.window(cx, cy, r * 1.3, r * 1.3)
+    for j in range(petals):
+        a = j * 2 * math.pi / petals
+        ex, ey = math.cos(a), math.sin(a)
+        u = lx * ex + ly * ey - r * 0.55
+        v = -lx * ey + ly * ex
+        st.satin(idx, aa(np.hypot(u / 1.5, v) - r * 0.32, px), colour, v / SATIN, 0.85)
+    st.satin(idx, aa(np.hypot(lx, ly) - r * 0.28, px), centre, lx / SATIN, 1.05)
+
+
+SOZNI = {'ground': '#ece2cc', 'maroon': '#7a1f2c', 'rose': '#b44a55', 'saffron': '#c99434', 'olive': '#5d6b34', 'leaf': '#3f6440',
+         'indigo': '#2f4a72', 'teal': '#2f6a6a', 'ivory': '#f1e7d2', 'brown': '#6b4630'}
 
 
 def pattern_sozni(n=1024):
-    """Kashmiri sozni / aari-style embroidery field, 0.4 m tile: an offset lattice of paisleys and chinar leaves with small
-    flower sprigs, worked in fine stitches (stitch direction gives the relief) on a pale pashmina-like ground."""
-    W = H = 0.4
-    cv = Canvas(n, W, H, SOZNI['ground'])
+    """Kashmiri sozni / aari-style field (own design), 0.25 m tile: a scrolling vine lattice carrying paisleys and chinar leaves,
+    packed edge to edge with leaflets, five-petal flowers and buds. Every motif is worked in satin stitches whose direction
+    follows its shape, outlined in aari chain stitch; the relief and the lower, silk-like roughness come from the stitches."""
+    W = H = 0.25
     s = SOZNI
+    cv = Canvas(n, W, H, s['ground'])
+    st = Stitches(cv)
     rng = np.random.default_rng(141)
-    # sinuous vines run across the tile (whole periods, so they tile) and carry the motifs
     u, v = grid(n)
-    for k in range(4):
-        yc = (k + 0.5) * H / 4
-        vine = np.abs(v * H - yc - 0.018 * np.sin(2 * np.pi * u * 2 + k * 1.7)) - 0.0012
-        cv.paint((slice(None), slice(None)), aa(vine, W / n), s['leaf'], 0.5)
-    for row in range(4):
-        for col in range(4):
-            cx = (col + 0.5 * (row % 2) + 0.25) * W / 4
-            cy = (row + 0.5) * H / 4 + 0.018 * math.sin(2 * math.pi * (cx / W) * 2 + row * 1.7)
+    px = W / n
+    # vines: three meanders (whole periods across the tile, so they tile), stem in diagonal satin
+    for k in range(3):
+        yc = (k + 0.5) * H / 3
+        off = np.abs(v * H - yc - 0.012 * np.sin(2 * np.pi * u * 3 + k * 1.9)) - 0.0011
+        st.satin((slice(None), slice(None)), aa(off, px), s['olive'], ((u * W + v * H) / 1.414) / SATIN, 0.8)
+    # leaflets along the vines first (the big motifs are worked over them)
+    for k in range(3):
+        yc = (k + 0.5) * H / 3
+        for j in range(22):
+            x = (j + 0.5) * W / 22
+            slope = 0.012 * 2 * math.pi * 3 / W * math.cos(2 * math.pi * x / W * 3 + k * 1.9)
+            y = yc + 0.012 * math.sin(2 * math.pi * x / W * 3 + k * 1.9)
+            side = 1 if j % 2 else -1
+            a = math.atan(slope) + side * 0.8
+            sz_leaflet(st, x + 0.006 * math.cos(a), y + 0.006 * math.sin(a), 0.011, a, s['leaf'] if j % 3 else s['olive'])
+    # curling tendrils between the vines, each ending in a small spiral, with leaflets
+    for k in range(3):
+        for j in range(6):
+            x0 = (j + 0.25 + 0.5 * (k % 2)) * W / 6
+            y0 = (k + 0.5) * H / 3 + 0.012 * math.sin(2 * math.pi * x0 / W * 3 + k * 1.9)
+            sgn = 1 if (j + k) % 2 else -1
+            pts = [(x0 + 0.004 * t * 8 * math.cos(1.2 + t * 4.5) * (1 - 0.5 * t), y0 + sgn * (0.012 * t + 0.006 * math.sin(t * 4.5) * (1 - 0.5 * t)))
+                   for t in np.linspace(0, 1, 18)]
+            for (ax, ay), (bx2, by2) in zip(pts, pts[1:]):
+                idx, lx, ly = cv.window((ax + bx2) / 2, (ay + by2) / 2, 0.006, 0.006)
+                dseg = segment(lx + (ax + bx2) / 2, ly + (ay + by2) / 2, ax, ay, bx2, by2) - 0.0007
+                st.chain(idx, aa(dseg, px), s['olive'], (lx + ly) / LOOP, 0.9)
+            mx, my = pts[9]
+            sz_leaflet(st, mx, my, 0.01, sgn * 0.6 + 1.2, s['leaf'])
+    pal = [(s['rose'], s['maroon'], s['saffron']), (s['indigo'], s['maroon'], s['ivory']), (s['teal'], s['indigo'], s['saffron'])]
+    for row in range(3):
+        for col in range(3):
+            cx = (col + 0.5 * (row % 2) + 0.25) * W / 3
+            cy = (row + 0.5) * H / 3 + 0.012 * math.sin(2 * math.pi * (cx / W) * 3 + row * 1.9)
             if (row + col) % 2 == 0:
-                paisley(cv, cx, cy, 0.036, rng.uniform(-0.35, 0.35), [s['rose'], s['blue']][col % 2], s['maroon'], s['gold'])
+                f, e, i = pal[(row + col) % 3]
+                sz_paisley(st, cx, cy + 0.004, 0.05, rng.uniform(-0.4, 0.4), f, e, i)
             else:
-                chinar(cv, cx, cy + 0.004, 0.026, rng.uniform(-0.5, 0.5), [s['leaf'], s['brown'], s['gold']][(row + col) % 3], s['gold'] if col % 3 else s['maroon'])
-            for j in range(4):  # small flowers along the vine
-                fx = cx + W / 8 + (j - 1.5) * 0.012
-                fy = cy + 0.022 * math.sin(j * 2.1) + H / 8
-                for q in range(5):
-                    a = q * 2 * math.pi / 5
-                    disc(cv, fx + 0.0035 * math.cos(a), fy + 0.0035 * math.sin(a), 0.0022, [s['rose'], s['blue'], s['gold']][(j + row) % 3], 0.7)
-                disc(cv, fx, fy, 0.0015, s['gold'], 0.8)
-    # stitch texture: fine diagonal satin stitches inside the embroidered areas
-    u, v = grid(n)
-    stitch = 0.5 + 0.5 * np.sin(2 * np.pi * (u + v) * 260 + 2.0 * fft_noise(n, 1.4, 142))
-    emb = cv.relief > 0.05
-    cv.col *= np.where(emb[..., None], (0.9 + 0.16 * stitch)[..., None], 1.0)
-    cv.relief = cv.relief * (0.75 + 0.25 * stitch)
-    return finish_pattern(cv, weave_seed=143, wool=False, relief_strength=4.0, own_relief=True)
+                sz_chinar(st, cx, cy + 0.005, 0.036, rng.uniform(-0.5, 0.5), [s['leaf'], s['brown'], s['saffron']][(row + col) % 3],
+                          s['saffron'] if col % 2 else s['ivory'])
+    # pack the remaining ground with flowers, leaf pairs and buds (rejection sampling on the covered area, wrapping)
+    covered = st.kind > 0
+    flowers = 0
+    # largest first, so flowers take the big gaps and leaf pairs and buds only the small ones left
+    for r, tries in ((0.0095, 3000), (0.0075, 3000), (0.006, 3000), (0.0045, 3000), (0.003, 1500)):
+        for _ in range(tries):
+            x, y = rng.uniform(0, W), rng.uniform(0, H)
+            ix, iy = int(x / px), int(y / px)
+            m = int((r + 0.0005) / px) + 1
+            win = covered[np.ix_(np.arange(iy - m, iy + m) % n, np.arange(ix - m, ix + m) % n)]
+            if win.any():
+                continue
+            if r > 0.0055:
+                sz_flower(st, x, y, r, 5 if flowers % 3 else 6, [s['rose'], s['indigo'], s['saffron'], s['teal'], s['maroon']][flowers % 5],
+                          s['saffron'] if flowers % 5 != 2 else s['maroon'])
+            elif r > 0.004:
+                a = rng.uniform(0, math.pi)
+                for side in (-1, 1):
+                    sz_leaflet(st, x + side * 0.0026 * math.cos(a), y + side * 0.0026 * math.sin(a), 0.0075, a + side * 0.35, s['leaf'] if flowers % 2 else s['olive'])
+            else:
+                a = rng.uniform(0, math.pi)
+                sz_leaflet(st, x, y, 0.0058, a, [s['maroon'], s['rose'], s['indigo']][flowers % 3])
+            covered[np.ix_(np.arange(iy - m, iy + m) % n, np.arange(ix - m, ix + m) % n)] = True
+            flowers += 1
+    # thread shading: each satin stitch is a slightly rounded strand, each chain loop a small bump
+    satin = np.abs(np.sin(np.pi * st.phase)) ** 0.6
+    loops = 0.5 + 0.5 * np.cos(2 * np.pi * st.phase)
+    strand = np.where(st.kind == 1, satin, np.where(st.kind == 2, loops, 0.0))
+    stitched = st.kind > 0
+    cv.col *= np.where(stitched[..., None], (0.82 + 0.3 * strand)[..., None], 1.0)
+    tone = fft_noise(n, 1.8, 143)
+    cv.col *= (0.95 + 0.08 * tone)[..., None]
+    ground = 0.5 + 0.5 * np.sin(2 * np.pi * u * 520) * np.sin(2 * np.pi * v * 520)  # fine pashmina weave, 0.48 mm
+    height = np.where(stitched, 0.55 * st.height + 0.35 * strand * st.height, 0.08 * ground) + 0.04 * fft_noise(n, 0.4, 144)
+    # roughness and AO per area only (silk satin, chain, wool ground): the per-strand shading is in the normal and colour maps,
+    # and flat areas keep this map small to download (the hall's budget, 4 Dec 2026)
+    rough = np.where(st.kind == 1, 0.46, np.where(st.kind == 2, 0.56, 0.93))
+    ao = np.where(stitched, 0.95, 0.86)
+    return {
+        'color': encode_srgb(cv.col),
+        'normal': normal_from_height(height, 5.0),
+        'orm': np.clip(np.stack([ao, rough, np.zeros_like(height)], axis=2), 0, 1),
+    }
 
 
-def rug(n, design):
-    """A whole rug, 2.0 x 1.4 m, drawn in metres (not tiling); colour only (the pile or flat weave comes from a weave set)."""
-    W, H = 2.0, 1.4
+RUG_SIZES = {'runner': (2.6, 0.8), 'medium': (2.0, 1.4), 'large': (3.6, 2.6)}
+
+
+def rug(n, design, size='medium'):
+    """A whole rug drawn in metres (not tiling); colour only (the pile or flat weave comes from a weave set). Three sizes
+    (RUG_SIZES, length x width): motif spacing stays at real scale and the layout adapts, so a large room's rug does not
+    repeat a small rug's design. The rug's length runs along u."""
+    W, H = RUG_SIZES[size]
     if design == 'dhurrie':
         p = {'ground': '#b8a589', 'a': '#8c3a2e', 'b': '#2f4a6a', 'c': '#c9a04e', 'd': '#3c3430', 'e': '#e2d8c6'}
         cv = Canvas(n, W, H, p['ground'], tile=False)
-        # Himalayan flat-weave: banded field with stepped diamonds, a plain border and end bands
         cv.rect(0, 0, W, H, p['d'])
         cv.rect(0.05, 0.05, W - 0.05, H - 0.05, p['ground'])
-        for i, (y, c) in enumerate(((0.12, p['a']), (0.32, p['b']), (0.7, p['a']), (1.08, p['b']), (1.28, p['a']))):
-            cv.rect(0.05, y - 0.035, W - 0.05, y + 0.035, c)
-            for k in range(12):
-                diamond(cv, 0.12 + k * 0.16, y, 0.045, 0.03, p['c'] if (k + i) % 2 else p['e'], stepped=4)
-        for y in (0.5, 0.9):
-            for k in range(9):
-                diamond(cv, 0.2 + k * 0.2, y, 0.08, 0.09, p['b'] if k % 2 else p['a'], stepped=6)
-                diamond(cv, 0.2 + k * 0.2, y, 0.035, 0.04, p['c'], stepped=3)
+        # rows across the width: alternate stripe bands (small lozenges) and rows of large stepped diamonds
+        rows = max(3, int(round((H - 0.1) / 0.19)))
+        step = (H - 0.1) / rows
+        for i in range(rows):
+            y = 0.05 + (i + 0.5) * step
+            count = int((W - 0.1) / 0.16)
+            if i % 2 == 0:
+                cv.rect(0.05, y - 0.035, W - 0.05, y + 0.035, p['a'] if i % 4 == 0 else p['b'])
+                for k in range(count):
+                    diamond(cv, 0.05 + (k + 0.5) * (W - 0.1) / count, y, 0.045, 0.03, p['c'] if (k + i) % 2 else p['e'], stepped=4)
+            else:
+                big = max(1, int((W - 0.1) / 0.2))
+                for k in range(big):
+                    x = 0.05 + (k + 0.5) * (W - 0.1) / big
+                    diamond(cv, x, y, 0.08, min(0.09, step * 0.45), p['b'] if k % 2 else p['a'], stepped=6)
+                    diamond(cv, x, y, 0.035, min(0.04, step * 0.2), p['c'], stepped=3)
     else:
         p = {'field': '#7a1c26', 'border': '#26324a', 'ivory': '#e3d6bb', 'gold': '#c49a48', 'green': '#4b6a46', 'rose': '#b65a5a'}
         cv = Canvas(n, W, H, p['field'], tile=False)
-        # field first: a staggered lattice of small chinar leaves and paisleys, then the medallion and corner pieces,
-        # then the border frame drawn over the edges (so nothing cuts it)
-        for j in range(9):
-            for i in range(14):
-                x, y = 0.25 + i * 0.115 + (0.057 if j % 2 else 0), 0.25 + j * 0.115
-                if x > W - 0.22 or y > H - 0.22:
-                    continue
-                if abs(x - W / 2) / 0.5 + abs(y - H / 2) / 0.36 < 1:
-                    continue
-                if (i + j) % 2:
-                    chinar(cv, x, y, 0.024, (i * 0.7) % 1.2 - 0.6, p['green'] if (i + 2 * j) % 3 else p['gold'], p['ivory'], 0)
-                else:
-                    paisley(cv, x, y, 0.035, 0.3 if j % 2 else -0.3, p['rose'], p['gold'], p['ivory'], 0)
-        diamond(cv, W / 2, H / 2, 0.46, 0.33, p['ivory'], stepped=10)
-        diamond(cv, W / 2, H / 2, 0.43, 0.305, p['border'], stepped=10)
-        diamond(cv, W / 2, H / 2, 0.34, 0.24, p['field'], stepped=8)
-        for a in range(8):
-            ang = a * math.pi / 4
-            paisley(cv, W / 2 + 0.15 * math.cos(ang), H / 2 + 0.105 * math.sin(ang), 0.06, ang - math.pi / 2, p['rose'], p['gold'], p['ivory'], 0)
-        chinar(cv, W / 2, H / 2, 0.06, 0, p['gold'], p['field'], 0)
-        for (x, y) in ((0.17, 0.17), (W - 0.17, 0.17), (0.17, H - 0.17), (W - 0.17, H - 0.17)):  # quarter medallions
-            diamond(cv, x, y, 0.24, 0.18, p['ivory'], stepped=6)
-            diamond(cv, x, y, 0.21, 0.155, p['border'], stepped=6)
-            chinar(cv, x + (0.06 if x < 1 else -0.06), y + (0.045 if y < 0.7 else -0.045), 0.025, 0, p['gold'], p['border'], 0)
-        for (x0, y0, x1, y1) in ((0, 0, W, 0.17), (0, H - 0.17, W, H), (0, 0, 0.17, H), (W - 0.17, 0, W, H)):
+        B = 0.17 if min(W, H) > 1.0 else 0.12  # border width (a runner has a narrower border)
+        # field lattice of small chinar leaves and paisleys at real spacing, kept clear of the medallions
+        meds = max(1, int(round(W / H))) if W / H > 1.6 else 1
+        med_rx, med_ry = min((W - 2 * B) / meds * 0.36, 1.0), min((H - 2 * B) * 0.36, 0.8)
+        centres = [(B + (W - 2 * B) * (k + 0.5) / meds, H / 2) for k in range(meds)]
+        j = 0
+        y = B + 0.08
+        while y < H - B - 0.05:
+            i = 0
+            x = B + 0.08 + (0.057 if j % 2 else 0)
+            while x < W - B - 0.05:
+                if all(abs(x - cx) / (med_rx * 1.15) + abs(y - cy) / (med_ry * 1.15) >= 1 for cx, cy in centres):
+                    if (i + j) % 2:
+                        chinar(cv, x, y, 0.024, (i * 0.7) % 1.2 - 0.6, p['green'] if (i + 2 * j) % 3 else p['gold'], p['ivory'], 0)
+                    else:
+                        paisley(cv, x, y, 0.035, 0.3 if j % 2 else -0.3, p['rose'], p['gold'], p['ivory'], 0)
+                x += 0.115
+                i += 1
+            y += 0.115
+            j += 1
+        for cx, cy in centres:
+            diamond(cv, cx, cy, med_rx, med_ry, p['ivory'], stepped=10)
+            diamond(cv, cx, cy, med_rx * 0.93, med_ry * 0.92, p['border'], stepped=10)
+            diamond(cv, cx, cy, med_rx * 0.74, med_ry * 0.73, p['field'], stepped=8)
+            ring = min(med_rx, med_ry) * 0.33
+            for a in range(8):
+                ang = a * math.pi / 4
+                paisley(cv, cx + ring * 1.3 * math.cos(ang), cy + ring * math.sin(ang), min(0.06, ring * 0.45), ang - math.pi / 2, p['rose'], p['gold'], p['ivory'], 0)
+            chinar(cv, cx, cy, min(0.06, ring * 0.45), 0, p['gold'], p['field'], 0)
+        q = min(W, H) * 0.17
+        for (x, y) in ((B, B), (W - B, B), (B, H - B), (W - B, H - B)):  # quarter medallions in the field corners
+            diamond(cv, x, y, q * 1.33, q, p['ivory'], stepped=6)
+            diamond(cv, x, y, q * 1.17, q * 0.86, p['border'], stepped=6)
+        for (x0, y0, x1, y1) in ((0, 0, W, B), (0, H - B, W, H), (0, 0, B, H), (W - B, 0, W, H)):
             cv.rect(x0, y0, x1, y1, p['border'], soft=0.0)
-        for (x0, y0, x1, y1) in ((0.03, 0.03, W - 0.03, 0.045), (0.03, H - 0.045, W - 0.03, H - 0.03), (0.03, 0.03, 0.045, H - 0.03),
-                                 (W - 0.045, 0.03, W - 0.03, H - 0.03), (0.155, 0.155, W - 0.155, 0.17), (0.155, H - 0.17, W - 0.155, H - 0.155),
-                                 (0.155, 0.155, 0.17, H - 0.155), (W - 0.17, 0.155, W - 0.155, H - 0.155)):
+        g1, g2 = 0.03, B - 0.015
+        for (x0, y0, x1, y1) in ((g1, g1, W - g1, g1 + 0.015), (g1, H - g1 - 0.015, W - g1, H - g1), (g1, g1, g1 + 0.015, H - g1),
+                                 (W - g1 - 0.015, g1, W - g1, H - g1), (g2, g2, W - g2, g2 + 0.015), (g2, H - g2 - 0.015, W - g2, H - g2),
+                                 (g2, g2, g2 + 0.015, H - g2), (W - g2 - 0.015, g2, W - g2, H - g2)):
             cv.rect(x0, y0, x1, y1, p['ivory'], soft=0.0)
-        for k in range(15):
-            for (y, a) in ((0.1, 0.0), (H - 0.1, math.pi)):
-                paisley(cv, 0.2 + k * 0.115, y, 0.045, a, p['rose'], p['gold'], p['ivory'], 0)
-        for k in range(9):
-            for (x, a) in ((0.1, -math.pi / 2), (W - 0.1, math.pi / 2)):
-                chinar(cv, x, 0.22 + k * 0.12, 0.03, a, p['green'], p['gold'], 0)
-    # hand-made: slightly uneven dye (abrash) in bands along the weaving direction, and wear in the middle
+        mid = B / 2 + 0.008
+        bs = 0.045 if B > 0.15 else 0.034
+        for k in range(int((W - 0.3) / 0.115)):
+            for (y, a) in ((mid, 0.0), (H - mid, math.pi)):
+                paisley(cv, 0.2 + k * 0.115, y, bs, a, p['rose'], p['gold'], p['ivory'], 0)
+        for k in range(int((H - 0.35) / 0.12)):
+            for (x, a) in ((mid, -math.pi / 2), (W - mid, math.pi / 2)):
+                chinar(cv, x, 0.22 + k * 0.12, bs * 0.66, a, p['green'], p['gold'], 0)
+    # hand-made: slightly uneven dye (abrash) in bands along the weaving direction, and wear where people walk
     u, v = grid(n)
     abrash = fft_noise(n, 2.2, 152, aniso=(1.0, 8.0))
     cv.col *= (0.9 + 0.16 * abrash)[..., None]
@@ -411,6 +601,10 @@ SETS = {
     'pattern-sozni': pattern_sozni,
     'rug-dhurrie': lambda: rug(1024, 'dhurrie'),
     'rug-kashmiri': lambda: rug(1024, 'kashmiri'),
+    'rug-dhurrie-runner': lambda: rug(1024, 'dhurrie', 'runner'),
+    'rug-dhurrie-large': lambda: rug(1024, 'dhurrie', 'large'),
+    'rug-kashmiri-runner': lambda: rug(1024, 'kashmiri', 'runner'),
+    'rug-kashmiri-large': lambda: rug(1024, 'kashmiri', 'large'),
     'pattern-lattice': pattern_lattice,
     'pattern-blanket': pattern_blanket,
 }

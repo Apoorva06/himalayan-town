@@ -38,6 +38,14 @@
         {
           "local": "floor rugs (future)",
           "library": "rug-dhurrie"
+        },
+        {
+          "local": "runners (future)",
+          "library": "rug-dhurrie-runner"
+        },
+        {
+          "local": "rug fringes (future)",
+          "library": "rug-fringe"
         }
       ],
       "emissive": [
@@ -247,11 +255,16 @@
         },
         {
           "local": "rugs (rugTexture, all styles)",
-          "library": "rug-dhurrie"
+          "library": "rug-dhurrie",
+          "note": "Rugs take the shared fringe: createRugFringe([2.0, 1.4]) with rug-fringe."
         },
         {
           "local": "table runners",
           "library": "linen-natural"
+        },
+        {
+          "local": "rug fringes",
+          "library": "rug-fringe"
         }
       ],
       "emissive": [
@@ -389,7 +402,8 @@
         },
         {
           "local": "carpet",
-          "library": "rug-kashmiri-pile"
+          "library": "rug-kashmiri-pile-large",
+          "note": "The hall is a big room: the large carpet (3.6 x 2.6 m), not a repeated medium one."
         },
         {
           "local": "crimson (cushions)",
@@ -418,6 +432,19 @@
         {
           "local": "embroidered panels, shawls on display",
           "library": "kashmiri-sozni"
+        },
+        {
+          "local": "carpet_fringe",
+          "library": "rug-fringe"
+        },
+        {
+          "local": "crimson_dark (cushions)",
+          "library": "wool-himalayan",
+          "override": {
+            "tint": "#5a0d1b",
+            "brightness": 0.8
+          },
+          "note": "Named band exception crimson-dark (textiles.json bandExceptions)."
         }
       ],
       "emissive": [
@@ -439,11 +466,11 @@
         }
       ],
       "notInLibrary": [
-        "crimson_dark (deeper than the textile band allows: use the crimson colourway darkened by light, or ask), carpet_fringe (alpha card)",
         "pinjrakari lattice, khatamband panel (venue pattern art: use wood-polished-walnut as the base material)",
         "chinar_bark, leaves, deodar, peak (nature)",
         "kahwa, ink (liquids)",
-        "snowflake, hall_doorway"
+        "snowflake, hall_doorway",
+        "aisle runner: rug-kashmiri-pile-runner is available; left out of the default load list to keep the hall within its download budget (add when an aisle is designed)"
       ]
     },
     "gallery": {

@@ -1,5 +1,8 @@
 # Moving the venues onto the shared material library (ML1 + ML2 textiles)
 
+**When:** in V04, as each building enters the town, its venue switches to the library (one venue at a time, each checked
+against its own screenshots). Until then the venues keep their own materials; nothing here changes them.
+
 The library (`src/materials/`, data in `src/world/config/materials/catalogue/`) sets the **quality baseline**: real-world texture
 scale, correct colour spaces, a chroma band that stops the orange-brown drift, anti-tiling, shared texture instances and one
 definition of every glow. Each venue keeps its **personality** through per-venue overrides in
@@ -85,7 +88,8 @@ floor: createTownMaterial('floorboards', { venue: 'international-cafe', vertexCo
 | fabric (`weaveTexture()`: cushions, upholstery) | `cushion-upholstery` | colourway tint per piece (keep the venue's vertex colours for tone variation) |
 | blankets over the armchairs | `blanket-wool` | none |
 | embroidered (`embroideryTexture()`) | `kashmiri-sozni` | none |
-| rugs (`rugTexture(style)`, all styles) | `rug-dhurrie` | rug UVs in metres from a corner; the library rug is 2.0 x 1.4 m |
+| rugs (`rugTexture(style)`, all styles) | `rug-dhurrie` (2.0 x 1.4 m), `rug-dhurrie-runner` (2.6 x 0.8), `rug-dhurrie-large` (3.6 x 2.6) | pick the size that fits the floor (no stretching); rug UVs in metres from a corner |
+| rug fringes | `rug-fringe` + `createRugFringe([length, width])` | one merged mesh per rug, placed at the rug's corner like the rug itself |
 | table runners | `linen-natural` | none |
 | stays venue-owned | sheepskin (alpha-cut fleece), fir/pine, snow, icicles, painted, firebox, canvas art (signs, chess, ludo, cards, map) | |
 
@@ -125,10 +129,12 @@ The Blender concept uses 30 flat/noise materials. When it becomes a game venue:
 | stone0..3 | `stone-rock` | vertex colours for the four tones |
 | glass | `glass-clear` | none |
 | window_glow, window_dim*, lamp_glow, bulb | `window-glow`, `window-glow-dim`, `lamp-flame`, `fairy-lights` | |
-| carpet (procedural image) | `rug-kashmiri-pile` | none (2.0 x 1.4 m rug; a larger carpet repeats its design: phase 3 could add sizes) |
+| carpet (procedural image) | `rug-kashmiri-pile-large` (3.6 x 2.6 m) | the hall is a big room: the large carpet, not a repeated medium one; `rug-kashmiri-pile-runner` is available for an aisle |
+| carpet_fringe | `rug-fringe` + `createRugFringe([3.6, 2.6])` | none |
 | crimson / ivory / winter_blue (cushions) | `wool-himalayan` | tint = the palette colourway (`crimson`, `ivory`, `winter-blue`) |
 | embroidered panels, shawls on display | `kashmiri-sozni` | none |
-| stays venue-owned | crimson_dark (deeper than the textile band; light it instead), carpet_fringe (alpha card); pinjrakari and khatamband (pattern art over `wood-polished-walnut`); chinar, leaves, deodar, peak; kahwa, ink | |
+| crimson_dark (cushions) | `wool-himalayan` | tint `#5a0d1b`, brightness 0.8: the named band exception `crimson-dark` (approved 4 Dec 2026; measured C 0.10, s 0.35, at the band's edge) |
+| stays venue-owned | pinjrakari and khatamband (pattern art over `wood-polished-walnut`); chinar, leaves, deodar, peak; kahwa, ink | |
 
 For Blender bakes, export the library values with the material: tint x brightness as base colour, roughness factor x the ORM
 mean, and the same texture files (`public/assets/textures/<set>/`).
@@ -157,6 +163,19 @@ Textiles (phase 2, ML2) resolve the second group of duplicates:
 | Chitthi Ghar | - | - | - | canvas `shawlTexture()` | - |
 | Kashmiri (Blender) | flat crimson/ivory/blue | procedural `carpet()` | - | - | flat colours |
 | **Library** | `linen-natural`, `cotton-soft`, `wool-himalayan` | `rug-dhurrie`, `rug-kashmiri-pile` | `kashmiri-sozni` | `wool-himalayan` + `kullu-shawl-border` | `cushion-upholstery`, `blanket-wool` |
+
+Rugs (4 Dec 2026): three sizes per design (runner 2.6 x 0.8, medium 2.0 x 1.4, large 3.6 x 2.6 m), each its own drawing at real motif
+spacing, all ending in the shared fringe:
+
+```ts
+import { createRugFringe, createTownMaterial } from '../../../materials';
+const rug = new THREE.Mesh(rugGeometry /* UVs 0..3.6 x 0..2.6 m from a corner */, createTownMaterial('rug-kashmiri-pile-large'));
+const fringe = new THREE.Mesh(createRugFringe([3.6, 2.6], { seed: 7 }), createTownMaterial('rug-fringe', { side: THREE.DoubleSide }));
+fringe.position.copy(rug.position); fringe.rotation.copy(rug.rotation);
+```
+
+The Kashmiri embroidery (`kashmiri-sozni`) is now stitched, not printed: satin fills that follow each motif, aari chain-stitch
+outlines, raised relief, silk-low roughness on the stitches and a MeshPhysical sheen (the only textile on MeshPhysical).
 
 All textile geometry follows the same rule as the rest of the library: UVs in metres. For cloth seen from both sides pass
 `side: THREE.DoubleSide`. Rugs: UVs from 0 at one corner to 2.0 x 1.4 at the other. Migration of all venues is planned for V04.
