@@ -11,6 +11,7 @@ import bpy
 from .uv import face_uvs
 
 from .geometry import Builder
+from .parts import FOOTING
 
 NAMES = ('front', 'right', 'back', 'left')
 
@@ -33,6 +34,11 @@ class UvBuilder(Builder):
 
     def poly(self, material, points, faces):
         uv = self.atlas.swatch_uv(material)
+        self._add(points, faces, lambda _: uv, material)
+
+    def coloured(self, material, points, faces, name, shade=1.0, uvs=None):
+        """Farm produce: a small swatch of its palette colour in the atlas (the medium version has no vertex colours)."""
+        uv = self.atlas.swatch_uv(f'{material}:{name}')
         self._add(points, faces, lambda _: uv, material)
 
     def textured(self, panel, points, mirror=None):
@@ -67,6 +73,7 @@ def shell(h, g):
             wall_quad(h, g, face, f'{prefix}_{name}', -d, face[3] + d, z0, z1, d)  # meet the next face at the corner
     a, b = hw + out, hd + out
     g.poly('stone', [(-a, -b, p.plinth), (a, -b, p.plinth), (a, b, p.plinth), (-a, b, p.plinth)], [(0, 1, 2, 3)])
+    g.box('stone', -a, -b, -FOOTING, a, b, 0.0, skip=('top', 'bottom'))  # foundation skirt below the ground line
     by, zb, zr = h.break_y, h.z_break, h.z_ridge
     for sign in (-1, 1):
         x = sign * (hw - 0.04)
@@ -156,7 +163,7 @@ def entrance(h, g):
     for i in range(4):
         top = p.plinth * (4 - i) / 4
         y0 = -h.hd - p.plinth_projection - 0.3 * (i + 1)
-        g.box('stone', x - 0.75, y0, 0, x + 0.75, y0 + 0.31, top, skip=('bottom',))
+        g.box('stone', x - 0.75, y0, -FOOTING, x + 0.75, y0 + 0.31, top, skip=('bottom',))
 
 
 def window_lintels(h):
@@ -365,7 +372,7 @@ def details_medium(h, g):
     by = -h.hd - p.plinth_projection - 0.28
     g.box('carved', bx - 0.65, by - 0.2, 0.4, bx + 0.65, by + 0.2, 0.47)
     for off in (-0.5, 0.5):
-        g.box('stone', bx + off - 0.11, by - 0.17, 0, bx + off + 0.11, by + 0.17, 0.4, skip=('bottom', 'top'))
+        g.box('stone', bx + off - 0.11, by - 0.17, -FOOTING, bx + off + 0.11, by + 0.17, 0.4, skip=('bottom', 'top'))
     lx, ly, lz = -h.hw + p.width * p.door_position - 0.98, -h.hd - 0.36, p.plinth + 1.72
     g.box('timber', lx - 0.025, ly, lz + 0.18, lx + 0.025, -h.hd, lz + 0.23)
     g.box('glow', lx - 0.08, ly - 0.08, lz - 0.14, lx + 0.08, ly + 0.08, lz + 0.08)
@@ -375,6 +382,7 @@ def details_medium(h, g):
         for col in range(3):
             y, z = -1.0 + 2.0 / 3 * (col + 0.5), 0.38 * (row + 0.5)
             g.box('carved', x0, y - 0.28, z - 0.17, x0 + 0.48, y + 0.28, z + 0.17, skip=('bottom',))
+    g.box('stone', x0, -1.0, -FOOTING, x0 + 0.48, 1.0, 0.0, skip=('top', 'bottom'))  # the woodpile's footing
 
 
 def build_medium(h, tagged, atlas):
@@ -418,7 +426,7 @@ def build_distant(h, tagged, atlas):
         g.box('carved', x - half, y - 0.19, level - 0.05, x + half, y + 0.19, level + 0.05, skip=('bottom', 'back'))
     for side in (-1, 1):
         px = x + side * (half + 0.02)
-        g.beam('timber', (px, top_y + 0.04, 0), (px, top_y + 0.04, z), 0.13, 0.13)
+        g.beam('timber', (px, top_y + 0.04, -FOOTING), (px, top_y + 0.04, z), 0.13, 0.13)
         g.beam('timber', (px, bottom_y, 0.08), (px, top_y, z), 0.09, 0.2)  # side board
         g.beam('carved', (px, bottom_y, 0.95), (px, top_y, rise + 0.9), 0.09, 0.07)
     lx, ly, lz = -h.hw + p.width * p.door_position - 0.98, -h.hd - 0.36, p.plinth + 1.72

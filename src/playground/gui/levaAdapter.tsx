@@ -9,7 +9,7 @@ import { registry, type Slot } from '../materials/kinds';
 import { HOUSES } from '../materials/houses';
 import { SNOW_KIND, SNOW_PICKS, type SnowSettings } from '../materials/snow';
 import { usePlayground, type Assets, type Layout, type LodMode, type Light, type SnowTarget } from '../store';
-import { ASSET_SOURCES } from '../assets';
+import { ASSET_SOURCES, HOUSE_MODELS, type HouseModel } from '../assets';
 import { groupControls, panelKey, toPanelValues } from './controlSpec';
 
 type Schema = Record<string, unknown>;
@@ -115,6 +115,19 @@ export function LevaLookControls() {
     'Load look into edited set': button((get) => store().loadLook(String(get('House looks.look')))),
     about: { label: 'About', value: HOUSES.map((h) => `${h.name}: ${h.description}`).join('\n'), editable: false, rows: 4 },
   }), { order: 0 });
+  return null;
+}
+
+/** The house type picker (V03b.10): the first thing in the panel, in an open folder, so it is always visible. */
+export function LevaTypeControls() {
+  // its own small folder, ordered first and open: Leva draws inputs outside folders below all folders
+  const [, setPanel] = useControls('Choose house', () => ({
+    houseType: { label: 'House type', value: store().model as string, options: Object.fromEntries(Object.entries(HOUSE_MODELS).map(([k, v]) => [v, k])),
+      onChange: (v: HouseModel, _p: string, ctx: { initial: boolean }) => { if (!ctx.initial && v !== store().model) store().set('model', v); } },
+  }), { order: -10, collapsed: false }) as unknown as [unknown, SetPanel];
+  // follow changes made outside the panel (?type= is the initial value; scripts and checks change the store)
+  const model = usePlayground((s) => s.model);
+  useEffect(() => { setPanel({ houseType: model }); }, [model, setPanel]);
   return null;
 }
 

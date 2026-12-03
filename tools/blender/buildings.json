@@ -1,1 +1,9 @@
-{ "house_2f_a": { "seed": 7 } }
+{
+  "house_2f_a": {"seed": 7, "slope_ready": "front downhill: stair, door and gallery face the valley; the back wall runs into the slope"},
+  "cottage_a": {"type": "cottage", "seed": 3, "slope_ready": "front downhill: door and steps face the valley; the back runs into the slope"},
+  "farmhouse_a": {"type": "farmhouse", "seed": 4, "animal_spot": true, "slope_ready": "front downhill: the byre door, stone stair and balcony face the valley (cattle walk out onto the lower ground)"},
+  "farmhouse_garden": {"type": "farmhouse", "seed": 4, "farm": "garden", "animal_spot": true, "slope_ready": "front downhill as farmhouse_a; with garden_slope > 0 the ground must also fall away to the left (west) of the house, where the terraces step down"},
+  "farmhouse_harvest": {"type": "farmhouse", "seed": 8, "farm": "harvest", "animal_spot": true, "gallery_sides": ["front", "right"], "slope_ready": "front downhill as farmhouse_a: the drying maize and chillies hang on the sunny valley side"},
+  "granary_a": {"type": "granary", "seed": 5, "slope_ready": "front downhill: the door and steps face the path below; the back runs into the slope"},
+  "tower_a": {"type": "tower", "seed": 6, "slope_ready": "front downhill: the stone stair to the raised door runs along the valley side"}
+}

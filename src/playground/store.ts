@@ -7,6 +7,7 @@ import {
 } from './materials/presets';
 import { resetParam, sanitiseValue, type ParamValue } from './materials/schema';
 import { SNOW_KIND, SNOW_PICKS, sanitiseSnow, type SnowOverride, type SnowSettings } from './materials/snow';
+import { DEFAULT_MODEL, HOUSE_MODELS, type HouseModel } from './assets';
 
 export type SetId = 'A' | 'B';
 export type View = 'A' | 'B' | 'split';
@@ -37,6 +38,12 @@ const initialAssets = (() => {
   return v && ASSET_MODES.includes(v) ? v : 'original';
 })();
 
+/** ?type=cottage_a etc. opens the page with that house type. */
+const initialModel = (() => {
+  const v = new URLSearchParams(window.location.search).get('type');
+  return v && v in HOUSE_MODELS ? (v as HouseModel) : DEFAULT_MODEL;
+})();
+
 interface State {
   sets: Record<SetId, SlotValues>;
   /** What "reset" returns to: the last house look loaded (Heritage House when the page opens). */
@@ -48,6 +55,8 @@ interface State {
   layout: Layout;
   lod: LodMode;
   assets: Assets;
+  /** Which house type is shown (V03b.10). */
+  model: HouseModel;
   snowTown: SnowSettings;
   snowOverrides: SnowOverride[];
   snowTarget: SnowTarget;
@@ -61,7 +70,7 @@ interface State {
   resetAll(): void;
   copy(from: SetId, to: SetId): void;
   setEditing(id: SetId): void;
-  set<K extends 'view' | 'light' | 'layout' | 'lod' | 'assets'>(key: K, value: State[K]): void;
+  set<K extends 'view' | 'light' | 'layout' | 'lod' | 'assets' | 'model'>(key: K, value: State[K]): void;
   loadLook(id: string): void;
   savePreset(name: string): void;
   loadPreset(name: string): void;
@@ -94,6 +103,7 @@ export const usePlayground = create<State>()((set, get) => {
     layout: 'one',
     lod: 'auto',
     assets: initialAssets,
+    model: initialModel,
     snowTown: { ...DEFAULT_HOUSE.snow },
     snowOverrides: INSTANCES.map(() => ({})),
     snowTarget: 'town',

@@ -19,6 +19,14 @@ parser.add_argument('--glb', required=True)
 parser.add_argument('--out', required=True)
 parser.add_argument('--samples', type=int, default=24)
 parser.add_argument('--textured', action='store_true')
+parser.add_argument('--slope', type=float, default=0.0, help='test ground falling at this gradient (0.18 = 18 %%)')
+parser.add_argument('--downhill', choices=('front', 'back', 'left', 'right'), default='front')
+parser.add_argument('--flat', type=float, help='ground stays level up to this distance from the centre, then falls')
+parser.add_argument('--views', choices=('house', 'review', 'demo'), default='house',
+                    help='review: front and back three-quarter, above, both sides and under the eaves, framed to the model')
+parser.add_argument('--only-object', help='render only meshes whose name contains this (LOD1 or LOD2 in a _far file)')
+parser.add_argument('--width', type=int, default=1200)
+parser.add_argument('--camera', help='extra view: "name:x,y,z:tx,ty,tz:lens" (Blender axes, front is -Y)', action='append', default=[])
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -78,11 +86,30 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=os.path.abspath(args.glb))
 if args.textured:
     attach_textures()
+produce = bpy.data.materials.get('produce')
+if produce is not None and produce.use_nodes:  # V03b: atlas x vertex colour, as in the app
+    nodes, links = produce.node_tree.nodes, produce.node_tree.links
+    bsdf = next(n for n in nodes if n.type == 'BSDF_PRINCIPLED')
+    source = bsdf.inputs['Base Color'].links[0].from_socket if bsdf.inputs['Base Color'].links else None
+    attribute = nodes.new('ShaderNodeVertexColor')
+    attribute.layer_name = ''  # the mesh's default colour attribute (COLOR_0)
+    if source is not None:
+        mix = nodes.new('ShaderNodeMix')
+        mix.data_type, mix.blend_type = 'RGBA', 'MULTIPLY'
+        mix.inputs['Factor'].default_value = 1.0
+        links.new(source, mix.inputs['A'])
+        links.new(attribute.outputs['Color'], mix.inputs['B'])
+        links.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
+if args.only_object:
+    for obj in list(bpy.context.scene.objects):
+        if obj.type == 'MESH' and args.only_object not in obj.name:
+            bpy.data.objects.remove(obj)
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
 scene.cycles.samples = args.samples
 scene.cycles.use_denoising = True
-scene.render.resolution_x, scene.render.resolution_y = 1200, 900
+scene.cycles.transparent_max_bounces = 64  # many overlapping cut-out cards (V03b garden) need more than the default 8
+scene.render.resolution_x, scene.render.resolution_y = args.width, args.width * 3 // 4
 
 world = bpy.data.worlds.new('sky')
 scene.world = world
@@ -96,7 +123,25 @@ sun.rotation_euler = (math.radians(58), 0, math.radians(35))
 scene.collection.objects.link(sun)
 
 mesh = bpy.data.meshes.new('ground')
-mesh.from_pydata([(-60, -60, -0.01), (60, -60, -0.01), (60, 60, -0.01), (-60, 60, -0.01)], [], [(0, 1, 2, 3)])
+DIRECTION = {'front': (0, -1), 'back': (0, 1), 'left': (-1, 0), 'right': (1, 0)}[args.downhill]
+
+
+def ground_z(x, y):
+    d = x * DIRECTION[0] + y * DIRECTION[1]  # distance along the downhill direction
+    if args.flat is not None:
+        d = max(0.0, d - args.flat)
+    return -args.slope * d - 0.01
+
+
+cells = 120 if args.slope else 1
+coords = [-60 + 120 * i / cells for i in range(cells + 1)]
+if args.flat is not None:  # put a grid line exactly on the kink
+    for sign in (-1, 1):
+        coords.append(sign * args.flat)
+    coords = sorted(set(round(c, 4) for c in coords))
+n = len(coords)
+mesh.from_pydata([(x, y, ground_z(x, y)) for y in coords for x in coords], [],
+                 [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)])
 ground_material = bpy.data.materials.new('ground')
 ground_material.use_nodes = True
 ground_material.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.55, 0.56, 0.6, 1)
@@ -116,6 +161,36 @@ VIEWS = {
     '5_corner_detail': ((8.0, -7.4, 2.4), (3.0, -2.4, 2.6), 50),
     '6_visitor_eye_level': ((-7.0, -13.0, 1.6), (0, -1, 3.0), 30),
 }
+if args.views == 'review':
+    # framed to the model's bounding box (Blender Z up; the front faces -Y)
+    corners = [obj.matrix_world @ Vector(c) for obj in scene.objects if obj.type == 'MESH' and obj.name != 'ground' for c in obj.bound_box]
+    lo = Vector([min(c[i] for c in corners) for i in range(3)])
+    hi = Vector([max(c[i] for c in corners) for i in range(3)])
+    centre, size = (lo + hi) / 2, max(hi - lo)
+    d = size * 1.7
+    VIEWS = {
+        '1_front_three_quarter': ((d * 0.62, -d * 0.82, centre.z + d * 0.28), centre, 40),
+        '2_back_three_quarter': ((-d * 0.62, d * 0.82, centre.z + d * 0.3), centre, 40),
+        '3_above': ((d * 0.35, -d * 0.45, hi.z + d * 0.95), centre, 40),
+        '4_left': ((-d * 1.05, -d * 0.12, centre.z * 0.8), centre, 40),
+        '5_right': ((d * 1.05, d * 0.12, centre.z * 0.8), centre, 40),
+        '6_under_eaves': ((d * 0.32, -d * 0.48, 1.4), (centre.x, centre.y, centre.z * 1.25), 28),
+    }
+if args.views == 'demo':  # slope demos: framed on the part above the ground line
+    corners = [obj.matrix_world @ Vector(c) for obj in scene.objects if obj.type == 'MESH' and obj.name != 'ground' for c in obj.bound_box]
+    lo = Vector([min(c[i] for c in corners) for i in range(3)])
+    hi = Vector([max(c[i] for c in corners) for i in range(3)])
+    lo.z = 0.0
+    centre, size = (lo + hi) / 2, max(hi - lo)
+    d = size * 1.7
+    VIEWS = {
+        '1_front_three_quarter': ((centre.x + d * 0.62, centre.y - d * 0.82, centre.z + d * 0.22), centre, 40),
+        '2_side': ((centre.x + (-d * 1.05 if args.downhill in ('left', 'right') else d * 1.05) * (0 if args.downhill in ('left', 'right') else 1),
+                    centre.y - (d * 1.05 if args.downhill in ('left', 'right') else 0), centre.z * 0.7), centre, 40),
+    }
+for extra in args.camera:
+    name, position, target, lens = extra.split(':')
+    VIEWS[name] = (tuple(map(float, position.split(','))), tuple(map(float, target.split(','))), float(lens))
 os.makedirs(args.out, exist_ok=True)
 for name, (position, target, lens) in VIEWS.items():
     camera.location = position
