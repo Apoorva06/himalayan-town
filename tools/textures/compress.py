@@ -61,13 +61,15 @@ def toktx_args(setting, colour, flip=True):
 
 def encode(source, target, setting, colour, flip=True):
     target.parent.mkdir(parents=True, exist_ok=True)
+    target.unlink(missing_ok=True)  # ML1: toktx sometimes fails (exit 2) when the output file already exists
     subprocess.run([tool('toktx'), *toktx_args(setting, colour, flip), str(target), str(source)], check=True, capture_output=True)
     return target.stat().st_size
 
 
 def compress_textures(settings, out_root, only=None):
     jobs = []
-    for jpg in sorted(TEXTURES.rglob('*_1k.jpg')):
+    # ML1: the material library adds 512 and 256 sets (small decor, own-work procedural maps)
+    for jpg in sorted(j for tag in ('1k', '512', '256') for j in TEXTURES.rglob(f'*_{tag}.jpg')):
         if only and jpg.parent.name not in only:
             continue
         kind = jpg.stem.split('_')[-2]  # color / normal / orm

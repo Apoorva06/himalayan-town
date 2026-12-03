@@ -60,8 +60,12 @@ def snapshot(url, target):
         print('  Chrome not found: save', url, 'as', target.name, 'by hand')
         return
     target.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([chrome, '--headless=new', '--disable-gpu', '--virtual-time-budget=15000', '--no-pdf-header-footer',
-                    f'--print-to-pdf={target}', url], check=True, capture_output=True, timeout=120)
+    try:
+        subprocess.run([chrome, '--headless=new', '--disable-gpu', '--virtual-time-budget=15000', '--no-pdf-header-footer',
+                        f'--print-to-pdf={target}', url], check=True, capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:  # ML1: a hung page must not lose the downloads; retry the snapshot later
+        print('  snapshot timed out: retry, or save', url, 'as', target.name, 'by hand')
+        return
     print('  snapshot', target.name, f'{target.stat().st_size} bytes')
 
 

@@ -30,15 +30,17 @@ def entries(config, sources):
         source = sources[entry['id']]
         for name in ('color', 'normal', 'orm'):
             for ext in ('jpg', 'ktx2'):
-                file = f'textures/{entry["id"]}/{entry["id"]}_{name}_1k.{ext}'
+                size = entry.get('ship', 1024)  # ML1: per-set shipped size
+                tag = '1k' if size == 1024 else str(size)
+                file = f'textures/{entry["id"]}/{entry["id"]}_{name}_{tag}.{ext}'
                 if ext == 'ktx2' and not (PROJECT / 'public' / 'assets' / file).exists():
                     continue
-                change = CHANGES[name]
+                change = CHANGES[name].replace('1024x1024', f'{size}x{size}')
                 if ext == 'ktx2':
                     encode = textures['colour' if name == 'color' else name]['encode'].upper()
                     change += f'; then encoded to KTX2 ({encode}, mipmaps) with toktx 4.4.2'
                 yield {
-                    'id': f'tex-{entry["id"]}-{name}-1k' + ('-ktx2' if ext == 'ktx2' else ''), 'file': file, 'kind': 'texture',
+                    'id': f'tex-{entry["id"]}-{name}-{tag}' + ('-ktx2' if ext == 'ktx2' else ''), 'file': file, 'kind': 'texture',
                     'source': source['page'], 'author': ', '.join(sorted(source['authors'])) + ' (Poly Haven)',
                     'license': config['licence'], 'addedOn': source['downloadedOn'],
                     'modifications': f'{change}. Licence snapshot: assets-src/licences/{source["downloadedOn"]}_{entry["id"]}.pdf',

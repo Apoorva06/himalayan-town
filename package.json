@@ -10,11 +10,12 @@
     "preview": "vite preview",
     "test": "node scripts/vitest.mjs",
     "test:e2e": "playwright test",
-    "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run test:blender && npm run audit:assets",
+    "check": "npm run build && npm run lint && npm test && npm run test:audit && npm run test:blender && npm run test:materials && npm run audit:assets",
     "audit:assets": "python tools/audit/check_assets.py",
     "test:audit": "python -m unittest discover -s tools/audit",
     "validate:glb": "node tools/blender/validate.mjs",
-    "test:blender": "python -m unittest discover -s tools/blender -p \"test_*.py\""
+    "test:blender": "python -m unittest discover -s tools/blender -p \"test_*.py\"",
+    "test:materials": "python -m unittest discover -s tools/materials -p \"test_*.py\""
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

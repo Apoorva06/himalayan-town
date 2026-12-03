@@ -1,0 +1,457 @@
+{
+  "comment": "ML1 per-venue mapping and load-on-demand lists. Each venue lists its local material names and the library id each maps to, with optional overrides that keep the venue's personality (limits in src/materials/rules.ts OVERRIDE_LIMITS: tint free but the result must stay in the kind's chroma band; brightness x0.7-1.4, roughness x0.6-1.6, normalScale x0.5-1.5, tileMetres x0.5-2). The texture sets a venue needs (its load-on-demand list) are derived from these ids by src/materials/catalogue.ts venueTextureSets(); tools/materials/report.py prints their download size and GPU memory. notInLibrary = local materials that stay venue-owned (unique art, foliage, water, textiles until phase 2). ML2 (3 Dec 2026): textiles mapped; they replace the Mountain Table's canvas weave and rug drawings and the café's flat fabric.",
+  "venues": {
+    "houses": {
+      "label": "Kath-Kuni houses (building kit)",
+      "source": "src/world/config/materials/library.json (kit, unchanged)",
+      "materials": [
+        {
+          "local": "timber (deodar_dark)",
+          "library": "deodar-aged",
+          "note": "The kit keeps its approved Heritage House texture (timber-weathered) at 5.4 m and the rich surface shader (user decision 3 Dec 2026); this mapping is for new kit parts."
+        },
+        {
+          "local": "carved (deodar_warm)",
+          "library": "wood-polished-walnut",
+          "override": {
+            "roughness": 0.65
+          }
+        },
+        {
+          "local": "stone",
+          "library": "stone-wall",
+          "override": {
+            "tileMetres": 1.05
+          }
+        },
+        {
+          "local": "slate",
+          "library": "slate-roof",
+          "override": {
+            "tileMetres": 6.0
+          }
+        },
+        {
+          "local": "interior blankets and bedding (future)",
+          "library": "blanket-wool"
+        },
+        {
+          "local": "floor rugs (future)",
+          "library": "rug-dhurrie"
+        }
+      ],
+      "emissive": [
+        {
+          "local": "WINDOW_GLOW",
+          "library": "window-glow"
+        }
+      ],
+      "notInLibrary": [
+        "snow (snow.json, own system)",
+        "hay",
+        "produce",
+        "shadow_gap"
+      ]
+    },
+    "international-cafe": {
+      "label": "International café",
+      "source": "src/world/buildings/internationalCafe/materials.ts (+ config/materials/cafe.json extras)",
+      "materials": [
+        {
+          "local": "plaster",
+          "library": "plaster-mud",
+          "override": {
+            "tint": "#e2dcd2",
+            "brightness": 0.9
+          }
+        },
+        {
+          "local": "floor",
+          "library": "floorboards",
+          "override": {
+            "tint": "#f0e4d6",
+            "brightness": 1.15
+          }
+        },
+        {
+          "local": "wood",
+          "library": "wood-polished-honey"
+        },
+        {
+          "local": "deck",
+          "library": "wood-weathered-exterior",
+          "override": {
+            "tint": "#b4aca2",
+            "brightness": 0.8
+          }
+        },
+        {
+          "local": "walnut",
+          "library": "wood-polished-walnut"
+        },
+        {
+          "local": "rock",
+          "library": "stone-rock",
+          "override": {
+            "brightness": 1.2
+          }
+        },
+        {
+          "local": "dark (iron)",
+          "library": "iron-wrought"
+        },
+        {
+          "local": "window_pane (glass)",
+          "library": "glass-clear"
+        },
+        {
+          "local": "fabric (cushions, seat pads)",
+          "library": "cushion-upholstery"
+        },
+        {
+          "local": "fabric (curtains, napkins)",
+          "library": "linen-natural"
+        }
+      ],
+      "emissive": [
+        {
+          "local": "glow (WINDOW_GLOW)",
+          "library": "window-glow"
+        },
+        {
+          "local": "glowDim (WINDOW_GLOW_DIM)",
+          "library": "window-glow-dim"
+        },
+        {
+          "local": "lamp",
+          "library": "lamp-flame"
+        },
+        {
+          "local": "fire",
+          "library": "fire"
+        }
+      ],
+      "notInLibrary": [
+        "timber/carved/stone/slate exterior slots (kit look via playground surface shader)",
+        "snow",
+        "bank (ground)",
+        "painted, painted_outdoor (venue paint colours)",
+        "leaf, foliage, fir (plants)",
+        "stream_water",
+        "signs, world map (venue art)",
+        "signs, world map, painted (venue art and paint)"
+      ]
+    },
+    "mountain-table": {
+      "label": "The Mountain Table (chai & games)",
+      "source": "src/world/buildings/mountainTable/materials.ts + surfaces.ts",
+      "materials": [
+        {
+          "local": "stone",
+          "library": "stone-wall"
+        },
+        {
+          "local": "timber",
+          "library": "deodar-aged"
+        },
+        {
+          "local": "carved",
+          "library": "wood-polished-walnut",
+          "override": {
+            "roughness": 0.62
+          }
+        },
+        {
+          "local": "slate",
+          "library": "slate-roof",
+          "override": {
+            "tileMetres": 2.2
+          }
+        },
+        {
+          "local": "stone_interior",
+          "library": "stone-wall",
+          "override": {
+            "brightness": 1.0
+          }
+        },
+        {
+          "local": "timber_interior",
+          "library": "deodar-aged",
+          "override": {
+            "brightness": 0.66
+          }
+        },
+        {
+          "local": "floor",
+          "library": "floorboards"
+        },
+        {
+          "local": "wood",
+          "library": "wood-polished-honey"
+        },
+        {
+          "local": "walnut",
+          "library": "wood-polished-walnut",
+          "override": {
+            "tileMetres": 1.2
+          }
+        },
+        {
+          "local": "ceiling",
+          "library": "deodar-aged",
+          "override": {
+            "tileMetres": 2.4,
+            "brightness": 0.7
+          }
+        },
+        {
+          "local": "brass",
+          "library": "brass-antique"
+        },
+        {
+          "local": "copper",
+          "library": "copper-aged"
+        },
+        {
+          "local": "iron",
+          "library": "iron-wrought"
+        },
+        {
+          "local": "ceramic",
+          "library": "ceramic-glazed"
+        },
+        {
+          "local": "leather",
+          "library": "leather-aged"
+        },
+        {
+          "local": "paper",
+          "library": "parchment"
+        },
+        {
+          "local": "window_pane (glass)",
+          "library": "glass-clear"
+        },
+        {
+          "local": "fabric (weaveTexture: cushions, blankets, upholstery)",
+          "library": "cushion-upholstery"
+        },
+        {
+          "local": "blankets over the armchairs",
+          "library": "blanket-wool"
+        },
+        {
+          "local": "embroidered (embroideryTexture)",
+          "library": "kashmiri-sozni"
+        },
+        {
+          "local": "rugs (rugTexture, all styles)",
+          "library": "rug-dhurrie"
+        },
+        {
+          "local": "table runners",
+          "library": "linen-natural"
+        }
+      ],
+      "emissive": [
+        {
+          "local": "glow (WINDOW_GLOW)",
+          "library": "window-glow"
+        },
+        {
+          "local": "fairy_lights",
+          "library": "fairy-lights"
+        },
+        {
+          "local": "fire",
+          "library": "fire"
+        }
+      ],
+      "notInLibrary": [
+        "fir_sprigs, pine (plants)",
+        "snow, icicles",
+        "painted, painted_outdoor",
+        "firebox",
+        "canvas art: signs, chess, ludo, cards, world map",
+        "sheepskin (alpha-cut fleece, venue art)"
+      ]
+    },
+    "chitthi-ghar": {
+      "label": "The Letter House — Chitthi Ghar",
+      "source": "src/world/buildings/chitthiGhar/textures.ts (canvas art)",
+      "materials": [
+        {
+          "local": "sign and plank boards (painted wood base)",
+          "library": "wood-weathered-exterior",
+          "note": "Pass the venue's canvas lettering as colorMap; the library keeps the wood relief and roughness."
+        },
+        {
+          "local": "letters, envelopes, poems, notes, postcards (paper base)",
+          "library": "parchment",
+          "note": "colorMap = the venue's canvas texture; normal and ORM from parchment."
+        },
+        {
+          "local": "postbox, clock fittings",
+          "library": "iron-wrought"
+        },
+        {
+          "local": "clock case, desk",
+          "library": "wood-polished-walnut"
+        },
+        {
+          "local": "shawl (ground)",
+          "library": "wool-himalayan",
+          "override": {
+            "tint": "#e9ddc3"
+          }
+        },
+        {
+          "local": "shawl (border band)",
+          "library": "kullu-shawl-border"
+        },
+        {
+          "local": "writing cloths, desk cover",
+          "library": "linen-natural"
+        }
+      ],
+      "emissive": [
+        {
+          "local": "window glow",
+          "library": "window-glow"
+        },
+        {
+          "local": "lamps",
+          "library": "lamp-flame"
+        }
+      ],
+      "notInLibrary": [
+        "all canvas lettering, flowers, vines, postcards (venue art, OFL fonts)"
+      ]
+    },
+    "kashmiri-hall": {
+      "label": "Kashmiri mehfil hall + kahwa courtyard",
+      "source": "tools/blender/kashmiri_courtyard.py (concept stage, Blender flat/noise materials)",
+      "materials": [
+        {
+          "local": "walnut",
+          "library": "wood-polished-walnut"
+        },
+        {
+          "local": "walnut_dark",
+          "library": "wood-polished-walnut",
+          "override": {
+            "brightness": 0.58
+          }
+        },
+        {
+          "local": "walnut_light",
+          "library": "wood-polished-walnut",
+          "override": {
+            "brightness": 1.1
+          }
+        },
+        {
+          "local": "brass",
+          "library": "brass-antique"
+        },
+        {
+          "local": "antique_gold",
+          "library": "brass-antique",
+          "override": {
+            "tint": "#d4b06c",
+            "roughness": 0.45
+          }
+        },
+        {
+          "local": "copper",
+          "library": "copper-aged"
+        },
+        {
+          "local": "black_metal",
+          "library": "iron-wrought"
+        },
+        {
+          "local": "plaster",
+          "library": "plaster-lime"
+        },
+        {
+          "local": "stone0..3",
+          "library": "stone-rock"
+        },
+        {
+          "local": "glass",
+          "library": "glass-clear"
+        },
+        {
+          "local": "ceramic (kahwa cups)",
+          "library": "ceramic-glazed"
+        },
+        {
+          "local": "carpet",
+          "library": "rug-kashmiri-pile"
+        },
+        {
+          "local": "crimson (cushions)",
+          "library": "wool-himalayan",
+          "override": {
+            "tint": "#8f1425",
+            "brightness": 1.0
+          }
+        },
+        {
+          "local": "ivory (cushions)",
+          "library": "wool-himalayan",
+          "override": {
+            "tint": "#e9ddc3",
+            "brightness": 1.0
+          }
+        },
+        {
+          "local": "winter_blue (cushions)",
+          "library": "wool-himalayan",
+          "override": {
+            "tint": "#3d5a80",
+            "brightness": 1.0
+          }
+        },
+        {
+          "local": "embroidered panels, shawls on display",
+          "library": "kashmiri-sozni"
+        }
+      ],
+      "emissive": [
+        {
+          "local": "window_glow",
+          "library": "window-glow"
+        },
+        {
+          "local": "window_dim0..",
+          "library": "window-glow-dim"
+        },
+        {
+          "local": "lamp_glow",
+          "library": "lamp-flame"
+        },
+        {
+          "local": "bulb",
+          "library": "fairy-lights"
+        }
+      ],
+      "notInLibrary": [
+        "crimson_dark (deeper than the textile band allows: use the crimson colourway darkened by light, or ask), carpet_fringe (alpha card)",
+        "pinjrakari lattice, khatamband panel (venue pattern art: use wood-polished-walnut as the base material)",
+        "chinar_bark, leaves, deodar, peak (nature)",
+        "kahwa, ink (liquids)",
+        "snowflake, hall_doorway"
+      ]
+    },
+    "gallery": {
+      "label": "Material gallery (dev)",
+      "source": "src/playground/gallery/",
+      "materials": "all",
+      "emissive": "all",
+      "notInLibrary": []
+    }
+  }
+}
