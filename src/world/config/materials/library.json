@@ -1,5 +1,5 @@
 {
-  "comment": "Shared building-kit materials (V03.4): at most 6 shared materials plus WINDOW_GLOW. Keys are the generator's material keys; gltfName is the material name inside every kit GLB. The four editable slots (timber, carved, stone, slate) default to Heritage House (houses.json); these values are used by Blender review renders and as fallbacks. UVs are in metres; tileMetres is metres per texture tile.",
+  "comment": "Shared building-kit materials (V03.4): at most 6 shared materials plus WINDOW_GLOW, and hay as an approved 7th (user decision 2 Dec 2026, V03b review: a real straw texture for the farmhouse hay). produce (farm vegetables, maize, chillies, pumpkins) is an 8th, untextured, coloured per vertex from the generator's own palette and textured from the produce atlas embedded in the model (own work, alpha cut-out): approved by the user as the 8th (2 Dec 2026, V03b farm variants). Keys are the generator's material keys; gltfName is the material name inside every kit GLB. The four editable slots (timber, carved, stone, slate) default to Heritage House (houses.json); these values are used by Blender review renders and as fallbacks. UVs are in metres; tileMetres is metres per texture tile.",
   "textureRoot": "assets/textures",
   "textureSize": "1k",
   "shared": {
@@ -47,6 +47,24 @@
       "brightness": 1.0,
       "roughness": 1.0,
       "normalScale": 0.6
+    },
+    "hay": {
+      "gltfName": "hay",
+      "texture": "straw",
+      "tileMetres": 1.2,
+      "tint": "#e8c98a",
+      "brightness": 1.05,
+      "roughness": 1.0,
+      "normalScale": 1.4
+    },
+    "produce": {
+      "gltfName": "produce",
+      "texture": null,
+      "tileMetres": 1.0,
+      "tint": "#ffffff",
+      "brightness": 1.0,
+      "roughness": 0.85,
+      "normalScale": 1.0
     },
     "shadow": {
       "gltfName": "shadow_gap",

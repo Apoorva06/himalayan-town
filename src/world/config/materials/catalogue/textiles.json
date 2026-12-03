@@ -1,0 +1,12 @@
+{
+  "comment": "ML1 phase 2 placeholder: textiles (carpets, rugs, shawls, cushions, upholstery, curtains). The schema is defined now (src/materials/types.ts TextileDef) so phase 2 only adds entries. A textile is a library material (same fields as materials.json, kind 'textile') plus a textile block: weave (plain, twill, pile, felt, knit), threadMetres (repeat of the weave relief), pile (0 flat .. 1 deep carpet pile: drives normal strength and a velvet-like sheen), sheen (0..1, MeshPhysicalMaterial sheen only where needed), pattern (an optional sRGB pattern atlas drawn by the venue, e.g. a Kashmiri carpet, multiplied over the weave), fringe (alpha-cut fringe strip), and a palette of named colourways. Phase 2 will replace the venues' canvas-drawn weave and rug textures (Mountain Table, café, Kashmiri carpets).",
+  "textiles": [],
+  "example": {
+    "id": "carpet-kashmiri-pile", "label": "Kashmiri pile carpet", "category": "textile", "kind": "textile",
+    "use": "Hall carpets: knotted wool pile, medallion pattern from the venue.",
+    "maps": { "color": "weave-pile", "normal": "weave-pile", "orm": "weave-pile" },
+    "tileMetres": 0.05, "tint": "#ffffff", "brightness": 1.0, "roughness": 1.0, "metalness": 0, "normalScale": 1.0, "aoIntensity": 1.0, "antiTiling": null,
+    "textile": { "weave": "pile", "threadMetres": 0.004, "pile": 0.8, "sheen": 0.4, "pattern": "venue", "fringe": true,
+      "palette": { "crimson": "#8f1425", "ivory": "#e9ddc3", "winter-blue": "#3d5a80" } }
+  }
+}

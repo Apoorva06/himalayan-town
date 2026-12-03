@@ -201,6 +201,21 @@ Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, loo
 | V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass | — | PENDING |
 | V03b.11 | Placement proposal on the C-final layout (doc only): which type goes where and why | User approves the placement | LOC-03 | PENDING |
 
+### ML1 · Shared material library, phase 1 — READY_FOR_REVIEW
+Deps: V03 (textures, playground material system, compression), V03b's library additions (hay, produce) · Tools: Poly Haven (CC0) via `tools/textures/`, Blender's Python (numpy) for own-work procedural maps, KTX-Software `toktx`, Playwright (existing) · Approved by the user 2 Dec 2026 (visual direction: dreamy, cinematic, intimate, culturally authentic, semi-realistic). Worktree `material-library`. Phase 2 = textiles (schema declared here). Known issues: the gallery's FPS is a headless reading, not a full-screen benchmark; venues are not migrated yet (MIGRATION.md is the plan; each venue's owner migrates)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| ML1.1 | Inventory of the venues' materials and duplicates (café, Mountain Table, Chitthi Ghar, Kashmiri concept, props) | Mapping table per venue | — | READY_FOR_REVIEW |
+| ML1.2 | Catalogue schema and data (`src/world/config/materials/catalogue/`: textures, materials, emissive, venues, textiles placeholder) with validation (`src/materials/rules.ts`) | Validation finds no problem; broken entries are rejected | unit | READY_FOR_REVIEW |
+| ML1.3 | Architecture set: aged deodar, dark structural timber, polished walnut and honey furniture wood, weathered exterior wood, floorboards (new, CC0), dry-stone and plain rock, laid and cleft slate, mud plaster, lime-washed plaster (own work over the CC0 clay) | In the gallery under three lights | VIS-05 | READY_FOR_REVIEW |
+| ML1.4 | Decorative set: antique brass, aged copper, wrought iron (own-work hammered metal), parchment, glazed and earthen ceramic, clear and frosted glass, candle wax (cheap translucency), leather (new, CC0) | As above | VIS-05 | READY_FOR_REVIEW |
+| ML1.5 | Shared emissive standards: window glow (+ dim), lamp flame, candle flame, fairy lights, fire, with companion lights and sky multipliers | Kit WINDOW_GLOW unchanged (unit test) | unit | READY_FOR_REVIEW |
+| ML1.6 | Standards: real-world scale (scale notes when > 2x from the scan), colour spaces (KTX2 headers checked), resolution budget (1024 / 512 / 256, files checked), chroma band (OKLCH, documented), anti-tiling, one texture cache, KTX2, per-venue load lists, GPU memory measured | Unit tests pass; asset audit 0 problems | unit, ASSET-01..05 | READY_FOR_REVIEW |
+| ML1.7 | Lightweight town builders (`src/materials/`): MeshStandard / MeshPhysical (glass only) + optional cheap anti-tiling and wax chunks; rich playground variant for comparison | FPS of town vs rich measured | PERF-02 | READY_FOR_REVIEW |
+| ML1.8 | Material gallery (`/?playground=1&gallery=1`, dev only): wall corner, floorboards, table with brass lamp and ceramics, window with clear and frosted glass, candle, leather chair, parchment on a desk, slate roof edge, hearth, fairy lights, swatch row; day / dusk / twilight + lanterns; side by side | Headless check: no errors, screenshots of every material under 3 lights | REG-02 | READY_FOR_REVIEW |
+| ML1.9 | Docs: `docs/materials/CATALOGUE.md` (generated), `docs/materials/MIGRATION.md` | Written | — | READY_FOR_REVIEW |
+
 ### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
 Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
 

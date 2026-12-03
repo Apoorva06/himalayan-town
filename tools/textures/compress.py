@@ -65,9 +65,12 @@ def encode(source, target, setting, colour, flip=True):
     return target.stat().st_size
 
 
-def compress_textures(settings, out_root):
+def compress_textures(settings, out_root, only=None):
     jobs = []
-    for jpg in sorted(TEXTURES.rglob('*_1k.jpg')):
+    # ML1: the material library adds 512 and 256 sets (small decor, own-work procedural maps)
+    for jpg in sorted(j for tag in ('1k', '512', '256') for j in TEXTURES.rglob(f'*_{tag}.jpg')):
+        if only and jpg.parent.name not in only:
+            continue
         kind = jpg.stem.split('_')[-2]  # color / normal / orm
         setting = settings['colour' if kind == 'color' else kind]
         jobs.append((jpg, out_root / jpg.parent.name / (jpg.stem + '.ktx2'), setting, kind == 'color'))
@@ -79,14 +82,26 @@ def npx(*args, env=None):
     subprocess.run(['npx', 'gltf-transform', *args], check=True, cwd=PROJECT, shell=os.name == 'nt', capture_output=True, env=env)
 
 
-def compress_models(settings, out_root):
+def has_images(glb):
+    """True when a GLB embeds pictures (its JSON chunk lists images)."""
+    data = glb.read_bytes()
+    length = int.from_bytes(data[12:16], 'little')
+    return bool(json.loads(data[20:20 + length]).get('images'))
+
+
+def compress_models(settings, out_root, only=None):
     """meshopt geometry for both GLBs; the far GLB's embedded atlas textures become KTX2 UASTC; the weights atlas too."""
     out_root.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PATH=str(Path(tool('toktx')).parent) + os.pathsep + os.environ.get('PATH', ''))
     level = settings.get('geometry', {}).get('level', 'medium')
     for glb in sorted(MODELS.glob('*.glb')):
+        if only and glb.stem.rsplit('_', 1)[0] not in only:
+            continue
         target = out_root / glb.name
         source = glb
+        if not glb.stem.endswith('_far') and has_images(glb):  # V03b: the produce atlas embedded in a close-up file
+            npx('etc1s', str(glb), str(target), '--quality', '255', env=env)
+            source = target
         if glb.stem.endswith('_far'):  # textures first: a later step would drop the meshopt compression
             npx('uastc', str(glb), str(target), '--level', str(settings['textures']['atlas']['uastcQuality']),
                 '--zstd', str(settings['textures']['atlas']['zstd']), env=env)
@@ -94,6 +109,8 @@ def compress_models(settings, out_root):
         npx('meshopt', str(source), str(target), '--level', level, env=env)
         print(f'{target.relative_to(PROJECT)}  {target.stat().st_size} bytes')
     for weights in sorted(MODELS.glob('textures/*/atlas_weights.png')):
+        if only and weights.parent.name not in only:
+            continue
         target = out_root / f'{weights.parent.name}_far_weights.ktx2'
         encode(weights, target, settings['textures']['atlas'], False, flip=False)
         print(f'{target.relative_to(PROJECT)}  {target.stat().st_size} bytes')
@@ -103,6 +120,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--profile', choices=sorted(PROFILES))
     parser.add_argument('--models-only', action='store_true')
+    parser.add_argument('--model', nargs='+', help='with --models-only: only these building variants (e.g. farmhouse_garden)')
+    parser.add_argument('--textures-only', nargs='+', metavar='SET', help='encode only these texture sets, no models')
     args = parser.parse_args(argv)
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
     if not config['enabled'] and not args.profile:
@@ -113,9 +132,12 @@ def main(argv=None):
         total = compress_textures(textures, COMPARE / args.profile / 'textures')
         print(f'{args.profile}: textures {total} bytes')
         return 0
+    if args.textures_only:
+        print(f'textures: {compress_textures(config["textures"], TEXTURES, set(args.textures_only))} bytes')
+        return 0
     if not args.models_only:
         print(f'textures: {compress_textures(config["textures"], TEXTURES)} bytes')
-    compress_models(config, MODELS / 'compressed')
+    compress_models(config, MODELS / 'compressed', set(args.model or []))
     return 0
 
 

@@ -1,0 +1,313 @@
+/**
+ * The material gallery's scene (ML1, dev only): every library material on real surfaces, built from simple geometry with
+ * UVs in metres (as in the building kit), plus a swatch row with one sphere and one flat panel per material.
+ *
+ * Stations: wall corner (stone plinth, mud and lime plaster, deodar courses, dark corner post), table (polished walnut,
+ * brass lamp with glass chimney, ceramic cups, copper pot), window (weathered frame, clear and frosted panes, window glow
+ * behind, iron bars), candle and leather chair, desk with parchment, slate roof edge, hearth with fire, fairy lights.
+ */
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { CATALOGUE, createEmissiveLight, createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../materials';
+
+type Axis = 'x' | 'y' | 'z';
+
+/** Box-projected UVs in metres from each vertex's normal; `grain` makes v run along that axis where possible (wood). */
+export function metreUv(geometry: THREE.BufferGeometry, grain?: Axis, scale = 1): THREE.BufferGeometry {
+  const pos = geometry.attributes.position;
+  const nor = geometry.attributes.normal;
+  const uv = new Float32Array(pos.count * 2);
+  const v = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    n.fromBufferAttribute(nor, i);
+    const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+    const dominant: Axis = ax >= ay && ax >= az ? 'x' : ay >= az ? 'y' : 'z';
+    const others = (['x', 'y', 'z'] as Axis[]).filter((a) => a !== dominant);
+    let [a, b] = others;
+    if (grain && a === grain) [a, b] = [b, a]; // v follows the grain axis
+    else if (!grain && dominant !== 'y') [a, b] = [others.find((o) => o !== 'y')!, 'y']; // walls: v up
+    uv[i * 2] = v[a] * scale;
+    uv[i * 2 + 1] = v[b] * scale;
+  }
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return geometry;
+}
+
+/** A box w x h x d (metres) with metre UVs, its base centred at the origin. */
+function box(w: number, h: number, d: number, grain?: Axis): THREE.BufferGeometry {
+  const g = new THREE.BoxGeometry(w, h, d);
+  g.translate(0, h / 2, 0);
+  return metreUv(g, grain);
+}
+
+/** Native cylinder/lathe UVs rescaled to metres (u around the circumference, v up). */
+function metreRound(g: THREE.BufferGeometry, circumference: number, height: number): THREE.BufferGeometry {
+  const uv = g.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * circumference, uv.getY(i) * height);
+  return g;
+}
+
+function lathe(profile: [number, number][], segments = 40): THREE.BufferGeometry {
+  const pts = profile.map(([r, y]) => new THREE.Vector2(r, y));
+  let length = 0;
+  for (let i = 1; i < pts.length; i++) length += pts[i].distanceTo(pts[i - 1]);
+  const maxR = Math.max(...profile.map(([r]) => r));
+  return metreRound(new THREE.LatheGeometry(pts, segments), 2 * Math.PI * maxR, length);
+}
+
+export interface GalleryView { id: string; label: string; position: [number, number, number]; target: [number, number, number] }
+export interface Gallery {
+  root: THREE.Group;
+  views: GalleryView[];
+  /** Warm point lights that belong to the scene (lamps, candle, hearth) and twilight lanterns along the swatch row. */
+  lamps: THREE.PointLight[];
+  lanterns: THREE.PointLight[];
+  materials: Map<string, TownMaterial>;
+  fireMeshes: THREE.Mesh[];
+}
+
+export function buildGallery(): Gallery {
+  const root = new THREE.Group();
+  root.name = 'material-gallery';
+  const views: GalleryView[] = [];
+  const lamps: THREE.PointLight[] = [];
+  const lanterns: THREE.PointLight[] = [];
+  const fireMeshes: THREE.Mesh[] = [];
+  const mats = new Map<string, TownMaterial>();
+  const M = (id: string) => {
+    if (!mats.has(id)) mats.set(id, createTownMaterial(id));
+    return mats.get(id)!;
+  };
+  const add = (g: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], r: [number, number, number] = [0, 0, 0], parent: THREE.Object3D = root) => {
+    const mesh = new THREE.Mesh(g, m);
+    mesh.position.set(...p);
+    mesh.rotation.set(...r);
+    mesh.castShadow = mesh.receiveShadow = !(m as THREE.MeshStandardMaterial).transparent;
+    parent.add(mesh);
+    return mesh;
+  };
+  const light = (id: string, p: [number, number, number], scale = 1) => {
+    const l = createEmissiveLight(id, scale)!;
+    l.position.set(...p);
+    l.castShadow = false;
+    root.add(l);
+    lamps.push(l);
+    return l;
+  };
+
+  // ground: plain, neutral, so it does not compete with the materials
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 60), new THREE.MeshStandardMaterial({ color: '#6f6c68', roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(18, -0.001, 0);
+  ground.receiveShadow = true;
+  root.add(ground);
+
+  /* ---- 1. wall corner: stone plinth, mud and lime plaster, deodar courses, dark corner post, floorboards ---- */
+  {
+    const x = 0;
+    add(box(3.6, 0.02, 3.6), M('floorboards'), [x + 1.8, 0, 1.8]);
+    // left wall along z (mud plaster), right wall along x (lime plaster); stone plinth below both
+    add(box(0.45, 0.8, 3.6, 'z'), M('stone-wall'), [x, 0, 1.8]);
+    add(box(3.6, 0.8, 0.45, 'x'), M('stone-wall'), [x + 1.8, 0, 0]);
+    add(box(0.4, 1.9, 3.6), M('plaster-mud'), [x, 0.8, 1.8]);
+    add(box(3.6, 1.9, 0.4), M('plaster-lime'), [x + 1.8, 0.8, 0]);
+    for (const y of [0.8, 1.75, 2.7]) {
+      add(box(0.5, 0.18, 3.6, 'z'), M('deodar-aged'), [x, y - 0.09, 1.8]);
+      add(box(3.6, 0.18, 0.5, 'x'), M('deodar-aged'), [x + 1.8, y - 0.09, 0]);
+    }
+    add(box(0.3, 3.0, 0.3, 'y'), M('timber-structural-dark'), [x + 0.32, 0, 0.32]);
+    add(box(3.6, 0.22, 0.24, 'x'), M('timber-structural-dark'), [x + 1.8, 2.78, 0.5]); // ceiling joist
+    views.push({ id: 'wall', label: 'Wall corner', position: [x + 4.2, 1.7, 4.4], target: [x + 0.8, 1.2, 0.8] });
+    // a close interior view that fills the screen with floor, plaster and beams (the case where the rich shader was slow)
+    views.push({ id: 'interior', label: 'Interior close-up (performance view)', position: [x + 1.9, 1.15, 1.9], target: [x + 0.3, 0.9, 0.3] });
+  }
+
+  /* ---- 2. table: polished walnut, brass lamp with glass chimney, ceramic cups, copper pot ---- */
+  {
+    const x = 6;
+    add(box(3.2, 0.02, 3.2), M('floorboards'), [x, 0, 0.6]);
+    add(box(1.3, 0.05, 0.8, 'x'), M('wood-polished-walnut'), [x, 0.72, 0.6]);
+    for (const [dx, dz] of [[-0.58, -0.33], [0.58, -0.33], [-0.58, 0.33], [0.58, 0.33]]) add(box(0.06, 0.72, 0.06, 'y'), M('wood-polished-walnut'), [x + dx, 0, 0.6 + dz]);
+    // brass oil lamp: foot, stem, font, then a glass chimney and the flame
+    const lampX = x - 0.3, top = 0.77;
+    add(lathe([[0, 0], [0.09, 0], [0.09, 0.015], [0.03, 0.04], [0.018, 0.16], [0.06, 0.2], [0.07, 0.24], [0.035, 0.28], [0, 0.28]]), M('brass-antique'), [lampX, top, 0.5]);
+    add(lathe([[0.03, 0], [0.045, 0.04], [0.05, 0.1], [0.032, 0.2], [0.03, 0.22]], 32), M('glass-clear'), [lampX, top + 0.28, 0.5]);
+    add(new THREE.SphereGeometry(0.012, 12, 8).scale(1, 2.2, 1), createEmissiveMaterial('lamp-flame'), [lampX, top + 0.33, 0.5]);
+    light('lamp-flame', [lampX, top + 0.36, 0.5]);
+    // ceramic cups on saucers, an earthen jug and a copper pot
+    const cup = lathe([[0, 0], [0.026, 0], [0.03, 0.005], [0.04, 0.07], [0.042, 0.08], [0.038, 0.08], [0.035, 0.012], [0, 0.012]], 32);
+    const saucer = lathe([[0, 0], [0.06, 0], [0.075, 0.012], [0.07, 0.014], [0.055, 0.004], [0, 0.004]], 32);
+    for (const [dx, dz] of [[0.15, 0.35], [0.38, 0.75]]) {
+      add(saucer, M('ceramic-glazed'), [x + dx, top, dz]);
+      add(cup, M('ceramic-glazed'), [x + dx, top + 0.004, dz]);
+    }
+    add(lathe([[0, 0], [0.05, 0], [0.08, 0.06], [0.085, 0.12], [0.05, 0.2], [0.035, 0.24], [0.045, 0.26], [0.04, 0.27], [0, 0.27]]), M('ceramic-earthen'), [x + 0.45, top, 0.42]);
+    add(lathe([[0, 0], [0.1, 0], [0.13, 0.05], [0.14, 0.11], [0.11, 0.17], [0.09, 0.18], [0.1, 0.2], [0.09, 0.205], [0, 0.205]]), M('copper-aged'), [x - 0.95, 0, 1.4]);
+    views.push({ id: 'table', label: 'Table: walnut, brass lamp, ceramic, copper', position: [x + 0.9, 1.35, 1.85], target: [x, 0.85, 0.55] });
+  }
+
+  /* ---- 3. window: weathered frame, clear and frosted panes, warm room glow behind, wrought-iron bars ---- */
+  {
+    const x = 12;
+    const wallMat = M('plaster-lime');
+    add(box(1.0, 2.6, 0.4), wallMat, [x - 1.3, 0, 0]);
+    add(box(1.0, 2.6, 0.4), wallMat, [x + 1.3, 0, 0]);
+    add(box(1.6, 0.9, 0.4), wallMat, [x, 0, 0]);
+    add(box(1.6, 0.5, 0.4), wallMat, [x, 2.1, 0]);
+    add(box(3.6, 0.4, 0.5, 'x'), M('stone-wall'), [x, -0.39, 0]);
+    // frame and mullion
+    const frame = M('wood-weathered-exterior');
+    add(box(1.6, 0.08, 0.14, 'x'), frame, [x, 0.9, 0.15]);
+    add(box(1.6, 0.08, 0.14, 'x'), frame, [x, 2.02, 0.15]);
+    for (const dx of [-0.76, 0, 0.76]) add(box(0.08, 1.2, 0.14, 'y'), frame, [x + dx, 0.9, 0.15]);
+    add(box(0.7, 1.1, 0.01), M('glass-clear'), [x - 0.38, 0.95, 0.15]);
+    add(box(0.7, 1.1, 0.01), M('glass-frosted'), [x + 0.38, 0.95, 0.15]);
+    // the room behind: a warm glowing back wall (window glow standard) and a dim side panel
+    add(new THREE.PlaneGeometry(2.2, 1.6), createEmissiveMaterial('window-glow'), [x, 1.5, -0.9]);
+    add(new THREE.PlaneGeometry(0.9, 1.2), createEmissiveMaterial('window-glow-dim'), [x + 0.9, 1.4, -0.5], [0, -Math.PI / 3, 0]);
+    // wrought-iron bars in front of the clear pane and a lantern bracket
+    for (const dx of [-0.6, -0.38, -0.16]) add(metreRound(new THREE.CylinderGeometry(0.011, 0.011, 1.12, 10), 0.07, 1.12), M('iron-wrought'), [x + dx, 1.46, 0.27]);
+    add(box(0.04, 0.04, 0.5, 'z'), M('iron-wrought'), [x + 1.45, 2.3, 0.45]);
+    views.push({ id: 'window', label: 'Window: clear and frosted glass, window glow', position: [x + 0.4, 1.5, 2.7], target: [x, 1.4, 0] });
+  }
+
+  /* ---- 4. candle and leather chair ---- */
+  {
+    const x = 18;
+    add(box(3.2, 0.02, 3.2), M('floorboards'), [x, 0, 0.6]);
+    const frame = M('wood-polished-honey');
+    for (const [dx, dz] of [[-0.24, -0.22], [0.24, -0.22], [-0.24, 0.22], [0.24, 0.22]]) add(box(0.05, 0.44, 0.05, 'y'), frame, [x + dx, 0, 0.6 + dz]);
+    for (const dx of [-0.24, 0.24]) add(box(0.05, 0.55, 0.05, 'y'), frame, [x + dx, 0.44, 0.38]);
+    add(box(0.53, 0.05, 0.05, 'x'), frame, [x, 0.95, 0.38]);
+    add(metreUv(new RoundedBoxGeometry(0.52, 0.09, 0.5, 4, 0.035).translate(0, 0.045, 0)), M('leather-aged'), [x, 0.43, 0.6]);
+    add(metreUv(new RoundedBoxGeometry(0.46, 0.36, 0.05, 4, 0.02).translate(0, 0.18, 0)), M('leather-aged'), [x, 0.55, 0.39]);
+    // candle on a brass holder, on a low stool
+    add(box(0.36, 0.4, 0.36), M('wood-weathered-exterior'), [x + 0.7, 0, 0.9]);
+    add(lathe([[0, 0], [0.07, 0], [0.075, 0.01], [0.02, 0.025], [0.018, 0.06], [0.035, 0.07], [0.036, 0.08], [0, 0.08]]), M('brass-antique'), [x + 0.7, 0.4, 0.9]);
+    add(metreRound(new THREE.CylinderGeometry(0.022, 0.024, 0.16, 24, 1), 0.14, 0.16).translate(0, 0.08, 0), M('candle-wax'), [x + 0.7, 0.48, 0.9]);
+    add(new THREE.SphereGeometry(0.008, 10, 8).scale(1, 2.4, 1), createEmissiveMaterial('candle-flame'), [x + 0.7, 0.665, 0.9]);
+    light('candle-flame', [x + 0.7, 0.69, 0.9]);
+    views.push({ id: 'chair', label: 'Leather chair seat and candle', position: [x + 1.1, 1.15, 2.1], target: [x + 0.25, 0.55, 0.7] });
+  }
+
+  /* ---- 5. desk with parchment ---- */
+  {
+    const x = 23;
+    add(box(3.0, 0.02, 3.0), M('floorboards'), [x, 0, 0.6]);
+    add(box(1.2, 0.04, 0.65, 'x'), M('wood-polished-honey'), [x, 0.74, 0.6]);
+    add(box(1.2, 0.74, 0.04, 'x'), M('wood-polished-honey'), [x, 0, 0.3]);
+    for (const dx of [-0.58, 0.58]) add(box(0.04, 0.74, 0.6, 'y'), M('wood-polished-honey'), [x + dx, 0, 0.6]);
+    // sheets: slightly curled planes, one rotated
+    const sheet = (w: number, d: number, curl: number) => {
+      const g = new THREE.PlaneGeometry(w, d, 16, 1).rotateX(-Math.PI / 2);
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) p.setY(i, curl * (p.getX(i) / (w / 2)) ** 2);
+      g.computeVertexNormals();
+      return metreUv(g);
+    };
+    add(sheet(0.21, 0.297, 0.006), M('parchment'), [x - 0.15, 0.782, 0.62], [0, 0.18, 0]);
+    add(sheet(0.21, 0.297, 0.004), M('parchment'), [x + 0.12, 0.781, 0.58], [0, -0.1, 0]);
+    add(lathe([[0, 0], [0.03, 0], [0.035, 0.03], [0.015, 0.05], [0.016, 0.06], [0, 0.06]], 24), M('ceramic-earthen'), [x + 0.42, 0.78, 0.45]);
+    add(lathe([[0, 0], [0.05, 0], [0.055, 0.012], [0.02, 0.03], [0.012, 0.22], [0.035, 0.24], [0, 0.245]]), M('brass-antique'), [x - 0.45, 0.78, 0.4]);
+    add(metreRound(new THREE.CylinderGeometry(0.02, 0.02, 0.12, 20), 0.126, 0.12).translate(0, 0.06, 0), M('candle-wax'), [x - 0.45, 1.02, 0.4]);
+    add(new THREE.SphereGeometry(0.007, 10, 8).scale(1, 2.4, 1), createEmissiveMaterial('candle-flame'), [x - 0.45, 1.155, 0.4]);
+    light('candle-flame', [x - 0.45, 1.18, 0.4]);
+    views.push({ id: 'desk', label: 'Desk with parchment', position: [x + 0.25, 1.45, 1.45], target: [x, 0.78, 0.55] });
+  }
+
+  /* ---- 6. slate roof edge with deodar eave and rafters, rock wall below, iron snow guard ---- */
+  {
+    const x = 29;
+    const roof = new THREE.Group();
+    roof.position.set(x, 2.4, 0);
+    roof.rotation.x = 0.42;
+    root.add(roof);
+    add(box(3.4, 0.06, 2.4), M('slate-roof'), [0, 0, -1.0], [0, 0, 0], roof);
+    add(box(3.4, 0.05, 0.6), M('slate-cleft'), [0, 0.06, 0.25], [0, 0, 0], roof);
+    add(box(3.6, 0.14, 0.16, 'x'), M('deodar-aged'), [0, -0.16, 0.42], [0, 0, 0], roof);
+    for (let i = -1.5; i <= 1.5; i += 0.6) add(box(0.1, 0.12, 0.6, 'z'), M('deodar-aged'), [i, -0.13, 0.3], [0, 0, 0], roof);
+    add(box(3.4, 0.03, 0.03, 'x'), M('iron-wrought'), [0, 0.12, 0.38], [0, 0, 0], roof);
+    add(box(3.4, 2.3, 0.45), M('stone-rock'), [x, 0, -0.7]);
+    views.push({ id: 'roof', label: 'Slate roof edge', position: [x + 2.6, 1.7, 3.4], target: [x, 2.3, 0] });
+  }
+
+  /* ---- 7. hearth with fire, and fairy lights over the whole gallery ---- */
+  {
+    const x = 35;
+    add(box(1.6, 0.35, 1.0), M('stone-rock'), [x, 0, 0]);
+    add(box(1.6, 1.4, 0.3), M('stone-rock'), [x, 0.35, -0.4]);
+    add(box(0.3, 1.0, 0.7), M('stone-rock'), [x - 0.65, 0.35, 0.05]);
+    add(box(0.3, 1.0, 0.7), M('stone-rock'), [x + 0.65, 0.35, 0.05]);
+    add(box(1.8, 0.14, 1.0, 'x'), M('deodar-aged'), [x, 1.35, -0.1]);
+    add(box(1.0, 0.04, 0.6), M('iron-wrought'), [x, 0.35, 0.05]);
+    for (const [dx, h, s] of [[0, 0.42, 0.11], [-0.14, 0.3, 0.08], [0.15, 0.33, 0.085]] as [number, number, number][]) {
+      fireMeshes.push(add(new THREE.ConeGeometry(s, h, 12, 1, true).translate(0, h / 2, 0), createEmissiveMaterial('fire'), [x + dx, 0.39, 0.05]));
+    }
+    for (const dx of [-0.2, 0, 0.2]) add(metreRound(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 10), 0.25, 0.5).rotateZ(Math.PI / 2), M('wood-weathered-exterior'), [x + dx * 0.3, 0.42, 0.05 + dx], [0, dx * 4, 0]);
+    light('fire', [x, 0.8, 0.5]);
+    views.push({ id: 'hearth', label: 'Hearth: stone, iron grate, fire', position: [x + 0.9, 1.3, 2.6], target: [x, 0.7, 0] });
+  }
+  {
+    // fairy lights: one string of bulbs along the front of the stations (shared emissive, two shared point lights)
+    const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.025, 10, 8), createEmissiveMaterial('fairy-lights'), 90);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < 90; i++) {
+      const t = i / 89, xx = -1 + t * 38;
+      const sag = 0.25 * Math.sin(((xx + 1) / 6.33) * Math.PI) ** 2;
+      bulbs.setMatrixAt(i, m.makeTranslation(xx, 3.1 - sag, 3.0));
+    }
+    root.add(bulbs);
+    const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 38, 4).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#1a1714' }));
+    wire.position.set(18, 3.0, 3.0);
+    root.add(wire);
+    views.push({ id: 'overview', label: 'Overview', position: [18, 6.5, 14], target: [18, 1, 0] });
+  }
+
+  /* ---- swatch row: one sphere and one flat panel per material, labelled ---- */
+  const swatchZ = 8;
+  CATALOGUE.materials.forEach((def, i) => {
+    const x = i * 1.6;
+    const m = M(def.id);
+    add(box(1.2, 1.2, 0.06), m, [x, 0.05, swatchZ - 0.5]);
+    add(metreRound(new THREE.SphereGeometry(0.32, 48, 24), 2 * Math.PI * 0.32, Math.PI * 0.32), m, [x, 0.42, swatchZ + 0.15]);
+    add(new THREE.CylinderGeometry(0.2, 0.24, 0.1, 24), new THREE.MeshStandardMaterial({ color: '#55524e', roughness: 0.9 }), [x, 0, swatchZ + 0.15]);
+    root.add(label(def.label, [x, 1.42, swatchZ - 0.45]));
+    views.push({ id: `m:${def.id}`, label: def.label, position: [x + 0.5, 1.05, swatchZ + 2.6], target: [x, 0.7, swatchZ - 0.2] });
+    if (i % 3 === 1) {
+      const l = new THREE.PointLight('#ffb066', 0, 6, 2);
+      l.position.set(x, 1.9, swatchZ + 1.3);
+      root.add(l);
+      lanterns.push(l);
+    }
+  });
+  CATALOGUE.emissive.forEach((e, i) => {
+    const x = i * 1.6;
+    add(new THREE.SphereGeometry(0.12, 24, 16), createEmissiveMaterial(e.id), [x, 0.5, swatchZ + 3.2]);
+    root.add(label(e.label, [x, 0.85, swatchZ + 3.2]));
+    views.push({ id: `e:${e.id}`, label: e.label, position: [x + 0.3, 0.8, swatchZ + 4.6], target: [x, 0.5, swatchZ + 3.2] });
+  });
+
+  return { root, views, lamps, lanterns, materials: mats, fireMeshes };
+}
+
+function label(text: string, p: [number, number, number]): THREE.Sprite {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 64;
+  const c = canvas.getContext('2d')!;
+  c.fillStyle = 'rgba(10,10,14,0.6)';
+  c.fillRect(0, 0, 512, 64);
+  c.fillStyle = '#f2ead8';
+  c.font = '26px sans-serif';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText(text.length > 38 ? `${text.slice(0, 37)}…` : text, 256, 33);
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, toneMapped: false }));
+  s.scale.set(1.5, 0.19, 1);
+  s.position.set(...p);
+  return s;
+}

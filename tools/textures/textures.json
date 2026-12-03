@@ -1,5 +1,5 @@
 {
-  "comment": "V03 texture set. All from Poly Haven (CC0-1.0). role = the shared material slot the set feeds; ids become file names.",
+  "comment": "V03 texture set. All from Poly Haven (CC0-1.0). role = the shared material slot the set feeds; ids become file names. ship: optional shipped size (default 1024; ML1 decor sets 512).",
   "licence": "CC0-1.0",
   "licencePage": "https://polyhaven.com/license",
   "sizes": [1024, 2048],
@@ -15,6 +15,9 @@
     { "id": "slate-tiles", "polyhaven": "roof_slates_02", "role": "slate", "label": "Irregular slate tiles (for flat roof shapes)" },
     { "id": "plaster-clay", "polyhaven": "clay_plaster", "role": "plaster", "label": "Clay plaster" },
     { "id": "snow", "polyhaven": "snow_02", "role": "snow", "label": "Snow" },
-    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" }
+    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" },
+    { "id": "straw", "polyhaven": "reed_roof_04", "role": "hay", "label": "Dry straw / hay (V03b, 7th shared material approved 2 Dec 2026)" },
+    { "id": "floor-boards", "polyhaven": "old_wood_floor", "role": "floor", "label": "Old wooden floorboards (ML1 material library)" },
+    { "id": "leather-brown", "polyhaven": "brown_leather", "role": "leather", "label": "Brown leather (ML1 material library)", "ship": 512 }
   ]
 }

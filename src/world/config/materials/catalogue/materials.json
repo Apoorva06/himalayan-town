@@ -1,0 +1,212 @@
+{
+  "comment": "ML1 shared material library: the town-standard (lightweight) materials. Geometry UVs are in metres; tileMetres = metres per texture repeat. maps name a texture set (textures.json) per map; a set may lend one map to another material (e.g. plaster-lime uses plaster-clay's relief). tint x brightness multiplies the colour map (the measured mean albedo must stay in the kind's chroma band, see src/materials/rules.ts). roughness and metalness multiply the ORM map's green and blue channels. antiTiling: macro = large-scale brightness and saturation variation (metres per macro repeat), detail = blend of a second, rotated sample of the colour map (0 = off). rich = the playground's live surface-shader variant (dev comparison only; heavy). Each venue keeps its personality through overrides in venues.json, limited by rules.ts OVERRIDE_LIMITS.",
+  "materials": [
+    {
+      "id": "deodar-aged", "label": "Aged Himalayan deodar", "category": "architecture", "kind": "wood",
+      "use": "Kath-Kuni wall courses, corner beams, balconies, exterior posts: grey-brown deodar silvered by decades of weather.",
+      "maps": { "color": "timber-weathered", "normal": "timber-weathered", "orm": "timber-weathered" },
+      "tileMetres": 2.6, "scaleNote": "The rough_wood scan covers 0.5 m; stretched along the grain (UV v) so it reads as long hand-adzed deodar planks, as approved for the Heritage House (which uses 5.4 m).",
+      "tint": "#c9b6a4", "brightness": 0.6, "roughness": 0.95, "metalness": 0, "normalScale": 1.4, "aoIntensity": 0.9,
+      "antiTiling": { "macroMetres": 6, "macro": 0.16, "detail": 0.35 },
+      "dusk": "Warm sun picks out the grain and cracks; stays grey-brown, never orange.", "twilight": "Reads as a dark silhouette frame against the plaster; lantern light gives a soft warm edge.",
+      "rich": { "kind": "wood", "params": { "texture": "timber-weathered", "color": "#c9b6a4", "brightness": 0.6, "grainScale": 2.6, "roughness": 1.2, "depth": 1.4, "ageing": 0.2, "cracks": 0.5, "knots": 0.5, "scratches": 0.4, "moss": 0.05, "moisture": 0.1, "fade": 0.1 } }
+    },
+    {
+      "id": "timber-structural-dark", "label": "Dark structural timber", "category": "architecture", "kind": "wood",
+      "use": "Load-bearing posts, ceiling joists, door frames and lintels inside: smoke-darkened old timber.",
+      "maps": { "color": "timber-dark", "normal": "timber-dark", "orm": "timber-dark" },
+      "tileMetres": 2.0, "tint": "#90b8d0", "brightness": 1.3, "roughness": 0.9, "metalness": 0, "normalScale": 1.2, "aoIntensity": 0.9,
+      "tintNote": "The cool tint cancels the scan's red cast (raw chroma 0.080, hue 41); the result is a neutral smoky brown.",
+      "antiTiling": { "macroMetres": 5, "macro": 0.14, "detail": 0.3 },
+      "dusk": "Deep brown with visible grain where the sun reaches; carries the warm bounce well.", "twilight": "Near-black structure; lantern pools reveal grain only close by. Intended contrast for plaster walls.",
+      "rich": { "kind": "wood", "params": { "texture": "timber-dark", "color": "#90b8d0", "brightness": 1.3, "grainScale": 2.0, "roughness": 1.1, "depth": 1.2, "ageing": 0.1, "cracks": 0.3, "knots": 0.3, "scratches": 0.2, "moss": 0, "moisture": 0.05, "fade": 0.05 } }
+    },
+    {
+      "id": "wood-polished-walnut", "label": "Warm polished furniture wood (walnut)", "category": "architecture", "kind": "wood",
+      "use": "Tables, counters, carved panels, Kashmiri walnut furniture, chair frames: hand-rubbed oil finish.",
+      "maps": { "color": "carved-wood", "normal": "carved-wood", "orm": "carved-wood" },
+      "tileMetres": 1.0, "tint": "#b8a8a0", "brightness": 0.8, "roughness": 0.42, "metalness": 0, "normalScale": 0.6, "aoIntensity": 0.7, "envMapIntensity": 0.9,
+      "antiTiling": { "macroMetres": 3, "macro": 0.1, "detail": 0 },
+      "dusk": "Glossy highlights catch the warm sun; the colour stays a mid walnut, not orange.", "twilight": "Lamp reflections on the polished top are the point of this material.",
+      "rich": { "kind": "wood", "params": { "texture": "carved-wood", "color": "#b8a8a0", "brightness": 0.8, "grainScale": 1.0, "roughness": 0.6, "polish": 0.6, "depth": 0.6, "ageing": 0, "cracks": 0, "knots": 0.1, "scratches": 0.15, "moss": 0, "moisture": 0, "fade": 0 } }
+    },
+    {
+      "id": "wood-polished-honey", "label": "Warm furniture wood (honey oak)", "category": "architecture", "kind": "wood",
+      "use": "Lighter furniture, shelves, benches and café counters.",
+      "maps": { "color": "timber-honey", "normal": "timber-honey", "orm": "timber-honey" },
+      "tileMetres": 1.6, "tint": "#d0c4b8", "brightness": 0.75, "roughness": 0.6, "metalness": 0, "normalScale": 0.8, "aoIntensity": 0.7, "envMapIntensity": 0.7,
+      "antiTiling": { "macroMetres": 4, "macro": 0.1, "detail": 0 },
+      "dusk": "Honey-gold without turning orange (chroma kept under 0.065).", "twilight": "Warm mid-tone that holds lamp light; good for counters near windows.",
+      "rich": { "kind": "wood", "params": { "texture": "timber-honey", "color": "#d0c4b8", "brightness": 0.75, "grainScale": 1.6, "roughness": 0.75, "polish": 0.3, "depth": 0.8, "ageing": 0, "cracks": 0, "knots": 0.2, "scratches": 0.2, "moss": 0, "moisture": 0, "fade": 0 } }
+    },
+    {
+      "id": "wood-weathered-exterior", "label": "Weathered exterior wood", "category": "architecture", "kind": "wood",
+      "use": "Window frames, shutters, decks, railings, fences, benches outside: silver-grey, rough, sun-bleached.",
+      "maps": { "color": "timber-weathered", "normal": "timber-weathered", "orm": "timber-weathered" },
+      "tileMetres": 1.0, "scaleNote": "Close to the scan's real 0.5 m (2x): small exterior parts show the grain at near-true size.",
+      "tint": "#b8b4ae", "brightness": 0.85, "roughness": 1.0, "metalness": 0, "normalScale": 1.6, "aoIntensity": 1.0,
+      "antiTiling": { "macroMetres": 4, "macro": 0.18, "detail": 0.35 },
+      "dusk": "Silvery with warm sun on the ridges.", "twilight": "Cool grey; reads clearly against window glow.",
+      "rich": { "kind": "wood", "params": { "texture": "timber-weathered", "color": "#b8b4ae", "brightness": 0.85, "grainScale": 1.0, "roughness": 1.3, "depth": 1.6, "ageing": 0.6, "cracks": 0.4, "knots": 0.3, "scratches": 0.3, "moss": 0.1, "moisture": 0.15, "fade": 0.4 } }
+    },
+    {
+      "id": "floorboards", "label": "Wooden floorboards", "category": "architecture", "kind": "wood",
+      "use": "Interior floors of every venue and house: worn old boards about 15 cm wide.",
+      "maps": { "color": "floor-boards", "normal": "floor-boards", "orm": "floor-boards" },
+      "tileMetres": 3.0, "tint": "#ffffff", "brightness": 1.25, "roughness": 0.85, "metalness": 0, "normalScale": 1.0, "aoIntensity": 0.9,
+      "antiTiling": { "macroMetres": 7, "macro": 0.15, "detail": 0.3 },
+      "dusk": "Worn paths and board joints read in the raking light.", "twilight": "Dark floor that pools lamp light; the low roughness on worn paths gives soft reflections.",
+      "rich": { "kind": "wood", "params": { "texture": "timber-honey", "color": "#ffffff", "brightness": 1.0, "grainScale": 3.0, "roughness": 1.0, "depth": 1.0, "ageing": 0.1, "cracks": 0.1, "knots": 0.2, "scratches": 0.4, "moss": 0, "moisture": 0, "fade": 0 } }
+    },
+    {
+      "id": "stone-wall", "label": "Natural Himalayan stone (dry-stone wall)", "category": "architecture", "kind": "stone",
+      "use": "Wall courses, plinths and boundary walls built as flat surfaces (the joints are in the texture).",
+      "maps": { "color": "stone-grey", "normal": "stone-grey", "orm": "stone-grey" },
+      "tileMetres": 1.05, "scaleNote": "The castle_wall_slates scan covers 2.5 m; 1.05 m is the user's approved Heritage House scale, giving stones of a Kath-Kuni course size.",
+      "tint": "#c4c0c4", "brightness": 1.15, "roughness": 1.0, "metalness": 0, "normalScale": 1.0, "aoIntensity": 1.0,
+      "antiTiling": { "macroMetres": 5, "macro": 0.2, "detail": 0 },
+      "dusk": "Warm grey; stone faces glow, joints stay dark.", "twilight": "Blue-grey mass; reads as cold stone next to warm windows.",
+      "rich": { "kind": "stone", "params": { "texture": "stone-grey", "color": "#c4c0c4", "brightness": 1.15, "scale": 1.05, "roughness": 1.2, "depth": 1.0, "weathering": 0.25, "moss": 0.12, "moisture": 0.5 } }
+    },
+    {
+      "id": "stone-rock", "label": "Natural Himalayan stone (plain rock)", "category": "architecture", "kind": "stone",
+      "use": "Individually modelled stones (each stone its own mesh), hearths, steps, boulders.",
+      "maps": { "color": "rock-surface", "normal": "rock-surface", "orm": "rock-surface" },
+      "tileMetres": 1.6, "tint": "#b4b0aa", "brightness": 1.4, "roughness": 1.0, "metalness": 0, "normalScale": 1.2, "aoIntensity": 1.0,
+      "antiTiling": { "macroMetres": 4, "macro": 0.2, "detail": 0.4 },
+      "dusk": "Neutral warm grey.", "twilight": "Cool grey; shows lantern light well.",
+      "rich": { "kind": "stone", "params": { "texture": "rock-surface", "color": "#b4b0aa", "brightness": 1.4, "scale": 1.6, "roughness": 1.2, "depth": 1.2, "weathering": 0.2, "moss": 0.1, "moisture": 0.3 } }
+    },
+    {
+      "id": "slate-roof", "label": "Slate roofing (laid tiles)", "category": "architecture", "kind": "slate",
+      "use": "Roofs built as flat slopes: irregular grey-blue slates with their joints in the texture.",
+      "maps": { "color": "slate-tiles", "normal": "slate-tiles", "orm": "slate-tiles" },
+      "tileMetres": 3.0, "scaleNote": "True scan size (3 m). The Heritage House kit uses 6 m by the user's choice; venues may override up to 2x.",
+      "tint": "#8e98a6", "brightness": 1.0, "roughness": 0.95, "metalness": 0, "normalScale": 1.4, "aoIntensity": 1.0,
+      "antiTiling": { "macroMetres": 8, "macro": 0.18, "detail": 0 },
+      "dusk": "Blue-grey with warm sheen on the upper edges.", "twilight": "Deep blue-grey; snow and icicles carry the read.",
+      "rich": { "kind": "slate", "params": { "texture": "slate-tiles", "color": "#8e98a6", "scale": 3.0, "depth": 1.4, "roughness": 1.2, "weathering": 0.1 } }
+    },
+    {
+      "id": "slate-cleft", "label": "Slate roofing (individual slates)", "category": "architecture", "kind": "slate",
+      "use": "Roofs where every slate is modelled: a plain cleft-rock surface, no joints in the texture.",
+      "maps": { "color": "rock-surface", "normal": "rock-surface", "orm": "rock-surface" },
+      "tileMetres": 1.5, "tint": "#8a93a0", "brightness": 1.3, "roughness": 0.95, "metalness": 0, "normalScale": 1.1, "aoIntensity": 1.0,
+      "antiTiling": { "macroMetres": 6, "macro": 0.16, "detail": 0.4 },
+      "dusk": "Cool grey with warm edges.", "twilight": "Blue slate.",
+      "rich": { "kind": "slate", "params": { "texture": "rock-surface", "color": "#8a93a0", "scale": 1.5, "depth": 1.1, "roughness": 1.2, "weathering": 0.15 } }
+    },
+    {
+      "id": "plaster-mud", "label": "Traditional mud plaster", "category": "architecture", "kind": "plaster",
+      "use": "Interior and exterior mud-plastered walls (gobar-mitti finish), hearth surrounds.",
+      "maps": { "color": "plaster-clay", "normal": "plaster-clay", "orm": "plaster-clay" },
+      "tileMetres": 2.0, "tint": "#dcd8d0", "brightness": 1.05, "roughness": 0.95, "metalness": 0, "normalScale": 1.0, "aoIntensity": 0.8,
+      "antiTiling": { "macroMetres": 5, "macro": 0.18, "detail": 0.3 },
+      "dusk": "Earthy beige-brown; warm but not orange.", "twilight": "Soft mid-tone that takes lantern light beautifully.",
+      "rich": null
+    },
+    {
+      "id": "plaster-lime", "label": "Lime-washed plaster", "category": "architecture", "kind": "plaster",
+      "use": "White-washed walls over mud plaster (Himalayan houses, temples, the café interior); worn patches show the mud beneath.",
+      "maps": { "color": "plaster-lime", "normal": "plaster-clay", "orm": "plaster-clay" },
+      "tileMetres": 2.0, "tint": "#ffffff", "brightness": 0.95, "roughness": 0.95, "metalness": 0, "normalScale": 1.0, "aoIntensity": 0.8,
+      "antiTiling": { "macroMetres": 5, "macro": 0.12, "detail": 0.3 },
+      "dusk": "Takes the sky colour: peach at dusk.", "twilight": "Pale blue by sky, warm cream in lamp pools: the best wall for showing light.",
+      "rich": null
+    },
+    {
+      "id": "brass-antique", "label": "Antique brass", "category": "decorative", "kind": "metal",
+      "use": "Lamps, samovars, trays, door fittings, kahwa pots, candle holders: hand-beaten, tarnished in the hollows.",
+      "maps": { "color": "metal-worn", "normal": "metal-worn", "orm": "metal-worn" },
+      "tileMetres": 0.25, "tint": "#d9b875", "brightness": 1.0, "roughness": 0.6, "metalness": 1.0, "normalScale": 0.8, "aoIntensity": 1.0, "envMapIntensity": 1.1,
+      "antiTiling": null,
+      "dusk": "Bright warm highlights; the tarnish keeps it from looking new.", "twilight": "Reflects lamp flames: the sparkle of an interior.",
+      "rich": null
+    },
+    {
+      "id": "copper-aged", "label": "Aged copper", "category": "decorative", "kind": "metal",
+      "use": "Cooking pots, water vessels (gagar), samovars, kettles: oxidised copper with a little verdigris.",
+      "maps": { "color": "copper-aged", "normal": "metal-worn", "orm": "copper-aged" },
+      "tileMetres": 0.25, "tint": "#ffffff", "brightness": 1.0, "roughness": 0.85, "metalness": 1.0, "normalScale": 0.8, "aoIntensity": 1.0, "envMapIntensity": 1.0,
+      "antiTiling": null,
+      "dusk": "Rosy copper glow.", "twilight": "Darker oxide reads as deep red-brown; highlights from lamps.",
+      "rich": null
+    },
+    {
+      "id": "iron-wrought", "label": "Wrought iron", "category": "decorative", "kind": "metal-dark",
+      "use": "Lantern brackets, hinges, grilles, stove bodies, railings, snow guards: blackened, hammered.",
+      "maps": { "color": "metal-worn", "normal": "metal-worn", "orm": "metal-worn" },
+      "tileMetres": 0.3, "tint": "#4a4643", "brightness": 1.0, "roughness": 1.0, "metalness": 0.85, "normalScale": 1.0, "aoIntensity": 1.0, "envMapIntensity": 0.6,
+      "antiTiling": null,
+      "dusk": "Near-black with soft warm glints.", "twilight": "Silhouette; edges catch lamp light.",
+      "rich": null
+    },
+    {
+      "id": "parchment", "label": "Handmade parchment paper", "category": "decorative", "kind": "paper",
+      "use": "Letters (Chitthi Ghar), menus, poems, maps, notes on desks: cream lokta-style paper with fibres and foxing.",
+      "maps": { "color": "parchment", "normal": "parchment", "orm": "parchment" },
+      "tileMetres": 0.35, "tint": "#ffffff", "brightness": 0.95, "roughness": 1.0, "metalness": 0, "normalScale": 0.5, "aoIntensity": 1.0,
+      "antiTiling": null,
+      "dusk": "Warm cream.", "twilight": "Glows softly in lamp light; lettering drawn on top stays readable.",
+      "rich": null
+    },
+    {
+      "id": "ceramic-glazed", "label": "Glazed ceramic pottery", "category": "decorative", "kind": "ceramic",
+      "use": "Cups, teapots, plates, jars, ink pots: wheel-thrown, glossy glaze with iron speckles. Tint per piece.",
+      "maps": { "color": "ceramic-glaze", "normal": "ceramic-glaze", "orm": "ceramic-glaze" },
+      "tileMetres": 0.2, "tint": "#efe6d6", "brightness": 1.0, "roughness": 0.9, "metalness": 0, "normalScale": 0.6, "aoIntensity": 1.0, "envMapIntensity": 0.8,
+      "antiTiling": null,
+      "dusk": "Cream glaze with a warm specular.", "twilight": "Specular dots from lamps make cups read from afar.",
+      "rich": null
+    },
+    {
+      "id": "ceramic-earthen", "label": "Earthen glazed pottery", "category": "decorative", "kind": "ceramic",
+      "use": "Brown-glazed village pottery: water pots, pickle jars, bowls.",
+      "maps": { "color": "ceramic-glaze", "normal": "ceramic-glaze", "orm": "ceramic-glaze" },
+      "tileMetres": 0.2, "tint": "#b08c74", "brightness": 1.0, "roughness": 1.0, "metalness": 0, "normalScale": 0.7, "aoIntensity": 1.0, "envMapIntensity": 0.7,
+      "antiTiling": null,
+      "dusk": "Earth brown, glossy.", "twilight": "Dark with highlights.",
+      "rich": null
+    },
+    {
+      "id": "glass-clear", "label": "Transparent window glass", "category": "decorative", "kind": "glass",
+      "use": "Window panes, lamp chimneys, jars: old hand-made glass with gentle waviness.",
+      "maps": { "normal": "glass-old", "orm": "glass-old" },
+      "tileMetres": 0.6, "tint": "#eef0ee", "brightness": 1.0, "roughness": 0.06, "metalness": 0, "normalScale": 0.12, "aoIntensity": 0,
+      "glass": { "opacity": 0.16, "ior": 1.5, "specularIntensity": 1.0, "envMapIntensity": 1.0 },
+      "antiTiling": null,
+      "dusk": "Reflects the warm sky; the room shows through.", "twilight": "Mostly transparent: the window glow behind carries it.",
+      "rich": null
+    },
+    {
+      "id": "glass-frosted", "label": "Slightly frosted window glass", "category": "decorative", "kind": "glass",
+      "use": "Frosted or steamed panes, lamp shades, bathroom and kitchen windows: blurred light, no view through.",
+      "maps": { "normal": "glass-old", "orm": "glass-old" },
+      "tileMetres": 0.6, "tint": "#ecebe6", "brightness": 1.0, "roughness": 0.55, "metalness": 0, "normalScale": 0.3, "aoIntensity": 0,
+      "glass": { "opacity": 0.38, "ior": 1.5, "specularIntensity": 0.6, "envMapIntensity": 0.6 },
+      "antiTiling": null,
+      "dusk": "Milky with a soft warm sheen.", "twilight": "Diffuses the window glow into a soft panel of light.",
+      "rich": null
+    },
+    {
+      "id": "candle-wax", "label": "Candle wax", "category": "decorative", "kind": "wax",
+      "use": "Candles, diyas' wax, sealing wax base: ivory wax with drips and faked translucency (warm rim glow, no extra pass).",
+      "maps": { "color": "candle-wax", "normal": "candle-wax", "orm": "candle-wax" },
+      "tileMetres": 0.12, "tint": "#ffffff", "brightness": 0.95, "roughness": 1.0, "metalness": 0, "normalScale": 0.6, "aoIntensity": 1.0,
+      "wax": { "glow": "#ffb46b", "strength": 0.22 },
+      "antiTiling": null,
+      "dusk": "Ivory.", "twilight": "Warm translucent rim near the flame.",
+      "rich": null
+    },
+    {
+      "id": "leather-aged", "label": "Aged leather", "category": "decorative", "kind": "leather",
+      "use": "Chair seats and backs, bags, book covers, straps: brown tanned leather with fine grain.",
+      "maps": { "color": "leather-brown", "normal": "leather-brown", "orm": "leather-brown" },
+      "tileMetres": 0.4, "tint": "#c8d4e0", "brightness": 1.9, "roughness": 0.75, "metalness": 0, "normalScale": 1.0, "aoIntensity": 1.0, "envMapIntensity": 0.6,
+      "tintNote": "Cool tint and high brightness lift the scan's very dark, orange mean (raw Y 0.037, chroma 0.066) to a mid brown.",
+      "antiTiling": { "macroMetres": 1.2, "macro": 0.12, "detail": 0 },
+      "dusk": "Rich mid brown with soft sheen.", "twilight": "Dark brown; sheen catches lamp light.",
+      "rich": null
+    }
+  ]
+}

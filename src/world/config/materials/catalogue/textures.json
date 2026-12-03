@@ -1,0 +1,25 @@
+{
+  "comment": "ML1 texture registry: every texture set the material library may load. Files: public/assets/textures/<id>/<id>_<map>_<tag>.{jpg,ktx2} (tag 1k, 512 or 256). sourceMetres = the real-world width the source photo/scan covers (Poly Haven 'dimensions'); own-work maps state the size they were designed for. Map colour spaces follow rules in src/materials/rules.ts: color sRGB, normal and orm linear. orm = red ambient occlusion, green roughness, blue metalness.",
+  "root": "assets/textures",
+  "sets": {
+    "timber-weathered": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:rough_wood", "sourceMetres": 0.5, "licence": "CC0-1.0", "use": "large" },
+    "timber-dark": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:dark_wood", "sourceMetres": 2.0, "licence": "CC0-1.0", "use": "large" },
+    "timber-honey": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:oak_veneer_01", "sourceMetres": 1.83, "licence": "CC0-1.0", "use": "large" },
+    "carved-wood": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:smoked_walnut_veneer", "sourceMetres": 1.0, "licence": "CC0-1.0", "use": "large" },
+    "stone-grey": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:castle_wall_slates", "sourceMetres": 2.5, "licence": "CC0-1.0", "use": "large" },
+    "stone-rustic": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:rustic_stone_wall_02", "sourceMetres": 1.5, "licence": "CC0-1.0", "use": "large" },
+    "rock-surface": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:rock_surface", "sourceMetres": 2.0, "licence": "CC0-1.0", "use": "large" },
+    "slate-tiles": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:roof_slates_02", "sourceMetres": 3.0, "licence": "CC0-1.0", "use": "large" },
+    "plaster-clay": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:clay_plaster", "sourceMetres": 2.0, "licence": "CC0-1.0", "use": "large" },
+    "floor-boards": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:old_wood_floor", "sourceMetres": 3.0, "licence": "CC0-1.0", "use": "large" },
+    "plaster-lime": { "size": 1024, "maps": ["color"], "source": "own-work (derived from polyhaven:clay_plaster, CC0)", "sourceMetres": 2.0, "licence": "own-work", "use": "large" },
+    "leather-brown": { "size": 512, "maps": ["color", "normal", "orm"], "source": "polyhaven:brown_leather", "sourceMetres": 0.4, "licence": "CC0-1.0", "use": "decor" },
+    "metal-worn": { "size": 512, "maps": ["color", "normal", "orm"], "source": "own-work", "sourceMetres": 0.25, "licence": "own-work", "use": "decor" },
+    "copper-aged": { "size": 512, "maps": ["color", "orm"], "source": "own-work", "sourceMetres": 0.25, "licence": "own-work", "use": "decor" },
+    "ceramic-glaze": { "size": 512, "maps": ["color", "normal", "orm"], "source": "own-work", "sourceMetres": 0.2, "licence": "own-work", "use": "decor" },
+    "parchment": { "size": 512, "maps": ["color", "normal", "orm"], "source": "own-work", "sourceMetres": 0.35, "licence": "own-work", "use": "decor" },
+    "candle-wax": { "size": 256, "maps": ["color", "normal", "orm"], "source": "own-work", "sourceMetres": 0.12, "licence": "own-work", "use": "small" },
+    "glass-old": { "size": 256, "maps": ["normal", "orm"], "source": "own-work", "sourceMetres": 0.6, "licence": "own-work", "use": "small" },
+    "macro-variation": { "size": 256, "maps": ["orm"], "source": "own-work", "sourceMetres": 8.0, "licence": "own-work", "use": "small", "note": "anti-tiling data, not an ORM: red = large blotches, green = medium, blue = a second large field (all linear)" }
+  }
+}

@@ -1,0 +1,195 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  applyOverride, checkOverride, colourReport, COLOUR_SPACE, gpuBytes, MAX_RESOLUTION, mapFile, oklch, RESOLUTION_BUDGET, srgbToLinear,
+  validateCatalogue, type Catalogue,
+} from '../../src/materials/rules';
+import {
+  CATALOGUE, catalogueErrors, getMaterial, resolveMaterial, texturesFor, venueGpuBytes, venueMaterialIds, venueTextureFiles,
+} from '../../src/materials/catalogue';
+import type { MapRole, MaterialDef, TextileDef } from '../../src/materials/types';
+import textiles from '../../src/world/config/materials/catalogue/textiles.json';
+import library from '../../src/world/config/materials/library.json';
+
+const TEXTURES = resolve(__dirname, '../../public/assets/textures');
+const clone = (): Catalogue => JSON.parse(JSON.stringify(CATALOGUE));
+
+/** Width and height from a JPEG's SOF marker or a KTX2 header. */
+function imageSize(data: Buffer): [number, number] {
+  if (data.subarray(0, 12).equals(Buffer.from([0xab, 0x4b, 0x54, 0x58, 0x20, 0x32, 0x30, 0xbb, 0x0d, 0x0a, 0x1a, 0x0a]))) return [data.readUInt32LE(20), data.readUInt32LE(24)];
+  let i = 2;
+  while (i < data.length) {
+    const marker = data[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [data.readUInt16BE(i + 7), data.readUInt16BE(i + 5)];
+    i += 2 + data.readUInt16BE(i + 2);
+  }
+  throw new Error('no size');
+}
+
+/** KTX2 transfer function from the basic data format descriptor: 1 = linear, 2 = sRGB. */
+function ktx2Transfer(data: Buffer): number {
+  const dfd = data.readUInt32LE(48);
+  return data[dfd + 4 + 10];
+}
+
+describe('catalogue schema and validation (ML1)', () => {
+  it('the shipped catalogue is valid', () => {
+    expect(catalogueErrors()).toEqual([]);
+  });
+
+  it('covers the phase 1 scope', () => {
+    const ids = CATALOGUE.materials.map((m) => m.id);
+    for (const id of ['deodar-aged', 'timber-structural-dark', 'wood-polished-walnut', 'wood-weathered-exterior', 'stone-wall', 'slate-roof', 'floorboards',
+      'plaster-mud', 'plaster-lime', 'brass-antique', 'copper-aged', 'iron-wrought', 'parchment', 'ceramic-glazed', 'glass-clear', 'glass-frosted',
+      'candle-wax', 'leather-aged']) expect(ids).toContain(id);
+    for (const id of ['window-glow', 'lamp-flame', 'fairy-lights', 'fire', 'candle-flame']) expect(CATALOGUE.emissive.map((e) => e.id)).toContain(id);
+  });
+
+  it('rejects unknown sets, maps a set does not have, duplicates and missing notes', () => {
+    const cat = clone();
+    cat.materials[0].maps.color = 'nope';
+    cat.materials[1].maps.color = 'glass-old';
+    cat.materials.push({ ...cat.materials[2] });
+    cat.materials[3].dusk = '';
+    const errors = validateCatalogue(cat).join('\n');
+    expect(errors).toMatch(/unknown set nope/);
+    expect(errors).toMatch(/glass-old has no color map/);
+    expect(errors).toMatch(/duplicate id/);
+    expect(errors).toMatch(/dusk and twilight/);
+  });
+
+  it('asks for a scale note when a material is far from the real-world scan size', () => {
+    const cat = clone();
+    const m = cat.materials.find((x) => x.id === 'floorboards')!;
+    m.tileMetres = 12;
+    expect(validateCatalogue(cat).join()).toMatch(/floorboards: tileMetres 12 is 4.0x/);
+  });
+
+  it('only metals are metallic', () => {
+    const cat = clone();
+    cat.materials.find((x) => x.id === 'parchment')!.metalness = 1;
+    expect(validateCatalogue(cat).join()).toMatch(/only metals/);
+  });
+
+  it('anti-tiling must be macro-scale and moderate', () => {
+    const cat = clone();
+    cat.materials.find((x) => x.id === 'floorboards')!.antiTiling = { macroMetres: 1, macro: 0.5, detail: 0 };
+    expect(validateCatalogue(cat).join()).toMatch(/antiTiling/);
+  });
+
+  it('the textile schema (phase 2) is declared and its example has every material field', () => {
+    expect(textiles.textiles).toEqual([]);
+    const example = textiles.example as unknown as TextileDef;
+    const keys = Object.keys(getMaterial('leather-aged')).filter((k) => !['scaleNote', 'tintNote', 'envMapIntensity', 'dusk', 'twilight', 'rich'].includes(k));
+    for (const k of keys) expect(example).toHaveProperty(k);
+    expect(Object.keys(example.textile).sort()).toEqual(['fringe', 'palette', 'pattern', 'pile', 'sheen', 'threadMetres', 'weave']);
+  });
+});
+
+describe('colour-space rules', () => {
+  it('colour is sRGB, normal and ORM are linear', () => {
+    expect(COLOUR_SPACE).toEqual({ color: 'srgb', normal: 'linear', orm: 'linear' });
+  });
+
+  it('every shipped KTX2 file is tagged with the transfer function of its role', () => {
+    for (const [id, set] of Object.entries(CATALOGUE.sets)) for (const role of set.maps) {
+      const data = readFileSync(resolve(TEXTURES, mapFile(id, role, set.size, 'ktx2')));
+      expect([id, role, ktx2Transfer(data)]).toEqual([id, role, COLOUR_SPACE[role] === 'srgb' ? 2 : 1]);
+    }
+  });
+});
+
+describe('resolution budget', () => {
+  it('declared sizes fit the budget for their use and nothing exceeds 1024', () => {
+    for (const [id, set] of Object.entries(CATALOGUE.sets)) {
+      expect(set.size, id).toBeLessThanOrEqual(RESOLUTION_BUDGET[set.use]);
+      expect(set.size, id).toBeLessThanOrEqual(MAX_RESOLUTION);
+    }
+  });
+
+  it('the files on disk (JPEG and KTX2) are the declared size, square', () => {
+    for (const [id, set] of Object.entries(CATALOGUE.sets)) for (const role of set.maps) for (const ext of ['jpg', 'ktx2'] as const) {
+      const file = resolve(TEXTURES, mapFile(id, role, set.size, ext));
+      expect(existsSync(file), file).toBe(true);
+      expect([file, ...imageSize(readFileSync(file))]).toEqual([file, set.size, set.size]);
+    }
+  });
+
+  it('decor sets are 512 or smaller', () => {
+    for (const set of Object.values(CATALOGUE.sets)) if (set.use !== 'large') expect(set.size).toBeLessThanOrEqual(512);
+  });
+});
+
+describe('chroma band', () => {
+  it('OKLCH maths: white has no chroma, a saturated orange does', () => {
+    expect(oklch([1, 1, 1]).c).toBeLessThan(1e-4);
+    expect(oklch([1, 1, 1]).l).toBeCloseTo(1, 3);
+    expect(oklch(srgbToLinear('#c86414')).c).toBeGreaterThan(0.12);
+  });
+
+  it('every library material sits in its kind band', () => {
+    for (const m of CATALOGUE.materials) {
+      const r = colourReport(m, CATALOGUE.stats);
+      expect({ id: m.id, ok: r.ok }, `C ${r.c.toFixed(3)} s ${r.s.toFixed(2)} Y ${r.y.toFixed(3)}`).toEqual({ id: m.id, ok: true });
+    }
+  });
+
+  it('the pre-library venue woods were outside the band (the reason for it)', () => {
+    // The Mountain Table and café walnut: carved-wood tinted #b58a66 x 0.95; honey: timber-honey #caa77f x 0.85
+    const walnut = { ...getMaterial('wood-polished-walnut'), tint: '#b58a66', brightness: 0.95 };
+    const honey = { ...getMaterial('wood-polished-honey'), tint: '#caa77f', brightness: 0.85 };
+    expect(colourReport(walnut, CATALOGUE.stats).ok).toBe(false);
+    expect(colourReport(honey, CATALOGUE.stats).ok).toBe(false);
+  });
+
+  it('venue overrides stay in the band and within the limits', () => {
+    const m = getMaterial('wood-polished-walnut');
+    expect(checkOverride(m, { brightness: 0.4 }, CATALOGUE.stats).join()).toMatch(/brightness/);
+    expect(checkOverride(m, { tint: '#d07030' }, CATALOGUE.stats).join()).toMatch(/out of band/);
+    expect(checkOverride(m, { brightness: 1.0, roughness: 0.6 }, CATALOGUE.stats)).toEqual([]);
+  });
+});
+
+describe('venues and loading', () => {
+  it('resolves a venue override without changing the library material', () => {
+    const before = JSON.stringify(getMaterial('deodar-aged'));
+    expect(resolveMaterial('deodar-aged', 'mountain-table', 'ceiling').tileMetres).toBe(2.4);
+    expect(resolveMaterial('deodar-aged', 'mountain-table', 'timber').tileMetres).toBe(2.6);
+    expect(JSON.stringify(getMaterial('deodar-aged'))).toBe(before);
+    expect(applyOverride(getMaterial('floorboards'), { tint: '#eeeeee' }).tint).toBe('#eeeeee');
+  });
+
+  it('every venue load list points at shipped files, shared maps once', () => {
+    for (const venue of Object.keys(CATALOGUE.venues)) {
+      const files = venueTextureFiles(venue);
+      expect(new Set(files).size).toBe(files.length);
+      for (const f of files) expect(existsSync(resolve(TEXTURES, f)), f).toBe(true);
+    }
+    // brass and iron share one set: three maps, not six
+    expect(texturesFor(['brass-antique', 'iron-wrought']).length).toBe(3);
+  });
+
+  it('the gallery loads everything and a venue loads only its own sets', () => {
+    expect(venueMaterialIds('gallery').length).toBe(CATALOGUE.materials.length);
+    expect(venueMaterialIds('chitthi-ghar')).not.toContain('slate-roof');
+    expect(venueGpuBytes('chitthi-ghar')).toBeLessThan(venueGpuBytes('gallery'));
+  });
+
+  it('GPU estimate per set: 1 byte per pixel plus mipmaps, per map', () => {
+    expect(gpuBytes({ size: 1024, maps: ['color', 'normal', 'orm'] as MapRole[], source: '', sourceMetres: 1, licence: 'CC0-1.0', use: 'large' })).toBe(3 * Math.round(1024 * 1024 * 4 / 3));
+  });
+
+  it('the house kit window glow and the library standard are the same', () => {
+    const glow = CATALOGUE.emissive.find((e) => e.id === 'window-glow')!;
+    expect(glow.emissive).toBe(library.emissive.glow.color);
+    expect(glow.intensity).toBe(library.emissive.glow.emissiveIntensity);
+  });
+
+  it('every material declares where its look comes from (no silent defaults)', () => {
+    for (const m of CATALOGUE.materials as MaterialDef[]) {
+      expect(m.use.length).toBeGreaterThan(10);
+      expect(m.tileMetres).toBeGreaterThan(0);
+    }
+  });
+});

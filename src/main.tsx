@@ -5,8 +5,10 @@ import App from './app/App.tsx'
 
 // Developer-only Material Playground (/?playground=1 on the dev server). The DEV condition lets the
 // production build drop it, and Leva with it, completely.
-const Playground = import.meta.env.DEV && new URLSearchParams(window.location.search).has('playground')
-  ? lazy(() => import('./playground/Playground.tsx'))
+// ML1: &gallery=1 opens the shared material library's gallery instead of the house playground.
+const params = new URLSearchParams(window.location.search)
+const Playground = import.meta.env.DEV && params.has('playground')
+  ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
   : null
 
 createRoot(document.getElementById('root')!).render(

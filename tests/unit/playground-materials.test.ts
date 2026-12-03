@@ -167,8 +167,10 @@ describe('control spec (GUI adapter input)', () => {
 });
 
 describe('shared material library (V03.4, PERF-02)', () => {
-  it('has at most 6 shared materials plus WINDOW_GLOW', () => {
-    expect(Object.keys(library.shared).length).toBeLessThanOrEqual(6);
+  it('has at most 6 shared materials plus WINDOW_GLOW, hay as the approved 7th and produce as the approved 8th (2 Dec 2026)', () => {
+    expect(Object.keys(library.shared).filter((k) => k !== 'hay' && k !== 'produce').length).toBeLessThanOrEqual(6);
+    // hay (7th) and produce (8th, vertex-coloured farm produce) both approved by the user on 2 Dec 2026
+    expect(Object.keys(library.shared).length).toBeLessThanOrEqual(8);
     expect(Object.values(library.emissive).map((m) => m.gltfName)).toEqual(['WINDOW_GLOW']);
   });
   it('every slot edits a library material and every library texture exists in the set', () => {
