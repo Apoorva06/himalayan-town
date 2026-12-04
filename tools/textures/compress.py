@@ -66,8 +66,12 @@ def encode(source, target, setting, colour, flip=True):
 
 
 def compress_textures(settings, out_root):
+    # TEXTURE_SETS=a,b limits the run to those sets (new library additions), leaving every other shipped file untouched
+    only = {s for s in os.environ.get('TEXTURE_SETS', '').split(',') if s}
     jobs = []
     for jpg in sorted(TEXTURES.rglob('*_1k.jpg')):
+        if only and jpg.parent.name not in only:
+            continue
         kind = jpg.stem.split('_')[-2]  # color / normal / orm
         setting = settings['colour' if kind == 'color' else kind]
         jobs.append((jpg, out_root / jpg.parent.name / (jpg.stem + '.ktx2'), setting, kind == 'color'))
@@ -115,6 +119,8 @@ def main(argv=None):
         return 0
     if not args.models_only:
         print(f'textures: {compress_textures(config["textures"], TEXTURES)} bytes')
+    if os.environ.get('TEXTURE_SETS'):
+        return 0  # a texture-only library addition: the building models are not rebuilt
     compress_models(config, MODELS / 'compressed')
     return 0
 

@@ -15,6 +15,11 @@
     { "id": "slate-tiles", "polyhaven": "roof_slates_02", "role": "slate", "label": "Irregular slate tiles (for flat roof shapes)" },
     { "id": "plaster-clay", "polyhaven": "clay_plaster", "role": "plaster", "label": "Clay plaster" },
     { "id": "snow", "polyhaven": "snow_02", "role": "snow", "label": "Snow" },
-    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" }
+    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" },
+    { "id": "plaster-lime", "polyhaven": "white_plaster_02", "role": "plaster", "label": "Lime plaster, hand-finished (interiors; tint cream)" },
+    { "id": "floor-walnut", "polyhaven": "old_wooden_floor_03", "role": "floor", "label": "Wide walnut floorboards (interiors)" },
+    { "id": "boards-whitewash", "polyhaven": "white_planks_clean", "role": "ceiling", "label": "Whitewashed boards (ceilings, panelling)" },
+    { "id": "wool-herringbone", "polyhaven": "poly_wool_herringbone", "role": "fabric", "label": "Wool herringbone (upholstery; tint)" },
+    { "id": "wool-knit", "polyhaven": "knitted_fleece", "role": "fabric", "label": "Knitted wool (blankets, shawls, cushions; tint)" }
   ]
 }

@@ -15,7 +15,8 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { SLOTS } from './materials/kinds';
 import { disposeOtherVariants, initTextures, setTextureVariant, textureLoadTimes, textureMemoryBytes, TRANSCODER_PATH } from './materials/textures';
-import { LevaLookControls, LevaSlotControls, LevaSnowControls, LevaViewControls } from './gui/levaAdapter';
+import { LevaCafeControls, LevaLookControls, LevaSlotControls, LevaSnowControls, LevaViewControls } from './gui/levaAdapter';
+import { CafeSubject } from './CafeSubject';
 import { INSTANCES, usePlayground, type Light } from './store';
 import { Rig } from './rig';
 import { ASSET_SOURCES, timings } from './assets';
@@ -194,6 +195,8 @@ function Setup() {
       timings, textures: textureMemoryBytes(), textureTimes: textureLoadTimes(), fps: stats.fps, calls: stats.calls,
       triangles: stats.triangles, modelTriangles: rigRef?.modelTriangles, ready: !!rigRef,
     });
+    // e.g. __pgSet({ light: 'night' }): lighting presets for the automated dusk / twilight / night captures
+    (window as unknown as { __pgSet: (patch: object) => void }).__pgSet = (patch) => usePlayground.setState(patch);
     (window as unknown as { __pgView: (p: number[], t: number[]) => void }).__pgView = (p, t) => {
       camera.position.set(p[0], p[1], p[2]);
       const c = controls as unknown as { target: THREE.Vector3; update: () => void } | null;
@@ -259,6 +262,8 @@ function Message() {
 
 export default function Playground() {
   const file = useRef<HTMLInputElement>(null);
+  const cafeFile = useRef<HTMLInputElement>(null);
+  const subject = usePlayground((s) => s.subject);
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
@@ -272,13 +277,15 @@ export default function Playground() {
       <Canvas shadows camera={{ position: [11, 5, 15], fov: 45, near: 0.1, far: 600 }} gl={{ antialias: true }}>
         <Setup />
         <Lighting />
-        {!missing && <Houses />}
+        {subject === 'house' && !missing && <Houses />}
+        {subject === 'cafe' && <CafeSubject />}
         <OrbitControls makeDefault target={[0, 3, 0]} minDistance={1.5} maxDistance={150} maxPolarAngle={Math.PI * 0.495} />
       </Canvas>
       <Leva titleBar={{ title: 'Material Playground' }} theme={{ sizes: { rootWidth: '380px', controlWidth: '170px' } }} />
       <LevaViewControls onExport={() => download(usePlayground.getState().exportText(), 'material-presets.json')}
         onImport={() => file.current?.click()} />
       <LevaLookControls />
+      {subject === 'cafe' && <LevaCafeControls onExport={() => download(usePlayground.getState().exportCafeExtras(), 'cafe-finishes.json')} onImport={() => cafeFile.current?.click()} />}
       <LevaSnowControls />
       {SLOTS.map((slot, i) => <LevaSlotControls key={slot.id} slot={slot} order={i + 2} />)}
       <input ref={file} type="file" accept="application/json,.json" style={{ display: 'none' }} data-testid="pg-import"
@@ -287,10 +294,16 @@ export default function Playground() {
           e.target.value = '';
           if (f) usePlayground.getState().importPresets(await f.text());
         }} />
+      <input ref={cafeFile} type="file" accept="application/json,.json" style={{ display: 'none' }} data-testid="pg-import-cafe"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) usePlayground.getState().importCafeExtras(await f.text());
+        }} />
       <Labels />
       <Message />
       <StatsOverlay />
-      {missing && (
+      {subject === 'house' && missing && (
         <div style={{ position: 'fixed', inset: '30% 20% auto', padding: 16, background: '#000c', color: '#fff', font: '14px sans-serif', borderRadius: 8 }}>
           House model not found at <code>{HOUSE_URL}</code>. Build it from the project root:<br />
           <code>python tools/blender/run.py tools/blender/build_all.py -- --config tools/blender/buildings.json --out assets-src/models/buildings</code>

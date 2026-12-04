@@ -233,7 +233,7 @@ Deps: V05 · Tools: Blender generator, Pillow, Poly Haven HDRI
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V06.1 | `cafe_international` variant (two storeys, gallery) | Budgets met | ASSET-05 | PENDING |
+| V06.1 | `cafe_international`: now built procedurally in the app (W05, 2 Dec 2026); a Blender/GLB version only if needed later | Budgets met | ASSET-05 | PENDING |
 | V06.2 | Kashmiri carved door kit piece | Visual check | VIS-05 | PENDING |
 | V06.3 | Procedural pinjrakari lattice alpha mask (our own asset) | Manifest marks it `own-work` | ASSET-02 | PENDING |
 | V06.4 | `shop_open_front` with counter and goods | Visual check | VIS-05 | PENDING |
@@ -330,17 +330,24 @@ Deps: W03
 | W04.4 | Stage lights and string lights | Light budget kept | PERF-02 | PENDING |
 | W04.5 | **+** Stage sound-source and performer anchors | In config | — | PENDING |
 
-### W05 · International Café — PENDING (design round 3c in progress)
-Deps: W02, V06 · Design: `docs/cafe/` round 3c: 12 × 9 m, balcony over the stream, footbridge, spring screen; five open differences from the spec need the user's decision
+### W05 · International Café — READY_FOR_REVIEW (built in the app, 2 Dec 2026; not committed)
+Deps: W02, V06 · **Built ahead of both on the user's go-ahead (2 Dec 2026), like W05b:** the ground is still flat, so the stream is cut as a trench and the balcony stands over it on stilts; heights are re-checked when the terrain exists (W01–W02). Design: `docs/cafe/v3c/` (approved with changes). Build: `src/world/buildings/internationalCafe/`, data `src/world/config/internationalCafe.json` (written by `tools/cafe/export_config.py`).
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W05.1 | Walkable café interior with a communal chai table, small tables and window seating | Can walk in and out | COL-04 | PENDING |
-| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | PENDING |
-| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | PENDING |
-| W05.4 | Rear door and path to the spring | Route exists | NAV-06 | PENDING |
+| W05.1 | Walkable café interior, **no communal table** (2 Dec 2026): stream-bay window seat (4), tables by the glass, armchairs by a bukhari, café table, window tables, piano: 19 seats | Can walk in and out | COL-04, CAFE-01 | READY_FOR_REVIEW |
+| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | READY_FOR_REVIEW (anchor only; no sound yet) |
+| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | READY_FOR_REVIEW (29 ids in the data; sitting needs P05) |
+| W05.4 | Rear door and path to the spring, over the footbridge | Route exists | NAV-06, CAFE-02 | READY_FOR_REVIEW |
 | W05.5 | Smaller cafés: **superseded** by W05b The Mountain Table Khel Khilona (C-final merged the games and card cafés) | — | — | SUPERSEDED |
-| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | PENDING |
+| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | READY_FOR_REVIEW (2 lights; town total 8 of 8) |
+| W05.7 | **+** Balcony on visible timber stilts at floor level: five tables for two, every seat at the safe open railing (toe board), south-west edge rail so it is entered only by its door | Collision tests | CAFE-01 | READY_FOR_REVIEW |
+| W05.8 | **+** Stream from the spring past the café: a trench in the ground, calm 2.2 m reach beside the balcony, low shore, retaining wall; level footbridge (1.8 m); water seen from every bay and balcony seat; spring hidden by shrubs and rocks | View and route tests | CAFE-02, CAFE-03, NAV-06 | READY_FOR_REVIEW |
+| W05.9 | **+** Forest trees cleared from the stream, its banks, the bridge path and a view corridor east | No tree there | CAFE-04 | READY_FOR_REVIEW |
+| W05.10 | **+** Mountain view checked in 3D from a balcony seat | Peaks visible | Visual check | READY_FOR_REVIEW (placeholder mountains; recheck with terrain) |
+| W05.11 | **+** Reserved spots: steaming cups, open books, shawls; chai-wala and attendant standing spots | On furniture; no route blocked | CAFE-05 | READY_FOR_REVIEW (positions only) |
+| W05.12 | **+** Soft stream sound near the window seats | Audible at the bay, not at the spring | AUD (new) | PENDING (audio milestones) |
+| W05.13 | **+** Material Playground: the café as a subject (`?playground=1&subject=cafe`), driven by the house slots, plus café finishes (glass, lamps, interior, balcony, water) with reset, export and import | Edits show live; values cleaned | CAFE-06 | READY_FOR_REVIEW |
 
 ### W05b · The Mountain Table Khel Khilona (games café) — IN_PROGRESS
 Deps: W02 (flat ground is enough for the structure pass) · Plan, checks and screenshots: [cafe/MOUNTAIN_TABLE_PLAN.md](cafe/MOUNTAIN_TABLE_PLAN.md) · Data: `src/world/config/mountainTable.json` · Started 2 Dec 2026 at the user's request. **Order agreed 2 Dec 2026:** visuals first; the town-wide multiplayer foundation (S01/S02, reused by the café tables, the courtyard and the bonfire) comes next; sitting, cards, voice and chess follow. This replaces the separate game café and Chai & cards ideas: one building, not two.
@@ -819,6 +826,7 @@ Deps: S07
 |---|---|---|---|---|
 | E02.1 | Town-wide announcements for authorised hosts only | Others blocked | T13 | PENDING |
 | E02.2 | Event schedule controls + clock-tower cues | Works | — | PENDING |
+| E02.3 | **+** Close an area (first use: the café balcony): gate, small sign (words later), seats unavailable, lanterns dimmed; the piano is never closable | Only hosts can use it; indoor seats stay reachable | CAFE-05, T13 | READY_FOR_REVIEW (demo switch in Settings; host-only needs S07) |
 
 ### E03 · Community performance tokens — PENDING
 Deps: N02, S04

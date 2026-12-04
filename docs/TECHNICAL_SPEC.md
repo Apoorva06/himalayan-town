@@ -403,13 +403,18 @@ Produce a small **parametric kit** of Kath-Kuni / Kashmiri buildings as optimise
 - **Upper storey:** often all timber, with a **projecting wooden gallery/balcony** (carved railing) on one to three sides.
 - **Roof:** pitched slate (gable, or hipped on larger buildings), 0.6–0.9 m overhang, wooden ridge, optional snow cap mesh.
 - **Openings:** small windows with deep reveals. Selected Kashmiri elements are used on special buildings only: a **carved wooden door**, **pinjrakari (lattice) screens**, and a carved balcony (the café, boutique and poetry shop).
+  - **Exception: the International café (agreed 2 Dec 2026).** One tall glass gable on the east end, facing the stream and mountains, with the balcony door inside it; a stream-bay window with a 45 cm sill. Its other openings follow the small-window rule.
 - **Details:** stacked firewood, a chimney with a smoke anchor, a lantern bracket, a hanging-textile rail on the textile stall.
 - **Anchors** (empty objects exported in the GLB): `SIGN_ANCHOR`, `LANTERN_*`, `SMOKE_*`, `SEAT_*` (for sitting in Phase B), `DOOR_*`.
+  - The café's anchors live in its data file (`src/world/config/internationalCafe.json`): `SEAT_IC_*` (29 seats), cups, books and shawls (props on furniture, never blocking a route), `chaiwala` and `attendant` standing spots, the balcony gate and sign, and audio anchors for the chai counter and the stream.
+- **Closable areas (agreed 2 Dec 2026):** a venue lists areas a host may close (`host.closable`; first and only: `cafe_balcony`; `host.notClosable`: the piano). Closing puts a gate across the area's door (collision), shows a small sign (`signText`, decided later), makes its seats unavailable, dims its lanterns and hides its props. State lives in `src/world/areas.ts`, outside React; collision and drawing read it each frame. In Phase A it is a demo switch in Settings; only authorised hosts may use it once accounts exist (E02.3, S07).
 - **Materials:** a shared set of tiling materials (stone wall, deodar timber, slate, carved wood, plaster, snow) so all buildings batch together. `WINDOW_GLOW` is a separate emissive material.
 
 ### 7.3 Building types (kit)
 
 `house_1f`, `house_2f`, `shop_open_front`, `boutique_carved` (enclosed), `textile_stall` (covered), `artisan_studio`, `cafe_international`, `stage_main` (open wooden stage), `stage_community`, `footbridge`, plus props: `log_bench`, `bench_wood`, `chai_counter`, `lantern`, `woodpile`, `sign_board`.
+
+The International café is built procedurally in the app (`src/world/buildings/internationalCafe/`, from its data file), like The Mountain Table, rather than by the Blender generator: 12 × 9 m, east–west ridge with a glass gable on the east end, timber gallery on the south, a balcony on stilts along the east wall over the stream, and the stream cut as a trench into the ground.
 
 ### 7.4 Pipeline
 
