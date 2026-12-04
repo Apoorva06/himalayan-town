@@ -59,6 +59,10 @@ export const TOWN_EVENTS: Record<string, TownEventDef> = {
   'birds.settle': ambient('a', 'the flock lands again'),
   'snow.puff': ambient('a', 'snow slides off a branch or roof edge (sound: soft slump, later)'),
   'fire.stoke': net('a', 'a log added: flame flare + ember burst'),
+  // ---- markers inside avatar clips (local: every client plays the clip itself from the synced state + start time) ----
+  'foot.plant': local('s a', 'a foot lands in walk, run and dance clips (sound engine: onFootstep hook)'),
+  'hands.clap': local('s a', 'hands meet in the clap clip (sound: one clap; crowds use performance.applause)'),
+  'cup.sip': local('s a', 'a sip in the drinking clip'),
 }
 
 /** Older or branch-local spellings mapped to the shared name. The ritual branch's 'ceremony.glow' is 'closing.glow'. */

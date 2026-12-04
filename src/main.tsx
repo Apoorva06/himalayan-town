@@ -9,8 +9,10 @@ const Playground = import.meta.env.DEV && new URLSearchParams(window.location.se
   ? lazy(() => import('./playground/Playground.tsx'))
   : null
 // Developer-only Animation Playground (/?anim=1 on the dev server), dropped from production builds the same way.
-const AnimPlayground = import.meta.env.DEV && new URLSearchParams(window.location.search).has('anim')
-  ? lazy(() => import('./anim/playground/AnimPlayground.tsx'))
+// /?anim=gallery opens the Animation Preview Gallery instead.
+const animParam = new URLSearchParams(window.location.search).get('anim')
+const AnimPlayground = import.meta.env.DEV && animParam !== null
+  ? lazy(() => (animParam === 'gallery' ? import('./anim/gallery/Gallery.tsx') : import('./anim/playground/AnimPlayground.tsx')))
   : null
 
 createRoot(document.getElementById('root')!).render(

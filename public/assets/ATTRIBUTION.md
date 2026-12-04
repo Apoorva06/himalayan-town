@@ -2,6 +2,22 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## anim-cc0-base-a
+
+- File: `animations/cc0-base-a.glb`
+- Author: Quaternius (poly.pizza)
+- Licence: CC0-1.0
+- Source: https://poly.pizza/m/9kF7eTDbhO
+- Changes: Animation clips only from 'Animated Woman' (no mesh, skin or texture): idle, walk, run, sit.down, sit.idle, pick.up; renamed to the town's clip ids; scale tracks and non-Hips translations removed; resampled and meshopt-compressed with tools/anim/pack_clips.mjs. Licence: CC0 as stated on the poly.pizza page, 4 Dec 2026.
+
+## anim-cc0-base-b
+
+- File: `animations/cc0-base-b.glb`
+- Author: Quaternius (poly.pizza)
+- Licence: CC0-1.0
+- Source: https://poly.pizza/m/c3Ibh9I3udk
+- Changes: Animation clips only from 'Animated Human' (no mesh, skin or texture): idle.b, walk.b, run.b, work; renamed to the town's clip ids; scale tracks and non-Hips translations removed; resampled and meshopt-compressed with tools/anim/pack_clips.mjs. Licence: CC0 as stated on the poly.pizza page, 4 Dec 2026.
+
 ## model-bolster-crewel-ivory
 
 - File: `models/props/bolster-crewel-ivory.glb`
