@@ -6,6 +6,7 @@ import { HouseOfFortune } from '../world/buildings/houseOfFortune/HouseOfFortune
 import { blockedLocal, cameraPose, HOF } from '../world/config/houseOfFortune';
 import { Avatar } from '../player/Avatar';
 import { input, useKeyboard } from '../player/input';
+import { drawSignAtlas, loadSignFonts } from '../world/buildings/houseOfFortune/signs';
 import { createTownMaterial, initLibraryTextures, setGlowForLight, libraryMaterialsReady } from '../materials';
 
 /**
@@ -30,6 +31,13 @@ export const SHOTS: Record<string, { pos: [number, number, number]; look: [numbe
   '6-astrology-room': { pos: [0.55, 1.65, 0.6], look: [2.1, 0.95, -2.1], fov: 66 },
   '7-golden-dusk': { pos: [-11, 2.4, 12], look: [0, 2.2, 0], fov: 46, time: 'dusk' },
   '8-lantern-evening': { pos: [4.5, 1.7, 9.5], look: [-0.5, 1.7, 1.5], fov: 52, time: 'evening' },
+  // close-ups at about 2 m (round 2)
+  'c1-sign-10m': { pos: [0, 1.7, 13.75], look: [0, 3.0, 3.9], fov: 40, time: 'evening' },
+  'c2-mithu-perch': { pos: [-0.6, 1.6, 5.0], look: [-1.9, 1.3, 3.15], fov: 45 },
+  'c3-pillar-door': { pos: [1.8, 1.7, 5.4], look: [1.2, 1.7, 3.0], fov: 50, time: 'evening' },
+  'c4-tarot-table': { pos: [-0.75, 1.5, 0.3], look: [-1.64, 0.7, -1.55], fov: 55 },
+  'c5-astro-desk': { pos: [1.0, 1.55, -0.3], look: [1.75, 0.8, -2.0], fov: 55 },
+  'c6-free-card': { pos: [2.0, 1.45, 4.6], look: [2.45, 0.8, 3.1], fov: 42 },
   'top': { pos: [0, 15, 9], look: [0, 0, 0], fov: 45 },
   'from-left': { pos: [-12, 1.7, 9], look: [0, 1.9, 1.5], fov: 50 },
 };
@@ -44,6 +52,12 @@ export const stats = { fps: 0, calls: 0, triangles: 0, geometries: 0, textures: 
 (window as unknown as { __hof: typeof stats }).__hof = stats;
 
 // in a review shot the walker stands aside as a 1.7 m scale figure
+// used by tools/fortune/bake_signs.mjs: paints the sign atlas with the fonts loaded and returns it as a PNG data URL
+(window as unknown as { __hofBakeSigns: () => Promise<string> }).__hofBakeSigns = async () => {
+  await loadSignFonts();
+  const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c);
+  return c.toDataURL('image/png');
+};
 const walker = SHOT ? { x: 3.7, z: 5.3, heading: Math.PI * 1.2 } : { x: 0, z: 6.5, heading: Math.PI };
 
 function Walker() {

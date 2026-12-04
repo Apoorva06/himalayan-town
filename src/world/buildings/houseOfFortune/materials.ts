@@ -23,10 +23,12 @@ function lanternGlass(): THREE.MeshStandardMaterial {
 export function createVenueMaterials(): Record<string, THREE.Material> {
   const out: Record<string, THREE.Material> = {};
   for (const [key, m] of Object.entries(MATERIAL_MAP)) {
-    const mat: TownMaterial = createTownMaterial(m.library, { override: m.override, vertexColors: true, side: key === 'fringe' ? THREE.DoubleSide : THREE.FrontSide });
+    const mat: TownMaterial = createTownMaterial(m.library, { override: m.override, vertexColors: true, side: key === 'cloth' || key === 'curtain' ? THREE.DoubleSide : THREE.FrontSide });
     out[key] = mat;
   }
   out.snow = snowMaterial();
+  // small deodars in the planters: the library has no foliage yet, so a plain needle green (own work)
+  out.evergreen = new THREE.MeshStandardMaterial({ name: 'hof_deodar_needles', color: '#2f4a32', roughness: 0.95, vertexColors: true, flatShading: true });
   out.glass = lanternGlass();
   const flame = createEmissiveMaterial('candle-flame', { vertexColors: true });
   out.flame = flame;

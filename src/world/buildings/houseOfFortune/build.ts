@@ -6,17 +6,19 @@
  */
 import * as THREE from 'three';
 import { HOF, HX, HZ, T, BODY_FRONT } from '../../config/houseOfFortune';
-import { block, cylinder, Kit, lathe, quad, sphere, torus, turnY, type Group, type Pool } from './kit';
+import { block, cylinder, drapedCloth, Kit, lathe, quad, setBevel, sphere, tiedCurtain, torus, turnY, type Group, type Pool } from './kit';
 import { mulberry } from './random';
 
 export interface CardQuad { index: number; x: number; y: number; z: number; w: number; h: number; rx: number; ry: number; rz: number; faceUp: boolean }
-export interface SignQuad { region: string; w: number; h: number; x: number; y: number; z: number; ry: number; rx?: number }
+export interface SignQuad { region: string; w: number; h: number; x: number; y: number; z: number; ry: number; rx?: number; rz?: number }
 export interface Glow { x: number; y: number; z: number; size: number; strength: number }
 export interface Built {
   parts: Map<Group, Map<string, THREE.BufferGeometry>>;
   cards: CardQuad[];
   signs: SignQuad[];
   lattices: { geometry: THREE.BufferGeometry };
+  /** Thread fringes (rugs, the tablecloth hem): alpha-tested quads with the fringe texture. */
+  fringes: THREE.BufferGeometry;
   panes: { warm: THREE.BufferGeometry; cool: THREE.BufferGeometry };
   flames: Glow[];
   pools: Glow[];
@@ -55,7 +57,7 @@ export function buildHouse(): Built {
   const kit = new Kit(pools, ambient);
   const cards: CardQuad[] = [];
   const signs: SignQuad[] = [];
-  const latticeParts: THREE.BufferGeometry[] = [];
+  const latticeParts: THREE.BufferGeometry[] = [], fringeParts: THREE.BufferGeometry[] = [];
   const warmPanes: THREE.BufferGeometry[] = [], coolPanes: THREE.BufferGeometry[] = [];
   const flames: Glow[] = [], glowPools: Glow[] = [];
   const rnd = mulberry(1909);
@@ -134,6 +136,22 @@ export function buildHouse(): Built {
     kit.add('shell', 'carved', block(p.x - 0.32, p.x + 0.32, 2.34, 2.46, p.z - 0.1, p.z + 0.1));
     kit.add('shell', 'carved', block(p.x - 0.5, p.x + 0.5, 2.46, 2.6, p.z - 0.1, p.z + 0.1));
     for (const s of [-1, 1]) kit.add('shell', 'brass', sphere(p.x + s * 0.47, 2.43, p.z + 0.1, 0.025));
+    // lotus base, a carved collar at mid-height, flutes on the shaft, scrolled bracket ends with turned drops
+    kit.add('shell', 'carved', lathe([[0, 0], [0.16, 0], [0.16, 0.03], [0.13, 0.06], [0.15, 0.1], [0.1, 0.16], [0, 0.16]], p.x, 0.36, p.z, 12));
+    kit.add('shell', 'carved', lathe([[0, 0], [0.12, 0], [0.135, 0.04], [0.11, 0.08], [0.14, 0.12], [0.12, 0.17], [0, 0.17]], p.x, 1.2, p.z, 12));
+    for (let k = 0; k < 8; k++) {
+      const a = (k * Math.PI) / 4 + Math.PI / 8;
+      const fl = block(-0.012, 0.012, 0.55, 1.18, 0.088, 0.104); fl.rotateY(a).translate(p.x, 0, p.z); kit.add('shell', 'carved', fl);
+      const fu = block(-0.012, 0.012, 1.4, 2.05, 0.084, 0.1); fu.rotateY(a).translate(p.x, 0, p.z); kit.add('shell', 'carved', fu);
+    }
+    for (const y of [0.62, 1.12, 1.42, 2.08]) kit.add('shell', 'carved', torus(p.x, y, p.z, 0.1, 0.022, Math.PI / 2));
+    for (const sx of [-1, 1]) {
+      kit.add('shell', 'carved', sphere(p.x + sx * 0.5, 2.5, p.z, 0.06, 1, 1.1, 1.4, 10, 7));
+      kit.add('shell', 'carved', lathe([[0, 0], [0.035, 0], [0.045, -0.05], [0.02, -0.1], [0.03, -0.14], [0, -0.19]].map(([r, h]) => [r, h + 0.19] as [number, number]), p.x + sx * 0.5, 2.27, p.z, 8));
+    }
+    // a lantern on an iron arm at the front of every pillar (emissive + glow sprite; no real light)
+    kit.add('shell', 'iron', block(p.x - 0.012, p.x + 0.012, 2.15, 2.18, p.z + 0.1, p.z + 0.32));
+    lantern(p.x, 2.13, p.z + 0.32, true, 0.72, 'veranda');
   }
   const pz = HOF.pillars[0].z;
   kit.add('shell', 'timber', block(-HX - 0.1, HX + 0.1, 2.6, WALL, pz - 0.11, pz + 0.11));            // front beam
@@ -165,6 +183,11 @@ export function buildHouse(): Built {
       const x = d.x0 + ((d.x1 - d.x0) * (i + 0.5)) / 5, h = 0.1 + Math.sin(((i + 0.5) / 5) * Math.PI) * 0.12;
       kit.add('shell', 'carved', block(x - 0.08, x + 0.08, d.height + 0.2, d.height + 0.2 + h, out1 - 0.03, out1 + 0.02));
     }
+    for (const x of [d.x0 - j - 0.1, d.x1 + j]) kit.add('shell', 'carved', block(x, x + 0.1, F, d.height + 0.2, out1, out1 + 0.035));
+    kit.add('shell', 'carved', block(d.x0 - j - 0.16, d.x1 + j + 0.16, d.height + 0.2, d.height + 0.3, out1 - 0.02, out1 + 0.05));
+    for (const x of [d.x0 - j - 0.05, d.x1 + j + 0.05]) kit.add('shell', 'brass', lathe([[0, 0], [0.045, 0], [0.035, 0.012], [0.012, 0.022], [0, 0.026]], 0, 0, 0, 12).rotateX(Math.PI / 2).translate(x, d.height + 0.1, out1 + 0.035));
+    for (let x = d.x0 + 0.06; x < d.x1 - 0.03; x += 0.1) kit.add('shell', 'carved', lathe([[0, 0], [0.016, 0], [0.024, -0.03], [0.01, -0.05], [0, -0.06]].map(([r, h]) => [r, h + 0.06] as [number, number]), x, d.height - 0.06, out1 - 0.02, 6));
+    for (let k = 0; k < 7; k++) { const x = d.x0 - 0.02 + k * ((d.x1 - d.x0 + 0.04) / 6); kit.add('shell', 'carved', sphere(x, d.height + 0.25, out1 + 0.05, 0.03, 1, 1, 0.5, 8, 5)); }
     // the leaf, open inward against the side (walnut planks, carved panels, brass ring)
     const hinge = d.id.startsWith('tarot') ? d.x0 : d.x1, sx = d.id.startsWith('tarot') ? -1 : 1;
     const lx0 = hinge + (sx < 0 ? -0.07 : 0.02), lx1 = lx0 + 0.05, lz1 = BODY_FRONT - T, lz0 = lz1 - (d.x1 - d.x0);
@@ -256,7 +279,8 @@ export function buildHouse(): Built {
     for (let z = z0 + 0.5; z < z1 - 0.2; z += 0.85) kit.add('ceiling', 'timber', block(x0, x1, CEIL - 0.13, CEIL, z - 0.07, z + 0.07));
   }
 
-  /* ---------------- furniture kit ---------------- */
+  /* ---------------- furniture kit (chamfered edges from here on) ---------------- */
+  setBevel(0.008);
   const legs = (x0: number, x1: number, z0: number, z1: number, h: number, r = 0.03, inset = 0.05, mat = 'walnut', group: Group = 'interior') => {
     for (const [x, z] of [[x0 + inset, z0 + inset], [x1 - inset, z0 + inset], [x0 + inset, z1 - inset], [x1 - inset, z1 - inset]])
       kit.add(group, mat, lathe([[0, 0], [r * 0.8, 0], [r, 0.05], [r * 0.7, h * 0.3], [r * 1.25, h * 0.55], [r * 0.75, h * 0.8], [r, h], [0, h]], x, F, z, 8));
@@ -268,27 +292,37 @@ export function buildHouse(): Built {
     legs(x0, x1, z0, z1, it.h - 0.045, 0.032, 0.07, 'walnut', group);
     return { x0, x1, z0, z1, h };
   };
-  const roundTable = (cx: number, cz: number, r: number, h: number, group: Group) => {
-    kit.add(group, 'walnut', lathe([[0, 0], [r, 0], [r + 0.01, 0.02], [r, 0.045], [0, 0.045]], cx, F + h - 0.045, cz, 24));
-    kit.add(group, 'walnut', lathe([[0, 0], [0.07, 0], [0.05, 0.15], [0.09, 0.3], [0.045, 0.5], [0.06, h - 0.1], [0.12, h - 0.05], [0, h - 0.05]], cx, F, cz, 10));
-    for (let i = 0; i < 3; i++) kit.add(group, 'walnut', turnY(block(cx - 0.03, cx + 0.03, F, F + 0.06, cz, cz + 0.3), (i * Math.PI * 2) / 3, cx, cz));
-  };
   const chair = (cx: number, cz: number, face: number, cushion: string, arms = false) => {
     const parts: [string, THREE.BufferGeometry][] = [];
-    const sw = 0.5, sd = 0.48, sh = F + 0.44;
-    parts.push(['walnut', block(cx - sw / 2, cx + sw / 2, sh - 0.05, sh, cz - sd / 2, cz + sd / 2)]);
-    parts.push([cushion, block(cx - sw / 2 + 0.02, cx + sw / 2 - 0.02, sh, sh + 0.07, cz - sd / 2 + 0.02, cz + sd / 2 - 0.02)]);
-    for (const [x, z] of [[cx - sw / 2 + 0.04, cz - sd / 2 + 0.04], [cx + sw / 2 - 0.04, cz - sd / 2 + 0.04], [cx - sw / 2 + 0.04, cz + sd / 2 - 0.04], [cx + sw / 2 - 0.04, cz + sd / 2 - 0.04]])
-      parts.push(['walnut', lathe([[0, 0], [0.022, 0], [0.028, 0.1], [0.02, 0.25], [0.026, sh - F - 0.05], [0, sh - F - 0.05]], x, F, z, 6)]);
-    // back (towards -z before turning): posts, a carved crest, an upholstered panel
-    const bz = cz - sd / 2;
-    for (const s of [-1, 1]) parts.push(['walnut', block(cx + s * (sw / 2 - 0.03) - 0.025, cx + s * (sw / 2 - 0.03) + 0.025, sh, sh + 0.5, bz - 0.01, bz + 0.04)]);
-    parts.push(['carved', block(cx - sw / 2, cx + sw / 2, sh + 0.46, sh + 0.56, bz - 0.01, bz + 0.04)]);
-    parts.push([cushion, block(cx - sw / 2 + 0.06, cx + sw / 2 - 0.06, sh + 0.1, sh + 0.44, bz + 0.02, bz + 0.07)]);
-    if (arms) for (const s of [-1, 1]) parts.push(['walnut', block(cx + s * sw / 2 - 0.03, cx + s * sw / 2 + 0.03, sh + 0.2, sh + 0.25, cz - sd / 2, cz + sd / 2)]);
+    const sw = 0.54, sd = 0.5, sh = F + 0.44, bz = cz - sd / 2;
+    parts.push(['walnut', block(cx - sw / 2, cx + sw / 2, sh - 0.06, sh, cz - sd / 2, cz + sd / 2)]);
+    parts.push(['carved', block(cx - sw / 2 + 0.03, cx + sw / 2 - 0.03, sh - 0.14, sh - 0.06, cz + sd / 2 - 0.03, cz + sd / 2)]);   // carved front rail
+    parts.push([cushion, block(cx - sw / 2 + 0.02, cx + sw / 2 - 0.02, sh, sh + 0.08, cz - sd / 2 + 0.03, cz + sd / 2 - 0.01)]);
+    parts.push(['sozni', block(cx - sw / 2 + 0.07, cx + sw / 2 - 0.07, sh + 0.08, sh + 0.1, cz - sd / 2 + 0.08, cz + sd / 2 - 0.06)]);
+    for (const [x, z, front] of [[cx - sw / 2 + 0.04, bz + 0.04, false], [cx + sw / 2 - 0.04, bz + 0.04, false], [cx - sw / 2 + 0.04, cz + sd / 2 - 0.04, true], [cx + sw / 2 - 0.04, cz + sd / 2 - 0.04, true]] as [number, number, boolean][])
+      parts.push(['walnut', lathe(front ? [[0, 0], [0.024, 0], [0.032, 0.04], [0.02, 0.12], [0.034, 0.17], [0.022, 0.24], [0.03, 0.32], [0.026, sh - F - 0.06], [0, sh - F - 0.06]] : [[0, 0], [0.022, 0], [0.026, 0.1], [0.022, sh - F - 0.06], [0, sh - F - 0.06]], x, F, z, 8)]);
+    // back: posts with turned finials, an arched carved crest, an upholstered panel and a sozni bolster
+    for (const sx of [-1, 1]) {
+      const px = cx + sx * (sw / 2 - 0.035);
+      parts.push(['walnut', block(px - 0.026, px + 0.026, sh, sh + 0.58, bz - 0.01, bz + 0.045)]);
+      parts.push(['carved', lathe([[0, 0], [0.028, 0], [0.018, 0.03], [0.03, 0.06], [0, 0.1]], px, sh + 0.58, bz + 0.017, 8)]);
+    }
+    for (let k = 0; k < 7; k++) {
+      const u = (k + 0.5) / 7, x = cx - sw / 2 + 0.06 + u * (sw - 0.12), lift = Math.sin(u * Math.PI) * 0.07;
+      parts.push(['carved', block(x - (sw - 0.12) / 14 - 0.002, x + (sw - 0.12) / 14 + 0.002, sh + 0.48, sh + 0.54 + lift, bz - 0.005, bz + 0.04)]);
+    }
+    parts.push([cushion, block(cx - sw / 2 + 0.07, cx + sw / 2 - 0.07, sh + 0.1, sh + 0.47, bz + 0.02, bz + 0.08)]);
+    const bol = cylinder(0, -(sw / 2 - 0.1), sw / 2 - 0.1, 0, 0.055, 0.055, 10); bol.rotateZ(Math.PI / 2).translate(cx, sh + 0.16, bz + 0.13);
+    parts.push(['sozni', bol]);
+    if (arms) for (const sx of [-1, 1]) {
+      const ax = cx + sx * (sw / 2 - 0.01);
+      parts.push(['walnut', block(ax - 0.03, ax + 0.03, sh + 0.22, sh + 0.27, bz, cz + sd / 2 + 0.03)]);
+      parts.push(['walnut', lathe([[0, 0], [0.018, 0], [0.026, 0.06], [0.016, 0.12], [0.022, 0.22], [0, 0.22]], ax, sh, cz + sd / 2 - 0.04, 8)]);
+      parts.push(['carved', sphere(ax, sh + 0.27, cz + sd / 2 + 0.03, 0.032, 1, 0.8, 1, 8, 6)]);
+    }
     for (const [m, g] of parts) kit.add('interior', m, turnY(g, face, cx, cz));
   };
-  const lantern = (x: number, y: number, z: number, hang: boolean, s: number, group: Group) => {
+  function lantern(x: number, y: number, z: number, hang: boolean, s: number, group: Group) {
     const h = 0.3 * s, r = 0.09 * s;
     const y0 = hang ? y - h : y;
     kit.add(group, 'brass', lathe([[0, 0], [r * 1.1, 0], [r * 1.15, 0.02 * s], [r, 0.035 * s], [0, 0.035 * s]], x, y0, z, 8));
@@ -301,13 +335,13 @@ export function buildHouse(): Built {
     kit.add(group, 'brass', torus(x, y0 + h * 0.72 + 0.23 * s, z, 0.025 * s, 0.005 * s, 0, 0));
     kit.add(group, 'flame', sphere(x, y0 + 0.1 * s, z, 0.018 * s, 1, 1.8, 1, 6, 5), '#ffffff', false);
     if (hang) {
-      kit.add(group, 'iron', cylinder(x, y0 + h * 0.72 + 0.25 * s, group === 'interior' ? CEIL - 0.13 : 2.6, z, 0.005, 0.005, 4));
+      kit.add(group, 'iron', cylinder(x, y0 + h * 0.72 + 0.25 * s, Math.max(y0 + h * 0.72 + 0.26 * s, group === 'interior' ? CEIL - 0.13 : y > 2.12 && y < 2.14 ? 2.16 : 2.6), z, 0.005, 0.005, 4));
     }
     flames.push({ x, y: y0 + 0.11 * s, z, size: 0.55 * s, strength: 1 });
     glowPools.push({ x, y: hang ? F + 0.006 : y + 0.002, z, size: hang ? 2.6 * s : 1.3 * s, strength: hang ? 0.5 : 0.65 });
-  };
+  }
   const book = (x: number, y: number, z: number, w: number, h: number, d: number, colour: THREE.ColorRepresentation, lean = 0, group: Group = 'interior') => {
-    const g = block(-w / 2, w / 2, 0, h, -d / 2, d / 2);
+    const g = block(-w / 2, w / 2, 0, h, -d / 2, d / 2, -1);
     g.rotateZ(lean).translate(x, y, z);
     kit.add(group, 'leather', g, colour);
   };
@@ -320,7 +354,7 @@ export function buildHouse(): Built {
       const lean = rnd() < 0.1 ? 0.18 : 0;
       const c = BOOK_COLOURS[Math.floor(rnd() * BOOK_COLOURS.length)];
       if (along === 'x') book(p + w / 2, y, z, w, h, d, c, lean);
-      else { const g = block(-d / 2, d / 2, 0, h, -w / 2, w / 2); g.translate(z, y, p + w / 2); kit.add('interior', 'leather', g, c); }
+      else { const g = block(-d / 2, d / 2, 0, h, -w / 2, w / 2, -1); g.translate(z, y, p + w / 2); kit.add('interior', 'leather', g, c); }
       p += w + 0.003;
     }
   };
@@ -329,6 +363,8 @@ export function buildHouse(): Built {
     if (drop > 0) for (const s of [-1, 1]) { const xe = s < 0 ? x0 : x1; kit.add(group, mat, block(Math.min(xe, xe + s * 0.006), Math.max(xe, xe + s * 0.006), y - drop, y + 0.006, z0, z1)); }
   };
 
+  // thread fringes: alpha-tested quads (u = metres along the edge / 5 cm per texture tile)
+  const fringeFlat = (len: number, x: number, y: number, z: number, ry: number) => fringeParts.push(quad(len, 0.07, x, y, z, -Math.PI / 2, ry, 0, [0, 0, len / 0.05, 1]));
   /* ---------------- veranda: Mithu's station ---------------- */
   {
     const t = table('mithu_table', 'veranda');
@@ -345,16 +381,19 @@ export function buildHouse(): Built {
     kit.add('veranda', 'walnut', lid);
     for (let i = 0; i < 9; i++) cards.push({ index: 78, x: cx - 0.14 + i * 0.035, y: y + ch - 0.02, z: cz, w: 0.06, h: 0.1, rx: 0, ry: 0, rz: (i - 4) * 0.03, faceUp: false });
     // a neat row of small fortune cards (parchment envelopes) for Mithu to pick from
-    for (let i = 0; i < 7; i++) signs.push({ region: 'fortune', w: 0.06, h: 0.09, x: -2.66 + i * 0.065, y: t.h + 0.014, z: 2.97, ry: 0, rx: -Math.PI / 2 });
     // brass bell and a warm lantern
-    kit.add('veranda', 'brass', lathe([[0, 0], [0.045, 0], [0.04, 0.015], [0.03, 0.05], [0.012, 0.07], [0.006, 0.1], [0.012, 0.115], [0, 0.12]], -2.5, t.h + 0.006, 3.3, 12));
-    // the table-top perch: turned post on a carved base, a crossbar for Mithu, a small brass seed cup
-    const m = HOF.anchors.mithu_station.mithu;
-    kit.add('veranda', 'carved', lathe([[0, 0], [0.09, 0], [0.085, 0.03], [0.05, 0.05], [0, 0.05]], m.x, t.h + 0.006, m.z, 10));
-    kit.add('veranda', 'walnut', lathe([[0, 0], [0.018, 0], [0.024, 0.08], [0.015, 0.2], [0.02, m.y - t.h - 0.05], [0, m.y - t.h - 0.05]], m.x, t.h + 0.05, m.z, 8));
-    const bar = cylinder(0, -0.16, 0.16, 0, 0.011, 0.011, 8); bar.rotateZ(Math.PI / 2).translate(m.x, m.y - 0.012, m.z);
+    kit.add('veranda', 'brass', lathe([[0, 0], [0.045, 0], [0.04, 0.015], [0.03, 0.05], [0.012, 0.07], [0.006, 0.1], [0.012, 0.115], [0, 0.12]], -2.1, t.h + 0.006, 3.0, 12));
+    // Mithu's carved floor perch at the veranda edge: a turned walnut post on a stone-weighted base, a crossbar with
+    // brass end caps, a brass seed cup; its silhouette reads from the street against the lit wall
+    const m = HOF.anchors.mithu_station.mithu, [px0, px1, pz0, pz1] = item('mithu_perch').box, pcx = (px0 + px1) / 2, pcz = (pz0 + pz1) / 2;
+    kit.add('veranda', 'carved', lathe([[0, 0], [0.13, 0], [0.12, 0.04], [0.07, 0.08], [0.05, 0.12], [0, 0.12]], pcx, F, pcz, 12));
+    kit.add('veranda', 'walnut', lathe([[0, 0], [0.03, 0], [0.04, 0.1], [0.025, 0.3], [0.036, 0.6], [0.024, 0.9], [0.034, 1.2], [0.026, m.y - F - 0.16], [0.04, m.y - F - 0.08], [0.02, m.y - F - 0.04], [0, m.y - F - 0.04]], pcx, F + 0.12, pcz, 10));
+    const bar = cylinder(0, -0.2, 0.2, 0, 0.012, 0.012, 8); bar.rotateZ(Math.PI / 2).translate(m.x, m.y - 0.012, m.z);
     kit.add('veranda', 'walnut', bar);
-    kit.add('veranda', 'brass', lathe([[0, 0], [0.025, 0], [0.035, 0.03], [0, 0.03]], m.x + 0.14, m.y - 0.03, m.z, 10));
+    for (const sx of [-1, 1]) kit.add('veranda', 'brass', sphere(m.x + sx * 0.205, m.y - 0.012, m.z, 0.02));
+    kit.add('veranda', 'brass', lathe([[0, 0], [0.025, 0], [0.04, 0.035], [0, 0.035]], m.x + 0.15, m.y - 0.05, m.z, 10));
+    // a fan of fortune slips in front of the chest for Mithu to pick from
+    for (let i = 0; i < 9; i++) signs.push({ region: 'fortune', w: 0.06, h: 0.09, x: -2.5 + Math.sin((i - 4) * 0.16) * 0.2, y: t.h + 0.014 + i * 0.0006, z: 3.28 - Math.cos((i - 4) * 0.16) * 0.2, ry: -(i - 4) * 0.16, rx: -Math.PI / 2 });
     signs.push({ region: 'mithu', w: 0.44, h: 0.58, x: -2.72, y: t.h + 0.42, z: 2.93, ry: 0, rx: -0.12 });
     kit.add('veranda', 'carved', block(-2.96, -2.48, t.h, t.h + 0.72, 2.88, 2.91));
   }
@@ -367,7 +406,7 @@ export function buildHouse(): Built {
     const cx = 2.45, cz = 3.1;
     for (let i = 0; i < 13; i++) {
       const a = -0.6 + i * 0.1;
-      cards.push({ index: 78, x: cx + Math.sin(a) * 0.17, y: t.h + 0.014 + i * 0.0004, z: cz + 0.05 - Math.cos(a) * 0.05, w: 0.07, h: 0.12, rx: -Math.PI / 2, ry: 0, rz: -a, faceUp: false });
+      cards.push({ index: 78, x: cx + Math.sin(a) * 0.17, y: t.h + 0.014 + i * 0.0004, z: cz + 0.05 - Math.cos(a) * 0.05, w: 0.07, h: 0.12, rx: -Math.PI / 2, ry: -a, rz: 0, faceUp: false });
     }
     cards.push({ index: 17, x: cx, y: t.h + 0.02, z: cz + 0.22, w: 0.08, h: 0.137, rx: -Math.PI / 2, ry: 0, rz: 0, faceUp: true });
     // antique card box and a brass candleholder with a candle
@@ -409,18 +448,32 @@ export function buildHouse(): Built {
   /* ---------------- tarot room ---------------- */
   {
     const a = HOF.anchors.tarot_room;
-    roundTable(a.x, a.z, 0.45, 0.74, 'interior');
-    // burgundy cloth with an embroidered centre, the cards of a three-card spread, the deck, a book, a lantern
-    kit.add('interior', 'woolCrimson', lathe([[0, 0], [0.47, 0], [0.47, 0.004], [0, 0.004]], a.x, F + 0.74, a.z, 28));
-    kit.add('interior', 'woolCrimson', lathe([[0.47, -0.2], [0.475, -0.2], [0.475, 0.004], [0.47, 0.004]], a.x, F + 0.74, a.z, 28));
-    kit.add('interior', 'sozni', lathe([[0, 0], [0.26, 0], [0.26, 0.003], [0, 0.003]], a.x, F + 0.744, a.z, 24));
+    // carved walnut round table on four turned legs with a moulded apron and a cross stretcher
+    const th = F + 0.74;
+    kit.add('interior', 'walnut', lathe([[0, 0], [0.44, 0], [0.455, 0.012], [0.45, 0.03], [0.44, 0.04], [0, 0.04]], a.x, th - 0.04, a.z, 32));
+    kit.add('interior', 'carved', lathe([[0.36, 0], [0.4, 0], [0.4, 0.1], [0.36, 0.1]], a.x, th - 0.14, a.z, 24));
+    for (let k = 0; k < 4; k++) {
+      const ang = Math.PI / 4 + (k * Math.PI) / 2, lx = a.x + Math.cos(ang) * 0.33, lz = a.z + Math.sin(ang) * 0.33;
+      kit.add('interior', 'walnut', lathe([[0, 0], [0.026, 0], [0.034, 0.05], [0.022, 0.12], [0.04, 0.2], [0.026, 0.3], [0.036, 0.42], [0.024, 0.52], [0.034, 0.6], [0.03, 0.7], [0, 0.7]], lx, F, lz, 10));
+    }
+    for (const r of [Math.PI / 4, -Math.PI / 4]) { const st = block(-0.33, 0.33, F + 0.12, F + 0.15, -0.015, 0.015); st.rotateY(r).translate(a.x, 0, a.z); kit.add('interior', 'walnut', st); }
+    // a draped burgundy cloth with soft folds and a thread fringe at the hem; an embroidered sozni centre
+    kit.add('interior', 'cloth', drapedCloth(a.x, th, a.z, 0.45, 0.32, 11, 64));
+    kit.add('interior', 'sozni', lathe([[0, 0], [0.27, 0], [0.27, 0.003], [0, 0.003]], a.x, th + 0.006, a.z, 28));
+    for (let k = 0; k < 64; k++) {
+      const a0 = (k / 64) * Math.PI * 2, a1 = ((k + 1) / 64) * Math.PI * 2, am = (a0 + a1) / 2;
+      const fold = Math.sin(am * 11 + Math.sin(am * 3) * 0.8) * 0.03, rr = 0.45 + 0.012 + 0.07 + fold + 0.004;
+      const len = 2 * rr * Math.sin((a1 - a0) / 2) + 0.004;
+      fringeParts.push(quad(len, 0.06, a.x + Math.cos(am) * rr, th - 0.32 - Math.max(0, fold) * 0.4 - 0.03, a.z + Math.sin(am) * rr, 0, Math.PI / 2 - am, 0, [0, 0, len / 0.05, 1]));
+    }
     [[2, -0.15], [6, 0], [21, 0.15]].forEach(([index, dx]) => cards.push({ index, x: a.x + dx, y: F + 0.75, z: a.z + 0.05, w: 0.08, h: 0.137, rx: -Math.PI / 2, ry: 0, rz: 0, faceUp: true }));
-    for (let i = 0; i < 6; i++) cards.push({ index: 78, x: a.x + 0.02, y: F + 0.75 + i * 0.003, z: a.z - 0.22, w: 0.07, h: 0.12, rx: -Math.PI / 2, ry: 0, rz: 0.1 + i * 0.02, faceUp: false });
+    for (let i = 0; i < 6; i++) cards.push({ index: 78, x: a.x + 0.02, y: F + 0.75 + i * 0.003, z: a.z - 0.22, w: 0.07, h: 0.12, rx: -Math.PI / 2, ry: 0.1 + i * 0.02, rz: 0, faceUp: false });
     book(a.x + 0.26, F + 0.748, a.z - 0.1, 0.13, 0.035, 0.18, '#4b2a3a', 0);
     lantern(LANTERNS[3].x, LANTERNS[3].y, LANTERNS[3].z, false, LANTERNS[3].scale, 'interior');
     const rs = a.reader_seat, vs = a.visitor_seat;
     chair(rs.x, rs.z, 0, 'cushionBurgundy', true);
     chair(vs.x, vs.z, Math.PI, 'cushionBurgundy', true);
+    glowPools.push({ x: a.x, y: th + 0.012, z: a.z, size: 1.1, strength: 0.45 });
     // cabinet with books and small objects on the partition side
     const [cx0, cx1, cz0, cz1] = item('tarot_cabinet').box, ch = F + 1.05;
     kit.add('interior', 'walnut', block(cx0, cx1, F, ch, cz0, cz1));
@@ -431,15 +484,56 @@ export function buildHouse(): Built {
     kit.add('interior', 'walnut', block(cx0 + 0.05, cx1 - 0.05, ch, ch + 0.1, cz1 - 0.3, cz1 - 0.08));
     kit.add('interior', 'brass', block(cx0 + 0.04, cx1 - 0.04, ch + 0.1, ch + 0.106, cz1 - 0.31, cz1 - 0.07));
     // a sozni wall hanging on the partition, above the cabinet
-    kit.add('interior', 'sozni', block(-0.1, -0.088, 1.3, 2.3, -3.1, -1.9));
-    kit.add('interior', 'brass', cylinder(0, -3.15, -1.85, 0, 0.012, 0.012, 6).rotateX(Math.PI / 2).translate(-0.11, 2.33, 0));
+    kit.add('interior', 'sozni', block(-0.1, -0.088, 1.2, 2.45, -3.3, -1.65));
+    kit.add('interior', 'woolCrimson', block(-0.096, -0.086, 1.16, 2.49, -3.34, -1.61));      // a burgundy border behind it
+    kit.add('interior', 'brass', cylinder(0, -3.42, -1.53, 0, 0.014, 0.014, 8).rotateX(Math.PI / 2).translate(-0.13, 2.5, 0));
+    for (const z of [-3.44, -1.51]) kit.add('interior', 'brass', sphere(-0.13, 2.5, z, 0.028));
+    for (const z of [-3.3, -2.475, -1.65]) kit.add('interior', 'woolCrimson', lathe([[0, 0], [0.018, -0.02], [0.012, -0.1], [0, -0.12]].map(([r, h]) => [r, h + 0.12] as [number, number]), -0.11, 1.04, z, 8));
     // lantern stand in the corner, by the snowy window
     const [sx0, sx1, sz0, sz1] = item('tarot_side_table').box;
     kit.add('interior', 'walnut', lathe([[0, 0], [0.18, 0], [0.18, 0.03], [0.04, 0.06], [0.05, 0.55], [0.2, 0.57], [0.2, 0.6], [0, 0.6]], (sx0 + sx1) / 2, F, (sz0 + sz1) / 2, 12));
     lantern(LANTERNS[4].x, LANTERNS[4].y, LANTERNS[4].z, false, LANTERNS[4].scale, 'interior');
     // small things: a brass bowl, a stack of books on the floor by the cabinet, a folded shawl over the reader's chair
     for (let i = 0; i < 4; i++) book(-0.7, F + i * 0.045, -3.1, 0.24 - i * 0.02, 0.045, 0.17 - i * 0.01, BOOK_COLOURS[i * 2], 0);
-    kit.add('interior', 'kulluShawl', block(rs.x - 0.26, rs.x + 0.26, F + 0.98, F + 1.02, rs.z - 0.3, rs.z - 0.2));
+    // a Kullu shawl thrown over the visitor's chair back (over the crest and falling behind it)
+    {
+      const top = block(-0.17, 0.15, 0, 0.018, -0.06, 0.06); top.translate(vs.x, F + 1.07, vs.z + 0.27);
+      kit.add('interior', 'kulluShawl', top);
+      const fall = block(-0.15, 0.13, -0.34, 0, -0.006, 0.006); fall.rotateX(-0.22).rotateZ(0.12).translate(vs.x + 0.05, F + 1.07, vs.z + 0.31);
+      kit.add('interior', 'kulluShawl', fall);
+      const front = block(-0.15, 0.12, -0.16, 0, -0.006, 0.006); front.rotateX(0.2).translate(vs.x - 0.02, F + 1.07, vs.z + 0.2);
+      kit.add('interior', 'kulluShawl', front);
+    }
+    // a cup of tea on its saucer by the visitor, an incense holder with a glowing tip on the cabinet
+    kit.add('interior', 'ceramic', lathe([[0, 0], [0.06, 0], [0.065, 0.008], [0, 0.008]], a.x + 0.2, th + 0.008, a.z + 0.26, 16), '#e8dcc8');
+    kit.add('interior', 'ceramic', lathe([[0, 0], [0.028, 0], [0.04, 0.05], [0.042, 0.06], [0.036, 0.06], [0.03, 0.012], [0, 0.012]], a.x + 0.2, th + 0.016, a.z + 0.26, 14), '#e8dcc8');
+    kit.add('interior', 'woolCrimson', lathe([[0, 0], [0.036, 0], [0, 0.002]], a.x + 0.2, th + 0.06, a.z + 0.26, 12), '#6a3a1a');
+    kit.add('interior', 'brass', lathe([[0, 0], [0.05, 0], [0.04, 0.02], [0, 0.02]], (cx0 + cx1) / 2, ch + 0.002, shelfZ - 0.2, 12));
+    const stick = cylinder(0, 0, 0.2, 0, 0.002, 0.0015, 4); stick.rotateZ(0.25).translate((cx0 + cx1) / 2, ch + 0.02, shelfZ - 0.2); kit.add('interior', 'timber', stick);
+    flames.push({ x: (cx0 + cx1) / 2 - 0.05, y: ch + 0.215, z: shelfZ - 0.2, size: 0.05, strength: 0.9 });
+    // brass floor candle stand by the partition, and a pair of candlesticks on the cabinet
+    const [fs0, fs1, fz0, fz1] = item('tarot_candle_stand').box, fx = (fs0 + fs1) / 2, fz = (fz0 + fz1) / 2;
+    kit.add('interior', 'brass', lathe([[0, 0], [0.15, 0], [0.14, 0.03], [0.05, 0.08], [0.03, 0.2], [0.04, 0.3], [0.018, 0.6], [0.03, 0.62], [0.016, 1.0], [0.07, 1.08], [0.075, 1.1], [0, 1.1]], fx, F, fz, 12));
+    kit.add('interior', 'wax', cylinder(fx, F + 1.1, F + 1.24, fz, 0.025, 0.025, 10));
+    kit.add('interior', 'flame', sphere(fx, F + 1.26, fz, 0.011, 1, 2, 1, 6, 4), '#ffffff', false);
+    flames.push({ x: fx, y: F + 1.265, z: fz, size: 0.35, strength: 0.9 });
+    glowPools.push({ x: fx, y: F + 0.006, z: fz, size: 1.4, strength: 0.35 });
+    for (const dz of [-0.15, 0.15]) {
+      const z = cz0 + 0.95 + dz, x = (cx0 + cx1) / 2;
+      kit.add('interior', 'brass', lathe([[0, 0], [0.04, 0], [0.012, 0.03], [0.014, 0.16], [0.028, 0.17], [0, 0.17]], x, ch, z, 10));
+      kit.add('interior', 'wax', cylinder(x, ch + 0.17, ch + 0.26, z, 0.011, 0.011, 8));
+      kit.add('interior', 'flame', sphere(x, ch + 0.272, z, 0.007, 1, 2, 1, 6, 4), '#ffffff', false);
+      flames.push({ x, y: ch + 0.275, z, size: 0.22, strength: 0.8 });
+    }
+    // a wall shelf on the back wall: books, a brass pot, a lidded box, a little vase of dried flowers
+    kit.add('interior', 'walnut', block(-2.75, -1.05, 1.55, 1.585, -3.45, -3.22));
+    for (const x of [-2.6, -1.2]) kit.add('interior', 'carved', block(x - 0.02, x + 0.02, 1.38, 1.55, -3.45, -3.27));
+    shelfOfBooks(-2.7, -2.05, 1.585, -3.33, 0.18, 'x', 0.22);
+    kit.add('interior', 'brass', lathe([[0, 0], [0.04, 0], [0.07, 0.06], [0.05, 0.12], [0.03, 0.14], [0.04, 0.16], [0, 0.16]], -1.85, 1.585, -3.34, 12));
+    kit.add('interior', 'walnut', block(-1.6, -1.42, 1.585, 1.66, -3.4, -3.28));
+    kit.add('interior', 'brass', block(-1.61, -1.41, 1.66, 1.668, -3.41, -3.27));
+    kit.add('interior', 'ceramic', lathe([[0, 0], [0.03, 0], [0.04, 0.05], [0.015, 0.11], [0.02, 0.13], [0, 0.13]], -1.2, 1.585, -3.34, 10), '#6a7f9a');
+    for (let k = 0; k < 5; k++) { const st = cylinder(0, 0, 0.18 + k * 0.02, 0, 0.002, 0.002, 3); st.rotateZ((k - 2) * 0.16).translate(-1.2, 1.7, -3.34); kit.add('interior', 'boards', st); kit.add('interior', 'cushionMadder', sphere(-1.2 + Math.sin((k - 2) * 0.16) * -(0.18 + k * 0.02), 1.7 + Math.cos((k - 2) * 0.16) * (0.18 + k * 0.02), -3.34, 0.014)); }
   }
   /* ---------------- astrologer's study ---------------- */
   {
@@ -460,6 +554,29 @@ export function buildHouse(): Built {
     signs.push({ region: 'kundali', w: 0.32, h: 0.32, x: a.x - 0.05, y: dh + 0.007, z: a.z + 0.08, ry: 0, rx: -Math.PI / 2 });
     signs.push({ region: 'manuscript', w: 0.26, h: 0.16, x: a.x - 0.42, y: dh + 0.006, z: a.z + 0.12, ry: 0.15, rx: -Math.PI / 2 });
     book(a.x + 0.38, dh, a.z + 0.15, 0.17, 0.03, 0.23, '#6b4a2e');
+    // an open book (two pages lifting from the spine), a stack of loose manuscripts, a quill, a brass table lamp
+    {
+      const ox = a.x + 0.25, oz = a.z + 0.02, oy = dh + 0.004;
+      kit.add('interior', 'leather', block(ox - 0.17, ox + 0.17, oy, oy + 0.006, oz - 0.12, oz + 0.12, -1), '#7a2e2a');
+      for (const sx of [-1, 1]) { const pg = block(0, 0.16, 0, 0.012, -0.11, 0.11, -1); pg.rotateZ(sx * 0.08).translate(0, 0, 0); if (sx < 0) pg.rotateY(Math.PI); pg.translate(ox, oy + 0.006, oz); kit.add('interior', 'parchment', pg); }
+      for (let k = 0; k < 4; k++) { const sh = block(-0.11, 0.11, 0, 0.003, -0.15, 0.15, -1); sh.rotateY(0.1 * k - 0.15).translate(a.x - 0.45, dh + 0.004 + k * 0.004, a.z - 0.12); kit.add('interior', 'parchment', sh); }
+      const quill = cylinder(0, 0, 0.24, 0, 0.002, 0.012, 5); quill.rotateZ(-1.0).rotateY(0.6).translate(a.x - 0.22, dh + 0.06, a.z - 0.15); kit.add('interior', 'parchment', quill);
+      const lx = a.x - 0.52, lz = a.z - 0.25;
+      kit.add('interior', 'brass', lathe([[0, 0], [0.07, 0], [0.06, 0.02], [0.015, 0.04], [0.012, 0.3], [0.03, 0.32], [0, 0.32]], lx, dh, lz, 12));
+      kit.add('interior', 'glass', lathe([[0.03, 0], [0.11, 0], [0.06, 0.12], [0.03, 0.12]], lx, dh + 0.26, lz, 14), '#ffffff', false);
+      kit.add('interior', 'flame', sphere(lx, dh + 0.3, lz, 0.016, 1, 1.4, 1, 6, 4), '#ffffff', false);
+      flames.push({ x: lx, y: dh + 0.3, z: lz, size: 0.4, strength: 0.9 });
+      glowPools.push({ x: lx + 0.25, y: dh + 0.008, z: lz + 0.2, size: 0.9, strength: 0.5 });
+    }
+    // kundali charts pinned to the walls with brass pins
+    for (const k of [{ x: 0.095, y: 1.58, z: -2.62, ry: Math.PI / 2, s: 0.42 }, { x: 0.62, y: 1.62, z: -3.42, ry: 0, s: 0.36 }, { x: 2.52, y: 1.6, z: -3.42, ry: 0, s: 0.36 }]) {
+      signs.push({ region: 'kundali', w: k.s, h: k.s, x: k.x, y: k.y, z: k.z, ry: k.ry, rz: 0.02 });
+      for (const [du, dv] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+        const off = k.s / 2 - 0.02;
+        const px = k.ry ? k.x + 0.006 : k.x + du * off, pz = k.ry ? k.z - du * off : k.z + 0.006;
+        kit.add('interior', 'brass', sphere(px, k.y + dv * off, pz, 0.008));
+      }
+    }
     book(a.x + 0.38, dh + 0.03, a.z + 0.14, 0.16, 0.025, 0.21, '#28374b');
     kit.add('interior', 'ceramic', lathe([[0, 0], [0.028, 0], [0.03, 0.04], [0.012, 0.055], [0.012, 0.07], [0, 0.07]], a.x - 0.25, dh, a.z - 0.15, 8), '#1c2430');
     const pen = cylinder(0, 0, 0.16, 0, 0.004, 0.001, 5); pen.rotateZ(1.2).translate(a.x - 0.2, dh + 0.05, a.z - 0.13);
@@ -482,7 +599,7 @@ export function buildHouse(): Built {
         const w = 0.025 + rnd() * 0.05, h = 0.17 + rnd() * 0.17, d = 0.2 + rnd() * 0.08;
         if (rnd() < 0.07) { p += 0.08; continue; }
         const c = BOOK_COLOURS[Math.floor(rnd() * BOOK_COLOURS.length)];
-        const g = block(-d / 2, d / 2, 0, Math.min(h, 0.37), -w / 2, w / 2);
+        const g = block(-d / 2, d / 2, 0, Math.min(h, 0.37), -w / 2, w / 2, -1);
         if (rnd() < 0.06) g.rotateX(0.2);
         g.translate(bx1 - 0.04 - d / 2, y, p + w / 2);
         kit.add('interior', 'leather', g, new THREE.Color(c).multiplyScalar(0.85 + rnd() * 0.3));
@@ -520,20 +637,20 @@ export function buildHouse(): Built {
   // main signboard: standing on the front eave above the veranda (as hill-bazaar shopfronts do), so the whole street sees
   // it over the hanging lanterns; carved walnut frame with brass corners, held by two posts and iron stays
   {
-    const sz = HZ + 0.22, sy = 3.2, lean = -0.1;
-    const frame = block(-1.47, 1.47, -0.44, 0.44, -0.05, 0);
+    const sz = HZ + 0.22, sy = 3.42, lean = -0.1;
+    const frame = block(-1.92, 1.92, -0.56, 0.56, -0.05, 0);
     frame.rotateX(lean).translate(0, sy, sz);
     kit.add('shell', 'carved', frame);
-    signs.push({ region: 'main', w: 2.72, h: 0.73, x: 0, y: sy, z: sz + 0.006, ry: 0, rx: lean });
+    signs.push({ region: 'main', w: 3.6, h: 0.96, x: 0, y: sy, z: sz + 0.006, ry: 0, rx: lean });
     for (const sx of [-1, 1]) for (const yy of [-1, 1]) {
-      const b = block(sx * 1.42 - 0.045, sx * 1.42 + 0.045, yy * 0.39 - 0.045, yy * 0.39 + 0.045, 0, 0.012);
+      const b = block(sx * 1.86 - 0.055, sx * 1.86 + 0.055, yy * 0.5 - 0.055, yy * 0.5 + 0.055, 0, 0.012);
       kit.add('shell', 'brass', b.rotateX(lean).translate(0, sy, sz));
     }
-    for (const sx of [-1.05, 1.05]) {
-      kit.add('shell', 'timber', block(sx - 0.05, sx + 0.05, roofY(sz - 0.15) - 0.05, sy + 0.3, sz - 0.22, sz - 0.12));
-      kit.add('shell', 'carved', lathe([[0, 0], [0.05, 0], [0.03, 0.08], [0.045, 0.12], [0, 0.18]], sx, sy + 0.3, sz - 0.17, 8));
+    for (const sx of [-1.45, 1.45]) {
+      kit.add('shell', 'timber', block(sx - 0.05, sx + 0.05, roofY(sz - 0.15) - 0.05, sy + 0.4, sz - 0.22, sz - 0.12));
+      kit.add('shell', 'carved', lathe([[0, 0], [0.05, 0], [0.03, 0.08], [0.045, 0.12], [0, 0.18]], sx, sy + 0.4, sz - 0.17, 8));
     }
-    kit.add('roof', 'snow', (() => { const g = block(-1.45, 1.45, 0.44, 0.48, -0.05, 0.005); return g.rotateX(lean).translate(0, sy, sz); })());
+    kit.add('roof', 'snow', (() => { const g = block(-1.9, 1.9, 0.56, 0.6, -0.05, 0.005); return g.rotateX(lean).translate(0, sy, sz); })());
   }
   // room plaques beside the doors
   for (const d of HOF.doors) {
@@ -550,6 +667,38 @@ export function buildHouse(): Built {
     signs.push({ region: 'blade', w: 0.58, h: 0.58, x: p.x + 0.5, y: y - 0.08, z: p.z + 0.027, ry: 0 });
     signs.push({ region: 'blade', w: 0.58, h: 0.58, x: p.x + 0.5, y: y - 0.08, z: p.z - 0.027, ry: Math.PI });
   }
+  // a cluster of brass bells hanging by the entrance (left of the opening, above head height)
+  for (let k = 0; k < 5; k++) {
+    const bx = -0.88 + (k % 3) * 0.07 - 0.03, bzz = HOF.pillars[1].z + 0.02 + (k > 2 ? 0.06 : 0), by = 2.12 + (k % 2) * 0.09;
+    kit.add('veranda', 'iron', cylinder(bx, by + 0.07, 2.6, bzz, 0.003, 0.003, 4));
+    kit.add('veranda', 'brass', lathe([[0, 0], [0.04, 0], [0.036, 0.012], [0.026, 0.04], [0.012, 0.06], [0.008, 0.075], [0, 0.075]], bx, by, bzz, 12));
+  }
+  // deep burgundy curtains tied back at the two outer bays
+  for (const sd of [-1, 1]) {
+    const x0 = sd < 0 ? -HX + 0.02 : HX - 0.95, x1 = sd < 0 ? -HX + 0.95 : HX - 0.02;
+    kit.add('veranda', 'curtain', tiedCurtain(x0, x1, 2.58, F + 0.02, 1.15, sd, HOF.pillars[0].z - 0.16));
+    kit.add('veranda', 'brass', cylinder(0, x0, x1, 0, 0.012, 0.012, 6).rotateZ(-Math.PI / 2).translate(0, 2.58, HOF.pillars[0].z - 0.16));
+    kit.add('veranda', 'kulluShawl', torus(sd * (HX - 0.12), 1.15, HOF.pillars[0].z - 0.16, 0.07, 0.016, Math.PI / 2));
+  }
+  // earthen pots with small snow-dusted deodars at the two front corners
+  for (const id of ['planter_l', 'planter_r']) {
+    const [x0, x1, z0, z1] = item(id).box, x = (x0 + x1) / 2, z = (z0 + z1) / 2;
+    kit.add('veranda', 'ceramic', lathe([[0, 0], [0.15, 0], [0.2, 0.18], [0.22, 0.34], [0.2, 0.36], [0, 0.36]], x, 0, z, 16), '#a0603e');
+    kit.add('veranda', 'stone', lathe([[0, 0], [0.19, 0], [0.19, 0.02], [0, 0.02]], x, 0.33, z, 14));
+    for (let k = 0; k < 4; k++) {
+      const r = 0.24 - k * 0.05, y0 = 0.42 + k * 0.17;
+      kit.add('veranda', 'evergreen', lathe([[0, 0], [r, 0.05], [r * 0.4, 0.2], [0, 0.26]], x, y0, z, 9));
+      kit.add('veranda', 'snow', lathe([[0, 0], [r * 0.55, 0.02], [r * 0.25, 0.13], [0, 0.17]], x + 0.01, y0 + 0.09, z - 0.01, 8), '#ffffff', false);
+    }
+    kit.add('veranda', 'timber', cylinder(x, 0.34, 0.45, z, 0.025, 0.02, 6));
+  }
+  // snow caught along the lower slates and the eave edges, in uneven clumps
+  for (const f of [1, -1]) for (let x = -HX - GOVER + 0.15; x < HX + GOVER - 0.1; x += 0.31) {
+    const jitter = rnd(), zz = f * (HZ + OVER - 0.12 - jitter * 0.08), y = roofY(HZ + OVER - 0.12) + 0.11 + jitter * 0.01;
+    kit.add('roof', 'snow', sphere(x + jitter * 0.1, y, zz, 0.11 + jitter * 0.07, 1.6, 0.35, 0.7, 8, 5), '#ffffff', false);
+  }
+  // warm light spilling from the veranda onto the snow in front
+  glowPools.push({ x: 0, y: 0.012, z: HZ + 1.1, size: 4.8, strength: 0.32 }, { x: -2.3, y: 0.012, z: HZ + 0.8, size: 2.6, strength: 0.28 }, { x: 2.3, y: 0.012, z: HZ + 0.8, size: 2.6, strength: 0.28 });
   // hanging lanterns along the veranda
   for (const l of LANTERNS.slice(0, 3)) lantern(l.x, l.y, l.z, true, l.scale, 'veranda');
   // rugs: room carpets and the veranda runner (fitted library rugs, UVs in metres from a corner) with fringes
@@ -558,16 +707,16 @@ export function buildHouse(): Built {
     g.translate(-r.w / 2, F, -r.d / 2).rotateY((r.rot * Math.PI) / 180).translate(r.x, 0, r.z);
     kit.add(r.id === 'veranda_runner' ? 'veranda' : 'interior', r.material === 'rug-kashmiri-pile' ? 'rugPile' : 'rugDhurrie', g);
     for (const s of [-1, 1]) {
-      const fr = block(-r.w / 2 - 0.05, -r.w / 2, 0, 0.004, -r.d / 2, r.d / 2);
-      if (s > 0) fr.translate(r.w + 0.05, 0, 0);
-      fr.translate(0, F, 0).rotateY((r.rot * Math.PI) / 180).translate(r.x, 0, r.z);
-      kit.add(r.id === 'veranda_runner' ? 'veranda' : 'interior', 'fringe', fr);
+      // fringe along the two short ends (the rug's local x ends), lying on the floor
+      const rot = (r.rot * Math.PI) / 180, ex = s * (r.w / 2 + 0.035);
+      fringeFlat(r.d, r.x + Math.cos(rot) * ex, F + 0.004, r.z - Math.sin(rot) * ex, rot + Math.PI / 2);
     }
   }
   // floor pools under the hanging lanterns and on the tables come from glowPools; a soft dark shadow under furniture
+  setBevel(0);
   return {
     parts: kit.merged(), cards, signs,
-    lattices: { geometry: mergeQuads(latticeParts) },
+    lattices: { geometry: mergeQuads(latticeParts) }, fringes: mergeQuads(fringeParts),
     panes: { warm: mergeQuads(warmPanes), cool: mergeQuads(coolPanes) },
     flames, pools: glowPools, stats: { lanterns: LANTERNS.length },
   };

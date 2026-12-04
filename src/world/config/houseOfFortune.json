@@ -154,6 +154,13 @@
       "kind": "carved walnut table with a table-top perch"
     },
     {
+      "id": "mithu_perch",
+      "zone": "veranda",
+      "box": [-1.86, -1.6, 3.07, 3.33],
+      "h": 1.5,
+      "kind": "carved floor perch at the veranda edge (Mithu's silhouette from the street)"
+    },
+    {
       "id": "free_tarot_table",
       "zone": "veranda",
       "box": [2.0, 2.9, 2.82, 3.42],
@@ -278,6 +285,27 @@
       "box": [2.87, 2.92, -0.15, 0.95],
       "h": 2.0,
       "kind": "door leaf, open"
+    },
+    {
+      "id": "planter_l",
+      "zone": "veranda",
+      "box": [-3.52, -3.08, 3.8, 4.24],
+      "h": 0.9,
+      "kind": "earthen pot with a small deodar"
+    },
+    {
+      "id": "planter_r",
+      "zone": "veranda",
+      "box": [3.08, 3.52, 3.8, 4.24],
+      "h": 0.9,
+      "kind": "earthen pot with a small deodar"
+    },
+    {
+      "id": "tarot_candle_stand",
+      "zone": "tarot_room",
+      "box": [-0.62, -0.3, -0.88, -0.56],
+      "h": 1.25,
+      "kind": "brass floor candle stand"
     }
   ],
   "rugs": [
@@ -321,9 +349,9 @@
         "faceDeg": 180
       },
       "mithu": {
-        "x": -2.12,
-        "y": 1.12,
-        "z": 3.16
+        "x": -1.73,
+        "y": 1.5,
+        "z": 3.2
       }
     },
     "free_tarot_station": {
@@ -420,9 +448,9 @@
     "sounds": [
       {
         "id": "parrot_chirp",
-        "x": -2.12,
-        "y": 1.2,
-        "z": 3.16,
+        "x": -1.73,
+        "y": 1.55,
+        "z": 3.2,
         "radius": 8,
         "note": "occasional, soft"
       },
@@ -573,6 +601,7 @@
       "kind": "secondary"
     }
   ],
+  "signAtlas": "textures/fortune/signs-atlas.ktx2",
   "tarotAtlas": {
     "file": "textures/fortune/tarot-rws-atlas.ktx2",
     "size": 2048,

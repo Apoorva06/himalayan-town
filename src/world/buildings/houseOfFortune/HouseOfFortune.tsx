@@ -7,7 +7,7 @@ import { initLibraryTextures } from '../../../materials';
 import { buildHouse, type Glow } from './build';
 import { createVenueMaterials, paneMaterials } from './materials';
 import { Mithu } from './Mithu';
-import { drawSignAtlas, glowTexture, latticeTexture, loadSignFonts, regionUV } from './signs';
+import { drawSignAtlas, fringeTexture, glowTexture, latticeTexture, loadSignFonts, regionUV } from './signs';
 import { quad } from './kit';
 
 export interface HouseOfFortuneProps {
@@ -78,13 +78,21 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   }, []);
   const glowTex = useMemo(() => glowTexture(), []);
 
-  // signs: one canvas atlas, redrawn once the shared fonts have loaded
-  const signCanvas = useMemo(() => { const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c); return c; }, []);
-  const signTex = useMemo(() => { const t = new THREE.CanvasTexture(signCanvas); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, [signCanvas]);
-  useEffect(() => { loadSignFonts().then(() => { drawSignAtlas(signCanvas); signTex.needsUpdate = true; }); }, [signCanvas, signTex]);
-  const signMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_signs', map: signTex, roughness: 0.78, emissive: '#ffffff', emissiveMap: signTex, emissiveIntensity: 0.06, polygonOffset: true, polygonOffsetFactor: -1 }), [signTex]);
+  // signs: one atlas, baked offline to KTX2 (tools/fortune/bake_signs.mjs: 5.6 MB of GPU memory instead of a 22 MB canvas,
+  // and the fonts are already in the pixels); if the file is missing, the same atlas is painted on a canvas at runtime
+  const signMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_signs', color: '#5a4030', roughness: 0.78, emissive: '#ffffff', emissiveIntensity: 0.06, polygonOffset: true, polygonOffsetFactor: -1 }), []);
+  useEffect(() => {
+    const use = (t: THREE.Texture) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; signMat.map = t; signMat.emissiveMap = t; signMat.color.set('#ffffff'); signMat.needsUpdate = true; };
+    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    atlasLoader.load(`${BASE}assets/${HOF.signAtlas}`, use, undefined, () => {
+      const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c);
+      const t = new THREE.CanvasTexture(c); use(t);
+      loadSignFonts().then(() => { drawSignAtlas(c); t.needsUpdate = true; });
+    });
+  }, [gl, signMat]);
+  const fringeMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_fringe', map: fringeTexture(), roughness: 1, alphaTest: 0.5, side: THREE.DoubleSide }), []);
   const signGeo = useMemo(() => {
-    const parts = built.signs.map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, 0, regionUV(s.region)));
+    const parts = built.signs.map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)));
     return mergeQuadList(parts);
   }, [built]);
 
@@ -148,6 +156,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
       <mesh name="window-glow" geometry={built.panes.warm} material={panes.warm} />
       <mesh name="signs" geometry={signGeo} material={signMat} />
       <mesh name="cards" geometry={cardGeo} material={cardMat} />
+      <mesh name="fringes" geometry={built.fringes} material={fringeMat} />
       <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} /></group>
       <Glows spots={built.pools.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffc98a" />
       <Glows spots={built.flames.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#ffd9a8" />

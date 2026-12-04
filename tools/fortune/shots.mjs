@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'docs', 'renders', 'fortune')
 const URL = process.env.HOF_URL ?? 'http://localhost:5298/'
-const SHOTS = ['1-street-approach', '2-front-elevation', '3-mithu', '4-free-tarot', '5-tarot-room', '6-astrology-room', '7-golden-dusk', '8-lantern-evening']
+const SHOTS = ['1-street-approach', '2-front-elevation', '3-mithu', '4-free-tarot', '5-tarot-room', '6-astrology-room', '7-golden-dusk', '8-lantern-evening', 'c1-sign-10m', 'c2-mithu-perch', 'c3-pillar-door', 'c4-tarot-table', 'c5-astro-desk', 'c6-free-card']
 const args = process.argv.slice(2)
 mkdirSync(OUT, { recursive: true })
 
@@ -43,7 +43,7 @@ if (args[0] === 'perf') {
   writeFileSync(path.join(OUT, 'perf.json'), JSON.stringify({ date: new Date().toISOString(), viewport: '1600x900', rows, errors }, null, 1))
 } else {
   for (const shot of args.length ? args : SHOTS) {
-    const time = shot.startsWith('8') ? 'evening' : 'dusk'
+    const time = shot.startsWith('8') || shot.startsWith('c1') || shot.startsWith('c3') ? 'evening' : 'dusk'
     await open(`&shot=${shot}&time=${time}`)
     await page.screenshot({ path: path.join(OUT, `${shot}.png`) })
     console.log('wrote', shot)

@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
 
 export type Group = 'shell' | 'roof' | 'ceiling' | 'interior' | 'veranda';
 export interface Pool { x: number; y: number; z: number; strength: number; radius: number }
@@ -13,9 +14,15 @@ export interface Pool { x: number; y: number; z: number; strength: number; radiu
 const tmp = new THREE.Vector3();
 
 /** Box from min/max corners; UVs in metres on each face; optional subdivision (for smoother baked light on big faces). */
+let bevel = 0;
+/** Chamfer radius for the blocks that follow (furniture: a cheap rounded edge that catches the light); 0 = sharp. */
+export function setBevel(r: number): void { bevel = r; }
+
 export function block(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, step = 0): THREE.BufferGeometry {
   const sx = x1 - x0, sy = y1 - y0, sz = z1 - z0;
   const seg = (v: number) => (step > 0 ? Math.max(1, Math.round(v / step)) : 1);
+  const r = Math.min(bevel, sx * 0.3, sy * 0.3, sz * 0.3);
+  if (step === 0 && r > 0.002) return chamfered(x0, x1, y0, y1, z0, z1, r);
   const g = new THREE.BoxGeometry(sx, sy, sz, seg(sx), seg(sy), seg(sz));
   const uv = g.getAttribute('uv') as THREE.BufferAttribute;
   const n = g.getAttribute('normal') as THREE.BufferAttribute;
@@ -25,6 +32,91 @@ export function block(x0: number, x1: number, y0: number, y1: number, z0: number
     uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h);
   }
   g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  return g;
+}
+
+/** A box with chamfered edges and corners: the convex hull of 24 points, 44 triangles; box-projected UVs in metres. */
+function chamfered(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, r: number): THREE.BufferGeometry {
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2, hz = (z1 - z0) / 2;
+  const pts: THREE.Vector3[] = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) {
+    pts.push(new THREE.Vector3(cx + a * hx, cy + b * (hy - r), cz + c * (hz - r)));
+    pts.push(new THREE.Vector3(cx + a * (hx - r), cy + b * hy, cz + c * (hz - r)));
+    pts.push(new THREE.Vector3(cx + a * (hx - r), cy + b * (hy - r), cz + c * hz));
+  }
+  const g = new ConvexGeometry(pts);
+  const pos = g.getAttribute('position'), n = g.getAttribute('normal');
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    const [u, v] = ax >= ay && ax >= az ? [pos.getZ(i), pos.getY(i)] : ay >= az ? [pos.getX(i), pos.getZ(i)] : [pos.getX(i), pos.getY(i)];
+    uv[i * 2] = u; uv[i * 2 + 1] = v;
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return g;
+}
+
+/**
+ * Draped cloth over a round table: a flat top, then a skirt that falls and flares with soft folds that deepen towards the
+ * hem. UVs in metres (u around, v down the drape) so library textiles tile at their real scale.
+ */
+export function drapedCloth(x: number, yTop: number, z: number, r: number, drop: number, folds = 11, seg = 56): THREE.BufferGeometry {
+  const rows = 8, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const ring = (k: number) => {
+    const t = k / rows;   // 0 at the table edge, 1 at the hem
+    for (let i = 0; i <= seg; i++) {
+      const a = (i / seg) * Math.PI * 2;
+      const fold = Math.sin(a * folds + Math.sin(a * 3) * 0.8) * 0.03 * t ** 1.3;
+      const rr = r + 0.012 + t * 0.07 + fold;
+      pos.push(x + Math.cos(a) * rr, yTop - t * drop - Math.max(0, fold) * 0.4, z + Math.sin(a) * rr);
+      uv.push((i / seg) * Math.PI * 2 * r, t * drop + 0.02);
+    }
+  };
+  // top disc (a fan) then the skirt rows
+  pos.push(x, yTop + 0.004, z); uv.push(r, 0);
+  for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI * 2; pos.push(x + Math.cos(a) * (r + 0.012), yTop + 0.004, z + Math.sin(a) * (r + 0.012)); uv.push(r + Math.cos(a) * r, r + Math.sin(a) * r); }
+  for (let i = 0; i < seg; i++) idx.push(0, i + 2, i + 1);
+  const base = seg + 2;
+  for (let k = 0; k <= rows; k++) ring(k);
+  for (let k = 0; k < rows; k++) for (let i = 0; i < seg; i++) {
+    const a = base + k * (seg + 1) + i, b = a + seg + 1;
+    idx.push(a, a + 1, b, a + 1, b + 1, b);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * A curtain tied back: full width at the rail, gathered to a narrow tie, flaring again below; soft vertical folds.
+ * Hangs in the x-y plane at depth z; `side` = which way the tie pulls (-1 left, +1 right).
+ */
+export function tiedCurtain(x0: number, x1: number, yTop: number, yBottom: number, tieY: number, side: number, z: number): THREE.BufferGeometry {
+  const cols = 16, rows = 14, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const width = x1 - x0, anchor = side < 0 ? x0 : x1;
+  for (let j = 0; j <= rows; j++) {
+    const y = yTop - (j / rows) * (yTop - yBottom);
+    const tieT = y >= tieY ? (yTop - y) / (yTop - tieY) : 1 - (tieY - y) / (tieY - yBottom) * 0.25;
+    const w = width * (1 - 0.78 * Math.sin(Math.min(1, Math.max(0, tieT)) * Math.PI / 2));
+    for (let i = 0; i <= cols; i++) {
+      const u = i / cols;
+      const x = anchor - side * u * w;
+      const fz = Math.sin(u * Math.PI * 7) * (0.035 + 0.02 * (1 - tieT));
+      pos.push(x, y, z + fz); uv.push(u * width * 1.4, yTop - y);
+    }
+  }
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const a = j * (cols + 1) + i, b = a + cols + 1;
+    idx.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
   return g;
 }
 

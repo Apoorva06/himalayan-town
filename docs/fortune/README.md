@@ -103,35 +103,62 @@ the north gable overhang reaches about 0.3 m over the side lane's edge at 2.8 m+
   live uncommitted in the main checkout, so the venue models its own props and loads the fonts by path (fallback system
   Devanagari until the Chitthi Ghar fonts are merged; for local review they are copied, untracked).
 
+## 3b. Round 2: craftsmanship and beauty pass (coordinator review, 4 Dec 2026)
+
+Data, tests, footprint and the light rule unchanged (still 2 constant real lights; every new lantern and candle is emissive
+plus a glow sprite and baked pool). New config items: `mithu_perch`, `planter_l/r`, `tarot_candle_stand` (all collide).
+- **Exterior:** pillars with a lotus base, fluting, a carved collar, four carved rings and scrolled bracket ends with turned
+  drops; a lantern on an iron arm at every pillar (7 veranda lanterns in all); room doors with stepped architraves, brass
+  rosettes, a carved toran of drops and a beaded overdoor; a cluster of five brass bells by the entrance (above head
+  height); deep burgundy curtains tied back at the outer bays; earthen pots with small snow-dusted deodars; snow clumps
+  along the eaves; warm light spilling onto the snow in front (decals); Mithu now on a tall carved floor perch at the
+  veranda edge, so his silhouette reads from the street; the signboard is a third larger (3.6 × 0.96 m) and reads at 10 m.
+- **Tarot room:** carved walnut round table on four turned legs with a moulded apron and stretcher; a draped burgundy
+  cloth with folds and a thread fringe, sozni centre; chairs with turned legs, arched carved crests, finials, sozni seat
+  pads and bolsters; a 1.65 × 1.25 m rod-hung sozni hanging with a burgundy border and tassels; a wall shelf of books, a
+  brass pot, a lidded box and dried flowers; a brass floor candle stand and two candlesticks; a teacup on its saucer, an
+  incense holder with a glowing tip, a Kullu shawl over the visitor's chair; a warm pool on the table.
+- **Astrology room:** an open book, a stack of manuscripts, a quill, a brass table lamp with a glowing shade and pool, three
+  kundali charts pinned with brass pins (in addition to the desk chart, ink, spectacles, armillary sphere, full shelf).
+- **Veranda:** a fan of nine fortune slips in front of Mithu's brass-fitted chest; the free-card fan now lies flat (fixed:
+  it spun about the wrong axis); cushions and bolsters on the benches.
+- **Materials:** furniture edges are chamfered (RoundedBoxGeometry, 8 mm); book blocks stay sharp to save triangles;
+  cloth and curtains use the library wool (double-sided), rugs and the tablecloth get alpha-tested thread fringes.
+- **Sign atlas baked to KTX2** (`tools/fortune/bake_signs.mjs`, 266 KB download, 5.6 MB GPU instead of a 22 MB canvas). The
+  fonts are now in the pixels, so production no longer depends on the font files; the canvas path remains as fallback.
+
 ## 4. Screenshots (brief §15)
 
 `docs/renders/fortune/` (git-ignored, regenerate with `node tools/fortune/shots.mjs`): 1-street-approach, 2-front-elevation,
-3-mithu, 4-free-tarot, 5-tarot-room, 6-astrology-room, 7-golden-dusk, 8-lantern-evening.
+3-mithu, 4-free-tarot, 5-tarot-room, 6-astrology-room, 7-golden-dusk, 8-lantern-evening; close-ups at about 2 m:
+c1-sign-10m (the sign from 10 m), c2-mithu-perch, c3-pillar-door, c4-tarot-table, c5-astro-desk, c6-free-card.
 
 ## 5. Performance
 
 Measured 4 Dec 2026 with `node tools/fortune/shots.mjs perf`: Chrome, headed, Intel Iris Xe (Dell laptop), 1600 × 900,
-vsync off, lantern-lit evening, venue + preview surroundings only (no town). **FPS caveat:** five other agents were building
-and testing on the same laptop at the time, so FPS is noisy (low quality measured slower than high, which is load noise);
-draw calls and triangles are exact.
+vsync off, lantern-lit evening, venue + preview surroundings only (no town). **FPS caveat:** other agents were building and
+testing on the same laptop, so FPS is noisy; draw calls and triangles are exact.
 
-| Quality | View | Draw calls | Triangles | FPS (noisy) |
+| Quality | View | Round 1 calls / tris | Round 2 calls / tris | Round 2 FPS (noisy) |
 |---|---|---|---|---|
-| high | outdoor, street approach | 88 | 38.7k | 107 |
-| high | indoor, tarot room | 50 | 32.8k | 79 |
-| high | indoor, astrology room | 51 | 33.9k | 30 |
-| low (dpr 1, no AA, lights at 0, no animation) | outdoor | 88 | 38.7k | 31 |
-| low | indoor, tarot room | 50 | 32.8k | 19 |
-| low | indoor, astrology room | 51 | 33.9k | 22 |
+| high | outdoor, street approach | 88 / 38.7k | 98 / 73.6k | 48 |
+| high | indoor, tarot room | 50 / 32.8k | 58 / 66.8k | 40 |
+| high | indoor, astrology room | 51 / 33.9k | 62 / 67.1k | 39 |
+| low (dpr 1, no AA, lights at 0, no animation) | outdoor | 88 / 38.7k | 98 / 73.6k | 56 |
+| low | indoor, tarot room | 50 / 32.8k | 58 / 66.8k | 44 |
+| low | indoor, astrology room | 51 / 33.9k | 62 / 67.1k | 43 |
 
-- Geometry is merged per material and group (about 40 meshes for the building, 1 for all signs, 1 for all cards, 4 for the
-  glow sprites, 13 small ones for Mithu): about 35k triangles for the whole venue with every interior prop.
+- Round 2 doubled the triangles (furniture chamfers at 44 triangles per piece, turned legs, the draped cloth, curtains,
+  bells, lanterns, plants). A first chamfer with RoundedBoxGeometry gave 83k; a convex-hull chamfer brought it to 74k.
+  This is above the 40k "landmark-detailed" model budget: a far LOD (shell + signs only, interior already culled beyond
+  30 m) is the next step if the town measurement asks for it.
+- Draw calls: geometry is merged per material and group; repeated props (lanterns, bells, books, fringes) are merged into
+  those meshes, which is cheaper than instancing for static props.
 - Real lights: 2 (constant count). Shadows: none (baked vertex light and glow decals).
-- GPU memory (estimate): 20 shared library materials = 52 KTX2 maps, 43 MB at 1 byte/pixel with mipmaps, **mostly shared with
-  the rest of the town**; tarot atlas 5.6 MB (KTX2); sign canvas 22 MB (RGBA, the largest venue-only item: to be baked to
-  KTX2, about 5 MB); lattice and glow canvases 0.4 MB; geometry about 3 MB. Venue-only ≈ 31 MB today, ≈ 14 MB after the
-  sign bake.
-- Download: tarot atlas 934 KB; everything else is shared textures or code.
+- GPU memory (estimate): 20 shared library materials = 52 KTX2 maps, 43 MB, mostly shared with the town; venue-only:
+  tarot atlas 5.6 MB + **sign atlas 5.6 MB (now KTX2, was a 22 MB canvas)** + fringe/lattice/glow canvases 0.4 MB +
+  geometry about 5 MB ≈ 17 MB.
+- Download: tarot atlas 934 KB, sign atlas 266 KB.
 
 ## 6. Footprint scan (tools/layout checks)
 
@@ -148,8 +175,7 @@ draw calls and triangles are exact.
 ## 7. Open issues
 
 - Mithu is a stand-in; a CC-BY model needs the user's Sketchfab download (`MITHU_MODEL.md`).
-- The sign canvas atlas is a 2048 px RGBA canvas (~22 MB GPU with mipmaps); bake it to KTX2 offline later (~5 MB).
-- Fonts and shared props come with the Chitthi Ghar / main-checkout merge; until then signs use system Devanagari fonts.
+- Shared props come with the main-checkout merge (the venue models its own). Fonts are baked into the sign atlas; re-run the bake after text changes.
 - Town-wide snow will replace `ownSnow`; no ground drifts (deferred by the user).
 - The KTX2 transcoder path is the dev path (`/node_modules/...`), like the material library's; production needs the shared one.
 - Interior collision uses local boxes; V04 must call `blockedWorld()` with the final placement (or the adapter turns

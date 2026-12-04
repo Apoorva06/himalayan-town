@@ -274,6 +274,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/old_wood_floor
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_floor-boards.pdf
 
+## tex-fortune-signs-atlas-ktx2
+
+- File: `textures/fortune/signs-atlas.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: House of Fortune signs, kundali charts and papers painted on a canvas by src/world/buildings/houseOfFortune/signs.ts (own design); lettering set in Tiro Devanagari Hindi and Kalam (OFL-1.1, the shared font files; OFL allows text rendered with the fonts to be used freely). Baked by tools/fortune/bake_signs.mjs and encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2.
+
 ## tex-fortune-tarot-rws-atlas-ktx2
 
 - File: `textures/fortune/tarot-rws-atlas.ktx2`

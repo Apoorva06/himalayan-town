@@ -42,6 +42,7 @@ export interface FortuneConfig {
   camera: { indoorDistance: number; indoorHeight: number; indoorLookHeight: number; outdoorDistance: number; outdoorHeight: number };
   clearance: { doorway: number; walkway: number; secondary: number; playerRadius: number };
   routes: Route[];
+  signAtlas: string;
   tarotAtlas: { file: string; size: number; cols: number; rows: number; cell: [number, number]; back: number };
   palette: Record<string, string>;
   signs: Record<string, unknown> & {

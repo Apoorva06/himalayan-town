@@ -265,6 +265,24 @@ export function latticeTexture(): THREE.CanvasTexture {
   return t;
 }
 
+/** Thread fringe: ivory wool threads with knotted heads, on transparent (alpha-tested); u tiles every 5 cm. */
+export function fringeTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d')!;
+  const r = mulberry(3);
+  for (let i = 0; i < 8; i++) {
+    const x = 4 + i * 8 + (r() - 0.5) * 1.5, len = 50 + r() * 12;
+    g.strokeStyle = `rgb(${226 - r() * 25},${214 - r() * 25},${190 - r() * 25})`; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(x, 0); g.quadraticCurveTo(x + (r() - 0.5) * 4, len / 2, x + (r() - 0.5) * 5, len); g.stroke();
+    g.fillStyle = '#d9ccb0'; g.fillRect(x - 2, 0, 4, 6);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 /** Soft radial glow (light pools and halos), additive. */
 export function glowTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');

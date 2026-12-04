@@ -18,7 +18,7 @@ export const MATERIAL_MAP: Record<string, { library: string; override?: Override
   parchment: { library: 'parchment' },
   ceramic: { library: 'ceramic-earthen' },
   wax: { library: 'candle-wax' },
-  leather: { library: 'leather-aged', note: 'book bindings, tinted per book' },
+  leather: { library: 'leather-aged', override: { brightness: 2.6 }, note: 'book bindings, tinted per book (lifted: the spines read too dark in lamp light)' },
   sozni: { library: 'kashmiri-sozni', note: 'Kashmiri embroidery: runners, cushions, wall hanging' },
   kulluShawl: { library: 'kullu-shawl-border' },
   woolCrimson: { library: 'wool-himalayan', override: { tint: '#8f1425' }, note: 'deep burgundy tablecloth (library palette: crimson)' },
@@ -31,5 +31,6 @@ export const MATERIAL_MAP: Record<string, { library: string; override?: Override
   cushionForest: { library: 'cushion-upholstery', override: { tint: '#8a9a6e', brightness: 0.95 } },
   rugPile: { library: 'rug-kashmiri-pile' },
   rugDhurrie: { library: 'rug-dhurrie' },
-  fringe: { library: 'linen-natural', note: 'rug fringes (the library has no fringe yet)' },
+  cloth: { library: 'wool-himalayan', override: { tint: '#8f1425' }, note: 'draped tablecloth, both sides visible' },
+  curtain: { library: 'wool-himalayan', override: { tint: '#8f1425' }, note: 'tied-back veranda curtains, both sides visible' },
 };
