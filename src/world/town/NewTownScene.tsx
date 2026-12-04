@@ -9,7 +9,7 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
 import { libraryTextureStats } from '../../materials/textureCache';
-import { loadVenue, mountedVenues } from './venues';
+import { loadVenue, mountedVenues, VENUE_IDS } from './venues';
 import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
 import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
@@ -28,7 +28,7 @@ if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getSt
 const stats = { fps: 0, calls: 0, triangles: 0, programs: 0, frames: 0, since: performance.now(), houses: houseStats, town: townStats };
 /** Resolves when every house model, venue and library map requested so far has loaded (for screenshots and tests). */
 async function ready() {
-  const ids = ['mountain_table', 'international_cafe', 'chitthi_ghar', 'kashmiri_hall'];
+  const ids = VENUE_IDS;
   const venues = await Promise.all(ids.map((id) => loadVenue(id)));
   if (!useTown.getState().revealed) await new Promise<void>((r) => { const off = useTown.subscribe((s) => { if (s.revealed) { off(); r(); } }); });
   const houses = await loadedHouses();

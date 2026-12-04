@@ -35,7 +35,15 @@ LOOKS = {
 }
 
 # Layout types that are drawn by a venue adapter (the rest of the "venue" rows are greybox venues until built).
-VENUES = {'chitthi_ghar', 'mountain_table', 'international_cafe', 'kashmiri_hall'}
+VENUES = {'chitthi_ghar', 'mountain_table', 'international_cafe', 'kashmiri_hall', 'temple'}
+
+# Buildings approved after the master layout (not in final_layout.json). The temple (approved 4 Dec 2026, 4c87621):
+# provisionally beside the stargazing terrace (29, -56), not on it, among the deodars at the top of the explorers' route,
+# door turned towards the terrace (west). Its local footprint is x -10..11.75, z -9..12.44 (about 22 x 22 m, 13.9 m tall).
+EXTRA = [
+    {'id': 'temple', 'name': 'Pagoda temple', 'kind': 'venue', 'model': None, 'venue': 'temple', 'x': 46.5, 'z': -57.0,
+     'rotationY': -90.0, 'footprint': {'w': 22.0, 'd': 22.0}, 'elevation': 8.0, 'look': None, 'snow': None},
+]
 
 
 def kind_of(b):
@@ -67,6 +75,7 @@ def export(layout):
             'look': look,
             'snow': snow,
         })
+    rows += [dict(e) for e in EXTRA]
     return {
         'comment': 'Town buildings (V04). Generated from docs/layout/final_layout.json by tools/layout/export_town.py, then '
                    'edited with the placement tool (?town=new&edit=1). x east, z south (m); rotationY in degrees (three.js, 0 = '

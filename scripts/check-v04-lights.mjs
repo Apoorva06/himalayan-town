@@ -3,9 +3,10 @@
 //   node scripts/check-v04-lights.mjs [baseUrl]
 import { chromium } from '@playwright/test'
 const base = process.argv.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1:5190/'
-// a walk from the gate up the artisan street, past Chitthi Ghar, into the square, The Mountain Table, the café, the hall
+// a walk from the gate up the artisan street, past Chitthi Ghar, into the square, The Mountain Table, the café, the Kashmiri
+// courtyard and hall, the bonfire, the stargazing terrace and into the temple
 const WALK = [[0, 1.7, 48], [3, 1.7, 40], [5, 1.7, 37.5], [7, 1.7, 37], [2, 1.7, 30], [0, 1.7, 15], [-2, 1.7, 2], [8, 1.7, 9], [12, 1.7, 10],
-  [14, 1.7, 10], [10, 1.7, -8], [20, 1.7, -20], [25, 1.7, -22], [-10, 1.7, -12], [-31, 1.7, -30], [-31, 1.7, -40], [-22, 1.7, -50], [0, 30, 60]]
+  [14, 1.7, 10], [10, 1.7, -8], [20, 1.7, -20], [25, 1.7, -22], [-10, 1.7, -12], [-31, 1.7, -30], [-31, 1.7, -40], [-22, 1.7, -50], [26, 1.7, -56], [34, 1.7, -57], [40, 2.5, -57], [46, 2.5, -57], [0, 30, 60]]
 const b = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 const p = await b.newPage({ viewport: { width: 1000, height: 560 } })
 const errors = []

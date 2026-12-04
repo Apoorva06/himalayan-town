@@ -19,20 +19,20 @@ import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import ground from '../config/townGround.json';
-import { setCollisionWorld, type Circle } from '../../physics/collision';
-import { cameraRooms } from '../../player/cameraRooms';
-import { buildTownCollision, roomAt, type Room, type VenueColliders } from './colliders';
+import { obbDistance, setCollisionWorld, type Circle, type OrientedBox } from '../../physics/collision';
+import { townCamera } from '../cameraSpaces';
+import { buildTownCollision } from './colliders';
 import { clearTrees, distanceToPath, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, SQUARE, TownGround } from './TownDressing';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
-import { Venue, venuesMounted } from './venues';
+import { Venue, venuesMounted, type LoadedVenue } from './venues';
 import { loadHouse } from './houseAssets';
 import { preloadLooks } from './lookMaterials';
 import type { HouseModel } from './layout';
 import { TownSky, SKIES } from './TownSky';
 import { INITIAL_BUILDINGS, useTown } from './store';
-import { DEG, type TownBuilding } from './layout';
+import { DEG, venueDelta, type TownBuilding } from './layout';
 import { PARAMS } from '../../app/testMode';
 
 const area = (name: string) => ground.areas.find((a) => a.name === name)!;
@@ -48,22 +48,48 @@ const LANDMARK_CIRCLES: Circle[] = [
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
 export const townStats = { trees: KEPT_TREES.length, treesRemoved: TREES.length - KEPT_TREES.length, revealMs: 0, lightSources: 0, transmissionStripped: 0 };
 
-/** Keeps the collision world and camera rooms in step with the buildings and the venues that have loaded. */
-function useTownCollision() {
-  const venues = useRef<Record<string, VenueColliders | undefined>>({});
-  const rooms = useRef<Room[]>([]);
+/** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
+const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
+
+/** The camera may not be inside any building box (below its top), nor inside a camera-only blocker (pure). */
+export function townCameraSolid(boxes: OrientedBox[], x: number, y: number, z: number, margin = 0.3): boolean {
+  for (const o of boxes) {
+    if (y < (o.bottom ?? 0) - 0.1 || y > (o.top ?? 9) + 0.1) continue;
+    if (obbDistance(o, x, z) < margin) return true;
+  }
+  return false;
+}
+
+/**
+ * Keeps the collision world, the town camera's solids and the venues' data-only lights in step with the buildings
+ * (placement tool moves) and with the venues as they load.
+ */
+function useTownCollision(director: LightDirector) {
+  const venues = useRef<Record<string, LoadedVenue | null>>({});
   const rebuild = useCallback(() => {
-    const built = buildTownCollision(useTown.getState().buildings, venues.current, LANDMARK_CIRCLES);
+    const buildings = useTown.getState().buildings;
+    const colliders = Object.fromEntries(Object.entries(venues.current).map(([id, v]) => [id, v?.colliders]));
+    const built = buildTownCollision(buildings, colliders, LANDMARK_CIRCLES);
+    // houses: their camera height by type (the footprint boxes come in building order)
+    built.world.boxes.forEach((o) => {
+      const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
+      if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
+    });
     setCollisionWorld(built.world);
-    rooms.current = built.rooms;
-  }, []);
+    townCamera.solid = (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
+    for (const [id, v] of Object.entries(venues.current)) {
+      const b = buildings.find((x) => x.venue === id);
+      if (!b || !v?.lights) continue;
+      const d = venueDelta(v.colliders.native, b);
+      director.setVirtual(`venue:${id}`, v.lights.map((l) => ({ ...l, ...d.apply(l.x, l.z), y: l.y })));
+    }
+  }, [director]);
   useEffect(() => {
     rebuild();
-    cameraRooms.at = (x, z) => roomAt(rooms.current, x, z);
     const off = useTown.subscribe((s, p) => { if (s.version !== p.version) rebuild(); });
-    return () => { off(); setCollisionWorld(null); cameraRooms.at = null; };
+    return () => { off(); setCollisionWorld(null); townCamera.solid = null; };
   }, [rebuild]);
-  return useCallback((id: string, c: VenueColliders | undefined) => { venues.current[id] = c; rebuild(); }, [rebuild]);
+  return useCallback((id: string, v: LoadedVenue | null) => { venues.current[id] = v; rebuild(); }, [rebuild]);
 }
 
 /** Street mouth of the artisan street at a given z (for the string lights across it). */
@@ -134,7 +160,7 @@ export function NewTown() {
     director.update(camera, Math.min(dt, 0.1));
   });
   townStats.lightSources = director.sourceCount;
-  const onColliders = useTownCollision();
+  const onColliders = useTownCollision(director);
   const buildings = INITIAL_BUILDINGS; // identity and kind never change; positions are read live
   const shops = useMemo(() => buildings.filter((b) => b.kind === 'shop'), [buildings]);
   return (

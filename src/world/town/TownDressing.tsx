@@ -115,7 +115,7 @@ export function Lanterns({ director }: { director?: LightDirector }) {
   // the lanterns' light is drawn by the town's light director (pool of real lights near the camera)
   useEffect(() => {
     const h = parts.heads, c = new THREE.Color('#ffb066');
-    director?.setVirtual(Array.from({ length: h.length / 3 }, (_, i) => ({ x: h[i * 3], y: h[i * 3 + 1] - 0.1, z: h[i * 3 + 2], color: c, intensity: 5, distance: 9, decay: 2 })));
+    director?.setVirtual('lanterns', Array.from({ length: h.length / 3 }, (_, i) => ({ x: h[i * 3], y: h[i * 3 + 1] - 0.1, z: h[i * 3 + 2], color: c, intensity: 5, distance: 9, decay: 2 })));
   }, [parts, director]);
   return (
     <group name="lanterns">

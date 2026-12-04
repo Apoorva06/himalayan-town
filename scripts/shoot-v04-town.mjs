@@ -21,6 +21,7 @@ export const VIEWS = {
   venue_international_cafe: [12, 3.5, -12, 25, 3, -22],
   venue_chitthi_ghar: [1.5, 2.6, 42, 8.6, 2.2, 37],
   venue_kashmiri_hall: [-31, 4.5, -10, -31, 3, -38],
+  venue_temple: [31, 3.5, -50, 46.5, 5, -57],
   overview: [28, 58, 72, 0, 0, -18],
 }
 const LIGHTS = ['dusk', 'twilight', 'night']

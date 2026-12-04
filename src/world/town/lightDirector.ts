@@ -36,7 +36,7 @@ const world = new THREE.Vector3();
 export class LightDirector {
   readonly pool: THREE.PointLight[] = [];
   private lights: THREE.PointLight[] = [];
-  private virtual: Source[] = [];
+  private virtual = new Map<string, Source[]>();
   private slots: number[];
   private fade: number[];
   private frame = 0;
@@ -64,10 +64,10 @@ export class LightDirector {
     });
   }
 
-  /** Lights that exist only as data (the road lanterns). */
-  setVirtual(sources: Source[]): void { this.virtual = sources; }
+  /** Lights that exist only as data, by group (the road lanterns, the Kashmiri hall's 94 baked lamps). */
+  setVirtual(group: string, sources: Source[]): void { this.virtual.set(group, sources); }
 
-  get sourceCount(): number { return this.lights.length + this.virtual.length; }
+  get sourceCount(): number { let n = this.lights.length; for (const v of this.virtual.values()) n += v.length; return n; }
 
   private sources(): Source[] {
     const out: Source[] = [];
@@ -79,7 +79,8 @@ export class LightDirector {
       l.getWorldPosition(world);
       out.push({ x: world.x, y: world.y, z: world.z, color: l.color, intensity: l.intensity, distance: l.distance, decay: l.decay, light: l });
     }
-    return out.concat(this.virtual);
+    for (const v of this.virtual.values()) for (const s of v) out.push(s);
+    return out;
   }
 
   update(camera: THREE.Camera, dt: number): void {

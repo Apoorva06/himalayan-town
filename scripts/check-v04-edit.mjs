@@ -30,7 +30,7 @@ checks.fineMoveNoSnap = Math.abs((await get()).x - 2.6) < 1e-9
 await p.click('text=Save')
 await p.waitForSelector('[data-testid="edit-message"]:has-text("Saved")')
 const g = saved?.buildings.find((x) => x.id === 'gallery_house_1')
-checks.saveBody = !!g && g.x === 2.6 && g.look === 'winter-cottage' && saved.edited === true && saved.buildings.length === 25
+checks.saveBody = !!g && g.x === 2.6 && g.look === 'winter-cottage' && saved.edited === true && saved.buildings.length === 26
 await p.click('text=Copy JSON')
 await p.waitForSelector('[data-testid="edit-message"]:has-text("copied")')
 const clip = JSON.parse(await p.evaluate(() => navigator.clipboard.readText()))

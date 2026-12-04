@@ -46,7 +46,15 @@ export const PLAYER_R = 0.3;
 
 /** An oriented footprint (V04: buildings at organic angles): centre, half sizes along the building's own axes, yaw in radians
  * (three.js rotation.y). rounded = blocked by the exact distance (corners are rounded, so the player slides round them). */
-export type OrientedBox = { x: number; z: number; hw: number; hd: number; rot: number; rounded?: boolean };
+export type OrientedBox = {
+  x: number; z: number; hw: number; hd: number; rot: number; rounded?: boolean;
+  /** height range in metres (camera collision; walkers pass under anything starting above head height) */
+  bottom?: number; top?: number;
+  /** blocks the camera only (a lintel, an arcade roof) */
+  cameraOnly?: boolean;
+};
+/** Things starting higher than this are overhead: walkers pass under them (a 1.9 m adult plus a margin). */
+export const OVERHEAD = 2.1;
 
 /** Distance from a point to an oriented box (0 inside). */
 export function obbDistance(b: OrientedBox, x: number, z: number): number {
@@ -73,15 +81,13 @@ export function hitsObb(b: OrientedBox, x: number, z: number, r: number): boolea
  */
 export interface CollisionWorld { bounds: typeof BOUNDS; boxes: OrientedBox[]; circles: Circle[]; extra: ((x: number, z: number, r: number) => boolean)[] }
 let world: CollisionWorld | null = null;
-/** People and things that come and go (same hook as main's collision: empty in the app; a venue's test crowd fills it). */
-export const DYNAMIC: Circle[] = [];
 export function setCollisionWorld(next: CollisionWorld | null): void { world = next; }
 export function collisionWorld(): CollisionWorld | null { return world; }
 
 function blockedIn(w: CollisionWorld, x: number, z: number): boolean {
   const b = w.bounds;
   if (x < b.minX || x > b.maxX || z < b.minZ || z > b.maxZ) return true;
-  for (const o of w.boxes) if (hitsObb(o, x, z, PLAYER_R)) return true;
+  for (const o of w.boxes) if (!o.cameraOnly && (o.bottom ?? 0) < OVERHEAD && hitsObb(o, x, z, PLAYER_R)) return true;
   for (const c of w.circles) {
     const dx = x - c.x, dz = z - c.z;
     if (dx * dx + dz * dz < (c.r + PLAYER_R) ** 2) return true;

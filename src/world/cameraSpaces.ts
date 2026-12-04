@@ -156,6 +156,12 @@ const OBJECT_MARGIN = 0.12, ROOM_MARGIN = 0.22, CEILING_MARGIN = 0.15, SOLID_MAR
  * (and, for the International café, of everything its own rules keep the camera away from). `open` = the room's roof and
  * ceiling are hidden (the overhead view), so the camera may rise above the room.
  */
+/**
+ * V04 hook (?town=new): the new town's buildings stand at the approved layout's spots, not the original town's, so their
+ * camera solids come from the town's own collision world. Null (the default) keeps the original SOLIDS: no change otherwise.
+ */
+export const townCamera: { solid: ((x: number, y: number, z: number) => boolean) | null } = { solid: null };
+
 export function cameraFree(x: number, y: number, z: number, room: Room | null, open = false, sight = false): boolean {
   if (y < GROUND) return false;
   // a doorway is open space for the camera (it stays clear of the jambs)
@@ -178,6 +184,7 @@ export function cameraFree(x: number, y: number, z: number, room: Room | null, o
   for (const r of ROOMS) if (x > r.minX - 0.05 && x < r.maxX + 0.05 && z > r.minZ - 0.05 && z < r.maxZ + 0.05) return cameraFree(x, y, z, r, false, sight);
   if (cafeCameraSolid(x, z, false) && y < 9) return false;
   if (underCafeGallery(x, z) && y > GALLERY_CLEAR_Y) return false; // the International café's front gallery
+  if (townCamera.solid) return !townCamera.solid(x, y, z);
   for (const s of SOLIDS) {
     if (x > s.minX - SOLID_MARGIN && x < s.maxX + SOLID_MARGIN && z > s.minZ - SOLID_MARGIN && z < s.maxZ + SOLID_MARGIN && y > s.y0 - 0.1 && y < s.y1 + SOLID_MARGIN) return false;
   }

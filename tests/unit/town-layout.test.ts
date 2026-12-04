@@ -8,7 +8,6 @@ import {
 import { buildTownCollision, footprintBox, placeVenue, roomAt } from '../../src/world/town/colliders';
 import { clearTrees, distanceToPath, inPolygon, lanternSpots, ribbon, type Path } from '../../src/world/town/dressing';
 import { hitsObb, obbDistance } from '../../src/physics/collision';
-import { clampIntoRoom } from '../../src/player/cameraRooms';
 import ground from '../../src/world/config/townGround.json';
 
 const file = data as unknown as TownLayoutFile;
@@ -18,7 +17,7 @@ describe('town layout parsing (V04)', () => {
   it('the generated list is valid and matches the approved master layout', () => {
     expect(layoutErrors(file)).toEqual([]);
     const list = parseTownLayout(file);
-    expect(list).toHaveLength(25);
+    expect(list).toHaveLength(26); // the 25 of the master layout + the temple (approved 4 Dec 2026)
     for (const b of finalLayout.buildings) {
       const t = list.find((x) => x.id === b.id)!;
       expect(t, b.id).toBeDefined();
@@ -31,7 +30,7 @@ describe('town layout parsing (V04)', () => {
     }
     expect(list.filter((b) => b.kind === 'house').map((b) => b.model).sort()).toEqual(
       ['cottage_a', 'cottage_a', 'farmhouse_garden', 'granary_a', 'granary_a', 'granary_a', 'granary_a', 'granary_a', 'house_2f_a', 'house_2f_a', 'tower_a']);
-    expect(list.filter((b) => b.venue).map((b) => b.venue).sort()).toEqual(['chitthi_ghar', 'international_cafe', 'kashmiri_hall', 'mountain_table']);
+    expect(list.filter((b) => b.venue).map((b) => b.venue).sort()).toEqual(['chitthi_ghar', 'international_cafe', 'kashmiri_hall', 'mountain_table', 'temple']);
   });
 
   it('rejects broken entries with every problem listed', () => {
@@ -139,7 +138,7 @@ describe('town colliders and rooms', () => {
 
   it('every building blocks its footprint; nothing blocks the middle of the street', () => {
     const { world } = buildTownCollision(list, {}, []);
-    expect(world.boxes).toHaveLength(25);
+    expect(world.boxes).toHaveLength(26);
     for (const b of list) expect(world.boxes.some((o) => hitsObb(o, b.x, b.z, 0.3)), b.id).toBe(true);
     const street = paths.find((p) => p.kind === 'street')!;
     const clear = street.points.filter(([x, z]) => !world.boxes.some((o) => hitsObb(o, x, z, 0.3)));
@@ -155,8 +154,6 @@ describe('town colliders and rooms', () => {
     expect(placed.boxes.some((o) => hitsObb(o, 11.9, 8, 0.1))).toBe(true);
     expect(roomAt(placed.rooms, 10, 10)?.venue).toBe('v');
     expect(roomAt(placed.rooms, 20, 10)).toBeNull();
-    const cam = clampIntoRoom(placed.rooms[0], 30, 10);
-    expect(roomAt(placed.rooms, cam.x, cam.z)).not.toBeNull();
     const all = buildTownCollision(list.map((b) => (b.id === 'mountain_table' ? { ...b, venue: 'v' } : b)), { v: venue }, []);
     expect(all.rooms).toHaveLength(1);
     expect(footprintBox(list[0]).hw).toBeCloseTo(list[0].footprint.w / 2 + 0.2);

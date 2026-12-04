@@ -63,3 +63,25 @@ describe('prepareLibraryProp (local stand-in)', () => {
     expect(((root.children[1] as THREE.Mesh).material as THREE.Material[])[1]).toBe(m); // one stand-in per source material
   });
 });
+
+describe('Kashmiri hall adapter (data contract)', () => {
+  it('nav shapes become venue-frame colliders: Blender y is -z, overhead and camera-only shapes do not stop walkers', async () => {
+    const { navToColliders, lampSources, KASHMIRI_NATIVE } = await import('../../src/world/town/kashmiri');
+    const nav = {
+      boxes: [{ x0: -7.2, x1: -1.9, y0: -5.81, y1: -5.43, z0: 0, z1: 0.85 }],
+      circles: [{ x: -1.78, y: -5.55, r: 0.26, z0: 0, z1: 3.4 }, { x: 0, y: 2, r: 0.2, z0: 2.4, z1: 2.9 }],
+      camera: [{ x0: -7.6, x1: -6.55, y0: -5.8, y1: 5.4, z0: 2.45, z1: 3.0 }],
+      bounds: { x0: -7.5, x1: 7.5, y0: -8, y1: 15 }, spawn: { x: 0, y: -7.2 }, doorY: 5.6,
+    };
+    const { boxes, circles } = navToColliders(nav);
+    expect(boxes[0].z).toBeCloseTo(5.62);
+    expect(boxes[0].cameraOnly).toBe(false);
+    expect(boxes.filter((b) => b.cameraOnly)).toHaveLength(3);
+    expect(circles).toEqual([{ x: -1.78, z: 5.55, r: 0.26 }]); // the hanging lantern is not a walker obstacle
+    const lamps = lampSources([{ p: [0, 2.5, -4.85], color: [1, 0.58, 0.25], power: 25 }]);
+    expect(lamps[0].z).toBe(-4.85);
+    expect(lamps[0].intensity).toBeGreaterThan(0);
+    // the contract puts the entrance arch (three.js z = +5.55) on the layout's arch, 18.3 m south of the hall centre
+    expect(5.55 - KASHMIRI_NATIVE.z).toBeCloseTo(18.3);
+  });
+});

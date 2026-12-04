@@ -7,7 +7,7 @@ const p = await b.newPage({ viewport: { width: 1280, height: 720 } })
 const errors = []
 p.on('pageerror', (e) => errors.push(String(e)))
 await p.route('**/models/houses/tower_a_lod0.glb', (r) => r.fulfill({ status: 404, body: 'missing' }))
-await p.route('**/assets-src/venues/kashmiri/**', (r) => r.fulfill({ status: 404, body: 'missing' }))
+await p.route('**/assets/venues/kashmiri/**', (r) => r.fulfill({ status: 404, body: 'missing' }))
 await p.goto(`${base}?town=new&test&light=dusk&cam=4,2.4,-58,-7,9,-83`, { waitUntil: 'domcontentloaded', timeout: 120000 })
 await p.waitForFunction(() => window.__town?.ready, null, { timeout: 60000 })
 const info = await p.evaluate(() => window.__town.ready())
