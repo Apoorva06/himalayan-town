@@ -15,6 +15,9 @@ import { applyPlacements, LOOK_IDS, normaliseDeg, serialiseLayout, snap, type Lo
 import { TOWN_FILE, useTown } from '../store';
 import { LOOK_NAMES } from '../lookMaterials';
 
+/** Venues whose colliders and camera spaces only support quarter turns for now (Mountain Table session): rotation snaps to 90°. */
+export const QUARTER_TURN_ONLY = new Set(['mountain_table', 'international_cafe']);
+
 const settings = { snap: true, mode: 'translate' as 'translate' | 'rotate' };
 const listeners = new Set<() => void>();
 const changed = () => listeners.forEach((l) => l());
@@ -61,7 +64,7 @@ export function EditScene() {
       <primitive object={proxy} />
       {sel && (
         <TransformControls object={proxy} mode={opts.mode} showY={opts.mode === 'rotate'} showX={opts.mode === 'translate'} showZ={opts.mode === 'translate'}
-          translationSnap={opts.snap ? 0.25 : null} rotationSnap={opts.snap ? THREE.MathUtils.degToRad(5) : null}
+          translationSnap={opts.snap ? 0.25 : null} rotationSnap={QUARTER_TURN_ONLY.has(sel.id) ? Math.PI / 2 : opts.snap ? THREE.MathUtils.degToRad(5) : null}
           onMouseDown={() => { dragging.current = true; useTown.getState().checkpoint(); }}
           onMouseUp={() => { dragging.current = false; }}
           onObjectChange={() => {
@@ -104,7 +107,9 @@ export function EditPanel() {
       s.update(b.id, {
         x: grid ? snap(b.x + m[0], 0.25) : Math.round((b.x + m[0]) * 100) / 100,
         z: grid ? snap(b.z + m[1], 0.25) : Math.round((b.z + m[1]) * 100) / 100,
-        rotationY: normaliseDeg(grid ? snap(b.rotationY + m[2], 5) : Math.round((b.rotationY + m[2]) * 10) / 10),
+        rotationY: QUARTER_TURN_ONLY.has(b.id)
+          ? normaliseDeg(snap(b.rotationY + Math.sign(m[2]) * 90, 90))
+          : normaliseDeg(grid ? snap(b.rotationY + m[2], 5) : Math.round((b.rotationY + m[2]) * 10) / 10),
       }, !e.repeat);
     };
     window.addEventListener('keydown', down);
@@ -129,7 +134,11 @@ export function EditPanel() {
   const button: CSSProperties = { padding: '5px 9px', borderRadius: 6, border: '1px solid #f3e9d855', background: '#2b2850', color: '#f3e9d8', cursor: 'pointer' };
   const num = (k: 'x' | 'z' | 'rotationY', v: number) => (
     <input type="number" step={k === 'rotationY' ? 1 : 0.1} value={v} style={{ width: 62 }} aria-label={k}
-      onChange={(e) => sel && update(sel.id, { [k]: Number(e.target.value) }, true)} />
+      onChange={(e) => {
+        if (!sel) return;
+        const v = Number(e.target.value);
+        update(sel.id, { [k]: k === 'rotationY' && QUARTER_TURN_ONLY.has(sel.id) ? normaliseDeg(snap(v, 90)) : v }, true);
+      }} />
   );
 
   return (
@@ -143,6 +152,7 @@ export function EditPanel() {
         <>
           <div style={row}>x {num('x', sel.x)} z {num('z', sel.z)}</div>
           <div style={row}>turn° {num('rotationY', sel.rotationY)}</div>
+          {QUARTER_TURN_ONLY.has(sel.id) && <div style={{ fontSize: 11, color: '#ffd27a' }} data-testid="rotation-locked">rotation locked to 90° (camera spaces)</div>}
           {sel.kind === 'house' && (
             <div style={row}>look
               <select value={sel.look ?? ''} onChange={(e) => update(sel.id, { look: (e.target.value || null) as LookId | null }, true)} aria-label="look">
