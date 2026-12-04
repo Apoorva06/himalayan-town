@@ -76,6 +76,7 @@ function useTownCollision(director: LightDirector) {
       if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
     });
     setCollisionWorld(built.world);
+    (window as unknown as { __town?: { collision?: unknown } }).__town!.collision = built.world; // for the placement checks
     townCamera.solid = (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
     for (const [id, v] of Object.entries(venues.current)) {
       const b = buildings.find((x) => x.venue === id);

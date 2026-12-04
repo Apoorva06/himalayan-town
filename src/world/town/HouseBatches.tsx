@@ -6,7 +6,7 @@
  * houses currently at that level. So 5 granaries in two looks cost the same draw calls as 2, and a far house costs one call.
  * Per house: an instanced snow amount (aSnow) and a small colour variation (instanceColor), so houses sharing a look differ.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { chooseLod, LOD_SCALE, lookFor, seedFor, type HouseModel, type TownBuilding } from './layout';
@@ -142,29 +142,39 @@ export function HouseBatches() {
     return out;
   }, [houses, assets]);
 
+  // the batches whose meshes are actually in the scene: the frame loop and the placement tool's moves update these
+  // (filling a batch React built but did not keep left the drawn meshes empty until the first move)
+  const live = useRef<Batch[]>([]);
   useEffect(() => {
-    for (const b of batches) for (const { mesh } of b.meshes) group.add(mesh);
-    return () => { for (const b of batches) for (const { mesh } of b.meshes) { group.remove(mesh); mesh.geometry.dispose(); mesh.dispose(); } };
+    for (const b of batches) {
+      b.levels.fill(-1); // fill again on the next frame (also after React re-adds the same meshes in development)
+      for (const { mesh } of b.meshes) group.add(mesh);
+    }
+    live.current = batches;
+    return () => {
+      if (live.current === batches) live.current = [];
+      for (const b of batches) for (const { mesh } of b.meshes) { group.remove(mesh); mesh.geometry.dispose(); mesh.dispose(); }
+    };
   }, [batches, group]);
 
   // moves from the placement tool: refresh positions (members keep their order and look)
   useEffect(() => useTown.subscribe((s, prev) => {
     if (s.version === prev.version) return;
-    for (const batch of batches) {
+    for (const batch of live.current) {
       batch.members = batch.members.map((m) => {
         const b = s.buildings.find((x) => x.id === m.id)!;
         return { ...m, x: b.x, z: b.z, rotationY: b.rotationY, snow: b.snow };
       });
       fill(batch);
     }
-  }), [batches]);
+  }), []);
 
   const camera = useThree((s) => s.camera);
   const frame = useMemo(() => ({ n: 0 }), []);
   useFrame(() => {
     if (frame.n++ % 4 !== 0) return; // LOD choice 15 times a second is plenty at walking speed
     const levels = [0, 0, 0];
-    for (const batch of batches) {
+    for (const batch of live.current) {
       let changed = batch.levels.includes(-1);
       batch.members.forEach((b, i) => {
         const d = Math.hypot(camera.position.x - b.x, camera.position.y - 3, camera.position.z - b.z);

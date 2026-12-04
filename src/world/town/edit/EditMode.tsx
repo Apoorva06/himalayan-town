@@ -27,6 +27,31 @@ function useSettings() {
   return settings;
 }
 
+/** Turns the selected building one step (5°, 1° fine; 90° for the quarter-turn venues). sign +1 = anticlockwise seen from above. */
+export function turnSelected(sign: 1 | -1, fine = false, record = true): void {
+  const s = useTown.getState();
+  const b = s.buildings.find((x) => x.id === s.selected);
+  if (!b) return;
+  const quarter = QUARTER_TURN_ONLY.has(b.id);
+  const grid = settings.snap && !fine;
+  const step = quarter ? 90 : fine ? 1 : 5;
+  const next = quarter ? snap(b.rotationY + sign * 90, 90) : grid ? snap(b.rotationY + sign * step, 5) : Math.round((b.rotationY + sign * step) * 10) / 10;
+  s.update(b.id, { rotationY: normaliseDeg(next) }, record);
+}
+
+/** Moves the selected building (metres; snapped to 0.25 m unless fine or snap is off). */
+export function moveSelected(dx: number, dz: number, fine = false, record = true): void {
+  const s = useTown.getState();
+  const b = s.buildings.find((x) => x.id === s.selected);
+  if (!b) return;
+  const grid = settings.snap && !fine;
+  const to = (v: number) => (grid ? snap(v, 0.25) : Math.round(v * 100) / 100);
+  s.update(b.id, { x: to(b.x + dx), z: to(b.z + dz) }, record);
+}
+
+/** Keys typed into a number box stay there; everything else belongs to the tool. */
+const typing = (t: EventTarget | null) => t instanceof HTMLInputElement && (t.type === 'number' || t.type === 'text');
+
 /** The file text Save writes: every building's current placement on top of the loaded file. */
 export function currentFileText(): string {
   const edits: Record<string, Placement> = {};
@@ -57,13 +82,13 @@ export function EditScene() {
       {buildings.map((b) => (
         <mesh key={b.id} position={[b.x, 3, b.z]} rotation-y={THREE.MathUtils.degToRad(b.rotationY)}
           material={b.id === selected ? selectedMaterial : pickMaterial}
-          onClick={(e) => { e.stopPropagation(); select(b.id); }}>
+          onClick={(e) => { e.stopPropagation(); if (e.delta > 5 || dragging.current) return; select(b.id); }}> {/* a drag (the gizmo, the view) is not a pick */}
           <boxGeometry args={[b.footprint.w, 6, b.footprint.d]} />
         </mesh>
       ))}
       <primitive object={proxy} />
       {sel && (
-        <TransformControls object={proxy} mode={opts.mode} showY={opts.mode === 'rotate'} showX={opts.mode === 'translate'} showZ={opts.mode === 'translate'}
+        <TransformControls object={proxy} mode={opts.mode} size={opts.mode === 'rotate' ? 2.2 : 1.2} showY={opts.mode === 'rotate'} showX={opts.mode === 'translate'} showZ={opts.mode === 'translate'}
           translationSnap={opts.snap ? 0.25 : null} rotationSnap={QUARTER_TURN_ONLY.has(sel.id) ? Math.PI / 2 : opts.snap ? THREE.MathUtils.degToRad(5) : null}
           onMouseDown={() => { dragging.current = true; useTown.getState().checkpoint(); }}
           onMouseUp={() => { dragging.current = false; }}
@@ -91,26 +116,20 @@ export function EditPanel() {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+      if (typing(e.target)) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); useTown.getState().undo(); return; }
       const s = useTown.getState();
-      const b = s.buildings.find((x) => x.id === s.selected);
-      if (e.key === 'Escape') { s.select(null); return; }
-      if (!b) return;
-      const step = e.altKey ? 0.1 : 0.5, turn = e.altKey ? 1 : 5;
+      if (e.key === 'Escape') { (document.activeElement as HTMLElement | null)?.blur?.(); s.select(null); return; }
+      if (!s.selected) return;
       const k = e.key.toLowerCase();
-      const move: Record<string, [number, number, number]> = { i: [0, -step, 0], k: [0, step, 0], j: [-step, 0, 0], l: [step, 0, 0], u: [0, 0, turn], o: [0, 0, -turn] };
-      const m = move[k];
-      if (!m) return;
+      const step = e.altKey ? 0.1 : 0.5;
+      const moves: Record<string, [number, number]> = { i: [0, -step], k: [0, step], j: [-step, 0], l: [step, 0] };
+      if (k !== 'u' && k !== 'o' && !moves[k]) return;
+      // a focused list (building or look) would otherwise jump to an option starting with that letter
       e.preventDefault();
-      const grid = settings.snap && !e.altKey;
-      s.update(b.id, {
-        x: grid ? snap(b.x + m[0], 0.25) : Math.round((b.x + m[0]) * 100) / 100,
-        z: grid ? snap(b.z + m[1], 0.25) : Math.round((b.z + m[1]) * 100) / 100,
-        rotationY: QUARTER_TURN_ONLY.has(b.id)
-          ? normaliseDeg(snap(b.rotationY + Math.sign(m[2]) * 90, 90))
-          : normaliseDeg(grid ? snap(b.rotationY + m[2], 5) : Math.round((b.rotationY + m[2]) * 10) / 10),
-      }, !e.repeat);
+      if (e.target instanceof HTMLSelectElement) e.target.blur();
+      if (k === 'u' || k === 'o') turnSelected(k === 'u' ? 1 : -1, e.altKey, !e.repeat);
+      else moveSelected(moves[k][0], moves[k][1], e.altKey, !e.repeat);
     };
     window.addEventListener('keydown', down);
     return () => window.removeEventListener('keydown', down);
@@ -132,19 +151,13 @@ export function EditPanel() {
     background: '#16142ce8', color: '#f3e9d8', font: '13px system-ui, sans-serif', boxShadow: '0 4px 18px #0008', zIndex: 10 };
   const row: CSSProperties = { display: 'flex', gap: 6, alignItems: 'center', margin: '6px 0' };
   const button: CSSProperties = { padding: '5px 9px', borderRadius: 6, border: '1px solid #f3e9d855', background: '#2b2850', color: '#f3e9d8', cursor: 'pointer' };
-  const num = (k: 'x' | 'z' | 'rotationY', v: number) => (
-    <input type="number" step={k === 'rotationY' ? 1 : 0.1} value={v} style={{ width: 62 }} aria-label={k}
-      onChange={(e) => {
-        if (!sel) return;
-        const v = Number(e.target.value);
-        update(sel.id, { [k]: k === 'rotationY' && QUARTER_TURN_ONLY.has(sel.id) ? normaliseDeg(snap(v, 90)) : v }, true);
-      }} />
-  );
+  const num = (k: 'x' | 'z' | 'rotationY', v: number) => <NumberField key={`${sel?.id}:${k}`} label={k} value={v} step={k === 'rotationY' ? 1 : 0.1}
+    onCommit={(x) => sel && update(sel.id, { [k]: k === 'rotationY' ? normaliseDeg(QUARTER_TURN_ONLY.has(sel.id) ? snap(x, 90) : x) : x }, true)} />;
 
   return (
     <div style={panel} data-testid="edit-panel">
       <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 6 }}>Placement tool</div>
-      <select style={{ width: '100%' }} value={selected ?? ''} onChange={(e) => select(e.target.value || null)} aria-label="building">
+      <select style={{ width: '100%' }} value={selected ?? ''} onChange={(e) => { select(e.target.value || null); e.target.blur(); }} aria-label="building">
         <option value="">— pick a building (or click one) —</option>
         {buildings.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
       </select>
@@ -152,22 +165,26 @@ export function EditPanel() {
         <>
           <div style={row}>x {num('x', sel.x)} z {num('z', sel.z)}</div>
           <div style={row}>turn° {num('rotationY', sel.rotationY)}</div>
+          <div style={row}>
+            <button style={button} onClick={() => turnSelected(1)} data-testid="turn-left" title="Turn anticlockwise, seen from above (U): turn° goes up">↺ Turn {QUARTER_TURN_ONLY.has(sel.id) ? '+90°' : '+5°'}</button>
+            <button style={button} onClick={() => turnSelected(-1)} data-testid="turn-right" title="Turn clockwise, seen from above (O): turn° goes down">Turn {QUARTER_TURN_ONLY.has(sel.id) ? '−90°' : '−5°'} ↻</button>
+          </div>
           {QUARTER_TURN_ONLY.has(sel.id) && <div style={{ fontSize: 11, color: '#ffd27a' }} data-testid="rotation-locked">rotation locked to 90° (camera spaces)</div>}
           {sel.kind === 'house' && (
             <div style={row}>look
-              <select value={sel.look ?? ''} onChange={(e) => update(sel.id, { look: (e.target.value || null) as LookId | null }, true)} aria-label="look">
+              <select value={sel.look ?? ''} onChange={(e) => { update(sel.id, { look: (e.target.value || null) as LookId | null }, true); e.target.blur(); }} aria-label="look">
                 {LOOK_IDS.map((l) => <option key={l} value={l}>{LOOK_NAMES[l] ?? l}</option>)}
               </select>
             </div>
           )}
           <div style={row}>
-            <button style={button} onClick={() => { settings.mode = 'translate'; changed(); }} disabled={opts.mode === 'translate'}>Move</button>
-            <button style={button} onClick={() => { settings.mode = 'rotate'; changed(); }} disabled={opts.mode === 'rotate'}>Turn</button>
+            <button style={button} onClick={() => { settings.mode = 'translate'; changed(); }} disabled={opts.mode === 'translate'} data-testid="mode-move">Move</button>
+            <button style={button} onClick={() => { settings.mode = 'rotate'; changed(); }} disabled={opts.mode === 'rotate'} data-testid="mode-turn">Turn (ring)</button>
           </div>
         </>
       )}
       <div style={row}>
-        <label><input type="checkbox" checked={opts.snap} onChange={(e) => { settings.snap = e.target.checked; changed(); }} /> Snap (0.25 m, 5°)</label>
+        <label><input type="checkbox" checked={opts.snap} onChange={(e) => { settings.snap = e.target.checked; changed(); e.target.blur(); }} /> Snap (0.25 m, 5°)</label>
       </div>
       <div style={row}>
         <button style={button} onClick={undo} disabled={!history}>Undo ({history})</button>
@@ -175,9 +192,34 @@ export function EditPanel() {
         <button style={button} onClick={copy}>Copy JSON</button>
       </div>
       <div style={{ opacity: 0.75, fontSize: 11, lineHeight: 1.4 }}>
-        Keys: I/K/J/L move, U/O turn (Alt = fine), Ctrl+Z undo, Esc deselect. Positions are saved before terrain heights (W01) and trees (W11).
+        Keys: I/K/J/L move, U/O turn (Alt = fine; or ↺↻, or Turn (ring) and drag the ring), Ctrl+Z undo, Esc deselect. Positions are saved before terrain heights (W01) and trees (W11).
       </div>
       {message && <div style={{ marginTop: 6, color: '#ffd27a' }} data-testid="edit-message">{message}</div>}
+      {sel && (
+        <div data-testid="turn-hint" style={{ position: 'fixed', left: '50%', bottom: 60, transform: 'translateX(-50%)', padding: '6px 12px', borderRadius: 16,
+          background: '#16142cd8', color: '#ffd27a', font: '13px system-ui, sans-serif', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+          {sel.name}: I/J/K/L to move · U/O or ↺↻ to turn{QUARTER_TURN_ONLY.has(sel.id) ? ' (90° steps)' : ''}
+        </div>
+      )}
     </div>
+  );
+}
+
+/** A number box that applies its value on Enter, Tab or leaving it (not on every keystroke), then gives the keys back. */
+function NumberField({ label, value, step, onCommit }: { label: string; value: number; step: number; onCommit: (v: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const cancelled = useRef(false);
+  const commit = () => {
+    if (cancelled.current) { cancelled.current = false; setDraft(null); return; }
+    if (draft !== null && draft.trim() !== '' && Number.isFinite(Number(draft)) && Number(draft) !== value) onCommit(Number(draft));
+    setDraft(null);
+  };
+  return (
+    <input type="number" step={step} aria-label={label} style={{ width: 62 }} value={draft ?? String(value)}
+      onChange={(e) => setDraft(e.target.value)} onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); // leaving the box applies the value
+        if (e.key === 'Escape') { cancelled.current = true; (e.target as HTMLInputElement).blur(); }
+      }} />
   );
 }

@@ -48,6 +48,25 @@ checks.quarterTurns = r0 === -90 && r1 === 0 && r2 === -90 && await p.isVisible(
 await p.selectOption('[aria-label="building"]', 'gallery_house_1')
 checks.noteOnlyForLocked = !(await p.isVisible('[data-testid="rotation-locked"]'))
 await p.evaluate(() => document.activeElement?.blur())
+// turning (user bug 5 Dec 2026: "can I not rotate the buildings?"): after choosing from the list the keys must turn the
+// building (not jump the list), the ↺/↻ buttons turn it, a typed angle applies on Enter, and U works again afterwards.
+// Every kind, with the gizmo ring and the drawn model checked on screen: scripts/check-v04-turn.mjs
+await p.click('[aria-label="building"]')
+await p.selectOption('[aria-label="building"]', 'granary_farm_2')
+const gran = () => p.evaluate(() => { const s = window.__town.store.getState(); return { sel: s.selected, r: s.buildings.find((x) => x.id === 'granary_farm_2').rotationY } })
+const t0 = await gran()
+await p.keyboard.press('u')
+const t1 = await gran()
+checks.listThenU = t1.sel === 'granary_farm_2' && t1.r !== t0.r
+await p.click('[data-testid="turn-right"]')
+const t2 = await gran()
+checks.turnButtons = t2.r !== t1.r && await p.isVisible('[data-testid="turn-hint"]')
+const box = p.locator('[aria-label="rotationY"]')
+await box.click(); await box.fill('33'); await box.press('Enter')
+const t3 = await gran()
+await p.keyboard.press('u')
+const t4 = await gran()
+checks.typedThenU = t3.r === 33 && t4.r !== 33
 await p.keyboard.press('Escape')
 checks.deselect = (await get()).selected === null
 const ok = Object.values(checks).every(Boolean)
