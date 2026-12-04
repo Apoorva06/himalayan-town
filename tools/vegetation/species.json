@@ -439,11 +439,11 @@
         "levels": 4,
         "children": [
           [
-            3,
-            5
+            4,
+            6
           ],
           [
-            2,
+            3,
             4
           ],
           [
@@ -480,10 +480,11 @@
         "cards": [
           {
             "cell": "twig",
-            "size": 1.0,
-            "count": 2,
+            "size": 1.4,
+            "count": 3,
             "density": 0.95,
-            "from": 0.4
+            "from": 0.3,
+            "snow": 0.5
           }
         ]
       },
@@ -518,11 +519,11 @@
           "lean": 3,
           "children": [
             [
-              4,
-              5
+              5,
+              6
             ],
             [
-              2,
+              3,
               4
             ],
             [
@@ -556,8 +557,8 @@
         "levels": 3,
         "children": [
           [
-            7,
-            10
+            14,
+            20
           ],
           [
             2,
@@ -574,9 +575,9 @@
           0.5
         ],
         "spread": [
+          11,
           14,
-          16,
-          20
+          18
         ],
         "child_start": 0.15,
         "gravity": [
@@ -584,19 +585,21 @@
           1.0,
           0.7
         ],
-        "radius_ratio": 0.55,
+        "radius_ratio": 0.42,
         "kink": 0.06,
         "snow_shadow": 0.1,
         "cards": [
           {
             "cell": "twig",
-            "size": 0.7,
-            "count": 2,
+            "size": 0.9,
+            "count": 3,
             "density": 0.95,
-            "from": 0.4,
-            "up": 1.2
+            "from": 0.3,
+            "up": 1.4,
+            "snow": 0.4
           }
-        ]
+        ],
+        "trunk_radius": 0.22
       },
       "variants": {
         "young": {
@@ -604,7 +607,7 @@
           "age": "young",
           "height": 9,
           "fork_height": 0.9,
-          "trunk_radius": 0.12,
+          "trunk_radius": 0.1,
           "length_ratio": [
             3.5,
             0.45,
@@ -616,19 +619,19 @@
           "age": "mature",
           "height": 18,
           "fork_height": 1.2,
-          "trunk_radius": 0.3
+          "trunk_radius": 0.26
         },
         "old": {
           "seed": 46,
           "age": "old, ragged",
           "height": 22,
           "fork_height": 1.5,
-          "trunk_radius": 0.42,
+          "trunk_radius": 0.34,
           "kink": 0.1,
           "children": [
             [
-              6,
-              8
+              12,
+              16
             ],
             [
               2,
@@ -704,10 +707,11 @@
             {
               "cell": "willow",
               "size": 2.3,
-              "count": 3,
+              "count": 4,
               "hang": 0.97,
               "width": 0.55,
-              "from": 0.3
+              "from": 0.3,
+              "snow": 0.15
             }
           ]
         },
@@ -743,7 +747,8 @@
               "count": 1,
               "density": 0.9,
               "up": 1.5,
-              "crossed": true
+              "crossed": true,
+              "snow": 0.15
             }
           ]
         },
@@ -780,10 +785,11 @@
             {
               "cell": "willow",
               "size": 1.6,
-              "count": 3,
+              "count": 4,
               "hang": 0.97,
               "width": 0.45,
-              "from": 0.3
+              "from": 0.3,
+              "snow": 0.15
             }
           ]
         }
@@ -818,8 +824,8 @@
         "cards": [
           {
             "cell": "twig",
-            "size": 0.5,
-            "count": 3,
+            "size": 0.7,
+            "count": 5,
             "density": 0.9,
             "up": 0.6
           }
@@ -832,8 +838,8 @@
           "cards": [
             {
               "cell": "twig",
-              "size": 0.5,
-              "count": 4,
+              "size": 0.7,
+              "count": 6,
               "density": 0.9,
               "up": 0.6
             }
@@ -845,15 +851,15 @@
           "cards": [
             {
               "cell": "twig",
-              "size": 0.5,
-              "count": 3,
+              "size": 0.7,
+              "count": 5,
               "density": 0.9,
               "up": 0.6
             },
             {
               "cell": "viburnum",
-              "size": 0.35,
-              "count": 3,
+              "size": 0.49,
+              "count": 5,
               "density": 0.55,
               "up": 0.6
             }
@@ -870,8 +876,8 @@
           "cards": [
             {
               "cell": "twig",
-              "size": 0.4,
-              "count": 3,
+              "size": 0.56,
+              "count": 5,
               "density": 0.9,
               "up": 0.6
             }
@@ -908,8 +914,8 @@
         "cards": [
           {
             "cell": "cotoneaster",
-            "size": 0.38,
-            "count": 6,
+            "size": 0.55,
+            "count": 10,
             "density": 0.95,
             "from": 0.2,
             "up": 0.5
@@ -946,8 +952,8 @@
           "cards": [
             {
               "cell": "cotoneaster",
-              "size": 0.42,
-              "count": 6,
+              "size": 0.61,
+              "count": 10,
               "density": 0.9,
               "from": 0.3,
               "up": 0.4
@@ -984,8 +990,8 @@
         "cards": [
           {
             "cell": "rosehip",
-            "size": 0.45,
-            "count": 4,
+            "size": 0.59,
+            "count": 6,
             "density": 0.85,
             "from": 0.35,
             "up": 0.0
@@ -1104,7 +1110,8 @@
           ],
           "spread": 0.9,
           "size": 0.7,
-          "age": "fallen flowers beneath (ground)"
+          "age": "fallen flowers beneath (ground)",
+          "card_snow": 0.0
         }
       }
     },
@@ -1177,16 +1184,17 @@
         "ground": "fan",
         "cell": "fern",
         "blades": [
-          7,
-          11
+          9,
+          14
         ],
         "pitch": [
-          18,
-          48
+          38,
+          68
         ],
-        "height": 0.7,
-        "width": 0.26,
-        "bend": 0.35
+        "height": 0.75,
+        "width": 0.4,
+        "bend": 0.28,
+        "card_snow": 0.5
       },
       "variants": {
         "clump": {
@@ -1235,7 +1243,8 @@
         "height": 0.5,
         "width": 0.4,
         "bend": 0.22,
-        "upright": true
+        "upright": true,
+        "card_snow": 0.4
       },
       "variants": {
         "tussock": {
@@ -1275,7 +1284,8 @@
         "pieces": [
           3,
           5
-        ]
+        ],
+        "card_snow": 0.35
       },
       "variants": {
         "stone": {
@@ -1337,7 +1347,8 @@
             7
           ],
           "spread": 0.45,
-          "size": 0.6
+          "size": 0.6,
+          "card_snow": 0.0
         },
         "petals": {
           "seed": 24,
@@ -1348,7 +1359,8 @@
             8
           ],
           "spread": 0.6,
-          "size": 0.6
+          "size": 0.6,
+          "card_snow": 0.0
         }
       }
     },

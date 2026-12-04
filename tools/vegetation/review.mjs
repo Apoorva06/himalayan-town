@@ -17,11 +17,12 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const ROUND = Number(arg('--round', '1'))
 const ONLY = arg('--only', null)
 const shots = !process.argv.includes('--no-shots')
+const SCENE_ONLY = process.argv.includes('--scene-only') // only the round's scene shots and measurements
 const OUT = resolve(ROOT, `docs/renders/trees/round${ROUND}`)
 const BASE = process.env.VEG_URL ?? 'http://localhost:5192/'
 mkdirSync(OUT, { recursive: true })
 const cat = JSON.parse(readFileSync(resolve(ROOT, 'src/world/config/vegetation/catalogue.json'), 'utf8'))
-const species = Object.entries(cat.species).filter(([id, s]) => s.round === ROUND && (!ONLY || id === ONLY))
+const species = SCENE_ONLY ? [] : Object.entries(cat.species).filter(([id, s]) => s.round === ROUND && (!ONLY || id === ONLY))
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true,
   args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-vsync', '--disable-frame-rate-limit'] })
@@ -129,7 +130,12 @@ if (!ONLY) {
 }
 
 const result = { date: new Date().toISOString(), round: ROUND, gpu, firstLoadMs, viewport: '1600x900', perf, files, problems }
-writeFileSync(resolve(OUT, 'review.json'), JSON.stringify(result, null, 1))
+if (SCENE_ONLY) { // keep the species part of the earlier full run, replace the scene part
+  const old = JSON.parse(readFileSync(resolve(OUT, 'review.json'), 'utf8'))
+  result.perf = [...old.perf.filter((p) => !p.label.startsWith(scene)), ...perf]
+  result.files = [...new Set([...old.files, ...files])]
+}
+writeFileSync(resolve(OUT, ONLY ? `review-${ONLY}.json` : 'review.json'), JSON.stringify(result, null, 1))
 console.log(JSON.stringify({ ...result, files: files.length }, null, 1))
 await browser.close()
 process.exit(problems.length ? 1 : 0)

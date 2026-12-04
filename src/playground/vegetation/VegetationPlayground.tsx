@@ -83,7 +83,8 @@ function speciesFor(s: VegState): string[] {
   return Object.keys(VEG_CATALOGUE.species).filter((sid) => ids.has(sid));
 }
 
-const stats = { fps: 0, calls: 0, triangles: 0, frames: 0, since: performance.now(), lods: [0, 0, 0], vegTriangles: 0, bakeMs: 0, ready: false, loadMs: 0, gpu: { geometry: 0, textures: 0, billboards: 0 }, downloadBytes: 0 };
+const sceneKey = (s: VegState) => JSON.stringify([s.view, s.item, speciesFor(s).join(',')]);
+const stats = { key: '', fps: 0, calls: 0, triangles: 0, frames: 0, since: performance.now(), lods: [0, 0, 0], vegTriangles: 0, bakeMs: 0, ready: false, loadMs: 0, gpu: { geometry: 0, textures: 0, billboards: 0 }, downloadBytes: 0 };
 let libRef: VegLibrary | null = null;
 let fieldRef: VegetationField | null = null;
 
@@ -187,10 +188,14 @@ function Figure() {
   const legR = useRef<THREE.Group>(null!);
   const show = useVeg((s) => s.figure && !s.eye);
   const view = useVeg((s) => s.view);
+  const item = useVeg((s) => s.item);
   if (!show) return null;
-  const z = view === 'grove' ? 4 : view === 'stream' ? -2 : 3;
+  const z = view === 'grove' ? 4 : view === 'stream' ? -2 : view === 'floor' ? -3 : view === 'lineup' ? 1.5 : 3;
+  // line-ups: stand beside the first plant, not in front of the row
+  const first = view === 'lineup' ? placementsFor({ ...useVeg.getState(), item, view }) : [];
+  const x = view === 'floor' ? 3.2 : first.length ? first[0].x - Math.max(1.2, (findItem(first[0].item)?.item.radius ?? 1) * 0.9) : 1.2;
   // the player avatar (2.05 m as modelled) scaled to a 1.7 m person
-  return <group position={[1.2, 0, z]} scale={1.7 / 2.05} rotation-y={-0.4}><Avatar legL={legL} legR={legR} /></group>;
+  return <group position={[x, 0, z]} scale={1.7 / 2.05} rotation-y={-0.4}><Avatar legL={legL} legR={legR} /></group>;
 }
 
 function Vegetation() {
@@ -236,6 +241,7 @@ function Vegetation() {
     const field = new VegetationField(lib, placementsFor(useVeg.getState()), { shadows: state.shadows, lodScale: VEG_SETTINGS.profiles[state.profile].lodScale });
     fieldRef = field;
     scene.add(field.root);
+    stats.key = placementKey;
     stats.ready = true;
     return () => { scene.remove(field.root); field.dispose(); if (fieldRef === field) fieldRef = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -261,7 +267,8 @@ function Vegetation() {
 
   useEffect(() => {
     (window as unknown as { __veg: unknown }).__veg = {
-      ready: () => stats.ready && !!fieldRef,
+      // ready only when the scene on screen is the one the current state asks for (no stale field during a reload)
+      ready: () => stats.ready && !!fieldRef && stats.key === sceneKey(useVeg.getState()),
       state: () => useVeg.getState(),
       set: (patch: Partial<VegState>) => useVeg.setState(patch),
       items: (round: number) => itemsOfRound(round),
@@ -354,7 +361,7 @@ function CameraRig() {
       const rmax = Math.max(1, ...items.map((i) => i.radius));
       const wide = placed.length ? Math.max(...placed.map((p) => p.x)) - Math.min(...placed.map((p) => p.x)) + rmax * 1.6 : 8;
       // 45 degree vertical field of view on a 16:9 screen shows about 1.45 x the distance across, 0.83 x up
-      const d = Math.max(h * 1.25, wide / 1.35) + 3;
+      const d = Math.max(h * 1.5, wide / 1.35) + 3;
       p = [d * 0.25, Math.min(h * 0.35, 6) + 1.2, d];
       t = [0, h * 0.42, 0];
     }

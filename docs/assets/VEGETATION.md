@@ -71,6 +71,52 @@ Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
 | grove low profile (mobile stand-in) | 153 (82) | 29 | 63,310 | 63,308 | 3/12/220 | 4.88 (33) | 5.61 / 5.33 / 3.31 / 6.67 |
 | grove low profile + CPU 4x slower | 24 (3) | 29 | 63,310 | 63,308 | 3/12/220 | 4.88 (33) | 5.61 / 5.33 / 3.31 / 6.67 |
 
+### Round 2  ·  [http://localhost:5192/?vegetation=1&round=2](http://localhost:5192/?vegetation=1&round=2)
+
+| Item | Species | Age / form | Height m | Triangles close / medium / far | Draw calls (close) | Status |
+|---|---|---|---|---|---|---|
+| [`chinar_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_young) | Chinar (bare in winter) | young | 11.45 | 3,309 / 324 / 2 (billboard) | 3 | READY_FOR_REVIEW |
+| [`chinar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_mature) | Chinar (bare in winter) | mature | 17.82 | 9,287 / 1,150 / 2 (billboard) | 3 | READY_FOR_REVIEW |
+| [`chinar_old`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_old) | Chinar (bare in winter) | old giant (Kashmiri courtyard) | 18.29 | 7,253 / 982 / 2 (billboard) | 3 | READY_FOR_REVIEW |
+| [`poplar_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_young) | Lombardy poplar (bare in winter) | young | 7.54 | 4,560 / 1,033 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`poplar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_mature) | Lombardy poplar (bare in winter) | mature | 11.62 | 5,344 / 957 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`poplar_old`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_old) | Lombardy poplar (bare in winter) | old, ragged | 15.05 | 2,874 / 869 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`willow_weeping`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_weeping) | Willow (bare in winter) | mature, weeping | 7.33 | 2,371 / 473 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`willow_pollard`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_pollard) | Willow (bare in winter) | old, pollarded (stream) | 5.41 | 897 / 389 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`willow_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_young) | Willow (bare in winter) | young, weeping | 4.81 | 1,093 / 373 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`viburnum_buds`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_buds) | Himalayan viburnum | December: bare, fat pink buds | 3.02 | 352 / 66 / not drawn | 2 | READY_FOR_REVIEW |
+| [`viburnum_blossom`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_blossom) | Himalayan viburnum | late-winter blossom (only if verified) | 2.95 | 438 / 98 / not drawn | 2 | READY_FOR_REVIEW |
+| [`viburnum_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_small) | Himalayan viburnum | young, bare | 1.88 | 290 / 66 / not drawn | 2 | READY_FOR_REVIEW |
+| [`cotoneaster_mound`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_mound) | Cotoneaster with red berries | mature mound | 0.77 | 588 / 136 / not drawn | 2 | READY_FOR_REVIEW |
+| [`cotoneaster_spreading`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_spreading) | Cotoneaster with red berries | spreading over stone | 0.73 | 762 / 168 / not drawn | 2 | READY_FOR_REVIEW |
+| [`cotoneaster_upright`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_upright) | Cotoneaster with red berries | upright (C. bacillaris form) | 1.76 | 402 / 78 / not drawn | 2 | READY_FOR_REVIEW |
+| [`rose_arching`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_arching) | Wild rose with hips | arching | 1.75 | 348 / 64 / not drawn | 2 | READY_FOR_REVIEW |
+| [`rose_thicket`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_thicket) | Wild rose with hips | thicket | 1.47 | 606 / 140 / not drawn | 2 | READY_FOR_REVIEW |
+| [`rose_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_small) | Wild rose with hips | small | 1.07 | 248 / 46 / not drawn | 2 | READY_FOR_REVIEW |
+| [`harsingar_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_small) | Harsingar / parijat (storytelling garden, poetic exception) | young | 2.37 | 657 / 292 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`harsingar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_mature) | Harsingar / parijat (storytelling garden, poetic exception) | mature | 3.51 | 1,167 / 212 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`harsingar_fallen`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_fallen) | Harsingar / parijat (storytelling garden, poetic exception) | fallen flowers beneath (ground) | 0.03 | 12 / 12 / not drawn | 1 | READY_FOR_REVIEW |
+
+Files: `models/vegetation/chinar.glb` 330 KB, `models/vegetation/poplar.glb` 261 KB, `models/vegetation/willow.glb` 110 KB, `models/vegetation/viburnum.glb` 43 KB, `models/vegetation/cotoneaster.glb` 59 KB, `models/vegetation/rose.glb` 45 KB, `models/vegetation/harsingar.glb` 55 KB.
+
+Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
+
+| Scene | FPS (min) | Draw calls | Triangles drawn | Vegetation tris | Close/medium/far | Overdraw (layers per covered px, max) | GPU MB geo / atlas / billboards / bark |
+|---|---|---|---|---|---|---|---|
+| chinar lineup (all variants, dusk, snow) | 268 (195) | 14 | 3,674 | 2,456 | 0/3/0 | 2 (10) | 0.67 / 5.33 / 4 / 3.33 |
+| poplar lineup (all variants, dusk, snow) | 20 (12) | 20 | 26,774 | 12,778 | 3/0/0 | 7.5 (55) | 0.49 / 5.33 / 1.75 / 4 |
+| willow lineup (all variants, dusk, snow) | 87 (82) | 20 | 9,940 | 4,361 | 3/0/0 | 6.32 (34) | 0.18 / 5.33 / 3.74 / 4 |
+| viburnum lineup (all variants, dusk, snow) | 207 (130) | 20 | 3,378 | 1,080 | 3/0/0 | 3.16 (19) | 0.04 / 5.33 / 0 / 6.67 |
+| cotoneaster lineup (all variants, dusk, snow) | 107 (20) | 20 | 4,722 | 1,752 | 3/0/0 | 4.15 (21) | 0.07 / 5.33 / 0 / 6.67 |
+| rose lineup (all variants, dusk, snow) | 198 (94) | 20 | 3,622 | 1,202 | 3/0/0 | 2.84 (15) | 0.05 / 5.33 / 0 / 6.67 |
+| harsingar lineup (all variants, dusk, snow) | 62 (41) | 18 | 4,890 | 1,836 | 3/0/0 | 2.99 (14) | 0.08 / 5.33 / 2.67 / 7.33 |
+| stream high profile (shadows, alpha test) | 32 (23) | 68 | 60,043 | 36,879 | 10/19/0 | 4.63 (35) | 1.58 / 5.33 / 12.15 / 7.33 |
+| stream high + wind | 47 (39) | 68 | 60,043 | 36,879 | 10/19/0 | 4.63 (35) | 1.58 / 5.33 / 12.15 / 7.33 |
+| stream high, shadows off | 172 (38) | 48 | 33,100 | 36,879 | 10/19/0 | 4.63 (35) | 1.58 / 5.33 / 12.15 / 7.33 |
+| stream high + alpha-to-coverage | 69 (51) | 68 | 60,043 | 36,879 | 10/19/0 | 4.63 (35) | 1.58 / 5.33 / 12.15 / 7.33 |
+| stream low profile (mobile stand-in) | 144 (5) | 31 | 11,435 | 13,912 | 0/24/0 | 3.54 (37) | 1.58 / 5.33 / 3.04 / 7.33 |
+| stream low profile + CPU 4x slower | 19 (2) | 31 | 11,435 | 13,912 | 0/24/0 | 3.54 (37) | 1.58 / 5.33 / 3.04 / 7.33 |
+
 <!-- END generated -->
 
 ## Creative proposals for integration (proposals, not decisions)

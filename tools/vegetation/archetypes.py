@@ -389,6 +389,7 @@ def ground(p, rng, lod):
     plant = Plant(p)
     kind = p['ground']
     cell = p.get('cell')
+    snow = p.get('card_snow', 1.0)  # litter lies on top of the snow; moss is only partly covered
     if kind == 'fan':  # fern or grass tuft: arched blades/fronds from one crown
         n = int(rng.integers(*p['blades'])) // (1 if lod == 0 else 2)
         for i in range(n):
@@ -401,6 +402,7 @@ def ground(p, rng, lod):
                 side = norm(rotate_y(np.array([1.0, 0, 0]), az)) * p['width'] / 2
             card(plant.foliage(), direction(az, 0) * 0.03, side, d * length, cell_rect(cell, rng.random() < 0.5), (0.8, 1, 0.9, FOLIAGE),
                  normal=norm(UP + direction(az, 0) * 0.5), bend=length * p.get('bend', 0.3))
+            plant.foliage().veg[-1][:, 1] *= snow
             plant.centres.append(d * length * 0.5)
     elif kind == 'patch':  # moss mat, fallen leaves or petals: a few overlapping flat decals
         n = int(rng.integers(*p['pieces']))
@@ -410,7 +412,7 @@ def ground(p, rng, lod):
             s = p['size'] * rng.uniform(0.7, 1.2)
             au = rotate_y(np.array([1.0, 0, 0]), a) * s / 2
             av = rotate_y(np.array([0, 0, 1.0]), a) * s
-            card(plant.foliage(), c - av / 2, au, av, cell_rect(cell, rng.random() < 0.5), (0, 1, 1, FOLIAGE), normal=UP)
+            card(plant.foliage(), c - av / 2, au, av, cell_rect(cell, rng.random() < 0.5), (0, snow, 1, FOLIAGE), normal=UP)
     elif kind == 'rock':  # stone with moss draped over its top
         r = p['size']
         blob(plant.mesh(p['bark']), np.array([0, r * 0.35, 0]), r, (0, 1, 1, WOOD), rings=5 if lod == 0 else 3, sides=9 if lod == 0 else 5,
@@ -422,7 +424,7 @@ def ground(p, rng, lod):
             s = r * rng.uniform(0.6, 1.0)
             au = rotate_y(np.array([1.0, 0, 0]), a + 1.2) * s / 2
             av = rotate_y(np.array([0, 0, 1.0]), a + 1.2) * s
-            card(plant.foliage(), c - av / 2 + UP * 0.01, au, av, cell_rect(cell, False), (0, 1, 1, FOLIAGE), normal=UP, bend=s * 0.35)
+            card(plant.foliage(), c - av / 2 + UP * 0.01, au, av, cell_rect(cell, False), (0, snow, 1, FOLIAGE), normal=UP, bend=s * 0.35)
     elif kind == 'cones':  # fallen cones scattered on the ground
         for i in range(int(rng.integers(*p['pieces']))):
             c = np.array([rng.normal(0, p['spread']), 0.03, rng.normal(0, p['spread'])])
