@@ -1,0 +1,23 @@
+{
+  "$comment": "AmbientAnimator presets (src/anim/ambient.ts). Units: metres, seconds, degrees. Subtle first: tune in the playground (?anim=1).",
+  "lantern.hanging": { "kind": "sway", "amplitudeDeg": 2.2, "period": 3.4, "windResponse": 1.2 },
+  "lantern.heavy": { "kind": "sway", "amplitudeDeg": 1.0, "period": 4.6, "windResponse": 0.6 },
+  "bell.hanging": { "kind": "sway", "amplitudeDeg": 0.6, "period": 5.2, "windResponse": 0.4 },
+  "lamp.flame": { "kind": "flicker", "depth": 0.12, "speed": 3.1, "base": 1.0 },
+  "fire.light": { "kind": "flicker", "depth": 0.22, "speed": 4.2, "base": 1.0 },
+  "angithi.light": { "kind": "flicker", "depth": 0.14, "speed": 2.2, "base": 1.0 },
+  "cloth.prayerFlag": { "kind": "flutter", "amplitude": 0.05, "frequency": 2.6, "ripple": 9.0, "windResponse": 1.4, "pin": "top" },
+  "cloth.banner": { "kind": "flutter", "amplitude": 0.035, "frequency": 1.4, "ripple": 4.0, "windResponse": 0.9, "pin": "top" },
+  "cloth.curtain": { "kind": "flutter", "amplitude": 0.02, "frequency": 0.8, "ripple": 3.0, "windResponse": 0.5, "pin": "top" },
+  "cloth.shawl": { "kind": "flutter", "amplitude": 0.015, "frequency": 0.9, "ripple": 3.5, "windResponse": 0.6, "pin": "top" },
+  "cloth.pennant": { "kind": "flutter", "amplitude": 0.06, "frequency": 3.2, "ripple": 8.0, "windResponse": 1.6, "pin": "left" },
+  "lantern.float": { "kind": "bob", "amplitude": 0.02, "period": 5.0 },
+  "snow.branch": { "kind": "puff", "minGap": 9, "maxGap": 26, "particles": 28, "spread": 0.35, "life": 2.6 },
+  "snow.roof": { "kind": "puff", "minGap": 14, "maxGap": 40, "particles": 40, "spread": 0.6, "life": 2.2 },
+  "fire.embers": { "kind": "drift", "count": 36, "life": 2.6, "rise": 1.1, "spread": 0.35, "grow": -0.6, "size": 0.05, "color": "#ff9a3c", "opacity": 1.0, "curl": 0.25, "windResponse": 0.5, "blending": "add" },
+  "fire.smoke": { "kind": "drift", "count": 26, "life": 7.0, "rise": 0.55, "spread": 0.3, "grow": 5.0, "size": 0.7, "color": "#8c8a88", "opacity": 0.16, "curl": 0.35, "windResponse": 0.8, "blending": "normal" },
+  "angithi.embers": { "kind": "drift", "count": 10, "life": 1.6, "rise": 0.5, "spread": 0.15, "grow": -0.6, "size": 0.035, "color": "#ff8a30", "opacity": 0.9, "curl": 0.15, "windResponse": 0.4, "blending": "add" },
+  "smoke.incense": { "kind": "drift", "count": 22, "life": 5.5, "rise": 0.12, "spread": 0.01, "grow": 3.0, "size": 0.05, "color": "#d8d4cc", "opacity": 0.22, "curl": 0.06, "windResponse": 0.15, "blending": "normal" },
+  "steam.samovar": { "kind": "drift", "count": 16, "life": 2.8, "rise": 0.22, "spread": 0.02, "grow": 4.0, "size": 0.09, "color": "#f2f0ec", "opacity": 0.2, "curl": 0.06, "windResponse": 0.3, "blending": "normal" },
+  "steam.chai": { "kind": "drift", "count": 8, "life": 2.0, "rise": 0.12, "spread": 0.012, "grow": 3.0, "size": 0.04, "color": "#f2f0ec", "opacity": 0.18, "curl": 0.03, "windResponse": 0.2, "blending": "normal" }
+}

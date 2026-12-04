@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-04T14:25:17.387Z",
+  "cases": [
+    {
+      "label": "all off (high)",
+      "query": "&tier=high&off=1",
+      "fps": 254,
+      "fpsMin": 197,
+      "drawCalls": 67,
+      "triangles": 2704,
+      "animCpuMs": 0.012,
+      "tasks": 3,
+      "lights": [
+        5
+      ]
+    },
+    {
+      "label": "all on (high)",
+      "query": "&tier=high",
+      "fps": 205,
+      "fpsMin": 180,
+      "drawCalls": 117,
+      "triangles": 7202,
+      "animCpuMs": 0.103,
+      "tasks": 10,
+      "lights": [
+        5
+      ]
+    },
+    {
+      "label": "all on + avatar (high)",
+      "query": "&tier=high&avatar=1",
+      "fps": 181,
+      "fpsMin": 128,
+      "drawCalls": 119,
+      "triangles": 11018,
+      "animCpuMs": 0.129,
+      "tasks": 11,
+      "lights": [
+        5
+      ]
+    },
+    {
+      "label": "all on (low)",
+      "query": "&tier=low",
+      "fps": 215,
+      "fpsMin": 191,
+      "drawCalls": 117,
+      "triangles": 7138,
+      "animCpuMs": 0.022,
+      "tasks": 10,
+      "lights": [
+        5
+      ]
+    },
+    {
+      "label": "all off (low)",
+      "query": "&tier=low&off=1",
+      "fps": 192,
+      "fpsMin": 162,
+      "drawCalls": 67,
+      "triangles": 2704,
+      "animCpuMs": 0.012,
+      "tasks": 3,
+      "lights": [
+        5
+      ]
+    }
+  ],
+  "checks": {
+    "lightCount": {
+      "before": 5,
+      "allToggledOff": 5,
+      "after": 5
+    },
+    "hiddenPause": {
+      "timeWhileHidden": [
+        17.89,
+        17.89
+      ],
+      "stopped": true,
+      "resumed": true
+    },
+    "dedupe": {
+      "duplicatesDropped": 1
+    },
+    "reviewEndpoint": true,
+    "avatar": {
+      "walkClip": 1.16,
+      "runClip": 3.2,
+      "mixerMs": 0.013,
+      "tris": 1908
+    }
+  },
+  "errors": []
+}

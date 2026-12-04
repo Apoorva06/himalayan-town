@@ -8,9 +8,14 @@ import App from './app/App.tsx'
 const Playground = import.meta.env.DEV && new URLSearchParams(window.location.search).has('playground')
   ? lazy(() => import('./playground/Playground.tsx'))
   : null
+// Developer-only Animation Playground (/?anim=1 on the dev server), dropped from production builds the same way.
+const AnimPlayground = import.meta.env.DEV && new URLSearchParams(window.location.search).has('anim')
+  ? lazy(() => import('./anim/playground/AnimPlayground.tsx'))
+  : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
+    {AnimPlayground ? <Suspense fallback={null}><AnimPlayground /></Suspense>
+      : Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
   </StrictMode>,
 )

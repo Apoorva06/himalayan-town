@@ -1,0 +1,69 @@
+// The town's named events: one table shared by animation and sound, so one emit drives both.
+//   townBus.emit('wish.bloom', { pos, eventId, origin })
+// Names are `area.action`, lower case, dot separated. Every name the sound engine knows (src/audio/events.ts in the
+// sound branch, AUDIO_EVENTS) is listed here with the same spelling; animation-only names are added below them.
+// A listener ignores names it has no use for, so the sound engine can subscribe to '*' and look names up in its own table.
+
+export interface TownEventDef {
+  /** Only the client whose player caused it reacts (own footsteps, UI). Never sent to, or accepted from, the network. */
+  localOnly: boolean
+  /** Sent to other players (the server relays it with one eventId). Ambient, client-side life is never networked. */
+  networked: boolean
+  /** Which systems react today: 's' sound, 'a' animation. */
+  uses: string
+  note: string
+}
+
+const net = (uses: string, note: string): TownEventDef => ({ localOnly: false, networked: true, uses, note })
+const ambient = (uses: string, note: string): TownEventDef => ({ localOnly: false, networked: false, uses, note })
+const local = (uses: string, note: string): TownEventDef => ({ localOnly: true, networked: false, uses, note })
+
+export const TOWN_EVENTS: Record<string, TownEventDef> = {
+  // ---- magical signature moments (sound: own-work synthesis) ----
+  'fairy.appear': net('s a', 'fairy sparkle in, at pos'),
+  'fairy.vanish': net('s a', 'fairy sparkle out'),
+  'wish.write': net('s', 'pen on ribbon at the wishing tree'),
+  'wish.tie': net('s a', 'ribbon tied on the tree (ritual branch choreography)'),
+  'wish.bloom': net('s a', 'light flower opens at the ribbon (ritual branch choreography)'),
+  'discovery.found': local('s', 'hidden place found: own cue only'),
+  'lantern.light': net('s a', 'match strike + lantern glow ramps up (emissive only, never a new light)'),
+  'blessing.give': net('s a', 'garland or tilak blessing at a venue'),
+  'closing.bells': net('s', 'closing ceremony bells, town-wide'),
+  'closing.glow': net('s a', 'closing ceremony wave of light up the tree; alias ceremony.glow'),
+  // ---- venues ----
+  'door.open': net('s', 'wooden door'),
+  'door.bell': net('s', 'entrance bell'),
+  'chair.pull': net('s', 'chair scrape'),
+  'cards.shuffle': net('s a', 'games cafe shuffle (avatar clip at integration)'),
+  'cards.deal': net('s a', 'games cafe deal'),
+  'dice.roll': net('s', 'dice on wood'),
+  'carrom.strike': net('s', 'carrom striker'),
+  'game.win': net('s', 'small applause'),
+  'letter.stamp': net('s a', 'Chitthi Ghar rubber stamp'),
+  'letter.seal': net('s a', 'Chitthi Ghar wax seal'),
+  'letter.open': net('s', 'envelope'),
+  'fortune.bell': net('s', 'brass bell at the House of Fortune'),
+  'fortune.parakeet': net('s a', "Mithu's call (also fired by the pick-card sequence)"),
+  'fortune.shuffle': net('s a', 'tarot reader shuffles'),
+  'fortune.pick': net('s a', 'Mithu pulls a card (pick-card sequence)'),
+  'performance.applause': net('s a', 'audience applause'),
+  'temple.bell': net('s a', 'temple bell rung (bell swing animation)'),
+  // ---- interface (never networked) ----
+  'ui.click': local('s', 'UI'),
+  'ui.confirm': local('s', 'UI'),
+  'ui.toggle': local('s', 'UI'),
+  // ---- animation-only names (sound may add layers later under the same names) ----
+  'mithu.pick.start': net('a', 'server starts the pick-card sequence; data.startAt = shared start time'),
+  'mithu.pick.end': net('a', 'Mithu back on the perch with the card'),
+  'birds.lift': ambient('a', 'a flock lifts off a roof (sound: wing flutter, later)'),
+  'birds.settle': ambient('a', 'the flock lands again'),
+  'snow.puff': ambient('a', 'snow slides off a branch or roof edge (sound: soft slump, later)'),
+  'fire.stoke': net('a', 'a log added: flame flare + ember burst'),
+}
+
+/** Older or branch-local spellings mapped to the shared name. The ritual branch's 'ceremony.glow' is 'closing.glow'. */
+export const EVENT_ALIASES: Record<string, string> = {
+  'ceremony.glow': 'closing.glow',
+}
+
+export const canonicalEventName = (name: string): string => EVENT_ALIASES[name] ?? name
