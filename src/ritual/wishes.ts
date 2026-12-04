@@ -4,7 +4,7 @@
  * shader) and the glow is an additive camera-facing sprite. The bloom and ceremony maths mirror logic.ts.
  */
 import * as THREE from 'three';
-import { BLOOM_SECONDS, type WishSlot } from './logic';
+import { BLOOM_SECONDS, DRIFT_SECONDS, type WishSlot } from './logic';
 
 export const MAX_WISHES = 600;
 
@@ -15,12 +15,21 @@ export const wishUniforms = {
   uTreeH: { value: 14 },
   uBloom: { value: BLOOM_SECONDS },
   uGlow: { value: 1 }, // per-lighting strength (dusk is brighter, so glow is softer)
+  uDrift: { value: DRIFT_SECONDS },
 };
 
 const GLSL_COMMON = /* glsl */ `
-  uniform float uTime, uCeremony, uTreeH, uBloom, uGlow;
+  uniform float uTime, uCeremony, uTreeH, uBloom, uGlow, uDrift;
   attribute float aBirth;
   attribute float aSeed;
+  attribute vec3 aFrom; // ribbon position minus final flower position (world space)
+  // Mirrors drift() in logic.ts: the flower rises from the ribbon to its place on the crown, with a soft sway
+  vec3 driftOffset(float age) {
+    float x = clamp(age / uDrift, 0.0, 1.0);
+    float k = x * x * (3.0 - 2.0 * x);
+    float sway = sin(x * 3.14159);
+    return aFrom * (1.0 - k) + vec3(sin(x * 7.0 + aSeed * 6.0) * 0.25, 0.4, cos(x * 6.0 + aSeed * 5.0) * 0.25) * sway;
+  }
   // Mirrors bloom() in logic.ts
   vec4 bloomState(float t) {
     if (t <= 0.0) return vec4(0.0);
@@ -106,7 +115,9 @@ const FLOWER_VERT = /* glsl */ `
     vAlong = position.y; vAcross = position.x; vOpen = b.y;
     vGlow = b.z * uGlow + cer * 0.9;
     float s = b.x * (1.0 + 0.12 * cer);
-    gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(p * s, 1.0);
+    vec4 world = modelMatrix * instanceMatrix * vec4(p * s, 1.0);
+    world.xyz += driftOffset(uTime - aBirth);
+    gl_Position = projectionMatrix * viewMatrix * world;
   }
 `;
 
@@ -141,7 +152,7 @@ const HALO_VERT = /* glsl */ `
     vSparkle = b.w + twinkle + cer * 0.25;
     vUv = position.xy;
     float size = 0.55 * b.x + 0.25 * cer + 0.35 * b.w;
-    vec4 mv = modelViewMatrix * centre;
+    vec4 mv = viewMatrix * (modelMatrix * centre + vec4(driftOffset(age), 0.0));
     mv.xy += position.xy * size;
     gl_Position = projectionMatrix * mv;
   }
@@ -220,7 +231,7 @@ function ribbonMaterial(): THREE.MeshStandardMaterial {
 export interface WishLayer {
   group: THREE.Group;
   /** Show `slots[i]` as a wish tied at `birth[i]` (seconds on the wishUniforms clock). */
-  set(slots: WishSlot[], birth: number[], ownIndex?: number): void;
+  set(flowers: WishSlot[], ribbons: WishSlot[], birth: number[], ownIndex?: number): void;
   dispose(): void;
 }
 
@@ -230,8 +241,10 @@ export function createWishLayer(): WishLayer {
   const flowerGeo = flowerGeometry();
   const birthAttr = new THREE.InstancedBufferAttribute(new Float32Array(MAX_WISHES), 1);
   const seedAttr = new THREE.InstancedBufferAttribute(new Float32Array(MAX_WISHES).map((_, i) => ((i * 0.618034) % 1)), 1);
+  const fromAttr = new THREE.InstancedBufferAttribute(new Float32Array(MAX_WISHES * 3), 3);
   flowerGeo.setAttribute('aBirth', birthAttr);
   flowerGeo.setAttribute('aSeed', seedAttr);
+  flowerGeo.setAttribute('aFrom', fromAttr);
   const flowers = new THREE.InstancedMesh(flowerGeo, new THREE.ShaderMaterial({
     uniforms: wishUniforms, vertexShader: FLOWER_VERT, fragmentShader: FLOWER_FRAG, side: THREE.DoubleSide,
   }), MAX_WISHES);
@@ -239,6 +252,7 @@ export function createWishLayer(): WishLayer {
   const haloGeo = new THREE.PlaneGeometry(1, 1);
   haloGeo.setAttribute('aBirth', birthAttr);
   haloGeo.setAttribute('aSeed', seedAttr);
+  haloGeo.setAttribute('aFrom', fromAttr);
   const halos = new THREE.InstancedMesh(haloGeo, new THREE.ShaderMaterial({
     uniforms: wishUniforms, vertexShader: HALO_VERT, fragmentShader: HALO_FRAG,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -256,15 +270,16 @@ export function createWishLayer(): WishLayer {
 
   return {
     group,
-    set(slots, birth, ownIndex = -1) {
-      const count = Math.min(slots.length, MAX_WISHES);
+    set(flowerSlots, ribbonSlots, birth, ownIndex = -1) {
+      const count = Math.min(flowerSlots.length, ribbonSlots.length, MAX_WISHES);
       for (let i = 0; i < count; i++) {
-        const s = slots[i];
+        const rs = ribbonSlots[i];
+        qy.setFromAxisAngle(up, Math.atan2(rs.normal[0], rs.normal[2]));
+        // ribbon hangs straight down from its reachable bough, turned to face outward
+        m4.compose(v.set(...rs.position), qy, i === ownIndex ? s0 : s1); // the visitor's own ribbon is drawn with its text
+        const s = flowerSlots[i];
         n.set(...s.normal);
         const yaw = Math.atan2(s.normal[0], s.normal[2]);
-        qy.setFromAxisAngle(up, yaw);
-        // ribbon hangs straight down, turned to face outward
-        m4.compose(v.set(...s.position), qy, i === ownIndex ? s0 : s1); // the visitor's own ribbon is drawn with its text
         ribbons.setMatrixAt(i, m4);
         ribbons.setColorAt(i, colour.set(RIBBON_COLOURS[i % RIBBON_COLOURS.length]));
         // flower sits beside the knot, slightly out and to the side, facing outward
@@ -274,12 +289,14 @@ export function createWishLayer(): WishLayer {
         v.y += 0.03;
         m4.compose(v, q, s2);
         flowers.setMatrixAt(i, m4);
+        fromAttr.setXYZ(i, rs.position[0] - v.x, rs.position[1] + 0.05 - v.y, rs.position[2] - v.z);
         halos.setMatrixAt(i, m4);
         birthAttr.setX(i, birth[i]);
       }
       for (const m of [flowers, halos, ribbons]) { m.count = count; m.instanceMatrix.needsUpdate = true; }
       if (ribbons.instanceColor) ribbons.instanceColor.needsUpdate = true;
       birthAttr.needsUpdate = true;
+      fromAttr.needsUpdate = true;
     },
     dispose() {
       for (const m of [flowers, halos, ribbons]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }

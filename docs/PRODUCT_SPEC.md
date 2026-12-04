@@ -109,18 +109,18 @@ Approved by the user on 4 Dec 2026. Extends the wishing tree (DEVELOPMENT_MAP N0
 2. **The reflection.** At the still spring the visitor sees **their avatar's reflection** in the calm water. Natural seating rocks around the pool. No webcam, ever.
 3. **The wish.** The visitor writes a wish on a small, beautiful **cloth ribbon**, a nod to the Himachali *mannat* thread tied at sacred trees. Handwritten look (Latin and Devanagari).
 4. **The walk back.** The ribbon is carried back to the square, visible in the avatar's hand.
-5. **The tree.** The visitor ties it on the town's **single wishing tree: the great Himalayan fir in the central square**.
-6. **The light flower.** Beside the wish, a small **flower of light** appears: a warm closed bud that slowly opens (about 2–3 s) into a glowing, cherry-flower-shaped blossom, soft pink-amber. Over the evening the dark fir fills with glowing flowers.
+5. **The tree.** The visitor ties it on the town's **single wishing tree: the great Himalayan fir in the central square**, on a free bough **within reach** (a glowing "tie here" spot); the ribbon stays there.
+6. **The light flower.** Beside the ribbon a small **flower of light** appears as a warm closed bud, then **gently drifts up and settles at a free spot anywhere on the fir** (about 3 s), opening on the way (about 2–3 s) into a glowing, cherry-flower-shaped blossom, soft pink-amber. Flowers never overlap and favour the outer branch tips, so over the evening **the whole dark fir fills evenly** with glowing flowers (user review, 4 Dec 2026).
 7. **The closing ceremony.** At the close, everyone's wishes glow together (a gentle wave, then all at once), as part of the closing gathering at the tree (§4 step 7).
 
 **Privacy**
 - Participation is optional; no visitor is prompted repeatedly or shown as "not participating".
-- Wishes are **private by default**: only the writer can read their own ribbon; others see a plain ribbon and a flower.
-- Public sharing is **opt-in only, anonymous and moderated**: nothing becomes public before moderation; no name or profile is attached; a shared wish can be withdrawn.
+- Wishes are **private by default**: only the writer can read their own ribbon text, when close to it; a small tag says "Only you can read this". To everyone else the ribbon is folded and blank (and they still see its light flower).
+- Public sharing is **opt-in only, anonymous and moderated**. Ticking "Share anonymously" explains: "Your wish will be shown without your name after a moderator checks it." The wish first shows "Waiting for moderation"; once approved, anyone close to the ribbon can read it, with no name, and it can appear on a small, softly lit **"Wishes from the town" board** near the tree that cycles approved anonymous wishes. A shared wish can be withdrawn.
 
 **Device fallback**
 - High tier: a real planar reflection at the spring (one extra render of the nearby scene).
-- Lower-end devices: a lightweight alternative instead of planar reflection, either a static environment capture or a stylised reflection (a mirrored, dimmed stand-in under a translucent surface). Chosen automatically, with a manual override in settings.
+- Lower-end devices: the **stylised reflection** (the avatar mirrored and dimmed under a translucent water surface, no extra render); **approved by the user on 4 Dec 2026**. Chosen automatically, with a manual override in settings.
 - Wishes use emissive materials plus a lightweight glow (camera-facing sprites or a cheap bloom-friendly emissive), drawn with instancing. **No dynamic light per wish.**
 
 **Space reservations** (final placement decided at terrain integration)
@@ -136,11 +136,11 @@ Approved by the user on 4 Dec 2026. Extends the wishing tree (DEVELOPMENT_MAP N0
 **Still to be reviewed with the user**
 - The exact ribbon design (cloth, colours, knot, text placement).
 - The reflection interaction (how you "look into" the water; camera; what the reflection shows).
-- The tree animation (bud and bloom timing, sparkle, sway) and where on the fir wishes go (only reachable lower boughs, or the whole tree).
+- The tree animation (bud, drift and bloom timing, sparkle, sway). Decided 4 Dec 2026: ribbons on reachable boughs, flowers all over the fir.
 - The ceremony choreography (who triggers it, the wave, music cue, duration).
 - Final placement and scope at terrain integration.
 
-Proof of concept (dev only, `?ritual=1`): `src/ritual/`; tests RIT-01…RIT-13 in `TESTING_BOOK.md`.
+Proof of concept (dev only, `?ritual=1`): one small walkable scene with the fir and the spring ~30 m apart along a path; `src/ritual/`; tests RIT-01…RIT-14 in `TESTING_BOOK.md`.
 <!-- END wishing-ritual -->
 
 ### Avatars and social mechanics

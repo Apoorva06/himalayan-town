@@ -18,7 +18,7 @@ export function loadHandwriting(): Promise<void> {
 
 const W = 1024, H = 128;
 
-export function drawRibbon(canvas: HTMLCanvasElement, text: string): void {
+export function drawRibbon(canvas: HTMLCanvasElement, text: string, face: 'text' | 'blank' = 'text'): void {
   canvas.width = W; canvas.height = H;
   const g = canvas.getContext('2d')!;
   // cloth: warm off-white with slubby handspun streaks
@@ -40,6 +40,14 @@ export function drawRibbon(canvas: HTMLCanvasElement, text: string): void {
   // frayed ends
   g.strokeStyle = 'rgba(160,140,110,0.6)'; g.lineWidth = 1.5;
   for (let y = 14; y < H - 14; y += 5) { g.beginPath(); g.moveTo(W - 2, y); g.lineTo(W - 10 - r() * 10, y + 1); g.stroke(); }
+  if (face === 'blank') {
+    // folded and private: the cloth is folded over the writing, so nobody else can read it
+    g.fillStyle = 'rgba(90,60,40,0.18)';
+    for (const x of [W * 0.33, W * 0.66]) { g.fillRect(x - 3, 0, 6, H); }
+    g.fillStyle = 'rgba(255,255,255,0.18)';
+    for (const x of [W * 0.33, W * 0.66]) { g.fillRect(x + 3, 0, 10, H); }
+    return;
+  }
   // the wish, in hand-written ink
   const msg = text || '…';
   let size = 64;
@@ -68,4 +76,25 @@ export function createRibbonMesh(canvas: HTMLCanvasElement): { mesh: THREE.Mesh;
   geo.computeVertexNormals();
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texture, roughness: 0.95, side: THREE.DoubleSide }));
   return { mesh, texture };
+}
+
+/** The "Wishes from the town" board: a few anonymous approved wishes, handwritten on warm paper. No names. */
+export function drawBoard(canvas: HTMLCanvasElement, wishes: string[], fresh = 0): void {
+  canvas.width = 1024; canvas.height = 640;
+  const g = canvas.getContext('2d')!;
+  g.fillStyle = '#4a3324'; g.fillRect(0, 0, 1024, 640);
+  g.fillStyle = '#efe3c8'; g.fillRect(28, 28, 968, 584);
+  g.fillStyle = '#6b2a1f'; g.font = '52px Kalam, cursive'; g.textBaseline = 'top';
+  g.fillText('Wishes from the town · शहर की मन्नतें', 60, 44);
+  g.fillStyle = '#a3222a'; g.fillRect(60, 112, 904, 3);
+  g.fillStyle = '#4a2a20';
+  wishes.slice(0, 4).forEach((w, i) => {
+    let size = 40;
+    g.font = `${size}px Kalam, cursive`;
+    while (g.measureText(w).width > 880 && size > 24) { size -= 2; g.font = `${size}px Kalam, cursive`; }
+    if (i < fresh) { g.fillStyle = 'rgba(255,200,120,0.35)'; g.fillRect(48, 130 + i * 112, 928, 70); g.fillStyle = '#4a2a20'; }
+    g.fillText('✿ ' + w, 64, 140 + i * 112);
+  });
+  g.fillStyle = 'rgba(74,42,32,0.6)'; g.font = '24px Kalam, cursive';
+  g.fillText('shared anonymously, checked by a moderator', 64, 582);
 }

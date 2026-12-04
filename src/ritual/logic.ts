@@ -53,7 +53,8 @@ function sampleSlot(tree: TreeShape, r: () => number, minY: number, maxY: number
   let pick = r() * total, i = 0;
   while (i < weights.length - 1 && pick > weights[i]) pick -= weights[i++];
   const t = tree.tiers[i];
-  const y = t.y0 + t.height * (0.05 + 0.45 * r());
+  // favour the outer branch tips: most flowers sit on the lower, outer part of each tier
+  const y = t.y0 + t.height * (0.04 + 0.5 * Math.pow(r(), 1.6));
   if (y < minY || y > maxY) return null;
   const rad = tierRadiusAt(t, y) + 0.08;
   const a = r() * Math.PI * 2;
@@ -69,7 +70,8 @@ function sampleSlot(tree: TreeShape, r: () => number, minY: number, maxY: number
 export interface PlaceOptions { spacing?: number; seed?: number; minY?: number; maxY?: number; tries?: number }
 
 /**
- * Place `count` wishes on the tree so no two are closer than `spacing` metres.
+ * Place `count` light flowers anywhere on the fir's crown (outer branch tips favoured), no two closer
+ * than `spacing` metres, so the whole tree fills evenly.
  * If the tree is too crowded for the spacing, the spacing shrinks by 10% (never silently overlapping).
  * Returns the slots and the spacing actually used.
  */
@@ -90,6 +92,94 @@ export function placeWishes(count: number, tree: TreeShape, opts: PlaceOptions =
     if (!placed) spacing *= 0.9;
   }
   return { slots, spacing };
+}
+
+/** The reachable band of the lowest boughs, where a standing visitor ties a ribbon. */
+export const REACH = { minY: 0.95, maxY: 1.75 };
+
+/**
+ * Ribbon spots on the lowest tier's drooping bough tips, within reach of a standing visitor
+ * (height REACH, at most ~0.7 m inside the tree's outer edge). No two closer than `spacing`;
+ * the spacing shrinks (never overlaps) when many hundreds of ribbons crowd the band.
+ */
+export function placeRibbons(count: number, tree: TreeShape, opts: { spacing?: number; seed?: number; tries?: number } = {}): { slots: WishSlot[]; spacing: number } {
+  let spacing = opts.spacing ?? 0.35;
+  const r = rng(opts.seed ?? 13), tries = opts.tries ?? 40;
+  const rim = tree.tiers[0].radius;
+  const slots: WishSlot[] = [];
+  while (slots.length < count) {
+    let placed = false;
+    for (let k = 0; k < tries && !placed; k++) {
+      const a = r() * Math.PI * 2;
+      const y = REACH.minY + (REACH.maxY - REACH.minY) * r();
+      const rad = rim - (y - REACH.minY) * 0.6 + 0.06;
+      const s: WishSlot = { position: [Math.cos(a) * rad, y, Math.sin(a) * rad], normal: [Math.cos(a), 0, Math.sin(a)], tier: 0 };
+      if (slots.every((o) => dist(o.position, s.position) >= spacing)) { slots.push(s); placed = true; }
+    }
+    if (!placed) spacing *= 0.9;
+  }
+  return { slots, spacing };
+}
+
+/** The free ribbon spot nearest to a visitor standing at `at` (ignoring spots within `spacing` of taken ones). */
+export function nearestFreeRibbon(at: Vec3, taken: WishSlot[], tree: TreeShape, spacing = 0.25): WishSlot {
+  const candidates = placeRibbons(120, tree, { seed: 99, spacing: 0.3 }).slots;
+  const free = candidates.filter((c) => taken.every((t) => dist(t.position, c.position) >= spacing));
+  const pool = free.length ? free : candidates;
+  const flat = (p: Vec3) => Math.hypot(p[0] - at[0], p[2] - at[2]);
+  return pool.reduce((best, c) => (flat(c.position) < flat(best.position) ? c : best));
+}
+
+/** Seconds the light flower takes to drift from the ribbon up to its place on the crown. */
+export const DRIFT_SECONDS = 3.2;
+/** 0..1 progress of the drift (gentle ease in and out). Mirrored in the flower shader. */
+export function drift(t: number, duration = DRIFT_SECONDS): number {
+  const x = Math.min(1, Math.max(0, t / duration));
+  return x * x * (3 - 2 * x);
+}
+
+// ---------------------------------------------------------------- the walkable scene
+
+/** One small scene: the great fir in the square and the still spring ~30 m away along a path. */
+export const WORLD = {
+  fir: [0, 0, 0] as Vec3,
+  firBlock: 5.7, // visitors cannot walk into the fir's lowest boughs
+  squareRadius: 9,
+  spring: [7, 0, -30] as Vec3,
+  poolRadius: 2.3,
+  reflectionSpot: [7, 0, -27.3] as Vec3, // stand here, facing the water, to see your reflection
+  spawn: [5, 0, -11] as Vec3,
+  bounds: 42,
+  path: [[3.5, 0, -8.5], [5.5, 0, -14], [3.5, 0, -19], [6, 0, -24], [7, 0, -26.6]] as Vec3[],
+};
+
+export interface Circle { x: number; z: number; r: number }
+
+/** Push a point out of blocking circles and keep it inside the world. Pure; used every frame. */
+export function resolveCollisions(p: Vec3, circles: Circle[], bounds = WORLD.bounds): Vec3 {
+  let x = p[0], z = p[2];
+  for (const c of circles) {
+    const dx = x - c.x, dz = z - c.z, d = Math.hypot(dx, dz);
+    if (d < c.r) {
+      const k = d > 1e-6 ? c.r / d : 1;
+      x = c.x + (d > 1e-6 ? dx * k : c.r); z = c.z + (d > 1e-6 ? dz * k : 0);
+    }
+  }
+  const d = Math.hypot(x, z);
+  if (d > bounds) { x *= bounds / d; z *= bounds / d; }
+  return [x, p[1], z];
+}
+
+/** Distance from a point to the path polyline (for colouring the ground and keeping hints simple). */
+export function distanceToPath(x: number, z: number, path: Vec3[] = WORLD.path): number {
+  let m = Infinity;
+  for (let i = 0; i < path.length - 1; i++) {
+    const [ax, , az] = path[i], [bx, , bz] = path[i + 1];
+    const vx = bx - ax, vz = bz - az, len2 = vx * vx + vz * vz;
+    const t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / len2));
+    m = Math.min(m, Math.hypot(x - ax - t * vx, z - az - t * vz));
+  }
+  return m;
 }
 
 export function dist(a: Vec3, b: Vec3): number {
@@ -199,7 +289,54 @@ export const WISH_MAX = 80;
 export function cleanWish(text: string): string {
   return text.replace(/\s+/g, ' ').trim().slice(0, WISH_MAX);
 }
-export interface Wish { text: string; visibility: 'private' | 'public-anonymous-pending-moderation' }
+export type Moderation = 'none' | 'pending' | 'approved' | 'rejected';
+/** A wish: private unless the visitor opts in to anonymous sharing, which then waits for a moderator. No name is ever stored. */
+export interface Wish { text: string; share: boolean; moderation: Moderation }
 export function makeWish(text: string, shareAnonymously = false): Wish {
-  return { text: cleanWish(text), visibility: shareAnonymously ? 'public-anonymous-pending-moderation' : 'private' };
+  return { text: cleanWish(text), share: shareAnonymously, moderation: shareAnonymously ? 'pending' : 'none' };
+}
+/** A moderator's decision; only shared wishes can be approved. */
+export function moderate(w: Wish, approve: boolean): Wish {
+  if (!w.share) return w;
+  return { ...w, moderation: approve ? 'approved' : 'rejected' };
+}
+
+export type Viewer = 'self' | 'other';
+/** Can this viewer read the ribbon's text (when close to it)? The writer always can; others only an approved shared wish. */
+export function canRead(w: Wish, viewer: Viewer): boolean {
+  return viewer === 'self' || (w.share && w.moderation === 'approved');
+}
+/** What the ribbon shows a viewer: its text, or a blank folded ribbon. */
+export function ribbonFace(w: Wish, viewer: Viewer): 'text' | 'blank' {
+  return canRead(w, viewer) ? 'text' : 'blank';
+}
+/** The small tag shown to the writer next to their own ribbon. */
+export function privacyTag(w: Wish): string {
+  if (!w.share) return 'Only you can read this';
+  if (w.moderation === 'pending') return 'Waiting for moderation';
+  if (w.moderation === 'approved') return 'Shared anonymously: anyone nearby can read it';
+  return 'Not approved: only you can read this';
+}
+
+/** Seeded, anonymous sample wishes for the "Wishes from the town" board (simulated, local only). */
+export const SAMPLE_WISHES = [
+  'May everyone at home stay healthy this winter',
+  'सबके घर में सुख और शांति रहे',
+  'I hope I find the courage to sing on stage',
+  'माँ के घुटनों का दर्द ठीक हो जाए',
+  'May the snow come early to the orchards',
+  'Let my brother get the job he wants',
+  'हर साल इसी तरह मिलते रहें',
+  'A quiet, kind new year for all of us',
+  'May my grandfather see the hills once more',
+  'पहाड़ों की हवा हमेशा साफ़ रहे',
+  'I wish to learn the flute by spring',
+  'Safe travels to everyone going home tonight',
+  'दोस्ती यूँ ही बनी रहे',
+];
+
+/** Board entries: approved shared wishes first (newest first), then seeded samples. Never a private or pending wish, never a name. */
+export function boardWishes(wishes: Wish[], samples: string[] = SAMPLE_WISHES): string[] {
+  const shared = wishes.filter((w) => canRead(w, 'other') && w.text).map((w) => w.text).reverse();
+  return [...shared, ...samples];
 }

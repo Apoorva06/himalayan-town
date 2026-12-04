@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BLOOM_SECONDS, bloom, ceremonyGlow, chooseTier, cleanWish, defaultFir, dist, makeWish, minPairDistance,
-  placeWishes, tierRadiusAt, visitorSpots, WISH_MAX,
+  BLOOM_SECONDS, bloom, boardWishes, canRead, ceremonyGlow, chooseTier, cleanWish, defaultFir, dist, distanceToPath, drift, DRIFT_SECONDS,
+  makeWish, minPairDistance, moderate, nearestFreeRibbon, placeRibbons, placeWishes, privacyTag, REACH, resolveCollisions, ribbonFace,
+  SAMPLE_WISHES, tierRadiusAt, visitorSpots, WISH_MAX, WORLD,
 } from '../../src/ritual/logic';
 
 describe('wish placement on the tree', () => {
@@ -101,10 +102,108 @@ describe('reflection tier', () => {
   });
 });
 
-describe('wish privacy', () => {
-  it('is private by default and only pending moderation when shared', () => {
-    expect(makeWish('  peace   for all ').visibility).toBe('private');
-    expect(makeWish('peace', true).visibility).toBe('public-anonymous-pending-moderation');
+describe('flowers fill the whole fir, ribbons stay within reach', () => {
+  const tree = defaultFir();
+  const top = tree.tiers[tree.tiers.length - 1];
+
+  it.each([200, 500])('spreads %i flowers over every tier of the crown', (n) => {
+    const { slots } = placeWishes(n, tree);
+    const tiers = new Set(slots.map((s) => s.tier));
+    expect(tiers.size).toBe(tree.tiers.length);
+    expect(Math.max(...slots.map((s) => s.position[1]))).toBeGreaterThan(top.y0);
+  });
+
+  it('favours the outer branch tips (lower, outer part of each tier)', () => {
+    const { slots } = placeWishes(500, tree);
+    const frac = slots.map((s) => (s.position[1] - tree.tiers[s.tier].y0) / tree.tiers[s.tier].height);
+    expect(frac.reduce((a, b) => a + b, 0) / frac.length).toBeLessThan(0.25);
+  });
+
+  it.each([1, 50, 500])('ties %i ribbons only within reach, without overlap', (n) => {
+    const { slots, spacing } = placeRibbons(n, tree);
+    expect(slots).toHaveLength(n);
+    for (const s of slots) {
+      expect(s.position[1]).toBeGreaterThanOrEqual(REACH.minY);
+      expect(s.position[1]).toBeLessThanOrEqual(REACH.maxY);
+      expect(Math.hypot(s.position[0], s.position[2])).toBeGreaterThan(tree.tiers[0].radius - 0.7); // a standing visitor reaches it
+    }
+    if (n > 1) expect(minPairDistance(slots)).toBeGreaterThanOrEqual(spacing - 1e-9);
+    if (n === 500) expect(spacing).toBeGreaterThanOrEqual(0.15);
+  });
+
+  it('offers the free ribbon spot nearest the visitor', () => {
+    const at: [number, number, number] = [0, 0, -6.1];
+    const s = nearestFreeRibbon(at, [], tree);
+    expect(Math.hypot(s.position[0] - at[0], s.position[2] - at[2])).toBeLessThan(1.5);
+    const taken = nearestFreeRibbon(at, [s], tree);
+    expect(dist(taken.position, s.position)).toBeGreaterThanOrEqual(0.25);
+  });
+
+  it('drifts the flower up gently and settles it', () => {
+    expect(drift(0)).toBe(0);
+    expect(drift(DRIFT_SECONDS)).toBe(1);
+    expect(drift(DRIFT_SECONDS * 2)).toBe(1);
+    let prev = 0;
+    for (let t = 0; t <= DRIFT_SECONDS; t += 0.1) { const d = drift(t); expect(d).toBeGreaterThanOrEqual(prev); prev = d; }
+  });
+});
+
+describe('the walkable scene', () => {
+  it('puts the spring 25–40 m from the fir with a path between', () => {
+    const d = Math.hypot(WORLD.spring[0], WORLD.spring[2]);
+    expect(d).toBeGreaterThanOrEqual(25);
+    expect(d).toBeLessThanOrEqual(40);
+    expect(Math.hypot(WORLD.path[0][0], WORLD.path[0][2])).toBeLessThan(WORLD.squareRadius + 1);
+    expect(dist(WORLD.path[WORLD.path.length - 1], WORLD.reflectionSpot)).toBeLessThan(1.5);
+    expect(distanceToPath(WORLD.path[2][0], WORLD.path[2][2])).toBe(0);
+  });
+  it('keeps the visitor out of the fir and the pool, inside the world', () => {
+    const circles = [{ x: 0, z: 0, r: WORLD.firBlock }, { x: WORLD.spring[0], z: WORLD.spring[2], r: 2.6 }];
+    const p = resolveCollisions([1, 0, 1], circles);
+    expect(Math.hypot(p[0], p[2])).toBeCloseTo(WORLD.firBlock, 6);
+    const q = resolveCollisions([WORLD.spring[0], 0, WORLD.spring[2] + 1], circles);
+    expect(Math.hypot(q[0] - WORLD.spring[0], q[2] - WORLD.spring[2])).toBeCloseTo(2.6, 6);
+    const far = resolveCollisions([100, 0, 0], circles);
+    expect(Math.hypot(far[0], far[2])).toBeCloseTo(WORLD.bounds, 6);
+    expect(resolveCollisions([20, 0, 20], circles)).toEqual([20, 0, 20]);
+  });
+});
+
+describe('wish privacy and visibility', () => {
+  it('is private by default: only the writer can read it, others see a folded ribbon', () => {
+    const w = makeWish('  peace   for all ');
+    expect(w).toEqual({ text: 'peace for all', share: false, moderation: 'none' });
+    expect(canRead(w, 'self')).toBe(true);
+    expect(canRead(w, 'other')).toBe(false);
+    expect(ribbonFace(w, 'other')).toBe('blank');
+    expect(privacyTag(w)).toBe('Only you can read this');
+    expect(moderate(w, true)).toEqual(w); // a private wish can never be made public by a moderator
+  });
+  it('a shared wish waits for moderation, then anyone nearby can read it (no name)', () => {
+    const w = makeWish('snow for the orchards', true);
+    expect(w.moderation).toBe('pending');
+    expect(privacyTag(w)).toBe('Waiting for moderation');
+    expect(canRead(w, 'other')).toBe(false);
+    const ok = moderate(w, true);
+    expect(canRead(ok, 'other')).toBe(true);
+    expect(ribbonFace(ok, 'other')).toBe('text');
+    expect(Object.keys(ok).sort()).toEqual(['moderation', 'share', 'text']); // nothing identifies the writer
+    const no = moderate(w, false);
+    expect(canRead(no, 'other')).toBe(false);
+    expect(canRead(no, 'self')).toBe(true);
+  });
+  it('the town board shows only approved shared wishes, then the seeded samples', () => {
+    const priv = makeWish('secret'), pending = makeWish('waiting', true), ok = moderate(makeWish('shared one', true), true);
+    const board = boardWishes([priv, pending, ok]);
+    expect(board[0]).toBe('shared one');
+    expect(board).not.toContain('secret');
+    expect(board).not.toContain('waiting');
+    expect(SAMPLE_WISHES.length).toBeGreaterThanOrEqual(10);
+    expect(SAMPLE_WISHES.length).toBeLessThanOrEqual(15);
+    expect(SAMPLE_WISHES.some((x) => /[ऀ-ॿ]/.test(x))).toBe(true);
+    expect(board.slice(1)).toEqual(SAMPLE_WISHES);
+  });
+  it('trims and limits wish text', () => {
     expect(cleanWish('  a   b ')).toBe('a b');
     expect(cleanWish('x'.repeat(200))).toHaveLength(WISH_MAX);
   });

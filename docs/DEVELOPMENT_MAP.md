@@ -799,7 +799,7 @@ Deps: W03
 | N07.3 | Group photo at the tree | Works | T18 | PENDING |
 
 <!-- BEGIN wishing-ritual pointer (4 Dec 2026) -->
-> **Wishing ritual (approved 4 Dec 2026):** N07.1 and TL.7 follow the approved ritual in `PRODUCT_SPEC.md` §4.1 (bridge → spring reflection → cloth ribbon → carried to the square → tied on the great fir → light flower → closing-ceremony glow). Tests RIT-01…RIT-13 in `TESTING_BOOK.md`. A dev-only proof of concept exists (`?ritual=1`, `src/ritual/`, READY_FOR_REVIEW); the bridge, trail and spring themselves belong to the stream work. Placement is decided at terrain integration.
+> **Wishing ritual (approved 4 Dec 2026):** N07.1 and TL.7 follow the approved ritual in `PRODUCT_SPEC.md` §4.1 (bridge → spring reflection → cloth ribbon → carried to the square → tied on a reachable bough of the great fir → light flower drifts up to a free spot anywhere on the fir → closing-ceremony glow; private by default, opt-in anonymous sharing after moderation). Tests RIT-01…RIT-14 in `TESTING_BOOK.md`. A dev-only, walkable proof of concept exists (`?ritual=1`, `src/ritual/`, READY_FOR_REVIEW after the 4 Dec review round); the bridge, trail and spring themselves belong to the stream work. Placement is decided at terrain integration.
 <!-- END wishing-ritual pointer -->
 
 ### N08 · Hidden discoveries — PENDING

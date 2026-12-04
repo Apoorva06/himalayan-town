@@ -5,10 +5,11 @@
  */
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng, type TreeShape } from './logic';
 
-function tierGeometry(radius: number, height: number, seed: number): THREE.BufferGeometry {
-  const g = new THREE.ConeGeometry(radius, height, 28, 6, true);
+function tierGeometry(radius: number, height: number, seed: number, low = false): THREE.BufferGeometry {
+  const g = low ? new THREE.ConeGeometry(radius, height, 14, 2, true) : new THREE.ConeGeometry(radius, height, 28, 6, true);
   const p = g.getAttribute('position');
   const r = rng(seed);
   const colours: number[] = [];
@@ -31,19 +32,33 @@ function tierGeometry(radius: number, height: number, seed: number): THREE.Buffe
   return g;
 }
 
-export function FirStandIn({ shape }: { shape: TreeShape }) {
-  const geos = useMemo(() => shape.tiers.map((t, i) => tierGeometry(t.radius, t.height, 11 + i * 7)), [shape]);
+/** The whole stand-in fir as ONE geometry (tiers + trunk, vertex-coloured): one draw call, instanceable. */
+export function firGeometry(shape: TreeShape, seed = 0, low = false): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = shape.tiers.map((t, i) => {
+    const g = tierGeometry(t.radius, t.height, 11 + i * 7 + seed, low);
+    g.rotateY(i * 0.7 + seed);
+    g.translate(0, t.y0 + t.height / 2, 0);
+    return g;
+  });
   const top = shape.tiers[shape.tiers.length - 1];
-  const material = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide }), []);
-  return (
-    <group>
-      <mesh position={[0, (top.y0 + top.height) / 2, 0]} castShadow>
-        <cylinderGeometry args={[shape.trunkRadius * 0.35, shape.trunkRadius, top.y0 + top.height, 10]} />
-        <meshStandardMaterial color="#3b2a20" roughness={1} />
-      </mesh>
-      {shape.tiers.map((t, i) => (
-        <mesh key={i} geometry={geos[i]} material={material} position={[0, t.y0 + t.height / 2, 0]} rotation={[0, i * 0.7, 0]} castShadow />
-      ))}
-    </group>
-  );
+  const h = top.y0 + top.height;
+  const trunk = new THREE.CylinderGeometry(shape.trunkRadius * 0.35, shape.trunkRadius, h, 10);
+  trunk.translate(0, h / 2, 0);
+  const bark = new THREE.Color('#3b2a20');
+  trunk.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: trunk.getAttribute('position').count }, () => [bark.r, bark.g, bark.b]).flat(), 3));
+  parts.push(trunk);
+  const merged = mergeGeometries(parts.map((g) => (g.index ? g.toNonIndexed() : g)));
+  parts.forEach((g) => g.dispose());
+  return merged;
+}
+
+export const firMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide });
+
+/**
+ * Swappable wishing-tree model: renders the fir for a TreeShape. The vegetation library's silver fir
+ * replaces this component later; wish placement only needs the TreeShape.
+ */
+export function FirStandIn({ shape }: { shape: TreeShape }) {
+  const geo = useMemo(() => firGeometry(shape), [shape]);
+  return <mesh geometry={geo} material={firMaterial} />;
 }

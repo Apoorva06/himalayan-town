@@ -12,14 +12,15 @@ interface LightSetup { label: string; bg: string; fogNear: number; fogFar: numbe
 export const LIGHTS: Record<LightName, LightSetup> = {
   dusk: { label: 'Golden dusk', bg: '#b59a90', fogNear: 14, fogFar: 70, sky: '#ffd2a8', ground: '#2a3328', hemi: 0.95,
     sun: '#ffb36b', sunIntensity: 2.1, sunPos: [-20, 6, -12], lanterns: 0.15, glow: 0.75, stars: 0, exposure: 1 },
-  lantern: { label: 'Lantern-lit evening', bg: '#2f3655', fogNear: 10, fogFar: 55, sky: '#7c86b8', ground: '#121419', hemi: 0.55,
+  lantern: { label: 'Lantern-lit evening', bg: '#3a4266', fogNear: 12, fogFar: 60, sky: '#8a94c4', ground: '#1a1c22', hemi: 0.75,
     sun: '#8ea4ff', sunIntensity: 0.35, sunPos: [-14, 8, -12], lanterns: 1, glow: 1.05, stars: 0.3, exposure: 1.1 },
   night: { label: 'Night', bg: '#090e1c', fogNear: 8, fogFar: 48, sky: '#34436e', ground: '#0a0c12', hemi: 0.55,
     sun: '#a9bcff', sunIntensity: 0.22, sunPos: [10, 20, -6], lanterns: 1, glow: 1.25, stars: 1, exposure: 1.15 },
 };
 
 /** Ambient and key lights only, plus a few lanterns: never a light per wish. */
-export function Lighting({ name, lanterns }: { name: LightName; lanterns: [number, number, number][] }) {
+export type Lantern = [number, number, number, boolean?]; // x, y, z, casts a real light
+export function Lighting({ name, lanterns }: { name: LightName; lanterns: Lantern[] }) {
   const l = LIGHTS[name];
   const gl = useThree((s) => s.gl);
   useEffect(() => { gl.toneMappingExposure = l.exposure; wishUniforms.uGlow.value = l.glow; }, [gl, l]);
@@ -28,18 +29,32 @@ export function Lighting({ name, lanterns }: { name: LightName; lanterns: [numbe
       <color attach="background" args={[l.bg]} />
       <fog attach="fog" args={[l.bg, l.fogNear, l.fogFar]} />
       <hemisphereLight args={[l.sky, l.ground, l.hemi]} />
-      <directionalLight color={l.sun} intensity={l.sunIntensity} position={l.sunPos} />
-      {lanterns.map((p, i) => (
-        <group key={i} position={p}>
-          <mesh position={[0, -1.1, 0]}><cylinderGeometry args={[0.05, 0.07, 2.2, 6]} /><meshStandardMaterial color="#2b211b" /></mesh>
-          <mesh position={[0, 0.15, 0]}>
-            <boxGeometry args={[0.24, 0.32, 0.24]} />
-            <meshStandardMaterial color="#3a2a1c" emissive="#ffb35a" emissiveIntensity={0.4 + 2.2 * l.lanterns} />
-          </mesh>
-          {l.lanterns > 0.5 && <pointLight color="#ffb060" intensity={10 * l.lanterns} distance={13} decay={2} />}
-        </group>
+      <directionalLight color={l.sun} intensity={l.sunIntensity} position={[l.sunPos[0], l.sunPos[1], l.sunPos[2] - 15]} />
+      <LanternPosts lanterns={lanterns} glow={0.4 + 2.2 * l.lanterns} />
+      {l.lanterns > 0.5 && lanterns.filter((p) => p[3]).map((p, i) => (
+        <pointLight key={i} position={[p[0], p[1] + 0.15, p[2]]} color="#ffb060" intensity={10 * l.lanterns} distance={13} decay={2} />
       ))}
       <Stars amount={l.stars} />
+    </>
+  );
+}
+
+/** All lantern posts and lamp boxes as two instanced draws. */
+function LanternPosts({ lanterns, glow }: { lanterns: Lantern[]; glow: number }) {
+  const posts = useRef<THREE.InstancedMesh>(null), lamps = useRef<THREE.InstancedMesh>(null);
+  useEffect(() => {
+    const o = new THREE.Object3D();
+    lanterns.forEach((p, i) => {
+      o.position.set(p[0], p[1] - 1.1, p[2]); o.updateMatrix(); posts.current!.setMatrixAt(i, o.matrix);
+      o.position.set(p[0], p[1] + 0.15, p[2]); o.updateMatrix(); lamps.current!.setMatrixAt(i, o.matrix);
+    });
+    posts.current!.instanceMatrix.needsUpdate = true; lamps.current!.instanceMatrix.needsUpdate = true;
+    posts.current!.computeBoundingSphere(); lamps.current!.computeBoundingSphere();
+  }, [lanterns]);
+  return (
+    <>
+      <instancedMesh ref={posts} args={[undefined, undefined, lanterns.length]}><cylinderGeometry args={[0.05, 0.07, 2.2, 6]} /><meshStandardMaterial color="#2b211b" /></instancedMesh>
+      <instancedMesh ref={lamps} args={[undefined, undefined, lanterns.length]}><boxGeometry args={[0.24, 0.32, 0.24]} /><meshStandardMaterial color="#3a2a1c" emissive="#ffb35a" emissiveIntensity={glow} /></instancedMesh>
     </>
   );
 }
