@@ -247,6 +247,7 @@ Deps: V03, V03b, ML1/ML2, approved master layout E v2 (`docs/layout/final_layout
 | V04.8 | `?town=new` switch, loaded on demand; default town unchanged | Baseline e2e | REG-02 | READY_FOR_REVIEW |
 | V04.9 | Dreamy pass: golden dusk / blue twilight / starry night (gradient sky, stars, horizon fog), amber window glow (library standard, sky factors), lanterns along the organic roads with halos, light director (5 real lights follow the camera among 48 sources), chimney smoke on cottages, farmhouse and gallery houses, gentle snow, instanced bulb strings | Renders in `docs/renders/v04/` | VIS-01, VIS-06 | READY_FOR_REVIEW |
 | V04.10 | Loading: town shown once models, textures and venues are in and every shader compiled in one pass (no hitch while walking); "Lighting the lanterns…" meanwhile | Program count constant after reveal | PERF-02 | READY_FOR_REVIEW |
+| V04.12 | **+** Merge with the committed venues (4 Dec 2026): Kashmiri hall + courtyard and temple from main, Mountain Table + International café + town camera from `cafes-camera-integration`; adapters switched to them (Chitthi Ghar stays a dev copy until committed); temple placed beside the stargazing terrace; 90° rotation lock for the two cafés (their camera spaces) | Light walk constant at 5; placement, fallback, unit and audit tests | REG-04, PERF-02 | READY_FOR_REVIEW |
 | V04.11 | Signs at `SIGN_ANCHOR` | Deferred: no house in the layout carries a sign; venues bring their own | — | DEFERRED |
 
 ### V05 · Golden dusk lighting and lantern glow — PENDING
