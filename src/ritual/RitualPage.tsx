@@ -9,12 +9,13 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import {
-  BLOOM_SECONDS, boardWishes, canRead, chooseTier, defaultFir, dist, distanceToPath, drift, DRIFT_SECONDS, makeWish, moderate,
+  BLOOM_SECONDS, boardWishes, canRead, chooseTier, defaultFir, dist, distanceToPath, driftPosition, DRIFT_SECONDS, makeWish, moderate,
   nearestFreeRibbon, placeRibbons, placeWishes, privacyTag, resolveCollisions, ribbonFace, rng, visitorSpots, WISH_MAX, WORLD,
   type Circle, type Tier, type Vec3, type Viewer, type Wish, type WishSlot,
 } from './logic';
-import { createWishLayer, MAX_WISHES, wishUniforms } from './wishes';
-import { createRibbonMesh, drawBoard, drawRibbon, loadHandwriting } from './ribbon';
+import { createWishLayer, flowerPosition, MAX_WISHES, wishSeed, wishUniforms } from './wishes';
+import { createRibbonMesh, drawRibbon, loadHandwriting } from './ribbon';
+import { Board } from './Board';
 import { firGeometry, firMaterial, FirStandIn } from './FirStandIn';
 import { Avatar, LIGHTS, Lighting, stats, StatsProbe, type Lantern, type LightName } from './scene';
 
@@ -54,7 +55,8 @@ const rt = {
   cam: { yaw: 0.25, pitch: 0.36, dist: 7 }, lastInput: 0, reflect: 0,
   phase: 'explore' as Phase, phaseStart: 0, zone: 'none' as Zone,
   tie: null as null | { slot: WishSlot; stand: Vec3 },
-  myRibbon: null as WishSlot | null, myFlower: null as WishSlot | null, myBirth: 1e9,
+  myRibbon: null as WishSlot | null, myFlower: null as WishSlot | null, myBirth: 1e9, myIndex: 0,
+  cine: false, cineW: 0, needsRefresh: false, freezeAge: null as number | null, lookS: new THREE.Vector3(0, 2, 0),
   ceremony: false, births: [] as number[],
 };
 const birthRng = rng(42);
@@ -211,39 +213,14 @@ function Visitors() {
   );
 }
 
-const BOARD_AT: Vec3 = [10, 0, -4];
-function Board({ lines, pinned }: { lines: string[]; pinned: number }) {
-  const canvas = useMemo(() => document.createElement('canvas'), []);
-  const texture = useMemo(() => { const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t; }, [canvas]);
-  useEffect(() => {
-    let offset = 0;
-    const draw = () => {
-      const top = lines.slice(0, Math.min(pinned, 2)), rest = lines.slice(top.length), n = 4 - top.length;
-      drawBoard(canvas, [...top, ...[...rest, ...rest].slice(offset, offset + n)], top.length); texture.needsUpdate = true;
-      offset = (offset + n) % Math.max(1, rest.length);
-    };
-    loadHandwriting().then(draw);
-    const id = setInterval(draw, 6000);
-    return () => clearInterval(id);
-  }, [lines, pinned, canvas, texture]);
-  const yaw = Math.atan2(WORLD.spawn[0] - BOARD_AT[0], WORLD.spawn[2] - BOARD_AT[2]);
-  return (
-    <group position={BOARD_AT} rotation-y={yaw}>
-      {[-1, 1].map((s) => <mesh key={s} position={[s * 1.05, 1.0, -0.03]}><boxGeometry args={[0.1, 2.0, 0.1]} /><meshStandardMaterial color="#3a2a1e" /></mesh>)}
-      <mesh position={[0, 1.45, 0]}>
-        <planeGeometry args={[2.2, 1.375]} />
-        <meshStandardMaterial map={texture} emissiveMap={texture} emissive="#ffd9a0" emissiveIntensity={0.35} roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 2.2, 0.05]}><boxGeometry args={[2.4, 0.12, 0.22]} /><meshStandardMaterial color="#3a2a1e" /></mesh>
-    </group>
-  );
-}
+const BOARD_AT: Vec3 = [9.6, 0, -3.6];
+const BOARD_YAW = Math.atan2(WORLD.spawn[0] - BOARD_AT[0], WORLD.spawn[2] - BOARD_AT[2]) - 0.5;
 
 const CIRCLES: Circle[] = [{ x: 0, z: 0, r: WORLD.firBlock }, { x: WORLD.spring[0], z: WORLD.spring[2], r: WORLD.poolRadius + 0.3 },
   { x: BOARD_AT[0], z: BOARD_AT[2], r: 0.8 }, ...visitorCircles, ...smallFirCircles];
 
 const LANTERNS: Lantern[] = [
-  [-6.5, 2.3, 7.5, true], [8.5, 2.3, 6, false], [-9, 2.3, -3, false], [10, 2.3, -6.4, true], // square + board
+  [-6.5, 2.3, 7.5, true], [8.5, 2.3, 6, false], [-9, 2.3, -3, false], [6.2, 2.3, -9.4, false], // square (the board has its own glow-only lantern)
   [3.2, 2.1, -17, false], [5.0, 2.1, -23, false], // the trail: dim, no real light
   [9.6, 2.0, -27.2, true], // the spring
 ];
@@ -252,7 +229,7 @@ const LANTERNS: Lantern[] = [
 
 interface WorldProps {
   tier: Tier; count: number; added: number; wish: Wish | null; viewAs: Viewer; boardLines: string[];
-  ribbonVersion: number; ribbonCanvas: HTMLCanvasElement;
+  ribbonVersion: number; ribbonCanvas: HTMLCanvasElement; glow: number;
   onPhase: (p: Phase) => void; onZone: (z: Zone) => void;
   labelRef: React.RefObject<HTMLDivElement | null>; tieLabelRef: React.RefObject<HTMLDivElement | null>;
 }
@@ -285,7 +262,7 @@ function RitualWorld(p: WorldProps) {
     b.length = total;
     const fl = flowers.slots.slice(0, total), rb = ribbons.slots.slice(0, total), births = [...b];
     let own = -1;
-    if (rt.myRibbon && rt.myFlower && rt.phase === 'tied') { own = fl.length; fl.push(rt.myFlower); rb.push(rt.myRibbon); births.push(rt.myBirth); }
+    if (rt.myRibbon && rt.myFlower && rt.phase === 'tied') { own = fl.length; rt.myIndex = own; fl.push(rt.myFlower); rb.push(rt.myRibbon); births.push(rt.myBirth); }
     layer.set(fl, rb, births, own);
   };
   useEffect(refresh);
@@ -403,7 +380,7 @@ function RitualWorld(p: WorldProps) {
       myRibbon.position.lerpVectors(from, tmp.set(...rt.myRibbon.position), kk * kk * (3 - 2 * kk));
       myRibbon.position.y += Math.sin(kk * Math.PI) * 0.25;
       myRibbon.rotation.set(0, Math.atan2(rt.myRibbon.normal[0], rt.myRibbon.normal[2]), 0);
-      if (kk >= 1) { rt.phase = 'tied'; rt.myBirth = t; rt.phaseStart = t; p.onPhase('tied'); refresh(); }
+      if (kk >= 1) { rt.phase = 'tied'; rt.myBirth = t; rt.phaseStart = t; rt.cine = true; rt.lastInput = t; p.onPhase('tied'); refresh(); }
     } else if (rt.phase === 'tied' && rt.myRibbon) {
       myRibbon.position.set(...rt.myRibbon.position);
       myRibbon.rotation.set(0, Math.atan2(rt.myRibbon.normal[0], rt.myRibbon.normal[2]), Math.sin(t * 1.3) * 0.04);
@@ -413,12 +390,8 @@ function RitualWorld(p: WorldProps) {
     // --- camera: third-person follow; at the spring it settles across the water to show your reflection;
     // after tying it follows your flower up into the crown for a few seconds
     focus.set(rt.pos.x, 1.45, rt.pos.z);
-    if (rt.phase === 'tied' && rt.myFlower && rt.myRibbon && t - rt.phaseStart < DRIFT_SECONDS + 2.5) {
-      const d = drift(t - rt.phaseStart);
-      tmp.set(...rt.myRibbon.position).lerp(from.set(...rt.myFlower.position), d);
-      const w = Math.sin(Math.min(1, (t - rt.phaseStart) / (DRIFT_SECONDS + 2.5)) * Math.PI) * 0.7;
-      focus.lerp(tmp, w);
-    }
+    if (rt.needsRefresh) { rt.needsRefresh = false; rt.myBirth = t; rt.lastInput = t; refresh(); }
+    if (rt.freezeAge !== null && rt.phase === 'tied') { rt.myBirth = t - rt.freezeAge; rt.lastInput = rt.myBirth; refresh(); } // capture only: hold the bloom at one age
     const still = !rt.moving && t - rt.lastInput > 0.8;
     rt.reflect += ((zone === 'spring' && still && rt.phase !== 'tying' ? 1 : 0) - rt.reflect) * Math.min(1, dt * 2);
     let yaw = rt.cam.yaw, pitch = rt.cam.pitch, distance = rt.cam.dist;
@@ -435,13 +408,33 @@ function RitualWorld(p: WorldProps) {
     const cp = Math.cos(pitch);
     camPos.set(focus.x + Math.sin(yaw) * cp * distance, focus.y + Math.sin(pitch) * distance, focus.z + Math.cos(yaw) * cp * distance);
     look.copy(focus);
-    // never inside the fir
-    const ch = Math.hypot(camPos.x, camPos.z);
+    // after tying (or "Replay bloom"): ease in close to the bud, follow it up, hold while it opens, ease back out
+    if (rt.cine && rt.lastInput > rt.myBirth + 0.3) rt.cine = false; // any input hands the camera back
+    rt.cineW += ((rt.cine && rt.phase === 'tied' ? 1 : 0) - rt.cineW) * Math.min(1, dt * 2.2);
+    if (rt.cineW > 0.001 && rt.myFlower && rt.myRibbon) {
+      const c = t - rt.myBirth, open = DRIFT_SECONDS + BLOOM_SECONDS;
+      const to = flowerPosition(rt.myFlower, rt.myIndex), seed = wishSeed(rt.myIndex);
+      const at = driftPosition([rt.myRibbon.position[0], rt.myRibbon.position[1] + 0.05, rt.myRibbon.position[2]], to, c, seed);
+      const n = rt.myFlower.normal;
+      const close = 1.5 - 0.62 * Math.min(1, Math.max(0, (c - DRIFT_SECONDS + 0.6) / 1.4)); // 1.5 m while drifting, 0.88 m while opening
+      tmp.set(at[0] + n[0] * close, at[1] + n[1] * close + 0.12, at[2] + n[2] * close);
+      from.set(at[0], at[1], at[2]);
+      const u = Math.min(1, Math.max(0, (c - open - 0.8) / 2.6)), uu = u * u * (3 - 2 * u); // then back out to the whole fir
+      const h = Math.hypot(n[0], n[2]) || 1;
+      tmp.lerp(look.set((n[0] / h) * 24, 6.5, (n[2] / h) * 24), uu);
+      from.lerp(look.set(0, 6.2, 0), uu);
+      const w = rt.cineW * rt.cineW * (3 - 2 * rt.cineW);
+      camPos.lerp(tmp, w);
+      look.copy(focus).lerp(from, w);
+    }
+    // never inside the fir (not during the close-up, which stays in front of the flower)
+    const ch = rt.cineW > 0.5 ? Infinity : Math.hypot(camPos.x, camPos.z);
     const tierR = TREE.tiers.reduce((m, tr) => Math.max(m, camPos.y >= tr.y0 - 0.5 && camPos.y <= tr.y0 + tr.height ? tr.radius * (1 - Math.max(0, camPos.y - tr.y0) / tr.height) : 0), 0);
     if (ch < tierR + 0.6 && ch > 1e-3) camPos.multiplyScalar(1).set(camPos.x * (tierR + 0.6) / ch, camPos.y, camPos.z * (tierR + 0.6) / ch);
     camPos.y = Math.max(0.4, camPos.y);
     camera.position.lerp(camPos, Math.min(1, dt * 8));
-    camera.lookAt(look);
+    rt.lookS.lerp(look, Math.min(1, dt * 10));
+    camera.lookAt(rt.lookS);
 
     // --- labels: your ribbon's text (when close) and the tie-here sign
     const lab = p.labelRef.current;
@@ -459,10 +452,21 @@ function RitualWorld(p: WorldProps) {
   useEffect(() => {
     const w = window as unknown as { __ritualWorld?: Record<string, unknown> };
     w.__ritualWorld = {
-      debug: () => ({ reflect: rt.reflect, cam: camera.position.toArray(), pos: rt.pos.toArray(), moving: rt.moving, last: rt.lastInput, zone: rt.zone }),
+      replay: () => { // "Replay bloom (close-up)": re-run the drift and bloom of your wish; makes a demo wish if needed
+        if (!rt.myRibbon || !rt.myFlower) {
+          rt.pos.set(WORLD.path[0][0] + 0.5, 0, WORLD.path[0][2] + 1.5);
+          const me: Vec3 = [rt.pos.x, 0, rt.pos.z];
+          rt.myRibbon = nearestFreeRibbon(me, ribbons.slots.slice(0, total), TREE);
+          rt.myFlower = flowers.slots[total];
+          rt.phase = 'tied'; p.onPhase('tied');
+        }
+        rt.cine = true; rt.cineW = 0; rt.needsRefresh = true;
+      },
+      freeze: (age: number | null) => { rt.freezeAge = age; },
+      debug: () => ({ age: clockNow() - rt.myBirth, cineW: rt.cineW, reflect: rt.reflect, cam: camera.position.toArray(), pos: rt.pos.toArray(), moving: rt.moving, last: rt.lastInput, zone: rt.zone }),
       teleport: (where: 'spawn' | 'spring' | 'fir' | 'tie' | 'board') => {
         if (where === 'board') { // stand in front of the town board, looking at it
-          const yaw = Math.atan2(WORLD.spawn[0] - BOARD_AT[0], WORLD.spawn[2] - BOARD_AT[2]);
+          const yaw = BOARD_YAW;
           rt.pos.set(BOARD_AT[0] + Math.sin(yaw) * 2.4 + Math.cos(yaw) * 1.3, 0, BOARD_AT[2] + Math.cos(yaw) * 2.4 - Math.sin(yaw) * 1.3); rt.target = null;
           rt.heading = yaw + Math.PI; rt.cam = { yaw: yaw - 0.35, pitch: 0.1, dist: 2.6 }; rt.lastInput = -10;
           return;
@@ -474,7 +478,7 @@ function RitualWorld(p: WorldProps) {
         rt.cam.yaw = rt.heading + Math.PI; rt.lastInput = -10;
       },
     };
-  }, [camera]);
+  }, [camera, ribbons, flowers, total, p]);
 
   return (
     <>
@@ -486,7 +490,7 @@ function RitualWorld(p: WorldProps) {
       <Rocks count={18} radius={WORLD.poolRadius + 0.15} seed={3} />
       <Rocks count={4} radius={WORLD.poolRadius + 1.3} seed={8} seat />
       <Visitors />
-      <Board lines={p.boardLines} pinned={p.wish && canRead(p.wish, 'other') ? 1 : 0} />
+      <Board at={BOARD_AT} facing={BOARD_YAW} lines={p.boardLines} pinned={p.wish && canRead(p.wish, 'other') ? 1 : 0} glow={p.glow} />
       <primitive object={layer.group} />
       <primitive object={myRibbon} />
       <group ref={avatar}><Avatar handRef={hand} /></group>
@@ -602,7 +606,7 @@ export default function RitualPage() {
     w.__ritual = {
       stats: () => ({ ...stats }), setCount: (n: number) => { setAdded(0); setCount(n); }, setLight, setCeremony,
       makeWish: () => setAdded((a) => a + 1), teleport: (s: string) => w.__ritualWorld?.teleport(s),
-      setCam: (yaw: number, pitch: number, d: number) => { rt.cam = { yaw, pitch, dist: d }; },
+      setCam: (yaw: number, pitch: number, d: number) => { rt.cam = { yaw, pitch, dist: d }; rt.lastInput = clockNow(); },
       phase: () => rt.phase, zone: () => rt.zone, pos: () => [rt.pos.x, rt.pos.z],
       renderer: detected.renderer, setViewAs, setPanelOpen,
     };
@@ -620,7 +624,7 @@ export default function RitualPage() {
         <Lighting name={light} lanterns={LANTERNS} />
         <StatsProbe targets={() => reflectionTargets()} />
         <ClockSync />
-        <RitualWorld tier={tier} count={count} added={added} wish={wish} viewAs={viewAs} boardLines={boardLines}
+        <RitualWorld tier={tier} count={count} added={added} wish={wish} viewAs={viewAs} boardLines={boardLines} glow={LIGHTS[light].glow}
           ribbonVersion={ribbonVersion} ribbonCanvas={ribbonCanvas} onPhase={setPhase} onZone={setZone} labelRef={labelRef} tieLabelRef={tieLabelRef} />
       </Canvas>
 
@@ -672,6 +676,10 @@ export default function RitualPage() {
             <Row label="Go to">{button('Spring', false, () => (window as unknown as { __ritual: { teleport: (s: string) => void } }).__ritual.teleport('spring'))}
               {button('Fir', false, () => (window as unknown as { __ritual: { teleport: (s: string) => void } }).__ritual.teleport('fir'))}
               {button('Start', false, () => (window as unknown as { __ritual: { teleport: (s: string) => void } }).__ritual.teleport('spawn'))}</Row>
+            <Row label="Bloom">{button('Replay bloom (close-up)', false, () => {
+              if (!wish) setWish(makeWish('A demo wish · एक छोटी सी मन्नत'));
+              (window as unknown as { __ritualWorld?: { replay: () => void } }).__ritualWorld?.replay();
+            })}</Row>
             <Row label="Stats">{button(showStats ? 'Hide' : 'Show', showStats, () => setShowStats((s) => !s))}</Row>
             <div style={{ fontSize: 11, opacity: 0.65, marginTop: 4 }}>Shift: run · drag: look · wheel: zoom · click ground: walk there</div>
           </div>

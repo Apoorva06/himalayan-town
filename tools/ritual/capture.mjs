@@ -94,9 +94,14 @@ check('fir zone + tie marker', ['fir', 'tie'].includes(await r('zone')))
 await r('setCam', -0.9, 0.3, 9); await wait(800); await shot('carry-2-tie-here')
 await r('teleport', 'tie'); await wait(800)
 check('tie zone', (await r('zone')) === 'tie')
-await page.keyboard.press('e'); await wait(1300); await shot('tie-1-drift-start')
-await wait(1500); await shot('tie-2-drifting')
-await wait(3500); await shot('tie-3-bloomed')
+await page.keyboard.press('e')
+// the bloom, filmed by the close-up camera (ages are seconds after the ribbon is tied; drift 3.2 s, opening 4.5 s)
+// screenshots stall the headless renderer for seconds, so each frame holds the bloom at an exact age
+const atAge = async (x) => { await page.evaluate((v) => window.__ritualWorld.freeze(v), x); await wait(1800) }
+for (const [age, name] of [[1.6, 'bloom-0-bud-drifting-up'], [3.3, 'bloom-1-bud'], [4.6, 'bloom-2-opening'], [5.6, 'bloom-3-half-open'], [7.9, 'bloom-4-full'], [11.8, 'bloom-5-whole-fir']]) {
+  await atAge(age); await shot(name)
+}
+await page.evaluate(() => window.__ritualWorld.freeze(null))
 check('wish tied', (await r('phase')) === 'tied')
 await closeUp()
 await shot('privacy-1-private-self')
@@ -116,7 +121,13 @@ await page.getByRole('button', { name: 'Another visitor', exact: true }).click()
 await shot('privacy-4-shared-pending-as-other')
 await page.getByRole('button', { name: 'Approve as moderator' }).click(); await wait(800)
 await shot('privacy-5-shared-approved-as-other')
-await r('teleport', 'board'); await wait(2000); await shot('privacy-6-town-board')
+await r('setPanelOpen', false); await r('teleport', 'board'); await wait(2500); await shot('privacy-6-town-board')
+await r('setLight', 'night'); await wait(3200); await shot('board-night-slip-changing')
+await r('setLight', 'dusk'); await r('teleport', 'board'); await wait(1500); await shot('board-dusk')
+// replay the bloom from the dev panel
+await r('setPanelOpen', true); await wait(300)
+await page.getByRole('button', { name: 'Replay bloom (close-up)' }).click()
+await atAge(5.0); await shot('bloom-replay-opening'); await page.evaluate(() => window.__ritualWorld.freeze(null))
 
 // tiers, lights, ceremony
 for (const [tier, light] of [['low', 'lantern'], ['high', 'night'], ['low', 'night'], ['high', 'dusk']]) {

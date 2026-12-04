@@ -4,7 +4,7 @@
  * shader) and the glow is an additive camera-facing sprite. The bloom and ceremony maths mirror logic.ts.
  */
 import * as THREE from 'three';
-import { BLOOM_SECONDS, DRIFT_SECONDS, type WishSlot } from './logic';
+import { BLOOM_SECONDS, BUD_SWELL, DRIFT_SECONDS, PETAL_STAGGER, type Vec3, type WishSlot } from './logic';
 
 export const MAX_WISHES = 600;
 
@@ -30,16 +30,15 @@ const GLSL_COMMON = /* glsl */ `
     float sway = sin(x * 3.14159);
     return aFrom * (1.0 - k) + vec3(sin(x * 7.0 + aSeed * 6.0) * 0.25, 0.4, cos(x * 6.0 + aSeed * 5.0) * 0.25) * sway;
   }
-  // Mirrors bloom() in logic.ts
+  // Opening progress 0..1, after the bud has drifted up (uDrift) — mirrors bloom() in logic.ts
+  float bloomQ(float t) { return clamp((t - uDrift) / uBloom, 0.0, 1.0); }
+  // Mirrors bloom() in logic.ts: x = scale, y = open, z = glow, w = sparkle
   vec4 bloomState(float t) {
     if (t <= 0.0) return vec4(0.0);
-    float p = t / uBloom;
-    float scale = smoothstep(0.0, 0.25, p);
-    float q = clamp((p - 0.25) / 0.75, 0.0, 1.0);
-    float open = 1.0 - pow(1.0 - q, 3.0);
-    float glow = 0.35 * scale + 0.65 * smoothstep(0.0, 1.0, q);
-    float sparkle = exp(-pow((p - 0.9) / 0.12, 2.0));
-    return vec4(scale, open, glow, sparkle);
+    float q = bloomQ(t);
+    float swell = smoothstep(0.0, 1.0, t / ${BUD_SWELL.toFixed(2)});
+    float sq = smoothstep(0.0, 1.0, q);
+    return vec4(swell * (1.0 + 0.25 * sq), 1.0 - pow(1.0 - q, 3.0), 0.5 * swell + 0.5 * sq, exp(-pow((q - 0.85) / 0.12, 2.0)));
   }
   // Mirrors ceremonyGlow() in logic.ts (rise = 4 s)
   float ceremony(float y) {
@@ -68,23 +67,24 @@ function flowerGeometry(): THREE.BufferGeometry {
   petal.quadraticCurveTo(-0.17, 1.02, -0.3, 0.92);
   petal.bezierCurveTo(-0.46, 0.62, -0.28, 0.18, 0, 0);
   const one = new THREE.ShapeGeometry(petal, 5);
-  const pos: number[] = [], angle: number[] = [], idx: number[] = [];
+  const pos: number[] = [], angle: number[] = [], petalIdx: number[] = [], idx: number[] = [];
   const base = one.getAttribute('position');
   const ind = one.getIndex()!;
   for (let k = 0; k < 5; k++) {
     const offset = pos.length / 3;
-    for (let i = 0; i < base.count; i++) { pos.push(base.getX(i), base.getY(i), 0); angle.push((k / 5) * Math.PI * 2 + 0.1 * Math.sin(k * 7)); }
+    for (let i = 0; i < base.count; i++) { pos.push(base.getX(i), base.getY(i), 0); angle.push((k / 5) * Math.PI * 2 + 0.1 * Math.sin(k * 7)); petalIdx.push(k); }
     for (let i = 0; i < ind.count; i++) idx.push(ind.getX(i) + offset);
   }
   // Centre: a small amber disc (petal angle -1 = not hinged)
   const c = pos.length / 3;
-  pos.push(0, 0, 0.02); angle.push(-1);
-  for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; pos.push(Math.cos(a) * 0.16, Math.sin(a) * 0.16, 0.02); angle.push(-1); }
+  pos.push(0, 0, 0.02); angle.push(-1); petalIdx.push(-1);
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; pos.push(Math.cos(a) * 0.16, Math.sin(a) * 0.16, 0.02); angle.push(-1); petalIdx.push(-1); }
   for (let i = 0; i < 10; i++) idx.push(c, c + 1 + i, c + 1 + ((i + 1) % 10));
   one.dispose();
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('aAngle', new THREE.Float32BufferAttribute(angle, 1));
+  g.setAttribute('aPetal', new THREE.Float32BufferAttribute(petalIdx, 1));
   g.setIndex(idx);
   return g;
 }
@@ -92,9 +92,13 @@ function flowerGeometry(): THREE.BufferGeometry {
 const FLOWER_VERT = /* glsl */ `
   ${GLSL_COMMON}
   attribute float aAngle;
+  attribute float aPetal;
   varying float vAlong, vAcross, vGlow, vCentre, vOpen;
   void main() {
     vec4 b = bloomState(uTime - aBirth);
+    // petals unfurl one by one (mirrors petalOpen() in logic.ts)
+    float q = bloomQ(uTime - aBirth);
+    float po = aPetal < 0.0 ? b.y : 1.0 - pow(1.0 - clamp((q - aPetal * ${PETAL_STAGGER.toFixed(2)}) / ${(1 - 4 * PETAL_STAGGER).toFixed(2)}, 0.0, 1.0), 3.0);
     float wy = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).y;
     float cer = ceremony(wy);
     vec3 p;
@@ -103,16 +107,16 @@ const FLOWER_VERT = /* glsl */ `
       vCentre = 1.0;
     } else {
       // closed: petals stand up along the flower axis (+Z), overlapping into a bud; open: they fall outward
-      float tilt = mix(1.45, 0.28, b.y) + 0.06 * sin(aSeed * 31.0 + aAngle * 3.0);
+      float tilt = mix(1.45, 0.28, po) + 0.06 * sin(aSeed * 31.0 + aAngle * 3.0);
       vec3 radial = vec3(cos(aAngle), sin(aAngle), 0.0);
       vec3 side = vec3(-sin(aAngle), cos(aAngle), 0.0);
-      float w = position.x * mix(0.62, 1.0, b.y);
+      float w = position.x * mix(0.62, 1.0, po);
       float l = position.y;
       p = l * (cos(tilt) * radial + sin(tilt) * vec3(0.0, 0.0, 1.0)) + w * side;
-      p.z += w * w * 0.5 * b.y; // a soft cup across each petal
+      p.z += w * w * 0.5 * po; // a soft cup across each petal
       vCentre = 0.0;
     }
-    vAlong = position.y; vAcross = position.x; vOpen = b.y;
+    vAlong = position.y; vAcross = position.x; vOpen = po;
     vGlow = b.z * uGlow + cer * 0.9;
     float s = b.x * (1.0 + 0.12 * cer);
     vec4 world = modelMatrix * instanceMatrix * vec4(p * s, 1.0);
@@ -147,11 +151,11 @@ const HALO_VERT = /* glsl */ `
     vec4 b = bloomState(age);
     vec4 centre = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     float cer = ceremony(centre.y);
-    float twinkle = 0.18 * pow(0.5 + 0.5 * sin(uTime * 2.3 + aSeed * 40.0), 12.0) * step(uBloom, age);
+    float twinkle = 0.18 * pow(0.5 + 0.5 * sin(uTime * 2.3 + aSeed * 40.0), 12.0) * step(uDrift + uBloom, age);
     vGlow = b.z * uGlow + cer;
     vSparkle = b.w + twinkle + cer * 0.25;
     vUv = position.xy;
-    float size = 0.55 * b.x + 0.25 * cer + 0.35 * b.w;
+    float size = 0.35 * b.x + 0.45 * smoothstep(0.0, 1.0, bloomQ(age)) + 0.25 * cer + 0.3 * b.w; // the light swells as it opens
     vec4 mv = viewMatrix * (modelMatrix * centre + vec4(driftOffset(age), 0.0));
     mv.xy += position.xy * size;
     gl_Position = projectionMatrix * mv;
@@ -170,6 +174,46 @@ const HALO_FRAG = /* glsl */ `
     gl_FragColor = vec4(col, 1.0);
   }
 `;
+
+// ---------------------------------------------------------------- rising sparkles (one Points draw for all wishes)
+
+const SPARKS = 6;
+const SPARK_VERT = /* glsl */ `
+  ${GLSL_COMMON}
+  attribute float aK;
+  varying float vA;
+  void main() {
+    float age = uTime - aBirth;
+    float q = bloomQ(age);
+    float life = (q - 0.5 - aK * 0.06) / 0.5;
+    if (life <= 0.0 || life >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vA = 0.0; return; }
+    vec3 rise = vec3(sin(aK * 2.1 + aSeed * 9.0) * 0.14 * life, 0.08 + life * 0.7, cos(aK * 1.7 + aSeed * 7.0) * 0.14 * life);
+    vec4 mv = viewMatrix * (modelMatrix * vec4(position + driftOffset(age) + rise, 1.0));
+    vA = sin(life * 3.14159);
+    gl_PointSize = min(22.0, 26.0 * vA / max(0.3, -mv.z));
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+const SPARK_FRAG = /* glsl */ `
+  varying float vA;
+  void main() {
+    vec2 c = gl_PointCoord * 2.0 - 1.0;
+    float d = exp(-dot(c, c) * 4.0);
+    gl_FragColor = vec4(vec3(1.0, 0.86, 0.65) * d * vA, 1.0);
+  }
+`;
+
+/** The flower's final world position for slot `i` (beside its slot, out from the needles) — shared by the layer and the camera. */
+export function flowerPosition(slot: WishSlot, i: number): Vec3 {
+  const yaw = Math.atan2(slot.normal[0], slot.normal[2]), side = i % 2 ? 0.09 : -0.09;
+  return [
+    slot.position[0] + slot.normal[0] * 0.05 + Math.cos(yaw) * side,
+    slot.position[1] + slot.normal[1] * 0.05 + 0.03,
+    slot.position[2] + slot.normal[2] * 0.05 - Math.sin(yaw) * side,
+  ];
+}
+/** The per-wish seed used by the drift sway (mirrors the aSeed attribute). */
+export const wishSeed = (i: number) => (i * 0.618034) % 1;
 
 // ---------------------------------------------------------------- ribbon geometry
 
@@ -260,10 +304,22 @@ export function createWishLayer(): WishLayer {
   halos.renderOrder = 2;
 
   const ribbons = new THREE.InstancedMesh(ribbonGeometry(), ribbonMaterial(), MAX_WISHES);
+
+  const sparkGeo = new THREE.BufferGeometry();
+  const sp = new Float32Array(MAX_WISHES * SPARKS * 3), sb = new Float32Array(MAX_WISHES * SPARKS), sf = new Float32Array(MAX_WISHES * SPARKS * 3);
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  sparkGeo.setAttribute('aBirth', new THREE.BufferAttribute(sb, 1));
+  sparkGeo.setAttribute('aFrom', new THREE.BufferAttribute(sf, 3));
+  sparkGeo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(MAX_WISHES * SPARKS).map((_, j) => wishSeed(Math.floor(j / SPARKS))), 1));
+  sparkGeo.setAttribute('aK', new THREE.BufferAttribute(new Float32Array(MAX_WISHES * SPARKS).map((_, j) => j % SPARKS), 1));
+  const sparks = new THREE.Points(sparkGeo, new THREE.ShaderMaterial({
+    uniforms: wishUniforms, vertexShader: SPARK_VERT, fragmentShader: SPARK_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  sparks.frustumCulled = false; sparks.renderOrder = 3;
   for (const m of [flowers, halos, ribbons]) { m.count = 0; m.frustumCulled = false; }
 
   const group = new THREE.Group();
-  group.add(ribbons, flowers, halos);
+  group.add(ribbons, flowers, halos, sparks);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qy = new THREE.Quaternion(), v = new THREE.Vector3(), n = new THREE.Vector3();
   const s0 = new THREE.Vector3(0, 0, 0), s1 = new THREE.Vector3(1, 1, 1), s2 = new THREE.Vector3(0.13, 0.13, 0.13);
   const colour = new THREE.Color();
@@ -279,15 +335,17 @@ export function createWishLayer(): WishLayer {
         m4.compose(v.set(...rs.position), qy, i === ownIndex ? s0 : s1); // the visitor's own ribbon is drawn with its text
         const s = flowerSlots[i];
         n.set(...s.normal);
-        const yaw = Math.atan2(s.normal[0], s.normal[2]);
         ribbons.setMatrixAt(i, m4);
         ribbons.setColorAt(i, colour.set(RIBBON_COLOURS[i % RIBBON_COLOURS.length]));
         // flower sits beside the knot, slightly out and to the side, facing outward
         q.setFromUnitVectors(z, n);
-        const side = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)).multiplyScalar(i % 2 ? 0.09 : -0.09);
-        v.set(...s.position).addScaledVector(n, 0.05).add(side);
-        v.y += 0.03;
+        v.set(...flowerPosition(s, i));
         m4.compose(v, q, s2);
+        for (let k = 0; k < SPARKS; k++) {
+          const j = i * SPARKS + k;
+          sp.set([v.x, v.y, v.z], j * 3); sb[j] = birth[i];
+          sf.set([rs.position[0] - v.x, rs.position[1] + 0.05 - v.y, rs.position[2] - v.z], j * 3);
+        }
         flowers.setMatrixAt(i, m4);
         fromAttr.setXYZ(i, rs.position[0] - v.x, rs.position[1] + 0.05 - v.y, rs.position[2] - v.z);
         halos.setMatrixAt(i, m4);
@@ -297,9 +355,12 @@ export function createWishLayer(): WishLayer {
       if (ribbons.instanceColor) ribbons.instanceColor.needsUpdate = true;
       birthAttr.needsUpdate = true;
       fromAttr.needsUpdate = true;
+      for (const a of ['position', 'aBirth', 'aFrom']) sparkGeo.getAttribute(a).needsUpdate = true;
+      sparkGeo.setDrawRange(0, count * SPARKS);
     },
     dispose() {
       for (const m of [flowers, halos, ribbons]) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }
+      sparkGeo.dispose(); (sparks.material as THREE.Material).dispose();
     },
   };
 }

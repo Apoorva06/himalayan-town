@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BLOOM_SECONDS, bloom, boardWishes, canRead, ceremonyGlow, chooseTier, cleanWish, defaultFir, dist, distanceToPath, drift, DRIFT_SECONDS,
+  BLOOM_SECONDS, bloom, boardWishes, BUD_SWELL, driftPosition, petalOpen, canRead, ceremonyGlow, chooseTier, cleanWish, defaultFir, dist, distanceToPath, drift, DRIFT_SECONDS,
   makeWish, minPairDistance, moderate, nearestFreeRibbon, placeRibbons, placeWishes, privacyTag, REACH, resolveCollisions, ribbonFace,
   SAMPLE_WISHES, tierRadiusAt, visitorSpots, WISH_MAX, WORLD,
 } from '../../src/ritual/logic';
@@ -38,33 +38,53 @@ describe('wish placement on the tree', () => {
   });
 });
 
-describe('light-flower bloom curve', () => {
-  it('lasts 2–3 s, starts closed and ends fully open and glowing', () => {
-    expect(BLOOM_SECONDS).toBeGreaterThanOrEqual(2);
-    expect(BLOOM_SECONDS).toBeLessThanOrEqual(3);
+describe('light-flower bloom (slower, visible)', () => {
+  const T = DRIFT_SECONDS + BLOOM_SECONDS;
+  it('opens over 4–5 s after the bud has drifted up, ending fully open, glowing and a little larger', () => {
+    expect(BLOOM_SECONDS).toBeGreaterThanOrEqual(4);
+    expect(BLOOM_SECONDS).toBeLessThanOrEqual(5);
     expect(bloom(0)).toEqual({ scale: 0, open: 0, glow: 0, sparkle: 0 });
-    const end = bloom(BLOOM_SECONDS);
-    expect(end.scale).toBe(1);
+    const end = bloom(T);
     expect(end.open).toBe(1);
     expect(end.glow).toBe(1);
+    expect(end.scale).toBeCloseTo(1.25, 9);
   });
-
-  it('is a bud first (petals closed while it swells), then opens monotonically', () => {
-    expect(bloom(BLOOM_SECONDS * 0.2).open).toBe(0);
-    expect(bloom(BLOOM_SECONDS * 0.2).scale).toBeGreaterThan(0.5);
-    let prev = { open: 0, glow: 0 };
-    for (let t = 0; t <= BLOOM_SECONDS * 1.2; t += 0.05) {
+  it('is a glowing closed bud while it drifts up', () => {
+    for (const t of [BUD_SWELL, DRIFT_SECONDS * 0.5, DRIFT_SECONDS]) {
+      const b = bloom(t);
+      expect(b.open).toBe(0);
+      expect(b.scale).toBeCloseTo(1, 9);
+      expect(b.glow).toBeCloseTo(0.5, 9);
+    }
+  });
+  it('opens, glows and grows monotonically', () => {
+    let prev = bloom(0);
+    for (let t = 0; t <= T * 1.2; t += 0.05) {
       const b = bloom(t);
       expect(b.open).toBeGreaterThanOrEqual(prev.open);
       expect(b.glow).toBeGreaterThanOrEqual(prev.glow - 1e-12);
+      expect(b.scale).toBeGreaterThanOrEqual(prev.scale - 1e-12);
       prev = b;
     }
   });
-
-  it('sparkles near the end of opening, faintly afterwards', () => {
-    expect(bloom(BLOOM_SECONDS * 0.9).sparkle).toBeCloseTo(1, 6);
-    expect(bloom(BLOOM_SECONDS * 0.3).sparkle).toBeLessThan(0.01);
-    expect(bloom(BLOOM_SECONDS * 1.5).sparkle).toBeLessThan(0.01);
+  it('unfurls the petals one by one', () => {
+    const q = 0.3;
+    const opens = [0, 1, 2, 3, 4].map((k) => petalOpen(q, k));
+    for (let k = 1; k < 5; k++) expect(opens[k]).toBeLessThanOrEqual(opens[k - 1]);
+    expect(opens[1]).toBeLessThan(opens[0]);
+    expect(petalOpen(0.1, 4)).toBe(0); // the last petal is still closed when the first is opening
+    for (let k = 0; k < 5; k++) expect(petalOpen(1, k)).toBe(1);
+  });
+  it('sends up sparkles near the end of opening, not before', () => {
+    expect(bloom(DRIFT_SECONDS + BLOOM_SECONDS * 0.85).sparkle).toBeCloseTo(1, 6);
+    expect(bloom(DRIFT_SECONDS).sparkle).toBeLessThan(0.01);
+    expect(bloom(DRIFT_SECONDS * 0.5).sparkle).toBeLessThan(0.01);
+  });
+  it('drifts from the ribbon to its place, mirroring the shader', () => {
+    const from: [number, number, number] = [5, 1.3, 0], to: [number, number, number] = [2, 8, 1];
+    driftPosition(from, to, 0, 0.3).forEach((v, i) => expect(v).toBeCloseTo(from[i], 9));
+    expect(driftPosition(from, to, DRIFT_SECONDS, 0.3).map((v) => +v.toFixed(9))).toEqual(to);
+    expect(driftPosition(from, to, DRIFT_SECONDS / 2, 0.3)[1]).toBeGreaterThan((from[1] + to[1]) / 2); // a soft lift
   });
 });
 

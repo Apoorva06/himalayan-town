@@ -197,7 +197,12 @@ export function minPairDistance(slots: WishSlot[]): number {
 // ---------------------------------------------------------------- bloom
 
 /** Bud-to-bloom duration in seconds (approved range 2–3 s). */
-export const BLOOM_SECONDS = 2.6;
+/** Petal opening time in seconds (user review: slower, 4–5 s), after the bud has drifted up to its place. */
+export const BLOOM_SECONDS = 4.5;
+/** Seconds for the bud to swell in at the ribbon. */
+export const BUD_SWELL = 0.6;
+/** Delay between neighbouring petals, as a fraction of the opening: they unfurl one by one. */
+export const PETAL_STAGGER = 0.12;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
@@ -205,20 +210,40 @@ const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t)
 export interface BloomState { scale: number; open: number; glow: number; sparkle: number }
 
 /**
- * The light flower at `t` seconds after the ribbon is tied.
- * 0–25%: a warm closed bud swells in. 25–100%: petals open softly (ease out) while the glow rises.
- * A faint sparkle peaks as the flower finishes opening, then fades to a gentle twinkle.
- * Mirrored exactly in the flower shader (FLOWER_GLSL) so tests cover what is drawn.
+ * The light flower `t` seconds after the ribbon is tied. A warm closed bud swells in (BUD_SWELL) and glows
+ * while it drifts up (`bud` seconds); then the petals unfurl over `open` seconds while a soft light swells
+ * and the flower grows a little (up to 1.25×) as it settles; sparkles rise near the end of opening.
+ * Mirrored exactly in the flower shader (bloomState) so tests cover what is drawn.
  */
-export function bloom(t: number, duration = BLOOM_SECONDS): BloomState {
+export function bloom(t: number, open = BLOOM_SECONDS, bud = DRIFT_SECONDS): BloomState {
   if (t <= 0) return { scale: 0, open: 0, glow: 0, sparkle: 0 };
-  const p = t / duration;
-  const scale = smooth(p / 0.25);
-  const q = clamp01((p - 0.25) / 0.75);
-  const open = 1 - Math.pow(1 - q, 3);
-  const glow = 0.35 * scale + 0.65 * smooth(q);
-  const sparkle = Math.exp(-Math.pow((p - 0.9) / 0.12, 2));
-  return { scale, open, glow, sparkle };
+  const q = clamp01((t - bud) / open);
+  const swell = smooth(t / BUD_SWELL);
+  return {
+    scale: swell * (1 + 0.25 * smooth(q)),
+    open: 1 - Math.pow(1 - q, 3),
+    glow: 0.5 * swell + 0.5 * smooth(q),
+    sparkle: Math.exp(-Math.pow((q - 0.85) / 0.12, 2)),
+  };
+}
+
+/** How open petal `k` (0–4) is when the whole flower's opening progress is `q` (0–1): one by one, each easing out. */
+export function petalOpen(q: number, k: number, stagger = PETAL_STAGGER): number {
+  const x = clamp01((q - k * stagger) / (1 - 4 * stagger));
+  return 1 - Math.pow(1 - x, 3);
+}
+
+/**
+ * Where a drifting flower is `age` seconds after tying: it rises from its ribbon (`from`) to its place on the
+ * crown (`to`) with a soft sway. Mirrors driftOffset() in the flower shader (seed = the wish's aSeed).
+ */
+export function driftPosition(from: Vec3, to: Vec3, age: number, seed: number): Vec3 {
+  const x = clamp01(age / DRIFT_SECONDS), k = x * x * (3 - 2 * x), sway = Math.sin(x * Math.PI);
+  return [
+    to[0] + (from[0] - to[0]) * (1 - k) + Math.sin(x * 7 + seed * 6) * 0.25 * sway,
+    to[1] + (from[1] - to[1]) * (1 - k) + 0.4 * sway,
+    to[2] + (from[2] - to[2]) * (1 - k) + Math.cos(x * 6 + seed * 5) * 0.25 * sway,
+  ];
 }
 
 // ---------------------------------------------------------------- closing ceremony
