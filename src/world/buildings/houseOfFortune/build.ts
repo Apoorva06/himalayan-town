@@ -45,6 +45,40 @@ const LANTERNS: { x: number; y: number; z: number; hang: boolean; scale: number 
   { x: 0.55, y: 2.25, z: -0.4, hang: true, scale: 0.9 },          // astrology room, by the door
 ];
 
+/**
+ * The far version (beyond about 28 m): the shell as plain blocks (stone body with three timber bands, veranda floor,
+ * pillars, front beam), the roof with its snow, gables, ridge and the signboard frame. The signs and the lantern glow
+ * sprites of the close version are drawn on top. A few hundred triangles; 1 draw call per material.
+ */
+export function buildFar(): Map<Group, Map<string, THREE.BufferGeometry>> {
+  const kit = new Kit([], () => 1);
+  const pitch = Math.atan(TAN), halfLen = (HZ + OVER) / Math.cos(pitch);
+  // the body's front face sits just behind the window panes, so the lattice windows still glow from far away
+  kit.add('shell', 'stone', block(-HX, HX, 0, WALL, -HZ, BODY_FRONT - T - 0.01), '#ffffff', false);
+  for (const y of [0.85, 1.7, 2.55]) kit.add('shell', 'timber', block(-HX - 0.02, HX + 0.02, y, y + 0.17, -HZ - 0.02, BODY_FRONT - T + 0.01), '#ffffff', false);
+  kit.add('shell', 'boards', block(-HX, HX, WALL, roofY(BODY_FRONT), BODY_FRONT - 0.1, BODY_FRONT - 0.05), '#ffffff', false);
+  kit.add('shell', 'floorVeranda', block(-HX, HX, 0, F, BODY_FRONT, HZ), '#ffffff', false);
+  for (const p of HOF.pillars) kit.add('shell', 'carved', block(p.x - 0.11, p.x + 0.11, 0, 2.6, p.z - 0.11, p.z + 0.11), '#ffffff', false);
+  kit.add('shell', 'timber', block(-HX - 0.1, HX + 0.1, 2.6, WALL, HOF.pillars[0].z - 0.11, HOF.pillars[0].z + 0.11), '#ffffff', false);
+  for (const front of [1, -1] as const) for (const [y0, y1, mat, reach] of [[0, 0.1, 'slate', 1], [0.1, 0.17, 'snow', 0.7]] as const) {
+    const g = block(-HX - GOVER, HX + GOVER, y0, y1, 0, halfLen * reach);
+    g.rotateX(front * pitch); if (front < 0) g.rotateY(Math.PI);
+    kit.add('roof', mat, g.translate(0, roofY(0), 0), '#ffffff', false);
+  }
+  for (const sx of [-1, 1]) {
+    const shape = new THREE.Shape([new THREE.Vector2(-HZ, 0), new THREE.Vector2(HZ, 0), new THREE.Vector2(0, roofY(0) - WALL)]);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: false });
+    kit.add('roof', 'boards', g.rotateY(Math.PI / 2).translate(sx * (HX - 0.02) - 0.03, WALL, 0), '#ffffff', false);
+  }
+  kit.add('roof', 'timber', block(-HX - GOVER, HX + GOVER, roofY(0) + 0.02, roofY(0) + 0.24, -0.11, 0.11), '#ffffff', false);
+  const frame = block(-1.92, 1.92, -0.56, 0.56, -0.05, 0); frame.rotateX(-0.1).translate(0, 3.42, HZ + 0.22);
+  kit.add('shell', 'carved', frame, '#ffffff', false);
+  return kit.merged();
+}
+
+/** Far-version signs: only the ones that read from a distance (main board, blade sign). */
+export const FAR_SIGNS = new Set(['main', 'blade']);
+
 export function buildHouse(): Built {
   const pools: Pool[] = LANTERNS.map((l) => ({ x: l.x, y: l.y + (l.hang ? -0.1 : 0.15), z: l.z, strength: l.hang ? 0.55 : 0.6, radius: l.hang ? 1.3 : 0.9 }));
   // ambient: darker towards the floor and the room corners; the veranda is lighter (open to the sky)
@@ -223,6 +257,25 @@ export function buildHouse(): Built {
   /* ---------------- roof ---------------- */
   const halfLen = (HZ + OVER) / Math.cos(Math.atan(TAN));
   const pitch = Math.atan(TAN);
+  /** Snow on the upper slope: a soft, gently undulating blanket (smooth normals) that thins out towards the eave and gable edges. */
+  const snowBlanket = (front: 1 | -1) => {
+    const w = 2 * (HX + GOVER) - 0.2, len = halfLen * 0.7;
+    const g = new THREE.PlaneGeometry(w, len, 32, 12);
+    g.rotateX(-Math.PI / 2).translate(0, 0, len / 2);
+    const pos = g.getAttribute('position') as THREE.BufferAttribute, uv = g.getAttribute('uv') as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const edge = Math.min(1, (w / 2 - Math.abs(x)) / 0.3, (len - z) / 0.35);
+      const soft = edge * edge * (3 - 2 * edge);
+      const lump = 0.82 + 0.1 * Math.sin(x * 2.3 + z * 1.7 + front) + 0.08 * Math.sin(x * 5.1 - z * 3.3);
+      pos.setY(i, 0.1 + 0.003 + soft * 0.065 * lump);
+      uv.setXY(i, x, z);
+    }
+    g.computeVertexNormals();
+    g.rotateX(front * pitch);
+    if (front < 0) g.rotateY(Math.PI);
+    return g.translate(0, roofY(0), 0);
+  };
   const slab = (front: 1 | -1, y0: number, y1: number, mat: string, inset = 0, group: Group = 'roof', reach = 1) => {
     // a layer y0..y1 above the roof line, from the ridge towards the eave (reach = share of the slope), x over the gables
     const g = block(-HX - GOVER + inset, HX + GOVER - inset, y0, y1, 0, halfLen * reach - inset * 1.5, 0.8);
@@ -235,7 +288,7 @@ export function buildHouse(): Built {
     slab(s, 0, 0.04, 'boards');
     slab(s, 0.04, 0.1, 'slate');
     // snow lies on the upper slope; the lower slates near the eaves are swept clear by the sun and the drip
-    slab(s, 0.1, 0.16, 'snow', 0.12, 'roof', 0.68);
+    kit.add('roof', 'snow', snowBlanket(s), '#ffffff', false);
   }
   kit.add('roof', 'timber', block(-HX - GOVER - 0.05, HX + GOVER + 0.05, roofY(0) + 0.02, roofY(0) + 0.24, -0.11, 0.11));   // ridge beam
   kit.add('roof', 'snow', block(-HX - GOVER, HX + GOVER, roofY(0) + 0.24, roofY(0) + 0.3, -0.13, 0.13));
@@ -497,12 +550,20 @@ export function buildHouse(): Built {
     for (let i = 0; i < 4; i++) book(-0.7, F + i * 0.045, -3.1, 0.24 - i * 0.02, 0.045, 0.17 - i * 0.01, BOOK_COLOURS[i * 2], 0);
     // a Kullu shawl thrown over the visitor's chair back (over the crest and falling behind it)
     {
-      const top = block(-0.17, 0.15, 0, 0.018, -0.06, 0.06); top.translate(vs.x, F + 1.07, vs.z + 0.27);
+      // a bent drape: it lies over the crest, then falls behind in two segments (out, then nearly straight down), with a
+      // short fall in front; each segment hangs from the end of the one before
+      const seg = (x0: number, x1: number, py: number, pz: number, len: number, tilt: number, twist = 0) => {
+        const g = block(x0, x1, -len, 0, -0.005, 0.005); g.rotateX(tilt).rotateZ(twist).translate(vs.x, py, pz);
+        kit.add('interior', 'kulluShawl', g);
+        return { y: py - len * Math.cos(tilt), z: pz - len * Math.sin(tilt) };
+      };
+      const cy = F + 1.075;
+      const top = block(-0.16, 0.14, -0.008, 0.008, -0.075, 0.075); top.rotateZ(0.04).translate(vs.x, cy, vs.z + 0.265);
       kit.add('interior', 'kulluShawl', top);
-      const fall = block(-0.15, 0.13, -0.34, 0, -0.006, 0.006); fall.rotateX(-0.22).rotateZ(0.12).translate(vs.x + 0.05, F + 1.07, vs.z + 0.31);
-      kit.add('interior', 'kulluShawl', fall);
-      const front = block(-0.15, 0.12, -0.16, 0, -0.006, 0.006); front.rotateX(0.2).translate(vs.x - 0.02, F + 1.07, vs.z + 0.2);
-      kit.add('interior', 'kulluShawl', front);
+      const e1 = seg(-0.155, 0.135, cy, vs.z + 0.34, 0.15, -0.55, 0.03);
+      seg(-0.15, 0.14, e1.y, e1.z, 0.3, -0.1, 0.06);
+      const f1 = seg(-0.15, 0.12, cy, vs.z + 0.19, 0.08, 0.6, -0.02);
+      seg(-0.14, 0.11, f1.y, f1.z, 0.1, 0.12, -0.03);
     }
     // a cup of tea on its saucer by the visitor, an incense holder with a glowing tip on the cabinet
     kit.add('interior', 'ceramic', lathe([[0, 0], [0.06, 0], [0.065, 0.008], [0, 0.008]], a.x + 0.2, th + 0.008, a.z + 0.26, 16), '#e8dcc8');
@@ -693,9 +754,11 @@ export function buildHouse(): Built {
     kit.add('veranda', 'timber', cylinder(x, 0.34, 0.45, z, 0.025, 0.02, 6));
   }
   // snow caught along the lower slates and the eave edges, in uneven clumps
-  for (const f of [1, -1]) for (let x = -HX - GOVER + 0.15; x < HX + GOVER - 0.1; x += 0.31) {
-    const jitter = rnd(), zz = f * (HZ + OVER - 0.12 - jitter * 0.08), y = roofY(HZ + OVER - 0.12) + 0.11 + jitter * 0.01;
-    kit.add('roof', 'snow', sphere(x + jitter * 0.1, y, zz, 0.11 + jitter * 0.07, 1.6, 0.35, 0.7, 8, 5), '#ffffff', false);
+  for (const f of [1, -1]) for (let x = -HX - GOVER + 0.1 + rnd() * 0.2; x < HX + GOVER - 0.1; x += 0.16 + rnd() * 0.42) {
+    if (rnd() < 0.18) continue;   // a bare gap where the drip has cleared it
+    const j = rnd(), k = rnd(), back = 0.06 + j * 0.22, zz = f * (HZ + OVER - back), y = roofY(HZ + OVER - back) + 0.1 + k * 0.012;
+    const r = 0.06 + k * 0.13;
+    kit.add('roof', 'snow', sphere(x, y, zz, r, 1.2 + j * 1.3, 0.28 + k * 0.2, 0.6 + j * 0.4, 8, 5).rotateY(0), '#ffffff', false);
   }
   // warm light spilling from the veranda onto the snow in front
   glowPools.push({ x: 0, y: 0.012, z: HZ + 1.1, size: 4.8, strength: 0.32 }, { x: -2.3, y: 0.012, z: HZ + 0.8, size: 2.6, strength: 0.28 }, { x: 2.3, y: 0.012, z: HZ + 0.8, size: 2.6, strength: 0.28 });

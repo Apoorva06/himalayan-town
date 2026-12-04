@@ -32,7 +32,7 @@ async function open(query) {
 if (args[0] === 'perf') {
   const rows = []
   for (const q of ['high', 'low']) {
-    for (const [where, shot] of [['outdoor', '1-street-approach'], ['indoor', '5-tarot-room'], ['indoor (astrology)', '6-astrology-room']]) {
+    for (const [where, shot] of [['outdoor', '1-street-approach'], ['indoor', '5-tarot-room'], ['indoor (astrology)', '6-astrology-room'], ['far version (35 m)', 'far-35m']]) {
       await open(`&q=${q}&shot=${shot}&time=evening`)
       await page.waitForTimeout(5000)
       const s = await page.evaluate(() => ({ ...window.__hof, gpu: (() => { const g = document.querySelector('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown' })() }))

@@ -31,6 +31,9 @@ export const SHOTS: Record<string, { pos: [number, number, number]; look: [numbe
   '6-astrology-room': { pos: [0.55, 1.65, 0.6], look: [2.1, 0.95, -2.1], fov: 66 },
   '7-golden-dusk': { pos: [-11, 2.4, 12], look: [0, 2.2, 0], fov: 46, time: 'dusk' },
   '8-lantern-evening': { pos: [4.5, 1.7, 9.5], look: [-0.5, 1.7, 1.5], fov: 52, time: 'evening' },
+  // the far version (round 3): beyond 28 m the shell, roof, signs and lantern glows replace the close version
+  'far-35m': { pos: [8, 2.2, 34], look: [0, 2.4, 0], fov: 28, time: 'evening' },
+  'close-27m': { pos: [6.2, 2.2, 26.3], look: [0, 2.4, 0], fov: 36, time: 'evening' },
   // close-ups at about 2 m (round 2)
   'c1-sign-10m': { pos: [0, 1.7, 13.75], look: [0, 3.0, 3.9], fov: 40, time: 'evening' },
   'c2-mithu-perch': { pos: [-0.6, 1.6, 5.0], look: [-1.9, 1.3, 3.15], fov: 45 },

@@ -113,6 +113,9 @@ plus a glow sprite and baked pool). New config items: `mithu_perch`, `planter_l/
   height); deep burgundy curtains tied back at the outer bays; earthen pots with small snow-dusted deodars; snow clumps
   along the eaves; warm light spilling onto the snow in front (decals); Mithu now on a tall carved floor perch at the
   veranda edge, so his silhouette reads from the street; the signboard is a third larger (3.6 × 0.96 m) and reads at 10 m.
+- **Round 3 fixes:** the shawl now drapes over the chair back in bent segments (over the crest, out, then down; a
+  short fall in front); eave snow clumps vary in size, spacing and depth with bare gaps; the upper roof snow is a soft
+  undulating blanket with smooth normals that thins out at the eave and gable edges.
 - **Tarot room:** carved walnut round table on four turned legs with a moulded apron and stretcher; a draped burgundy
   cloth with folds and a thread fringe, sozni centre; chairs with turned legs, arched carved crests, finials, sozni seat
   pads and bolsters; a 1.65 × 1.25 m rod-hung sozni hanging with a burgundy border and tassels; a wall shelf of books, a
@@ -147,6 +150,13 @@ testing on the same laptop, so FPS is noisy; draw calls and triangles are exact.
 | low (dpr 1, no AA, lights at 0, no animation) | outdoor | 88 / 38.7k | 98 / 73.6k | 56 |
 | low | indoor, tarot room | 50 / 32.8k | 58 / 66.8k | 44 |
 | low | indoor, astrology room | 51 / 33.9k | 62 / 67.1k | 43 |
+
+**Round 3 (far version + budget exception):** close high outdoor 98 calls / 74.0k triangles / 43 fps; tarot room
+58 / 67.2k / 39 fps; astrology room 62 / 67.5k / 46 fps; low 37–65 fps. **Far version at 35 m: 28 calls / 1.6k triangles
+(including the preview's ground and neighbour boxes) / 100 fps high.** The far version (shell blocks, roof and snow,
+gables, ridge, sign frame + main and blade signs, glowing windows, lantern glow sprites) replaces the close one beyond 28 m
+with 8% hysteresis; the interior is hidden then too. Provisional budget exception recorded in `docs/TECHNICAL_SPEC.md`
+§9.2: close ≤ 75k, far ≤ 15k.
 
 - Round 2 doubled the triangles (furniture chamfers at 44 triangles per piece, turned legs, the draped cloth, curtains,
   bells, lanterns, plants). A first chamfer with RoundedBoxGeometry gave 83k; a convex-hull chamfer brought it to 74k.

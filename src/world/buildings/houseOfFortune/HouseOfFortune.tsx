@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { HOF, ROT_Y, atlasUV, cutawayFor, roomAt, underRoof } from '../../config/houseOfFortune';
 import { initLibraryTextures } from '../../../materials';
-import { buildHouse, type Glow } from './build';
+import { buildFar, buildHouse, FAR_SIGNS, type Glow } from './build';
 import { createVenueMaterials, paneMaterials } from './materials';
 import { Mithu } from './Mithu';
 import { drawSignAtlas, fringeTexture, glowTexture, latticeTexture, loadSignFonts, regionUV } from './signs';
@@ -25,6 +25,8 @@ export interface HouseOfFortuneProps {
   animate?: boolean;
   /** Beyond this distance (camera outside) the interior is not drawn. */
   cullDistance?: number;
+  /** Beyond this distance the far version (shell, roof, signs, lantern glows) replaces the close one; 8% hysteresis. */
+  farDistance?: number;
 }
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
@@ -65,11 +67,12 @@ function Glows({ spots, texture, facing, colour }: { spots: Glow[]; texture: THR
  * The House of Fortune — Kismat Ka Pitara. One component, placeable at any position and rotation (V04 places it through an
  * adapter). Brings no sky, terrain or weather: only the building, its lantern light and Mithu.
  */
-export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', ownSnow = true, lights = true, animate = true, cullDistance = 30 }: HouseOfFortuneProps) {
+export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', ownSnow = true, lights = true, animate = true, cullDistance = 30, farDistance = 28 }: HouseOfFortuneProps) {
   const gl = useThree((s) => s.gl);
   const pos = position ?? [HOF.site.centre[0], HOF.site.pad, HOF.site.centre[1]];
   useMemo(() => initLibraryTextures(gl), [gl]);
   const built = useMemo(() => buildHouse(), []);
+  const far = useMemo(() => buildFar(), []);
   const mats = useMemo(() => createVenueMaterials(), []);
   const panes = useMemo(() => paneMaterials(), []);
   const lattice = useMemo(() => {
@@ -95,6 +98,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
     const parts = built.signs.map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)));
     return mergeQuadList(parts);
   }, [built]);
+  const farSignGeo = useMemo(() => mergeQuadList(built.signs.filter((s) => FAR_SIGNS.has(s.region)).map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)))), [built]);
 
   // tarot cards: one KTX2 atlas (78 public-domain Rider-Waite-Smith cards + our card back), one merged mesh
   const cardMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_tarot_cards', color: '#e6d7bd', roughness: 0.72, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }), []);
@@ -112,6 +116,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   const roomLight = useRef<THREE.PointLight>(null);
   const verandaLight = useRef<THREE.PointLight>(null);
   const local = useMemo(() => new THREE.Vector3(), []);
+  const isFar = useRef(false);
 
   useFrame(({ camera }) => {
     if (!root.current) return;
@@ -120,7 +125,15 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
     const cut = cutawayFor(local.x, local.y, local.z);
     if (groups.current.roof) groups.current.roof.visible = !(cutaway === 'on' || (cutaway === 'auto' && cut.roof));
     if (groups.current.ceiling) groups.current.ceiling.visible = !(cutaway === 'on' || (cutaway === 'auto' && cut.ceiling));
-    const near = inside || Math.hypot(local.x, local.z) < cullDistance || cutaway === 'on';
+    const dist = Math.hypot(local.x, local.z);
+    // close <-> far version, with hysteresis so it does not flicker at the boundary
+    const wasFar = isFar.current;
+    isFar.current = cutaway !== 'on' && !inside && (wasFar ? dist > farDistance * 0.92 : dist > farDistance);
+    if (wasFar !== isFar.current) {
+      if (groups.current.close) groups.current.close.visible = !isFar.current;
+      if (groups.current.far) groups.current.far.visible = isFar.current;
+    }
+    const near = (inside || dist < cullDistance || cutaway === 'on') && !isFar.current;
     if (groups.current.interior) groups.current.interior.visible = near;
     // the second real light follows the camera into a room (the other room keeps its lantern glow and baked pools)
     if (roomLight.current) {
@@ -149,15 +162,21 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
 
   return (
     <group ref={root} position={pos} rotation={[0, rotationY, 0]} name="house-of-fortune">
-      {partGroup('shell')}
-      {partGroup('roof')}
-      {partGroup('veranda')}
-      <mesh name="lattice" geometry={built.lattices.geometry} material={lattice} />
+      <group name="close" ref={(g) => { groups.current.close = g; }}>
+        {partGroup('shell')}
+        {partGroup('roof')}
+        {partGroup('veranda')}
+        <mesh name="lattice" geometry={built.lattices.geometry} material={lattice} />
+        <mesh name="signs" geometry={signGeo} material={signMat} />
+        <mesh name="cards" geometry={cardGeo} material={cardMat} />
+        <mesh name="fringes" geometry={built.fringes} material={fringeMat} />
+        <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} /></group>
+      </group>
+      <group name="far" visible={false} ref={(g) => { groups.current.far = g; }}>
+        {[...far].flatMap(([group, byMat]) => [...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => <mesh key={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />))}
+        <mesh name="far-signs" geometry={farSignGeo} material={signMat} />
+      </group>
       <mesh name="window-glow" geometry={built.panes.warm} material={panes.warm} />
-      <mesh name="signs" geometry={signGeo} material={signMat} />
-      <mesh name="cards" geometry={cardGeo} material={cardMat} />
-      <mesh name="fringes" geometry={built.fringes} material={fringeMat} />
-      <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} /></group>
       <Glows spots={built.pools.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffc98a" />
       <Glows spots={built.flames.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#ffd9a8" />
       <group name="interior" ref={(g) => { groups.current.interior = g; }}>
