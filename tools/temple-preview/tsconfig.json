@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.app.json",
+  "compilerOptions": { "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.temple.tsbuildinfo" },
+  "include": [".", "../../src/world/buildings/temple", "../../src/world/config/temple.ts"]
+}

@@ -4,6 +4,8 @@
     "building": { "kind": "model", "maxBytes": 1048576, "maxTriangles": 12000 },
     "house-detailed": { "kind": "model", "maxBytes": 1048576, "maxTriangles": 25000 },
     "landmark-detailed": { "kind": "model", "maxBytes": 1572864, "maxTriangles": 40000 },
+    "venue": { "kind": "model", "maxBytes": 6291456, "maxTriangles": 150000 },
+    "data": { "kind": "data", "maxBytes": 524288 },
     "avatar": { "kind": "model", "maxBytes": 1572864, "maxTriangles": 15000, "maxMaterials": 2 },
     "texture": { "kind": "texture", "maxBytes": 2097152, "maxDimension": 2048 },
     "audio-oneshot": { "kind": "audio", "maxBytes": 61440 },
