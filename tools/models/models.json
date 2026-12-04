@@ -1,0 +1,146 @@
+{
+  "comment": "Props from Poly Haven (CC0-1.0) for The Mountain Table. id = our file name (public/assets/models/props/<id>.glb); textureSize = longest texture side shipped; normal = keep the normal map. Small props get small textures to keep graphics memory low. simplify = share of triangles kept (meshoptimizer), for dense models used several times; simplifyError = allowed shape change (default 0.002).",
+  "licence": "CC0-1.0",
+  "licencePage": "https://polyhaven.com/license",
+  "models": [
+    {
+      "id": "armchair-upholstered",
+      "polyhaven": "ArmChair_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "fireside armchairs (F)"
+    },
+    {
+      "id": "chair-leather",
+      "polyhaven": "dining_chair_02",
+      "textureSize": 512,
+      "normal": true,
+      "use": "communal table chairs (A)",
+      "simplify": 0.25
+    },
+    {
+      "id": "chair-painted",
+      "polyhaven": "painted_wooden_chair_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "chess window chairs (C)"
+    },
+    {
+      "id": "stool-turned",
+      "polyhaven": "wooden_stool_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "little game table stools (E)",
+      "simplify": 0.35
+    },
+    {
+      "id": "stool-block",
+      "polyhaven": "wooden_stool_02",
+      "textureSize": 512,
+      "normal": true,
+      "use": "booth stools (D)",
+      "simplify": 0.3
+    },
+    {
+      "id": "table-round",
+      "polyhaven": "round_wooden_table_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "communal table (A) and chess table (C)",
+      "simplify": 0.6
+    },
+    {
+      "id": "table-tea",
+      "polyhaven": "chinese_tea_table",
+      "textureSize": 512,
+      "normal": true,
+      "use": "traveller's table (B), lowered"
+    },
+    {
+      "id": "lantern-kerosene",
+      "polyhaven": "Lantern_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "porch lanterns, communal table lantern",
+      "simplify": 0.2
+    },
+    {
+      "id": "lantern-brass",
+      "polyhaven": "brass_diya_lantern",
+      "textureSize": 512,
+      "normal": true,
+      "use": "hanging brass lamps",
+      "simplify": 0.5
+    },
+    {
+      "id": "oil-lamp",
+      "polyhaven": "vintage_oil_lamp",
+      "textureSize": 256,
+      "normal": false,
+      "use": "chess table lamp",
+      "simplify": 0.6
+    },
+    {
+      "id": "tea-set",
+      "polyhaven": "tea_set_01",
+      "textureSize": 512,
+      "normal": false,
+      "use": "teapot and cups",
+      "simplify": 0.2
+    },
+    {
+      "id": "jug-floral",
+      "polyhaven": "jug_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "counter",
+      "simplify": 0.6
+    },
+    {
+      "id": "pot-brass",
+      "polyhaven": "brass_pot_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "counter, hearth"
+    },
+    {
+      "id": "milk-can",
+      "polyhaven": "metal_jug",
+      "textureSize": 256,
+      "normal": false,
+      "use": "beside the hearth",
+      "simplify": 0.6
+    },
+    {
+      "id": "compass",
+      "polyhaven": "seadogs_compass",
+      "textureSize": 256,
+      "normal": false,
+      "use": "traveller's table",
+      "simplify": 0.4
+    },
+    {
+      "id": "postcards",
+      "polyhaven": "postcard_set_01",
+      "textureSize": 512,
+      "normal": false,
+      "use": "pinned postcards, traveller's table"
+    },
+    {
+      "id": "basket-wicker",
+      "polyhaven": "wicker_basket_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "firewood basket",
+      "simplify": 0.15,
+      "simplifyError": 0.01
+    },
+    {
+      "id": "plate-carved",
+      "polyhaven": "carved_wooden_plate",
+      "textureSize": 256,
+      "normal": false,
+      "use": "table dressing"
+    }
+  ]
+}

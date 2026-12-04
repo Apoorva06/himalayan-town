@@ -13,7 +13,7 @@
     "plaster-clay": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:clay_plaster", "sourceMetres": 2.0, "licence": "CC0-1.0", "use": "large" },
     "floor-boards": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:old_wood_floor", "sourceMetres": 3.0, "licence": "CC0-1.0", "use": "large" },
     "deodar-weathered": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "own-work", "sourceMetres": 1.2, "licence": "own-work", "use": "large", "note": "procedural weathered deodar beam face (ML1 fix, 3 Dec 2026): continuous grain along v, raised latewood, checks, knots, adze marks, silvering" },
-    "plaster-lime": { "size": 1024, "maps": ["color"], "source": "own-work (derived from polyhaven:clay_plaster, CC0)", "sourceMetres": 2.0, "licence": "own-work", "use": "large" },
+    "plaster-limewash": { "size": 1024, "maps": ["color"], "source": "own-work (derived from polyhaven:clay_plaster, CC0)", "sourceMetres": 2.0, "licence": "own-work", "use": "large" },
     "leather-brown": { "size": 512, "maps": ["color", "normal", "orm"], "source": "polyhaven:brown_leather", "sourceMetres": 0.4, "licence": "CC0-1.0", "use": "decor" },
     "metal-worn": { "size": 512, "maps": ["color", "normal", "orm"], "source": "own-work", "sourceMetres": 0.25, "licence": "own-work", "use": "decor" },
     "copper-aged": { "size": 512, "maps": ["color", "orm"], "source": "own-work", "sourceMetres": 0.25, "licence": "own-work", "use": "decor" },

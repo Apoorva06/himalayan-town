@@ -16,5 +16,9 @@ export const TREES: { x: number; z: number; s: number }[] = (() => {
     if (x > -26 && x < -6 && z < -48 && z > -64) continue;
     list.push({ x, z, s: 0.8 + r() * 0.7 });
   }
-  return list;
+  // International café: keep the stream, its banks and the path to the spring clear, and keep a view east from the balcony
+  // and the tall glass towards the mountains clear of trees
+  const inStreamCorridor = (t: { x: number; z: number }) => t.x > 30 && t.x < 46 && t.z > -42 && t.z < -4;
+  const inMountainView = (t: { x: number; z: number }) => t.x >= 38 && t.x < 80 && t.z > -30 && t.z < -10;
+  return list.filter((t) => !inStreamCorridor(t) && !inMountainView(t));
 })();

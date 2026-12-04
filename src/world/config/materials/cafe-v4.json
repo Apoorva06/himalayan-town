@@ -1,0 +1,43 @@
+{
+  "comment": "The International café look before the v5 visual pass (2 Dec 2026), kept so ?cafeLook=v4 shows it for before/after comparison. Do not edit.",
+  "format": "himalayan-town/cafe-extras",
+  "version": 1,
+  "extras": {
+    "glassGlow": 0.12,
+    "glassOpacity": 0.2,
+    "glassColor": "#ffe2b0",
+    "lampGlow": 2.2,
+    "windowGlow": 1.0,
+    "plasterTint": "#e9dcc4",
+    "plasterBrightness": 0.9,
+    "floorTint": "#c9a37a",
+    "floorBrightness": 0.62,
+    "furnitureTint": "#d2b08a",
+    "furnitureBrightness": 0.72,
+    "deckTint": "#9a8670",
+    "deckBrightness": 0.7,
+    "waterColor": "#3f7fa6",
+    "waterOpacity": 0.82,
+    "waterRoughness": 0.12,
+    "waterFlow": 0.18,
+    "stoneColor": "#ddd6cb",
+    "stoneBrightness": 1.6,
+    "stoneScale": 1.6,
+    "lightSpill": 0.35,
+    "ceilingTint": "#ffffff",
+    "ceilingBrightness": 1.0,
+    "roomLightColor": "#ffc98a",
+    "roomLightIntensity": 11,
+    "fireLightColor": "#ff8a3c",
+    "fireLightIntensity": 16,
+    "skyIndoor": 1.0,
+    "bakedLight": 0.0
+  },
+  "snow": {
+    "coverage": 0.62,
+    "thickness": 1.0,
+    "distribution": 0.8,
+    "softness": 0.32,
+    "ledges": 0.35
+  }
+}

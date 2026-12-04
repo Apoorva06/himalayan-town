@@ -1,9 +1,12 @@
 import type { RefObject } from 'react';
 import * as THREE from 'three';
 
+import { AVATAR_HEIGHT, PLACEHOLDER_HEIGHT } from './avatarSize';
+
+/** Placeholder avatar, drawn 2.08 m tall and scaled to a 1.75 m adult (avatarSize.ts). */
 export function Avatar({ legL, legR }: { legL: RefObject<THREE.Group>; legR: RefObject<THREE.Group> }) {
   return (
-    <group>
+    <group scale={AVATAR_HEIGHT / PLACEHOLDER_HEIGHT}>
       <group ref={legL} position={[-0.15, 0.85, 0]}>
         <mesh position={[0, -0.42, 0]}>
           <cylinderGeometry args={[0.1, 0.09, 0.85]} />

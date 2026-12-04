@@ -266,7 +266,7 @@ Deps: V05 · Tools: Blender generator, Pillow, Poly Haven HDRI
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V06.1 | `cafe_international` variant (two storeys, gallery) | Budgets met | ASSET-05 | PENDING |
+| V06.1 | `cafe_international`: now built procedurally in the app (W05, 2 Dec 2026); a Blender/GLB version only if needed later | Budgets met | ASSET-05 | PENDING |
 | V06.2 | Kashmiri carved door kit piece | Visual check | VIS-05 | PENDING |
 | V06.3 | Procedural pinjrakari lattice alpha mask (our own asset) | Manifest marks it `own-work` | ASSET-02 | PENDING |
 | V06.4 | `shop_open_front` with counter and goods | Visual check | VIS-05 | PENDING |
@@ -363,31 +363,44 @@ Deps: W03
 | W04.4 | Stage lights and string lights | Light budget kept | PERF-02 | PENDING |
 | W04.5 | **+** Stage sound-source and performer anchors | In config | — | PENDING |
 
-### W05 · International Café — PENDING (design round 3c in progress)
-Deps: W02, V06 · Design: `docs/cafe/` round 3c: 12 × 9 m, balcony over the stream, footbridge, spring screen; five open differences from the spec need the user's decision
+### W05 · International Café — READY_FOR_REVIEW (built in the app, 2 Dec 2026; not committed)
+Deps: W02, V06 · **Built ahead of both on the user's go-ahead (2 Dec 2026), like W05b:** the ground is still flat, so the stream is cut as a trench and the balcony stands over it on stilts; heights are re-checked when the terrain exists (W01–W02). Design: `docs/cafe/v3c/` (approved with changes). Build: `src/world/buildings/internationalCafe/`, data `src/world/config/internationalCafe.json` (written by `tools/cafe/export_config.py`).
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W05.1 | Walkable café interior with a communal chai table, small tables and window seating | Can walk in and out | COL-04 | PENDING |
-| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | PENDING |
-| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | PENDING |
-| W05.4 | Rear door and path to the spring | Route exists | NAV-06 | PENDING |
+| W05.1 | Walkable café interior, **no communal table** (2 Dec 2026): stream-bay window seat (4), tables by the glass, armchairs by a bukhari, café table, window tables, piano: 19 seats | Can walk in and out | COL-04, CAFE-01 | READY_FOR_REVIEW |
+| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | READY_FOR_REVIEW (anchor only; no sound yet) |
+| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | READY_FOR_REVIEW (29 ids in the data; sitting needs P05) |
+| W05.4 | Rear door and path to the spring, over the footbridge | Route exists | NAV-06, CAFE-02 | READY_FOR_REVIEW |
 | W05.5 | Smaller cafés: **superseded** by W05b The Mountain Table Khel Khilona (C-final merged the games and card cafés) | — | — | SUPERSEDED |
-| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | PENDING |
+| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | READY_FOR_REVIEW (2 lights; town total 8 of 8) |
+| W05.7 | **+** Balcony on visible timber stilts at floor level: five tables for two, every seat at the safe open railing (toe board), south-west edge rail so it is entered only by its door | Collision tests | CAFE-01 | READY_FOR_REVIEW |
+| W05.8 | **+** Stream from the spring past the café: a trench in the ground, calm 2.2 m reach beside the balcony, low shore, retaining wall; level footbridge (1.8 m); water seen from every bay and balcony seat; spring hidden by shrubs and rocks | View and route tests | CAFE-02, CAFE-03, NAV-06 | READY_FOR_REVIEW |
+| W05.9 | **+** Forest trees cleared from the stream, its banks, the bridge path and a view corridor east | No tree there | CAFE-04 | READY_FOR_REVIEW |
+| W05.10 | **+** Mountain view checked in 3D from a balcony seat | Peaks visible | Visual check | READY_FOR_REVIEW (placeholder mountains; recheck with terrain) |
+| W05.11 | **+** Reserved spots: steaming cups, open books, shawls; chai-wala and attendant standing spots | On furniture; no route blocked | CAFE-05 | READY_FOR_REVIEW (positions only) |
+| W05.12 | **+** Soft stream sound near the window seats | Audible at the bay, not at the spring | AUD (new) | PENDING (audio milestones) |
+| W05.13 | **+** Material Playground: the café as a subject (`?playground=1&subject=cafe`), driven by the house slots, plus café finishes (glass, lamps, interior, balcony, water) with reset, export and import | Edits show live; values cleaned | CAFE-06 | READY_FOR_REVIEW |
 
 ### W05b · The Mountain Table Khel Khilona (games café) — IN_PROGRESS
 Deps: W02 (flat ground is enough for the structure pass) · Plan, checks and screenshots: [cafe/MOUNTAIN_TABLE_PLAN.md](cafe/MOUNTAIN_TABLE_PLAN.md) · Data: `src/world/config/mountainTable.json` · Started 2 Dec 2026 at the user's request. **Order agreed 2 Dec 2026:** visuals first; the town-wide multiplayer foundation (S01/S02, reused by the café tables, the courtyard and the bonfire) comes next; sitting, cards, voice and chess follow. This replaces the separate game café and Chai & cards ideas: one building, not two.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W05b.1 | Floor plan: 22 seats in six areas, half-circle fireside, open floor inside the entrance, porch and benches, no terrace | All plan checks pass | LOC-01, COL-04 | APPROVED (2 Dec 2026, with the half circle and open-floor rules) |
+| W05b.1 | Floor plan: 22 seats in six areas, fireside conversation circle round a tea table, open floor inside the entrance, porch and benches, no terrace; every seat reachable with 22 seated adults, 1.1 m aisles to every area | All plan checks pass | LOC-01, COL-04 | APPROVED (2 Dec 2026); fireside and spacing revised in the second review, READY_FOR_REVIEW |
 | W05b.2 | Exterior structure: Kath-Kuni stone and timber courses, snowy slate roof, carved door with open leaves, porch with two benches, lanterns, amber windows, hand-painted sign | Screenshots reviewed | VIS-05 | READY_FOR_REVIEW |
 | W05b.3 | Interior structure and furniture: beams, stone fireplace, rugs, pendant lamps, shelves, chai counter, boards on the tables | Screenshots reviewed | VIS-05 | READY_FOR_REVIEW |
 | W05b.4 | Wall and furniture collision; every one of the 22 seats can be reached with all seats taken | Unit test uses the app's own `blocked()` | COL-04 | READY_FOR_REVIEW |
-| W05b.5 | Indoor camera: closer and higher, hides the roof, ceiling and porch roof, walls in the way drop to a stub | Screenshots; walking test | CAM-01 | READY_FOR_REVIEW |
+| W05b.5 | Indoor camera: closer and higher, hides the roof, ceiling and porch roof, walls in the way drop to a stub | Screenshots; walking test | CAM-01 | SUPERSEDED by W05b.8c (roof now hidden only in the optional Overhead view) |
 | W05b.6 | Eight anchor points kept in the data file for later (chai maker, attendant, fire, kettle, cups, cards, chess, wind) | Names and count tested | — | READY_FOR_REVIEW |
 | W05b.7 | Two real lights only (fire, room); lamps and lanterns glow without lighting | Within the 8-light budget | PERF-02 | READY_FOR_REVIEW |
-| W05b.8 | Materials and details from the user's reference images (`reference_images/game_cafe/`) | Reviewed against the images | VIS-05 | PENDING (waiting for the images) |
+| W05b.8b | **Second review (2 Dec 2026):** real-world dimension checks and a test crowd of 22 seated adults; circulation fixed by a layout search; matte wood and stone; cream embroidered textiles; fireside conversation circle and tea table; large wall map and boxed postcard deck; wooden plaques; "Chai, Games & Good Company" board; sign clear of porch snow; floating labels hidden while walking (setting + Nearby line); natural card-built firs | Screenshots; unit and plan checks | LOC-01, COL-04, VIS-05, A11Y | READY_FOR_REVIEW |
+| W05b.8c | **Third review (3 Dec 2026):** town-wide camera (Close default, First person, Overhead; V and a "View" button; saved), roof hidden only in Overhead indoors, camera kept out of walls, roofs and ceilings everywhere; dark-screen bug fixed; test crowd at avatar size and solid; walkthrough before and after | Unit camera tests; walkthrough with no frames inside geometry | CAM-01, COL-04 | READY_FOR_REVIEW |
+| W05b.8d | **Completion check (3 Dec 2026):** camera clear of lamps, boards and tall furniture; avatar screen share 8.6%; softer light; name boards for both games; cost measured (draw calls, triangles) | Unit tests; walkthrough; shots | CAM-01, PERF-02, VIS-05 | READY_FOR_REVIEW (frame rate still needs a quiet machine) |
+| T1 | **Smooth town camera (4 Dec 2026):** door approach blend, look through doorways, sticky swing, turn look-ahead, eased move-out, small lamps pass the arm | Unit tests (door crossings, turning); both cafés' walkthroughs | CAM-01, CAM-02 | READY_FOR_REVIEW |
+| T2 | **Far-away interior detail, town-wide (4 Dec 2026):** per-venue distances, lit-window cards, dead band, cross-fade, full inside; lantern transmission removed | Unit tests; before/after shots and perf from identical spots; walk between cafés | PERF-03, VIS-06 | READY_FOR_REVIEW |
+| T1b | **Camera polish after town assembly** (agreed 4 Dec 2026, once every building and door is placed): door-post wedge (camera at the eyes up to 6 frames turning), diagonal exit grazing a jamb (2.5 → 0.55 m dip), chimney-breast niche, ~0.7 m entry step on slow samples | `camera-transitions.test.ts` extended to every door in town; both cafés' walkthroughs | CAM-02 | PENDING |
+| W05b.8 | Visual refinement: CC0 models for furniture and objects, carved frames, soft roof snow, garlands, Himalayan rugs, signature tables, fireplace corner (guided by the user's two reference photos; see `cafe/MOUNTAIN_TABLE_VISUALS.md`) | Screenshots reviewed; frame rate on a quiet machine | VIS-05, PERF-02 | READY_FOR_REVIEW (frame rate still to be measured cleanly) |
 | W05b.9 | Sit at all 22 seats (`SEAT_*` ids are in the data) | Alignment ≤ 5 cm | AV-03 | PENDING (needs P05) |
 | W05b.10 | Card engine and the two decks (Strangers to Stories, Postcards from Somewhere), at least 40 cards each in a separate data file | A game completes | T10 | PENDING (needs the multiplayer foundation) |
 | W05b.11 | Per-table voice, mute and block | Rules in TECHNICAL_SPEC §6.4 | VOI-03, T13 | PENDING (S04, S07) |
@@ -847,6 +860,7 @@ Deps: S07
 |---|---|---|---|---|
 | E02.1 | Town-wide announcements for authorised hosts only | Others blocked | T13 | PENDING |
 | E02.2 | Event schedule controls + clock-tower cues | Works | — | PENDING |
+| E02.3 | **+** Close an area (first use: the café balcony): gate, small sign (words later), seats unavailable, lanterns dimmed; the piano is never closable | Only hosts can use it; indoor seats stay reachable | CAFE-05, T13 | READY_FOR_REVIEW (demo switch in Settings; host-only needs S07) |
 
 ### E03 · Community performance tokens — PENDING
 Deps: N02, S04

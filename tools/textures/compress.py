@@ -67,6 +67,9 @@ def encode(source, target, setting, colour, flip=True):
 
 
 def compress_textures(settings, out_root, only=None):
+    # only (--textures-only) or TEXTURE_SETS=a,b limits the run to those sets (new library additions), leaving every other
+    # shipped file untouched
+    only = only or {s for s in os.environ.get('TEXTURE_SETS', '').split(',') if s}
     jobs = []
     # ML1: the material library adds 512 and 256 sets (small decor, own-work procedural maps)
     for jpg in sorted(j for tag in ('1k', '512', '256') for j in TEXTURES.rglob(f'*_{tag}.jpg')):
@@ -138,6 +141,8 @@ def main(argv=None):
         return 0
     if not args.models_only:
         print(f'textures: {compress_textures(config["textures"], TEXTURES)} bytes')
+    if os.environ.get('TEXTURE_SETS'):
+        return 0  # a texture-only library addition: the building models are not rebuilt
     compress_models(config, MODELS / 'compressed', set(args.model or []))
     return 0
 

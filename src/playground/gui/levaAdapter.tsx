@@ -11,6 +11,7 @@ import { SNOW_KIND, SNOW_PICKS, type SnowSettings } from '../materials/snow';
 import { usePlayground, type Assets, type Layout, type LodMode, type Light, type SnowTarget } from '../store';
 import { ASSET_SOURCES, HOUSE_MODELS, type HouseModel } from '../assets';
 import { groupControls, panelKey, toPanelValues } from './controlSpec';
+import { EXTRA_PARAMS } from '../materials/cafeExtras';
 
 type Schema = Record<string, unknown>;
 type SetPanel = (v: Record<string, unknown>) => void;
@@ -140,6 +141,7 @@ export function LevaViewControls({ onExport, onImport }: { onExport: () => void;
       onChange: (v: Light) => store().set('light', v) },
     view: { label: 'Show', value: store().view, options: { 'Set A': 'A', 'Set B': 'B', 'Split A | B': 'split' }, onChange: (v: 'A' | 'B' | 'split') => store().set('view', v) },
     editing: { label: 'Edit set', value: store().editing, options: { A: 'A', B: 'B' }, onChange: (v: 'A' | 'B') => store().setEditing(v) },
+    subject: { label: 'Subject', value: store().subject, options: { 'Kath-Kuni house': 'house', 'International café': 'cafe' }, onChange: (v: 'house' | 'cafe') => store().set('subject', v) },
     layout: { label: 'Houses', value: store().layout, options: { 'One house': 'one', 'Street of 3 (seeds 0, 1, 2)': 'street' }, onChange: (v: Layout) => store().set('layout', v) },
     lod: { label: 'Detail level', value: store().lod, options: { 'Auto by distance': 'auto', 'Detailed (LOD0)': '0', 'Medium (LOD1)': '1', 'Distant (LOD2)': '2' },
       onChange: (v: LodMode) => store().set('lod', v) },
@@ -162,5 +164,35 @@ export function LevaViewControls({ onExport, onImport }: { onExport: () => void;
     'Export JSON': button(onExport),
     'Import JSON': button(onImport),
   }), { order: -1 }, [names.join('\n')]);
+  return null;
+}
+
+/** The International café's finishes: glass, lamps, interior, balcony and water. Shown when the subject is the café. */
+export function LevaCafeControls({ onExport, onImport }: { onExport: () => void; onImport: () => void }) {
+  const sync = usePlayground((s) => s.sync);
+  const schema = useMemo(() => {
+    const values = store().cafeExtras as unknown as Record<string, string | number>;
+    const out: Schema = {};
+    for (const group of [...new Set(EXTRA_PARAMS.map((p) => p.group))]) {
+      const inner: Schema = {};
+      for (const p of EXTRA_PARAMS.filter((q) => q.group === group)) {
+        const onChange = (v: unknown, _path: string, ctx: { initial: boolean; fromPanel: boolean }) => { if (!ctx.initial && ctx.fromPanel) store().setCafeExtra(p.key, v as string | number); };
+        inner[panelKey('cafe', p.key)] = p.type === 'color'
+          ? { label: p.label, value: values[p.key] as string, onChange, transient: false }
+          : { label: p.label, value: values[p.key] as number, min: p.min, max: p.max, step: p.step, onChange, transient: false };
+      }
+      out[`Café · ${group}`] = folder(inner as never, { collapsed: group !== 'Glass and light' });
+    }
+    out['Hide the roof (see inside)'] = { value: store().cafeHideRoof, onChange: (v: boolean) => store().set('cafeHideRoof', v) };
+    out['Reset café finishes'] = button(() => store().resetCafeExtras());
+    out['Export café finishes (JSON)'] = button(onExport);
+    out['Import café finishes (JSON)'] = button(onImport);
+    return out;
+  }, [onExport, onImport]);
+  const [, setPanel] = useControls('International café', () => schema as never, { order: -3, collapsed: false }, [schema]) as unknown as [unknown, SetPanel];
+  useEffect(() => {
+    if (sync === 0) return;
+    setPanel(toPanelValues('cafe', store().cafeExtras as unknown as Record<string, ParamValue>));
+  }, [sync, setPanel]);
   return null;
 }

@@ -19,7 +19,7 @@ ADDED_LATER = {'deodar-weathered': '2026-12-03', 'weave-plain': '2026-12-03', 'w
                'pattern-kullu': '2026-12-03', 'pattern-sozni': '2026-12-03', 'rug-dhurrie': '2026-12-03', 'rug-kashmiri': '2026-12-03',
                'pattern-lattice': '2026-12-03', 'pattern-blanket': '2026-12-03'}
 HOW = {
-    'plaster-lime': 'Lime-wash colour map computed from the CC0 Poly Haven clay_plaster colour map (its detail kept as luminance under a '
+    'plaster-limewash': 'Lime-wash colour map computed from the CC0 Poly Haven clay_plaster colour map (its detail kept as luminance under a '
                     'pale lime coat, worn through in small patches) by tools/materials/procedural.py',
 }
 

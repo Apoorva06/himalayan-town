@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640" font-family="Segoe UI, sans-serif" fill="#2b1d12">
+<rect x="0.0" y="0.0" width="1400.0" height="640.0" rx="0" fill="#f4efe4" stroke="none" />
+<text x="28.0" y="40.0" font-size="24" text-anchor="start" fill="#2b1d12" font-weight="700" >Round 3, sheet 3: the stream from the back sofa (side view, looking north)</text>
+<polygon points="525.2,294.8 525.2,374.0 877.2,393.4 991.6,404.8 991.6,431.2 1114.8,431.2 1154.4,360.8 1352.4,347.6 1352.4,457.6 50.0,457.6 50.0,294.8" fill="#c3b39a" stroke="#7d6a52" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="982.8,404.8 1123.6,404.8 1114.8,431.2 991.6,431.2" fill="#5f9fc4" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="50.0" y="294.8" width="475.2" height="7.9" rx="0" fill="#8a5c36" stroke="none" />
+<rect x="519.0" y="114.4" width="6.2" height="171.6" rx="0" fill="#bfe0ee" stroke="#4d7f98" />
+<rect x="512.0" y="286.0" width="13.2" height="8.8" rx="0" fill="#3a2112" stroke="none" />
+<rect x="146.8" y="255.2" width="74.8" height="39.6" rx="6" fill="#6f8068" stroke="#2b1d12" />
+<rect x="133.6" y="215.6" width="15.8" height="79.2" rx="6" fill="#6f8068" stroke="#2b1d12" />
+<rect x="283.2" y="255.2" width="70.4" height="6.2" rx="0" fill="#a87649" stroke="#2b1d12" />
+<circle cx="178.4" cy="198.0" r="14.0" fill="#a8644a" stroke="none" />
+<polygon points="174.4,212.0 168.8,255.2 212.8,255.2" fill="#7d2f2b" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="186.4,198.0 1053.2,404.8" fill="none" stroke="#2e7d46" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6"/>
+<circle cx="1053.2" cy="404.8" r="5.0" fill="#2e7d46" stroke="none" />
+<polyline points="186.4,198.0 525.2,255.2 1334.8,394.1" fill="none" stroke="#b3372c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<polyline points="186.4,198.0 1185.2,167.2" fill="none" stroke="#41566b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="1189.6" y="158.4" font-size="13" text-anchor="end" fill="#2b1d12" font-weight="400" >towards the mountains (not tested)</text>
+<text x="186.4" y="404.8" font-size="14" text-anchor="middle" fill="#2b1d12" font-weight="600" >back sofa</text>
+<text x="318.4" y="240.2" font-size="12" text-anchor="middle" fill="#2b1d12" font-weight="400" >low table</text>
+<text x="538.4" y="132.0" font-size="13" text-anchor="start" fill="#2b1d12" font-weight="400" >glass, starts 10 cm above the floor</text>
+<text x="1053.2" y="444.4" font-size="14" text-anchor="middle" fill="#2b1d12" font-weight="600" >stream</text>
+<text x="700.0" y="565.0" font-size="15" text-anchor="start" fill="#2e7d46" font-weight="700" >Green: with low glass, the water is in view.</text>
+<text x="700.0" y="590.0" font-size="15" text-anchor="start" fill="#b3372c" font-weight="700" >Red: with an ordinary 45 cm sill, the view passes over the stream.</text>
+<text x="40.0" y="622.0" font-size="13" text-anchor="start" fill="#2b1d12" font-weight="400" >Eye 1.1 m above the floor. Floor +2.5 m, water +1.25 m. The near bank must be a low shore. Heights are assumed; people and frames are not tested.</text>
+</svg>

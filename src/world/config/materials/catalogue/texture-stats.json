@@ -166,8 +166,8 @@
       "lumP05": 0.1051,
       "lumP95": 0.1204
     },
-    "plaster-lime": {
-      "file": "plaster-lime_color_1k.jpg",
+    "plaster-limewash": {
+      "file": "plaster-limewash_color_1k.jpg",
       "size": 1024,
       "meanLinear": [
         0.74438,

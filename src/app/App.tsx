@@ -7,11 +7,17 @@ import { TourCamera } from './TourCamera';
 import { Player } from '../player/Player';
 import { Joystick } from '../player/Joystick';
 import { useKeyboard } from '../player/input';
-import { nearestPlace } from '../world/places';
+import { nearbyPlaces, nearestPlace } from '../world/places';
+import { useSettings } from './settings/store';
+import { CAMERA_LABEL, CAMERA_MODES } from '../player/cameraRig';
 import { player } from '../player/input';
 import { SettingsPanel } from '../ui/SettingsPanel';
 import { useDebugToggle } from '../dev/useDebugToggle';
-import { PARAMS, POSE } from './testMode';
+import { PARAMS, POSE, SHOT } from './testMode';
+import { ShotCamera } from './ShotCamera';
+import { PerfCollector, PerfPanel } from '../dev/PerfOverlay';
+import { ShaderWarmup } from './loading/ShaderWarmup';
+
 
 /** ?town=new: the V04 town (opt-in until the user approves it; the original town stays the default). Loaded on demand,
  * so the default town's bundle and behaviour are unchanged. */
@@ -25,12 +31,26 @@ const DebugOverlay = import.meta.env.DEV ? lazy(() => import('../dev/DebugOverla
 export default function App() {
   const [mode, setMode] = useState<'tour' | 'walk'>(POSE ? 'walk' : 'tour');
   const [place, setPlace] = useState('');
+  const [nearby, setNearby] = useState('');
+  const placeLabels = useSettings((s) => s.placeLabels);
+  const cameraMode = useSettings((s) => s.cameraMode);
+  const nextView = () => useSettings.getState().set({ cameraMode: CAMERA_MODES[(CAMERA_MODES.indexOf(useSettings.getState().cameraMode) + 1) % CAMERA_MODES.length] });
+  useEffect(() => { // V changes the walking view (not while typing in a form field)
+    const key = (e: KeyboardEvent) => { if (e.key.toLowerCase() === 'v' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)) nextView(); };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, []);
+  const labels = (mode === 'tour' && !SHOT) || placeLabels;
   useKeyboard();
   const debug = useDebugToggle();
 
   useEffect(() => {
     if (mode !== 'walk') return;
-    const id = window.setInterval(() => setPlace(nearestPlace(player.x, player.z)), 300);
+    const id = window.setInterval(() => {
+      const here = nearestPlace(player.x, player.z);
+      setPlace(here);
+      setNearby(nearbyPlaces(player.x, player.z, player.heading, here));
+    }, 300);
     return () => window.clearInterval(id);
   }, [mode]);
 
@@ -49,32 +69,44 @@ export default function App() {
             <hemisphereLight args={['#ffcf9e', '#3a2f4a', 0.75]} />
             <directionalLight position={[-60, 25, -30]} intensity={1.3} color="#ffb066" />
             <ambientLight intensity={0.15} />
-            <Town />
+            <Town labels={labels} />
           </>
         )}
         {DebugOverlay && debug.on && <Suspense fallback={null}><DebugOverlay /></Suspense>}
-        {mode === 'tour' ? (NEW_TOWN && PARAMS.has('cam') ? null : <TourCamera />) : <Player />}
+        {SHOT ? <ShotCamera /> : mode === 'tour' ? (NEW_TOWN && PARAMS.has('cam') ? null : <TourCamera />) : <Player />}
+        <PerfCollector />
+        <ShaderWarmup />
       </Canvas>
+      <PerfPanel />
 
-      <div style={{ position: 'fixed', top: 16, left: 16, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
+      {!SHOT && <div style={{ position: 'fixed', top: 16, left: 16, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
         <div style={{ fontSize: 26 }}>An Indian winter evening</div>
         <div style={{ fontSize: 14, opacity: 0.85 }}>
           {mode === 'tour'
             ? 'Tour · drag to look around, scroll to zoom'
-            : 'Walk · W/S or ↑/↓ to move, A/D or ←/→ to turn, Shift to run'}
+            : 'Walk · W/S or ↑/↓ to move, A/D or ←/→ to turn, Shift to run · V to change view (R/F look up and down)'}
         </div>
         {mode === 'walk' && place && (
           <div style={{ marginTop: 10, fontSize: 18, color: '#ffd27a' }}>You are at: {place}</div>
         )}
-      </div>
+        {mode === 'walk' && !labels && nearby && (
+          <div aria-live="polite" style={{ marginTop: 4, fontSize: 15, color: '#f3e9d8' }}>Nearby: {nearby}</div>
+        )}
+      </div>}
 
-      <button style={button} onClick={() => setMode(mode === 'tour' ? 'walk' : 'tour')}>
+      {!SHOT && <button style={button} onClick={() => setMode(mode === 'tour' ? 'walk' : 'tour')}>
         {mode === 'tour' ? 'Enter the town' : 'Back to tour'}
-      </button>
+      </button>}
+      {!SHOT && mode === 'walk' && (
+        <button style={{ ...button, top: 68, background: '#f3e9d8', color: '#3b1406' }} onClick={nextView}
+          aria-label={`Change view. Now: ${CAMERA_LABEL[cameraMode]}`} title="Change view (V)">
+          View: {CAMERA_LABEL[cameraMode]}
+        </button>
+      )}
 
       {mode === 'walk' && <Joystick />}
       {NEW_TOWN && <Suspense fallback={null}><NewTownUi edit={PARAMS.has('edit')} /></Suspense>}
-      <SettingsPanel />
+      {!SHOT && <SettingsPanel />}
       {debug.on && (
         <div style={{ position: 'fixed', top: 120, left: 16, color: '#fff', background: '#000a', padding: '4px 8px', fontFamily: 'monospace' }}>{debug.coords}</div>
       )}

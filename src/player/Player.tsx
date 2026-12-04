@@ -4,17 +4,23 @@ import * as THREE from 'three';
 import { Avatar } from './Avatar';
 import { input, player } from './input';
 import { blocked } from '../physics/collision';
-import { POSE } from '../app/testMode';
+import { slideMove } from '../physics/move';
+import { POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
-import { cameraRooms, clampIntoRoom } from './cameraRooms';
+import { cafeView } from '../world/buildings/mountainTable/view';
+import { icView } from '../world/buildings/internationalCafe/view';
+import { stepCamera, EYE, type CameraState } from './cameraRig';
+import { useSettings } from '../app/settings/store';
+
 
 export function Player() {
+  const rig = useRef<CameraState>({ pos: { x: 0, y: EYE, z: 0 }, swing: 0, room: null, mode: 'close' });
+  const pitch = useRef(0);
   const body = useRef<THREE.Group>(null!);
   const legL = useRef<THREE.Group>(null!);
   const legR = useRef<THREE.Group>(null!);
   const walkTime = useRef(0);
   const { camera } = useThree();
-  const camPos = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
@@ -22,7 +28,12 @@ export function Player() {
     player.x = start.x;
     player.z = start.z;
     player.heading = start.heading;
-    camera.position.set(start.x - Math.sin(start.heading) * 7, 4, start.z - Math.cos(start.heading) * 7);
+    camera.position.set(start.x - Math.sin(start.heading) * 3, 2.2, start.z - Math.cos(start.heading) * 3);
+    rig.current = { pos: { x: camera.position.x, y: camera.position.y, z: camera.position.z }, swing: 0, room: null, mode: 'close' };
+    // test mode only: lets the camera scripts turn the player by a known angle
+    if (TEST) (window as unknown as { __heading?: () => number }).__heading = () => player.heading;
+    // test mode only: lets the walkthrough script steer to places instead of holding keys for a guessed time
+    if (TEST) (window as unknown as { __player?: () => { x: number; z: number; heading: number } }).__player = () => ({ x: player.x, z: player.z, heading: player.heading });
   }, [camera]);
 
   useFrame((_, rawDt) => {
@@ -33,14 +44,8 @@ export function Player() {
     const speed = (input.run ? 8 : 4.5) * forward;
     const nx = player.x + Math.sin(player.heading) * speed * dt;
     const nz = player.z + Math.cos(player.heading) * speed * dt;
-    if (!blocked(nx, nz)) {
-      player.x = nx;
-      player.z = nz;
-    } else if (!blocked(nx, player.z)) {
-      player.x = nx;
-    } else if (!blocked(player.x, nz)) {
-      player.z = nz;
-    }
+    // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
+    [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
 
     body.current.position.set(player.x, 0, player.z);
     body.current.rotation.y = player.heading;
@@ -51,21 +56,21 @@ export function Player() {
     legL.current.rotation.x = swing;
     legR.current.rotation.x = -swing;
 
-    camPos.set(
-      player.x - Math.sin(player.heading) * 7,
-      4,
-      player.z - Math.cos(player.heading) * 7,
-    );
-    // inside a walk-in venue (new town only): a closer camera that stays inside the room and under its ceiling
-    const room = cameraRooms.at?.(player.x, player.z);
-    if (room) {
-      const c = clampIntoRoom(room, player.x - Math.sin(player.heading) * 3.2, player.z - Math.cos(player.heading) * 3.2);
-      camPos.set(c.x, Math.min(2.4, room.ceiling - 0.3), c.z);
-    }
-    camera.position.lerp(camPos, 1 - Math.pow(0.001, dt));
-    look.set(player.x, 1.6, player.z);
+    // the town-wide camera rig (cameraRig.ts): close, first person or overhead; kept out of walls, roofs and ceilings
+    const mode = useSettings.getState().cameraMode;
+    pitch.current = Math.max(-0.6, Math.min(0.75, pitch.current + input.look * 1.2 * dt));
+    if (mode !== 'first') pitch.current *= 1 - Math.min(1, dt * 3); // back to level outside first person
+    const r = stepCamera(rig.current, player, mode, dt, pitch.current);
+    rig.current = r.state;
+    cafeView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'mountainTable';
+    icView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'internationalCafe';
+    body.current.visible = !r.frame.hideAvatar;
+    camera.position.set(r.frame.pos.x, r.frame.pos.y, r.frame.pos.z);
+    look.set(r.frame.look.x, r.frame.look.y, r.frame.look.z);
     camera.lookAt(look);
-  });
+    // priority -1: runs before the buildings' frame code, so a roof hidden for this camera is hidden in this same frame
+    // (with the default order the overhead view showed one frame from inside the roof). Negative keeps automatic rendering.
+  }, -1);
 
   return (
     <group ref={body}>
