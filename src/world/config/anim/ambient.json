@@ -19,5 +19,8 @@
   "angithi.embers": { "kind": "drift", "count": 10, "life": 1.6, "rise": 0.5, "spread": 0.15, "grow": -0.6, "size": 0.035, "color": "#ff8a30", "opacity": 0.9, "curl": 0.15, "windResponse": 0.4, "blending": "add" },
   "smoke.incense": { "kind": "drift", "count": 22, "life": 5.5, "rise": 0.12, "spread": 0.01, "grow": 3.0, "size": 0.05, "color": "#d8d4cc", "opacity": 0.22, "curl": 0.06, "windResponse": 0.15, "blending": "normal" },
   "steam.samovar": { "kind": "drift", "count": 16, "life": 2.8, "rise": 0.22, "spread": 0.02, "grow": 4.0, "size": 0.09, "color": "#f2f0ec", "opacity": 0.2, "curl": 0.06, "windResponse": 0.3, "blending": "normal" },
+  "chimney.smoke": { "kind": "drift", "count": 18, "life": 9.0, "rise": 0.45, "spread": 0.12, "grow": 6.0, "size": 0.55, "color": "#9a9894", "opacity": 0.14, "curl": 0.3, "windResponse": 1.1, "blending": "normal" },
+  "wish.sparkle": { "kind": "drift", "count": 30, "life": 3.2, "rise": 0.25, "spread": 0.5, "grow": -0.5, "size": 0.035, "color": "#ffd9a0", "opacity": 0.9, "curl": 0.2, "windResponse": 0.2, "blending": "add" },
+  "chai.bubbling.steam": { "kind": "drift", "count": 14, "life": 2.2, "rise": 0.25, "spread": 0.06, "grow": 4.0, "size": 0.08, "color": "#f2f0ec", "opacity": 0.22, "curl": 0.05, "windResponse": 0.2, "blending": "normal" },
   "steam.chai": { "kind": "drift", "count": 8, "life": 2.0, "rise": 0.12, "spread": 0.012, "grow": 3.0, "size": 0.04, "color": "#f2f0ec", "opacity": 0.18, "curl": 0.03, "windResponse": 0.2, "blending": "normal" }
 }

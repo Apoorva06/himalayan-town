@@ -44,6 +44,7 @@ const FRAMES: Record<string, { pos: [number, number, number]; target: [number, n
   face: { pos: [0.3, 1.55, 0.8], target: [0, 1.4, 0] },
   seated: { pos: [1.6, 1.0, 2.6], target: [0, 0.15, 0] },
   object: { pos: [1.8, 1.5, 2.8], target: [0, 0.3, 0] },
+  scene: { pos: [4.2, 2.6, 6.2], target: [0, 1.1, -0.6] },
 }
 
 function CharacterView({ body, clip, onReady }: { body: keyof typeof BODIES; clip: string; onReady: (c: Character) => void }) {

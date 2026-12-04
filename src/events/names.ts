@@ -57,6 +57,7 @@ export const TOWN_EVENTS: Record<string, TownEventDef> = {
   'mithu.pick.end': net('a', 'Mithu back on the perch with the card'),
   'birds.lift': ambient('a', 'a flock lifts off a roof (sound: wing flutter, later)'),
   'birds.settle': ambient('a', 'the flock lands again'),
+  'chime.ring': ambient('s a', 'wind chimes struck by a rising gust (data.note, data.strength)'),
   'snow.puff': ambient('a', 'snow slides off a branch or roof edge (sound: soft slump, later)'),
   'fire.stoke': net('a', 'a log added: flame flare + ember burst'),
   // ---- markers inside avatar clips (local: every client plays the clip itself from the synced state + start time) ----

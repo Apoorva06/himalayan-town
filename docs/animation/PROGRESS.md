@@ -47,5 +47,21 @@ or stood in for them. When they return: both go on the shared skeleton; the fair
 | Working with the hands (CC0) | `work` | clip | Animated Human (CC0-1.0) | ready-for-review | — | generic standing work loop; base for kitchen tasks |  |
 | Himachali Nati (basic step) | `nati.basic` | clip | own-work | needs-mocap | — | placeholder rhythm only: the Nati's slow, linked, swaying step needs mocap or careful hand animation (E06.1) |  |
 
-Totals: draft 2, needs-mixamo 1, needs-mocap 1, ready-for-review 21 · 25 items
+### P2 · Environment (11)
+
+| Animation | Id | Kind | Source | Status | Your mark | Quality note | Mixamo replacement |
+|---|---|---|---|---|---|---|---|
+| Gentle snowfall (town-wide) | `env.snowfall` | object | own-work | ready-for-review | — | GPU flakes in a box that follows the camera; 800 / 2,000 / 4,000 by tier (TECHNICAL_SPEC 5.8); drifts with the town wind |  |
+| Snow settling on surfaces | `env.snow.cover` | object | own-work | ready-for-review | — | upward faces whiten as uSnowCover rises while it snows (eases off as it deepens); also drives the vegetation's uSnow. Preview ramps 0 to 1 over 20 s; in town it is minutes |  |
+| Deodar and pine sway, needles rustling | `env.tree.sway` | object | own-work | ready-for-review | — | stand-in tree: crown sway + tip flutter from the town wind. Real trees: AnimHub vegUniforms feeds the vegetation library's own wind (trees branch) |  |
+| Bonfire flames, sparks and embers | `env.bonfire` | object | own-work | ready-for-review | — | from phase 1 (life/Fire.tsx): noise flames, embers, smoke, coal flicker, fire.stoke flare; light intensity only |  |
+| Chimney smoke | `env.chimney.smoke` | object | own-work | ready-for-review | — | slow grey drift bent by the wind (preset chimney.smoke) |  |
+| Lantern flames | `env.lantern.flame` | object | own-work | ready-for-review | — | from phase 1: sway + emissive flicker in the shader |  |
+| Wind chimes | `env.wind.chimes` | object | own-work | ready-for-review | — | rods swing with the wind; a rising gust strikes them: chime.ring events (never on a timer) |  |
+| Curtains in a doorway | `env.curtain` | object | own-work | ready-for-review | — | from phase 1: cloth.curtain flutter |  |
+| Harsingar flowers falling | `env.harsingar` | object | own-work | ready-for-review | — | night-jasmine flowers (white, orange tube) drift down tumbling and lie on the ground before fading. Season note: harsingar blooms Aug to early Dec, so it fits the start of December only |  |
+| Stream flow (stream branch) | `env.stream` | object | branch | branch-owned | — | owned by the stream branch. Hooks: read animUniforms.uTime and uWind / uWindDir for ripples, and snowUniforms.uSnowCover for the banks |  |
+| Spring ripples and reflections (stream branch) | `env.spring` | object | branch | branch-owned | — | owned by the stream branch; same hooks. The hidden spring stays behind the café |  |
+
+Totals: branch-owned 2, draft 2, needs-mixamo 1, needs-mocap 1, ready-for-review 30 · 36 items
 <!-- END progress table -->

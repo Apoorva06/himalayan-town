@@ -157,3 +157,35 @@ describe('library manifest and licences (ANIM-19)', () => {
   })
   it('the shared skeleton list has no duplicates', () => expect(new Set(SHARED_BONES).size).toBe(SHARED_BONES.length))
 })
+
+describe('P2 weather and nature (ANIM-21)', async () => {
+  const { snowCoverAt, ChimeTrigger, flowerPhase } = await import('../../src/anim/life/weather')
+  it('snow cover rises while it snows, slows as it deepens, never passes the maximum', () => {
+    let prev = snowCoverAt(0, 0.1, 0.05)
+    expect(prev).toBe(0.1)
+    let firstStep = -1, lastStep = 0
+    for (let m = 1; m <= 120; m++) {
+      const c = snowCoverAt(m, 0.1, 0.05, 0.9)
+      expect(c).toBeGreaterThanOrEqual(prev); expect(c).toBeLessThanOrEqual(0.9)
+      if (firstStep < 0) firstStep = c - prev
+      lastStep = c - prev; prev = c
+    }
+    expect(lastStep).toBeLessThan(firstStep)
+    expect(snowCoverAt(30, 0.1, 0.05, 1, 0)).toBe(0.1) // no snowfall, no change
+  })
+  it('wind chimes ring on rising gusts, never in calm air, and not faster than the minimum gap', () => {
+    const calm = new ChimeTrigger()
+    for (let t = 0; t < 60; t += 0.1) expect(calm.update(t, 0.1, 0.2, 0)).toBe(0)
+    const c = new ChimeTrigger(0.45, 0.7)
+    let strikes = 0, last = -10
+    for (let t = 0; t < 60; t += 0.1) {
+      const g = 0.5 + 0.5 * Math.sin(t * 0.5)
+      if (c.update(t, g, 0.6, 0.5) > 0) { strikes++; expect(t - last).toBeGreaterThanOrEqual(0.7 - 1e-9); last = t }
+    }
+    expect(strikes).toBeGreaterThan(3)
+  })
+  it('flower phases stay in 0..1 and differ between flowers', () => {
+    const a = flowerPhase(5, 0.1, 14), b = flowerPhase(5, 0.7, 14)
+    expect(a).toBeGreaterThanOrEqual(0); expect(a).toBeLessThan(1); expect(a).not.toBeCloseTo(b)
+  })
+})
