@@ -2,6 +2,150 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## model-armchair-upholstered
+
+- File: `models/props/armchair-upholstered.glb`
+- Author: Kirill Sannikov (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/ArmChair_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (5626 triangles). Licence snapshot: assets-src/licences/2026-12-02_armchair-upholstered.pdf
+
+## model-basket-wicker
+
+- File: `models/props/basket-wicker.glb`
+- Author: Kuutti Siitonen (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/wicker_basket_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; reduced to about 15% of the triangles (meshoptimizer); textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (2862 triangles). Licence snapshot: assets-src/licences/2026-12-02_basket-wicker.pdf
+
+## model-chair-leather
+
+- File: `models/props/chair-leather.glb`
+- Author: James Ray Cock (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/dining_chair_02
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 25% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (5503 triangles). Licence snapshot: assets-src/licences/2026-12-02_chair-leather.pdf
+
+## model-chair-painted
+
+- File: `models/props/chair-painted.glb`
+- Author: Kuutti Siitonen (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/painted_wooden_chair_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (724 triangles). Licence snapshot: assets-src/licences/2026-12-02_chair-painted.pdf
+
+## model-compass
+
+- File: `models/props/compass.glb`
+- Author: Benny Weimer (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/seadogs_compass
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; reduced to about 40% of the triangles (meshoptimizer); textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (4657 triangles). Licence snapshot: assets-src/licences/2026-12-02_compass.pdf
+
+## model-jug-floral
+
+- File: `models/props/jug-floral.glb`
+- Author: Kuutti Siitonen (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/jug_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; reduced to about 60% of the triangles (meshoptimizer); textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (3540 triangles). Licence snapshot: assets-src/licences/2026-12-02_jug-floral.pdf
+
+## model-lantern-brass
+
+- File: `models/props/lantern-brass.glb`
+- Author: Bhargav Kubal (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/brass_diya_lantern
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 50% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (6445 triangles). Licence snapshot: assets-src/licences/2026-12-02_lantern-brass.pdf
+
+## model-lantern-kerosene
+
+- File: `models/props/lantern-kerosene.glb`
+- Author: Rajil Jose Macatangay (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/Lantern_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 20% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (8575 triangles). Licence snapshot: assets-src/licences/2026-12-02_lantern-kerosene.pdf
+
+## model-milk-can
+
+- File: `models/props/milk-can.glb`
+- Author: Anzor Lezhava (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/metal_jug
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; reduced to about 60% of the triangles (meshoptimizer); textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (3624 triangles). Licence snapshot: assets-src/licences/2026-12-02_milk-can.pdf
+
+## model-oil-lamp
+
+- File: `models/props/oil-lamp.glb`
+- Author: Monsta3D (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/vintage_oil_lamp
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; reduced to about 60% of the triangles (meshoptimizer); textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (4326 triangles). Licence snapshot: assets-src/licences/2026-12-02_oil-lamp.pdf
+
+## model-plate-carved
+
+- File: `models/props/plate-carved.glb`
+- Author: Jan Martens (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/carved_wooden_plate
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (2112 triangles). Licence snapshot: assets-src/licences/2026-12-02_plate-carved.pdf
+
+## model-postcards
+
+- File: `models/props/postcards.glb`
+- Author: James Ray Cock, Jurita Burger (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/postcard_set_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (2720 triangles). Licence snapshot: assets-src/licences/2026-12-02_postcards.pdf
+
+## model-pot-brass
+
+- File: `models/props/pot-brass.glb`
+- Author: Rico Cilliers (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/brass_pot_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (3760 triangles). Licence snapshot: assets-src/licences/2026-12-02_pot-brass.pdf
+
+## model-stool-block
+
+- File: `models/props/stool-block.glb`
+- Author: Kuutti Siitonen (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/wooden_stool_02
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 30% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (3342 triangles). Licence snapshot: assets-src/licences/2026-12-02_stool-block.pdf
+
+## model-stool-turned
+
+- File: `models/props/stool-turned.glb`
+- Author: Kuutti Siitonen (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/wooden_stool_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 35% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (5088 triangles). Licence snapshot: assets-src/licences/2026-12-02_stool-turned.pdf
+
+## model-table-round
+
+- File: `models/props/table-round.glb`
+- Author: Ulan Cabanilla (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/round_wooden_table_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 60% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (5184 triangles). Licence snapshot: assets-src/licences/2026-12-02_table-round.pdf
+
+## model-table-tea
+
+- File: `models/props/table-tea.glb`
+- Author: Kirill Sannikov (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/chinese_tea_table
+- Changes: Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (2508 triangles). Licence snapshot: assets-src/licences/2026-12-02_table-tea.pdf
+
+## model-tea-set
+
+- File: `models/props/tea-set.glb`
+- Author: James Ray Cock, Jurita Burger, Rico Cilliers (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/tea_set_01
+- Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; reduced to about 20% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (8058 triangles). Licence snapshot: assets-src/licences/2026-12-02_tea-set.pdf
+
 ## tex-carved-wood-color-1k
 
 - File: `textures/carved-wood/carved-wood_color_1k.jpg`
@@ -97,6 +241,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/forest_leaves_04
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_ground-forest.pdf
+
+## tex-map-world-vintage
+
+- File: `textures/maps/world-vintage.jpg`
+- Author: Project (own work); map data Natural Earth
+- Licence: own-work
+- Source: own-work
+- Changes: Vintage-style equirectangular world map drawn by tools/cafe/world_map.py from Natural Earth 1:110m land outlines (public domain, https://www.naturalearthdata.com/about/terms-of-use/); 1024 x 512 JPEG
 
 ## tex-plaster-clay-color-1k
 

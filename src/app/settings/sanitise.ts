@@ -1,12 +1,17 @@
 export type Quality = 'low' | 'medium' | 'high';
+export type CameraView = 'close' | 'first' | 'overhead';
 export interface Settings {
   quality: Quality;
   reducedMotion: boolean;
   music: number; ambient: number; voice: number; // 0..1
   muted: boolean;
+  /** Floating place names while walking (off by default: immersive). The tour overview always shows them. */
+  placeLabels: boolean;
+  /** Walking view: close behind (default), first person, or the high overhead navigation view. */
+  cameraMode: CameraView;
 }
 
-export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false };
+export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close' };
 
 /** Returns valid settings from untrusted input, falling back to defaults field by field. */
 export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Settings {
@@ -20,5 +25,7 @@ export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Setting
     ambient: volume(v.ambient, fallback.ambient),
     voice: volume(v.voice, fallback.voice),
     muted: bool(v.muted, fallback.muted),
+    placeLabels: bool(v.placeLabels, fallback.placeLabels),
+    cameraMode: v.cameraMode === 'close' || v.cameraMode === 'first' || v.cameraMode === 'overhead' ? v.cameraMode : fallback.cameraMode,
   };
 }

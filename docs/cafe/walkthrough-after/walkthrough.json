@@ -1,0 +1,645 @@
+{
+ "frames": [
+  {
+   "t": 17.007,
+   "label": "settle",
+   "mean": 105.1397562083427,
+   "dark": 0.26493055555555556,
+   "flat": 0.09930555555555555,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 17.438,
+   "label": "outside, facing the porch",
+   "mean": 105.15630651389851,
+   "dark": 0.2704861111111111,
+   "flat": 0.09715277777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 18.106,
+   "label": "outside, facing the porch",
+   "mean": 105.2887735416756,
+   "dark": 0.27,
+   "flat": 0.09840277777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 18.781,
+   "label": "outside, facing the porch",
+   "mean": 105.2808015972312,
+   "dark": 0.2701388888888889,
+   "flat": 0.09833333333333333,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 21.049,
+   "label": "walk in through the door",
+   "mean": 74.20046840277723,
+   "dark": 0.41347222222222224,
+   "flat": 0.06493055555555556,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 21.86,
+   "label": "walk in through the door",
+   "mean": 70.9089199166656,
+   "dark": 0.3113194444444444,
+   "flat": 0.04465277777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 22.65,
+   "label": "walk in through the door",
+   "mean": 69.44369877777743,
+   "dark": 0.2959027777777778,
+   "flat": 0.042916666666666665,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 24.567,
+   "label": "walk down the room past the communal table",
+   "mean": 67.26196241666669,
+   "dark": 0.27166666666666667,
+   "flat": 0.050277777777777775,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 25.263,
+   "label": "walk down the room past the communal table",
+   "mean": 65.38829276388753,
+   "dark": 0.27923611111111113,
+   "flat": 0.06173611111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 25.93,
+   "label": "face the fire",
+   "mean": 65.70301405555473,
+   "dark": 0.2764583333333333,
+   "flat": 0.07319444444444445,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 29.462,
+   "label": "look round the room",
+   "mean": 68.33082558333184,
+   "dark": 0.268125,
+   "flat": 0.05486111111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 30.347,
+   "label": "look round the room",
+   "mean": 69.85246327777617,
+   "dark": 0.2654861111111111,
+   "flat": 0.05354166666666667,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 31.066,
+   "label": "look round the room",
+   "mean": 74.47822388888811,
+   "dark": 0.26381944444444444,
+   "flat": 0.04819444444444444,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 32.153,
+   "label": "look round the room",
+   "mean": 72.33678936111147,
+   "dark": 0.25125,
+   "flat": 0.05465277777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 32.827,
+   "label": "look round the room",
+   "mean": 76.3402586805563,
+   "dark": 0.24993055555555554,
+   "flat": 0.04659722222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 33.604,
+   "label": "face the fire",
+   "mean": 66.7286712083338,
+   "dark": 0.2613888888888889,
+   "flat": 0.06333333333333334,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 34.145,
+   "label": "face the fire",
+   "mean": 65.46341238888836,
+   "dark": 0.27416666666666667,
+   "flat": 0.06868055555555555,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 34.565,
+   "label": "first person",
+   "mean": 88.54990322222285,
+   "dark": 0.18569444444444444,
+   "flat": 0.06722222222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 35.221,
+   "label": "first person",
+   "mean": 88.54990322222285,
+   "dark": 0.18569444444444444,
+   "flat": 0.06722222222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 35.752,
+   "label": "first person",
+   "mean": 88.54990322222285,
+   "dark": 0.18569444444444444,
+   "flat": 0.06722222222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 37.616,
+   "label": "first person, looking up at the ceiling (deliberate)",
+   "mean": 68.02677701388937,
+   "dark": 0.36951388888888886,
+   "flat": 0.12930555555555556,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 38.333,
+   "label": "first person, looking up at the ceiling (deliberate)",
+   "mean": 49.683263708334636,
+   "dark": 0.5883333333333334,
+   "flat": 0.21229166666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 39.034,
+   "label": "first person, looking up at the ceiling (deliberate)",
+   "mean": 37.5217382638885,
+   "dark": 0.7911111111111111,
+   "flat": 0.31854166666666667,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 39.551,
+   "label": "first person, looking up at the ceiling (deliberate)",
+   "mean": 35.4840674861105,
+   "dark": 0.8319444444444445,
+   "flat": 0.3415972222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 40.536,
+   "label": "first person, looking up at the ceiling (deliberate)",
+   "mean": 35.4840674861105,
+   "dark": 0.8319444444444445,
+   "flat": 0.3415972222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 41.032,
+   "label": "first person, looking up at the ceiling (deliberate)",
+   "mean": 35.4840674861105,
+   "dark": 0.8319444444444445,
+   "flat": 0.3415972222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 42.586,
+   "label": "overhead (levels the view)",
+   "mean": 72.51944326388764,
+   "dark": 0.23930555555555555,
+   "flat": 0.059166666666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 43.263,
+   "label": "overhead (levels the view)",
+   "mean": 72.51944326388764,
+   "dark": 0.23930555555555555,
+   "flat": 0.059166666666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 45.431,
+   "label": "back to the close view",
+   "mean": 65.73886737499959,
+   "dark": 0.2702777777777778,
+   "flat": 0.06472222222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 46.205,
+   "label": "back to the close view",
+   "mean": 65.75229374999951,
+   "dark": 0.27145833333333336,
+   "flat": 0.06506944444444444,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 47.659,
+   "label": "walk back towards the door",
+   "mean": 75.51057561110866,
+   "dark": 0.2877777777777778,
+   "flat": 0.051805555555555556,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 48.949,
+   "label": "walk back towards the door",
+   "mean": 64.1379973055543,
+   "dark": 0.38763888888888887,
+   "flat": 0.07569444444444444,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 49.874,
+   "label": "walk back towards the door",
+   "mean": 61.64848961110992,
+   "dark": 0.4386805555555556,
+   "flat": 0.07895833333333334,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 50.542,
+   "label": "walk back towards the door",
+   "mean": 61.7349505416652,
+   "dark": 0.4328472222222222,
+   "flat": 0.08,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 51.172,
+   "label": "walk back towards the door",
+   "mean": 62.456067541664694,
+   "dark": 0.4209027777777778,
+   "flat": 0.07791666666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 52.245,
+   "label": "walk back towards the door",
+   "mean": 63.69512524999971,
+   "dark": 0.49159722222222224,
+   "flat": 0.105625,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 53.197,
+   "label": "walk back towards the door",
+   "mean": 58.42924423611083,
+   "dark": 0.5277083333333333,
+   "flat": 0.09951388888888889,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 54.217,
+   "label": "walk out of the door",
+   "mean": 57.509772819444194,
+   "dark": 0.5555555555555556,
+   "flat": 0.09666666666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 56.618,
+   "label": "outside again, off the porch",
+   "mean": 116.69554868055627,
+   "dark": 0.13895833333333332,
+   "flat": 0.07097222222222223,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 57.759,
+   "label": "outside again, off the porch",
+   "mean": 69.80964527777148,
+   "dark": 0.48486111111111113,
+   "flat": 0.20840277777777777,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 58.747,
+   "label": "outside again, off the porch",
+   "mean": 86.07127115277386,
+   "dark": 0.4097222222222222,
+   "flat": 0.09791666666666667,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 59.395,
+   "label": "outside again, off the porch",
+   "mean": 87.83585615277471,
+   "dark": 0.4025,
+   "flat": 0.09,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 59.993,
+   "label": "outside again, off the porch",
+   "mean": 92.0424223888869,
+   "dark": 0.3595833333333333,
+   "flat": 0.11076388888888888,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 60.422,
+   "label": "outside again, off the porch",
+   "mean": 86.8413230555518,
+   "dark": 0.38763888888888887,
+   "flat": 0.11229166666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 61.192,
+   "label": "outside again, off the porch",
+   "mean": 96.94054399999901,
+   "dark": 0.3142361111111111,
+   "flat": 0.11361111111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 62.381,
+   "label": "along the front of the café",
+   "mean": 98.23369031944306,
+   "dark": 0.2879861111111111,
+   "flat": 0.09888888888888889,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 63.596,
+   "label": "along the front of the café",
+   "mean": 93.00081016666476,
+   "dark": 0.25840277777777776,
+   "flat": 0.0973611111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 64.362,
+   "label": "along the front of the café",
+   "mean": 90.33907684722067,
+   "dark": 0.2979861111111111,
+   "flat": 0.09131944444444444,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 64.947,
+   "label": "along the front of the café",
+   "mean": 90.94091212499856,
+   "dark": 0.29770833333333335,
+   "flat": 0.09340277777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 66.603,
+   "label": "along the front of the café",
+   "mean": 79.91345838888803,
+   "dark": 0.39402777777777775,
+   "flat": 0.09243055555555556,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 67.291,
+   "label": "along the front of the café",
+   "mean": 84.01254904166737,
+   "dark": 0.34729166666666667,
+   "flat": 0.10854166666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 68.545,
+   "label": "along the front of the café",
+   "mean": 86.2189542916697,
+   "dark": 0.39256944444444447,
+   "flat": 0.07361111111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 69.722,
+   "label": "along the front of the café",
+   "mean": 123.43401725001073,
+   "dark": 0.1951388888888889,
+   "flat": 0.15840277777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 70.357,
+   "label": "along the front of the café",
+   "mean": 121.69824927778728,
+   "dark": 0.20326388888888888,
+   "flat": 0.15854166666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 70.914,
+   "label": "along the front of the café",
+   "mean": 121.71850320834226,
+   "dark": 0.203125,
+   "flat": 0.16055555555555556,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 71.722,
+   "label": "along the front of the café",
+   "mean": 117.72849119445478,
+   "dark": 0.22055555555555556,
+   "flat": 0.12152777777777778,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 73.001,
+   "label": "past the north side wall",
+   "mean": 92.71987123611461,
+   "dark": 0.34708333333333335,
+   "flat": 0.10111111111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 73.909,
+   "label": "past the north side wall",
+   "mean": 79.83250234722503,
+   "dark": 0.42027777777777775,
+   "flat": 0.10104166666666667,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 74.482,
+   "label": "past the north side wall",
+   "mean": 80.05259722222468,
+   "dark": 0.42006944444444444,
+   "flat": 0.10618055555555556,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 76.141,
+   "label": "past the north side wall",
+   "mean": 103.2423844861182,
+   "dark": 0.2767361111111111,
+   "flat": 0.11708333333333333,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 77.424,
+   "label": "past the north side wall",
+   "mean": 86.2171287361132,
+   "dark": 0.4457638888888889,
+   "flat": 0.09854166666666667,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 78.536,
+   "label": "past the north side wall",
+   "mean": 78.15611472222182,
+   "dark": 0.42138888888888887,
+   "flat": 0.09659722222222222,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 79.078,
+   "label": "past the north side wall",
+   "mean": 78.27599636111078,
+   "dark": 0.42131944444444447,
+   "flat": 0.08986111111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 80.14,
+   "label": "past the north side wall",
+   "mean": 75.81189998611252,
+   "dark": 0.35583333333333333,
+   "flat": 0.0654861111111111,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 80.771,
+   "label": "past the north side wall",
+   "mean": 77.80920202777901,
+   "dark": 0.423125,
+   "flat": 0.08305555555555555,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 84.085,
+   "label": "round the back corner",
+   "mean": 79.72237477777952,
+   "dark": 0.34,
+   "flat": 0.08145833333333333,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 84.634,
+   "label": "round the back corner",
+   "mean": 83.85408140277978,
+   "dark": 0.308125,
+   "flat": 0.07881944444444444,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 85.848,
+   "label": "round the back corner",
+   "mean": 78.9574770277795,
+   "dark": 0.34958333333333336,
+   "flat": 0.09388888888888888,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 86.356,
+   "label": "round the back corner",
+   "mean": 82.42888344444626,
+   "dark": 0.3634722222222222,
+   "flat": 0.09291666666666666,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 87.362,
+   "label": "turn by the back corner",
+   "mean": 94.19862949999911,
+   "dark": 0.22701388888888888,
+   "flat": 0.12979166666666667,
+   "blocked": false,
+   "clipped": false
+  },
+  {
+   "t": 88.06,
+   "label": "turn by the back corner",
+   "mean": 70.87276931944744,
+   "dark": 0.46729166666666666,
+   "flat": 0.22333333333333333,
+   "blocked": false,
+   "clipped": false
+  }
+ ],
+ "blocked": 0,
+ "errors": []
+}
