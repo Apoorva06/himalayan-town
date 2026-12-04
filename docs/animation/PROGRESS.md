@@ -80,5 +80,59 @@ or stood in for them. When they return: both go on the shared skeleton; the fair
 | Wooden door opening and closing | `obj.door` | object | own-work | ready-for-review | — | heavy-door ease with a small settle; door.open / door.close |  |
 | Steam from drinks | `obj.steam.drinks` | object | own-work | ready-for-review | — | kulhad and cup wisps (steam.chai) |  |
 
-Totals: branch-owned 2, draft 5, needs-mixamo 1, needs-mocap 1, ready-for-review 39 · 48 items
+### P4 · Venue sets (49)
+
+| Animation | Id | Kind | Source | Status | Your mark | Quality note | Mixamo replacement |
+|---|---|---|---|---|---|---|---|
+| Santoor (seated, two mallets) | `santoor.play` | clip | own-work | draft | — | alternating wrist flicks with santoor.strike markers; real santoor technique (fast tremolo, the hands crossing) needs mocap for authenticity |  |
+| Guitar | `guitar.play` | clip | own-work | needs-mixamo | — | stand-in strum loop with guitar.strum markers | Guitar Playing |
+| Bansuri (flute) | `flute.play` | clip | own-work | needs-mocap | — | hands raised to the right of the mouth, head tilted, fingers lifting in turn; finger work needs mocap and finger bones |  |
+| Dhol | `dhol.play` | clip | own-work | draft | — | stick on the bass side, palm on the treble: dha-tin-dha-dha with dhol.beat markers | Playing Drums (base only) |
+| Singing with a microphone | `sing.mic` | clip | own-work | ready-for-review | — | mic at the mouth, slow sway, the free hand rises with the phrase | Singing |
+| Poetry recitation (seated, mushaira) | `poetry.recite` | clip | own-work | ready-for-review | — | the open hand rises on the second line; poetry.couplet marker cues the audience |  |
+| Storytelling gestures | `story.tell` | clip | own-work | ready-for-review | — | wider, leaning gestures than talking; looks between listeners |  |
+| Audience clapping (seated) | `audience.clap` | clip | own-work | ready-for-review | — | hands.clap markers; crowds also use performance.applause | Sitting Clap |
+| Audience "Wah!" | `audience.wah` | clip | own-work | ready-for-review | — | raised open hand and head tilt; audience.wah marker (TL.6) |  |
+| Performer bowing | `performer.bow` | clip | own-work | ready-for-review | — | hands together, bow from the hips; performance.bow marker | Quick Formal Bow |
+| Host drawing a token | `host.token` | clip | own-work | ready-for-review | — | reach into the bowl, lift, show the token; token.draw marker |  |
+| Group Nati | `nati.group` | clip | own-work | needs-mocap | — | linked arms, side steps together: rhythm placeholder (E06.1) |  |
+| Writing with a pen | `write.pen` | clip | own-work | ready-for-review | — | seated at the desk, small hand loops, head bowed | Writing |
+| Turning a page | `page.turn` | clip | own-work | ready-for-review | — | page.turn marker |  |
+| Folding a letter | `letter.fold` | clip | own-work | ready-for-review | — | two folds, paper.fold markers |  |
+| Putting a letter in an envelope | `letter.envelope` | clip | own-work | ready-for-review | — | letter.open marker (envelope sound) |  |
+| Wax sealing | `wax.seal` | clip | own-work | ready-for-review | — | wax stick tilted over the flap (wax.drip), then the brass seal pressed (letter.seal) |  |
+| Opening a letter | `letter.open` | clip | own-work | ready-for-review | — | letter.open marker |  |
+| Handing a letter over | `letter.handover` | clip | own-work | ready-for-review | — | offered with the right hand, left hand under the forearm (respectful), small bow; letter.give |  |
+| Posting a letter in the letterbox | `letter.post` | clip | own-work | ready-for-review | — | letter.post marker |  |
+| Mithu idle (blink, look, tilt, preen, hop, tail flick, ruffle, wing flutter) | `mithu.idle` | object | own-work | ready-for-review | — | data-driven idle on the stand-in; works on a rigged model through the bone map |  |
+| Mithu picks a card (walk to the cards, pick, return) | `mithu.pick` | object | own-work | ready-for-review | — | sequence from mithu.pick.start with a shared start time; fortune.parakeet, fortune.pick, mithu.pick.end |  |
+| Tarot shuffle | `tarot.shuffle` | clip | own-work | ready-for-review | — | overhand shuffle; fortune.shuffle markers |  |
+| Tarot spread | `tarot.spread` | clip | own-work | ready-for-review | — | one sweep across the cloth; tarot.spread |  |
+| Selecting a card (visitor) | `tarot.select` | clip | own-work | ready-for-review | — | the hand hovers, then touches one card; tarot.select |  |
+| Flipping a card | `tarot.flip` | clip | own-work | ready-for-review | — | card.flip marker at the turn |  |
+| Reader's gestures | `reader.gesture` | clip | own-work | ready-for-review | — | open palm to the visitor, pointing to a card |  |
+| Astrologer writing and explaining | `astro.chart` | clip | own-work | ready-for-review | — | writes figures, looks up, points back to the chart |  |
+| Shuffling cards (riffle) | `cards.shuffle` | clip | own-work | ready-for-review | — | cards.shuffle marker |  |
+| Dealing cards | `cards.deal` | clip | own-work | ready-for-review | — | four flicks to four seats; cards.deal markers with data.seat |  |
+| Picking up and placing a card | `card.place` | clip | own-work | ready-for-review | — | card.pick and card.place |  |
+| Rolling dice | `dice.roll` | clip | own-work | ready-for-review | — | shake in the hand, throw; dice.roll |  |
+| Moving a piece | `piece.move` | clip | own-work | ready-for-review | — | piece.place |  |
+| Celebrating a win | `game.celebrate` | clip | own-work | ready-for-review | — | contained joy: hands up, a laugh, a small clap; game.win | Cheering |
+| Writing a wish on a ribbon | `wish.write` | clip | own-work | ready-for-review | — | ribbon held in the left hand; wish.write |  |
+| Tying a ribbon | `ribbon.tie` | clip | own-work | ready-for-review | — | reach up, wrap, pull the knot; wish.tie |  |
+| Ribbons moving in the wind | `wish.ribbon.wind` | object | own-work | ready-for-review | — | cloth flutter from the town wind |  |
+| Magical particles | `wish.particles` | object | own-work | ready-for-review | — | warm sparkles drifting up (wish.sparkle) |  |
+| Wish becomes a light (option A) | `wish.to.light` | object | own-work | ready-for-review | — | preview option for the ritual branch: a light lifts from the knot and opens into a soft lamp |  |
+| Wish becomes a flower (option B) | `wish.to.flower` | object | own-work | ready-for-review | — | preview option for the ritual branch: a bud forms and opens petal by petal, glowing faintly |  |
+| The tree gradually lighting up | `tree.lightup` | object | own-work | ready-for-review | — | a wave of light climbs the tree (closing-ceremony feel); instanced glow points, no lights |  |
+| Lanterns being lit | `lanterns.lighting` | object | own-work | ready-for-review | — | match flare then the flame grows; emissive only; lantern.light |  |
+| The bridge moving very subtly | `bridge.sway` | object | own-work | ready-for-review | — | a few millimetres of give and a slow roll |  |
+| Bell swing | `temple.bell.swing` | object | own-work | ready-for-review | — | decaying pendulum after the strike, clapper lagging; temple.bell |  |
+| Diya flicker | `temple.diya` | object | own-work | ready-for-review | — | noise flame + oil glow flicker; no light |  |
+| Incense smoke | `temple.incense` | object | own-work | ready-for-review | — | thin rising curl |  |
+| Folding hands in prayer | `temple.pray` | clip | own-work | ready-for-review | — | palms together, head bowed, held | Praying |
+| Offering flowers | `offer.flowers` | clip | own-work | ready-for-review | — | cupped hands forward, a bow, release; flowers.offer |  |
+| Ringing the temple bell | `ring.bell` | clip | own-work | ready-for-review | — | reach up and pull; temple.bell at the strike |  |
+
+Totals: branch-owned 2, draft 7, needs-mixamo 2, needs-mocap 3, ready-for-review 83 · 97 items
 <!-- END progress table -->

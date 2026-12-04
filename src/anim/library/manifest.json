@@ -518,6 +518,504 @@
       "source": "own",
       "status": "ready-for-review",
       "quality": "kulhad and cup wisps (steam.chai)"
+    },
+    {
+      "id": "santoor.play",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Santoor (seated, two mallets)",
+      "kind": "clip",
+      "source": "own",
+      "status": "draft",
+      "quality": "alternating wrist flicks with santoor.strike markers; real santoor technique (fast tremolo, the hands crossing) needs mocap for authenticity"
+    },
+    {
+      "id": "guitar.play",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Guitar",
+      "kind": "clip",
+      "source": "own",
+      "status": "needs-mixamo",
+      "quality": "stand-in strum loop with guitar.strum markers",
+      "mixamo": "Guitar Playing"
+    },
+    {
+      "id": "flute.play",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Bansuri (flute)",
+      "kind": "clip",
+      "source": "own",
+      "status": "needs-mocap",
+      "quality": "hands raised to the right of the mouth, head tilted, fingers lifting in turn; finger work needs mocap and finger bones"
+    },
+    {
+      "id": "dhol.play",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Dhol",
+      "kind": "clip",
+      "source": "own",
+      "status": "draft",
+      "quality": "stick on the bass side, palm on the treble: dha-tin-dha-dha with dhol.beat markers",
+      "mixamo": "Playing Drums (base only)"
+    },
+    {
+      "id": "sing.mic",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Singing with a microphone",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "mic at the mouth, slow sway, the free hand rises with the phrase",
+      "mixamo": "Singing"
+    },
+    {
+      "id": "poetry.recite",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Poetry recitation (seated, mushaira)",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "the open hand rises on the second line; poetry.couplet marker cues the audience"
+    },
+    {
+      "id": "story.tell",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Storytelling gestures",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "wider, leaning gestures than talking; looks between listeners"
+    },
+    {
+      "id": "audience.clap",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Audience clapping (seated)",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "hands.clap markers; crowds also use performance.applause",
+      "mixamo": "Sitting Clap"
+    },
+    {
+      "id": "audience.wah",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Audience \"Wah!\"",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "raised open hand and head tilt; audience.wah marker (TL.6)"
+    },
+    {
+      "id": "performer.bow",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Performer bowing",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "hands together, bow from the hips; performance.bow marker",
+      "mixamo": "Quick Formal Bow"
+    },
+    {
+      "id": "host.token",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Host drawing a token",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "reach into the bowl, lift, show the token; token.draw marker"
+    },
+    {
+      "id": "nati.group",
+      "section": "P4",
+      "group": "Kashmiri stage",
+      "title": "Group Nati",
+      "kind": "clip",
+      "source": "own",
+      "status": "needs-mocap",
+      "quality": "linked arms, side steps together: rhythm placeholder (E06.1)"
+    },
+    {
+      "id": "write.pen",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Writing with a pen",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "seated at the desk, small hand loops, head bowed",
+      "mixamo": "Writing"
+    },
+    {
+      "id": "page.turn",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Turning a page",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "page.turn marker"
+    },
+    {
+      "id": "letter.fold",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Folding a letter",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "two folds, paper.fold markers"
+    },
+    {
+      "id": "letter.envelope",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Putting a letter in an envelope",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "letter.open marker (envelope sound)"
+    },
+    {
+      "id": "wax.seal",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Wax sealing",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "wax stick tilted over the flap (wax.drip), then the brass seal pressed (letter.seal)"
+    },
+    {
+      "id": "letter.open",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Opening a letter",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "letter.open marker"
+    },
+    {
+      "id": "letter.handover",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Handing a letter over",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "offered with the right hand, left hand under the forearm (respectful), small bow; letter.give"
+    },
+    {
+      "id": "letter.post",
+      "section": "P4",
+      "group": "Chitthi Ghar",
+      "title": "Posting a letter in the letterbox",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "letter.post marker"
+    },
+    {
+      "id": "mithu.idle",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Mithu idle (blink, look, tilt, preen, hop, tail flick, ruffle, wing flutter)",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "data-driven idle on the stand-in; works on a rigged model through the bone map"
+    },
+    {
+      "id": "mithu.pick",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Mithu picks a card (walk to the cards, pick, return)",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "sequence from mithu.pick.start with a shared start time; fortune.parakeet, fortune.pick, mithu.pick.end"
+    },
+    {
+      "id": "tarot.shuffle",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Tarot shuffle",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "overhand shuffle; fortune.shuffle markers"
+    },
+    {
+      "id": "tarot.spread",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Tarot spread",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "one sweep across the cloth; tarot.spread"
+    },
+    {
+      "id": "tarot.select",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Selecting a card (visitor)",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "the hand hovers, then touches one card; tarot.select"
+    },
+    {
+      "id": "tarot.flip",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Flipping a card",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "card.flip marker at the turn"
+    },
+    {
+      "id": "reader.gesture",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Reader's gestures",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "open palm to the visitor, pointing to a card"
+    },
+    {
+      "id": "astro.chart",
+      "section": "P4",
+      "group": "Fortune",
+      "title": "Astrologer writing and explaining",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "writes figures, looks up, points back to the chart"
+    },
+    {
+      "id": "cards.shuffle",
+      "section": "P4",
+      "group": "Games café",
+      "title": "Shuffling cards (riffle)",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "cards.shuffle marker"
+    },
+    {
+      "id": "cards.deal",
+      "section": "P4",
+      "group": "Games café",
+      "title": "Dealing cards",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "four flicks to four seats; cards.deal markers with data.seat"
+    },
+    {
+      "id": "card.place",
+      "section": "P4",
+      "group": "Games café",
+      "title": "Picking up and placing a card",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "card.pick and card.place"
+    },
+    {
+      "id": "dice.roll",
+      "section": "P4",
+      "group": "Games café",
+      "title": "Rolling dice",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "shake in the hand, throw; dice.roll"
+    },
+    {
+      "id": "piece.move",
+      "section": "P4",
+      "group": "Games café",
+      "title": "Moving a piece",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "piece.place"
+    },
+    {
+      "id": "game.celebrate",
+      "section": "P4",
+      "group": "Games café",
+      "title": "Celebrating a win",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "contained joy: hands up, a laugh, a small clap; game.win",
+      "mixamo": "Cheering"
+    },
+    {
+      "id": "wish.write",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Writing a wish on a ribbon",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "ribbon held in the left hand; wish.write"
+    },
+    {
+      "id": "ribbon.tie",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Tying a ribbon",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "reach up, wrap, pull the knot; wish.tie"
+    },
+    {
+      "id": "wish.ribbon.wind",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Ribbons moving in the wind",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "cloth flutter from the town wind"
+    },
+    {
+      "id": "wish.particles",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Magical particles",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "warm sparkles drifting up (wish.sparkle)"
+    },
+    {
+      "id": "wish.to.light",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Wish becomes a light (option A)",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "preview option for the ritual branch: a light lifts from the knot and opens into a soft lamp"
+    },
+    {
+      "id": "wish.to.flower",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Wish becomes a flower (option B)",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "preview option for the ritual branch: a bud forms and opens petal by petal, glowing faintly"
+    },
+    {
+      "id": "tree.lightup",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "The tree gradually lighting up",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "a wave of light climbs the tree (closing-ceremony feel); instanced glow points, no lights"
+    },
+    {
+      "id": "lanterns.lighting",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "Lanterns being lit",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "match flare then the flame grows; emissive only; lantern.light"
+    },
+    {
+      "id": "bridge.sway",
+      "section": "P4",
+      "group": "Wishing tree",
+      "title": "The bridge moving very subtly",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "a few millimetres of give and a slow roll"
+    },
+    {
+      "id": "temple.bell.swing",
+      "section": "P4",
+      "group": "Temple",
+      "title": "Bell swing",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "decaying pendulum after the strike, clapper lagging; temple.bell"
+    },
+    {
+      "id": "temple.diya",
+      "section": "P4",
+      "group": "Temple",
+      "title": "Diya flicker",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "noise flame + oil glow flicker; no light"
+    },
+    {
+      "id": "temple.incense",
+      "section": "P4",
+      "group": "Temple",
+      "title": "Incense smoke",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "thin rising curl"
+    },
+    {
+      "id": "temple.pray",
+      "section": "P4",
+      "group": "Temple",
+      "title": "Folding hands in prayer",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "palms together, head bowed, held",
+      "mixamo": "Praying"
+    },
+    {
+      "id": "offer.flowers",
+      "section": "P4",
+      "group": "Temple",
+      "title": "Offering flowers",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "cupped hands forward, a bow, release; flowers.offer"
+    },
+    {
+      "id": "ring.bell",
+      "section": "P4",
+      "group": "Temple",
+      "title": "Ringing the temple bell",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "reach up and pull; temple.bell at the strike"
     }
   ]
 }

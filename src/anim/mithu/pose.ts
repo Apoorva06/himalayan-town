@@ -73,6 +73,17 @@ export function idlePose(s: IdleState, blink: number, t: number, out: MithuChann
       out.tailPitch = 0.32 * (bump(u, 0.15, 0.12) + 0.7 * bump(u, 0.5, 0.12))
       out.tailYaw = side * 0.12 * bump(u, 0.3, 0.2)
       break
+    case 'flutter': {
+      // a short burst of wing beats on the perch (stretching, balancing): wings half open, quick beats, tail spread
+      const e = envelope(u, 0.15, 0.75)
+      const beat = 0.5 + 0.5 * Math.sin(u * Math.PI * 2 * 6)
+      out.wingL = out.wingR = e * (0.35 + 0.55 * beat)
+      out.tailPitch = 0.18 * e
+      out.bodyPitch = -0.08 * e
+      out.y = 0.006 * e * beat
+      out.fluff = 1 + 0.05 * e
+      break
+    }
     case 'ruffle': {
       const e = envelope(u, 0.2, 0.7)
       out.fluff = 1 + 0.14 * e

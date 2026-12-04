@@ -44,6 +44,10 @@ export class Character {
   readonly model: THREE.Object3D
   readonly mixer: THREE.AnimationMixer
   readonly clips = new Map<string, THREE.AnimationClip>()
+  /** hand-keyed clips not compiled yet: compiled on first play (shared by every character of this body) */
+  private pending = new Map<string, () => THREE.AnimationClip>()
+  /** ms spent compiling hand-keyed clips so far */
+  compileMs = 0
   readonly ref: ReferencePose
   readonly unit: number
   readonly footSpeeds: Record<string, number> = {}
@@ -60,6 +64,8 @@ export class Character {
   focus: THREE.AnimationAction | null = null
   mixerMs = 0
   private updates = 0
+  /** updates right after a play bind new tracks (one-off cost): left out of the average */
+  private warm = 0
 
   constructor(model: THREE.Object3D, opts: CharacterOptions) {
     this.model = model
@@ -69,7 +75,8 @@ export class Character {
     if (opts.share) {
       const o = opts.share
       this.ref = o.ref; this.unit = o.unit
-      for (const [k, v] of o.clips) this.clips.set(k, v)
+      ;(this as { clips: Map<string, THREE.AnimationClip> }).clips = o.clips
+      this.pending = o.pending
       Object.assign(this.footSpeeds, o.footSpeeds)
       model.scale.setScalar(this.unit)
       model.updateMatrixWorld(true)
@@ -100,7 +107,11 @@ export class Character {
       refs.set(base, r)
       return r
     }
-    for (const def of opts.handKeyed) this.clips.set(def.id, compilePoseClip(def, refFor(def.base), this.unit, (n) => findBone(model, n)?.name ?? n))
+    // compile lazily: references are captured now (cheap), each clip is built the first time it plays
+    for (const def of opts.handKeyed) {
+      const ref = refFor(def.base)
+      this.pending.set(def.id, () => compilePoseClip(def, ref, this.unit, (n) => findBone(model, n)?.name ?? n))
+    }
     const foot = findBone(model, 'LeftFoot') ?? model
     for (const id of ['walk', 'run', 'walk.b', 'run.b']) {
       const c = this.clips.get(id)
@@ -154,9 +165,23 @@ export class Character {
     })
   }
 
+  /** A clip by id, compiling a hand-keyed one on first use. */
+  clip(id: string): THREE.AnimationClip | undefined {
+    let c = this.clips.get(id)
+    if (c) return c
+    const make = this.pending.get(id)
+    if (!make) return undefined
+    const t0 = performance.now()
+    c = make()
+    this.compileMs += performance.now() - t0
+    this.clips.set(id, c)
+    this.pending.delete(id)
+    return c
+  }
+
   /** Play a library clip: a base clip directly, or a hand-keyed overlay on its base. */
   play(id: string, o: { loop?: boolean; fade?: number; speed?: number } = {}) {
-    const clip = this.clips.get(id)
+    const clip = this.clip(id)
     if (!clip) return false
     const fade = o.fade ?? 0.3
     const ud = (clip.userData ?? {}) as { base?: string; loop?: boolean; props?: PropAttach[]; reverse?: boolean }
@@ -189,6 +214,7 @@ export class Character {
     this.setProps(ud.props ?? [])
     this.prevTime = this.focus.time
     this.passes = 0
+    this.warm = 8
     return true
   }
 
@@ -209,6 +235,10 @@ export class Character {
   update(dt: number) {
     const t0 = performance.now()
     this.mixer.update(dt)
+    // retire actions whose fade-out has finished, so they stop costing mixer time
+    if ((this.updates & 15) === 0) for (const a of this.used) {
+      if (a !== this.base && a !== this.overlay && a.getEffectiveWeight() <= 0.001) { a.stop(); this.used.delete(a) }
+    }
     const f = this.focus
     if (f) {
       const clip = f.getClip()
@@ -226,7 +256,9 @@ export class Character {
     }
     // the first updates bind tracks and allocate mixers: leave them out of the cost average
     const ms = performance.now() - t0
-    if (++this.updates === 10) this.mixerMs = ms
-    else if (this.updates > 10) this.mixerMs += (ms - this.mixerMs) * 0.05
+    ++this.updates
+    if (this.warm > 0) this.warm--
+    else if (this.mixerMs === 0) this.mixerMs = ms
+    else this.mixerMs += (ms - this.mixerMs) * 0.05
   }
 }

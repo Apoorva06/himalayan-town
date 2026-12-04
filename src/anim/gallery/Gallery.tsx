@@ -14,6 +14,7 @@ import { AnimHub } from '../AnimHub'
 import { useAnimTask } from '../ambient'
 import type { Character } from '../library/character'
 import { useCharacter } from '../library/loader'
+import { HAND_KEYED_BY_ID } from '../library/clips'
 import manifestJson from '../library/manifest.json'
 import { Avatar } from '../../player/Avatar'
 import type { AnimTask } from '../scheduler'
@@ -46,6 +47,8 @@ const FRAMES: Record<string, { pos: [number, number, number]; target: [number, n
   seated: { pos: [1.6, 1.0, 2.6], target: [0, 0.15, 0] },
   object: { pos: [1.8, 1.5, 2.8], target: [0, 0.3, 0] },
   scene: { pos: [4.2, 2.6, 6.2], target: [0, 1.1, -0.6] },
+  perch: { pos: [0.7, 1.35, 1.0], target: [-0.12, 1.0, 0] },
+  high: { pos: [0.9, 2.1, 1.7], target: [0, 1.75, 0] },
 }
 
 function CharacterView({ body, clip, onReady }: { body: keyof typeof BODIES; clip: string; onReady: (c: Character) => void }) {
@@ -61,7 +64,7 @@ function CharacterView({ body, clip, onReady }: { body: keyof typeof BODIES; cli
 function Seat({ clip }: { clip: string }) {
   const ref = useRef<THREE.Mesh>(null)
   const floor = clip === 'sit.cross'
-  const seated = ['sit.down', 'sit.idle', 'sit.sofa', 'sit.cross'].includes(clip) || (MANIFEST.clips.find((c) => c.id === clip)?.quality ?? '').includes('seated')
+  const seated = ['sit.down', 'sit.idle'].includes(clip) || HAND_KEYED_BY_ID.get(clip)?.base === 'sit.idle'
   const task = useMemo<AnimTask>(() => {
     const v = new THREE.Vector3()
     return { id: 'gallery-seat', tier: 10, update: () => {
@@ -146,7 +149,7 @@ function GalleryMain() {
   }), [sound])
   useEffect(() => {
     if (sel.kind === 'object') { setFrame(OBJECT_PREVIEWS[sel.id]?.frame ?? 'object'); live.objectTime = 0; live.objectDuration = OBJECT_PREVIEWS[sel.id]?.duration ?? 8 }
-    else if (sel.id.startsWith('sit') || sel.group === 'Sitting' || /seated/i.test(sel.quality)) setFrame('seated')
+    else if (sel.id.startsWith('sit') || HAND_KEYED_BY_ID.get(sel.id)?.base === 'sit.idle') setFrame('seated')
     else setFrame((f) => (f === 'seated' || f === 'object' ? 'full body' : f))
   }, [sel])
 
@@ -221,7 +224,7 @@ function GalleryMain() {
               <span style={{ opacity: 0.85 }}>{sel.quality}{sel.mixamo ? ` · Mixamo: ${sel.mixamo}` : ''}</span><br />
               {body === 'town' && !isObject && <span style={{ color: '#ffb066' }}>The town avatar has no skeleton: it needs a rigged body on the shared skeleton (see AVATAR_ANIMATION_PLAN). </span>}
               {markers.length > 0 && <span style={{ opacity: 0.7 }}>markers: {[...new Set(markers.map((m) => m.event))].join(', ')} · sounds are soft placeholders</span>}
-              {character && !isObject && <span style={{ opacity: 0.6 }}> · mixer {character.mixerMs.toFixed(3)} ms · walk {character.footSpeeds.walk?.toFixed(2)} m/s, run {character.footSpeeds.run?.toFixed(2)} m/s</span>}
+              {character && !isObject && <span style={{ opacity: 0.6 }}> · mixer {character.mixerMs.toFixed(3)} ms · compiled so far {character.compileMs.toFixed(0)} ms · walk {character.footSpeeds.walk?.toFixed(2)} m/s, run {character.footSpeeds.run?.toFixed(2)} m/s</span>}
             </div>
             <div style={{ fontFamily: 'monospace', fontSize: 10, opacity: 0.75, width: 160 }}>{log.map((l, i) => <div key={i}>{l}</div>)}</div>
             <div>

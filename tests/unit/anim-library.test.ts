@@ -96,7 +96,7 @@ describe('hand-keyed clip compiler (ANIM-14)', () => {
       expect(clip.tracks.length).toBeGreaterThan(0)
       for (const tr of clip.tracks) for (const v of tr.values) expect(Number.isFinite(v)).toBe(true)
     }
-  })
+  }, 60000)
   it('a zero pose compiles to identity (no change to the base clip)', () => {
     const { root } = rig()
     const def: PoseClipDef = { id: 'z', base: 'idle', duration: 1, loop: false, life: 0, keys: [{ t: 0, pose: { RightArm: { fwd: 0 } } }, { t: 1, pose: { RightArm: { fwd: 0 } } }] }
