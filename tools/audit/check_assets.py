@@ -19,7 +19,7 @@ MANIFEST = 'assets.manifest.json'
 ATTRIBUTION = 'ATTRIBUTION.md'
 GENERATED = {MANIFEST, ATTRIBUTION, '.gitkeep'}
 
-KINDS = {'model', 'texture', 'audio', 'font', 'hdri'}
+KINDS = {'model', 'texture', 'audio', 'font', 'hdri', 'data'}  # data: a venue's venue.json (nav, lights, placements)
 # Anything not listed here is blocked, which covers NC, ND, editorial, personal-use and unknown.
 LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license'}
 REQUIRED = ('id', 'file', 'kind', 'source', 'author', 'license', 'addedOn')
@@ -62,7 +62,17 @@ def check_entry(entry, index):
 
 
 def image_size(data):
-    """(width, height) of PNG, JPEG or KTX2 bytes, or None."""
+    """(width, height) of PNG, JPEG, KTX2 or WebP bytes, or None."""
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP' and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b'VP8 ':  # lossy: 14-bit sizes after the frame tag and start code
+            w, h = struct.unpack('<HH', data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if chunk == b'VP8L':  # lossless: 14-bit sizes minus one, packed after the signature byte
+            bits = int.from_bytes(data[21:25], 'little')
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if chunk == b'VP8X':  # extended: 24-bit sizes minus one
+            return int.from_bytes(data[24:27], 'little') + 1, int.from_bytes(data[27:30], 'little') + 1
     if data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) >= 24:
         return struct.unpack('>II', data[16:24])
     if data[:12] == b'\xabKTX 20\xbb\r\n\x1a\n' and len(data) >= 28:
@@ -121,7 +131,7 @@ def check_budget(entry, data, budgets):
     if kind == 'texture':
         size = image_size(data)
         if size is None:
-            errors.append(f'{name}: cannot read image size (use PNG, JPEG or KTX2)')
+            errors.append(f'{name}: cannot read image size (use PNG, JPEG, KTX2 or WebP)')
         else:
             if max(size) > limit['maxDimension']:
                 errors.append(f'{name}: {size[0]}x{size[1]} is over {limit["maxDimension"]} px')

@@ -124,6 +124,23 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(self.model(glb(40000), 'landmark-detailed'), [])
         self.assertProblem(self.model(glb(40001), 'landmark-detailed'), 'triangles is over')
 
+    def test_venue_budget(self):  # whole walk-in venues (provisional, 4 Dec 2026): never loosens landmark-detailed
+        self.assertEqual(self.model(glb(150000), 'venue'), [])
+        self.assertProblem(self.model(glb(150001), 'venue'), 'triangles is over')
+        self.assertProblem(self.model(glb(40001), 'landmark-detailed'), 'triangles is over')
+
+    def test_venue_data_and_webp(self):
+        e = entry(id='venue-json', file='venues/v/venue.json', kind='data', budget='data')
+        self.assertEqual(self.run_audit([e], {'venues/v/venue.json': b'{}'}), [])
+        self.assertProblem(self.run_audit([e], {'venues/v/venue.json': b'0' * 600000}), 'over the data budget')
+        def webp(w, h):  # lossy VP8 header
+            frame = b'\0\0\0' + b'\x9d\x01\x2a' + struct.pack('<HH', w, h)
+            return b'RIFF' + struct.pack('<I', 4 + 8 + len(frame)) + b'WEBP' + b'VP8 ' + struct.pack('<I', len(frame)) + frame
+        t = entry(id='lightmap', file='venues/v/lightmap.webp')
+        self.assertEqual(self.run_audit([t], {'venues/v/lightmap.webp': webp(2048, 2048)}), [])
+        self.assertProblem(self.run_audit([t], {'venues/v/lightmap.webp': webp(4096, 4096)}), 'over 2048 px')
+        self.assertEqual(ca.image_size(webp(1024, 512)), (1024, 512))
+
     def test_audio_needs_budget_class(self):
         e = entry(id='fire', file='audio/fire.webm', kind='audio', budget='audio-oneshot')
         self.assertProblem(self.run_audit([e], {'audio/fire.webm': b'0' * 70000}), 'over the audio-oneshot budget')
