@@ -3,10 +3,12 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Sky } from '@react-three/drei';
 import * as THREE from 'three';
 import { HouseOfFortune } from '../world/buildings/houseOfFortune/HouseOfFortune';
-import { blockedLocal, cameraPose, HOF } from '../world/config/houseOfFortune';
+import { blockedLocal, cameraPose, collideCamera, HOF, wallBoxes } from '../world/config/houseOfFortune';
+const WALLS = wallBoxes();
 import { Avatar } from '../player/Avatar';
 import { input, useKeyboard } from '../player/input';
 import { drawSignAtlas, loadSignFonts } from '../world/buildings/houseOfFortune/signs';
+import { ATLAS as BOOK_ATLAS, drawSpineAtlas, loadBookFonts } from '../world/props/books/spines';
 import { createTownMaterial, initLibraryTextures, setGlowForLight, libraryMaterialsReady } from '../materials';
 
 /**
@@ -61,6 +63,14 @@ export const stats = { fps: 0, calls: 0, triangles: 0, geometries: 0, textures: 
   const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c);
   return c.toDataURL('image/png');
 };
+// used by tools/books/bake_spines.mjs: the shared book spine atlas as a PNG data URL
+(window as unknown as { __booksBake: () => Promise<string> }).__booksBake = async () => {
+  await loadBookFonts();
+  const c = document.createElement('canvas'); c.width = BOOK_ATLAS.width; c.height = BOOK_ATLAS.height; drawSpineAtlas(c);
+  return c.toDataURL('image/png');
+};
+// walkthrough driver (tools/fortune/walkthrough.mjs): place the walker directly; the venue camera follows as in play
+(window as unknown as { __hofDrive: (x: number, z: number, h: number) => void }).__hofDrive = (x, z, h) => { walker.x = x; walker.z = z; walker.heading = h; };
 const walker = SHOT ? { x: 3.7, z: 5.3, heading: Math.PI * 1.2 } : { x: 0, z: 6.5, heading: Math.PI };
 
 function Walker() {
@@ -84,6 +94,8 @@ function Walker() {
     if (SHOT) return;
     const pose = cameraPose(walker.x, walker.z, walker.heading);
     camera.position.lerp(target.set(...pose.pos), 1 - Math.pow(0.002, dt));
+    // the smoothed camera, too, never sits inside a wall: pull it in along the line to the walker (venue-local)
+    camera.position.set(...collideCamera([walker.x, 1.5, walker.z], [camera.position.x, camera.position.y, camera.position.z]));
     camera.lookAt(look.set(...pose.look));
   });
   // the town avatar is 2.08 m to the top of its cap: scaled to a 1.7 m person for honest proportions
@@ -100,6 +112,34 @@ function ShotCamera() {
     (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
     camera.lookAt(...s.look);
   }, [camera]);
+  return null;
+}
+
+/** Per-frame watch of everything that could flicker: roof/ceiling visibility, the close/far swap, the room light. */
+export const watch = { frames: 0, roofToggles: 0, ceilingToggles: 0, swapToggles: 0, lightJumps: 0, cameraInWall: 0 };
+(window as unknown as { __hofWatch: typeof watch }).__hofWatch = watch;
+function Watch() {
+  const { scene, camera } = useThree();
+  const last = useRef({ roof: true, ceiling: true, close: true, light: new THREE.Vector3(), intensity: -1 });
+  useFrame(() => {
+    const roof = scene.getObjectByName('roof'), ceiling = scene.getObjectByName('ceiling'), close = scene.getObjectByName('close');
+    const light = scene.getObjectByName('room-light') as THREE.PointLight | undefined;
+    const l = last.current;
+    watch.frames++;
+    if (roof && roof.visible !== l.roof) { watch.roofToggles++; l.roof = roof.visible; }
+    if (ceiling && ceiling.visible !== l.ceiling) { watch.ceilingToggles++; l.ceiling = ceiling.visible; }
+    if (close && close.visible !== l.close) { watch.swapToggles++; l.close = close.visible; }
+    if (light) {
+      // a jump: the light moved while it was still (partly) lit
+      if (!light.position.equals(l.light) && light.intensity > 0.05 && l.intensity > 0.05) watch.lightJumps++;
+      l.light.copy(light.position); l.intensity = light.intensity;
+    }
+    if (blockedLocal(camera.position.x, camera.position.z, 0.02, WALLS) && camera.position.y < HOF.heights.wall) {
+      // the camera centre inside a wall or furniture box below the wall top (a near-plane clip through geometry)
+      const inOpening = HOF.doors.some((d) => camera.position.x > d.x0 && camera.position.x < d.x1 && camera.position.y < d.height);
+      if (!inOpening) watch.cameraInWall++;
+    }
+  });
   return null;
 }
 
@@ -174,6 +214,7 @@ export default function FortunePreview() {
         <Walker />
         <ShotCamera />
         <Stats />
+        <Watch />
       </Canvas>
       <div style={{ position: 'fixed', top: 12, left: 12, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
         <div style={{ fontSize: 22 }}>The House of Fortune — Kismat Ka Pitara (dev preview)</div>

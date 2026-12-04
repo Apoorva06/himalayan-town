@@ -17,15 +17,16 @@ const SHOTS = ['1-street-approach', '2-front-elevation', '3-mithu', '4-free-taro
 const args = process.argv.slice(2)
 mkdirSync(OUT, { recursive: true })
 
-const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--ignore-gpu-blocklist', '--window-position=0,0', '--disable-gpu-vsync', '--disable-frame-rate-limit'] })
+const browser = await chromium.launch({ channel: 'chrome', headless: false, args: [...(process.env.SWIFT === '1' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []), '--ignore-gpu-blocklist', '--window-position=0,0', '--disable-gpu-vsync', '--disable-frame-rate-limit'] })
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })
+page.setDefaultTimeout(process.env.SWIFT === '1' ? 300000 : 30000)
 const errors = []
 page.on('pageerror', (e) => errors.push(String(e)))
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
 
 async function open(query) {
   await page.goto(`${URL}?venue=fortune${query}`)
-  await page.waitForFunction(() => window.__hof?.ready === true, null, { timeout: 120000 })
+  await page.waitForFunction(() => window.__hof?.ready === true, null, { timeout: 600000 })
   await page.waitForTimeout(2500)
 }
 
@@ -43,9 +44,10 @@ if (args[0] === 'perf') {
   writeFileSync(path.join(OUT, 'perf.json'), JSON.stringify({ date: new Date().toISOString(), viewport: '1600x900', rows, errors }, null, 1))
 } else {
   for (const shot of args.length ? args : SHOTS) {
-    const time = shot.startsWith('8') || shot.startsWith('c1') || shot.startsWith('c3') ? 'evening' : 'dusk'
+    // TIME=evening re-shoots chosen views in the lantern-lit evening, saved with an -evening suffix
+    const time = process.env.TIME ?? (shot.startsWith('8') || shot.startsWith('c1') || shot.startsWith('c3') ? 'evening' : 'dusk')
     await open(`&shot=${shot}&time=${time}`)
-    await page.screenshot({ path: path.join(OUT, `${shot}.png`) })
+    await page.screenshot({ path: path.join(OUT, `${shot}${process.env.TIME ? `-${time}` : ''}.png`) })
     console.log('wrote', shot)
   }
 }

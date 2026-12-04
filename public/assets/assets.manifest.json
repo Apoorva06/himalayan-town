@@ -1782,6 +1782,17 @@
       "addedOn": "2026-12-04",
       "modifications": "House of Fortune signs, kundali charts and papers painted on a canvas by src/world/buildings/houseOfFortune/signs.ts (own design); lettering set in Tiro Devanagari Hindi and Kalam (OFL-1.1, the shared font files; OFL allows text rendered with the fonts to be used freely). Baked by tools/fortune/bake_signs.mjs and encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2.",
       "budget": "texture"
+    },
+    {
+      "id": "tex-books-spines-atlas-ktx2",
+      "file": "textures/books/spines-atlas.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Shared book library (VR.2 start): 63 own-design book spines and a page-edge cell painted by src/world/props/books/spines.ts. Titles are public-domain classics or invented (src/world/props/books/titles.json); no cover art copied. Lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, rendered text). Baked by tools/books/bake_spines.mjs; KTX2 (ETC1S, mipmaps) with toktx 4.4.2.",
+      "budget": "texture"
     }
   ]
 }

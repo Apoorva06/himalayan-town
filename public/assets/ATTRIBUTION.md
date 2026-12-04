@@ -2,6 +2,14 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## tex-books-spines-atlas-ktx2
+
+- File: `textures/books/spines-atlas.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Shared book library (VR.2 start): 63 own-design book spines and a page-edge cell painted by src/world/props/books/spines.ts. Titles are public-domain classics or invented (src/world/props/books/titles.json); no cover art copied. Lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, rendered text). Baked by tools/books/bake_spines.mjs; KTX2 (ETC1S, mipmaps) with toktx 4.4.2.
+
 ## tex-candle-wax-color-256
 
 - File: `textures/candle-wax/candle-wax_color_256.jpg`

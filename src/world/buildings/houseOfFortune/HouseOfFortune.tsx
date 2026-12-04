@@ -9,6 +9,7 @@ import { createVenueMaterials, paneMaterials } from './materials';
 import { Mithu } from './Mithu';
 import { drawSignAtlas, fringeTexture, glowTexture, latticeTexture, loadSignFonts, regionUV } from './signs';
 import { quad } from './kit';
+import { Books } from '../../props/books/Books';
 
 export interface HouseOfFortuneProps {
   /** World position of the footprint centre (default: the proposed site in houseOfFortune.json). */
@@ -33,7 +34,7 @@ const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
 let atlasLoader: KTX2Loader | null = null;
 
 /** Soft additive quads: floor and table pools (flat) or halos around flames (camera-facing), one draw call each. */
-function Glows({ spots, texture, facing, colour }: { spots: Glow[]; texture: THREE.Texture; facing: boolean; colour: string }) {
+function Glows({ spots, texture, facing, colour, scale = 1 }: { spots: Glow[]; texture: THREE.Texture; facing: boolean; colour: string; scale?: number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const m = useMemo(() => new THREE.Matrix4(), []), q = useMemo(() => new THREE.Quaternion(), []), pq = useMemo(() => new THREE.Quaternion(), []);
   const flat = useMemo(() => new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), []);
@@ -41,12 +42,12 @@ function Glows({ spots, texture, facing, colour }: { spots: Glow[]; texture: THR
     const mesh = ref.current!;
     spots.forEach((s, i) => {
       mesh.setMatrixAt(i, m.compose(new THREE.Vector3(s.x, s.y, s.z), flat, new THREE.Vector3(s.size, s.size, 1)));
-      mesh.setColorAt(i, new THREE.Color(colour).multiplyScalar(s.strength));
+      mesh.setColorAt(i, new THREE.Color(colour).multiplyScalar(s.strength * scale));
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [spots, colour, m, flat]);
+  }, [spots, colour, m, flat, scale]);
   useFrame(({ camera }) => {
     const mesh = ref.current;
     if (!facing || !mesh?.parent || !mesh.visible) return;
@@ -74,6 +75,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   const built = useMemo(() => buildHouse(), []);
   const far = useMemo(() => buildFar(), []);
   const mats = useMemo(() => createVenueMaterials(), []);
+  const matsIn = useMemo(() => createVenueMaterials(true), []);
   const panes = useMemo(() => paneMaterials(), []);
   const lattice = useMemo(() => {
     const t = latticeTexture();
@@ -117,12 +119,16 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   const verandaLight = useRef<THREE.PointLight>(null);
   const local = useMemo(() => new THREE.Vector3(), []);
   const isFar = useRef(false);
+  const cutState = useRef({ roof: false, ceiling: false });
+  // the moving room light: which room it serves and its fade (0..1); it fades out, moves, fades in (no jump)
+  const roomFade = useRef({ at: 'tarot' as 'tarot' | 'astrology', level: 1 });
 
-  useFrame(({ camera }) => {
+  useFrame(({ camera }, rawDt) => {
+    const dt = Math.min(rawDt, 0.05);
     if (!root.current) return;
     root.current.worldToLocal(local.copy(camera.position));
     const inside = underRoof(local.x, local.z, 0.4) && local.y < HOF.heights.ridge + 0.5;
-    const cut = cutawayFor(local.x, local.y, local.z);
+    const cut = (cutState.current = cutawayFor(local.x, local.y, local.z, cutState.current));
     if (groups.current.roof) groups.current.roof.visible = !(cutaway === 'on' || (cutaway === 'auto' && cut.roof));
     if (groups.current.ceiling) groups.current.ceiling.visible = !(cutaway === 'on' || (cutaway === 'auto' && cut.ceiling));
     const dist = Math.hypot(local.x, local.z);
@@ -135,13 +141,15 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
     }
     const near = (inside || dist < cullDistance || cutaway === 'on') && !isFar.current;
     if (groups.current.interior) groups.current.interior.visible = near;
-    // the second real light follows the camera into a room (the other room keeps its lantern glow and baked pools)
+    // the second real light follows the camera into a room (the other room keeps its lantern glow and baked pools).
+    // It cross-fades: dims to 0 in about 0.15 s, moves, comes back up, so the lighting never jumps between frames.
     if (roomLight.current) {
       const room = roomAt(local.x, local.z);
-      const which = room === 'astrology_room' || (room !== 'tarot_room' && local.x > 0) ? 'astrology' : 'tarot';
-      roomLight.current.position.set(...HOF.lights.room[which]);
-      // town rule: the light count never changes at runtime (hiding a light recompiles every shader); dim to 0 instead
-      roomLight.current.intensity = lights && near ? HOF.lights.room.intensity : 0;
+      const want = room === 'astrology_room' ? 'astrology' : room === 'tarot_room' ? 'tarot' : local.x > 0.6 ? 'astrology' : local.x < -0.6 ? 'tarot' : roomFade.current.at;
+      const f = roomFade.current, step = Math.min(1, dt * 7);
+      if (want !== f.at) { f.level = Math.max(0, f.level - step); if (f.level === 0) f.at = want; } else f.level = Math.min(1, f.level + step);
+      roomLight.current.position.set(...HOF.lights.room[f.at]);
+      roomLight.current.intensity = lights && near ? HOF.lights.room.intensity * f.level : 0;
     }
     if (verandaLight.current) verandaLight.current.intensity = lights ? HOF.lights.veranda.intensity : 0;
   });
@@ -152,7 +160,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
     return (
       <group key={group} name={group} ref={(g) => { groups.current[group] = g; }}>
         {[...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => (
-          <mesh key={mat} name={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />
+          <mesh key={mat} name={`${group}:${mat}`} geometry={geometry} material={(group === 'interior' || group === 'ceiling' ? matsIn : mats)[mat]} />
         ))}
       </group>
     );
@@ -177,14 +185,15 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
         <mesh name="far-signs" geometry={farSignGeo} material={signMat} />
       </group>
       <mesh name="window-glow" geometry={built.panes.warm} material={panes.warm} />
-      <Glows spots={built.pools.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffc98a" />
-      <Glows spots={built.flames.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#ffd9a8" />
+      <Glows spots={built.pools.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffe4c4" scale={0.6} />
+      <Glows spots={built.flames.filter((p) => p.z > HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#fff0dc" scale={0.7} />
       <group name="interior" ref={(g) => { groups.current.interior = g; }}>
         {partGroup('interior')}
         {partGroup('ceiling')}
+        <Books books={built.books} name="hof-books" />
         <mesh name="snow-windows" geometry={built.panes.cool} material={panes.cool} />
-        <Glows spots={built.pools.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffc98a" />
-        <Glows spots={built.flames.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#ffd9a8" />
+        <Glows spots={built.pools.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffe4c4" scale={0.6} />
+        <Glows spots={built.flames.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#fff0dc" scale={0.7} />
       </group>
       {/* exactly two real point lights, always mounted, outside every group that is hidden or culled */}
       <pointLight ref={verandaLight} name="veranda-light" position={[L.veranda.x, L.veranda.y, L.veranda.z]} color={L.veranda.color} intensity={L.veranda.intensity} distance={L.veranda.distance} decay={2} />

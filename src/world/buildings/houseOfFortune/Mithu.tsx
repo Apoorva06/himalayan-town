@@ -4,83 +4,143 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
- * Mithu: own-work stand-in for a rose-ringed parakeet (Psittacula krameri), at real size: about 40 cm from beak to tail
- * tip, of which the tail is about 22 cm. Male colouring: green, red hooked beak, black chin stripe and a black and rose
- * neck ring, a blue-tinged nape, a long tapering tail with blue-green centre feathers. Perched on its crossbar, never caged.
- * To be replaced by a CC-BY / CC0 model when the user downloads one (candidates in docs/fortune/MITHU_MODEL.md).
+ * Mithu: own-work stand-in for a male rose-ringed parakeet (Psittacula krameri manillensis) at real size: about 40 cm from
+ * beak to tail tip, of which the two long central tail feathers are about 22 cm. Sculpted, not primitive: a lathe-turned
+ * body with a parakeet's slim upright silhouette, a rounded head, a curved red hooked beak, the black chin stripe and the
+ * black-and-rose neck ring, folded wings with painted flight feathers, and a long tapering graduated tail that shades from
+ * green to blue-green. Feathers are painted on a canvas (green gradients, feather scallops) by featherTexture().
+ * To be replaced by a CC-BY model when the user downloads one (docs/fortune/MITHU_MODEL.md has the swap path).
  * Idle: an occasional head tilt and blink (a few multiplications per frame; nothing when `animate` is false).
- * Local frame: feet at the origin, the bird faces +z.
+ * Local frame: feet at the origin on the perch bar, the bird faces +z.
  */
+
+/** A tube along a curve whose radius tapers from r0 to r1; sx/sz flatten it (feathers), colours shade from c0 to c1. */
+function taperTube(points: THREE.Vector3[], r0: number, r1: number, sx = 1, sz = 1, c0 = '#ffffff', c1 = '#ffffff', radial = 8, seg = 14): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3(points);
+  const frames = curve.computeFrenetFrames(seg, false);
+  const pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [];
+  const a = new THREE.Color(c0), b = new THREE.Color(c1), c = new THREE.Color();
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg, p = curve.getPointAt(t), r = r0 + (r1 - r0) * t;
+    c.copy(a).lerp(b, t);
+    for (let j = 0; j <= radial; j++) {
+      const ang = (j / radial) * Math.PI * 2;
+      const n = frames.normals[i].clone().multiplyScalar(Math.cos(ang) * r * sx).add(frames.binormals[i].clone().multiplyScalar(Math.sin(ang) * r * sz));
+      pos.push(p.x + n.x, p.y + n.y, p.z + n.z); col.push(c.r, c.g, c.b); uv.push(j / radial, t);
+    }
+  }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < radial; j++) { const q = i * (radial + 1) + j, w = q + radial + 1; idx.push(q, w, q + 1, q + 1, w, w + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+/** Painted plumage: a green gradient (yellow-green belly, deeper back) with soft feather scallops; v runs along the body. */
+function featherTexture(kind: 'body' | 'wing'): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d')!;
+  const grad = g.createLinearGradient(0, 0, 256, 0);   // u around the body: belly (0.5) lighter, back (0 / 1) deeper
+  if (kind === 'body') { grad.addColorStop(0, '#3f8f2c'); grad.addColorStop(0.5, '#9ccc5a'); grad.addColorStop(1, '#3f8f2c'); }
+  else { grad.addColorStop(0, '#2f7a26'); grad.addColorStop(1, '#4a9a34'); }
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += kind === 'body' ? 10 : 14) for (let x = (y / 10) % 2 ? 0 : 8; x < 256; x += 16) {
+    g.strokeStyle = kind === 'body' ? 'rgba(30,70,20,0.22)' : 'rgba(20,50,15,0.35)'; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(x, y, 8, 0.2, Math.PI - 0.2); g.stroke();
+  }
+  if (kind === 'wing') {
+    // flight feathers along the lower wing: long dark-edged vanes
+    for (let x = 6; x < 256; x += 22) { g.fillStyle = 'rgba(20,60,30,0.55)'; g.fillRect(x, 150, 3, 106); g.fillStyle = 'rgba(70,140,110,0.35)'; g.fillRect(x + 4, 160, 14, 96); }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 export function Mithu({ animate = true }: { animate?: boolean }) {
   const head = useRef<THREE.Group>(null);
   const lids = useRef<THREE.Mesh>(null);
-  const parts = useMemo(() => {
-    const ell = (rx: number, ry: number, rz: number, x: number, y: number, z: number, rotX = 0) => new THREE.SphereGeometry(1, 14, 10).scale(rx, ry, rz).rotateX(rotX).translate(x, y, z);
-    const strip = (geos: THREE.BufferGeometry[]) => mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)).map((g) => { for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); return g; }))!;
-    // body: an upright, slightly forward-leaning egg; wings folded along the back; tail behind and down
-    const body = strip([ell(0.045, 0.075, 0.05, 0, 0.075, 0.005, -0.35), ell(0.04, 0.03, 0.045, 0, 0.12, 0.02)]);
-    const wings = strip([ell(0.022, 0.07, 0.045, -0.035, 0.08, -0.01, -0.5), ell(0.022, 0.07, 0.045, 0.035, 0.08, -0.01, -0.5)]);
-    const tailGeo = (len: number, w: number, x: number, bend: number) => {
-      const g = new THREE.ConeGeometry(w, len, 4, 1).rotateX(Math.PI).scale(1, 1, 0.25).translate(0, -len / 2, 0);
-      return g.rotateX(0.45 + bend).translate(x, 0.04, -0.05);
-    };
-    const tail = strip([tailGeo(0.23, 0.016, 0, 0), tailGeo(0.17, 0.014, -0.008, 0.04), tailGeo(0.17, 0.014, 0.008, 0.04)]);
-    const tailTip = strip([tailGeo(0.23, 0.0085, 0, 0).translate(0, -0.0005, -0.003)]);
-    const headG = strip([ell(0.036, 0.034, 0.038, 0, 0, 0)]);
-    const nape = strip([ell(0.03, 0.02, 0.026, 0, 0.01, -0.016)]);
-    // hooked red beak: an upper mandible cone curving down, a small lower mandible
-    const upper = new THREE.ConeGeometry(0.014, 0.034, 8).rotateX(Math.PI / 2 + 0.75).translate(0, -0.008, 0.042);
-    const lower = new THREE.ConeGeometry(0.009, 0.016, 6).rotateX(Math.PI / 2 - 0.3).translate(0, -0.02, 0.035);
-    const beak = strip([upper, lower]);
-    const ring = strip([new THREE.TorusGeometry(0.036, 0.0035, 5, 20, Math.PI * 1.3).rotateX(Math.PI / 2 - 0.35).rotateY(Math.PI * 0.85).translate(0, -0.03, -0.004),
-      new THREE.BoxGeometry(0.012, 0.016, 0.006).translate(0, -0.03, 0.036)]);
-    const rose = strip([new THREE.TorusGeometry(0.037, 0.0025, 5, 20, Math.PI * 1.1).rotateX(Math.PI / 2 - 0.35).rotateY(Math.PI * 0.95).translate(0, -0.022, -0.008)]);
-    const eyes = strip([ell(0.0065, 0.0065, 0.004, -0.031, 0.006, 0.014), ell(0.0065, 0.0065, 0.004, 0.031, 0.006, 0.014)]);
-    const eyeRings = strip([new THREE.TorusGeometry(0.0072, 0.0016, 4, 12).rotateY(Math.PI / 2).translate(-0.0325, 0.006, 0.014), new THREE.TorusGeometry(0.0072, 0.0016, 4, 12).rotateY(Math.PI / 2).translate(0.0325, 0.006, 0.014)]);
-    const feet = strip([-0.015, 0.015].flatMap((x) => [new THREE.CylinderGeometry(0.004, 0.004, 0.022, 5).translate(x, 0.011, 0.005),
-      new THREE.CylinderGeometry(0.0035, 0.0035, 0.025, 5).rotateZ(Math.PI / 2).translate(x, 0.001, 0.008)]));
-    const lid = strip([ell(0.0075, 0.0075, 0.005, -0.031, 0.006, 0.014), ell(0.0075, 0.0075, 0.005, 0.031, 0.006, 0.014)]);
-    return { body, wings, tail, tailTip, headG, nape, beak, ring, rose, eyes, eyeRings, feet, lid };
+  const geo = useMemo(() => {
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    const strip = (list: THREE.BufferGeometry[]) => mergeGeometries(list.map((g) => {
+      const n = g.index ? g.toNonIndexed() : g;
+      if (!n.getAttribute('color')) n.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n.getAttribute('position').count * 3).fill(1), 3));
+      if (!n.getAttribute('uv')) n.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(n.getAttribute('position').count * 2), 2));
+      for (const k of Object.keys(n.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(k)) n.deleteAttribute(k);
+      return n;
+    }))!;
+    // body: a lathe profile from the vent (0) to the neck (0.15), slim and upright, tilted about 25 degrees forward
+    const body = new THREE.LatheGeometry([[0.001, 0], [0.022, 0.01], [0.036, 0.035], [0.043, 0.07], [0.041, 0.1], [0.033, 0.13], [0.026, 0.15], [0.001, 0.16]]
+      .map(([r, h]) => new THREE.Vector2(r, h)), 16);
+    body.rotateY(Math.PI).scale(1, 1, 1.12).rotateX(0.42).translate(0, 0.03, -0.012);
+    // folded wings: long teardrops along the back, ending over the tail base
+    const wing = (sx: number) => taperTube([V(sx * 0.03, 0.15, 0.0), V(sx * 0.038, 0.11, -0.03), V(sx * 0.03, 0.05, -0.06), V(sx * 0.014, 0.0, -0.085)], 0.026, 0.006, 0.45, 1, '#ffffff', '#cfe0c0', 10, 12);
+    // tail: two long central feathers and graduated side feathers, green to blue-green, flattened
+    const tailFeather = (x: number, len: number, w: number) => taperTube([V(x, 0.02, -0.07), V(x * 1.4, -0.06, -0.11), V(x * 1.8, -0.14 * len / 0.22, -0.14), V(x * 2, -0.2 * len / 0.22, -0.16)], w, w * 0.18, 1, 0.28, '#4f9a3c', '#3d8a96', 6, 14);
+    const tail = [tailFeather(0, 0.22, 0.012), tailFeather(-0.006, 0.2, 0.011), tailFeather(0.007, 0.17, 0.011), tailFeather(-0.011, 0.12, 0.01), tailFeather(0.012, 0.1, 0.01)];
+    // head: rounded, slightly longer than high; a blue-grey wash on the nape
+    const headG = new THREE.SphereGeometry(0.032, 18, 14).scale(0.95, 0.92, 1.05);
+    const nape = new THREE.SphereGeometry(0.026, 12, 10).scale(1, 0.8, 1).translate(0, 0.012, -0.016);
+    // hooked beak: a short thick upper mandible curving down, a small lower one
+    const upper = taperTube([V(0, 0.006, 0.024), V(0, 0.004, 0.04), V(0, -0.008, 0.05), V(0, -0.022, 0.046)], 0.011, 0.0015, 0.85, 1, '#d0301f', '#b02018', 8, 10);
+    const lower = taperTube([V(0, -0.012, 0.026), V(0, -0.018, 0.036), V(0, -0.02, 0.04)], 0.008, 0.002, 0.9, 0.8, '#a8261c', '#8a1e16', 6, 6);
+    // black chin stripe and the collar: black ring, rose ring above it at the back
+    const chin = new THREE.TorusGeometry(0.03, 0.004, 6, 20, Math.PI * 0.9).rotateX(Math.PI / 2 - 0.5).rotateY(-Math.PI * 0.45 + Math.PI).translate(0, -0.022, 0.006);
+    const collarB = new THREE.TorusGeometry(0.031, 0.0032, 6, 22, Math.PI * 1.35).rotateX(Math.PI / 2 - 0.35).rotateY(Math.PI * 0.82).translate(0, -0.03, -0.004);
+    const collarR = new THREE.TorusGeometry(0.032, 0.0028, 6, 22, Math.PI * 1.1).rotateX(Math.PI / 2 - 0.35).rotateY(Math.PI * 0.95).translate(0, -0.023, -0.008);
+    const eyes = [-1, 1].map((s) => new THREE.SphereGeometry(0.0058, 10, 8).translate(s * 0.028, 0.006, 0.014));
+    const rings = [-1, 1].map((s) => new THREE.TorusGeometry(0.0068, 0.0015, 5, 14).rotateY(Math.PI / 2).translate(s * 0.0285, 0.006, 0.014));
+    const lid = [-1, 1].map((s) => new THREE.SphereGeometry(0.0072, 10, 8).scale(0.7, 1, 1).translate(s * 0.028, 0.006, 0.014));
+    // zygodactyl feet gripping the bar (two toes forward, two back), grey
+    const toes: THREE.BufferGeometry[] = [];
+    for (const s of [-1, 1]) {
+      toes.push(new THREE.CylinderGeometry(0.0035, 0.004, 0.02, 6).translate(s * 0.014, 0.012, 0.0));
+      for (const [dz, dy] of [[0.014, -0.004], [-0.014, -0.004]]) toes.push(taperTube([V(s * 0.014, 0.002, 0), V(s * 0.015, -0.002, dz * 0.7), V(s * 0.016, dy - 0.008, dz)], 0.0028, 0.0014, 1, 1, '#9a948a', '#6a655e', 5, 5));
+    }
+    return { body: strip([body]), wings: strip([wing(-1), wing(1)]), tail: strip(tail), head: strip([headG]), nape: strip([nape]), beak: strip([upper, lower]),
+      black: strip([chin, collarB]), rose: strip([collarR]), eyes: strip(eyes), rings: strip(rings), lid: strip(lid), feet: strip(toes) };
   }, []);
-  const m = useMemo(() => ({
-    green: new THREE.MeshStandardMaterial({ color: '#5fae3c', roughness: 0.62, name: 'mithu_feather' }),
-    wing: new THREE.MeshStandardMaterial({ color: '#3f8a2c', roughness: 0.6, name: 'mithu_wing' }),
-    tail: new THREE.MeshStandardMaterial({ color: '#4f9a52', roughness: 0.55, name: 'mithu_tail' }),
-    blue: new THREE.MeshStandardMaterial({ color: '#4f9ab0', roughness: 0.55, name: 'mithu_blue' }),
-    beak: new THREE.MeshStandardMaterial({ color: '#c0261d', roughness: 0.35, name: 'mithu_beak' }),
-    black: new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.4, name: 'mithu_black' }),
-    rose: new THREE.MeshStandardMaterial({ color: '#e08aa5', roughness: 0.6, name: 'mithu_rose' }),
-    eyeRing: new THREE.MeshStandardMaterial({ color: '#e2833a', roughness: 0.5, name: 'mithu_eye_ring' }),
-    feet: new THREE.MeshStandardMaterial({ color: '#8a8780', roughness: 0.8, name: 'mithu_feet' }),
-  }), []);
+  const m = useMemo(() => {
+    const body = featherTexture('body'), wing = featherTexture('wing');
+    const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.6, vertexColors: true, ...o });
+    return {
+      body: std({ name: 'mithu_body', map: body }), wing: std({ name: 'mithu_wing', map: wing, roughness: 0.55 }),
+      tail: std({ name: 'mithu_tail', roughness: 0.5 }), head: std({ name: 'mithu_head', color: '#6cbb40' }), nape: std({ name: 'mithu_nape', color: '#7fb6a0' }),
+      beak: std({ name: 'mithu_beak', roughness: 0.32 }), black: std({ name: 'mithu_black', color: '#121212', roughness: 0.5 }), rose: std({ name: 'mithu_rose', color: '#e48aa8' }),
+      eyes: std({ name: 'mithu_eye', color: '#f4f0e6', roughness: 0.15 }), rings: std({ name: 'mithu_eye_ring', color: '#e0782f' }), feet: std({ name: 'mithu_feet', roughness: 0.8 }),
+    };
+  }, []);
+  // the eye: a pale iris with a black pupil is too small to model; a dark pupil disc on the pale eye reads at this size
+  const pupil = useMemo(() => new THREE.MeshStandardMaterial({ name: 'mithu_pupil', color: '#0c0c0c', roughness: 0.1 }), []);
+  const pupils = useMemo(() => mergeGeometries([-1, 1].map((s) => new THREE.SphereGeometry(0.0034, 8, 6).translate(s * 0.0322, 0.006, 0.0155).toNonIndexed()))!, []);
   const t = useRef(Math.random() * 10);
   useFrame((_, dt) => {
     if (!animate || !head.current) return;
     t.current += Math.min(dt, 0.05);
-    const k = t.current;
-    // tilt: rests most of the time, a curious tilt every few seconds
-    const phase = (k % 6.5) / 6.5;
-    const tilt = phase > 0.7 ? Math.sin(((phase - 0.7) / 0.3) * Math.PI) * 0.45 : 0;
-    head.current.rotation.z = tilt;
+    const k = t.current, phase = (k % 6.5) / 6.5;
+    head.current.rotation.z = phase > 0.7 ? Math.sin(((phase - 0.7) / 0.3) * Math.PI) * 0.45 : 0;
     head.current.rotation.y = Math.sin(k * 0.4) * 0.25;
     if (lids.current) lids.current.visible = (k % 4.2) < 0.12;
   });
   return (
     <group name="mithu">
-      <mesh geometry={parts.body} material={m.green} />
-      <mesh geometry={parts.wings} material={m.wing} />
-      <mesh geometry={parts.tail} material={m.tail} />
-      <mesh geometry={parts.tailTip} material={m.blue} />
-      <mesh geometry={parts.feet} material={m.feet} />
-      <group ref={head} position={[0, 0.165, 0.025]}>
-        <mesh geometry={parts.headG} material={m.green} />
-        <mesh geometry={parts.nape} material={m.blue} />
-        <mesh geometry={parts.beak} material={m.beak} />
-        <mesh geometry={parts.ring} material={m.black} />
-        <mesh geometry={parts.rose} material={m.rose} />
-        <mesh geometry={parts.eyes} material={m.black} />
-        <mesh geometry={parts.eyeRings} material={m.eyeRing} />
-        <mesh ref={lids} geometry={parts.lid} material={m.green} visible={false} />
+      <mesh geometry={geo.body} material={m.body} />
+      <mesh geometry={geo.wings} material={m.wing} />
+      <mesh geometry={geo.tail} material={m.tail} />
+      <mesh geometry={geo.feet} material={m.feet} />
+      <group ref={head} position={[0, 0.18, 0.05]}>
+        <mesh geometry={geo.head} material={m.head} />
+        <mesh geometry={geo.nape} material={m.nape} />
+        <mesh geometry={geo.beak} material={m.beak} />
+        <mesh geometry={geo.black} material={m.black} />
+        <mesh geometry={geo.rose} material={m.rose} />
+        <mesh geometry={geo.eyes} material={m.eyes} />
+        <mesh geometry={pupils} material={pupil} />
+        <mesh geometry={geo.rings} material={m.rings} />
+        <mesh ref={lids} geometry={geo.lid} material={m.head} visible={false} />
       </group>
     </group>
   );

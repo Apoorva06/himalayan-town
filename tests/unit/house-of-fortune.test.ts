@@ -9,6 +9,9 @@ import { checkOverride } from '../../src/materials/rules';
 import { CATALOGUE, getMaterial } from '../../src/materials/catalogue';
 import tarot from '../../src/world/config/tarotCards.json';
 import fortunes from '../../src/world/config/mithuFortunes.json';
+import { ATLAS, TITLES, cellUV } from '../../src/world/props/books/spines';
+import { fillShelf, flatStack } from '../../src/world/props/books/layout';
+import { BODY_FRONT, T, wallBoxes, collideCamera, inWall } from '../../src/world/config/houseOfFortune';
 
 const DEVANAGARI = /[ऀ-ॿ]/;
 const ROOT = resolve(__dirname, '../..');
@@ -89,7 +92,7 @@ describe('House of Fortune config', () => {
   });
 
   it('the indoor camera stays inside the room and below the ceiling; the roof hides only when it would block', () => {
-    const inRoom = cameraPose(-1.6, -0.2, Math.PI);
+    const inRoom = cameraPose(-2.6, -2.0, Math.PI);
     expect(roomAt(inRoom.pos[0], inRoom.pos[2])).toBe('tarot_room');
     expect(inRoom.pos[1]).toBeLessThan(HOF.heights.ceiling);
     expect(inRoom.hideRoof).toBe(false);
@@ -97,6 +100,45 @@ describe('House of Fortune config', () => {
     expect(cutawayFor(0, 4, 12).roof).toBe(false);                           // outside on the street
     const outside = cameraPose(0, 9, Math.PI);
     expect(outside.pos[1]).toBe(HOF.camera.outdoorHeight);
+  });
+
+  it('the camera never passes through the front wall: walking through either door, both ways', () => {
+    const wallZ = BODY_FRONT - T / 2;
+    for (const d of HOF.doors) {
+      const x = (d.x0 + d.x1) / 2;
+      for (const heading of [Math.PI, 0]) {
+        for (let z = 3.5; z > -1.6; z -= 0.05) {
+          const p = cameraPose(x, z, heading).pos;
+          const crossing = (p[2] - wallZ) * (z - wallZ) < 0;
+          if (crossing) {
+            // on the other side of the wall the camera must look through the opening: inside the door gap, below the lintel
+            expect(p[0], `x ${heading} ${z}`).toBeGreaterThan(d.x0); expect(p[0]).toBeLessThan(d.x1);
+            expect(p[1], `y ${heading} ${z}`).toBeLessThan(d.height);
+          }
+          // and never inside a wall box below the wall top
+          const inWall = wallBoxes().some(([x0, x1, z0, z1]) => p[0] > x0 && p[0] < x1 && p[2] > z0 && p[2] < z1);
+          expect(inWall && p[1] < HOF.heights.wall, `in wall at walker z ${z}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('camera collision stops short of walls and lintels', () => {
+    // walker in the tarot room, a wanted camera out on the veranda beside the door: it must stop inside the room
+    const p = collideCamera([-1.6, 1.5, -0.5], [-0.8, 2.3, 2.5]);
+    expect(inWall(...p)).toBe(false);
+    expect(p[2]).toBeLessThan(BODY_FRONT - T);
+    // through the open door below the lintel it may pass
+    const q = collideCamera([-2.3, 1.5, -0.3], [-2.3, 1.8, 2.3]);
+    expect(q[2]).toBeCloseTo(2.3, 5);
+  });
+
+  it('the roof cutaway has hysteresis: it does not blink at the threshold', () => {
+    let state = { roof: false, ceiling: false };
+    const seen: boolean[] = [];
+    for (let i = 0; i < 40; i++) { state = cutawayFor(0, 2.85 + Math.sin(i) * 0.04, 3.6, state); seen.push(state.roof); }
+    const toggles = seen.slice(1).filter((v, i) => v !== seen[i]).length;
+    expect(toggles).toBeLessThanOrEqual(1);
   });
 
   it('tarot atlas cells are inside the texture and distinct', () => {
@@ -164,5 +206,24 @@ describe("Mithu's fortunes", () => {
       expect(f.en.length, f.id).toBeLessThan(200);
       expect(f.hi, f.id).toMatch(DEVANAGARI);
     }
+  });
+});
+
+describe('shared book library', () => {
+  it('has 63 distinct titles and a page cell; cells tile the atlas', () => {
+    expect(TITLES.length).toBe(ATLAS.pagesCell);
+    expect(new Set(TITLES.map((t) => t.title)).size).toBe(TITLES.length);
+    const c = cellUV(ATLAS.pagesCell);
+    expect(c.u + c.w).toBeLessThanOrEqual(1); expect(c.v).toBeGreaterThanOrEqual(0);
+  });
+  it('fills a shelf with varied books inside its bounds, never repeating a neighbour', () => {
+    const books = fillShelf({ x0: 0, x1: 2.5, y: 0, z: 0, maxH: 0.36, depth: 0.28, seed: 7 });
+    expect(books.length).toBeGreaterThan(25);
+    for (const b of books) { expect(b.h).toBeLessThanOrEqual(0.36 + 1e-9); expect(b.x).toBeGreaterThan(-0.05); expect(b.x).toBeLessThan(2.6); }
+    const upright = books.filter((b) => b.rz === 0);
+    expect(new Set(upright.map((b) => b.h.toFixed(3))).size).toBeGreaterThan(10);
+    expect(books.some((b) => b.rz !== 0 && Math.abs(b.rz) < 1)).toBe(true);    // some lean
+    for (let i = 1; i < books.length; i++) expect(books[i].cell === books[i - 1].cell && books[i].rz === 0 && books[i - 1].rz === 0).toBe(false);
+    expect(flatStack(0, 0, 0, 0, 4, 1)).toHaveLength(4);
   });
 });

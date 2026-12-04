@@ -1,5 +1,9 @@
 # The House of Fortune — Kismat Ka Pitara (venue)
 
+Approval (user review, 4 Dec 2026): architectural concept **approved**; basic layout **approved**; interior detailing
+**refine**; lighting and materials **refine**; street attraction **refine**; performance and functionality **pending**.
+Round 4 below answers the refinement list.
+
 Status: **READY_FOR_REVIEW** (4 Dec 2026, worktree `fortune`, branch `worktree-fortune`). Scope: physical environment and
 visual quality only (brief: `BRIEF.md`). Multiplayer, voice, chat, booking and payments are left to the shared systems:
 `SHARED_INFRA_NEEDS.md`.
@@ -129,6 +133,75 @@ plus a glow sprite and baked pool). New config items: `mithu_perch`, `planter_l/
   cloth and curtains use the library wool (double-sided), rugs and the tablecloth get alpha-tested thread fringes.
 - **Sign atlas baked to KTX2** (`tools/fortune/bake_signs.mjs`, 266 KB download, 5.6 MB GPU instead of a 22 MB canvas). The
   fonts are now in the pixels, so production no longer depends on the font files; the canvas path remains as fallback.
+
+## 3c. Round 4: user-review refinement pass
+
+**Flicker when entering the rooms: causes found with a frame-by-frame walkthrough and fixed.**
+1. *Camera through a hanging lantern (the bright flash).* The veranda lanterns over Mithu and over the free card hung on
+   the two door axes; a camera following the walker through a door passed straight through the lantern glass and its
+   glow sprite for one or two frames (frame 61 of the first walkthrough: brightness 29 -> 103 -> 29). Fix: both lanterns
+   moved off the door axes (x = ±3.0).
+2. *Camera sliding through the front wall and lintel.* The indoor camera target jumped from the veranda to inside the
+   room as the walker crossed the threshold, and the smoothed camera travelled through the wall above the door (22 frames
+   with the camera inside a wall). Fix: a doorway band in `cameraPose` (camera on the door axis, below the lintel, while
+   the walker is within 1.6 m of the wall) and a spring-arm collision (`collideCamera`) that stops the smoothed camera
+   short of any wall or lintel.
+3. *Roof cutaway blinking at the threshold.* Fix: hysteresis in `cutawayFor` (hide at 5 cm below the roof's underside,
+   show again only 30 cm below).
+4. *Room light jumping between the rooms.* Fix: a 0.15 s cross-fade (dim to 0, move, come back up); the light count never
+   changes. 5. *Glow decals under the rugs* now sit above the rug surface (no z-fight).
+   Verified with `node tools/fortune/walkthrough.mjs evening|dusk`: both doors, in and out (see §4 for the numbers).
+
+**Exterior identity:** a carved, painted parrot emblem on an arched crest over the signboard between a brass crescent and
+star, with a brass eight-point star at its crown; carved parrot medallions with brass studs on both gables (seen along
+the street both ways); brass star finials on the ridge ends; Mithu's perch now has a carved arch with a brass star and its
+own glow, and a two-sided "Mithu · मिट्ठू" board hangs from the beam above him.
+
+**Lighting:** neutral warm white (about 2700-3000 K) instead of saturated orange: lantern glass, glow sprites (colour and
+strength down 30-40%), baked pools (much less red), the two real lights (#ffd7ae / #ffdcb8, intensity down 15%). Dark
+corners: a softer baked bounce (less floor/corner darkening) and a faint cool-neutral self-light on the interior materials
+(separate instances). Still 2 real lights.
+
+**Windows:** the warm emissive panel is replaced by "room light seen through the lattice": a soft pool, brightest low
+in the middle and falling off to a dim warm edge, behind the unchanged Kashmiri pinjrakari.
+
+**Tarot room:** a Celtic-cross spread of ten cards on the cloth facing the visitor (with the crossing card), the deck
+squared by the reader; a carved antique card box with brass corners and clasp; loose sozni cushions on both chairs; the
+Kullu shawl now drapes in bends.
+
+**Astrology room / books:** the start of the **shared book library** (`src/world/props/books/`, backlog VR.2): 63 original
+spine designs with real titles (public-domain classics: Kim, Gitanjali, Meghaduta, Rajatarangini, Brihat Samhita,
+Lilavati, Surya Siddhanta, ...; and invented ones: Almanac of the Kullu Valley, On the Habits of Parakeets, ...), English
+and Devanagari, leather/cloth/label/paper/pothi bindings, baked to one KTX2 atlas (`public/assets/textures/books/`,
+334 KB); `fillShelf()` varies height, width, depth, leans, flat stacks and gaps; every book of the venue is ONE instanced
+draw call. Desk: an astrolabe (mater, rete, alidade), open book, manuscripts, quill, spectacles, lamp; two handwritten
+manuscript pages and three kundali charts pinned to the walls.
+
+**Mithu stand-in v2:** a sculpted parakeet: lathe-turned slim upright body, rounded head with a blue-grey nape, a curved
+red hooked beak, black chin stripe and black-and-rose collar, folded wings and a body with painted plumage (green
+gradients, feather scallops, flight feathers), a long graduated tapering tail from green to blue-green, zygodactyl feet.
+The CC-BY swap path is unchanged (`MITHU_MODEL.md`).
+
+**Materials:** wood grain follows each piece's length (the walnut/veneer sets have grain along u, the deodar set along v:
+the kit now orients UVs per material, turned parts along their axis); chamfers only on pieces large enough to show them;
+brass rougher (aged patina, no mirror).
+
+**Camera and navigation (venue-local, done):** doorway band, spring-arm collision, cutaway hysteresis, walker radius 0.45 m
+(the town's) in the clearance tests (doors 1.05 m pass). **Needs the shared town camera** (owned by the Mountain Table
+session's `cameraRig`/`cameraSpaces` and V04; not changed here):
+- an indoor camera mode the venue can request: call `cameraPose()` / `collideCamera()` from this venue (or register the
+  venue's rooms as camera spaces with the doorway band and the same 2.3 m height below the 2.75 m ceiling);
+- camera collision against venue walls (the town camera collides only with town boxes today);
+- a near plane of about 0.05 m indoors;
+- the town avatar's collision radius (0.45 m) against the venue's `colliders()` via `blockedWorld()` with the V04 placement;
+- the roof cutaway to read the town camera's position (the component does it itself today from the active camera).
+
+**Before/after (round 4)** in `docs/renders/fortune/`: `before-r4/8-lantern-evening.png` vs `8-lantern-evening.png`
+(lighting), `before-r4/c3-pillar-door.png` vs `c3-pillar-door.png` (windows and lighting), `before-r4/5-tarot-room.png`,
+`6-astrology-room.png`, `c4-tarot-table.png`, `c5-astro-desk.png`, `2-front-elevation.png` vs the same names. Close-ups at
+dusk and in the lantern-lit evening: `3-mithu`, `c2-mithu-perch`, `4-free-tarot`, `c6-free-card`, `5-tarot-room`,
+`6-astrology-room` (+ `-evening`). Walkthroughs: `walk-dusk/` and `walk-evening/` (256 frames each, both doors in and out,
+`report.json` with the flicker checks).
 
 ## 4. Screenshots (brief §15)
 

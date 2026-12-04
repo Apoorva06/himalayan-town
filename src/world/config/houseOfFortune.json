@@ -404,7 +404,7 @@
     "booking_point": {
       "x": 0,
       "y": 1.08,
-      "z": 1.95,
+      "z": 2.15,
       "faceDeg": 180,
       "board": {
         "x": 0,
@@ -501,13 +501,13 @@
       "x": 0,
       "y": 2.15,
       "z": 2.6,
-      "color": "#ffbf7a",
-      "intensity": 3.2,
+      "color": "#ffd7ae",
+      "intensity": 2.7,
       "distance": 7.5
     },
     "room": {
-      "color": "#ffc98f",
-      "intensity": 2.6,
+      "color": "#ffdcb8",
+      "intensity": 2.3,
       "distance": 5.0,
       "tarot": [-1.64, 1.9, -1.6],
       "astrology": [1.64, 1.9, -1.9],
@@ -525,7 +525,7 @@
     "doorway": 1.0,
     "walkway": 1.2,
     "secondary": 0.9,
-    "playerRadius": 0.3
+    "playerRadius": 0.45
   },
   "routes": [
     {

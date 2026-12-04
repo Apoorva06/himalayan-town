@@ -22,14 +22,16 @@ export function block(x0: number, x1: number, y0: number, y1: number, z0: number
   const sx = x1 - x0, sy = y1 - y0, sz = z1 - z0;
   const seg = (v: number) => (step > 0 ? Math.max(1, Math.round(v / step)) : 1);
   const r = Math.min(bevel, sx * 0.3, sy * 0.3, sz * 0.3);
-  if (step === 0 && r > 0.002) return chamfered(x0, x1, y0, y1, z0, z1, r);
+  // chamfer only pieces big enough to show it (tiny brass corners, rails and slats stay 12-triangle boxes)
+  if (step === 0 && r > 0.002 && Math.min(sx, sy, sz) > 0.035) return chamfered(x0, x1, y0, y1, z0, z1, r);
   const g = new THREE.BoxGeometry(sx, sy, sz, seg(sx), seg(sy), seg(sz));
   const uv = g.getAttribute('uv') as THREE.BufferAttribute;
   const n = g.getAttribute('normal') as THREE.BufferAttribute;
   for (let i = 0; i < uv.count; i++) {
     const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i));
     const [w, h] = ax > 0.5 ? [sz, sy] : ay > 0.5 ? [sx, sz] : [sx, sy];
-    uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h);
+    // grain convention: the face's longer side runs along u (Poly Haven veneers have their grain along u)
+    if (h > w) uv.setXY(i, uv.getY(i) * h, uv.getX(i) * w); else uv.setXY(i, uv.getX(i) * w, uv.getY(i) * h);
   }
   g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
   return g;
@@ -49,7 +51,9 @@ function chamfered(x0: number, x1: number, y0: number, y1: number, z0: number, z
   const uv = new Float32Array(pos.count * 2);
   for (let i = 0; i < pos.count; i++) {
     const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
-    const [u, v] = ax >= ay && ax >= az ? [pos.getZ(i), pos.getY(i)] : ay >= az ? [pos.getX(i), pos.getZ(i)] : [pos.getX(i), pos.getY(i)];
+    // face axes; the longer box dimension of the two runs along u (grain convention, as in block())
+    const [a, b, la, lb] = ax >= ay && ax >= az ? [pos.getZ(i), pos.getY(i), hz, hy] : ay >= az ? [pos.getX(i), pos.getZ(i), hx, hz] : [pos.getX(i), pos.getY(i), hx, hy];
+    const [u, v] = lb > la ? [b, a] : [a, b];
     uv[i * 2] = u; uv[i * 2 + 1] = v;
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
@@ -125,7 +129,8 @@ export function lathe(points: [number, number][], x: number, y: number, z: numbe
   const g = new THREE.LatheGeometry(points.map(([r, h]) => new THREE.Vector2(Math.max(r, 0.0005), h)), segments);
   const maxR = Math.max(...points.map((p) => p[0])), hgt = points[points.length - 1][1] - points[0][1];
   const uv = g.getAttribute('uv') as THREE.BufferAttribute;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * 2 * maxR, uv.getY(i) * hgt);
+  // grain along the turning (u = height), as a turned leg or post is cut along the grain
+  for (let i = 0; i < uv.count; i++) { const around = uv.getX(i) * Math.PI * 2 * maxR, up = uv.getY(i) * hgt; uv.setXY(i, up, around); }
   return g.translate(x, y, z);
 }
 
@@ -133,14 +138,14 @@ export function cylinder(x: number, y0: number, y1: number, z: number, r0: numbe
   return lathe([[0, 0], [r0, 0], [r1, y1 - y0], [0, y1 - y0]], x, y0, z, segments);
 }
 
-export function sphere(x: number, y: number, z: number, r: number, sx = 1, sy = 1, sz = 1, w = 10, h = 7): THREE.BufferGeometry {
+export function sphere(x: number, y: number, z: number, r: number, sx = 1, sy = 1, sz = 1, w = 8, h = 5): THREE.BufferGeometry {
   const g = new THREE.SphereGeometry(r, w, h);
   g.scale(sx, sy, sz);
   return g.translate(x, y, z);
 }
 
 export function torus(x: number, y: number, z: number, r: number, tube: number, rx = 0, ry = 0, rz = 0, arc = Math.PI * 2): THREE.BufferGeometry {
-  const g = new THREE.TorusGeometry(r, tube, 6, 24, arc);
+  const g = new THREE.TorusGeometry(r, tube, 5, 16, arc);
   g.rotateX(rx); g.rotateY(ry); g.rotateZ(rz);
   return g.translate(x, y, z);
 }
@@ -162,6 +167,9 @@ export function turnY(g: THREE.BufferGeometry, angle: number, cx: number, cz: nu
 }
 
 /** Collects parts per group and material key; bakes vertex light; merges. */
+/** Material keys whose texture grain runs along v (the library's deodar-weathered set). */
+const GRAIN_V = new Set(['timber']);
+
 export class Kit {
   readonly parts = new Map<Group, Map<string, THREE.BufferGeometry[]>>();
   private pools: Pool[];
@@ -169,6 +177,8 @@ export class Kit {
   constructor(pools: Pool[], ambient: (y: number, x: number, z: number) => number) { this.pools = pools; this.ambient = ambient; }
 
   add(group: Group, mat: string, g: THREE.BufferGeometry, tint: THREE.ColorRepresentation = '#ffffff', bake = true): void {
+    // the deodar set has its grain along v: turn its UVs so the grain follows each beam's length
+    if (GRAIN_V.has(mat)) { const uv = g.getAttribute('uv') as THREE.BufferAttribute | undefined; if (uv) for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), uv.getX(i)); }
     const geo = g;
     const pos = geo.getAttribute('position') as THREE.BufferAttribute;
     const col = new Float32Array(pos.count * 3);
@@ -183,9 +193,10 @@ export class Kit {
           warm += p.strength / (1 + d2 / (p.radius * p.radius));
         }
       }
-      col[i * 3] = base.r * k * (1 + warm * 0.42);
-      col[i * 3 + 1] = base.g * k * (1 + warm * 0.36);
-      col[i * 3 + 2] = base.b * k * (1 + warm * 0.12);
+      // baked pools in a warm white (about 2900 K), not orange
+      col[i * 3] = base.r * k * (1 + warm * 0.3);
+      col[i * 3 + 1] = base.g * k * (1 + warm * 0.25);
+      col[i * 3 + 2] = base.b * k * (1 + warm * 0.17);
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     // merging needs the same attributes everywhere: position, normal, uv, color (no uv1, no groups)

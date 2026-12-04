@@ -107,6 +107,7 @@ export function colliders(): LBox[] {
 }
 
 const COLLIDERS = colliders();
+const WALL_BOXES = wallBoxes();
 
 /** True when a walker of radius r at local (x, z) would overlap a collider. */
 export function blockedLocal(x: number, z: number, r = HOF.clearance.playerRadius, boxes: LBox[] = COLLIDERS): boolean {
@@ -195,30 +196,87 @@ export function overlaps(): string[] {
 export function cameraPose(px: number, pz: number, heading: number): { pos: [number, number, number]; look: [number, number, number]; hideRoof: boolean } {
   const c = HOF.camera;
   const inside = underRoof(px, pz, 0.2);
-  const dist = inside ? c.indoorDistance : c.outdoorDistance;
+  // indoor <-> outdoor camera blended over 1.5 m past the roof edge, so leaving the veranda never swings the camera
+  const out = Math.max(Math.abs(px) - (HX + 0.2), Math.abs(pz) - (HZ + 0.2), 0), s0 = Math.min(1, out / 1.5), s = s0 * s0 * (3 - 2 * s0);
+  const dist = c.indoorDistance + (c.outdoorDistance - c.indoorDistance) * s;
   let cx = px - Math.sin(heading) * dist, cz = pz - Math.cos(heading) * dist;
+  let cy = c.indoorHeight + (c.outdoorHeight - c.indoorHeight) * s;
+  const wallZ = BODY_FRONT - T / 2;
+  // doorway band: walker within 1.6 m of the front wall and lined up with a door. The camera may stay on the other side
+  // of the wall, but only on the door's axis and below the lintel, so the line of sight passes through the opening and
+  // the camera never slides through the wall or the lintel (that crossing was the flicker when entering the rooms).
+  const door = HOF.doors.find((d) => px > d.x0 - 0.35 && px < d.x1 + 0.35);
+  const toWall = Math.abs(pz - wallZ);
+  const crossing = (cz - wallZ) * (pz - wallZ) < 0;
+  if (inside && door && toWall < 2.6) {
+    const k = Math.min(1, Math.max(0, (toWall - 1.6) / 1.0));
+    const kk = k * k * (3 - 2 * k);
+    cy = HOF.doors[0].height - 0.25 + (c.indoorHeight - (HOF.doors[0].height - 0.25)) * kk;
+    if (crossing) cx = Math.min(door.x1 - 0.25, Math.max(door.x0 + 0.25, cx));
+  }
   const room = roomAt(px, pz);
-  if (inside && room && room !== 'veranda') {
+  if (inside && room && room !== 'veranda' && !(door && toWall < 1.6 && crossing)) {
     // stay inside the room the walker is in (inner wall faces minus a margin)
     const [x0, x1, z0, z1] = HOF.zones[room].box, m = 0.2;
     cx = Math.min(x1 - m, Math.max(x0 + m, cx));
     cz = Math.min(z1 - m, Math.max(z0 + m, cz));
+  } else if (inside && pz > wallZ && crossing && !(door && toWall < 1.6)) {
+    cz = BODY_FRONT + 0.3;   // on the veranda: keep the camera on the veranda side of the front wall
   }
-  const pos: [number, number, number] = [cx, inside ? c.indoorHeight : c.outdoorHeight, cz];
+  const pos: [number, number, number] = [cx, cy, cz];
   return { pos, look: [px, inside ? c.indoorLookHeight : 1.6, pz], hideRoof: cutawayFor(...pos).roof };
+}
+
+/** True when a point is inside solid wall: a wall box below the wall top, or a door opening above its lintel. */
+export function inWall(x: number, y: number, z: number, margin = 0.08): boolean {
+  const H = HOF.heights;
+  if (y < 0) return false;
+  // above the wall plate: the boarded front infill, the attic over the room ceilings and the gables are solid up to the
+  // roof, so a camera never ends up behind the infill (a black frame) or in the attic
+  const roofUnder = H.wall + (HZ - Math.min(HZ + H.overhang, Math.abs(z))) * Math.tan((H.roofPitchDeg * Math.PI) / 180);
+  const inBodyPlan = Math.abs(x) < HX + margin && z > -HZ - margin && z < BODY_FRONT + margin;
+  if (y >= H.wall) return y <= roofUnder + 0.25 && inBodyPlan;
+  if (inBodyPlan && y > H.ceiling - margin) return true;   // the ceiling and the wall plates
+  const wall = WALL_BOXES.some(([x0, x1, z0, z1]) => x > x0 - margin && x < x1 + margin && z > z0 - margin && z < z1 + margin);
+  if (wall) return true;
+  // the veranda pillars (with their lanterns) and the open door leaves
+  const ps = HOF.pillarSize / 2 + 0.12;
+  if (HOF.pillars.some((p) => Math.abs(x - p.x) < ps + margin && z > p.z - ps - margin && z < p.z + ps + 0.25 + margin)) return true;
+  if (HOF.items.some((i) => i.id.endsWith('door_leaf') && x > i.box[0] - margin && x < i.box[1] + margin && z > i.box[2] - margin && z < i.box[3] + margin && y < i.h)) return true;
+  // the lintel and the wall above each door opening
+  return HOF.doors.some((d) => x > d.x0 - margin && x < d.x1 + margin && z > BODY_FRONT - T - margin && z < BODY_FRONT + margin && y > d.height - margin);
+}
+
+/**
+ * Camera collision: walk from the look point towards the wanted camera position and stop just before the first solid
+ * wall, so the camera never ends up inside a wall, a lintel or behind one (the classic third-person camera "spring arm").
+ */
+export function collideCamera(look: [number, number, number], want: [number, number, number]): [number, number, number] {
+  const steps = 40;
+  let last: [number, number, number] = [...look];
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    const p: [number, number, number] = [look[0] + (want[0] - look[0]) * t, look[1] + (want[1] - look[1]) * t, look[2] + (want[2] - look[2]) * t];
+    if (inWall(p[0], p[1], p[2])) return last;
+    last = p;
+  }
+  return want;
 }
 
 /**
  * What to hide for a camera at local (x, y, z): the roof when the camera is over the footprint and above the roof's
  * underside (a town follow-camera looking down into the house), the room ceilings when it is above them. The venue's own
  * indoor camera (cameraPose) stays below both, so indoors the rooms keep their ceilings and the veranda its roof.
+ * prev: the last result, for hysteresis (hide at 0.05 m below the surface, show again only 0.3 m below it), so the roof
+ * never blinks when a camera hovers at the threshold.
  */
-export function cutawayFor(x: number, y: number, z: number): { roof: boolean; ceiling: boolean } {
+export function cutawayFor(x: number, y: number, z: number, prev?: { roof: boolean; ceiling: boolean }): { roof: boolean; ceiling: boolean } {
   const H = HOF.heights;
-  const over = underRoof(x, z, H.overhang);
+  const over = underRoof(x, z, H.overhang + (prev?.roof ? 0.3 : 0));
   const underside = H.wall + (HZ - Math.min(HZ + H.overhang, Math.abs(z))) * Math.tan((H.roofPitchDeg * Math.PI) / 180);
-  const roof = over && y > underside - 0.15;
-  return { roof, ceiling: roof || (insideBody(x, z) && y > H.ceiling - 0.1) };
+  const roof = over && y > underside - (prev?.roof ? 0.3 : 0.05);
+  const ceilingIn = insideBody(x, z) && y > H.ceiling - (prev?.ceiling ? 0.3 : 0.05);
+  return { roof, ceiling: roof || ceilingIn };
 }
 
 /* ---------- tarot atlas ---------- */

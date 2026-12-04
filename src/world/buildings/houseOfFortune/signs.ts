@@ -37,6 +37,7 @@ export const REGIONS: Record<string, [number, number, number, number]> = {
   manuscript: [1520, 1300, 512, 315],
   starchart: [0, 1210, 700, 500],
   fortune: [720, 1210, 256, 384],
+  mithuTag: [0, 1720, 512, 240],
 };
 
 export function regionUV(name: string, size = 2048): [number, number, number, number] {
@@ -214,12 +215,20 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
     crescent(g, w / 2, h / 2, 40, P.brass);
     brassBorder(g, w, h, 8, 5);
   });
+  within('mithuTag', (w, h) => {
+    woodPanel(g, w, h, P.forest, 41, 0.1);
+    brassBorder(g, w, h, 8, 4);
+    parrot(g, 70, 105, 0.62);
+    text(g, 'Mithu', 290, 92, `700 74px ${HAND_BOLD}`, P.parchment);
+    text(g, `${S.mithu.hi.replace('मिलिए ', '').replace(' से', '')}  ·  fortunes`, 290, 175, `400 38px ${SERIF}`, P.brass);
+  });
   within('fortune', (w, h) => {
     g.fillStyle = '#e8d9bb'; g.fillRect(0, 0, w, h);
     g.strokeStyle = P.burgundy; g.lineWidth = 8; g.strokeRect(10, 10, w - 20, h - 20);
     g.beginPath(); g.moveTo(10, 10); g.lineTo(w / 2, h * 0.42); g.lineTo(w - 10, 10); g.stroke();
     g.fillStyle = P.burgundy; g.beginPath(); g.arc(w / 2, h * 0.42, 26, 0, Math.PI * 2); g.fill();
     star(g, w / 2, h * 0.42, 16, P.brass);
+    parrot(g, w / 2 + 18, h * 0.74, 0.55);
   });
 }
 
@@ -283,13 +292,31 @@ export function fringeTexture(): THREE.CanvasTexture {
   return t;
 }
 
+/**
+ * Lamp light seen through a lattice window: a soft pool, brightest low in the middle (where the lamp is) and falling off
+ * to a dim warm edge, so the lit lattice reads as a room beyond, not as a glowing panel.
+ */
+export function windowLightTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = 'rgb(58,40,28)'; g.fillRect(0, 0, 128, 128);
+  const grad = g.createRadialGradient(64, 78, 4, 64, 72, 82);
+  grad.addColorStop(0, 'rgba(255,226,188,1)'); grad.addColorStop(0.45, 'rgba(214,160,108,0.75)'); grad.addColorStop(1, 'rgba(90,60,40,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 /** Soft radial glow (light pools and halos), additive. */
 export function glowTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d')!;
   const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(255,214,160,1)'); grad.addColorStop(0.35, 'rgba(255,190,120,0.45)'); grad.addColorStop(1, 'rgba(255,170,90,0)');
+  // warm white (about 2900 K), soft falloff
+  grad.addColorStop(0, 'rgba(255,238,214,1)'); grad.addColorStop(0.3, 'rgba(255,226,192,0.42)'); grad.addColorStop(0.65, 'rgba(255,218,180,0.1)'); grad.addColorStop(1, 'rgba(255,214,176,0)');
   g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
