@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assignLods, overdrawStats, pickLod } from '../../src/world/vegetation/library/lod';
+import { assignLods, overdrawStats, pickLod, splitByDistance } from '../../src/world/vegetation/library/lod';
 import { findItem, itemsOfRound, roundsOf, speciesOf, statusOf, VEG_CATALOGUE } from '../../src/world/vegetation/library/catalogue';
 import { floor, grove, lineup, stream } from '../../src/playground/vegetation/scenes';
 
@@ -25,6 +25,14 @@ describe('vegetation LOD choice', () => {
     const { lods, groups } = assignLods([0, 0, 5, 0, 0, 60, 0, 0, 200], { x: 0, y: 0, z: 0 }, [35, 90], null);
     expect(lods).toEqual([0, 1, 2]);
     expect(groups).toEqual([[0], [1], [2]]);
+  });
+});
+
+describe('shadow distance', () => {
+  it('only plants within the shadow distance cast real shadows', () => {
+    const pos = [0, 0, 10, 0, 0, 30, 0, 0, 24];
+    expect(splitByDistance(pos, [0, 1, 2], { x: 0, y: 0, z: 0 }, 25)).toEqual({ near: [0, 2], far: [1] });
+    expect(splitByDistance(pos, [1], { x: 0, y: 0, z: 0 }, 25)).toEqual({ near: [], far: [1] });
   });
 });
 

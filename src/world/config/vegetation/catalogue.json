@@ -36,12 +36,12 @@
     90
    ],
    "file": "models/vegetation/deodar.glb",
-   "rawBytes": 2767296,
-   "bytes": 985424,
+   "rawBytes": 4188480,
+   "bytes": 1546932,
    "materials": {
     "bark-deodar": {
      "set": "bark-deodar",
-     "tint": "#ffffff"
+     "tint": "#8a8079"
     }
    },
    "items": [
@@ -53,18 +53,18 @@
       "deodar_young_lod1"
      ],
      "triangles": [
-      6398,
-      1652
+      7958,
+      2336
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 6.32,
-     "radius": 2.44,
+     "height": 6.35,
+     "radius": 2.21,
      "age": "young",
      "archetype": "conifer",
-     "cards": 446
+     "cards": 507
     },
     {
      "id": "deodar_mature_a",
@@ -74,18 +74,18 @@
       "deodar_mature_a_lod1"
      ],
      "triangles": [
-      13390,
-      4324
+      20294,
+      5612
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 18.65,
-     "radius": 5.79,
+     "height": 18.63,
+     "radius": 6.73,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 1484
+     "cards": 1739
     },
     {
      "id": "deodar_mature_b",
@@ -95,18 +95,18 @@
       "deodar_mature_b_lod1"
      ],
      "triangles": [
-      10550,
-      2794
+      16178,
+      3848
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 15.65,
-     "radius": 6.32,
+     "height": 15.8,
+     "radius": 6.68,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 1300
+     "cards": 1401
     },
     {
      "id": "deodar_giant",
@@ -116,18 +116,18 @@
       "deodar_giant_lod1"
      ],
      "triangles": [
-      15716,
-      4850
+      22804,
+      7528
      ],
      "drawCalls": [
       2,
       2
      ],
      "height": 28.9,
-     "radius": 8.67,
+     "radius": 11.18,
      "age": "old temple-grove giant",
      "archetype": "conifer",
-     "cards": 2152
+     "cards": 2390
     }
    ]
   },
@@ -143,12 +143,12 @@
     90
    ],
    "file": "models/vegetation/bluepine.glb",
-   "rawBytes": 1926312,
-   "bytes": 669064,
+   "rawBytes": 2440028,
+   "bytes": 825152,
    "materials": {
     "bark-bluepine": {
      "set": "bark-pine",
-     "tint": "#b4aea8"
+     "tint": "#8e8680"
     }
    },
    "items": [
@@ -160,18 +160,18 @@
       "bluepine_young_lod1"
      ],
      "triangles": [
-      4803,
-      1268
+      6261,
+      1098
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 6.19,
-     "radius": 2.33,
+     "height": 6.04,
+     "radius": 2.23,
      "age": "young",
      "archetype": "conifer",
-     "cards": 166
+     "cards": 201
     },
     {
      "id": "bluepine_mature",
@@ -181,18 +181,18 @@
       "bluepine_mature_lod1"
      ],
      "triangles": [
-      11901,
-      2300
+      16795,
+      3010
      ],
      "drawCalls": [
       3,
       2
      ],
-     "height": 17.09,
-     "radius": 4.5,
+     "height": 17.06,
+     "radius": 4.93,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 476
+     "cards": 617
     },
     {
      "id": "bluepine_old",
@@ -202,18 +202,18 @@
       "bluepine_old_lod1"
      ],
      "triangles": [
-      14907,
-      2714
+      15493,
+      3722
      ],
      "drawCalls": [
       3,
       2
      ],
-     "height": 22.08,
-     "radius": 6.18,
+     "height": 22.07,
+     "radius": 6.33,
      "age": "old, leaning",
      "archetype": "conifer",
-     "cards": 613
+     "cards": 564
     }
    ]
   },
@@ -229,12 +229,12 @@
     80
    ],
    "file": "models/vegetation/silverfir.glb",
-   "rawBytes": 2421616,
-   "bytes": 820808,
+   "rawBytes": 3155960,
+   "bytes": 1120060,
    "materials": {
     "bark-silverfir": {
      "set": "bark-fir",
-     "tint": "#c8c8c8"
+     "tint": "#8c8884"
     }
    },
    "items": [
@@ -246,18 +246,18 @@
       "silverfir_young_lod1"
      ],
      "triangles": [
-      5017,
-      1424
+      7437,
+      1784
      ],
      "drawCalls": [
       2,
       2
      ],
      "height": 5.5,
-     "radius": 1.77,
+     "radius": 1.75,
      "age": "young",
      "archetype": "conifer",
-     "cards": 264
+     "cards": 339
     },
     {
      "id": "silverfir_mature",
@@ -267,18 +267,18 @@
       "silverfir_mature_lod1"
      ],
      "triangles": [
-      16865,
-      4946
+      23781,
+      6740
      ],
      "drawCalls": [
       2,
       2
      ],
      "height": 22.0,
-     "radius": 3.82,
+     "radius": 3.3,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 1423
+     "cards": 1707
     },
     {
      "id": "silverfir_tall",
@@ -288,18 +288,18 @@
       "silverfir_tall_lod1"
      ],
      "triangles": [
-      21743,
-      6028
+      29619,
+      7106
      ],
      "drawCalls": [
       2,
       2
      ],
      "height": 30.0,
-     "radius": 4.28,
+     "radius": 3.71,
      "age": "old, tall",
      "archetype": "conifer",
-     "cards": 2099
+     "cards": 2350
     }
    ]
   },
@@ -315,8 +315,8 @@
     80
    ],
    "file": "models/vegetation/cherry.glb",
-   "rawBytes": 770976,
-   "bytes": 313704,
+   "rawBytes": 742500,
+   "bytes": 309968,
    "materials": {
     "bark-cherry": {
      "set": "bark-cherry",
@@ -332,18 +332,18 @@
       "cherry_young_lod1"
      ],
      "triangles": [
-      1535,
-      331
+      1439,
+      325
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 4.65,
-     "radius": 3.43,
+     "height": 4.86,
+     "radius": 3.38,
      "age": "young",
      "archetype": "broadleaf",
-     "cards": 145
+     "cards": 112
     },
     {
      "id": "cherry_mature",
@@ -353,18 +353,18 @@
       "cherry_mature_lod1"
      ],
      "triangles": [
-      3375,
-      833
+      3821,
+      777
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 6.99,
-     "radius": 5.76,
+     "height": 7.74,
+     "radius": 5.29,
      "age": "mature, spreading",
      "archetype": "broadleaf",
-     "cards": 345
+     "cards": 355
     },
     {
      "id": "cherry_old",
@@ -374,18 +374,18 @@
       "cherry_old_lod1"
      ],
      "triangles": [
-      4761,
-      1009
+      4591,
+      907
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 6.32,
-     "radius": 4.46,
+     "height": 5.4,
+     "radius": 4.99,
      "age": "old, gnarled",
      "archetype": "broadleaf",
-     "cards": 400
+     "cards": 348
     },
     {
      "id": "cherry_leaning",
@@ -395,18 +395,18 @@
       "cherry_leaning_lod1"
      ],
      "triangles": [
-      4171,
-      731
+      3655,
+      779
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 8.64,
-     "radius": 5.72,
+     "height": 7.52,
+     "radius": 5.77,
      "age": "mature, leaning (Chitthi Ghar entrance proposal)",
      "archetype": "broadleaf",
-     "cards": 428
+     "cards": 365
     }
    ]
   },

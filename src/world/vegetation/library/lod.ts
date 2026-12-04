@@ -46,3 +46,14 @@ export function overdrawStats(pixels: ArrayLike<number>, stride = 4): { meanCove
   }
   return { meanCovered: covered ? sum / covered : 0, meanScreen: n ? sum / n : 0, max, covered: n ? covered / n : 0 };
 }
+
+/** Splits plant indices into those nearer than `distance` to the camera (they cast real shadows) and the rest. */
+export function splitByDistance(positions: ArrayLike<number>, indices: number[], camera: { x: number; y: number; z: number }, distance: number):
+  { near: number[]; far: number[] } {
+  const near: number[] = [], far: number[] = [];
+  for (const i of indices) {
+    const d = Math.hypot(positions[i * 3] - camera.x, positions[i * 3 + 1] - camera.y, positions[i * 3 + 2] - camera.z);
+    (d < distance ? near : far).push(i);
+  }
+  return { near, far };
+}

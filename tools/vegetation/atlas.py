@@ -150,56 +150,62 @@ def branchy(cv, rng, start, angle, length, width, col, depth, spread=0.9, side_l
 # ---------------------------------------------------------------- painters
 
 def deodar(cv, rng):
-    """Flat spray seen from above: twigs set with short-shoot rosettes of 15-25 stiff blue-green needles."""
-    dark, mid, light = hexc('#355747'), hexc('#557c6c'), hexc('#88aaa2')
-    twig = hexc('#4b3a2c')
+    """Deodar spray seen from above: a tapering frond of twigs set with short-shoot rosettes of stiff needles, deep
+    blue-green to grey-green with silvery new growth at the tips; feathered, soft edges (no hard pad outline)."""
+    cols = [hexc('#1c352d'), hexc('#2c4a40'), hexc('#3e5d53'), hexc('#5b766c'), hexc('#7f978f')]
+    twig = hexc('#3e3026')
 
     def rosettes(x, y, a, depth, f):
-        for _ in range(2 if depth < 2 else 1):
-            cx, cy = x + rng.normal(0, 9), y + rng.normal(0, 9)
-            n = rng.integers(14, 22)
+        # fewer, smaller rosettes towards the tip and the outer twigs: the spray thins out softly
+        for _ in range(3 if depth >= 2 else 2):
+            if rng.random() < 0.25 * f:
+                continue
+            cx, cy = x + rng.normal(0, 7), y + rng.normal(0, 7)
+            n = rng.integers(12, 20)
+            tip = f > 0.7 or depth == 0
             for j in range(n):
                 th = rng.uniform(0, 2 * math.pi)
-                ln = rng.uniform(11, 21)
-                col = vary([dark, mid, light][min(2, int(rng.random() * 3))], rng)
-                cv.seg((cx, cy), (cx + math.cos(th) * ln, cy + math.sin(th) * ln * 0.85), 1.9, 0.7, col, shade=0.35)
+                ln = rng.uniform(7, 15) * (0.85 if tip else 1.0)
+                k = min(4, int(rng.random() ** 0.8 * 4.6) + (1 if tip and rng.random() < 0.35 else 0))
+                cv.seg((cx, cy), (cx + math.cos(th) * ln, cy + math.sin(th) * ln * 0.85), 1.6, 0.6, vary(cols[k], rng, 0.07), shade=0.45)
 
-    branchy(cv, rng, (256, 4), math.pi / 2, 470, 7, twig, 2, spread=0.95, side_len=0.5, sides=9, leaf=rosettes)
+    branchy(cv, rng, (256, 4), math.pi / 2, 480, 6, twig, 2, spread=0.75, side_len=0.42, sides=11, leaf=rosettes, zig=0.04)
 
 
 def fir(cv, rng):
-    """Flat fir spray: pinnate twigs with dense, flattened, dark two-ranked needles (silvery tips here and there)."""
-    dark, mid = hexc('#22392a'), hexc('#365a42')
-    twig = hexc('#5a4a36')
+    """Silver fir spray: pinnate twigs with dense, flattened, two-ranked needles, very dark green, a few paler tips."""
+    dark, mid, tip = hexc('#0f1c15'), hexc('#18291f'), hexc('#2b4434')
+    twig = hexc('#4a3c2e')
 
     def ranks(x, y, a, depth, f):
         for s in (-1, 1):
-            for j in range(5):
+            for j in range(6):
                 along = rng.uniform(-30, 30)
                 bx, by = x + math.cos(a) * along, y + math.sin(a) * along
-                th = a + s * rng.uniform(1.1, 1.5)
-                ln = rng.uniform(16, 26) * (1.0 - 0.3 * f)
-                col = vary(dark if rng.random() < 0.6 else mid, rng, 0.1)
-                cv.seg((bx, by), (bx + math.cos(th) * ln, by + math.sin(th) * ln), 2.6, 1.2, col, shade=0.3)
+                th = a + s * rng.uniform(1.0, 1.5)
+                ln = rng.uniform(14, 24) * (1.0 - 0.3 * f)
+                col = vary(tip if (f > 0.8 and rng.random() < 0.4) else dark if rng.random() < 0.6 else mid, rng, 0.08)
+                cv.seg((bx, by), (bx + math.cos(th) * ln, by + math.sin(th) * ln), 2.6, 1.1, col, shade=0.3)
 
     branchy(cv, rng, (256, 4), math.pi / 2, 480, 6, twig, 2, spread=0.85, side_len=0.5, sides=10, leaf=ranks)
 
 
 def pine(cv, rng):
-    """Blue pine: a short twig with fascicles of five long, soft, grey-blue needles drooping down the card."""
-    cols = [hexc('#5d7774'), hexc('#7d9796'), hexc('#a3b6b3'), hexc('#4a625f')]
-    twig = hexc('#6a5644')
-    tw = bezier((256, 2), (262, 60), (250, 120), 6)
-    cv.curve(tw, 9, 5, twig)
-    for k in range(120):
-        f = rng.random() ** 0.7
-        base = tw[min(len(tw) - 1, int(f * (len(tw) - 1)))] + rng.normal(0, 4, 2)
-        spread = rng.uniform(-1.2, 1.2)
+    """Blue pine tuft: a short twig end with fascicles of five long, fine, soft grey-blue needles that hang and splay a
+    little, longest in the middle (a horse-tail shape), paler towards the tips."""
+    cols = [hexc('#4f6866'), hexc('#6c8786'), hexc('#90a8a6'), hexc('#b2c3c0')]
+    twig = hexc('#5e4c3c')
+    tw = bezier((256, 2), (260, 40), (254, 90), 6)
+    cv.curve(tw, 8, 5, twig)
+    for k in range(150):
+        f = rng.random() ** 0.6
+        base = tw[min(len(tw) - 1, int(f * (len(tw) - 1)))] + rng.normal(0, 3, 2)
+        spread = rng.normal(0, 0.45)
         for j in range(5):
-            ln = rng.uniform(260, 420) * (1 - 0.35 * f)
-            dx = (spread + rng.normal(0, 0.2)) * ln * 0.55
-            p = bezier(base, base + np.array([dx * 0.9, ln * 0.25]), base + np.array([dx * 0.6 + rng.normal(0, 18), ln]), 7)
-            cv.curve(p, 1.8, 0.9, vary(cols[rng.integers(0, 4)], rng, 0.06), alpha=0.95)
+            ln = rng.uniform(300, 470) * (1 - 0.3 * abs(spread))
+            dx = (spread + rng.normal(0, 0.12)) * ln * 0.4
+            p = bezier(base, base + np.array([dx * 0.8, ln * 0.3]), base + np.array([dx + rng.normal(0, 14), ln]), 8)
+            cv.curve(p, 1.5, 0.7, vary(cols[min(3, int(rng.random() * 3.4))], rng, 0.05), alpha=0.95, shade=0.35)
 
 
 def blossom_flower(cv, rng, x, y, size, pale, deep, centre):
@@ -207,7 +213,7 @@ def blossom_flower(cv, rng, x, y, size, pale, deep, centre):
     rot = rng.uniform(0, 2 * math.pi)
     col = pale * (1 - rng.random() * 0.6) + deep * rng.random() * 0.6
     cv.shape(x, y, size, lambda th: 0.62 + 0.38 * np.abs(np.cos(th * petals / 2)) ** 0.6, col, rot=rot, centre_col=centre, centre_frac=0.35)
-    for _ in range(6):  # stamens
+    for _ in range(4 if size < 10 else 6):  # stamens
         a = rng.uniform(0, 2 * math.pi)
         cv.seg((x, y), (x + math.cos(a) * size * 0.45, y + math.sin(a) * size * 0.45), 1.0, 1.0, hexc('#f3dfa0'), alpha=0.8)
 
@@ -219,18 +225,19 @@ def cherry(cv, rng):
     flowers = []
 
     def clusters(x, y, a, depth, f):
-        if rng.random() < 0.75:
-            flowers.append((x + rng.normal(0, 6), y + rng.normal(0, 6), depth))
+        for _ in range(2):
+            if rng.random() < 0.7:
+                flowers.append((x + rng.normal(0, 9), y + rng.normal(0, 9), depth))
 
     branchy(cv, rng, (256, 4), math.pi / 2, 400, 9, twig, 2, spread=0.7, side_len=0.5, sides=6, leaf=clusters, zig=0.1)
-    for x, y, depth in flowers:
-        for _ in range(rng.integers(2, 5)):
-            fx, fy = x + rng.normal(0, 13), y + rng.normal(0, 13)
-            cv.seg((x, y), (fx, fy), 1.6, 1.2, hexc('#6a2a2a'))
-            if rng.random() < 0.2:  # bud
-                cv.shape(fx, fy, rng.uniform(5, 7), lambda th: 0.8 + 0.2 * np.cos(th), hexc('#c8506e'))
+    for x, y, depth in flowers:  # umbels of 3-7 small florets on short red pedicels, some still in bud
+        for _ in range(rng.integers(3, 8)):
+            fx, fy = x + rng.normal(0, 10), y + rng.normal(0, 10)
+            cv.seg((x, y), (fx, fy), 1.2, 0.9, hexc('#7a2c30'))
+            if rng.random() < 0.22:
+                cv.shape(fx, fy, rng.uniform(3, 4.5), lambda th: 0.8 + 0.2 * np.cos(th), hexc('#c8506e'))
             else:
-                blossom_flower(cv, rng, fx, fy, rng.uniform(11, 16), pale, deep, centre)
+                blossom_flower(cv, rng, fx, fy, rng.uniform(6, 9), pale, deep, centre)
 
 
 def twig(cv, rng):

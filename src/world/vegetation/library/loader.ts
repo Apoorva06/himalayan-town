@@ -19,7 +19,12 @@ export interface LoadedItem {
 export interface VegLibrary {
   items: Map<string, LoadedItem>; atlas: THREE.Texture; foliage: THREE.MeshStandardMaterial;
   bark: Map<string, THREE.MeshStandardMaterial>; loadMs: number; downloadBytes: number;
-  bake(renderer: THREE.WebGLRenderer, px?: number): number; setAlphaToCoverage(on: boolean): void; gpuBytes(): { geometry: number; textures: number; billboards: number };
+  /** (Re)bake billboards: the given items, or by default every billboard already in use (after a snow or quality change). */
+  bake(renderer: THREE.WebGLRenderer, px?: number, ids?: string[]): number;
+  /** Bake one item's billboard the first time it is needed far away. */
+  ensureBaked(renderer: THREE.WebGLRenderer, id: string): void;
+  bakedIds(): string[];
+  setAlphaToCoverage(on: boolean): void; gpuBytes(): { geometry: number; textures: number; billboards: number };
   dispose(): void;
 }
 
@@ -113,9 +118,17 @@ export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: 
     }
   }));
 
+  const baked = new Set<string>();
+  let bakePx = VEG_SETTINGS.profiles.high.impostorPx;
   const lib: VegLibrary = {
     items, atlas, foliage, bark, loadMs: performance.now() - t0, downloadBytes,
-    bake(gl, px = VEG_SETTINGS.profiles.high.impostorPx) {
+    bakedIds: () => [...baked],
+    ensureBaked(gl, id) {
+      if (!baked.has(id)) lib.bake(gl, bakePx, [id]);
+    },
+    bake(gl, px = bakePx, ids) {
+      bakePx = px;
+      const todo = new Set(ids ?? baked);
       const t = performance.now();
       const scene = new THREE.Scene();
       scene.add(new THREE.AmbientLight('#ffffff', Math.PI)); // ambient x pi = plain albedo out of the standard material
@@ -127,7 +140,8 @@ export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: 
       const prevClear = gl.getClearColor(new THREE.Color());
       const prevAlpha = gl.getClearAlpha();
       for (const it of items.values()) {
-        if (!it.billboard) continue;
+        if (!it.billboard || !todo.has(it.id)) continue;
+        baked.add(it.id);
         const { item } = it;
         const w = item.radius * 2.04, h = item.height * 1.02;
         const height = px, width = Math.max(32, Math.min(px, Math.round(px * w / h)));
@@ -139,7 +153,7 @@ export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: 
         meshes.forEach((m) => scene.add(m));
         gl.setRenderTarget(it.billboard.target);
         // the clear colour bleeds into the edges of distant mip levels: use the plant's dark foliage tone, alpha 0
-        gl.setClearColor(it.species === 'cherry' ? '#4a3038' : '#25332c', 0);
+        gl.setClearColor(it.species === 'cherry' ? '#4a3038' : it.species === 'silverfir' ? '#121c16' : '#22332d', 0);
         gl.clear();
         gl.render(scene, cam);
         meshes.forEach((m) => scene.remove(m));
@@ -161,7 +175,7 @@ export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: 
       const seen = new Set<THREE.BufferGeometry>();
       for (const it of items.values()) {
         for (const part of it.lods.flat()) if (!seen.has(part.geometry)) { seen.add(part.geometry); geometry += attrBytes(part.geometry); }
-        if (it.billboard) billboards += it.billboard.target.width * it.billboard.target.height * 4 * (4 / 3);
+        if (it.billboard && baked.has(it.id)) billboards += it.billboard.target.width * it.billboard.target.height * 4 * (4 / 3);
       }
       const ct = atlas as THREE.CompressedTexture;
       const atlasBytes = ct.mipmaps?.reduce((s, m) => s + (m as { data: ArrayBufferView }).data.byteLength, 0) ?? 0;

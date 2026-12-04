@@ -24,8 +24,10 @@ export const vegUniforms = {
   uLanternColor: { value: new THREE.Color('#ffb066') },
   uSunDir: { value: new THREE.Vector3(-0.8, 0.3, -0.5).normalize() },
   uSunColor: { value: new THREE.Color('#ffb066') },
-  uTranslucency: { value: 0.55 },
+  uTranslucency: { value: 0.8 },
+  uRim: { value: 0.45 },
   uMipBoost: { value: 0.25 },
+  uNearFade: { value: 1.5 },
   uBake: { value: 0 },
 };
 
@@ -46,7 +48,7 @@ varying float vVegTint;
 `;
 
 const FRAGMENT_HEAD = /* glsl */ `
-uniform float uSnow, uTranslucency, uMipBoost, uBake;
+uniform float uSnow, uTranslucency, uRim, uMipBoost, uBake, uNearFade;
 uniform vec3 uSnowColor, uLanternColor, uSunDir, uSunColor;
 uniform vec4 uLanterns[4];
 varying vec4 vVeg;
@@ -114,11 +116,28 @@ const SNOW_AND_SHADE = /* glsl */ `
 #else
   diffuseColor.rgb *= mix(1.0, vVeg.b, 0.7) * (0.93 + 0.14 * vVegTint);
   float up = vegNormalW.y;
-  float n1 = vegNoise(vVegWorld.xz * 3.1 + vVegWorld.y * 1.7);
-  float n2 = vegNoise(vVegWorld.xz * 0.6 - vVegWorld.y * 0.4);
-  float snowField = uSnow * 1.35 - (1.0 - vVeg.g) * 0.75 - (1.0 - up) * (0.9 + 0.3 * vVeg.a) + (n1 - 0.5) * 0.35 + (n2 - 0.5) * 0.3;
-  float snowMask = smoothstep(0.0, 0.22, snowField) * step(0.001, uSnow);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uSnowColor, snowMask);
+  // soft pillows: large-scale noise and a wide transition, so snow lies in rounded drifts across overlapping sprays
+  float n1 = vegNoise(vVegWorld.xz * 1.1 + vVegWorld.y * 0.6);
+  float n2 = vegNoise(vVegWorld.xz * 0.3 - vVegWorld.y * 0.2);
+  float snowField = uSnow * 1.35 - (1.0 - vVeg.g) * 0.75 - (1.0 - up) * (0.9 + 0.3 * vVeg.a) + (n1 - 0.5) * 0.3 + (n2 - 0.5) * 0.35;
+  float snowMask = smoothstep(0.0, 0.45, snowField) * step(0.001, uSnow);
+  vec3 snowCol = uSnowColor;
+#ifdef VEG_FOLIAGE
+  snowMask *= smoothstep(0.55, 1.0, diffuseColor.a); // thinner at the feathered edge of a spray
+  snowCol *= 0.86 + 0.14 * clamp(dot(diffuseColor.rgb, vec3(1.6)), 0.0, 1.0); // needle texture faintly through the snow
+#endif
+  diffuseColor.rgb = mix(diffuseColor.rgb, snowCol, snowMask);
+#endif
+`;
+
+/** Foliage cards right in front of the camera (walking under a crown) fade out with a dither and are discarded before
+ * any texture work: dozens of large cards filling the screen made the GPU time out (device reset) on the Dell. */
+const NEAR_FADE = /* glsl */ `
+#ifdef VEG_FOLIAGE
+  {
+    float camDist = length(vVegWorld - cameraPosition);
+    if (camDist < uNearFade && vegHash(gl_FragCoord.xy) > (camDist - 0.3) / max(uNearFade - 0.3, 0.01)) discard;
+  }
 #endif
 `;
 
@@ -142,8 +161,10 @@ const EMISSIVE = /* glsl */ `
     }
     totalEmissiveRadiance += uLanternColor * vegGlow * diffuseColor.rgb;
 #ifdef VEG_FOLIAGE
-    float back = pow(max(dot(normalize(vVegWorld - cameraPosition), uSunDir), 0.0), 6.0);
-    totalEmissiveRadiance += diffuseColor.rgb * uSunColor * back * uTranslucency;
+    // warm light through and around the needles: backlight towards the sun, and a soft rim on silhouettes
+    float back = pow(max(dot(normalize(vVegWorld - cameraPosition), uSunDir), 0.0), 3.0);
+    float rim = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 3.0);
+    totalEmissiveRadiance += diffuseColor.rgb * uSunColor * (back * uTranslucency + rim * uRim);
 #endif
   }
 `;
@@ -167,6 +188,8 @@ function patch(material: THREE.MeshStandardMaterial, kind: VegKind) {
     shader.vertexShader = vs;
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${FRAGMENT_HEAD}`)
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+${NEAR_FADE}`)
       .replace('#include <map_fragment>', `#include <map_fragment>\n${FOLIAGE_ALPHA}\n${SNOW_AND_SHADE}`)
       // foliage cards: both faces lit with the same bent normal (not flipped on the back face), as leaves scatter light
       .replace('#include <normal_fragment_begin>', kind === 'foliage' ? '#include <normal_fragment_begin>\n  normal = normalize(vNormal);' : '#include <normal_fragment_begin>')

@@ -97,7 +97,7 @@ def add_trunk(plant, pts, radius, lod, rng):
              lambda i: (0, 0.6, 0.85, WOOD), tile=p.get('bark_tile', 1.2))
 
 
-def spray(plant, cell, base, along, width, length, rng, roll=0.0, bend=0.0, outward=None, wind=0.6, flip=None, snow=1.0):
+def spray(plant, cell, base, along, width, length, rng, roll=0.0, bend=0.0, outward=None, wind=0.6, flip=None, snow=1.0, layers=1):
     """A flat needle or leaf spray lying along a branch: attached at base, extending `length` along `along`."""
     along = norm(along)
     side = cross(along, UP)
@@ -111,8 +111,14 @@ def spray(plant, cell, base, along, width, length, rng, roll=0.0, bend=0.0, outw
         face = -face
     nrm = norm(face * 0.65 + (outward if outward is not None else face) * 0.35 + UP * 0.2)
     rect = cell_rect(cell, flip if flip is not None else rng.random() < 0.5)
-    card(plant.foliage(), base, side * width / 2, along * length, rect, (wind, snow, 1, FOLIAGE), normal=nrm, bend=bend)
+    card(plant.foliage(), base, side * width / 2, along * length, rect, (wind, snow, 1, FOLIAGE), normal=nrm, bend=bend,
+         snow_rows=(1.0, 0.7), droop_normal=0.35)
     plant.centres.append(base + along * length * 0.5)
+    for k in range(1, layers):  # deodar: overlapping layers hanging under the top spray
+        side2 = norm(side * np.cos(0.35 * k) + face * np.sin(0.35 * k) * (1 if rng.random() < 0.5 else -1))
+        off = -UP * 0.1 * k * length + along * length * 0.12 * k
+        card(plant.foliage(), base + off, side2 * width * (0.85 ** k) / 2, along * length * (0.9 ** k), cell_rect(cell, rng.random() < 0.5),
+             (wind, snow * 0.6, 0.85, FOLIAGE), normal=nrm, bend=bend * 1.4, snow_rows=(1.0, 0.5), droop_normal=0.45)
 
 
 def hanging(plant, cell, tip, out, length, width, rng, cards=3, droop=0.75, wind=0.8, snow=1.0):
@@ -127,7 +133,7 @@ def hanging(plant, cell, tip, out, length, width, rng, cards=3, droop=0.75, wind
         nrm = norm(out * 0.7 + UP * 1.0)  # mostly sky-facing: needle bunches scatter light, they are not flat boards
         dl = length * rng.uniform(0.8, 1.15)
         card(plant.foliage(), tip, side * width * rng.uniform(0.75, 1.1) / 2, norm(down + rng.normal(0, 0.15, 3)) * dl, cell_rect(cell, rng.random() < 0.5),
-             (wind, snow, 1, FOLIAGE), normal=nrm, bend=dl * rng.uniform(0.1, 0.3))
+             (wind, snow, 1, FOLIAGE), normal=nrm, bend=dl * rng.uniform(0.1, 0.3), snow_rows=(0.9, 0.05))
     plant.centres.append(tip + down * length * 0.5)
 
 
@@ -172,11 +178,12 @@ def conifer(p, rng, lod):
         y += spacing * rng.uniform(0.75, 1.25)
     # leader: the top spire carries a few short sprays
     if style == 'spray':
-        tip = pts[-1]
-        for k in range(4 if lod == 0 else 2):
-            a = az + k * 1.6
-            spray(plant, p['cell'], tip - UP * (0.25 + 0.35 * k), direction(a, np.radians(-30)), p['spray_width'] * 0.5,
-                  p['spray_length'] * 0.6, rng, roll=0.5, outward=direction(a, 0), wind=1.0)
+        n_lead = p.get('leader_sprays', 4) if lod == 0 else 3
+        for k in range(n_lead):
+            a = az + k * 2.4
+            at = trunk_point(pts, h * (1 - 0.1 * k / n_lead) - 0.2)
+            spray(plant, p['cell'], at, direction(a, np.radians(-35 - 15 * k / n_lead)), p['spray_width'] * 0.45,
+                  p['spray_length'] * 0.55, rng, roll=0.4, outward=direction(a, 0), wind=1.0, bend=0.15)
     elif style == 'tuft':
         hanging(plant, p['cell'], pts[-1], direction(az, 0), p['tuft_length'] * 0.8, p['tuft_width'], rng, cards=2 if lod else 3)
     return plant
@@ -198,8 +205,9 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
     path = np.array(path)
     rb = max(0.02, radius(y) * p.get('branch_thickness', 0.4) * (length / lmax) ** 0.7)
     radii = np.linspace(rb, 0.008, len(path))
+    radii[0] = rb * 1.35  # collar: the branch swells where it grows out of the trunk, so no hard seam
     wind_at = lambda i: (0.15 + 0.6 * i / k, 1.0, 0.9, WOOD)  # noqa: E731
-    tube(plant.mesh(p['bark']), path, radii, (4 if lod == 0 else 3), wind_at, tile=0.6)
+    tube(plant.mesh(p['bark']), path, radii, (5 if lod == 0 else 3), wind_at, tile=p.get('bark_tile', 1.0))
     outward = norm(np.array([np.cos(az), 0.0, np.sin(az)]))
     cell = p['cell']
     if style == 'spray':
@@ -209,14 +217,14 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
         while f < 1.0:
             i = min(k - 1, int(f * k))
             at = path[0] + (path[-1] - path[0]) * f if k < 2 else path[i] + (path[i + 1] - path[i]) * (f * k - i)
-            w = sw * (1.25 - 0.6 * f) * (1 if lod == 0 else 1.25) * rng.uniform(0.8, 1.15)
-            ll = sl * (1 if lod == 0 else 1.3) * rng.uniform(0.85, 1.15)
+            w = sw * (1.25 - 0.6 * f) * (1 if lod == 0 else 1.5) * rng.uniform(0.8, 1.15)
+            ll = sl * (1 if lod == 0 else 1.4) * rng.uniform(0.85, 1.15)
             roll = rng.normal(0, p.get('roll', 0.22))
             spray(plant, cell, at, dirs[i], w, min(ll, length * (1.05 - f) + 0.2), rng, roll=roll, bend=p.get('bend', 0.08) * ll,
-                  outward=outward, wind=0.3 + 0.6 * f)
+                  outward=outward, wind=0.3 + 0.6 * f, layers=p.get('layers', 1) if lod == 0 else 1)
             f += step / max(length, 0.5)
         # side shoots: short sprays angled off the branch, both sides
-        shoots = int(length * p.get('shoots_per_m', 1.2) * (1 if lod == 0 else 0.4))
+        shoots = int(length * p.get('shoots_per_m', 1.2) * (1 if lod == 0 else 0.6))
         for _ in range(shoots):
             f = rng.uniform(0.25, 0.95)
             i = min(k - 1, int(f * k))
@@ -227,9 +235,10 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
                   outward=outward, wind=0.4 + 0.5 * f)
     elif style == 'tuft':
         # blue pine: twigs along the outer part end in drooping needle bunches; long cones hang near the top
-        twigs = max(2, int(length * p.get('twigs_per_m', 2.2) * (1 if lod == 0 else 0.5)))
+        twigs = max(2, int(length * p.get('twigs_per_m', 2.2) * (1 if lod == 0 else 0.7)))
         for j in range(twigs):
-            f = 0.3 + 0.7 * (j + rng.random()) / twigs
+            f0 = p.get('twig_from', 0.3)
+            f = f0 + (1 - f0) * (j + rng.random()) / twigs
             i = min(k - 1, int(f * k))
             at = path[i] + (path[i + 1] - path[i]) * (f * k - i)
             sd = norm(dirs[i] + norm(cross(dirs[i], UP)) * rng.uniform(-1, 1) + UP * rng.uniform(0.1, 0.6))
@@ -237,7 +246,7 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
             tip = at + sd * tl
             if lod == 0:
                 tube(plant.mesh(p['bark']), [at, tip], [0.018, 0.006], 3, lambda i: (0.5, 1, 0.9, WOOD), tile=0.4)
-            cards = 3 if lod == 0 else 2
+            cards = p.get('tuft_cards', 3) if lod == 0 else 2
             scale = 1 if lod == 0 else 1.35
             hanging(plant, cell, tip, sd, p['tuft_length'] * rng.uniform(0.8, 1.2) * scale, p['tuft_width'] * scale, rng, cards=cards,
                     droop=p.get('tuft_droop', 0.7), wind=0.5 + 0.5 * f)
@@ -261,6 +270,14 @@ def broadleaf(p, rng, lod):
     az0 = rng.uniform(0, 6.3)
     d0 = norm(UP + direction(az0, 0) * np.tan(lean))
     grow(plant, np.zeros(3), d0, fork, p['trunk_radius'], 0, lod, rng, h)
+    lit = p.get('litter')
+    if lit and lod == 0:  # fallen petals or flowers lying on top of the snow beneath the crown
+        for _ in range(lit['pieces']):
+            c = np.array([rng.normal(0, lit['spread']), 0.02 + rng.uniform(0, 0.01), rng.normal(0, lit['spread'])])
+            a = rng.uniform(0, 6.3)
+            s = lit['size'] * rng.uniform(0.7, 1.2)
+            au, av = rotate_y(np.array([1.0, 0, 0]), a) * s / 2, rotate_y(np.array([0, 0, 1.0]), a) * s
+            card(plant.foliage(), c - av / 2, au, av, cell_rect(lit['cell'], rng.random() < 0.5), (0, 0, 1, FOLIAGE), normal=UP)
     return plant
 
 
@@ -270,6 +287,8 @@ def grow(plant, start, d, length, radius, level, lod, rng, h):
     k = 6 if level == 0 else (4 if level < 2 else 3)
     if lod == 1:
         k = max(2, k - 2)
+    if level:  # start inside the parent limb, so the joint reads as one piece of wood
+        start = start - d * radius * 0.8
     path = [start]
     dd = d
     grav = p['gravity'][min(level, len(p['gravity']) - 1)]
@@ -281,8 +300,11 @@ def grow(plant, start, d, length, radius, level, lod, rng, h):
     sides = [p.get('trunk_sides', 9), 6, 4, 3, 3][min(level, 4)]
     if lod == 1:
         sides = max(3, sides // 2 + 1)
-    tube(plant.mesh(p['bark']), path, np.linspace(radius, end_r, len(path)), sides,
-         lambda i: (min(1, 0.05 + level * 0.25 + 0.2 * i / k), p.get('wood_snow', 1.0), 0.95, WOOD), tile=p.get('bark_tile', 1.0) * (1 if level == 0 else 0.5),
+    radii = np.linspace(radius, end_r, len(path))
+    if level:
+        radii[0] = radius * 1.2  # collar
+    tube(plant.mesh(p['bark']), path, radii, sides,
+         lambda i: (min(1, 0.05 + level * 0.25 + 0.2 * i / k), p.get('wood_snow', 1.0), 0.95, WOOD), tile=p.get('bark_tile', 1.0),
          cap=level == 0)
     if level == 0 and p.get('roots', 0):
         for kk in range(p['roots'] if lod == 0 else 2):

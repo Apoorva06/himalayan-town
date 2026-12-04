@@ -28,7 +28,7 @@ export function lineup(items: Sized[], gap = 1.0): Placement[] {
 const pick = <T,>(r: () => number, list: T[]) => list[Math.floor(r() * list.length) % list.length];
 
 /** Round-1 grove: a clearing for the viewer, mixed trees around it, a dense fir wall behind fading into mist. */
-export function grove(seed = 7, wall = 220): Placement[] {
+export function grove(seed = 7, wall = 300): Placement[] {
   const r = seeded(seed);
   const out: Placement[] = [];
   const ring: [string, number][] = [
@@ -45,7 +45,7 @@ export function grove(seed = 7, wall = 220): Placement[] {
   for (let i = 0; i < wall; i++) {
     const x = (r() - 0.5) * 260;
     const z = -45 - r() * 90 - Math.abs(x) * 0.15;
-    out.push({ item: pick(r, ['silverfir_mature', 'silverfir_tall', 'silverfir_mature', 'deodar_mature_a', 'bluepine_mature']), x, z, rot: r() * 6.28, scale: 0.85 + r() * 0.35 });
+    out.push({ item: pick(r, ['silverfir_mature', 'silverfir_tall', 'silverfir_mature', 'silverfir_tall', 'deodar_mature_a', 'silverfir_mature']), x, z, rot: r() * 6.28, scale: 0.8 + r() * 0.45 });
   }
   return out;
 }

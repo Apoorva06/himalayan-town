@@ -34,27 +34,32 @@ unobstructed. No apple orchards and no farm terraces.
 - **Wind:** one cheap, shared vertex-shader sway, off by default.
 - **Lights:** no dynamic light per tree. Lanterns light the plants through a shared fake glow (four positions, warm amber from the library's lamp-flame standard).
 
+**Decisions of 4 Dec 2026 (coordinator, on the user's behalf)**
+- **Atlas exception:** the foliage atlas is 2048 px, above the material library's 1024 px rule. It is accepted as the one shared vegetation atlas: 16 pictures of 512 px each, 0.97 MB KTX2 download, about 5.3 MB on the GPU.
+- **Shadows:** only close plants within 25 m cast real shadows (`settings.json` `shadows.distance`); farther close plants are drawn by a twin mesh that does not cast. The low/mobile profile has no shadow map and uses soft blob shadows instead (one draw call).
+- **Billboards** are baked the first time a plant is far away, not when the library loads; after a snow or quality change only billboards already in use are re-baked.
+
 <!-- BEGIN generated: status_doc.py -->
 ### Round 1  ·  [http://localhost:5192/?vegetation=1&round=1](http://localhost:5192/?vegetation=1&round=1)
 
 | Item | Species | Age / form | Height m | Triangles close / medium / far | Draw calls (close) | Status |
 |---|---|---|---|---|---|---|
-| [`deodar_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_young) | Deodar | young | 6.32 | 6,398 / 1,652 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`deodar_mature_a`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_a) | Deodar | mature | 18.65 | 13,390 / 4,324 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`deodar_mature_b`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_b) | Deodar | mature | 15.65 | 10,550 / 2,794 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`deodar_giant`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_giant) | Deodar | old temple-grove giant | 28.9 | 15,716 / 4,850 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`bluepine_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_young) | Himalayan blue pine (kail) | young | 6.19 | 4,803 / 1,268 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`bluepine_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_mature) | Himalayan blue pine (kail) | mature | 17.09 | 11,901 / 2,300 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`bluepine_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_old) | Himalayan blue pine (kail) | old, leaning | 22.08 | 14,907 / 2,714 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`silverfir_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_young) | Himalayan silver fir (tosh) | young | 5.5 | 5,017 / 1,424 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`silverfir_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_mature) | Himalayan silver fir (tosh) | mature | 22.0 | 16,865 / 4,946 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`silverfir_tall`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_tall) | Himalayan silver fir (tosh) | old, tall | 30.0 | 21,743 / 6,028 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_young) | Himalayan wild cherry (padam) | young | 4.65 | 1,535 / 331 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_mature) | Himalayan wild cherry (padam) | mature, spreading | 6.99 | 3,375 / 833 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_old) | Himalayan wild cherry (padam) | old, gnarled | 6.32 | 4,761 / 1,009 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_leaning`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_leaning) | Himalayan wild cherry (padam) | mature, leaning (Chitthi Ghar entrance proposal) | 8.64 | 4,171 / 731 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`deodar_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_young) | Deodar | young | 6.35 | 7,958 / 2,336 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`deodar_mature_a`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_a) | Deodar | mature | 18.63 | 20,294 / 5,612 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`deodar_mature_b`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_b) | Deodar | mature | 15.8 | 16,178 / 3,848 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`deodar_giant`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_giant) | Deodar | old temple-grove giant | 28.9 | 22,804 / 7,528 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`bluepine_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_young) | Himalayan blue pine (kail) | young | 6.04 | 6,261 / 1,098 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`bluepine_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_mature) | Himalayan blue pine (kail) | mature | 17.06 | 16,795 / 3,010 / 2 (billboard) | 3 | READY_FOR_REVIEW |
+| [`bluepine_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_old) | Himalayan blue pine (kail) | old, leaning | 22.07 | 15,493 / 3,722 / 2 (billboard) | 3 | READY_FOR_REVIEW |
+| [`silverfir_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_young) | Himalayan silver fir (tosh) | young | 5.5 | 7,437 / 1,784 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`silverfir_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_mature) | Himalayan silver fir (tosh) | mature | 22.0 | 23,781 / 6,740 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`silverfir_tall`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_tall) | Himalayan silver fir (tosh) | old, tall | 30.0 | 29,619 / 7,106 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`cherry_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_young) | Himalayan wild cherry (padam) | young | 4.86 | 1,439 / 325 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`cherry_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_mature) | Himalayan wild cherry (padam) | mature, spreading | 7.74 | 3,821 / 777 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`cherry_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_old) | Himalayan wild cherry (padam) | old, gnarled | 5.4 | 4,591 / 907 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`cherry_leaning`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_leaning) | Himalayan wild cherry (padam) | mature, leaning (Chitthi Ghar entrance proposal) | 7.52 | 3,655 / 779 / 2 (billboard) | 2 | READY_FOR_REVIEW |
 
-Files: `models/vegetation/deodar.glb` 962 KB, `models/vegetation/bluepine.glb` 653 KB, `models/vegetation/silverfir.glb` 802 KB, `models/vegetation/cherry.glb` 306 KB.
+Files: `models/vegetation/deodar.glb` 1511 KB, `models/vegetation/bluepine.glb` 806 KB, `models/vegetation/silverfir.glb` 1094 KB, `models/vegetation/cherry.glb` 303 KB.
 
 Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
 

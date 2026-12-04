@@ -157,9 +157,11 @@ function Lighting() {
     scene.background = new THREE.Color(l.bg);
     scene.fog = fog > 0 ? new THREE.FogExp2(l.fog, fog) : null;
     vegUniforms.uSunDir.value.set(...l.sunPos).normalize();
-    vegUniforms.uSunColor.value.set(l.sun).multiplyScalar(Math.min(1, l.sunI / 2.4));
+    // warm rim and backlight on the needles: the low sun at dusk, the lanterns' amber in the evening, cool and faint at night
+    const RIM: Record<Light, [string, number]> = { dusk: ['#ffb070', 0.95], lantern: ['#ffa860', 0.4], twilight: ['#9aa8e0', 0.3], night: ['#a0b0e0', 0.15], day: ['#fff3e0', 0.4] };
+    vegUniforms.uSunColor.value.set(RIM[light][0]).multiplyScalar(RIM[light][1]);
     vegUniforms.uLanternColor.value.set('#ffb066');
-  }, [l, fog, scene]);
+  }, [l, fog, scene, light]);
   const extent = view === 'grove' || view === 'stream' ? 45 : 22;
   return (
     <>
@@ -226,11 +228,13 @@ function Vegetation() {
     if (!lib) return;
     vegUniforms.uSnow.value = state.snow;
     const id = window.setTimeout(() => {
-      stats.bakeMs = lib.bake(gl, VEG_SETTINGS.profiles[state.profile].impostorPx);
+      stats.bakeMs = lib.bake(gl, VEG_SETTINGS.profiles[state.profile].impostorPx); // only billboards already in use
       stats.gpu = lib.gpuBytes();
     }, 120);
     return () => window.clearTimeout(id);
   }, [lib, gl, state.snow, state.profile]);
+
+  useEffect(() => { vegUniforms.uTranslucency.value = VEG_SETTINGS.foliage.translucency; vegUniforms.uRim.value = VEG_SETTINGS.foliage.rim; }, []);
 
   useEffect(() => { lib?.setAlphaToCoverage(state.a2c); }, [lib, state.a2c]);
 
@@ -238,7 +242,15 @@ function Vegetation() {
   useEffect(() => {
     if (!lib) return;
     keyRef.current = placementKey;
-    const field = new VegetationField(lib, placementsFor(useVeg.getState()), { shadows: state.shadows, lodScale: VEG_SETTINGS.profiles[state.profile].lodScale });
+    const prof = VEG_SETTINGS.profiles[state.profile];
+    const field = new VegetationField(lib, placementsFor(useVeg.getState()), { shadows: state.shadows, lodScale: prof.lodScale,
+      shadowDistance: VEG_SETTINGS.shadows.distance, blobShadows: prof.blobShadows,
+      onFar: (id) => { // billboards are baked the first time a plant is far away
+        const t = performance.now();
+        lib.ensureBaked(gl, id);
+        stats.bakeMs += performance.now() - t;
+        stats.gpu = lib.gpuBytes();
+      } });
     fieldRef = field;
     scene.add(field.root);
     stats.key = placementKey;
@@ -250,6 +262,7 @@ function Vegetation() {
   useEffect(() => {
     if (!fieldRef) return;
     fieldRef.setShadows(state.shadows);
+    fieldRef.setBlobShadows(VEG_SETTINGS.profiles[state.profile].blobShadows);
     fieldRef.lodScale = VEG_SETTINGS.profiles[state.profile].lodScale;
     fieldRef.forceLod = state.lod === 'auto' ? null : (Number(state.lod) as Lod);
   });
@@ -301,8 +314,15 @@ function Vegetation() {
         return overdrawStats(px);
       },
       bake: () => (libRef ? libRef.bake(gl, VEG_SETTINGS.profiles[useVeg.getState().profile].impostorPx) : 0),
+      lost: () => gl.getContext().isContextLost(),
+      /** The 3D view as a PNG data URL, rendered and read back in one task (no compositor screenshot needed). */
+      capture: () => {
+        if (fieldRef) fieldRef.update(camera.position);
+        gl.render(scene, camera);
+        return gl.domElement.toDataURL('image/png');
+      },
     };
-  }, [gl, camera, overdrawMat]);
+  }, [gl, camera, scene, overdrawMat]);
 
   useFrame((_, dt) => {
     vegUniforms.uTime.value += Math.min(dt, 0.1);

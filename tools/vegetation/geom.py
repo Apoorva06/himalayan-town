@@ -110,26 +110,36 @@ def tube(mesh, points, radii, sides, veg_at, tile=1.0, cap=False):
     mesh.add(P, N, UV, V, tris)
 
 
-def card(mesh, origin, axis_u, axis_v, rect, veg, normal=None, bend=0.0):
+def card(mesh, origin, axis_u, axis_v, rect, veg, normal=None, bend=0.0, snow_rows=None, droop_normal=0.0):
     """Picture card: origin = middle of the card's top edge (where it attaches); axis_u = half width vector,
     axis_v = full length vector (top to bottom of the picture). rect = (u0, v0, u1, v1) in the atlas (glTF UV, v down).
-    bend curves the card along its length (droop) by that many metres at the far end. Normal defaults to the face normal."""
+    bend curves the card along its length (droop) by that many metres at the far end. Normal defaults to the face normal.
+    snow_rows = (top, tip): snow-catch multipliers along the card (a hanging tuft holds snow at its top, not its tip).
+    droop_normal tips the normals of the drooping part outwards and down a little, so a curved spray shades softly."""
     o, au, av = (np.asarray(x, dtype=np.float64) for x in (origin, axis_u, axis_v))
     face = norm(cross(av, au))
     nn = face if normal is None else norm(normal)
     u0, v0, u1, v1 = rect
     rows = 3 if bend else 2
-    P, UV = [], []
+    P, UV, N, V = [], [], [], []
+    veg = np.asarray(veg, dtype=np.float64)
+    along = norm(av) if np.linalg.norm(av) > 1e-9 else UP
     for r in range(rows):
         f = r / (rows - 1)
         drop = UP * (-bend * f * f)
         P += [o - au + av * f + drop, o + au + av * f + drop]
         UV += [[u0, v0 + (v1 - v0) * f], [u1, v0 + (v1 - v0) * f]]
+        n = norm(nn + (along - UP) * droop_normal * f) if droop_normal else nn
+        N += [n, n]
+        row = veg.copy()
+        if snow_rows is not None:
+            row[1] *= snow_rows[0] + (snow_rows[1] - snow_rows[0]) * f
+        V += [row, row]
     tris = []
     for r in range(rows - 1):
         a = r * 2
         tris += [a, a + 2, a + 1, a + 1, a + 2, a + 3]
-    mesh.add(P, np.repeat(nn[None], len(P), axis=0), UV, veg, tris)
+    mesh.add(P, N, UV, V, tris)
 
 
 def blob(mesh, centre, radius, veg, rings=3, sides=5, squash=1.0, rng=None, rough=0.0, tile=0.3):
