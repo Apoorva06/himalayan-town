@@ -28,7 +28,7 @@ type Mode = 'orbit' | 'walk' | 'eye' | 'fly';
 /** Live numbers (outside React): written by the render loop, read by the overlay and the capture script. */
 const live = {
   fps: 0, calls: 0, triangles: 0, frames: 0, since: performance.now(), frameMs: [] as number[],
-  tier: null as TierResult | null, bakeMs: 0, ready: false, mode: 'orbit' as Mode, view: '' as string,
+  tier: null as TierResult | null, bakeMs: 0, compileMs: 0, ready: false, mode: 'orbit' as Mode, view: '' as string,
   gains: [] as number[],
 };
 
@@ -118,14 +118,16 @@ function Scene({ look, mode, view, snow, ice, moss, tierChoice, person }: {
     audio = new StreamAudio(w.cfg, w.samples);
     setBuilt((b) => b + 1);
     let cancelled = false;
-    Promise.all([libraryMaterialsReady(), w.ready]).then(() => new Promise((r) => setTimeout(r, 400))).then(() => {
+    // behind the loading screen: textures and rocks, then a non-blocking shader compile, then the one-off cube-map bake
+    Promise.all([libraryMaterialsReady(), w.ready]).then(() => w.prepare(scene, camera)).then((t) => {
       if (cancelled) return;
-      live.bakeMs = w.bakeEnvironment(scene);
+      live.bakeMs = t.bakeMs;
+      live.compileMs = t.compileMs;
       // the FPS probe: ~1.5 s of frames with the cheap reflection, then pick the tier
       probe.current = { until: performance.now() + 1500, frames: [] };
     });
     return () => { cancelled = true; scene.remove(w.root); w.dispose(); audio?.dispose(); world = null; };
-  }, [gl, scene]);
+  }, [gl, scene, camera]);
 
   useEffect(() => { world?.setLook(look); if (world && live.ready) live.bakeMs = world.bakeEnvironment(scene); }, [look, built, scene]);
   useEffect(() => { world?.setSnow({ coverage: snow }); }, [snow, built]);
@@ -264,6 +266,18 @@ function lastDevice(gl: THREE.WebGLRenderer) {
   return { ...deviceCache, fps: deviceFps };
 }
 
+/** Covers the start-up work (textures, rocks, shader compile, cube-map bake, FPS probe) so it is never seen as a freeze. */
+function Loading() {
+  const [done, setDone] = useState(false);
+  useEffect(() => { const id = setInterval(() => { if (live.ready) { setDone(true); clearInterval(id); } }, 200); return () => clearInterval(id); }, []);
+  if (done) return null;
+  return (
+    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#141824', color: '#e8e4dc', font: '15px/1.5 system-ui, sans-serif' }}>
+      <div>Preparing the stream… <span style={{ opacity: 0.6 }}>(shaders, reflections, a quick frame-rate check)</span></div>
+    </div>
+  );
+}
+
 function Overlay() {
   const [, tick] = useState(0);
   useEffect(() => { const id = setInterval(() => tick((t) => t + 1), 500); return () => clearInterval(id); }, []);
@@ -273,7 +287,7 @@ function Overlay() {
     <div style={{ position: 'absolute', left: 12, bottom: 12, padding: '8px 10px', background: 'rgba(10,12,20,0.72)', color: '#e8e4dc', font: '12px/1.45 system-ui, sans-serif', borderRadius: 6, maxWidth: 520, pointerEvents: 'none' }}>
       <div style={{ fontWeight: 600 }}>Stream playground (W08.1) · dev only</div>
       <div>{live.fps.toFixed(0)} fps · {live.calls} draw calls · {(live.triangles / 1000).toFixed(1)}k triangles · GPU ~{(mem / 1048576).toFixed(1)} MB</div>
-      <div>Tier: {live.tier ? `${live.tier.tier} (${live.tier.gpu} GPU)` : 'measuring…'} · mirrors: {d?.sections.filter((s) => s.mirrorOn).map((s) => s.mirror).join(', ') || 'none'} · env bake {live.bakeMs.toFixed(0)} ms</div>
+      <div>Tier: {live.tier ? `${live.tier.tier} (${live.tier.gpu} GPU)` : 'measuring…'} · mirrors: {d?.sections.filter((s) => s.mirrorOn).map((s) => s.mirror).join(', ') || 'none'} · compile {live.compileMs.toFixed(0)} ms, env bake {live.bakeMs.toFixed(0)} ms</div>
       {live.tier && <div style={{ opacity: 0.75 }}>{live.tier.reasons.join(' · ')}</div>}
       <div style={{ opacity: 0.75 }}>Walk/eye modes: W A S D, Q E to turn, Shift to hurry. Sound starts on your first click.</div>
     </div>
@@ -309,7 +323,7 @@ export default function StreamPlayground() {
     const api = {
       setView: (v: ViewId) => setView(v),
       set: (patch: Record<string, unknown>) => set(patch as never),
-      stats: () => ({ fps: live.fps, calls: live.calls, triangles: live.triangles, tier: live.tier, bakeMs: live.bakeMs, ready: live.ready, view: live.view,
+      stats: () => ({ fps: live.fps, calls: live.calls, triangles: live.triangles, tier: live.tier, bakeMs: live.bakeMs, compileMs: live.compileMs, ready: live.ready, view: live.view,
         frameMs: [...live.frameMs], world: world?.describe(), gains: live.gains, audio: audio?.status }),
       ready: () => live.ready,
     };
@@ -328,6 +342,7 @@ export default function StreamPlayground() {
         <Person person={person} />
       </Canvas>
       {ui && <Overlay />}
+      <Loading />
     </div>
   );
 }

@@ -15,13 +15,13 @@ OK = re.compile(r'^(cc0|public domain|pd|cc by(-sa)? [0-9.]+)', re.I)
 
 SECTIONS = {
     '1-waterfall': ['Jogini falls Vashisht', 'Rahala falls Manali', 'waterfall Kullu valley', 'waterfall Kashmir mountain'],
-    '2-rocky-upstream': ['Brown Dipper frozen Himalayan streams', 'Beas river boulders Manali', 'Hampta stream', 'Solang valley stream boulders', 'Manalsu river', 'Parvati river boulders', 'mountain stream Himachal rocks'],
+    '2-rocky-upstream': ['Parvati River Kasol', 'Parvati River Manikaran', 'Solang Nala', 'Beas River Manali boulders', 'Manalsu River'],
     '3-spring-pool': ['Verinag spring', 'Kokernag spring', 'Chashme Shahi spring', 'spring pool Himachal'],
-    '4-cafe-side': ['Old Manali Manalsu bridge', 'Vashisht stream', 'Old Manali river cafe', 'Manalsu Old Manali', 'Kasol Parvati cafe river'],
+    '4-cafe-side': ['Old Manali', 'Manali Manalsu river houses', 'Kasol riverside', 'Tosh village river', 'wooden house river Himachal'],
     '5-village-stretch': ['stream village Kashmir', 'Naggar stream', 'Pahalgam Lidder stream', 'village stream Himachal'],
     '6-bridge-steps': ['wooden footbridge Himachal', 'wooden bridge stream Kashmir', 'log bridge Himalaya stream', 'stone steps deodar forest'],
-    '7-cascade': ['Jana waterfall Kullu', 'Jogini waterfall', 'small waterfall forest Himachal', 'cascade stream Kullu', 'Landour stream', 'waterfall Naggar'],
-    '8-ice-snow-edges': ['frozen waterfall Himachal', 'icicles stream Kashmir', 'Sonamarg winter stream', 'Gulmarg winter', 'frozen stream Gulmarg', 'frozen stream Kashmir winter', 'icy stream snow Himachal', 'Solang valley winter stream'],
+    '7-cascade': ['Jogini Falls', 'Jogini waterfall Vashisht', 'Rahala Falls', 'cascade stream Himachal Pradesh', 'Jana waterfall Naggar'],
+    '8-ice-snow-edges': ['Beas River winter snow', 'Lidder River winter Pahalgam', 'Sonamarg winter river', 'Solang valley snow stream', 'frozen stream Himachal'],
     '9-night-lantern': ['Manali evening lights', 'Mussoorie night', 'Srinagar night', 'Diwali diya night', 'Old Manali night', 'Landour night', 'Manali night snow', 'lantern night village India'],
 }
 PER_SECTION = 4
@@ -71,6 +71,9 @@ def main():
                 ii = (p.get('imageinfo') or [{}])[0]
                 meta = ii.get('extmetadata', {})
                 lic = strip(meta.get('LicenseShortName', {}).get('value', ''))
+                # wildlife close-ups and street scenes are not stream references
+                if re.search(r'dipper|redstart|forktail|car|traffic|Old Manali 2\.|temple|unsplash|solarisgirl', p['title'], re.I):
+                    continue
                 if not OK.match(lic) or ii.get('mime') != 'image/jpeg':
                     continue
                 seen.add(p['title'])

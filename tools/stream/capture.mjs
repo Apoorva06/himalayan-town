@@ -43,7 +43,7 @@ async function sample(page, seconds = 4) {
   const jsHeap = await page.evaluate(() => performance.memory?.usedJSHeapSize ?? null)
   const download = await page.evaluate(() => performance.getEntriesByType('resource').reduce((a, e) => a + (e.transferSize || e.encodedBodySize || 0), 0))
   return { fps: +(1000 / median).toFixed(1), p95ms: +p95.toFixed(1), calls: last.calls, triangles: last.triangles, gpuMB: +(mem / 1048576).toFixed(1),
-    jsHeapMB: jsHeap && +(jsHeap / 1048576).toFixed(1), downloadMB: +(download / 1048576).toFixed(2), tier: last.tier, world: last.world, bakeMs: +last.bakeMs.toFixed(1) }
+    jsHeapMB: jsHeap && +(jsHeap / 1048576).toFixed(1), downloadMB: +(download / 1048576).toFixed(2), tier: last.tier, world: last.world, bakeMs: +last.bakeMs.toFixed(1), compileMs: +(last.compileMs ?? 0).toFixed(1) }
 }
 
 const SECTIONS = (process.env.SECTIONS ?? 'rocky,spring_pool,cafe,village,cascade,steps').split(',')

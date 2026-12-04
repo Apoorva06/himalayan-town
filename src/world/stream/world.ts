@@ -9,8 +9,9 @@ import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { createTownMaterial, initLibraryTextures, setGlowForLight } from '../../materials';
 import { STREAM_CONFIG, type StreamConfig } from '../config/stream';
-import { blocked, buildSamples, groundAt, isNear, makeGround, sectionRuns, walkHeight, type Ground, type Sample } from './spline';
-import { bankBoulders, bridgeFoundations, flowBoulders, footprints, pebbles, placedRocks, stepSlabs, type Rock } from './layout';
+import { blocked, buildSamples, groundAt, isNear, makeGround, sampleAtU, sectionRuns, walkHeight, type Ground, type Sample } from './spline';
+import { bankBoulders, bridgeFoundations, cascadeRocks, flowBoulders, footprints, pebbles, placedRocks, stepSlabs, type Rock } from './layout';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { corridorGeometry, iceGeometry, pathGeometry, rockGeometry, rockMatrices, terrainGeometry, wallGeometry, waterGeometry } from './geometry';
 import {
   bridgeGeometry, cafeStandIn, footprintMatrices, footprintTexture, glintPositions, grassTexture, lanternGeometry, mistMatrices, mistTexture,
@@ -19,6 +20,17 @@ import {
 import { addSurface, constantWater, setSurface, type SurfaceSettings } from './surface';
 import { finishMirrorMaterial, makeWaterMaterial, makeWaterNormals, MAX_GLINTS, WATER_SHADER, waterUniforms } from './water';
 import { LOOKS, type LookId } from './looks';
+
+/** A scanned rock from the library file: smooth normals and box-projected UVs (metres) for the library stone texture. */
+function prepareScan(src: THREE.BufferGeometry): THREE.BufferGeometry {
+  const geo = src.clone();
+  geo.computeVertexNormals();
+  const p = geo.getAttribute('position');
+  const uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) * 0.9 + p.getZ(i) * 0.6; uv[i * 2 + 1] = p.getY(i) * 0.9 + p.getZ(i) * 0.4; }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return geo;
+}
 
 let glowTex: THREE.CanvasTexture | null = null;
 /** Soft radial glow (own work, drawn at run time). */
@@ -42,7 +54,7 @@ const SHARED_KEYS = ['uTime', 'uNormals', 'uShallow', 'uDeep', 'uSky', 'uFoamCol
 interface WaterChunk {
   character: string; i0: number; i1: number; planeY: number; still: number;
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
-  mirrorId?: string; mirrorTiers?: Tier[]; mirrorRes?: Partial<Record<Tier, number>>;
+  mirrorId?: string; mirrorTiers?: Tier[]; mirrorRes?: Partial<Record<Tier, number>>; mirrorMax?: number;
   reflector?: Reflector; centre: THREE.Vector3;
 }
 
@@ -70,6 +82,10 @@ export class StreamWorld {
   private sky: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private glowMats: THREE.MeshStandardMaterial[] = [];
   private noReflect: THREE.Object3D[] = [];
+  private spray: THREE.Sprite[] = [];
+  private thinnable: THREE.InstancedMesh[] = [];
+  /** Left out of the far (non-pool) mirrors only: rocks, the distant mountain and waterfall (they barely show in a narrow reach). */
+  private farOnly: THREE.Object3D[] = [];
   private tier: Tier = 'low';
   private poolMirrorOnLow = false;
   private look: LookId = 'dusk';
@@ -128,25 +144,44 @@ export class StreamWorld {
       mesh.name = `water_${r.character}_${r.i0}`;
       mesh.renderOrder = 2;
       this.root.add(mesh);
-      this.chunks.push({ character: r.character, i0: r.i0, i1: r.i1, planeY, still, mesh, mirrorId: r.mirror?.id, mirrorTiers: r.mirror?.tiers, mirrorRes: r.mirror?.resolution,
+      this.chunks.push({ character: r.character, i0: r.i0, i1: r.i1, planeY, still, mesh, mirrorId: r.mirror?.id, mirrorTiers: r.mirror?.tiers, mirrorRes: r.mirror?.resolution, mirrorMax: r.mirror?.maxDistance,
         centre: new THREE.Vector3(mid.x, mid.level, mid.z) });
     }
 
     // ---------------- rocks
-    const boulders: Rock[] = [...flowBoulders(this.ground), ...bankBoulders(this.ground), ...placedRocks(this.ground), ...bridgeFoundations(this.ground)];
+    const boulders: Rock[] = [...flowBoulders(this.ground), ...bankBoulders(this.ground), ...placedRocks(this.ground), ...bridgeFoundations(this.ground), ...cascadeRocks(this.ground)];
     // rebuild the flowing water now that the boulders are known, so the water bends around them
     for (const c of this.chunks) if (c.character === 'rocky' || c.character === 'cascade') {
       c.mesh.geometry.dispose();
       c.mesh.geometry = waterGeometry(this.ground, c.i0, c.i1, boulders, c.planeY);
     }
     this.boulderCount = boulders.length;
-    for (const variant of [0, 1] as const) {
-      const list = boulders.filter((b) => b.variant === variant);
-      this.root.add(this.instanced(rockGeometry(variant, 2), rockMat, list, `boulders_${variant}`, true));
-    }
+    // CC0 scanned rocks (Poly Haven, simplified into the shared library file): one instanced mesh per shape, each rock a
+    // random shape of its kind (rounded moss-set rocks or angular boulders), half-buried, with the library stone material
+    const rocksReady = new GLTFLoader().loadAsync(`${assetRoot}models/props/rocks-river.glb`).then((gltf) => {
+      const shapes: THREE.BufferGeometry[] = [];
+      gltf.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) shapes.push(prepareScan((o as THREE.Mesh).geometry)); });
+      const rounded = shapes.slice(0, 6), angular = shapes.slice(6);
+      const groups = new Map<THREE.BufferGeometry, Rock[]>();
+      boulders.forEach((b, i) => {
+        const h = Math.abs(Math.sin(i * 12.9898 + b.x * 78.233) * 43758.5453) % 1;
+        const pool = b.variant === 0 ? rounded : angular;
+        const geo = pool[Math.floor(h * pool.length)];
+        if (!groups.has(geo)) groups.set(geo, []);
+        // the scans sit on their base (y = 0): sink each one about a third into the ground or the bed
+        groups.get(geo)!.push({ ...b, y: b.y - 0.12 * b.r * b.h, h: b.h * 1.15 });
+      });
+      let k = 0;
+      // no shadow casting for the many stream rocks: the shadow pass would draw them all again for little visible gain
+      for (const [geo, list] of groups) { const m = this.instanced(geo, rockMat, list, `rocks_scan_${k++}`, false); this.root.add(m); this.farOnly.push(m); }
+    }).catch((e) => {
+      // fall back to the procedural shapes if the file is missing (never silently: log it)
+      console.error('stream: rocks-river.glb failed, using procedural rocks', e);
+      for (const variant of [0, 1] as const) this.root.add(this.instanced(rockGeometry(variant, 2), rockMat, boulders.filter((b) => b.variant === variant), `boulders_${variant}`, true));
+    });
     const pb = pebbles(this.ground);
     this.pebbleCount = pb.length;
-    const pebbleMesh = this.instanced(rockGeometry(0, 0, 9), bedMat, pb, 'pebbles', false);
+    const pebbleMesh = this.instanced(rockGeometry(0, 1, 9), bedMat, pb, 'pebbles', false);
     this.root.add(pebbleMesh);
     this.noReflect.push(pebbleMesh);
 
@@ -178,7 +213,7 @@ export class StreamWorld {
     signGroup.add(board, post);
     this.root.add(signGroup);
     constantWater(sg.board, -100);
-    this.ready = signTexture(cfg, `${assetRoot}${cfg.sign.font}`).then((t) => { signMat.map = t; signMat.needsUpdate = true; });
+    this.ready = Promise.all([rocksReady, signTexture(cfg, `${assetRoot}${cfg.sign.font}`).then((t) => { signMat.map = t; signMat.needsUpdate = true; })]).then(() => undefined);
 
     // the ritual's kneeling stone at the still pool
     const L = cfg.ritual_space.ledge;
@@ -250,15 +285,33 @@ export class StreamWorld {
     // ---------------- far: mountain, waterfall card, its mist, sky
     const mountain = new THREE.Mesh(mountainGeometry(cfg), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
     mountain.name = 'mountain_backdrop';
+    this.farOnly.push(mountain);
     this.root.add(mountain);
     const wf = cfg.waterfall;
     this.waterfall = new THREE.Mesh(new THREE.PlaneGeometry(wf.width, wf.top - wf.foot, 1, 8), waterfallMaterial());
     this.waterfall.position.set(wf.x, (wf.top + wf.foot) / 2, wf.z - 0.6);
     this.waterfall.rotation.y = wf.yaw;
     this.waterfall.name = wf.id;
+    const cleft = new THREE.Mesh(new THREE.PlaneGeometry(wf.width * 3.2, (wf.top - wf.foot) * 1.15), waterfallMaterial(true));
+    cleft.position.set(wf.x, (wf.top + wf.foot) / 2 + 0.5, wf.z - 0.9);
+    cleft.rotation.y = wf.yaw;
+    cleft.renderOrder = 1;
+    this.root.add(cleft);
+    this.waterfall.renderOrder = 2;
     this.waterfallMist = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), new THREE.MeshBasicMaterial({ map: mistTexture(), transparent: true, depthWrite: false, opacity: 0.55, fog: true }));
     this.waterfallMist.position.set(wf.x, wf.foot + 1.6, wf.z + 0.8);
     this.root.add(this.waterfall, this.waterfallMist);
+    // spray at the foot of the cascade: a few soft sprites over the plunge pool, breathing slowly
+    const pool = sampleAtU(this.samples, cfg.cascadeSteps.plungePool);
+    for (let k = 0; k < 4; k++) {
+      const m = new THREE.SpriteMaterial({ map: mistTexture(), color: '#eef2f6', transparent: true, depthWrite: false, opacity: 0.35, fog: true });
+      const sp = new THREE.Sprite(m);
+      sp.position.set(pool.x + (k - 1.5) * 0.35, pool.level + 0.35 + k * 0.12, pool.z - pool.tz * (0.6 - k * 0.15));
+      sp.scale.set(2.2 + k * 0.4, 1.3 + k * 0.2, 1);
+      sp.renderOrder = 5;
+      this.spray.push(sp);
+      this.root.add(sp);
+    }
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(600, 24, 12), skyMaterial());
     this.sky.name = 'sky';
     this.root.add(this.sky);
@@ -295,12 +348,12 @@ export class StreamWorld {
     sprite.renderOrder = 5;
     const pool = new THREE.MeshBasicMaterial({ map: glowTexture(), color: '#ff9f45', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: true,
       polygonOffset: true, polygonOffsetFactor: -4 });
-    const decal = new THREE.Mesh(new THREE.PlaneGeometry(5.5 * strength, 5.5 * strength), pool);
+    const decal = new THREE.Mesh(new THREE.PlaneGeometry(7 * strength, 7 * strength), pool);
     decal.rotation.x = -Math.PI / 2;
     decal.position.set(flame.x, groundY - group.position.y + 0.06, flame.z);
     decal.renderOrder = 1;
     group.add(sprite, decal);
-    this.glows.push({ mat: halo, base: 0.75 * strength }, { mat: pool, base: 0.32 * strength });
+    this.glows.push({ mat: halo, base: 0.8 * strength }, { mat: pool, base: 0.55 * strength });
     this.noReflect.push(decal);
   }
 
@@ -331,10 +384,14 @@ export class StreamWorld {
     return out;
   }
 
-  private instanced(geo: THREE.BufferGeometry, mat: THREE.Material, list: Rock[], name: string, shadows: boolean): THREE.InstancedMesh {
+  private instanced(geo: THREE.BufferGeometry, mat: THREE.Material, input: Rock[], name: string, shadows: boolean): THREE.InstancedMesh {
+    // biggest first, so a lower tier can draw only the first part of the list (fewer small stones on phones)
+    const list = [...input].sort((a, b) => b.r - a.r);
     const mesh = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length));
     rockMatrices(list).forEach((m, i) => mesh.setMatrixAt(i, m));
     mesh.count = list.length;
+    mesh.userData.fullCount = list.length;
+    this.thinnable.push(mesh);
     geo.setAttribute('aWater', new THREE.InstancedBufferAttribute(new Float32Array(list.map((r) => r.water)), 1));
     mesh.name = name;
     mesh.castShadow = shadows;
@@ -380,6 +437,7 @@ export class StreamWorld {
     this.mistMat.opacity = L.mist.opacity;
     this.mistMat.color.set(L.mist.color);
     this.waterfall.material.uniforms.uBright.value = L.waterfall;
+    (this.waterfall.material.uniforms.uTint.value as THREE.Color).set(L.sun.color);
     this.waterfallMist.material.opacity = 0.35 + L.mist.opacity;
     const sky = this.sky.material.uniforms;
     sky.uTop.value.set(L.sky.top); sky.uHorizon.value.set(L.sky.horizon); sky.uGlow.value.set(L.sky.glow); sky.uSunDir.value.set(...L.sun.dir);
@@ -390,6 +448,8 @@ export class StreamWorld {
   setTier(tier: Tier, poolMirror = false): void {
     this.tier = tier;
     this.poolMirrorOnLow = poolMirror;
+    // low tier: draw the larger 60 % of the rocks and pebbles (instance count only: no shader change, no recompile)
+    for (const m of this.thinnable) m.count = Math.ceil(m.userData.fullCount * (tier === 'low' ? 0.6 : 1));
     for (const c of this.chunks) {
       if (!c.mirrorId) continue;
       const want = (c.mirrorTiers ?? []).includes(tier) && (tier === 'high' || (c.mirrorId === 'MIRROR_POOL' && poolMirror));
@@ -421,12 +481,18 @@ export class StreamWorld {
     r.name = `mirror_${c.mirrorId}`;
     // cheap reflection pass: skip mirrors far from the camera, never nest one mirror inside another, hide small things
     const original = r.onBeforeRender.bind(r);
+    // refresh rate by time, not by call count (a mesh's onBeforeRender also runs inside other passes)
+    let last = -1e9;
+    const interval = c.mirrorId === 'MIRROR_POOL' ? 30 : 48;
     r.onBeforeRender = (renderer, scene, camera, ...rest) => {
-      if (mirrorBusy || camera.position.distanceTo(c.centre) > 45) return;
+      // reduced rate: about 30 Hz for the pool and 20 Hz for the bridge reach, which the slow water hides well
+      const now = performance.now();
+      if (mirrorBusy || camera.position.distanceTo(c.centre) > (c.mirrorMax ?? 45) || now - last < interval) return;
+      last = now;
       mirrorBusy = true;
       // layer 1 = things only mirrors see (your own body when you look through your own eyes)
       r.getReflectionCamera(camera).layers.enable(1);
-      const hidden = this.noReflect.filter((o) => o.visible);
+      const hidden = [...this.noReflect, ...(c.mirrorId === 'MIRROR_POOL' ? [] : this.farOnly)].filter((o) => o.visible);
       hidden.forEach((o) => { o.visible = false; });
       original(renderer, scene, camera, ...rest);
       hidden.forEach((o) => { o.visible = true; });
@@ -440,6 +506,18 @@ export class StreamWorld {
    * the sky, blossom and warm cafe lights without rendering the scene again every frame. Call after the scene is built and
    * again when the light changes.
    */
+  /**
+   * Get ready to show: compile every shader without blocking (KHR_parallel_shader_compile where available), then bake the
+   * cube maps. Run it behind a loading screen; it resolves with the time taken.
+   */
+  async prepare(scene: THREE.Scene, camera: THREE.Camera): Promise<{ compileMs: number; bakeMs: number }> {
+    await this.ready;
+    const t0 = performance.now();
+    await this.renderer.compileAsync(scene, camera);
+    const compileMs = performance.now() - t0;
+    return { compileMs, bakeMs: this.bakeEnvironment(scene) };
+  }
+
   bakeEnvironment(scene: THREE.Scene, size = 64): number {
     const t0 = performance.now();
     this.envTargets.forEach((t) => t.dispose());
@@ -477,6 +555,7 @@ export class StreamWorld {
     this.waterfall.material.uniforms.uTime.value = elapsed;
     const map = this.mistMat.map!;
     map.offset.x = (elapsed * 0.004) % 1;
+    this.spray.forEach((sp, k) => { (sp.material as THREE.SpriteMaterial).opacity = 0.22 + 0.14 * Math.sin(elapsed * (0.9 + k * 0.37) + k * 1.7); sp.material.rotation = elapsed * 0.05 * (k % 2 ? 1 : -1); });
   }
 
   /** Walking API for players: blocked by the water and banks except on the bridge; height on bridge or ground. */

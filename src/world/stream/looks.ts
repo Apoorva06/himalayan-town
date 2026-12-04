@@ -26,8 +26,8 @@ export const LOOKS: Record<LookId, Look> = {
     sun: { color: '#ffb066', intensity: 2.1, dir: [-0.82, 0.2, -0.3] },
     hemi: { sky: '#a9b6d6', ground: '#4a4048', intensity: 0.75 },
     lanterns: 0.5, windows: 0.7,
-    mist: { opacity: 0.22, color: '#f3dccf' },
-    water: { shallow: '#6f8471', deep: '#12302e', ambient: 0.95 },
+    mist: { opacity: 0.38, color: '#f1dcd2' },
+    water: { shallow: '#86a89c', deep: '#0b2629', ambient: 0.95 },
     stars: 0, waterfall: 1.05,
   },
   evening: {
@@ -37,8 +37,8 @@ export const LOOKS: Record<LookId, Look> = {
     sun: { color: '#7f8fd6', intensity: 0.22, dir: [-0.7, 0.25, -0.5] },
     hemi: { sky: '#5462a0', ground: '#100e17', intensity: 0.42 },
     lanterns: 1.7, windows: 1.6,
-    mist: { opacity: 0.3, color: '#7d8299' },
-    water: { shallow: '#45594f', deep: '#0a1c1f', ambient: 0.38 },
+    mist: { opacity: 0.36, color: '#8a8fa8' },
+    water: { shallow: '#587a70', deep: '#061518', ambient: 0.38 },
     stars: 0.35, waterfall: 0.5,
   },
   twilight: {
@@ -49,7 +49,7 @@ export const LOOKS: Record<LookId, Look> = {
     hemi: { sky: '#5b6fae', ground: '#1b1a2c', intensity: 0.68 },
     lanterns: 1.1, windows: 1.2,
     mist: { opacity: 0.32, color: '#a9a8bf' },
-    water: { shallow: '#53685e', deep: '#0e2426', ambient: 0.6 },
+    water: { shallow: '#6a8d82', deep: '#09201f', ambient: 0.6 },
     stars: 0.2, waterfall: 0.75,
   },
   night: {
@@ -59,8 +59,8 @@ export const LOOKS: Record<LookId, Look> = {
     sun: { color: '#a9bcff', intensity: 0.32, dir: [0.35, 0.6, -0.35] },
     hemi: { sky: '#22305a', ground: '#07080f', intensity: 0.32 },
     lanterns: 1.9, windows: 1.8,
-    mist: { opacity: 0.32, color: '#56607c' },
-    water: { shallow: '#33463f', deep: '#061317', ambient: 0.24 },
+    mist: { opacity: 0.34, color: '#606a88' },
+    water: { shallow: '#41594f', deep: '#040f12', ambient: 0.24 },
     stars: 1, waterfall: 0.35,
   },
 };

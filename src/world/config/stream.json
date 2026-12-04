@@ -5,11 +5,11 @@
   "points": [
     { "x": 14.3, "z": -188.5, "width": 2.2, "level": 68.0, "character": "waterfall_far", "ground": 68.0 },
     { "x": 14.4, "z": -186.4, "width": 3.2, "level": 50.0, "character": "waterfall_far", "ground": 50.0 },
-    { "x": 21.0, "z": -68.0, "width": 1.5, "level": 4.2, "character": "rocky", "ground": 5.5 },
-    { "x": 23.6, "z": -60.5, "width": 1.8, "level": 3.3, "character": "rocky", "ground": 4.6 },
-    { "x": 26.6, "z": -53.5, "width": 1.6, "level": 2.4, "character": "rocky", "ground": 3.6 },
-    { "x": 29.6, "z": -47.4, "width": 2.0, "level": 1.5, "character": "rocky", "ground": 2.5 },
-    { "x": 31.4, "z": -43.6, "width": 1.7, "level": 0.55, "character": "rocky", "ground": 1.4 },
+    { "x": 21.0, "z": -68.0, "width": 1.5, "level": 4.2, "character": "rocky", "ground": 4.95, "bankRun": { "village": 1.7, "forest": 1.4 } },
+    { "x": 23.6, "z": -60.5, "width": 1.8, "level": 3.3, "character": "rocky", "ground": 4.0, "bankRun": { "village": 1.5, "forest": 1.8 } },
+    { "x": 26.6, "z": -53.5, "width": 1.6, "level": 2.4, "character": "rocky", "ground": 3.05, "bankRun": { "village": 1.9, "forest": 1.3 } },
+    { "x": 29.6, "z": -47.4, "width": 2.0, "level": 1.5, "character": "rocky", "ground": 2.15, "bankRun": { "village": 1.4, "forest": 1.7 } },
+    { "x": 31.4, "z": -43.6, "width": 1.7, "level": 0.55, "character": "rocky", "ground": 1.15, "bankRun": { "village": 1.3, "forest": 1.4 } },
     { "x": 32.9, "z": -41.0, "width": 2.6, "level": 0.0, "character": "spring_pool", "ground": 0.3, "bankRun": { "village": 0.9, "forest": 0.9 } },
     { "x": 33.9, "z": -39.3, "width": 4.2, "level": 0.0, "character": "spring_pool", "ground": 0.3, "bankRun": { "village": 0.8, "forest": 0.8 } },
     { "x": 33.75, "z": -37.5, "width": 2.8, "level": 0.0, "character": "spring_pool", "ground": 0.3, "bankRun": { "village": 0.8, "forest": 0.8 } },
@@ -33,7 +33,13 @@
     { "x": 55.6, "z": 1.2, "width": 2.5, "level": -1.84, "character": "calm", "ground": -1.15, "groundForest": -0.95 },
     { "x": 56.8, "z": 4.8, "width": 2.0, "level": -1.9, "character": "calm", "ground": -1.2, "groundForest": -1.0 },
     { "x": 57.4, "z": 6.6, "width": 1.8, "level": -1.95, "character": "cascade", "ground": -1.3, "groundForest": -1.2 },
-    { "x": 57.9, "z": 7.7, "width": 1.7, "level": -3.2, "character": "cascade", "ground": -2.3, "groundForest": -2.3 },
+    { "x": 57.52, "z": 6.92, "width": 1.9, "level": -2.0, "character": "cascade", "ground": -1.45, "bed": 0.15 },
+    { "x": 57.6, "z": 7.12, "width": 1.9, "level": -2.42, "character": "cascade", "ground": -1.7, "bed": 0.15 },
+    { "x": 57.7, "z": 7.4, "width": 2.0, "level": -2.47, "character": "cascade", "ground": -1.85, "bed": 0.15 },
+    { "x": 57.78, "z": 7.6, "width": 2.0, "level": -2.88, "character": "cascade", "ground": -2.05, "bed": 0.15 },
+    { "x": 57.9, "z": 7.88, "width": 2.1, "level": -2.93, "character": "cascade", "ground": -2.2, "bed": 0.15 },
+    { "x": 58.0, "z": 8.1, "width": 2.2, "level": -3.25, "character": "cascade", "ground": -2.3, "bed": 0.3 },
+    { "x": 58.5, "z": 9.0, "width": 2.7, "level": -3.3, "character": "cascade", "ground": -2.45, "bed": 0.75, "bankRun": { "village": 1.2, "forest": 1.0 } },
     { "x": 59.7, "z": 11.0, "width": 1.7, "level": -3.45, "character": "cascade", "ground": -2.7, "groundForest": -2.7 },
     { "x": 59.5, "z": 15.6, "width": 1.5, "level": -3.8, "character": "cascade", "ground": -3.0, "groundForest": -3.0 },
     { "x": 62.0, "z": 20.2, "width": 1.4, "level": -4.3, "character": "cascade", "ground": -3.5, "groundForest": -3.5 },
@@ -92,14 +98,15 @@
     { "id": "ICE_VILLAGE_R", "side": "forest", "from": 25.2, "to": 26.3, "reach": 0.4 },
     { "id": "ICE_BEND_L", "side": "village", "from": 27.1, "to": 27.7, "reach": 0.3 }
   ],
+  "cascadeSteps": { "comment": "stepped rocks the cascade spills over (u at the edge of each step), and the plunge pool", "edges": [30.0, 32.0, 34.0], "plungePool": 35.0 },
   "reflection_spot": { "id": "REFLECTION_SPOT", "x": 35.3, "z": -39.1, "y": 0.0, "radius": 1.6, "section": "spring_pool",
     "comment": "ritual hook: kneel at the pool's north-east edge and see your face. High tier: real-time planar reflection here." },
   "ritual_space": { "id": "RITUAL_SPACE", "x": 37.3, "z": -39.9, "r": 1.25, "edge": [36.3, -39.6], "seats": ["SEAT_RITUAL_1", "SEAT_RITUAL_2", "SEAT_RITUAL_3"],
     "ledge": { "x": 36.05, "z": -39.55, "yaw": 1.45, "w": 1.1, "d": 0.75, "y": 0.13, "comment": "a flat kneeling stone reaching a little over the still water: lean over it to see your face" },
     "people": 3, "comment": "room for 2-3 people to stand or kneel at the still water; no wish UI yet" },
   "mirrors": [
-    { "id": "MIRROR_POOL", "from": 7.0, "to": 10.0, "tiers": ["low", "high"], "resolution": { "low": 128, "high": 512 } },
-    { "id": "MIRROR_BRIDGE_REACH", "from": 13.6, "to": 16.4, "tiers": ["high"], "resolution": { "high": 384 },
+    { "id": "MIRROR_POOL", "from": 7.0, "to": 10.0, "tiers": ["low", "high"], "resolution": { "low": 128, "high": 512 }, "maxDistance": 16, "comment": "hidden behind the screen shrubs from the cafe, so it only renders when you are at the pool" },
+    { "id": "MIRROR_BRIDGE_REACH", "from": 13.6, "to": 16.4, "tiers": ["high"], "resolution": { "high": 256 }, "maxDistance": 40,
       "comment": "calm reach under and just below the bridge, seen from the balcony" }
   ],
   "sounds": [
@@ -107,14 +114,14 @@
     { "id": "SND_ROCKY", "file": "audio/stream/rocky-rush.mp3", "u": 4.2, "radius": 18, "gain": 0.6 },
     { "id": "SND_VILLAGE", "file": "audio/stream/village-murmur.mp3", "u": 18.0, "radius": 16, "gain": 0.5 },
     { "id": "SND_VILLAGE_2", "file": "audio/stream/village-murmur.mp3", "u": 25.5, "radius": 16, "gain": 0.5 },
-    { "id": "SND_CASCADE", "file": "audio/stream/cascade-fall.mp3", "u": 29.6, "radius": 20, "gain": 0.75 }
+    { "id": "SND_CASCADE", "file": "audio/stream/cascade-fall.mp3", "u": 34.5, "radius": 20, "gain": 0.75 }
   ],
   "mist": [
     { "from": 2.0, "to": 6.8, "density": 0.7 },
     { "from": 7.0, "to": 9.8, "density": 1.0 },
     { "from": 13.0, "to": 23.0, "density": 0.55 },
     { "from": 24.0, "to": 29.0, "density": 0.8 },
-    { "from": 29.0, "to": 32.0, "density": 1.0 }
+    { "from": 29.0, "to": 38.0, "density": 1.0 }
   ],
   "waterfall": { "id": "WATERFALL_FAR", "x": 14.3, "z": -186.5, "top": 68.0, "foot": 50.0, "width": 2.6, "yaw": 0.08,
     "comment": "distant glimpse from the square: a flowing card and a little mist, never the close-up shader" },

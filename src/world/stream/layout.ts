@@ -47,7 +47,7 @@ export function flowBoulders(g: Ground, seed = 11): Rock[] {
 export function bankBoulders(g: Ground, seed = 23): Rock[] {
   const rnd = seeded(seed);
   const out: Rock[] = [];
-  const spacing: Record<string, number> = { rocky: 1.6, spring_pool: 2.4, cafe: 9, calm: 4.2, cascade: 1.4 };
+  const spacing: Record<string, number> = { rocky: 0.9, spring_pool: 2.4, cafe: 9, calm: 4.2, cascade: 0.8 };
   for (const run of sectionRuns(g.samples)) {
     if (!isNear(run.character)) continue;
     let next = g.samples[run.i0].s;
@@ -64,9 +64,19 @@ export function bankBoulders(g: Ground, seed = 23): Rock[] {
         const sign = side === 'village' ? 1 : -1;
         const d = sign * (s.width / 2 + bank.run * (0.05 + rnd() * 0.55));
         const p = lateralPoint(s, d);
-        const r = (run.character === 'calm' || run.character === 'cafe' ? 0.18 : 0.25) + rnd() * 0.35;
+        const wildRun = run.character === 'rocky' || run.character === 'cascade';
+        // upstream and at the cascade, big stones sit in the bank face itself and break it up
+        const r = (run.character === 'calm' || run.character === 'cafe' ? 0.18 : 0.3) + rnd() * (wildRun ? 0.55 : 0.35);
         const y = profileHeight(g.cfg, s, d) - r * 0.25;
         out.push({ ...p, y, r, h: 0.6 + rnd() * 0.4, rot: rnd() * 6.28, tilt: (rnd() - 0.5) * 0.4, water: s.level, variant: rnd() < 0.4 ? 1 : 0 });
+        // natural clusters: one or two smaller stones lean against the big one
+        for (let k = rnd() < 0.55 ? 1 : 0; k > 0; k--) {
+          const a = rnd() * 6.28, dist = r * (0.9 + rnd() * 0.5);
+          const cx = p.x + Math.cos(a) * dist, cz = p.z + Math.sin(a) * dist;
+          const cr = r * (0.3 + rnd() * 0.25);
+          const dd = (cx - s.x) * s.nx + (cz - s.z) * s.nz;
+          out.push({ x: cx, z: cz, y: profileHeight(g.cfg, s, dd) - cr * 0.2, r: cr, h: 0.6 + rnd() * 0.4, rot: rnd() * 6.28, tilt: (rnd() - 0.5) * 0.5, water: s.level, variant: rnd() < 0.5 ? 1 : 0 });
+        }
       }
     }
   }
@@ -130,10 +140,14 @@ export function pebbles(g: Ground, seed = 53): Rock[] {
     if (!isNear(run.character)) continue;
     for (let i = run.i0; i < run.i1; i++) {
       const s = g.samples[i], next = g.samples[i + 1];
-      const count = Math.round(density[run.character] * (next.s - s.s) + rnd() - 0.5);
+      // pebble beaches on the inside of bends: many more stones, spilling out onto the shore
+      const insideV = Math.max(0, Math.min(1, s.bend * 7)), insideF = Math.max(0, Math.min(1, -s.bend * 7));
+      const count = Math.round(density[run.character] * (next.s - s.s) * (1 + 2.5 * Math.max(insideV, insideF)) + rnd() - 0.5);
       for (let k = 0; k < count; k++) {
-        const side = rnd() < 0.5 ? 1 : -1;
-        const frac = 0.35 + rnd() * 0.75; // mostly the shallow edges, some just out on the bank
+        const beach = rnd() < 0.5 + 0.4 * (insideV - insideF);
+        const side = beach ? 1 : -1;
+        const inside = side > 0 ? insideV : insideF;
+        const frac = 0.35 + rnd() * (0.75 + 0.9 * inside); // mostly the shallow edges; on beaches well out on the shore
         const d = side * s.width / 2 * frac;
         const p = lateralPoint(s, d);
         const r = 0.035 + rnd() * 0.07;
@@ -171,6 +185,24 @@ export function footprints(g: Ground, steps: Step[], seed = 71): Footprint[] {
     const left = i % 2 === 0;
     const side = left ? -0.13 : 0.13;
     out.push({ x: s.x + Math.cos(s.rot) * side + (rnd() - 0.5) * 0.05, z: s.z - Math.sin(s.rot) * side + (rnd() - 0.5) * 0.05, y: s.y + 0.1, rot: s.rot + (rnd() - 0.5) * 0.25, left });
+  }
+  return out;
+}
+
+/** The stepped rocks the cascade spills over: a row across the stream at each step's edge, tops just under the water. */
+export function cascadeRocks(g: Ground, seed = 83): Rock[] {
+  const rnd = seeded(seed);
+  const out: Rock[] = [];
+  for (const u of g.cfg.cascadeSteps.edges) {
+    const i = g.samples.findIndex((s) => s.u >= u);
+    const s = g.samples[Math.max(0, i)];
+    const hw = s.width / 2;
+    for (let k = 0; k < 4; k++) {
+      const d = -hw * 0.95 + (k + 0.5) * (hw * 1.9 / 4) + (rnd() - 0.5) * 0.12;
+      const r = 0.32 + rnd() * 0.12;
+      out.push({ x: s.x + s.nx * d - s.tx * 0.1, z: s.z + s.nz * d - s.tz * 0.1, y: s.level - 0.05 - r * 0.6 - rnd() * 0.04, r, h: 0.75, rot: rnd() * 6.28, tilt: (rnd() - 0.5) * 0.2,
+        water: s.level, variant: 1 });
+    }
   }
   return out;
 }

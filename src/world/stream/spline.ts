@@ -26,6 +26,10 @@ export interface Sample {
   cafe: number;
   /** water surface slope (drop per metre), drives foam */
   slope: number;
+  /** signed curvature (1/m): positive when the stream turns towards the village side (the village bank is then the inside) */
+  bend: number;
+  /** bed depth override (NaN = default) */
+  bed: number;
 }
 
 export const smooth = (t: number) => { const c = Math.min(1, Math.max(0, t)); return c * c * (3 - 2 * c); };
@@ -48,7 +52,7 @@ function runOf(cfg: StreamConfig, p: StreamPoint, side: Side) {
 export function buildSamples(cfg: StreamConfig): Sample[] {
   const P = cfg.points, n = P.length;
   const at = (i: number) => P[Math.min(n - 1, Math.max(0, i))];
-  const raw: Omit<Sample, 's' | 'tx' | 'tz' | 'nx' | 'nz' | 'cafe' | 'slope' | 'i'>[] = [];
+  const raw: Omit<Sample, 's' | 'tx' | 'tz' | 'nx' | 'nz' | 'cafe' | 'slope' | 'i' | 'bend'>[] = [];
   for (let i = 0; i < n - 1; i++) {
     const p1 = at(i), p2 = at(i + 1);
     // a far point (the distant waterfall) must not bend the near stream: mirror the neighbour instead
@@ -63,14 +67,14 @@ export function buildSamples(cfg: StreamConfig): Sample[] {
       const cr = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
       raw.push({
         u: i + t, x: cr(p0.x, p1.x, p2.x, p3.x), z: cr(p0.z, p1.z, p2.z, p3.z), width: lerp(p1.width, p2.width, t), level: lerp(p1.level, p2.level, t),
-        character: p1.character,
+        character: p1.character, bed: p1.bed !== undefined && p2.bed !== undefined ? lerp(p1.bed, p2.bed, t) : p1.bed ?? NaN,
         ground: { village: lerp(p1.ground, p2.ground, t), forest: lerp(p1.groundForest ?? p1.ground, p2.groundForest ?? p2.ground, t) },
         run: { village: lerp(runOf(cfg, p1, 'village'), runOf(cfg, p2, 'village'), t), forest: lerp(runOf(cfg, p1, 'forest'), runOf(cfg, p2, 'forest'), t) },
       });
     }
   }
   const last = P[n - 1];
-  raw.push({ u: n - 1, x: last.x, z: last.z, width: last.width, level: last.level, character: last.character,
+  raw.push({ u: n - 1, x: last.x, z: last.z, width: last.width, level: last.level, character: last.character, bed: last.bed ?? NaN,
     ground: { village: last.ground, forest: last.groundForest ?? last.ground },
     run: { village: runOf(cfg, last, 'village'), forest: runOf(cfg, last, 'forest') } });
   const out: Sample[] = [];
@@ -82,7 +86,13 @@ export function buildSamples(cfg: StreamConfig): Sample[] {
     const len = Math.hypot(b.x - a.x, b.z - a.z) || 1;
     const tx = (b.x - a.x) / len, tz = (b.z - a.z) / len;
     const slope = Math.max(0, (a.level - b.level) / len);
-    out.push({ ...c, i, s, tx, tz, nx: -tz, nz: tx, cafe: 0, slope });
+    out.push({ ...c, i, s, tx, tz, nx: -tz, nz: tx, cafe: 0, slope, bend: 0 });
+  });
+  // curvature from the tangent turn over a few metres either side (smooth enough to read bends, not wiggles)
+  out.forEach((smp, i) => {
+    const a = out[Math.max(0, i - 4)], b = out[Math.min(out.length - 1, i + 4)];
+    const ds = b.s - a.s;
+    smp.bend = ds > 0 && isNear(smp.character) ? (a.tx * b.tz - a.tz * b.tx) / ds : 0;
   });
   for (const smp of out) if (smp.character === 'cafe' || smp.character === 'calm') smp.cafe = cafeFactor(cfg, smp.z) * (Math.abs(smp.x - cfg.cafeBank.x) < 6 ? 1 : 0);
   return out;
@@ -165,6 +175,12 @@ export function bankAt(cfg: StreamConfig, smp: Sample, side: Side): { run: numbe
     top = lerp(ground, cfg.cafeBank.topLevel, smp.cafe);
     wall = ground - top;
   }
+  // natural banks: the run and the bank top wander (never on the cafe reach or at the bridge)
+  const wild = wildness(cfg, smp);
+  if (wild > 0 && wall === 0) {
+    const n1 = noise1(smp.s * 0.22, side === 'village' ? 3 : 4);
+    run *= 1 + (n1 - 0.5) * 0.8 * wild;
+  }
   for (const w of cfg.retainingWalls) {
     if (w.side !== side) continue;
     const f = Math.min(smooth((smp.u - w.from) / 0.4), 1 - smooth((smp.u - w.to) / 0.4));
@@ -179,13 +195,40 @@ export function profileHeight(cfg: StreamConfig, smp: Sample, d: number): number
   const side: Side = d >= 0 ? 'village' : 'forest';
   const bank = bankAt(cfg, smp, side);
   // the pool is deeper in its middle; the shallow edges show the pebbles
-  const depth = cfg.defaults.bedDepth * (smp.character === 'spring_pool' ? 2.2 : smp.character === 'rocky' ? 0.8 : 1);
+  const depth = Number.isFinite(smp.bed) ? smp.bed : cfg.defaults.bedDepth * (smp.character === 'spring_pool' ? 2.2 : smp.character === 'rocky' ? 0.8 : 1);
   if (a < hw) return smp.level - depth * (1 - (a / hw) ** 2) - 0.04;
   if (a < hw + bank.run) {
     const t = (a - hw) / bank.run;
-    return smp.level - 0.04 + (bank.top - smp.level + 0.04) * t ** 1.25;
+    return smp.level - 0.04 + (bank.top - smp.level + 0.04) * t ** bankShape(cfg, smp, side);
   }
   return bank.ground;
+}
+
+/** 1 where the banks may be natural and irregular; 0 on the cafe reach (its view lines are fixed) and at the bridge. */
+export function wildness(cfg: StreamConfig, smp: Sample): number {
+  const b = cfg.bridge;
+  const nearBridge = smp.x > b.x0 - 2.5 && smp.x < b.x1 + 2.5 && Math.abs(smp.z - b.z) < 3.5 ? 1 : 0;
+  return (1 - smooth(smp.cafe * 20)) * (1 - nearBridge) * (isNear(smp.character) ? 1 : 0);
+}
+
+/** Smooth 1D value noise along the stream (pure, deterministic). */
+export function noise1(x: number, seed = 0): number {
+  const h = (k: number) => { const v = Math.sin((k + seed * 57.3) * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const i = Math.floor(x), f = x - i;
+  return h(i) + (h(i + 1) - h(i)) * f * f * (3 - 2 * f);
+}
+
+/**
+ * Bank profile exponent: inside bends become pebble beaches (flat near the water, rising late, exponent > 1),
+ * outside bends steep rock and undercut earth (rising at once, exponent < 1); noise breaks up the rest.
+ */
+export function bankShape(cfg: StreamConfig, smp: Sample, side: Side): number {
+  const w = wildness(cfg, smp);
+  if (w <= 0) return 1.25;
+  const inside = Math.max(-1, Math.min(1, smp.bend * (side === 'village' ? 1 : -1) * 7));
+  const n = noise1(smp.s * 0.35, side === 'village' ? 1 : 2);
+  const shaped = 1.25 * (1 + 1.0 * Math.max(0, inside)) / (1 + 0.7 * Math.max(0, -inside)) * (0.75 + 0.5 * n);
+  return 1.25 + (shaped - 1.25) * w;
 }
 
 /** Lateral extent of the trench (water + bank) on each side of a sample. */

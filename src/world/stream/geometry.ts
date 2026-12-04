@@ -3,13 +3,14 @@
  * retaining walls, paths, ice and the procedural rock shapes the instanced rocks share.
  */
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { seeded } from '../seeded';
 import type { Side } from '../config/stream';
 import { bankAt, groundAt, isNear, nearest, profileHeight, trenchHalf, type Ground, type Sample } from './spline';
 import type { Rock } from './layout';
 
 const SPEED: Record<string, number> = { rocky: 1.0, spring_pool: 0.04, cafe: 0.22, calm: 0.32, cascade: 1.3, waterfall_far: 1 };
-const BASE_FOAM: Record<string, number> = { rocky: 0.16, spring_pool: 0, cafe: 0, calm: 0.02, cascade: 0.35, waterfall_far: 0 };
+const BASE_FOAM: Record<string, number> = { rocky: 0.3, spring_pool: 0, cafe: 0, calm: 0.03, cascade: 0.5, waterfall_far: 0 };
 
 function hash2(x: number, z: number) { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); }
 function vnoise(x: number, z: number) {
@@ -47,8 +48,9 @@ export function waterGeometry(g: Ground, i0: number, i1: number, boulders: Rock[
         fx = (s.tx * vx - s.tz * vy) * speed;
         fz = (s.tz * vx + s.tx * vy) * speed;
         const dist = Math.sqrt(r2);
-        fm += Math.max(0, 1 - (dist - b.r) / (b.r * 0.9)) * 0.7;
-        if (ax > 0 && Math.abs(ay) < b.r * 1.2) fm += 0.45 * Math.exp(-ax / (b.r * 3));
+        // a little at the nose, mostly a torn wake trailing downstream (white water, not rings)
+        fm += Math.max(0, 1 - (dist - b.r) / (b.r * 0.6)) * 0.3 * (ax < 0 ? 1 : 0.4);
+        if (ax > 0 && Math.abs(ay) < b.r * 1.4) fm += 0.6 * Math.exp(-ax / (b.r * 4)) * (1 - Math.abs(ay) / (b.r * 1.4));
       }
       pos.push(x, -z, s.level - planeY + 0.0);
       flow.push(fx, fz);
@@ -307,6 +309,14 @@ export function rockGeometry(variant: 0 | 1, detail = 2, seed = 5): THREE.Buffer
     p.setXYZ(i, v.x, v.y, v.z);
   }
   geo.deleteAttribute('uv');
+  geo.deleteAttribute('normal');
+  // weld the icosphere so the normals are smooth (no faceted look)
+  const welded = mergeVertices(geo);
+  return finishRock(welded);
+}
+
+function finishRock(geo: THREE.BufferGeometry): THREE.BufferGeometry {
+  const p = geo.getAttribute('position');
   // world-ish UVs from a box projection so the library rock texture tiles at a natural size
   const uv = new Float32Array(p.count * 2);
   for (let i = 0; i < p.count; i++) {

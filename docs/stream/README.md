@@ -34,6 +34,12 @@ set at terrain integration. Only the café reach is fixed, because it reproduces
 
 ## Materials
 
+Rocks are **CC0 Poly Haven scans** (rock_moss_set_01/02, boulder_01, rock_07, stone_01), simplified to about 380 triangles each
+into the shared file `public/assets/models/props/rocks-river.glb` (48 KB, in the manifest; `tools/stream/fetch_rocks.py` +
+`build_rocks.mjs`). Each boulder picks one of 9 shapes (rounded moss-set rocks or angular boulders), random size and turn, sunk
+about a third into the ground, often with a smaller stone leaning on it; drawn with the library stone material and the stream
+layer (wet line, moss, snow caps). Pebbles and the step slabs are smooth procedural stones.
+
 Shared library first (`venues.json` → venue `stream`): `stone-rock` (boulders, riverbed, step slabs, path gravel, with venue
 overrides), `stone-wall` (retaining walls), `wood-weathered-exterior` (bridge timber, roots), `iron-wrought` (lantern caps),
 `lamp-flame` (emissive). Not in the library yet, so stream-local: water (shader), ice, bank earth (the `ground-forest` set),
@@ -56,13 +62,36 @@ vs desktop, device memory, and a 1.5 s FPS probe (median frame time).
 - **Low** (phones, weak GPUs, or too few frames): a 64 px cube map baked once per stream section (7 bakes) for every water
   section. If the probe shows headroom (≥ 45 fps), the still pool also gets a tiny real mirror (128 px).
 - **High** (capable desktops with headroom): real-time planar mirrors (three's `Reflector`, no MSAA) on the spring pool (512 px)
-  and the calm reach under and below the bridge (384 px). Flowing water keeps the cheap cube map. Mirrors skip rendering when
-  the camera is more than 45 m away, never nest, and leave out pebbles, grass, footprints, mist and light decals.
+  and the calm reach under and below the bridge (256 px). Flowing water keeps the cheap cube map. The pool mirror refreshes at
+  about 30 Hz and only within 16 m (it is hidden behind the screen shrubs from the café); the bridge mirror at about 20 Hz
+  within 40 m and without rocks or the distant mountain. Mirrors never nest and leave out pebbles, grass, footprints, mist and
+  light decals.
+- Start-up (textures, rocks, a non-blocking `compileAsync`, the cube-map bake and the FPS probe) runs behind a loading screen:
+  `StreamWorld.prepare(scene, camera)` for the town's loader.
 - The town's existing setting maps onto it: `quality: 'low' | 'high'` forces the tier, `'medium'` means auto
   (`tierFromSetting`). The playground has its own Auto / Low / High override.
 
 Your own reflection: the person (and later the avatar) is on layer 0, or on layer 1 when you look through its eyes; mirrors
 render layer 1 too, so you see yourself in the water even when your body is hidden from your own camera.
+
+## Realism pass (round 2, 4 Dec 2026)
+
+- **Banks:** natural, irregular profiles away from the café reach and the bridge (`spline.ts` `wildness`, `bankShape`):
+  pebble beaches on the inside of bends (flat at the water, rising late, many more pebbles), steep rock and undercut earth on
+  the outside, the bank width wandering ±40 %. The rocky upstream sits in a shallower, wider gully. Big stones sit in the
+  bank faces upstream and at the cascade.
+- **Snow:** thin and broken just above the water (dark and wet), thicker further up the bank.
+- **Roots:** tapered (thick at the trunk, fine at the tip), flattened against the ground, following the bank down to the
+  waterline, with side roots.
+- **Cascade:** three stepped drops over rows of stones, a plunge pool (2.7 m, deeper bed), spray sprites at its foot, then the
+  stream winds off into the forest.
+- **Waterfall:** a thin silvery ribbon in a dark rock cleft, tinted by the low sun; it takes only part of the valley haze so it
+  reads from the square (still 2.6 × 18 m at about 190 m).
+- **Water:** clearer shallows (pebbles show), darker deeps, a soft reflection floor, small dusk sparkles, white water drawn as
+  torn streaks along the flow (wakes behind stones, not rings).
+- **Mood:** mist cards lower (15–40 cm) and denser over the water; lantern pools on the snow larger and warmer.
+- **References:** bird close-ups and the street/car photo replaced (Parvati at Kasol, Jogini Falls, Sindh at Sonamarg, a
+  frozen river, a bridge in Old Manali).
 
 ## Ritual hook (not built: anchors only)
 
@@ -114,26 +143,26 @@ blossom reflected in the pool and seen across the water from the balcony; S14 (w
 the cascade. Exposed roots are drawn for slots within 3.2 m of the water. No slot may stand within 1.5 m of (31.5, −23)
 (low planting at the deck corner, tested).
 
-## Measured (4 Dec 2026, Dell laptop, Intel Iris Xe, Chrome, 1280 × 760, vsync off)
+## Measured (round 2, 4 Dec 2026: Dell laptop, Intel Iris Xe, Chrome, 1280 × 760, vsync off)
 
 `node tools/stream/capture.mjs perf` → `docs/renders/stream/perf.json` (local). Median FPS over 4 s; draw calls and triangles
-are per frame including shadow and mirror passes.
+per frame including shadow and mirror passes. Other sessions were using the machine, so single numbers vary by ±20 %.
 
 | Tier | Pool (reflection spot) | Café reach | Bridge | Village | Overview |
 |---|---|---|---|---|---|
-| High (forced) | 68 fps · 94 calls · 297k tris | 49 fps · 262 · 435k | 62 fps · 175 · 433k | 154 fps · 62 · 169k | 133 fps · 147 · 177k |
-| Low (forced; pool mirror on, fps headroom) | 78 fps · 94 · 297k | 61 fps · 188 · 304k | 91 fps · 126 · 303k | 156 fps · 62 · 169k | 125 fps · 147 · 177k |
-| Auto (chose high: strong GPU, 120 fps probe) | 80 fps | 48 fps | 53 fps | 130 fps | 132 fps |
-| Simulated phone, auto (390 × 844 @2x, CPU 4× slower; chose low, pool mirror off) | 81 fps · 46 calls · 167k | 78 fps · 89 | 156 fps | 133 fps | 130 fps |
+| High (forced) | 87 fps · 57 calls · 313k tris | **98 fps** · 180 · 391k | 70 fps · 80 · 317k | 135 fps | 98 fps |
+| Low (forced; 60 % of the small stones) | 106 fps · 57 · 237k | 102 fps · 108 · 241k | 91 fps | 125 fps | 96 fps |
+| Auto (chose high) | 90 fps | 78 fps | 75 fps | 106 fps | 81 fps |
+| Simulated phone, auto (390 × 844 @2x, CPU 4× slower; chose low) | 39 fps | 25 fps | 78 fps | 49 fps | 17 fps |
 
-- GPU memory (estimate: geometry, textures, render targets): 65 MB high, 61 MB low. Of this the shared library textures are
-  most; the stream's own render targets are 7 cube maps of 64 px (~0.4 MB) plus mirrors (512² and 384² half-float, ~3.3 MB).
-- Download: the library textures, ground set and font the stream uses are 4.0 MB (shared with the rest of the town); the four
-  sound loops 1.77 MB, fetched only after the visitor turns sound on (verified: 0 bytes before, 1,854,134 bytes after).
-- Start-up: the first environment bake took 4.4–4.7 s on the laptop (8 s with the CPU slowed 4×). Most of it is the first
-  compile of every shader in the scene; later bakes are short. In the town this should run behind the loading screen.
-- The first seconds after load on the throttled run measured 10 fps (compiling and baking) before settling.
-- **Not tested on a real phone.** The phone row only simulates a small screen and a slow CPU; the GPU was still the laptop's
-  Iris Xe. Mobile GPUs (Mali, Adreno) are classified "weak" → low tier by the renderer string, unverified on hardware.
-- The high tier's worst view (café reach, both mirrors in view) is 48–58 fps uncapped across runs; that is the cost of two
-  extra scene passes. If it matters in the town, the bridge-reach mirror can drop to 256 px or become low-tier-only.
+- Café reach on the high tier: 77–98 fps across runs (round 1: 48–58). The fix was rendering each mirror by time (the old
+  frame counter also counted the calls made inside other passes, so the bridge mirror ran every frame), 256 px for the bridge
+  reach, no rocks or mountain in that mirror, the pool mirror only within 16 m, and no shadow casting for the stream rocks.
+- GPU memory (estimate): 65 MB high, 62 MB low. The scanned rock file is 48 KB.
+- Download: library textures, ground set, font and rocks 4.05 MB (shared with the town); sound 1.77 MB, only after sound is on.
+- Start-up behind the loading screen: shader compile (`compileAsync`) 0.18–0.41 s, then the first cube-map bake 3.1–4.8 s
+  (it also builds the shadow and depth programs). Nothing of it shows as a freeze in the playground now.
+- **The simulated phone got slower in round 2** (17–78 fps, noisy; round 1: 78–156) because of the scanned rocks and the
+  denser stones (235k triangles instead of 167k). A phone needs a cheaper rock set (about 120 triangles each) and fewer bank
+  stones on the low tier: open issue.
+- **Not tested on a real phone.** The phone rows only simulate a small screen and a slow CPU; the GPU was the laptop's Iris Xe.

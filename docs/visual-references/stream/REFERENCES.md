@@ -2,8 +2,9 @@
 
 Real photos from Wikimedia Commons, free licences only (CC0 / public domain / CC BY / CC BY-SA). **Reference only: never app assets.**
 The JPG files are git-ignored (like the Kath-Kuni set); `sources.csv`, this file and `index.html` are tracked.
-Fetch again with `python tools/stream/fetch_references.py` (downloads 1280 px copies). iNaturalist was not searched in this
-round: it is organised by species, and most of its photos are CC BY-NC (not allowed). A later pass could add CC0/CC BY ones.
+Fetch again with `python tools/stream/fetch_references.py` (downloads 1280 px copies). iNaturalist was searched on 4 Dec 2026
+(API: Himachal Pradesh, CC0/CC BY photos, "river" and "stream"): it only returned species close-ups (redstarts, forktail,
+riverside trees), so none are used. Bird close-ups and street scenes are filtered out of the Commons search.
 
 Mood boards from Pinterest are kept separately: see `MOOD.md` (links only; images in the git-ignored `_mood/` folder).
 
@@ -24,9 +25,9 @@ What to take from it: Rounded, smooth, wet boulders with green-grey moss; white 
 | File | Title | Author | Licence | Source |
 |---|---|---|---|---|
 | `2-rocky-upstream/01_manalsu-river.jpg` | Manalsu River.jpg | Donvikro | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Manalsu_River.jpg) |
-| `2-rocky-upstream/02_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 01.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_01.jpg) |
-| `2-rocky-upstream/03_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 07.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_07.jpg) |
-| `2-rocky-upstream/04_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 06.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_06.jpg) |
+| `2-rocky-upstream/02_water-stream-in-kasol-parvati-valley.jpg` | Water stream in Kasol Parvati Valley.jpg | Vikrant | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Water_stream_in_Kasol_Parvati_Valley.jpg) |
+| `2-rocky-upstream/03_parvati-river-at-kasol-197732809.jpg` | Parvati River At Kasol (197732809).jpeg | Himanshu Negi | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Parvati_River_At_Kasol_(197732809).jpeg) |
+| `2-rocky-upstream/04_parvati-river-flowing-through-kasol.jpg` | Parvati river flowing through Kasol.jpg | Sarvesh010 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Parvati_river_flowing_through_Kasol.jpg) |
 
 ## 3-spring-pool
 
@@ -45,8 +46,7 @@ What to take from it: Old Manali / Kasol: cafes perched over a rocky stream, war
 
 | File | Title | Author | Licence | Source |
 |---|---|---|---|---|
-| `4-cafe-side/01_old-manali-2.jpg` | Old Manali 2.jpg | Aslam Kuttayi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Old_Manali_2.jpg) |
-| `4-cafe-side/02_kasol-town-in-kullu-district-in-himachal-26.jpg` | Kasol town in Kullu District in Himachal 26.jpg | Pinakpani | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Kasol_town_in_Kullu_District_in_Himachal_26.jpg) |
+| `4-cafe-side/04_michael-goodine-bridge-in-old-manali-dsc01270.jpg` | Michael Goodine, Bridge in Old Manali DSC01270.jpg | Michael Goodine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Michael_Goodine,_Bridge_in_Old_Manali_DSC01270.jpg) |
 
 ## 5-village-stretch
 
@@ -75,9 +75,8 @@ What to take from it: Short white cascades between dark stones in winter; ice at
 
 | File | Title | Author | Licence | Source |
 |---|---|---|---|---|
-| `7-cascade/02_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 09.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_09.jpg) |
-| `7-cascade/03_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 02.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_02.jpg) |
-| `7-cascade/04_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 08.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_08.jpg) |
+| `7-cascade/02_jogini-falls-surroundings.jpg` | Jogini Falls surroundings.jpg | Gillian39 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Jogini_Falls_surroundings.jpg) |
+| `7-cascade/04_ktoya-jogini-falls-manali-43.jpg` | Ktoya, Jogini Falls, Manali 43.jpg | Ktoya | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Ktoya,_Jogini_Falls,_Manali_43.jpg) |
 | `7-cascade/04_ktoya-jogini-mata-temple-near-jogini-waterfall-71.jpg` | Ktoya, Jogini Mata Temple near Jogini Waterfall 71.jpg | Ktoya | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Ktoya,_Jogini_Mata_Temple_near_Jogini_Waterfall_71.jpg) |
 
 ## 8-ice-snow-edges
@@ -87,8 +86,8 @@ What to take from it: Thin shelf ice only along calm edges, snow caps on boulder
 | File | Title | Author | Licence | Source |
 |---|---|---|---|---|
 | `8-ice-snow-edges/01_solang-valley-mountain-view.jpg` | Solang valley mountain view.jpg | Anuragomer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Solang_valley_mountain_view.jpg) |
-| `8-ice-snow-edges/02_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 03.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_03.jpg) |
-| `8-ice-snow-edges/03_brown-dipper-the-river-spirit-dancing-through-the-frozen-him.jpg` | Brown Dipper the river spirit dancing through the frozen Himalayan streams 05.jpg | Shiv's fotografia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Brown_Dipper_the_river_spirit_dancing_through_the_frozen_Himalayan_streams_05.jpg) |
+| `8-ice-snow-edges/02_sindh-river-sonmarg-kashmir-45126478305.jpg` | Sindh River, Sonmarg - Kashmir (45126478305).jpg | Rajarshi MITRA from Mumbai, India | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Sindh_River,_Sonmarg_-_Kashmir_(45126478305).jpg) |
+| `8-ice-snow-edges/03_himalayas-frozen-river-9368455037.jpg` | Himalayas - Frozen River (9368455037).jpg | Elroy Serrao | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Himalayas_-_Frozen_River_(9368455037).jpg) |
 
 ## 9-night-lantern
 
@@ -104,6 +103,6 @@ What to take from it: Hill-town lights at night (Mussoorie/Landour): warm points
 ## Gaps
 
 - No good free photo of a café balcony directly over a small stream in winter; Old Manali and Kasol stand in.
-- Shelf ice on a calm Himalayan stream edge: only the Brown Dipper series (frozen stream) shows it closely.
+- Shelf ice on a calm Himalayan stream edge: only the frozen-river and Sonamarg photos show it, from a distance.
 - Night lantern light on water: none found with a free licence; Mussoorie night views give the mood of warm points in blue haze.
 - Several photos repeat one photographer (Brown Dipper series) because it is the clearest free winter-stream set.

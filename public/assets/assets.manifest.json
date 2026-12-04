@@ -1815,6 +1815,17 @@
       "addedOn": "2026-12-04",
       "modifications": "Freesound HQ preview MP3 of \"Small Waterfall at the Mill\", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade.",
       "budget": "audio-bed"
+    },
+    {
+      "id": "model-rocks-river",
+      "file": "models/props/rocks-river.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "author": "Poly Haven: Dario Barresi, Jenelle van Heerden, Kless Gyzen, Rico Cilliers",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-04",
+      "modifications": "Nine CC0 scans (rock_moss_set_01 meshes 0/2/4, rock_moss_set_02 meshes 1/3/5, boulder_01, rock_07, stone_01; sources https://polyhaven.com/a/<id>) welded and simplified with meshoptimizer to about 380 triangles each, centred, set on their base and scaled to a 1 m footprint radius; UVs, normals and textures dropped (drawn with the library stone material). tools/stream/fetch_rocks.py + build_rocks.mjs. Shared asset (any venue).",
+      "budget": "building"
     }
   ]
 }

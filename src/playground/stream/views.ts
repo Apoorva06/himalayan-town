@@ -17,7 +17,7 @@ export const VIEWS: Record<string, View> & Record<ViewIds, View> = {
   bridge_from_balcony: { label: 'Bridge from a balcony seat', camera: [33.15, 1.2, -15.15], target: [35.0, 0.4, -28.6], fov: 55 },
   steps: { label: 'Steps into the deodars', camera: [38.3, 2.0, -36.6], target: [45.0, 2.6, -45.5], person: [41.6, -38.2, 2.2] },
   village: { label: 'Gentle village stretch', camera: [43.0, 1.8, -3.6], target: [53.0, -1.2, -1.6], person: [46.2, -4.0, -1.6] },
-  cascade: { label: 'Downstream cascade', camera: [55.4, 0.9, 4.2], target: [58.6, -3.0, 10.8], person: [54.6, 4.8, 3.6] },
+  cascade: { label: 'Downstream cascade', camera: [60.9, -1.2, 10.6], target: [57.7, -2.7, 7.3], person: [54.6, 4.8, 3.6], fov: 55 },
 };
 
 type ViewIds = 'overview' | 'square_waterfall' | 'rocky' | 'spring_pool' | 'reflection_spot' | 'reflection_eye' | 'cafe' | 'bridge' | 'bridge_from_balcony' | 'steps' | 'village' | 'cascade';

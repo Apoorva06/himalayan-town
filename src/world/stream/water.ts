@@ -156,7 +156,7 @@ void main() {
   fresnel = mix(fresnel, max(fresnel, 0.42), uStill * uMirror);
 
   // depth tint: clear over the pebbles at the edges, dark green-blue where deep
-  float d = clamp(vDepth / 0.55, 0.0, 1.0);
+  float d = clamp(vDepth / 0.7, 0.0, 1.0);
   vec3 body = mix(uShallow, uDeep, sqrt(d)) * uAmbient;
   vec3 r = reflect(-view, normal);
   vec3 refl = mix(uSky, textureCube(uEnv, vec3(-r.x, r.y, r.z)).rgb, uEnvMix);
@@ -165,11 +165,17 @@ void main() {
     muv.xy += normal.xz * mix(0.18, 0.04, uStill) * muv.w;
     refl = mix(refl, texture2DProj(tDiffuse, muv).rgb, uMirror);
   }
-  vec3 col = mix(body, refl * 0.82, fresnel * mix(0.7, 0.95, uStill));
+  // soft but present reflections: a small floor of sky/lantern reflection even when looking down into running water
+  float reflAmt = clamp(max(fresnel, 0.08) * mix(0.85, 1.0, uStill), 0.0, 1.0);
+  vec3 col = mix(body, refl, reflAmt);
 
   // sun / moon glint
   vec3 h = normalize(uSunDir + view);
   col += uSunColor * pow(max(dot(normal, h), 0.0), 180.0) * 1.4;
+  // gentle sparkle: tiny, short-lived glints on ripples catching the low sun
+  float tw = texture2D(uNormals, uv * 3.3 + vec2(uTime * 0.21, -uTime * 0.17)).a;
+  float far = smoothstep(4.0, 14.0, length(cameraPosition - vWorld)); // close up the fine sparkle would shimmer (aliasing)
+  col += uSunColor * pow(max(dot(normal, h), 0.0), 600.0) * smoothstep(0.6, 0.85, tw) * 3.5 * far * (1.0 - uStill * 0.6);
   // warm lantern and window glints: a streak of light on the moving water
   for (int i = 0; i < ${MAX_GLINTS}; i++) {
     vec3 L = uGlintPos[i] - vWorld;
@@ -179,15 +185,19 @@ void main() {
     col += uGlintColor[i] * spec * 3.0 / (1.0 + dist * dist * 0.08);
   }
 
-  // foam: around boulders, over steps and at the cascade, carried by the flow
-  float fn = flowSample(uv * 1.6 + 3.1, vFlow * 1.6, 1.0, t * 1.8).a;
-  // broken, streaky foam: never a flat white sheet
-  float fn2 = flowSample(uv * 3.7 + 1.7, vFlow * 2.1, 1.0, t * 2.3 + 0.4).a;
-  float foam = smoothstep(0.62, 0.9, fn * 0.65 + fn2 * 0.35 + vFoam * 0.55) * clamp(vFoam * 1.4, 0.0, 1.0);
+  // white water: streaks stretched along the flow (sampled in flow-aligned coordinates), torn by a finer layer;
+  // reads as moving foam, never as rings or a flat white sheet
+  vec2 fdir = speed > 0.01 ? vFlow / speed : vec2(0.0, 1.0);
+  vec2 fuv = vec2(dot(uv, fdir) * 0.45, dot(uv, vec2(-fdir.y, fdir.x)) * 1.3);
+  float fn = texture2D(uNormals, fuv * 0.6 - vec2(uTime * 0.55 * (0.4 + speed), 0.0)).a;
+  float fn2 = texture2D(uNormals, fuv * 1.7 + 0.31 - vec2(uTime * 0.8 * (0.4 + speed), 0.0)).a;
+  float thr = mix(0.9, 0.3, clamp(vFoam, 0.0, 1.0));
+  float foam = smoothstep(thr, thr + 0.22, fn * 0.6 + fn2 * 0.4) * clamp(vFoam * 2.0, 0.0, 1.0);
   col = mix(col, uFoamColor * (uAmbient * 0.85 + 0.03), foam * 0.8);
 
   // edges fade so the bank meets the water softly; deep water is nearly opaque, shallow shows the bed
-  float alpha = mix(0.5, 0.94, smoothstep(0.0, 0.5, vDepth));
+  // clear in the shallows (the pebbles show), darker and denser in the deeps
+  float alpha = mix(0.28, 0.95, smoothstep(0.03, 0.6, vDepth));
   alpha = max(alpha, foam * 0.9);
   alpha = max(alpha, fresnel);
   alpha *= smoothstep(0.0, 0.05, vDepth + foam * 0.05) * uOpacity;

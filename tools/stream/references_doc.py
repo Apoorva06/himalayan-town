@@ -19,8 +19,9 @@ rows = list(csv.DictReader(open(ROOT / 'sources.csv', encoding='utf-8')))
 out = ['# Stream visual references (W08.1)', '',
        'Real photos from Wikimedia Commons, free licences only (CC0 / public domain / CC BY / CC BY-SA). **Reference only: never app assets.**',
        'The JPG files are git-ignored (like the Kath-Kuni set); `sources.csv`, this file and `index.html` are tracked.',
-       'Fetch again with `python tools/stream/fetch_references.py` (downloads 1280 px copies). iNaturalist was not searched in this',
-       'round: it is organised by species, and most of its photos are CC BY-NC (not allowed). A later pass could add CC0/CC BY ones.', '',
+       'Fetch again with `python tools/stream/fetch_references.py` (downloads 1280 px copies). iNaturalist was searched on 4 Dec 2026',
+       '(API: Himachal Pradesh, CC0/CC BY photos, "river" and "stream"): it only returned species close-ups (redstarts, forktail,',
+       'riverside trees), so none are used. Bird close-ups and street scenes are filtered out of the Commons search.', '',
        'Mood boards from Pinterest are kept separately: see `MOOD.md` (links only; images in the git-ignored `_mood/` folder).', '']
 for section in sorted({r['section'] for r in rows}):
     out += [f'## {section}', '', f'What to take from it: {NOTES.get(section, "")}', '', '| File | Title | Author | Licence | Source |', '|---|---|---|---|---|']
@@ -29,7 +30,7 @@ for section in sorted({r['section'] for r in rows}):
     out.append('')
 out += ['## Gaps', '',
         '- No good free photo of a café balcony directly over a small stream in winter; Old Manali and Kasol stand in.',
-        '- Shelf ice on a calm Himalayan stream edge: only the Brown Dipper series (frozen stream) shows it closely.',
+        '- Shelf ice on a calm Himalayan stream edge: only the frozen-river and Sonamarg photos show it, from a distance.',
         '- Night lantern light on water: none found with a free licence; Mussoorie night views give the mood of warm points in blue haze.',
         '- Several photos repeat one photographer (Brown Dipper series) because it is the clearest free winter-stream set.', '']
 (ROOT / 'REFERENCES.md').write_text('\n'.join(out), encoding='utf-8')

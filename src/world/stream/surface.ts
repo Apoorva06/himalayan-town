@@ -87,7 +87,7 @@ ${NOISE}`)
   float up = normalize(sfNormalW).y;
   float n = sfFbm(sfWorld.xz * 1.7 + sfWorld.y * 0.9);
   // wet: dark and glossy at and just above the waterline (splashes reach higher on rough water)
-  float wet = (1.0 - smoothstep(0.02, 0.22 + 0.12 * n, above)) * step(-50.0, sfWaterLevel) * sfWet;
+  float wet = (1.0 - smoothstep(0.02, 0.3 + 0.15 * n, above)) * step(-50.0, sfWaterLevel) * sfWet;
   ${kind === 'stone' || kind === 'bank' ? `// moss: a broken green band above the wet line, on sides more than tops
   float moss = smoothstep(0.08, 0.2, above) * (1.0 - smoothstep(0.45, 0.9 + 0.4 * n, above)) * smoothstep(0.35, 0.7, n) * (1.0 - up * 0.6) * sfMoss;
   moss *= step(-50.0, sfWaterLevel);
@@ -97,7 +97,10 @@ ${NOISE}`)
   float bias = mix(0.25, 0.75, sfSnow.z);
   float upness = smoothstep(bias - sfSnow.w * 0.5, bias + sfSnow.w * 0.5, up + (n - 0.5) * 0.5);
   float cover = smoothstep(1.0 - sfSnow.x * ${kind === 'ground' ? '1.35' : '1.6'}, 1.0 - sfSnow.x * ${kind === 'ground' ? '1.35' : '1.6'} + 0.25 * sfSnow.w + 0.02, n * 0.6 + upness * 0.55);
-  sfSnowMask = cover * upness * smoothstep(0.06, 0.2, above + step(sfWaterLevel, -50.0)) * step(0.001, sfSnow.x);
+  // uneven snow: thin and broken just above the water (melted, dark and wet), thicker further up the bank
+  float dry = above + step(sfWaterLevel, -50.0) * 10.0;
+  float lift = smoothstep(0.08, 0.3, dry) * mix(0.55, 1.0, smoothstep(0.3, 1.3, dry));
+  sfSnowMask = cover * upness * lift * step(0.001, sfSnow.x);
   ${kind === 'ground' ? `// dry grass pokes through thin snow
   float grass = smoothstep(0.62, 0.8, sfNoise(sfWorld.xz * 9.0)) * (1.0 - sfSnow.x * 0.7);
   sfSnowMask *= 1.0 - grass * 0.8;

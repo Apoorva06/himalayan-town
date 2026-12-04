@@ -13,6 +13,8 @@ export interface StreamPoint {
   /** bank-top (ground) level beside the water; groundForest overrides it on the forest side */
   ground: number; groundForest?: number;
   bankRun?: Partial<Record<Side, number>>;
+  /** bed depth below the water at the centre, metres (default from defaults.bedDepth and the character) */
+  bed?: number;
 }
 export interface CafeBank { x: number; z0: number; z1: number; topLevel: number; blend: number }
 export interface RetainingWall { id: string; side: Side; from: number; to: number; top: number }
@@ -24,7 +26,8 @@ export interface Lantern { id: string; x: number; z: number; kind: string }
 export interface Seat { id: string; kind: 'rock'; x: number; z: number; r: number; h: number; area: string }
 export interface Outcrop { id: string; x: number; z: number; r: number; h: number }
 export interface IceEdge { id: string; side: Side; from: number; to: number; reach: number }
-export interface Mirror { id: string; from: number; to: number; tiers: ('low' | 'high')[]; resolution: Partial<Record<'low' | 'high', number>> }
+export interface Mirror { id: string; from: number; to: number; tiers: ('low' | 'high')[]; resolution: Partial<Record<'low' | 'high', number>>;
+  /** the mirror only re-renders when the camera is this close (metres) */ maxDistance?: number }
 export interface SoundSource { id: string; file: string; u: number; radius: number; gain: number }
 export interface MistRange { from: number; to: number; density: number }
 export interface VegetationSlot { id: string; species: string; x: number; z: number; scale: number; note?: string }
@@ -52,6 +55,7 @@ export interface StreamConfig {
   seats: Seat[];
   outcrops: Outcrop[];
   iceEdges: IceEdge[];
+  cascadeSteps: { edges: number[]; plungePool: number };
   reflection_spot: { id: string; x: number; z: number; y: number; radius: number; section: Character };
   ritual_space: { id: string; x: number; z: number; r: number; edge: Pt; seats: string[]; people: number;
     /** flat kneeling stone reaching over the still water */

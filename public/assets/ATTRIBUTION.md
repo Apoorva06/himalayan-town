@@ -42,6 +42,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi
 - Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin) and the stream's carved sign 'For the Curious — जिज्ञासुओं के लिए' (W08.1). Licence text: assets-src/licences/2026-12-02_tiro-devanagari-hindi-OFL.txt
 
+## model-rocks-river
+
+- File: `models/props/rocks-river.glb`
+- Author: Poly Haven: Dario Barresi, Jenelle van Heerden, Kless Gyzen, Rico Cilliers
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/rock_moss_set_01
+- Changes: Nine CC0 scans (rock_moss_set_01 meshes 0/2/4, rock_moss_set_02 meshes 1/3/5, boulder_01, rock_07, stone_01; sources https://polyhaven.com/a/<id>) welded and simplified with meshoptimizer to about 380 triangles each, centred, set on their base and scaled to a 1 m footprint radius; UVs, normals and textures dropped (drawn with the library stone material). tools/stream/fetch_rocks.py + build_rocks.mjs. Shared asset (any venue).
+
 ## tex-candle-wax-color-256
 
 - File: `textures/candle-wax/candle-wax_color_256.jpg`
