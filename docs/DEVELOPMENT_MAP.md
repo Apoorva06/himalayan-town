@@ -417,7 +417,7 @@ Deps: W05 · Tools: CC0 water normal map
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | PENDING |
+| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | READY_FOR_REVIEW (prototype, 4 Dec 2026: `docs/stream/README.md`) |
 | W08.2 | Mossy rocks, footbridge, secluded seats | Visual check | — | PENDING |
 | W08.3 | Small bonfire, distinct from the main one | Visual check | — | PENDING |
 | W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |

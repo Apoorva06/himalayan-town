@@ -2,6 +2,46 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## audio-stream-cascade-fall
+
+- File: `audio/stream/cascade-fall.mp3`
+- Author: willstepp (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/willstepp/sounds/188295/
+- Changes: Freesound HQ preview MP3 of "Small Waterfall at the Mill", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade.
+
+## audio-stream-rocky-rush
+
+- File: `audio/stream/rocky-rush.mp3`
+- Author: frnk_cnt (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/frnk_cnt/sounds/572463/
+- Changes: Freesound HQ preview MP3 of "Strong mountain stream", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: strong mountain stream over boulders: the rocky upstream.
+
+## audio-stream-spring-trickle
+
+- File: `audio/stream/spring-trickle.mp3`
+- Author: KEPPLER1332 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/KEPPLER1332/sounds/691616/
+- Changes: Freesound HQ preview MP3 of "Babbling Brook", cut to whole MP3 frames: the first 20.01 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: gentle babbling brook: the trickle where the spring pool spills out.
+
+## audio-stream-village-murmur
+
+- File: `audio/stream/village-murmur.mp3`
+- Author: andrew1280 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/andrew1280/sounds/728092/
+- Changes: Freesound HQ preview MP3 of "Creek_loop_02", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach.
+
+## font-tiro-devanagari-hindi
+
+- File: `fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf`
+- Author: The Indigo Project Authors (Tiro Typeworks)
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin) and the stream's carved sign 'For the Curious — जिज्ञासुओं के लिए' (W08.1). Licence text: assets-src/licences/2026-12-02_tiro-devanagari-hindi-OFL.txt
+
 ## tex-candle-wax-color-256
 
 - File: `textures/candle-wax/candle-wax_color_256.jpg`
