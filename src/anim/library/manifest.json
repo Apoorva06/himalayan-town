@@ -396,6 +396,128 @@
       "source": "branch",
       "status": "branch-owned",
       "quality": "owned by the stream branch; same hooks. The hidden spring stays behind the café"
+    },
+    {
+      "id": "crush.ginger",
+      "section": "P3",
+      "group": "Chai",
+      "title": "Crushing ginger (mortar and pestle)",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "four strikes then a grinding scrape; chai.strike / chai.scrape markers match the adrak-kutna sound cycle"
+    },
+    {
+      "id": "chai.stir",
+      "section": "P3",
+      "group": "Chai",
+      "title": "Stirring chai",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "small circles with a spoon over the pot",
+      "mixamo": "Stirring"
+    },
+    {
+      "id": "chai.spice",
+      "section": "P3",
+      "group": "Chai",
+      "title": "Adding tea and spices",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "a pinch shaken in; chai.kettle marker"
+    },
+    {
+      "id": "pour.kettle",
+      "section": "P3",
+      "group": "Chai",
+      "title": "Pouring chai from a kettle",
+      "kind": "clip",
+      "source": "own",
+      "status": "draft",
+      "quality": "kettle lifts as it pours (the chai pull); pour.start / pour.end; glass in the left hand. Open: the kettle sits above the hand instead of hanging from it (socket offset to tune with the real kettle prop)"
+    },
+    {
+      "id": "pour.samovar",
+      "section": "P3",
+      "group": "Kahwa",
+      "title": "Pouring kahwa from a samovar",
+      "kind": "clip",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "left hand holds the glass under the tap, right hand turns the tap; pour.start / pour.end"
+    },
+    {
+      "id": "serve.cups",
+      "section": "P3",
+      "group": "Serving",
+      "title": "Serving cups on a tray",
+      "kind": "clip",
+      "source": "own",
+      "status": "draft",
+      "quality": "tray offered level with a small bow; chai.cup marker",
+      "mixamo": "Picking Up Object"
+    },
+    {
+      "id": "coffee.prepare",
+      "section": "P3",
+      "group": "Coffee",
+      "title": "Preparing coffee (International café)",
+      "kind": "clip",
+      "source": "own",
+      "status": "draft",
+      "quality": "tamp twice, twist, wait; generic barista rhythm"
+    },
+    {
+      "id": "obj.chai.bubbling",
+      "section": "P3",
+      "group": "Chai",
+      "title": "Chai bubbling in the pot",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "bubbles in the surface shader, steam drift, stove ring glow"
+    },
+    {
+      "id": "obj.kettle.pour",
+      "section": "P3",
+      "group": "Chai",
+      "title": "Kettle tilt and chai stream",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "scrubbable; the glass fills; pour markers"
+    },
+    {
+      "id": "obj.samovar.tap",
+      "section": "P3",
+      "group": "Kahwa",
+      "title": "Samovar tap and stream",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "scrubbable; steam from the lid"
+    },
+    {
+      "id": "obj.door",
+      "section": "P3",
+      "group": "Doors",
+      "title": "Wooden door opening and closing",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "heavy-door ease with a small settle; door.open / door.close"
+    },
+    {
+      "id": "obj.steam.drinks",
+      "section": "P3",
+      "group": "Serving",
+      "title": "Steam from drinks",
+      "kind": "object",
+      "source": "own",
+      "status": "ready-for-review",
+      "quality": "kulhad and cup wisps (steam.chai)"
     }
   ]
 }

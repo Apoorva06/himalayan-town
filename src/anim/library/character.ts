@@ -59,6 +59,7 @@ export class Character {
   /** the action whose time the gallery shows and scrubs */
   focus: THREE.AnimationAction | null = null
   mixerMs = 0
+  private updates = 0
 
   constructor(model: THREE.Object3D, opts: CharacterOptions) {
     this.model = model
@@ -223,6 +224,9 @@ export class Character {
       this.prevTime = now
       for (const [, p] of this.props) { const u = p.userData as { from: number; to: number }; p.visible = now >= u.from && now <= u.to }
     }
-    this.mixerMs += (performance.now() - t0 - this.mixerMs) * 0.05
+    // the first updates bind tracks and allocate mixers: leave them out of the cost average
+    const ms = performance.now() - t0
+    if (++this.updates === 10) this.mixerMs = ms
+    else if (this.updates > 10) this.mixerMs += (ms - this.mixerMs) * 0.05
   }
 }

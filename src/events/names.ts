@@ -63,6 +63,14 @@ export const TOWN_EVENTS: Record<string, TownEventDef> = {
   // ---- markers inside avatar clips (local: every client plays the clip itself from the synced state + start time) ----
   'foot.plant': local('s a', 'a foot lands in walk, run and dance clips (sound engine: onFootstep hook)'),
   'hands.clap': local('s a', 'hands meet in the clap clip (sound: one clap; crowds use performance.applause)'),
+  'chai.strike': local('s a', 'pestle strikes ginger (adrak kutna): the sound branch chai cycle strike'),
+  'chai.scrape': local('s a', 'pestle grinds ginger: chai cycle scrape'),
+  'chai.kettle': local('s a', 'spices / tea into the pot: chai cycle kettle'),
+  'chai.cup': local('s a', 'a cup set down or served: chai cycle cup'),
+  'pour.start': local('s a', 'chai or kahwa starts to pour (kettle, samovar): chai cycle pour'),
+  'pour.end': local('s a', 'the pour stops'),
+  'coffee.tamp': local('s a', 'espresso tamp at the International cafe'),
+  'door.close': net('s a', 'a wooden door closes (pairs with door.open)'),
   'cup.sip': local('s a', 'a sip in the drinking clip'),
 }
 

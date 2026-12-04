@@ -7,6 +7,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { OrbitControls as OrbitImpl } from 'three-stdlib'
 import { townBus } from '../../events/bus'
 import { AnimHub } from '../AnimHub'
@@ -83,6 +84,19 @@ function ObjectView({ id }: { id: string }) {
   const task = useMemo<AnimTask>(() => ({ id: 'gallery-object', tier: 'frame', priority: 25, update: (dt) => { if (live.playing) live.objectTime = (live.objectTime + dt * live.speed) % live.objectDuration } }), [])
   useAnimTask(task)
   return P ? <P.Component time={live} /> : null
+}
+
+/** A local, generated environment map so metals (brass, steel) read as metal; no download. */
+function Env() {
+  const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene)
+  useEffect(() => {
+    const pm = new THREE.PMREMGenerator(gl)
+    const rt = pm.fromScene(new RoomEnvironment(), 0.04)
+    scene.environment = rt.texture
+    scene.environmentIntensity = 0.45
+    return () => { scene.environment = null; rt.dispose(); pm.dispose() }
+  }, [gl, scene])
+  return null
 }
 
 function CameraRig({ frame, controls }: { frame: string; controls: React.RefObject<OrbitImpl | null> }) {
@@ -169,6 +183,7 @@ function GalleryMain() {
       <div style={{ flex: 1, position: 'relative' }}>
         <Canvas shadows={{ type: THREE.PCFShadowMap }} camera={{ position: [1.6, 1.4, 3.2], fov: 40 }} dpr={[1, 1.5]}>
           <AnimHub quality="high" />
+          <Env />
           <color attach="background" args={['#3c4860']} />
           <fog attach="fog" args={['#3c4860', 8, 30]} />
           <hemisphereLight args={['#c8d4e8', '#5a5048', 0.9]} />

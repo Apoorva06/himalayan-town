@@ -63,5 +63,22 @@ or stood in for them. When they return: both go on the shared skeleton; the fair
 | Stream flow (stream branch) | `env.stream` | object | branch | branch-owned | — | owned by the stream branch. Hooks: read animUniforms.uTime and uWind / uWindDir for ripples, and snowUniforms.uSnowCover for the banks |  |
 | Spring ripples and reflections (stream branch) | `env.spring` | object | branch | branch-owned | — | owned by the stream branch; same hooks. The hidden spring stays behind the café |  |
 
-Totals: branch-owned 2, draft 2, needs-mixamo 1, needs-mocap 1, ready-for-review 30 · 36 items
+### P3 · Café and kitchen (12)
+
+| Animation | Id | Kind | Source | Status | Your mark | Quality note | Mixamo replacement |
+|---|---|---|---|---|---|---|---|
+| Crushing ginger (mortar and pestle) | `crush.ginger` | clip | own-work | ready-for-review | — | four strikes then a grinding scrape; chai.strike / chai.scrape markers match the adrak-kutna sound cycle |  |
+| Stirring chai | `chai.stir` | clip | own-work | ready-for-review | — | small circles with a spoon over the pot | Stirring |
+| Adding tea and spices | `chai.spice` | clip | own-work | ready-for-review | — | a pinch shaken in; chai.kettle marker |  |
+| Pouring chai from a kettle | `pour.kettle` | clip | own-work | draft | — | kettle lifts as it pours (the chai pull); pour.start / pour.end; glass in the left hand. Open: the kettle sits above the hand instead of hanging from it (socket offset to tune with the real kettle prop) |  |
+| Pouring kahwa from a samovar | `pour.samovar` | clip | own-work | ready-for-review | — | left hand holds the glass under the tap, right hand turns the tap; pour.start / pour.end |  |
+| Serving cups on a tray | `serve.cups` | clip | own-work | draft | — | tray offered level with a small bow; chai.cup marker | Picking Up Object |
+| Preparing coffee (International café) | `coffee.prepare` | clip | own-work | draft | — | tamp twice, twist, wait; generic barista rhythm |  |
+| Chai bubbling in the pot | `obj.chai.bubbling` | object | own-work | ready-for-review | — | bubbles in the surface shader, steam drift, stove ring glow |  |
+| Kettle tilt and chai stream | `obj.kettle.pour` | object | own-work | ready-for-review | — | scrubbable; the glass fills; pour markers |  |
+| Samovar tap and stream | `obj.samovar.tap` | object | own-work | ready-for-review | — | scrubbable; steam from the lid |  |
+| Wooden door opening and closing | `obj.door` | object | own-work | ready-for-review | — | heavy-door ease with a small settle; door.open / door.close |  |
+| Steam from drinks | `obj.steam.drinks` | object | own-work | ready-for-review | — | kulhad and cup wisps (steam.chai) |  |
+
+Totals: branch-owned 2, draft 5, needs-mixamo 1, needs-mocap 1, ready-for-review 39 · 48 items
 <!-- END progress table -->
