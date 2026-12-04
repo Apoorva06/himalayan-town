@@ -274,6 +274,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/old_wood_floor
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_floor-boards.pdf
 
+## tex-fortune-tarot-rws-atlas-ktx2
+
+- File: `textures/fortune/tarot-rws-atlas.ktx2`
+- Author: Pamela Colman Smith (art), Arthur Edward Waite; published by William Rider & Son, 1909. Card back: Himalayan Town project (own work)
+- Licence: public-domain
+- Source: https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)
+- Changes: Public domain: the 78 card scans (Wikimedia Commons, each file tagged public domain, checked 2026-12-04; first published 1909, artist died 1951; per-file record in docs/fortune/tarot_sources.json, made by tools/fortune/fetch_tarot.py). Resized to 170 x 292 px and packed with an own-work card back into one 2048 px atlas by tools/fortune/tarot_atlas.py; encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2.
+
 ## tex-glass-old-normal-256
 
 - File: `textures/glass-old/glass-old_normal_256.jpg`

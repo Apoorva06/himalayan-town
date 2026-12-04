@@ -10,9 +10,11 @@ const params = new URLSearchParams(window.location.search)
 const Playground = import.meta.env.DEV && params.has('playground')
   ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
   : null
+// Developer-only House of Fortune preview (/?venue=fortune on the dev server); dropped from the production build.
+const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
+    {Playground ? <Suspense fallback={null}><Playground /></Suspense> : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense> : <App />}
   </StrictMode>,
 )

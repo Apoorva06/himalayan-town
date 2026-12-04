@@ -1,0 +1,625 @@
+{
+  "name": "The House of Fortune — Kismat Ka Pitara",
+  "version": 1,
+  "status": "proposal: footprint and position for the user to fine-tune with the V04 placement tool",
+  "frames": "Local frame: metres from the footprint centre; +z is the front (the street side, facing the naula), +x is the viewer's right when facing the front (north in town), y up from the pad. World = three.js position + rotation.y (layout convention: rotation 0 = front faces +z).",
+  "site": {
+    "layoutId": "fortune_cabin",
+    "layoutCentre": [-10.5, 24.5],
+    "layoutFootprint": {
+      "width": 6.0,
+      "depth": 5.0
+    },
+    "centre": [-11.77, 24.95],
+    "rotationYDeg": 87.88,
+    "pad": 1.02,
+    "note": "Same spot and facing as fortune_cabin (front line and door kept at x = -8.0 by the naula pocket, front faces E). Grown backwards (west) by 2.5 m and 0.5 m south; checked with tools/fortune/footprint_check.py against every final-layout check."
+  },
+  "footprint": {
+    "width": 7.0,
+    "depth": 7.5
+  },
+  "heights": {
+    "floor": 0.06,
+    "wall": 2.8,
+    "ceiling": 2.75,
+    "ridge": 5.05,
+    "eaveFront": 2.42,
+    "roofPitchDeg": 30,
+    "overhang": 0.6,
+    "gableOverhang": 0.45
+  },
+  "walls": {
+    "thickness": 0.3,
+    "partition": 0.16,
+    "stoneCourse": 0.34,
+    "timberCourse": 0.17
+  },
+  "zones": {
+    "veranda": {
+      "label": "Public veranda: Mithu, the free card, booking and waiting",
+      "box": [-3.5, 3.5, 1.25, 3.75],
+      "public": true
+    },
+    "tarot_room": {
+      "label": "Private tarot room",
+      "box": [-3.2, -0.08, -3.45, 0.95],
+      "public": false
+    },
+    "astrology_room": {
+      "label": "Private astrologer's study",
+      "box": [0.08, 3.2, -3.45, 0.95],
+      "public": false
+    }
+  },
+  "doors": [
+    {
+      "id": "tarot_door",
+      "room": "tarot_room",
+      "wall": "front",
+      "x0": -2.85,
+      "x1": -1.75,
+      "height": 2.05,
+      "leaf": "inward, folded back against the side"
+    },
+    {
+      "id": "astrology_door",
+      "room": "astrology_room",
+      "wall": "front",
+      "x0": 1.75,
+      "x1": 2.85,
+      "height": 2.05,
+      "leaf": "inward, folded back against the side"
+    }
+  ],
+  "openings": [
+    {
+      "id": "veranda_front",
+      "between": [
+        "pillar_l",
+        "pillar_r"
+      ],
+      "x0": -1.09,
+      "x1": 1.09,
+      "note": "main approach from the naula pocket (2.18 m clear), the queue starts here"
+    }
+  ],
+  "windows": [
+    {
+      "id": "tarot_front",
+      "wall": "front",
+      "x0": -1.45,
+      "x1": -0.45,
+      "sill": 0.85,
+      "top": 2.0,
+      "lattice": "pinjrakari"
+    },
+    {
+      "id": "astrology_front",
+      "wall": "front",
+      "x0": 0.45,
+      "x1": 1.45,
+      "sill": 0.85,
+      "top": 2.0,
+      "lattice": "pinjrakari"
+    },
+    {
+      "id": "tarot_snow",
+      "wall": "left",
+      "z0": -2.35,
+      "z1": -1.35,
+      "sill": 0.8,
+      "top": 1.95,
+      "lattice": "pinjrakari"
+    },
+    {
+      "id": "astrology_back",
+      "wall": "back",
+      "x0": 1.15,
+      "x1": 2.15,
+      "sill": 0.95,
+      "top": 1.95,
+      "lattice": "pinjrakari"
+    }
+  ],
+  "pillars": [
+    {
+      "id": "pillar_l",
+      "x": -3.32,
+      "z": 3.55
+    },
+    {
+      "id": "pillar_ml",
+      "x": -1.2,
+      "z": 3.55
+    },
+    {
+      "id": "pillar_mr",
+      "x": 1.2,
+      "z": 3.55
+    },
+    {
+      "id": "pillar_r",
+      "x": 3.32,
+      "z": 3.55
+    }
+  ],
+  "pillarSize": 0.22,
+  "items": [
+    {
+      "id": "mithu_table",
+      "zone": "veranda",
+      "box": [-3.15, -1.95, 2.85, 3.42],
+      "h": 0.78,
+      "kind": "carved walnut table with a table-top perch"
+    },
+    {
+      "id": "free_tarot_table",
+      "zone": "veranda",
+      "box": [2.0, 2.9, 2.82, 3.42],
+      "h": 0.74,
+      "kind": "small carved table"
+    },
+    {
+      "id": "booking_lectern",
+      "zone": "veranda",
+      "box": [-0.32, 0.32, 1.28, 1.62],
+      "h": 1.08,
+      "kind": "carved lectern"
+    },
+    {
+      "id": "bench_l",
+      "zone": "veranda",
+      "box": [-1.6, -0.45, 1.28, 1.68],
+      "h": 0.46,
+      "kind": "waiting bench"
+    },
+    {
+      "id": "bench_r",
+      "zone": "veranda",
+      "box": [0.45, 1.6, 1.28, 1.68],
+      "h": 0.46,
+      "kind": "waiting bench"
+    },
+    {
+      "id": "screen_l",
+      "zone": "veranda",
+      "box": [-3.5, -3.38, 1.25, 2.4],
+      "h": 0.95,
+      "kind": "pinjrakari side screen"
+    },
+    {
+      "id": "screen_r",
+      "zone": "veranda",
+      "box": [3.38, 3.5, 1.25, 2.4],
+      "h": 0.95,
+      "kind": "pinjrakari side screen"
+    },
+    {
+      "id": "tarot_table",
+      "zone": "tarot_room",
+      "box": [-2.09, -1.19, -2.0, -1.1],
+      "h": 0.74,
+      "kind": "round carved walnut table"
+    },
+    {
+      "id": "tarot_reader_chair",
+      "zone": "tarot_room",
+      "box": [-1.94, -1.34, -2.8, -2.2],
+      "h": 0.95,
+      "kind": "upholstered chair"
+    },
+    {
+      "id": "tarot_visitor_chair",
+      "zone": "tarot_room",
+      "box": [-1.94, -1.34, -0.9, -0.3],
+      "h": 0.95,
+      "kind": "upholstered chair"
+    },
+    {
+      "id": "tarot_cabinet",
+      "zone": "tarot_room",
+      "box": [-0.48, -0.08, -3.3, -1.9],
+      "h": 1.05,
+      "kind": "carved cabinet with books"
+    },
+    {
+      "id": "tarot_side_table",
+      "zone": "tarot_room",
+      "box": [-3.15, -2.75, -3.4, -3.0],
+      "h": 0.6,
+      "kind": "lantern stand"
+    },
+    {
+      "id": "astro_desk",
+      "zone": "astrology_room",
+      "box": [0.99, 2.29, -2.3, -1.6],
+      "h": 0.76,
+      "kind": "antique writing desk"
+    },
+    {
+      "id": "astro_reader_chair",
+      "zone": "astrology_room",
+      "box": [1.34, 1.94, -3.05, -2.45],
+      "h": 1.0,
+      "kind": "carved armchair"
+    },
+    {
+      "id": "tarot_door_leaf",
+      "zone": "tarot_room",
+      "box": [-2.92, -2.87, -0.15, 0.95],
+      "h": 2.0,
+      "kind": "door leaf, open"
+    },
+    {
+      "id": "astro_visitor_chair",
+      "zone": "astrology_room",
+      "box": [1.34, 1.94, -1.35, -0.75],
+      "h": 0.95,
+      "kind": "upholstered chair"
+    },
+    {
+      "id": "astro_bookshelf",
+      "zone": "astrology_room",
+      "box": [2.85, 3.2, -3.3, -0.55],
+      "h": 2.2,
+      "kind": "carved bookshelf"
+    },
+    {
+      "id": "armillary_stand",
+      "zone": "astrology_room",
+      "box": [0.2, 0.6, -3.35, -2.95],
+      "h": 1.1,
+      "kind": "armillary sphere on a stand"
+    },
+    {
+      "id": "astrology_door_leaf",
+      "zone": "astrology_room",
+      "box": [2.87, 2.92, -0.15, 0.95],
+      "h": 2.0,
+      "kind": "door leaf, open"
+    }
+  ],
+  "rugs": [
+    {
+      "id": "tarot_rug",
+      "material": "rug-kashmiri-pile",
+      "x": -1.64,
+      "z": -1.55,
+      "w": 2.0,
+      "d": 1.4,
+      "rot": 90
+    },
+    {
+      "id": "astro_rug",
+      "material": "rug-dhurrie",
+      "x": 1.64,
+      "z": -1.7,
+      "w": 2.0,
+      "d": 1.4,
+      "rot": 90
+    },
+    {
+      "id": "veranda_runner",
+      "material": "rug-dhurrie",
+      "x": 0,
+      "z": 2.5,
+      "w": 2.0,
+      "d": 1.4,
+      "rot": 0
+    }
+  ],
+  "anchors": {
+    "mithu_station": {
+      "x": -2.55,
+      "y": 0.78,
+      "z": 3.13,
+      "faceDeg": 0,
+      "visitor": {
+        "x": -2.55,
+        "z": 4.15,
+        "faceDeg": 180
+      },
+      "mithu": {
+        "x": -2.12,
+        "y": 1.12,
+        "z": 3.16
+      }
+    },
+    "free_tarot_station": {
+      "x": 2.45,
+      "y": 0.74,
+      "z": 3.12,
+      "faceDeg": 0,
+      "visitor": {
+        "x": 2.45,
+        "z": 4.15,
+        "faceDeg": 180
+      }
+    },
+    "tarot_room": {
+      "x": -1.64,
+      "y": 0.74,
+      "z": -1.55,
+      "reader_seat": {
+        "x": -1.64,
+        "y": 0.46,
+        "z": -2.5,
+        "faceDeg": 0
+      },
+      "visitor_seat": {
+        "x": -1.64,
+        "y": 0.46,
+        "z": -0.6,
+        "faceDeg": 180
+      },
+      "door": "tarot_door"
+    },
+    "astrology_room": {
+      "x": 1.64,
+      "y": 0.76,
+      "z": -1.95,
+      "astrologer_seat": {
+        "x": 1.64,
+        "y": 0.46,
+        "z": -2.75,
+        "faceDeg": 0
+      },
+      "visitor_seat": {
+        "x": 1.64,
+        "y": 0.46,
+        "z": -1.05,
+        "faceDeg": 180
+      },
+      "door": "astrology_door"
+    },
+    "booking_point": {
+      "x": 0,
+      "y": 1.08,
+      "z": 1.95,
+      "faceDeg": 180,
+      "board": {
+        "x": 0,
+        "y": 1.75,
+        "z": 1.27
+      }
+    },
+    "waiting_seats": [
+      {
+        "x": -1.3,
+        "y": 0.46,
+        "z": 1.5,
+        "faceDeg": 0
+      },
+      {
+        "x": -0.75,
+        "y": 0.46,
+        "z": 1.5,
+        "faceDeg": 0
+      },
+      {
+        "x": 0.75,
+        "y": 0.46,
+        "z": 1.5,
+        "faceDeg": 0
+      },
+      {
+        "x": 1.3,
+        "y": 0.46,
+        "z": 1.5,
+        "faceDeg": 0
+      }
+    ],
+    "queue_start": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 4.25,
+      "faceDeg": 180,
+      "note": "the layout's fortune_queue starts here (door + 0.5 m) and runs into the naula pocket"
+    },
+    "sounds": [
+      {
+        "id": "parrot_chirp",
+        "x": -2.12,
+        "y": 1.2,
+        "z": 3.16,
+        "radius": 8,
+        "note": "occasional, soft"
+      },
+      {
+        "id": "brass_bell",
+        "x": -2.85,
+        "y": 0.85,
+        "z": 3.1,
+        "radius": 10,
+        "note": "rare, when Mithu picks a card"
+      },
+      {
+        "id": "card_shuffle_public",
+        "x": 2.45,
+        "y": 0.8,
+        "z": 3.12,
+        "radius": 4
+      },
+      {
+        "id": "card_shuffle_room",
+        "x": -1.64,
+        "y": 0.8,
+        "z": -1.55,
+        "radius": 3,
+        "private": true
+      },
+      {
+        "id": "page_turn",
+        "x": 1.64,
+        "y": 0.8,
+        "z": -1.95,
+        "radius": 3,
+        "private": true
+      },
+      {
+        "id": "wind",
+        "x": 0,
+        "y": 2.4,
+        "z": 3.75,
+        "radius": 6,
+        "note": "subtle, under the eaves"
+      }
+    ]
+  },
+  "lights": {
+    "max": 2,
+    "veranda": {
+      "x": 0,
+      "y": 2.15,
+      "z": 2.6,
+      "color": "#ffbf7a",
+      "intensity": 3.2,
+      "distance": 7.5
+    },
+    "room": {
+      "color": "#ffc98f",
+      "intensity": 2.6,
+      "distance": 5.0,
+      "tarot": [-1.64, 1.9, -1.6],
+      "astrology": [1.64, 1.9, -1.9],
+      "note": "one light that moves into the room the camera is in (the other room's lanterns keep their emissive glow and baked pools)"
+    }
+  },
+  "camera": {
+    "indoorDistance": 2.6,
+    "indoorHeight": 2.3,
+    "indoorLookHeight": 1.15,
+    "outdoorDistance": 7,
+    "outdoorHeight": 4
+  },
+  "clearance": {
+    "doorway": 1.0,
+    "walkway": 1.2,
+    "secondary": 0.9,
+    "playerRadius": 0.3
+  },
+  "routes": [
+    {
+      "id": "street_to_mithu",
+      "from": [0, 4.6],
+      "to": [-2.55, 4.15],
+      "kind": "walkway"
+    },
+    {
+      "id": "street_to_free_tarot",
+      "from": [0, 4.6],
+      "to": [2.45, 4.15],
+      "kind": "walkway"
+    },
+    {
+      "id": "street_to_booking",
+      "from": [0, 4.6],
+      "to": [0, 1.95],
+      "kind": "walkway"
+    },
+    {
+      "id": "veranda_to_tarot_door",
+      "from": [0, 2.27],
+      "to": [-2.3, 2.27],
+      "kind": "walkway"
+    },
+    {
+      "id": "tarot_door_approach",
+      "from": [-2.3, 2.27],
+      "to": [-2.3, 1.5],
+      "kind": "walkway"
+    },
+    {
+      "id": "tarot_door_to_visitor_seat",
+      "from": [-2.3, 0.7],
+      "to": [-1.64, -0.05],
+      "kind": "walkway"
+    },
+    {
+      "id": "veranda_to_astrology_door",
+      "from": [0, 2.27],
+      "to": [2.3, 2.27],
+      "kind": "walkway"
+    },
+    {
+      "id": "astrology_door_approach",
+      "from": [2.3, 2.27],
+      "to": [2.3, 1.5],
+      "kind": "walkway"
+    },
+    {
+      "id": "astrology_door_to_visitor_seat",
+      "from": [2.3, 0.7],
+      "to": [1.64, -0.5],
+      "kind": "walkway"
+    },
+    {
+      "id": "tarot_reader_route",
+      "from": [-2.3, 0.6],
+      "to": [-2.65, -2.5],
+      "kind": "secondary"
+    },
+    {
+      "id": "astrology_reader_route_a",
+      "from": [2.3, 0.6],
+      "to": [0.55, -0.2],
+      "kind": "secondary"
+    },
+    {
+      "id": "astrology_reader_route_b",
+      "from": [0.55, -0.2],
+      "to": [0.55, -2.75],
+      "kind": "secondary"
+    }
+  ],
+  "tarotAtlas": {
+    "file": "textures/fortune/tarot-rws-atlas.ktx2",
+    "size": 2048,
+    "cols": 12,
+    "rows": 7,
+    "cell": [170, 292],
+    "back": 78
+  },
+  "palette": {
+    "walnut": "#423024",
+    "burgundy": "#783C35",
+    "forest": "#35483C",
+    "indigo": "#28374B",
+    "brass": "#C6A563",
+    "parchment": "#E6D7BD"
+  },
+  "signs": {
+    "main": {
+      "en": "The House of Fortune",
+      "translit": "Kismat Ka Pitara",
+      "hi": "किस्मत का पिटारा",
+      "line": "Tarot · Astrology · Parrot Fortunes"
+    },
+    "mithu": {
+      "title": "Meet Mithu — The Little Oracle",
+      "line": "Let our little parrot choose a fortune for you.",
+      "foot": "One complimentary fortune per visit.",
+      "hi": "मिलिए मिट्ठू से"
+    },
+    "card": {
+      "title": "Your Card for the Evening",
+      "line": "Take a moment. Choose a card. Discover its message.",
+      "hi": "आज शाम का आपका पत्ता"
+    },
+    "rooms": {
+      "tarot_room": {
+        "en": "Tarot",
+        "hi": "टैरो"
+      },
+      "astrology_room": {
+        "en": "Astrology",
+        "hi": "ज्योतिष"
+      }
+    },
+    "booking": {
+      "en": "Now serving",
+      "hi": "अब बारी"
+    }
+  }
+}
