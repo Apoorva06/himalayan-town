@@ -117,6 +117,48 @@ Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
 | stream low profile (mobile stand-in) | 144 (5) | 31 | 11,435 | 13,912 | 0/24/0 | 3.54 (37) | 1.58 / 5.33 / 3.04 / 7.33 |
 | stream low profile + CPU 4x slower | 19 (2) | 31 | 11,435 | 13,912 | 0/24/0 | 3.54 (37) | 1.58 / 5.33 / 3.04 / 7.33 |
 
+### Round 3  ·  [http://localhost:5192/?vegetation=1&round=3](http://localhost:5192/?vegetation=1&round=3)
+
+| Item | Species | Age / form | Height m | Triangles close / medium / far | Draw calls (close) | Status |
+|---|---|---|---|---|---|---|
+| [`sarcococca_clump`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_clump) | Sweet box | clump | 1.09 | 426 / 94 / not drawn | 2 | READY_FOR_REVIEW |
+| [`sarcococca_tall`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_tall) | Sweet box | tall | 1.73 | 478 / 96 / not drawn | 2 | READY_FOR_REVIEW |
+| [`sarcococca_low`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_low) | Sweet box | low | 0.95 | 362 / 70 / not drawn | 2 | READY_FOR_REVIEW |
+| [`fern_clump`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_clump) | Frosted fern | clump | 0.46 | 44 / 20 / not drawn | 1 | READY_FOR_REVIEW |
+| [`fern_large`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_large) | Frosted fern | large | 0.65 | 36 / 16 / not drawn | 1 | READY_FOR_REVIEW |
+| [`fern_small`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_small) | Frosted fern | small | 0.23 | 20 / 8 / not drawn | 1 | READY_FOR_REVIEW |
+| [`grass_tussock`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_tussock) | Dry golden mountain grass | tussock | 0.42 | 32 / 16 / not drawn | 1 | READY_FOR_REVIEW |
+| [`grass_tall`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_tall) | Dry golden mountain grass | tall | 0.65 | 28 / 12 / not drawn | 1 | READY_FOR_REVIEW |
+| [`grass_short`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_short) | Dry golden mountain grass | short | 0.2 | 20 / 8 / not drawn | 1 | READY_FOR_REVIEW |
+| [`moss_stone`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_stone) | Moss on stone and ground | stone | 0.47 | 102 / 34 / not drawn | 2 | READY_FOR_REVIEW |
+| [`moss_boulder`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_boulder) | Moss on stone and ground | boulder | 0.86 | 106 / 38 / not drawn | 2 | READY_FOR_REVIEW |
+| [`moss_mat`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_mat) | Moss on stone and ground | mat | 0.02 | 8 / 8 / not drawn | 1 | READY_FOR_REVIEW |
+| [`litter_pinecones`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_pinecones) | Fallen cones, leaves and petals | pinecones | 0.08 | 180 / 120 / not drawn | 1 | READY_FOR_REVIEW |
+| [`litter_leaves`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_leaves) | Fallen cones, leaves and petals | leaves | 0.02 | 8 / 8 / not drawn | 1 | READY_FOR_REVIEW |
+| [`litter_petals`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_petals) | Fallen cones, leaves and petals | petals | 0.03 | 12 / 12 / not drawn | 1 | READY_FOR_REVIEW |
+| [`shrub_round`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_round) | Small mountain shrub (bare) | round | 1.14 | 428 / 88 / not drawn | 2 | READY_FOR_REVIEW |
+| [`shrub_low`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_low) | Small mountain shrub (bare) | low | 0.94 | 470 / 110 / not drawn | 2 | READY_FOR_REVIEW |
+| [`shrub_wide`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_wide) | Small mountain shrub (bare) | wide | 1.33 | 566 / 128 / not drawn | 2 | READY_FOR_REVIEW |
+
+Files: `models/vegetation/sarcococca.glb` 47 KB, `models/vegetation/fern.glb` 15 KB, `models/vegetation/grass.glb` 15 KB, `models/vegetation/moss.glb` 19 KB, `models/vegetation/litter.glb` 13 KB, `models/vegetation/shrub.glb` 50 KB.
+
+Measured 2026-12-04 on ANGLE (1600x900, headless Chrome, frame cap off):
+
+| Scene | FPS (min) | Draw calls | Triangles drawn | Vegetation tris | Close/medium/far | Overdraw (layers per covered px, max) | GPU MB geo / atlas / billboards / bark |
+|---|---|---|---|---|---|---|---|
+| sarcococca lineup (all variants, dusk, snow) | 183 (70) | 20 | 3,750 | 1,266 | 3/0/0 | 3.29 (16) | 0.05 / 5.33 / 0 / 3.33 |
+| fern lineup (all variants, dusk, snow) | 131 (18) | 14 | 1,418 | 100 | 3/0/0 | 1.74 (10) | 0.01 / 5.33 / 0 / 3.33 |
+| grass lineup (all variants, dusk, snow) | 132 (18) | 14 | 1,378 | 80 | 3/0/0 | 2.5 (8) | 0 / 5.33 / 0 / 3.33 |
+| moss lineup (all variants, dusk, snow) | 48 (22) | 18 | 1,650 | 216 | 3/0/0 | 2.42 (7) | 0.01 / 5.33 / 0 / 6 |
+| litter lineup (all variants, dusk, snow) | 143 (51) | 14 | 1,618 | 200 | 3/0/0 | 1.31 (3) | 0.01 / 5.33 / 0 / 6 |
+| shrub lineup (all variants, dusk, snow) | 125 (10) | 20 | 4,146 | 1,464 | 3/0/0 | 2.52 (15) | 0.05 / 5.33 / 0 / 6 |
+| floor high profile (shadows, alpha test) | 112 (20) | 72 | 54,580 | 27,633 | 26/35/0 | 4.86 (23) | 2.64 / 5.33 / 9.07 / 8.67 |
+| floor high + wind | 69 (33) | 72 | 54,580 | 27,633 | 26/35/0 | 4.86 (23) | 2.64 / 5.33 / 9.07 / 8.67 |
+| floor high, shadows off | 83 (9) | 42 | 28,089 | 27,633 | 26/35/0 | 4.86 (23) | 2.64 / 5.33 / 9.07 / 8.67 |
+| floor high + alpha-to-coverage | 72 (27) | 72 | 54,580 | 27,633 | 26/35/0 | 4.86 (23) | 2.64 / 5.33 / 9.07 / 8.67 |
+| floor low profile (mobile stand-in) | 180 (64) | 38 | 16,839 | 16,383 | 9/29/0 | 4.07 (23) | 2.64 / 5.33 / 2.27 / 8.67 |
+| floor low profile + CPU 4x slower | 38 (14) | 38 | 16,839 | 16,383 | 9/29/0 | 4.07 (23) | 2.64 / 5.33 / 2.27 / 8.67 |
+
 <!-- END generated -->
 
 ## Creative proposals for integration (proposals, not decisions)

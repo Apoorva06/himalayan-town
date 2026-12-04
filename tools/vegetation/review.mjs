@@ -50,7 +50,7 @@ async function set(patch, ms = 400) {
 async function shot(name) {
   if (!shots) return
   for (let attempt = 0; attempt < 3; attempt++) {
-    try { await page.screenshot({ path: resolve(OUT, `${name}.png`), timeout: 90_000 }); return } catch (e) { await wait(3000) }
+    try { await page.screenshot({ path: resolve(OUT, `${name}.png`), timeout: 90_000 }); return } catch { await wait(3000) }
   }
   problems.push(`screenshot failed: ${name}`)
 }

@@ -1011,6 +1011,522 @@
      "cards": 0
     }
    ]
+  },
+  "sarcococca": {
+   "round": 3,
+   "label": "Sweet box",
+   "latin": "Sarcococca saligna",
+   "note": "Low evergreen shrub of the forest edge; small fragrant white flowers in winter.",
+   "archetype": "shrub",
+   "impostor": false,
+   "lod": [
+    18,
+    40
+   ],
+   "file": "models/vegetation/sarcococca.glb",
+   "rawBytes": 80104,
+   "bytes": 48196,
+   "materials": {
+    "bark-sarcococca": {
+     "set": "bark-cherry",
+     "tint": "#5a6a48"
+    }
+   },
+   "items": [
+    {
+     "id": "sarcococca_clump",
+     "variant": "clump",
+     "nodes": [
+      "sarcococca_clump_lod0",
+      "sarcococca_clump_lod1"
+     ],
+     "triangles": [
+      426,
+      94
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 1.09,
+     "radius": 0.65,
+     "age": "clump",
+     "archetype": "shrub",
+     "cards": 53
+    },
+    {
+     "id": "sarcococca_tall",
+     "variant": "tall",
+     "nodes": [
+      "sarcococca_tall_lod0",
+      "sarcococca_tall_lod1"
+     ],
+     "triangles": [
+      478,
+      96
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 1.73,
+     "radius": 0.96,
+     "age": "tall",
+     "archetype": "shrub",
+     "cards": 59
+    },
+    {
+     "id": "sarcococca_low",
+     "variant": "low",
+     "nodes": [
+      "sarcococca_low_lod0",
+      "sarcococca_low_lod1"
+     ],
+     "triangles": [
+      362,
+      70
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 0.95,
+     "radius": 0.56,
+     "age": "low",
+     "archetype": "shrub",
+     "cards": 41
+    }
+   ]
+  },
+  "fern": {
+   "round": 3,
+   "label": "Frosted fern",
+   "latin": "Dryopteris / Polystichum spp.",
+   "note": "Winter-worn fern crowns with frost on the fronds.",
+   "archetype": "ground",
+   "impostor": false,
+   "lod": [
+    15,
+    30
+   ],
+   "file": "models/vegetation/fern.glb",
+   "rawBytes": 15104,
+   "bytes": 15420,
+   "materials": {
+    "bark-fern": {
+     "set": null,
+     "tint": "#ffffff"
+    }
+   },
+   "items": [
+    {
+     "id": "fern_clump",
+     "variant": "clump",
+     "nodes": [
+      "fern_clump_lod0",
+      "fern_clump_lod1"
+     ],
+     "triangles": [
+      44,
+      20
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.46,
+     "radius": 0.7,
+     "age": "clump",
+     "archetype": "ground",
+     "cards": 11
+    },
+    {
+     "id": "fern_large",
+     "variant": "large",
+     "nodes": [
+      "fern_large_lod0",
+      "fern_large_lod1"
+     ],
+     "triangles": [
+      36,
+      16
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.65,
+     "radius": 0.88,
+     "age": "large",
+     "archetype": "ground",
+     "cards": 9
+    },
+    {
+     "id": "fern_small",
+     "variant": "small",
+     "nodes": [
+      "fern_small_lod0",
+      "fern_small_lod1"
+     ],
+     "triangles": [
+      20,
+      8
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.23,
+     "radius": 0.48,
+     "age": "small",
+     "archetype": "ground",
+     "cards": 5
+    }
+   ]
+  },
+  "grass": {
+   "round": 3,
+   "label": "Dry golden mountain grass",
+   "latin": "Themeda / Chrysopogon-type tussock grass",
+   "note": "Dry golden winter tussocks poking through snow.",
+   "archetype": "ground",
+   "impostor": false,
+   "lod": [
+    15,
+    30
+   ],
+   "file": "models/vegetation/grass.glb",
+   "rawBytes": 13440,
+   "bytes": 14900,
+   "materials": {
+    "bark-grass": {
+     "set": null,
+     "tint": "#ffffff"
+    }
+   },
+   "items": [
+    {
+     "id": "grass_tussock",
+     "variant": "tussock",
+     "nodes": [
+      "grass_tussock_lod0",
+      "grass_tussock_lod1"
+     ],
+     "triangles": [
+      32,
+      16
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.42,
+     "radius": 0.42,
+     "age": "tussock",
+     "archetype": "ground",
+     "cards": 8
+    },
+    {
+     "id": "grass_tall",
+     "variant": "tall",
+     "nodes": [
+      "grass_tall_lod0",
+      "grass_tall_lod1"
+     ],
+     "triangles": [
+      28,
+      12
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.65,
+     "radius": 0.59,
+     "age": "tall",
+     "archetype": "ground",
+     "cards": 7
+    },
+    {
+     "id": "grass_short",
+     "variant": "short",
+     "nodes": [
+      "grass_short_lod0",
+      "grass_short_lod1"
+     ],
+     "triangles": [
+      20,
+      8
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.2,
+     "radius": 0.4,
+     "age": "short",
+     "archetype": "ground",
+     "cards": 5
+    }
+   ]
+  },
+  "moss": {
+   "round": 3,
+   "label": "Moss on stone and ground",
+   "latin": "Bryophytes",
+   "note": "Moss cushions on stones (spring, bonfire clearing) and mats on shaded ground.",
+   "archetype": "ground",
+   "impostor": false,
+   "lod": [
+    15,
+    35
+   ],
+   "file": "models/vegetation/moss.glb",
+   "rawBytes": 21344,
+   "bytes": 19408,
+   "materials": {
+    "bark-moss": {
+     "set": "rock-surface",
+     "tint": "#9a9690"
+    }
+   },
+   "items": [
+    {
+     "id": "moss_stone",
+     "variant": "stone",
+     "nodes": [
+      "moss_stone_lod0",
+      "moss_stone_lod1"
+     ],
+     "triangles": [
+      102,
+      34
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 0.47,
+     "radius": 0.5,
+     "age": "stone",
+     "archetype": "ground",
+     "cards": 0
+    },
+    {
+     "id": "moss_boulder",
+     "variant": "boulder",
+     "nodes": [
+      "moss_boulder_lod0",
+      "moss_boulder_lod1"
+     ],
+     "triangles": [
+      106,
+      38
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 0.86,
+     "radius": 0.96,
+     "age": "boulder",
+     "archetype": "ground",
+     "cards": 0
+    },
+    {
+     "id": "moss_mat",
+     "variant": "mat",
+     "nodes": [
+      "moss_mat_lod0",
+      "moss_mat_lod1"
+     ],
+     "triangles": [
+      8,
+      8
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.02,
+     "radius": 0.67,
+     "age": "mat",
+     "archetype": "ground",
+     "cards": 0
+    }
+   ]
+  },
+  "litter": {
+   "round": 3,
+   "label": "Fallen cones, leaves and petals",
+   "latin": "-",
+   "note": "Ground details: blue-pine cones, dry leaves, cherry petals on snow.",
+   "archetype": "ground",
+   "impostor": false,
+   "lod": [
+    12,
+    25
+   ],
+   "file": "models/vegetation/litter.glb",
+   "rawBytes": 19912,
+   "bytes": 13256,
+   "materials": {
+    "bark-litter": {
+     "set": "bark-pine",
+     "tint": "#ffffff"
+    }
+   },
+   "items": [
+    {
+     "id": "litter_pinecones",
+     "variant": "pinecones",
+     "nodes": [
+      "litter_pinecones_lod0",
+      "litter_pinecones_lod1"
+     ],
+     "triangles": [
+      180,
+      120
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.08,
+     "radius": 0.95,
+     "age": "pinecones",
+     "archetype": "ground",
+     "cards": 0
+    },
+    {
+     "id": "litter_leaves",
+     "variant": "leaves",
+     "nodes": [
+      "litter_leaves_lod0",
+      "litter_leaves_lod1"
+     ],
+     "triangles": [
+      8,
+      8
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.02,
+     "radius": 1.14,
+     "age": "leaves",
+     "archetype": "ground",
+     "cards": 0
+    },
+    {
+     "id": "litter_petals",
+     "variant": "petals",
+     "nodes": [
+      "litter_petals_lod0",
+      "litter_petals_lod1"
+     ],
+     "triangles": [
+      12,
+      12
+     ],
+     "drawCalls": [
+      1,
+      1
+     ],
+     "height": 0.03,
+     "radius": 1.68,
+     "age": "petals",
+     "archetype": "ground",
+     "cards": 0
+    }
+   ]
+  },
+  "shrub": {
+   "round": 3,
+   "label": "Small mountain shrub (bare)",
+   "latin": "Berberis / Indigofera-type twiggy shrubs",
+   "note": "Low twiggy shrubs that break up path edges and stone walls in winter.",
+   "archetype": "shrub",
+   "impostor": false,
+   "lod": [
+    18,
+    40
+   ],
+   "file": "models/vegetation/shrub.glb",
+   "rawBytes": 85136,
+   "bytes": 50792,
+   "materials": {
+    "bark-shrub": {
+     "set": "bark-cherry",
+     "tint": "#7a6a60"
+    }
+   },
+   "items": [
+    {
+     "id": "shrub_round",
+     "variant": "round",
+     "nodes": [
+      "shrub_round_lod0",
+      "shrub_round_lod1"
+     ],
+     "triangles": [
+      428,
+      88
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 1.14,
+     "radius": 1.17,
+     "age": "round",
+     "archetype": "shrub",
+     "cards": 34
+    },
+    {
+     "id": "shrub_low",
+     "variant": "low",
+     "nodes": [
+      "shrub_low_lod0",
+      "shrub_low_lod1"
+     ],
+     "triangles": [
+      470,
+      110
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 0.94,
+     "radius": 0.84,
+     "age": "low",
+     "archetype": "shrub",
+     "cards": 35
+    },
+    {
+     "id": "shrub_wide",
+     "variant": "wide",
+     "nodes": [
+      "shrub_wide_lod0",
+      "shrub_wide_lod1"
+     ],
+     "triangles": [
+      566,
+      128
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 1.33,
+     "radius": 1.42,
+     "age": "wide",
+     "archetype": "shrub",
+     "cards": 43
+    }
+   ]
   }
  }
 }
