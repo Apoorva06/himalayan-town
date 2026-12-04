@@ -11,8 +11,12 @@ const Playground = import.meta.env.DEV && params.has('playground')
   ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
   : null
 
+// Developer-only sound library gallery (/?sound=1): listen, mix venues, walk the example zones, mark Approved/Replace/Reject.
+const SoundGallery = import.meta.env.DEV && params.has('sound') ? lazy(() => import('./playground/sound/SoundGallery.tsx')) : null
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
+    {SoundGallery ? <Suspense fallback={null}><SoundGallery /></Suspense>
+      : Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
   </StrictMode>,
 )
