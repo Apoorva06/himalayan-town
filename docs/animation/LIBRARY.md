@@ -65,6 +65,12 @@ them (once per pass, loop-safe), with ids `<character>:<clip>:<pass>:<t>`, origi
 engine plays them through the same bus. In the gallery the sound branch's files are not present: markers play a soft
 synthesised tick (`gallery/sound.ts`) and show in the event log.
 
+### Markers and networked names
+Some marker names are also networked event names (`cards.deal`, `fortune.shuffle`, `temple.bell`, `letter.seal`,
+...). Rule: when a person's action is a clip, the network sends only the **gesture start** (`{ state | gesture,
+startAt }`); the sound then comes from the clip's marker on each client. Do not also relay the marker name, or it
+would sound twice (the id rule would not catch it, because the marker ids are per client).
+
 ## 7. Multiplayer
 Never poses. Per avatar: transform at ~10 Hz (interpolated), and on change `{ state, startAt, seat?, prop? }`
 (`seat` = a venue anchor id, `prop` = a prop id). Gestures are bus events with an id and `startAt`. Each client walks
@@ -76,14 +82,32 @@ sent twice). Late joiners jump to the steady state (seated loop, not the sit-dow
 |---|---|---|
 | Clip file size | ≤ 60 KB per second of 41-joint clip (meshopt) | ~11 KB/s (cc0-base-a: 355 KB for 32 s) |
 | Hand-keyed clip | 0 bytes shipped; compile ≤ 20 ms per clip per body | all 25+ compile in well under a second per body, once (shared by every instance of that body) |
-| Mixer per avatar | ≤ 0.1 ms per update | 0.06–0.08 ms (base + gesture layer) |
-| 10 / 30 / 60 avatars, high | ≥ 60 fps; anim CPU ≤ 3 ms | 261 / 157 / 101 fps; 0.84 / 1.73 / 2.41 ms |
-| 10 / 30 / 60 avatars, low (phone tier) | anim CPU ≤ 1 ms | 301 / 221 / 126 fps; 0.07 / 0.14 / 0.45 ms |
+| Mixer per avatar | ≤ 0.1 ms per update | 0.05–0.08 ms (base + gesture layer) |
+| 10 / 30 / 60 avatars, high | ≥ 60 fps; anim CPU ≤ 3 ms | 356 / 196 / 126 fps; 0.77 / 1.28 / 2.0 ms (after P4; P1 run: 261 / 157 / 101) |
+| 10 / 30 / 60 avatars, low (phone tier) | anim CPU ≤ 1 ms | 395 / 236 / 168 fps; 0.04 / 0.12 / 0.28 ms |
 Animation LOD comes from the scheduler's distance tier (`QUALITY_ANIM`): close avatars every frame, then 30 / 10 /
 4 Hz, frozen beyond 120 m (low tier: 30 / 15 / 5 Hz, frozen beyond 40 m). Phones should also: cap visible animated
 avatars (about 20), drop gesture layers beyond 20 m, and skip finger tracks.
 
-## 9. The current town avatar
+## 9. What is in the library (5 Dec 2026)
+97 items (`PROGRESS.md` has the full table): **P1** human (25), **P2** environment (11, two owned by the stream
+branch), **P3** café and kitchen (12), **P4** venue sets (49). P5 (fairy, elderly-woman host) is deferred by the user.
+Hand-keyed clips: `clips/human.ts`, `clips/cafe.ts`, `clips/venues.ts`. Objects: `gallery/objects.tsx` (P2),
+`gallery/objectsVenue.tsx` (P3), `gallery/objectsP4.tsx` (P4), using the effect components in `src/anim/life/`
+(`Nature.tsx`: `Snowfall`, `patchSnowCover` + `useSnowAccumulation`, `SwayingDeodar`, `WindChimes`, `HarsingarFall`).
+Hand-keyed clips compile lazily on first play and are shared by every character of the same body.
+
+### Hooks for other branches
+- **Vegetation (trees branch):** `<AnimHub vegUniforms={vegUniforms} />` drives `uWind` / `uTime`;
+  `useSnowAccumulation(snowing, rate, start, vegUniforms)` drives `uSnow`.
+- **Stream (stream branch):** read `animUniforms.uTime`, `uWind`, `uWindDir` for ripples and
+  `snowUniforms.uSnowCover` for the banks. The hidden spring stays behind the café.
+- **Ritual (ritual branch):** `wish.to.light` and `wish.to.flower` are preview options to choose from; the
+  ritual branch owns the choreography and emits `wish.tie`, `wish.bloom`, `closing.glow` on `townBus`.
+- **Fortune branch:** split Mithu's tail, wings and body into groups for `standInAdapter`, or give the CC-BY model
+  the bone names in `mithu.json` (`bones`), including the new `flutter` action.
+
+## 10. The current town avatar
 `src/player/Avatar.tsx` is primitives (cylinders, a torus shawl, a cap) with two leg groups swung by code. It has no
 skeleton, so no library clip can play on it; the gallery shows it with that note. It must be replaced by a body
 rigged on the shared skeleton (spike AV-1: MPFB2 / MakeHuman body → Mixamo auto-rigger, or a CC0 body), keeping its
