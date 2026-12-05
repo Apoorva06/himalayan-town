@@ -112,3 +112,16 @@ Hand-keyed clips compile lazily on first play and are shared by every character 
 skeleton, so no library clip can play on it; the gallery shows it with that note. It must be replaced by a body
 rigged on the shared skeleton (spike AV-1: MPFB2 / MakeHuman body → Mixamo auto-rigger, or a CC0 body), keeping its
 look (woollen coat, shawl, Himachali cap) as clothing on that body.
+
+## 11. Phase 2 characters (6 Dec 2026)
+| What | Where | Licence |
+|---|---|---|
+| CC0 body (Quaternius "Animated Woman", Mixamo-named skeleton, 1,908 triangles) | `public/assets/characters/cc0-body-a.glb` | CC0-1.0 (poly.pizza/m/9kF7eTDbhO) |
+| Looks (13 dressed people), runtime dressing, cloth shader | `src/characters/looks.ts`, `body.ts`, `dress.ts` | own work |
+| Attachments: Kullu topi with woven band, dhatu knot, beanie, muffler, bun, fairy wings and glow | `src/characters/attachments.ts` | own work |
+| Character clips: crush.strike, crush.grind, ginger.add, letter.stamp, blessing.raise, welcome.open, fairy.hover / greet / guide, kahwa.offer | `src/characters/clips.ts` | own work |
+| NPC runner, routines, chai-cycle scheduler, anchors | `src/characters/npc/`, `src/world/config/npcs.json` | own work |
+Checked and rejected: other Quaternius characters on poly.pizza use their own rig (Abdomen / Torso / Foot.L bone names, not
+the shared skeleton), and the "Animated Base Character" and "Worker" pages state CC-BY 3.0 (not allowed). The "Animated
+Human" mannequin shares bone names but not the rest frame (its hips sit at the armature origin, scale 69): the cc0-a clips
+throw it off-screen, so it is not used for NPCs.

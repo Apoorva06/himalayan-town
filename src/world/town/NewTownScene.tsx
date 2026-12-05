@@ -19,6 +19,8 @@ import { PARAMS } from '../../app/testMode';
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
+// Phase 2 venue NPCs (?npcs=1): a lazy layer, off unless asked for (src/characters/npc/NpcLayer.tsx)
+const NpcLayer = PARAMS.get('npcs') === '1' ? lazy(() => import('../../characters/npc/NpcLayer')) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
 
 const start = PARAMS.get('light');
@@ -91,6 +93,7 @@ export function NewTownScene() {
       <Probe />
       {CAM && <FixedCamera />}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
+      {NpcLayer && <Suspense fallback={null}><NpcLayer /></Suspense>}
     </>
   );
 }

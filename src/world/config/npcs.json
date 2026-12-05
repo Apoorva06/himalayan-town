@@ -1,0 +1,88 @@
+{
+  "$comment": "Ambient venue NPCs (Phase 2, no networking). look = src/characters/looks.ts; anchor = a venue's exported data (src/characters/npc/anchors.ts); routine = a planner in 'routines' below (src/characters/npc/routines.ts). seed + startAt fully determine what an NPC does at any moment (multiplayer syncs those, never poses). scene = NPCs that share one programme (a hall performance). Positions are tuned in the town (?town=new&layout=suggested&npcs=1).",
+  "routines": {
+    "chai_cycle": { "kind": "chai", "idle": ["idle", "breath", "turn.look", "chai.stir", "idle.b"], "note": "TECHNICAL_SPEC §6.2: bout of 6-14 strikes, grind tail 50%, ginger into the pan, bubbling 10-30 s, pour, serve, wait 60-300 s" },
+    "chai_cycle_demo": { "kind": "chai", "idle": ["idle", "breath", "turn.look"], "waitScale": 0.08, "note": "gallery: the same cycle with short waits" },
+    "barista": { "kind": "steps", "steps": [
+      { "clip": "coffee.prepare", "dur": [8.8, 13.2], "label": "grind, tamp, brew" },
+      { "clip": "pour.kettle", "label": "pour the milk" },
+      { "clip": "serve.cups", "label": "serve" },
+      { "idle": ["idle", "breath", "turn.look", "listen.nod"], "dur": [18, 45] }
+    ] },
+    "postmaster": { "kind": "steps", "steps": [
+      { "clip": "write.pen", "dur": [12, 20], "label": "writing" },
+      { "clip": "page.turn", "chance": 0.5 },
+      { "clip": "letter.fold" },
+      { "clip": "letter.envelope" },
+      { "clip": "wax.seal" },
+      { "clip": "letter.stamp" },
+      { "clip": "sit.idle", "dur": [8, 16], "label": "rest" }
+    ] },
+    "tarot_reader": { "kind": "steps", "steps": [
+      { "clip": "tarot.shuffle", "dur": [6, 9], "label": "shuffle" },
+      { "clip": "tarot.spread" },
+      { "clip": "tarot.select", "chance": 0.7 },
+      { "clip": "tarot.flip", "repeat": [1, 3] },
+      { "clip": "reader.gesture", "dur": [8, 14], "label": "reading the cards" },
+      { "clip": "sit.idle", "dur": [6, 12], "label": "listening" }
+    ] },
+    "astrologer": { "kind": "steps", "steps": [
+      { "clip": "astro.chart", "dur": [10, 18], "label": "drawing the chart" },
+      { "clip": "reader.gesture", "dur": [7, 12], "label": "explaining" },
+      { "clip": "page.turn", "chance": 0.6 },
+      { "clip": "sit.idle", "dur": [6, 12], "label": "listening" }
+    ] },
+    "samovar": { "kind": "steps", "steps": [
+      { "clip": "pour.samovar", "label": "kahwa from the samovar" },
+      { "clip": "kahwa.offer", "label": "offer the cup" },
+      { "idle": ["idle", "breath", "turn.look", "listen.nod"], "dur": [14, 40] }
+    ] },
+    "elder_host": { "kind": "steps", "steps": [
+      { "clip": "namaste", "label": "namaste welcome" },
+      { "idle": ["idle", "breath"], "dur": [4, 8] },
+      { "clip": "welcome.open", "chance": 0.6 },
+      { "clip": "blessing.raise", "chance": 0.5, "label": "blessing" },
+      { "idle": ["idle", "breath", "turn.look"], "dur": [12, 30] },
+      { "clip": "sit.down", "dur": 4.4, "chance": 0.35, "with": 2, "label": "sit" },
+      { "clip": "sit.idle", "dur": [20, 40], "label": "resting" },
+      { "clip": "stand.up", "dur": 4.4, "label": "stand up" }
+    ] },
+    "fairy": { "kind": "steps", "steps": [
+      { "clip": "fairy.hover", "dur": 2.5, "label": "appear", "events": [{ "t": 0, "event": "fairy.appear" }] },
+      { "clip": "fairy.greet", "label": "greet" },
+      { "clip": "fairy.hover", "dur": [6, 12], "label": "hover" },
+      { "clip": "fairy.guide", "label": "guide: this way" },
+      { "clip": "fairy.hover", "dur": [8, 16], "label": "hover" },
+      { "clip": "fairy.hover", "dur": 2.0, "label": "vanish", "events": [{ "t": 0, "event": "fairy.vanish" }] },
+      { "clip": "fairy.hover", "dur": [10, 20], "label": "away" }
+    ] },
+    "kh_musician_santoor": { "kind": "performance", "role": "musician", "play": "santoor.play" },
+    "kh_musician_placeholder": { "kind": "performance", "role": "musician", "play": "flute.play", "note": "placeholder instrument (standing flute clip); a seated rabab / tumbaknari clip is backlog" },
+    "kh_audience": { "kind": "performance", "role": "audience" },
+    "kh_audience_lead": { "kind": "performance", "role": "lead", "note": "one listener per hall also fires performance.applause once per piece" },
+    "games_player": { "kind": "steps", "steps": [
+      { "clip": "cards.shuffle", "dur": [4, 6] },
+      { "clip": "cards.deal", "dur": [4.8, 7.2] },
+      { "clip": "sit.idle", "dur": [4, 8], "label": "thinking" },
+      { "clip": "card.place", "repeat": [1, 3] },
+      { "clip": "dice.roll", "chance": 0.5 },
+      { "clip": "piece.move", "chance": 0.5 },
+      { "clip": "game.celebrate", "chance": 0.3 }
+    ] }
+  },
+  "npcs": [
+    { "id": "mt_chai_maker", "look": "chai_maker", "routine": "chai_cycle", "seed": 1101, "anchor": { "venue": "mountain_table", "ref": "anchors.CHAI_MAKER", "faceDeg": 225, "pose": "stand" }, "station": "chai" },
+    { "id": "ic_barista", "look": "barista", "routine": "barista", "seed": 2202, "anchor": { "venue": "international_cafe", "ref": "anchors.1 coffee sound", "offset": [0, 0.7], "faceDeg": 180, "pose": "stand" } },
+    { "id": "cg_postmaster", "look": "postmaster", "routine": "postmaster", "seed": 3303, "anchor": { "venue": "chitthi_ghar", "ref": "writer", "faceDeg": -90, "pose": "chair", "y": 0.46 } },
+    { "id": "hof_tarot", "look": "tarot_reader", "routine": "tarot_reader", "seed": 4404, "anchor": { "venue": "fortune_cabin", "ref": "anchors.tarot_room.reader_seat", "pose": "chair" } },
+    { "id": "hof_astrologer", "look": "astrologer", "routine": "astrologer", "seed": 4505, "anchor": { "venue": "fortune_cabin", "ref": "anchors.astrology_room.astrologer_seat", "pose": "chair" } },
+    { "id": "kh_samovar", "look": "kashmiri_attendant", "routine": "samovar", "seed": 5606, "anchor": { "venue": "kashmiri_hall", "ref": "targets.samovar", "offset": [0.6, 0], "faceDeg": 90, "pose": "stand" } },
+    { "id": "kh_santoor", "look": "kashmiri_musician", "routine": "kh_musician_santoor", "seed": 5707, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.performer takht (via ramp)", "offset": [-0.5, 0], "faceDeg": 0, "pose": "chair", "y": 0.62, "floor": 0.2 }, "stool": true },
+    { "id": "kh_musician_2", "look": "himachali_man", "routine": "kh_musician_placeholder", "seed": 5808, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.performer takht (via ramp)", "offset": [0.7, 0], "faceDeg": 0, "pose": "stand", "floor": 0.2 } },
+    { "id": "kh_audience_1", "look": "visitor_woman", "routine": "kh_audience_lead", "seed": 5909, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.back chairs", "offset": [-0.6, 0], "faceDeg": 180, "pose": "chair", "y": 0.45 } },
+    { "id": "kh_audience_2", "look": "himachali_woman", "routine": "kh_audience", "seed": 6010, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.back chairs", "offset": [0.1, 0], "faceDeg": 180, "pose": "chair", "y": 0.45 } },
+    { "id": "kh_audience_3", "look": "visitor_man", "routine": "kh_audience", "seed": 6111, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.back chairs", "offset": [0.8, 0], "faceDeg": 180, "pose": "chair", "y": 0.45 } },
+    { "id": "host_elder", "look": "elder_host", "routine": "elder_host", "seed": 7212, "anchor": { "venue": "building", "building": "welcome_host_cottage", "offset": [0, 3.4], "faceDeg": 0, "pose": "stand" }, "bench": true },
+    { "id": "fairy", "look": "fairy", "routine": "fairy", "seed": 8313, "anchor": { "venue": "square", "ref": "tree", "offset": [3.2, 4.5], "faceDeg": 200, "pose": "hover", "y": 0.35 } }
+  ]
+}

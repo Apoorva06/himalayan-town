@@ -61,3 +61,23 @@ Names are Mixamo's search names; pick the closest-looking result when several ex
 namaste, holding / drinking from a kulhad, crushing ginger, pouring from a kettle or samovar, santoor, bansuri,
 dhol (Himachali style), wax sealing, folding a letter, tarot spread and flip, drawing a token, tying a ribbon,
 offering flowers, garland, **Himachali Nati** (needs mocap or careful hand animation: E06.1).
+
+## Phase 2 characters: the downloads that would most improve the people (6 Dec 2026)
+Same folder and settings. In priority order; each replaces a hand-keyed or CC0 stand-in used by the venue NPCs
+(`src/world/config/npcs.json`). Also useful: one Mixamo **character** (with skin, T-pose, FBX) such as "Remy" or
+"Kate" as a second, more realistic body: the runtime dressing in `src/characters/` works on any body on the shared
+skeleton.
+| ☐ | File name | Search on Mixamo | Replaces / used by |
+|---|---|---|---|
+| ☐ | `sitting_talking.fbx` | Sitting Talking | reader.gesture (tarot reader, astrologer) |
+| ☐ | `sitting_clap.fbx` | Sitting Clap | audience.clap (Kashmiri hall) |
+| ☐ | `cross_legged_idle.fbx` | Sitting Idle (cross-legged / "Sitting Meditation") | sit.cross; musicians on the takht |
+| ☐ | `standing_greeting.fbx` | Standing Greeting | namaste base (elderly host) |
+| ☐ | `old_man_idle.fbx` | Old Man Idle | elderly host idle (replaces the runtime stoop) |
+| ☐ | `talking.fbx` | Talking | talk.gesture (standing NPCs) |
+| ☐ | `typing.fbx` / `writing.fbx` | Typing / Writing | write.pen (postmaster) |
+| ☐ | `floating.fbx` | Floating / Treading Water (upper body) | fairy.hover |
+| ☐ | `pointing.fbx` | Pointing | fairy.guide, point |
+| ☐ | `pouring.fbx` | Pouring (or "Bartending") | pour.kettle, pour.samovar, barista |
+| ☐ | `hammering.fbx` | Hammering (slow, small) | crush.strike pestle stroke (keeps the scheduler timing) |
+| ☐ | `sit_to_stand_bench.fbx` | Sit To Stand (lower seat) | elderly host standing from the bench |

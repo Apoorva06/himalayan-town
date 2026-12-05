@@ -535,3 +535,9 @@ Keep this list current; each item names how it will be resolved.
 - **Missing features:** shadows, bloom, the V03 textures, terrain, more vegetation, avatars, sound and multiplayer will all add cost.
 - **Compression and adaptive resolution:** only file sizes were measured; their visual impact is unverified (VIS-08 before adoption).
 - **Remaining draw calls:** the tour view still makes 529 calls (budget 300), mostly from the placeholder houses and shops (one call per part), ornaments, string-light bulbs, labels and mountains.
+
+### Phase 2 characters (6 Dec 2026, branch worktree-characters)
+- Unit: `tests/unit/characters-npc.test.ts` 14/14 pass (runner determinism, every event once under random frame steps, chai scheduler ranges and pestle phase-lock, shared performance programme, anchor resolution incl. Kashmiri nav, npcs.json valid, no lights in src/characters).
+- Build pass; lint: 0 errors (warnings of the same R3F-mutation kind as the rest of the code).
+- Asset audit: new `characters/cc0-body-a.glb` has a manifest entry; the two remaining failures (total size, kerosene lantern transmission) predate this branch.
+- Town, high tier, suggested layout: lights 24 with NPCs off and on (constant); 13 NPCs; +27k triangles; scheduler CPU ≈ 0.7 ms average.
