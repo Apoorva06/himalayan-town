@@ -1,7 +1,8 @@
 # Venue life map: animation and sound for the finished venues (AUDIT, step 1)
 
-Status: **audit for the user's review, 5 Dec 2026. Nothing is implemented yet.** After confirmation, step 2 binds the
-"animate" items to each venue's anchors behind `?anim=town` in the new town.
+Status: audit **approved with corrections (6 Dec 2026)**; **step 2 implemented, READY_FOR_REVIEW**, behind `?anim=town` in the new
+town. Preview: http://localhost:5202/?town=new&layout=suggested&anim=town (dev server: `npx vite --port 5202` in the
+worktree). Step 2 results are at the end of this document.
 
 Covered: the finished, approved venues: the Mountain Table and the International café (`cafes-camera-integration`), the
 Kashmiri hall, the temple (main), Chitthi Ghar (`chitthi-ghar`) and the House of Fortune (`worktree-fortune`, latest).
@@ -210,3 +211,80 @@ the rooms as you walk.
 
 Every animation in step 2 uses the shared town clock, wind and bus, changes intensity or emissive only (the light count
 never changes), runs on distance tiers with a low phone tier, pauses with the tab, and sits behind `?anim=town`.
+
+
+---
+
+## Step 2: implemented (6 Dec 2026)
+
+**How it works.** `?town=new&anim=town` loads `src/anim/town/` on demand (nothing of it loads without the flag). It finds
+each venue's group (`venue-<id>`, which carries the venue's own frame to its town spot) and binds the items of
+`src/world/config/anim/venues.json`:
+- *Patches* on what the venue already draws (lantern sway, flame flicker, electric twinkle): the material is **cloned per
+  mesh** and patched; toggling off restores the original. Venue files are not changed.
+- *Overlays* (steam, smoke, embers, incense, the diya flame) as children of the venue group, at anchors measured in the
+  running town.
+- *Objects*: the temple bell (pendulum on `temple.bell`), Mithu (idle scheduler + full fortune sequence), the cat.
+Lights: **none added, none changed**: flicker and twinkle multiply emissive only. All motion uses the shared clock, wind
+and bus, distance tiers (frozen far away), the low phone tier and the tab-hidden pause.
+
+**Debug list:** a "Venue life" panel in the town lists every item per venue with a toggle and a status (bound / waiting /
+missing), test buttons (ring the temple bell, ask Mithu for a card), the live light count and animation CPU, and
+**Approve / Replace / Reject per venue** (saved with the gallery's marks, keys `venue.<id>`).
+
+### What is animated per venue
+| Venue | Animated | Not possible without the owner (blocked) |
+|---|---|---|
+| Mountain Table | the two **hanging** porch lanterns sway (the two standing on the boards stay still) + flame flicker, each on its own; fairy lights: steady glow with a rare, slow, uneven dip (electric); oil lamp and indoor brass lanterns: flicker only; a few hearth embers; chai steam from the communal and fireside tea sets and a wisp from the counter kettle | porch bells and indoor prayer flags are merged into the building mesh: no individual motion |
+| International café | bukhari flame flicker (emissive) + embers; flue smoke (roof found by a ray); door-garland lights twinkle (electric) | door: see "Doors" below; the potted firs are merged into the decor mesh |
+| Kashmiri hall | 53 lanterns and the floor lantern: **extremely subtle** flicker (depth 3 %, each on its own); 109 bulbs: steady with a very rare slow dip; samovar steam; kahwa steam on three trays | (no sway: "extremely subtle" was the brief, and the lanterns' hooks are not in the export) |
+| Temple | bell swing starting on the same `temple.bell` event as the strike sound (bell and rope swing together, decaying over about 6 s); corner-post lanterns sway + flicker; the diya flame on its stand; incense by the stand | — |
+| Chitthi Ghar | the lantern over the door sways + flickers; the desk lantern flickers (indoors: no sway); the writer's chai steams; **the cat breathes**, twitches an ear now and then, moves its tail tip, and rarely does a sleepy stretch | the hanging board and the bracket / board-arm lanterns are merged into the building: no swing; mantel candle flames are merged and unnamed |
+| House of Fortune | **Mithu**: the shared idle scheduler (blink, look, tilt, preen, hop, tail flick, ruffle, wing flutter, balancing) replaces his own 6.5 s loop; on `mithu.pick.start` the **complete sequence**: notices the visitor and calls, flies from the perch to the chest, picks a slip with his beak (`fortune.pick` with the card id), hops along the table, lays the slip in front of the visitor (`card.place`), looks up, flies back to the perch (`mithu.pick.end`), 9.6 s; the slip stays on the table for the visitor. Veranda and interior candles and lanterns flicker (per flame, never in step); incense curl; tea steam | pillar lanterns and the "Mithu" board are merged into the veranda mesh: no sway |
+
+### The cat split (Chitthi Ghar), for the owner to adopt
+A minimal change on this branch, touching only the cat. Geometry, colours and placement are identical; its parts are
+now separate kit groups (six small meshes instead of being inside the room's merged mesh).
+```diff
+--- src/world/buildings/chitthiGhar/build.ts
+   { const p = place(CG.cat.x, CG.cat.z);
++    k.group = 'cat-cushion';
+     k.geometry('fabric', soft(...), ...);
+     k.at(p.x, FLOOR + 0.12, p.z, 0.6, () => {
++      k.group = 'cat-body';      // body sphere + the two patches
+       ...
++      k.group = 'cat-head';      // head + head patch
+       ...
++      for each ear: k.group = e < 0 ? 'cat-ear-l' : 'cat-ear-r';
++      k.group = 'cat-tail';      // the curled tail
+       ...
+     });
++    k.group = 'static';
+--- src/world/buildings/chitthiGhar/ChitthiGhar.tsx
+-const INTERIOR = new Set(['static', 'writer', 'ceil', 'fire']);
++const INTERIOR = new Set([..., 'cat-cushion', 'cat-body', 'cat-head', 'cat-ear-l', 'cat-ear-r', 'cat-tail']);
+--- tests/unit/chitthiGhar.test.ts: the expected group list gains the six cat groups
+```
+The animation (`src/anim/town/cat.ts`) measures its pivots from the parts' bounds, so the venue exports nothing else.
+Cost: +6 small draw calls while the interior is visible.
+
+### Doors (feasibility; the International café first)
+- **International café:** the main door's two leaves are **not closed**: the generator (`tools/blender/kathkuni/cafe.py`,
+  `door_leaves`) builds them swung **inwards to 170°, folded flat against the inside wall** (the access audit of 2 Dec
+  2026), merged into the south wall's carved mesh. `DOOR_MAIN` is only an anchor point. **Feasible without changing
+  the look:** the owner's generator exports each leaf as its own object (`DOOR_MAIN_L`, `DOOR_MAIN_R`) with its origin
+  on the hinge and today's open pose as rest. The town then swings them on `door.open` / `door.close` (shared bus; the
+  sound `cafe.door.wood` on the same events), and the venue's door collision (`DOOR_LEAF_OPEN_DEG` in
+  `src/world/config/internationalCafe.ts`) follows the state. Multiplayer: a door state id plus start time. Closing it
+  would change the approved open look, so a closed door would be used only when the host closes the café.
+- **Mountain Table:** same situation (carved leaves folded back against the porch, merged): the same export change.
+- The other venues have open doorways or doors that stay open (temple, Kashmiri hall, Chitthi Ghar).
+
+### Sound (prepared; nothing plays on this branch)
+One config file, **every value provisional** (distances, volumes, isolation) and every sound a **candidate**:
+`src/world/config/audio/venueSounds.json`. Natural ambience only: wind, water, fire, a very quiet clock, occasional
+parrot calls, and café chatter that follows the **occupancy hook** (`src/anim/town/occupancy.ts`: empty / light / busy,
+default light; empty = silent). Cards, dice, writing, pouring and ginger crushing are **event-only** (future NPC or
+player clip markers). Quiet zones are protected from café and stage bleed and keep their own local sounds. The temple
+bell's swing and sound start on the same `temple.bell` event. At integration the sound engine subscribes to `townBus`
+and reads this file.

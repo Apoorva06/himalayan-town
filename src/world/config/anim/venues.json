@@ -1,0 +1,82 @@
+{
+  "$comment": "Venue animations for ?anim=town (approved audit: docs/animation/VENUE_LIFE_MAP.md). Coordinates are each venue's own frame (the frame its group venue-<id> carries to the town spot), measured in the running town on 6 Dec 2026. select: mesh = mesh-name regex, material = material-name regex, where = limits on the mesh's centre in the venue frame. Lights never change: flicker and twinkle touch emissive only. Every value is provisional, to tune in the town.",
+  "venues": {
+    "mountain_table": {
+      "title": "The Mountain Table",
+      "items": [
+        { "id": "porch-lanterns", "label": "Porch lanterns: sway (hanging ones only) + flame flicker", "kind": "sway",
+          "select": { "mesh": "^lantern-kerosene:", "where": { "x": [8, 9.5] } }, "pivot": "top", "minY": 1.5, "groupBy": "instance",
+          "sway": { "amplitudeDeg": 1.6, "period": 3.6, "windResponse": 1.0 }, "flicker": { "depth": 0.08, "speed": 2.6, "base": 1.0 }, "flickerMaterial": "glass" },
+        { "id": "fairy-lights", "label": "Fairy lights in the pine swags: steady, rare slow twinkle", "kind": "twinkle",
+          "select": { "material": "^fairy_lights$" }, "twinkle": { "depth": 0.35, "rate": 0.05 } },
+        { "id": "indoor-flames", "label": "Oil lamp and brass lanterns indoors: flame flicker only", "kind": "flicker",
+          "select": { "material": "^(vintage_oil_lamp_flame|brass_diya_lantern_flame)$" }, "flicker": { "depth": 0.1, "speed": 2.2, "base": 1.0 }, "phase": "vertex" },
+        { "id": "hearth-embers", "label": "Hearth: a few embers rising into the flue", "kind": "drift", "preset": "angithi.embers", "at": [17.85, 0.55, 9.98] },
+        { "id": "chai-steam-communal", "label": "Chai steam: communal table tea set", "kind": "drift", "preset": "steam.chai", "at": [13.15, 0.92, 8.45] },
+        { "id": "chai-steam-fireside", "label": "Chai steam: fireside tea set", "kind": "drift", "preset": "steam.chai", "at": [16.77, 0.58, 10.0] },
+        { "id": "kettle-wisp", "label": "A wisp from the copper kettle on the counter", "kind": "drift", "preset": "steam.chai", "at": [17.1, 1.2, 7.83] }
+      ]
+    },
+    "international_cafe": {
+      "title": "The International café",
+      "items": [
+        { "id": "garland-lights", "label": "Door garland's tiny lights: steady, rare slow twinkle", "kind": "twinkle",
+          "select": { "material": "^lamp$", "where": { "y": [2.3, 2.8], "z": [-17.6, -16.8] } }, "twinkle": { "depth": 0.3, "rate": 0.05 } },
+        { "id": "bukhari-flame", "label": "Bukhari: flame flicker (emissive) + embers", "kind": "flicker",
+          "select": { "material": "^fire$" }, "flicker": { "depth": 0.12, "speed": 2.4, "base": 1.0 }, "phase": "vertex" },
+        { "id": "bukhari-embers", "label": "Bukhari embers", "kind": "drift", "preset": "angithi.embers", "at": [25.5, 0.6, -24.02] },
+        { "id": "flue-smoke", "label": "Smoke from the bukhari flue (roof found by ray)", "kind": "roofSmoke", "preset": "chimney.smoke", "atXZ": [25.5, -24.02] }
+      ]
+    },
+    "kashmiri_hall": {
+      "title": "The Kashmiri hall",
+      "items": [
+        { "id": "lanterns", "label": "53 lanterns: extremely subtle flame flicker, each on its own", "kind": "flicker",
+          "select": { "mesh": "^inst__lantern$" }, "flicker": { "depth": 0.03, "speed": 1.6, "base": 1.0 } },
+        { "id": "floor-lantern", "label": "Floor lantern: extremely subtle flicker", "kind": "flicker",
+          "select": { "mesh": "^main__lamp_glow$" }, "flicker": { "depth": 0.03, "speed": 1.6, "base": 1.0 }, "phase": "vertex" },
+        { "id": "bulbs", "label": "109 string bulbs: steady glow, very rare slow dip", "kind": "twinkle",
+          "select": { "mesh": "^inst__bulb$" }, "twinkle": { "depth": 0.15, "rate": 0.03 } },
+        { "id": "samovar-steam", "label": "Samovar steam from the lid", "kind": "drift", "preset": "steam.samovar", "at": [-5.2, 1.12, 3.15] },
+        { "id": "kahwa-steam-1", "label": "Kahwa steam: tray by the samovar", "kind": "drift", "preset": "steam.chai", "at": [-5.36, 0.5, -0.1] },
+        { "id": "kahwa-steam-2", "label": "Kahwa steam: tray by the takht", "kind": "drift", "preset": "steam.chai", "at": [-4.3, 0.5, 1.12] },
+        { "id": "kahwa-steam-3", "label": "Kahwa steam: middle tray", "kind": "drift", "preset": "steam.chai", "at": [-1.95, 0.5, -1.3] }
+      ]
+    },
+    "temple": {
+      "title": "The temple",
+      "items": [
+        { "id": "bell", "label": "Bell swing, struck on temple.bell (sound on the same event)", "kind": "bell", "object": "temple-bell", "event": "temple.bell" },
+        { "id": "corner-lanterns", "label": "Corner-post lanterns: sway + flame flicker", "kind": "sway",
+          "select": { "material": "^brass_diya_lantern" }, "pivot": "top", "groupBy": "parent", "minY": 1.5,
+          "sway": { "amplitudeDeg": 1.4, "period": 3.8, "windResponse": 1.0 }, "flicker": { "depth": 0.08, "speed": 2.6, "base": 1.0 }, "flickerMaterial": "flame" },
+        { "id": "diya", "label": "Diya flame on the stand", "kind": "flame", "anchor": "anchor-temple-diya", "offset": [0, 0.035, 0], "size": [0.035, 0.07] },
+        { "id": "incense", "label": "Incense by the diya stand", "kind": "drift", "preset": "smoke.incense", "anchor": "anchor-temple-diya", "offset": [0.28, 0.12, 0] }
+      ]
+    },
+    "chitthi_ghar": {
+      "title": "Chitthi Ghar",
+      "items": [
+        { "id": "door-lantern", "label": "Lantern over the door: sway + flame flicker", "kind": "sway",
+          "select": { "mesh": "^lantern-brass:", "where": { "y": [1.9, 2.4] } }, "pivot": "top", "groupBy": "parent", "minY": 1.5,
+          "sway": { "amplitudeDeg": 1.5, "period": 3.5, "windResponse": 1.0 }, "flicker": { "depth": 0.08, "speed": 2.6, "base": 1.0 }, "flickerMaterial": "flame" },
+        { "id": "desk-lantern", "label": "Lantern over the desk (indoors): flicker only", "kind": "flicker",
+          "select": { "mesh": "^lantern-brass:brass_diya_lantern_flame$", "where": { "y": [1.4, 1.9] } }, "flicker": { "depth": 0.08, "speed": 2.2, "base": 1.0 } },
+        { "id": "chai-steam", "label": "Steam from the writer's chai", "kind": "drift", "preset": "steam.chai", "at": [10.92, 0.9, 36.85] },
+        { "id": "cat", "label": "The sleeping cat: breathing, ear twitch, tail, a rare stretch", "kind": "cat" }
+      ]
+    },
+    "fortune_cabin": {
+      "title": "The House of Fortune",
+      "items": [
+        { "id": "mithu", "label": "Mithu: idle scheduler + the full pick-a-card sequence (mithu.pick.start)", "kind": "mithu" },
+        { "id": "veranda-flames", "label": "Veranda lanterns and candles: flame flicker, each on its own", "kind": "flicker",
+          "select": { "mesh": "^veranda:(flame|glass)$" }, "flicker": { "depth": 0.09, "speed": 2.4, "base": 1.0 }, "phase": "vertex" },
+        { "id": "interior-flames", "label": "Candles and lanterns inside: flame flicker", "kind": "flicker",
+          "select": { "mesh": "^interior:(flame|glass)$" }, "flicker": { "depth": 0.09, "speed": 2.0, "base": 1.0 }, "phase": "vertex" },
+        { "id": "incense", "label": "Incense curl from the holder on the cabinet", "kind": "drift", "preset": "smoke.incense", "at": [-12.51, 1.34, 25.37] },
+        { "id": "tea-steam", "label": "Steam from the visitor's tea", "kind": "drift", "preset": "steam.chai", "at": [-13.12, 0.9, 26.36] }
+      ]
+    }
+  }
+}

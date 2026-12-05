@@ -84,6 +84,15 @@ export function idlePose(s: IdleState, blink: number, t: number, out: MithuChann
       out.fluff = 1 + 0.05 * e
       break
     }
+    case 'balance': {
+      // shifting his grip on the bar: a slow body roll one way, the tail and a half-opened wing correcting it
+      const e = envelope(u, 0.2, 0.8), w = Math.sin(u * Math.PI * 2) * e
+      out.bodyRoll = side * 0.09 * w
+      out.tailYaw = -side * 0.14 * w
+      if (side < 0) out.wingR = 0.12 * Math.abs(w); else out.wingL = 0.12 * Math.abs(w)
+      out.headRoll = -side * 0.08 * w
+      break
+    }
     case 'ruffle': {
       const e = envelope(u, 0.2, 0.7)
       out.fluff = 1 + 0.14 * e

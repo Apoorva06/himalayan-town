@@ -45,7 +45,8 @@ export const TOWN_EVENTS: Record<string, TownEventDef> = {
   'fortune.bell': net('s', 'brass bell at the House of Fortune'),
   'fortune.parakeet': net('s a', "Mithu's call (also fired by the pick-card sequence)"),
   'fortune.shuffle': net('s a', 'tarot reader shuffles'),
-  'fortune.pick': net('s a', 'Mithu pulls a card (pick-card sequence)'),
+  'fortune.pick': net('s a', 'Mithu pulls a card (pick-card sequence); data.cardId'),
+  'fortune.wings': local('s a', 'Mithu takes off or lands (wing flutter), inside his fortune sequence'),
   'performance.applause': net('s a', 'audience applause'),
   'temple.bell': net('s a', 'temple bell rung (bell swing animation)'),
   // ---- interface (never networked) ----

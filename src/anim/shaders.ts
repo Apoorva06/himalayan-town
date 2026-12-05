@@ -21,11 +21,22 @@ const ORIGIN = /* glsl */ `
     mat4 aModel = modelMatrix;
   #endif
   vec3 aOrig = (aModel * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-  float aPh = aHash(aOrig.xz + aOrig.y) * 6.2831;
+  float aPh = aHash(aOrig.xz + aOrig.y) * 6.2831; // reassigned below for pivot / vertex phase
   float aFade = uAnimOn * (1.0 - smoothstep(uAnimFar * 0.6, uAnimFar, distance(aOrig, cameraPosition)));
 `
 
-export interface AmbientPatch { sway?: SwayDef; flicker?: FlickerDef; cloth?: FlutterDef }
+export interface AmbientPatch {
+  sway?: SwayDef; flicker?: FlickerDef; cloth?: FlutterDef
+  /** electric light: a steady glow with a rare, slow, uneven dip (fairy lights, bulbs); never a flame flicker */
+  twinkle?: { depth: number; rate: number }
+  /** sway pivot in the mesh's local (instance) space, e.g. the hook at the top of a lantern (default: the origin) */
+  pivot?: [number, number, number]
+  /** sway only where the pivot is at least this high (world y): hanging lanterns sway, ones standing on the boards don't */
+  minY?: number
+  /** what desynchronises neighbours: the instance/model origin (default), the pivot (all parts of one lantern move and
+   *  flicker together), or each vertex's position (several flames merged into one mesh) */
+  phase?: 'origin' | 'pivot' | 'vertex'
+}
 
 /** Adds the chosen ambient motions to a material (in place) and returns it. Safe to call once per material. */
 export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: AmbientPatch): M {
@@ -40,17 +51,28 @@ export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: Am
     uClothFreq: { value: p.cloth?.frequency ?? 1 },
     uClothRipple: { value: p.cloth?.ripple ?? 1 },
     uClothResp: { value: p.cloth?.windResponse ?? 0 },
+    uPivot: { value: new THREE.Vector3(...(p.pivot ?? [0, 0, 0])) },
+    uMinY: { value: p.minY ?? -1e6 },
+    uTwDepth: { value: p.twinkle?.depth ?? 0 },
+    uTwRate: { value: p.twinkle?.rate ?? 0.05 },
   }
-  const key = `anim:${p.sway ? 's' : ''}${p.flicker ? 'f' : ''}${p.cloth ? 'c' + p.cloth.pin : ''}`
+  const phase = p.phase ?? 'origin'
+  const key = `anim:${p.sway ? 's' : ''}${p.flicker ? 'f' : ''}${p.twinkle ? 't' : ''}${p.cloth ? 'c' + p.cloth.pin : ''}:${phase}`
   const prev = mat.onBeforeCompile
   mat.onBeforeCompile = (shader, r) => {
     prev?.call(mat, shader, r)
     Object.assign(shader.uniforms, animUniforms, own)
     let vs = shader.vertexShader.replace('#include <common>', `#include <common>
 ${COMMON}
-uniform float uSwayAmp, uSwayW, uSwayResp, uFlkDepth, uFlkSpeed, uFlkBase, uClothAmp, uClothFreq, uClothRipple, uClothResp;
+uniform float uSwayAmp, uSwayW, uSwayResp, uFlkDepth, uFlkSpeed, uFlkBase, uClothAmp, uClothFreq, uClothRipple, uClothResp, uMinY, uTwDepth, uTwRate;
+uniform vec3 uPivot;
 varying float vFlick;`)
-    let normalChunk = ORIGIN
+    let normalChunk = ORIGIN + /* glsl */ `
+  vec3 aPiv = (aModel * vec4(uPivot, 1.0)).xyz;
+  ${phase === 'pivot' ? 'aPh = aHash(aPiv.xz + aPiv.y) * 6.2831;' : ''}
+  ${phase === 'vertex' ? 'vec3 aW = (aModel * vec4(position, 1.0)).xyz; aPh = aHash(floor(aW.xz * 3.0) + floor(aW.y * 3.0)) * 6.2831;' : ''}
+  float aMask = step(uMinY, aPiv.y);
+`
     let vertexChunk = ''
     if (p.cloth) {
       const along = p.cloth.pin === 'top' ? '(1.0 - uv.y)' : 'uv.x'
@@ -78,23 +100,32 @@ varying float vFlick;`)
   float push = uWind * uSwayResp;
   float ax = uSwayAmp * (0.5 * s2 + push * 0.6 * uWindDir.y * (0.6 + 0.4 * s1)) * aFade;
   float az = -uSwayAmp * (s1 * (0.6 + push) + push * 0.8 * uWindDir.x) * aFade;
+  ax *= aMask; az *= aMask;
+  transformed -= uPivot;
   float cz = cos(az), sz = sin(az);
   transformed.xy = mat2(cz, sz, -sz, cz) * transformed.xy;
   float cx = cos(ax), sx = sin(ax);
   transformed.yz = mat2(cx, sx, -sx, cx) * transformed.yz;
+  transformed += uPivot;
 `
     }
     vertexChunk += p.flicker
       ? /* glsl */ `
   float fn = 0.6 * aNoise(uTime * uFlkSpeed + aPh * 10.0) + 0.3 * aNoise(uTime * uFlkSpeed * 2.9 + aPh * 20.0) + 0.1 * aNoise(uTime * uFlkSpeed * 7.1 + aPh * 30.0);
-  float dip = aNoise(uTime * 0.31 + aPh) > 0.86 ? 0.5 : 1.0;
+  float dip = 1.0 - 0.5 * smoothstep(0.82, 0.92, aNoise(uTime * 0.31 + aPh));
   vFlick = mix(1.0, max(0.5, uFlkBase + uFlkDepth * (fn - 0.5) * 2.0 * dip), uAnimOn);
 `
-      : '  vFlick = 1.0;\n'
+      : p.twinkle
+        ? /* glsl */ `
+  // electric: steady, then now and then a slow, shallow, uneven dip (never a flicker)
+  float tw = smoothstep(0.8, 0.97, aNoise(uTime * uTwRate + aPh * 13.0)) * (0.6 + 0.4 * aNoise(uTime * 0.7 + aPh * 5.0));
+  vFlick = mix(1.0, 1.0 - uTwDepth * tw, uAnimOn);
+`
+        : '  vFlick = 1.0;\n'
     vs = vs.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${normalChunk}`)
     vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexChunk}`)
     shader.vertexShader = vs
-    if (p.flicker) {
+    if (p.flicker || p.twinkle) {
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying float vFlick;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vFlick;')

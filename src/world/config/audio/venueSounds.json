@@ -1,0 +1,70 @@
+{
+  "$comment": "Venue sounds for the six finished venues (approved venue life audit, docs/animation/VENUE_LIFE_MAP.md). EVERY value here is PROVISIONAL (distances in metres, gains in dB relative to each bus, isolation 0..1): tune them by walking the integrated town. Sound ids are from the shared library (worktree-sound, src/audio/catalogue.json) and are ALL CANDIDATES until approved in the Sound Preview Gallery. Positions are each venue's own frame (as src/world/config/anim/venues.json). Nothing plays yet on this branch: the sound engine adopts this file at integration (see VENUE_LIFE_MAP.md, step 2 notes).",
+  "defaults": {
+    "murmur": { "refDistance": 4, "maxDistance": 45, "rolloff": 0.8 },
+    "loop": { "refDistance": 1.5, "maxDistance": 8, "rolloff": 1.2 },
+    "oneShot": { "refDistance": 1.5, "maxDistance": 12, "rolloff": 1.2 },
+    "doorLeakDb": -12, "doorLowpassHz": 1500, "isolationIndoors": 0.22,
+    "squareEdgeTargetDb": -30
+  },
+  "occupancy": {
+    "$comment": "Café chatter follows how busy a venue is (src/anim/town/occupancy.ts). Default: lightly occupied.",
+    "levels": { "empty": -60, "light": -6, "busy": 0 },
+    "default": "light"
+  },
+  "quietZones": {
+    "$comment": "Protected from café and stage bleed (musicAllowance 0, isolation 0, highest priority); their own local sounds stay.",
+    "zones": ["whispering_garden", "spring", "stargazing"],
+    "keepLocal": { "whispering_garden": ["amb.leaves.rustle", "amb.wind.deodar_soft", "nature.owl"], "spring": ["water.spring.trickle", "water.drops"], "stargazing": ["amb.night.snow_air"] }
+  },
+  "eventOnly": {
+    "$comment": "Never random: these play only when a visible character (future NPC or player) does the action, through the clip's event marker.",
+    "events": { "cards.shuffle": "games.cards.shuffle", "cards.deal": "games.cards.deal", "dice.roll": "games.dice.wood", "piece.place": "games.pieces", "carrom.strike": "games.carrom",
+      "letter.stamp": "letters.stamp", "letter.seal": "letters.wax.seal", "letter.open": "letters.envelope", "page.turn": "fortune.page",
+      "chai.strike": "cafe.adrak.steel", "chai.scrape": "cafe.adrak.scrape", "pour.start": "cafe.pour.chai", "chai.cup": "cafe.cup.setdown", "cup.sip": null }
+  },
+  "venues": {
+    "mountain_table": {
+      "zone": "mountain_table", "musicAllowance": 0.2,
+      "beds": [{ "sound": "amb.hearth.room", "gainDb": -8 }, { "sound": "amb.cafe.murmur", "gainDb": -14, "occupancy": true }],
+      "loops": [{ "sound": "fire.bonfire.small", "at": [17.85, 0.5, 9.98], "gainDb": -10 }],
+      "events": { "chime.ring": "bell.chimes", "door.bell": "bell.entrance" },
+      "note": "No random card, dice or chai sounds: those come with the chai-making character and players (Phase 2)."
+    },
+    "international_cafe": {
+      "zone": "intl_cafe", "musicAllowance": 0.2,
+      "beds": [{ "sound": "amb.cafe.murmur", "gainDb": -12, "occupancy": true }, { "sound": "amb.room.tone", "gainDb": -18 }, { "sound": "music.slot.cafe_background", "gainDb": -16, "bus": "music" }],
+      "loops": [{ "sound": "fire.bonfire.small", "at": [25.5, 0.55, -24.02], "gainDb": -14 }, { "sound": "water.stream.calm", "at": [33.3, 0.5, -18.5], "gainDb": -10, "zone": "stream" }],
+      "events": { "door.open": "cafe.door.wood", "door.bell": "bell.entrance" },
+      "note": "Coffee preparation sounds come with the barista character (Phase 2)."
+    },
+    "kashmiri_hall": {
+      "zone": "kashmiri", "musicAllowance": 0.1,
+      "beds": [{ "sound": "amb.cafe.murmur", "gainDb": -16, "occupancy": true }, { "sound": "amb.night.snow_air", "gainDb": -14, "where": "courtyard" }],
+      "loops": [{ "sound": "cafe.samovar", "at": [-5.2, 0.9, 3.15], "gainDb": -12 }],
+      "events": { "performance.applause": "venue.applause.audience", "audience.wah": "venue.slot.wah_wah", "pour.start": "cafe.pour.kahwa" },
+      "music": { "slot": "music.slot.santoor", "when": "performance" }
+    },
+    "temple": {
+      "zone": "temple", "musicAllowance": 0,
+      "beds": [{ "sound": "amb.wind.deodar_soft", "gainDb": -12 }, { "sound": "amb.night.snow_air", "gainDb": -16 }],
+      "events": { "temple.bell": ["bell.temple", "bell.temple.ringing"], "lantern.light": ["fire.match.strike", "magic.lantern.glow"] },
+      "random": [{ "sound": "bell.singing_bowl", "minGap": 120, "maxGap": 300, "gainDb": -18 }],
+      "sync": "the bell's swing starts on the same temple.bell event that plays the strike (src/anim/town/bell.ts)"
+    },
+    "chitthi_ghar": {
+      "zone": "chitthi_ghar", "musicAllowance": 0.05,
+      "beds": [{ "sound": "amb.hearth.room", "gainDb": -10 }],
+      "loops": [{ "sound": "letters.clock.tick", "at": [8.0, 1.6, 36.0], "gainDb": -22, "note": "very quiet" }, { "sound": "fire.bonfire.small", "at": [6.74, 0.5, 35.15], "gainDb": -14 }],
+      "events": { "door.bell": "bell.entrance" },
+      "note": "Pen, paper, stamp and seal sounds are event-only (the writer character, Phase 2)."
+    },
+    "fortune_cabin": {
+      "zone": "fortune", "musicAllowance": 0.1,
+      "beds": [{ "sound": "amb.room.tone", "gainDb": -18 }, { "sound": "amb.hearth.room", "gainDb": -20 }, { "sound": "amb.wind.deodar_soft", "gainDb": -16, "where": "veranda" }],
+      "loops": [{ "sound": "fire.lantern.hiss", "at": [-8.0, 2.0, 25.0], "gainDb": -24, "maxDistance": 3 }],
+      "random": [{ "sound": "fortune.parakeet", "minGap": 60, "maxGap": 180, "gainDb": -8, "at": "mithu", "note": "occasional, never during the sequence" }],
+      "events": { "fortune.parakeet": "fortune.parakeet", "fortune.wings": "fortune.wings", "fortune.pick": "games.cards.deal", "card.place": "fortune.page", "fortune.bell": "bell.brass.small" }
+    }
+  }
+}

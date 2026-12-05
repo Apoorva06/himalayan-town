@@ -136,7 +136,8 @@ const LOADERS: Record<string, Loader> = {
     const toW = (x: number, z: number) => c.toWorld(x, z) as { x: number; z: number };
     // drawn at its own site on flat ground (no pad until W01) and carried to its spot; it switches to its far version at
     // 28 m by itself (ownDetail), and its 2 real lights stay mounted (the light director draws them)
-    const Placed = () => <m.HouseOfFortune position={[cx, 0, cz]} rotationY={rotY} />;
+    // with ?anim=town the shared animation layer drives Mithu (idle scheduler + fortune sequence) instead of his own loop
+    const Placed = () => <m.HouseOfFortune position={[cx, 0, cz]} rotationY={rotY} animate={PARAMS.get('anim') !== 'town'} />;
     return {
       Component: Placed,
       ownDetail: true,
