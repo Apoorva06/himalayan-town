@@ -65,7 +65,7 @@ PLACES = {  # name: (drawing px centre, drawn radius px), places that are open g
 # the six shops, as drawn (3 west, 3 east), and the shop agent's themes
 SHOPS = [('craft_shop_1', 'Pashmina & Shawls', (158, 714), 'W'), ('craft_shop_2', 'Papier-mâché & Kashmiri Crafts', (216, 664), 'W'),
          ('craft_shop_3', 'Kahwa, Saffron & Kangra Tea', (202, 610), 'W'), ('craft_shop_4', 'Kullu Woollens', (375, 722), 'E'),
-         ('craft_shop_5', 'Himalayan Art', (378, 670), 'E'), ('craft_shop_6', 'Guest Artisan Pop-up', (362, 612), 'E')]
+         ('craft_shop_5', 'The Everlasting Garden (crochet)', (378, 670), 'E'), ('craft_shop_6', 'Guest Artisan Pop-up (incl. Himalayan art)', (362, 612), 'E')]
 # venues: id: (drawing label, drawn centre px, facing rule)
 VENUES = {
     'main_stage': ('Stage', (363, 445), 'square'),
@@ -76,15 +76,17 @@ VENUES = {
     'international_cafe': ('International café (valley terrace)', (454.7, 333.3), ('deg', -90)),
     'mountain_table': ('Game café = The Mountain Table', (462, 520), ('deg', -90)),
     'temple': ('Temple (beside the stargazing terrace)', (520, 70), ('deg', -90)),
-    'art_studio': ('Art studio (not in the drawing)', (165, 470), 'square'),
 }
 # where the drawing itself puts each venue (the targets above may differ: see the deviations list)
 DRAWN_AT = {'kashmiri_hall': (125, 237), 'bookshop': (118, 350), 'international_cafe': (447, 298), 'temple': (520, 70)}
 # houses in the in-between areas (drawing has trees there; hamlets fill them), drawing px targets
 HOUSES = {
     'welcome_host_cottage': ('Welcome-host cottage', (200, 790)),
-    'gallery_house_1': ('Gallery house (north-east hamlet)', (352, 365)),
-    'gallery_house_2': ('Gallery house (upper row)', (355, 207)),
+    # user's notes (5 Dec 2026): not between the square and the International café (crowds the square, blocks the north
+    # view), not beside the secret spring (it must feel hidden and peaceful): one inside the little side lane's loop behind
+    # the west shops, one east of the street below the scenic lane, both in the drawing's open in-between ground
+    'gallery_house_1': ('Gallery house (inside the side-lane loop)', (181, 640)),
+    'gallery_house_2': ('Gallery house (east, below the scenic lane)', (408, 713)),
     'farmhouse': ('Farmhouse (scenic lane)', (510, 640)),
     'granary_farm_1': ('Granary (farm)', (500, 590)),
     'granary_farm_2': ('Granary (farm)', (530, 590)),

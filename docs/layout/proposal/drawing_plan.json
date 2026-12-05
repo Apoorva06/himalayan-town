@@ -1616,7 +1616,7 @@
   },
   {
    "id": "craft_shop_5",
-   "label": "Himalayan Art",
+   "label": "The Everlasting Garden (crochet)",
    "x": 11.48,
    "z": 28.5,
    "rotationY": -91.5,
@@ -1633,7 +1633,7 @@
   },
   {
    "id": "craft_shop_6",
-   "label": "Guest Artisan Pop-up",
+   "label": "Guest Artisan Pop-up (incl. Himalayan art)",
    "x": 7.44,
    "z": 19.3,
    "rotationY": -59.0,
@@ -1785,23 +1785,6 @@
    ]
   },
   {
-   "id": "art_studio",
-   "label": "Art studio (not in the drawing)",
-   "x": -18.45,
-   "z": -1.5,
-   "rotationY": 85.4,
-   "kind": "venue",
-   "drawn": [
-    -18.45,
-    -1.5
-   ],
-   "off": 0.0,
-   "drawnVenue": [
-    -18.45,
-    -1.5
-   ]
-  },
-  {
    "id": "welcome_host_cottage",
    "label": "Welcome-host cottage",
    "x": -13.2,
@@ -1816,29 +1799,29 @@
   },
   {
    "id": "gallery_house_1",
-   "label": "Gallery house (north-east hamlet)",
-   "x": 11.1,
-   "z": -18.75,
+   "label": "Gallery house (inside the side-lane loop)",
+   "x": -16.05,
+   "z": 24.0,
    "rotationY": -15,
    "kind": "house",
    "drawn": [
-    9.6,
-    -17.25
+    -16.05,
+    24.0
    ],
-   "off": 2.1
+   "off": 0.0
   },
   {
    "id": "gallery_house_2",
-   "label": "Gallery house (upper row)",
-   "x": 11.05,
-   "z": -43.45,
-   "rotationY": 15,
+   "label": "Gallery house (east, below the scenic lane)",
+   "x": 18.5,
+   "z": 35.45,
+   "rotationY": -15,
    "kind": "house",
    "drawn": [
-    10.05,
-    -40.95
+    18.0,
+    34.95
    ],
-   "off": 2.7
+   "off": 0.7
   },
   {
    "id": "farmhouse",
