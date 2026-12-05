@@ -62,7 +62,7 @@ Updated 2 December 2026 for the approved C-final layout (`docs/layout/MASTER_LAY
 | 2 | **L2 Visual, first part:** V01 Blender, V02 Kath-Kuni house, V03 materials | ✅ COMPLETED |
 | 3 | **Town plan:** C-final master layout with elevations, trees, Town Life, voice rules | ✅ COMPLETED (approved 1–2 Dec 2026; no milestone ID) |
 | 4 | **W00 · C-final layout in the town (greybox):** every place as simple blocks at the approved positions and heights, behind a switch | **NEXT** (waiting for the go-ahead) |
-| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c Chitti Ghar (proposed), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
+| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c The Letter House — Chitthi Ghar (completed 5 Dec 2026, not yet in town), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
 | 6 | **S01 · Multiplayer foundation, town-wide:** guests see each other walk anywhere; reused by café tables, courtyard and bonfire. Sitting, cards, voice and chess build on it | PENDING (after W00) |
 | 7 | **L2 Visual, second part:** V04 GLB into the town (READY_FOR_REVIEW 4 Dec 2026), V05 dusk lighting, V06 café street, V07 approval → **G2** | IN PROGRESS |
 | 8 | **L3 Town** W01→W12 on the C-final layout, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)** | PENDING |
@@ -236,8 +236,22 @@ Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, tok
 | ML2.12 | **Realism pass (4 Dec 2026):** sozni as a jaal (ogee trellis) with a different kairi per cell, chinar at the nodes, muted vegetable dyes in three tonal steps per motif, raffal/pashmina twill ground with fuzz; three colourways (oatmeal, charcoal, maroon; one normal and ORM); plain wool heathered, stronger weave and fuzz, cushion piping and tufting in the gallery | Before/after renders at dusk and night, close up, 1.5 m and 2 m; per-venue sizes within 0.3% | VIS-05 | READY_FOR_REVIEW |
 | ML2.13 | **No transmission in town assets:** `prepareLibraryProp()` replaces transmissive glass with plain transparency at load; the asset audit fails on `KHR_materials_transmission`. The kerosene lantern's re-export waits until `public/assets/models/props/` is committed on main | Unit tests (helper 5, audit 1) | unit, ASSET-01 | READY_FOR_REVIEW |
 
-### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
-Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
+### V03c · The Letter House — Chitthi Ghar — COMPLETED (approved 5 Dec 2026; writer, town mount and cost follow-ups open)
+Deps: V03 · Tools: the procedural kit of The Mountain Table, V03 Heritage materials, Poly Haven CC0 models, Kalam and Tiro Devanagari Hindi (OFL), Blender 5.2 cloth simulation · Site: the final layout's artisan street (8.65, 37.2, −71.6°) · Built as a self-contained module with its own preview (`tools/chitthi-preview/`), not yet mounted in the town. Report: [chitti_ghar/BUILD_REPORT.md](chitti_ghar/BUILD_REPORT.md)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03c.1 | Floor plan on the final-layout site, 8 visitor seats + writer | Plan checks pass | LOC-01 | COMPLETED (16/16) |
+| V03c.2 | Shell: Kath-Kuni walls, carved door and windows, deep front roof over a porch, slate, snow, icicles, chimney | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.3 | Interior: writer's desk, letter wall, writing corners, postcard rack, fireplace and seating, window display | Renders reviewed; walk check | VIS-05, COL-04 | COMPLETED (walk 3/3) |
+| V03c.4 | Signs with real fonts: carved main sign, signature board, invitation board, signpost + pillar postbox at the street mouth | Texts tested exactly | VIS-05 | COMPLETED |
+| V03c.5 | Resident writer: the shared town character at `writerSeat` (placeholder hidden by default) | Shared character system exists | AV-01 | PENDING |
+| V03c.6 | Mount in the town (Town.tsx, rotated colliders, signpost; switches ownSnow, ownFire + fireAnchor, interiorLights, cullDistance) | Town integration | REG-02, COL-04 | PENDING |
+| V03c.7 | Cost follow-up: a lighter curtain for distance, measure on the Dell and a phone | Measured on devices | PERF-02 | PENDING |
+| V03c.8 | Refinement pass (2 Dec): sign hierarchy, fewer signs, flowers, organic stones, softer light | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.9 | Third pass (4 Dec): final-layout site, shared-library materials, writing corners, layered light, integration switches, rendering cost cut | Renders reviewed | VIS-05, PERF-02 | COMPLETED |
+| V03c.10 | Final visual refinement (4 Dec): letter wall with real envelopes, seals, stamps, notes and photos; muted Himalayan rugs; lime plaster vs dark timber; desk glare; contact shadows; clear glass; shared `heritageInterior` materials | Before/after renders | VIS-05 | COMPLETED |
+| V03c.11 | Fabric and chair correction (5 Dec): cloth-simulated tied-back curtains and Kullu shawls (shared library models, `textiles.ts`, `FabricProps.tsx`); chairs rebuilt as jointed walnut furniture with fitted cushions; matching visitor pair | Renders reviewed; unit 9/9 | VIS-05, PERF-02 | COMPLETED |
 
 ### V04 · Everything into the town (`?town=new`) — READY_FOR_REVIEW (4 Dec 2026, worktree `v04-town`)
 Deps: V03, V03b, ML1/ML2, approved master layout E v2 (`docs/layout/final_layout.json`) · Tools: three's GLTFLoader + KTX2Loader + meshopt decoder (no new dependency), Playwright (existing) · Pre-approved by the user ("decide by your mind"). The new town is opt-in: `/?town=new` (placement tool: `/?town=new&edit=1`, dev server only); the original town stays the default until approval. Known issues: FPS readings are headless and were taken while other sessions loaded the laptop (paired runs in TESTING_BOOK §13); the four venues are dev-only untracked copies in the worktree (not committed; greybox without them); no terrain heights (W01) or new trees (W11); entrance gate, host and garland later.
