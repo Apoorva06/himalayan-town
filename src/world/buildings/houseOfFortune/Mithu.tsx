@@ -60,7 +60,8 @@ function featherTexture(kind: 'body' | 'wing'): THREE.CanvasTexture {
   return t;
 }
 
-export function Mithu({ animate = true }: { animate?: boolean }) {
+/** rim: a gentle warm self-light on the plumage, the lamp-lit rim that makes Mithu read against the wall (no real light). */
+export function Mithu({ animate = true, rim = false }: { animate?: boolean; rim?: boolean }) {
   const head = useRef<THREE.Group>(null);
   const lids = useRef<THREE.Mesh>(null);
   const geo = useMemo(() => {
@@ -105,14 +106,14 @@ export function Mithu({ animate = true }: { animate?: boolean }) {
   }, []);
   const m = useMemo(() => {
     const body = featherTexture('body'), wing = featherTexture('wing');
-    const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.6, vertexColors: true, ...o });
+    const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.6, vertexColors: true, ...(rim ? { emissive: '#3a2a16', emissiveIntensity: 0.55 } : {}), ...o });
     return {
       body: std({ name: 'mithu_body', map: body }), wing: std({ name: 'mithu_wing', map: wing, roughness: 0.55 }),
       tail: std({ name: 'mithu_tail', roughness: 0.5 }), head: std({ name: 'mithu_head', color: '#6cbb40' }), nape: std({ name: 'mithu_nape', color: '#7fb6a0' }),
       beak: std({ name: 'mithu_beak', roughness: 0.32 }), black: std({ name: 'mithu_black', color: '#121212', roughness: 0.5 }), rose: std({ name: 'mithu_rose', color: '#e48aa8' }),
       eyes: std({ name: 'mithu_eye', color: '#f4f0e6', roughness: 0.15 }), rings: std({ name: 'mithu_eye_ring', color: '#e0782f' }), feet: std({ name: 'mithu_feet', roughness: 0.8 }),
     };
-  }, []);
+  }, [rim]);
   // the eye: a pale iris with a black pupil is too small to model; a dark pupil disc on the pale eye reads at this size
   const pupil = useMemo(() => new THREE.MeshStandardMaterial({ name: 'mithu_pupil', color: '#0c0c0c', roughness: 0.1 }), []);
   const pupils = useMemo(() => mergeGeometries([-1, 1].map((s) => new THREE.SphereGeometry(0.0034, 8, 6).translate(s * 0.0322, 0.006, 0.0155).toNonIndexed()))!, []);

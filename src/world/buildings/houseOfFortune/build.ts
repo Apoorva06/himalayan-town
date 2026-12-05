@@ -112,6 +112,8 @@ export const FAR_SIGNS = new Set(['main', 'blade']);
 
 export function buildHouse(): Built {
   const pools: Pool[] = LANTERNS.map((l) => ({ x: l.x, y: l.y + (l.hang ? -0.1 : 0.15), z: l.z, strength: l.hang ? 0.4 : 0.45, radius: l.hang ? 1.2 : 0.85 }));
+  // Mithu's station: the warmest spot on the veranda, its own baked pool over the table, perch and floor (no real light)
+  pools.push({ x: -2.3, y: 1.15, z: 3.05, strength: 0.75, radius: 1.15 });
   // ambient: darker towards the floor and the room corners; the veranda is lighter (open to the sky)
   const ambient = (y: number, x: number, z: number) => {
     const inside = z < BODY_FRONT - 0.05 && Math.abs(x) < HX - 0.05;
@@ -488,6 +490,9 @@ export function buildHouse(): Built {
     }
     kit.add('veranda', 'brass', relief(starShape(), 0.06, 0.012).translate(m.x, m.y + 0.62, m.z - 0.046));
     glowPools.push({ x: m.x, y: F + 0.018, z: m.z + 0.2, size: 1.3, strength: 0.4 });
+    // a soft pool on the table top and a wider one on the floor and kerb in front, and the arch's own glow around Mithu
+    glowPools.push({ x: -2.55, y: t.h + 0.016, z: 3.12, size: 1.2, strength: 0.55 }, { x: -2.2, y: F + 0.02, z: 3.6, size: 2.4, strength: 0.42 });
+    flames.push({ x: m.x, y: m.y + 0.15, z: m.z - 0.08, size: 0.9, strength: 0.45 }, { x: m.x, y: m.y + 0.62, z: m.z - 0.05, size: 0.3, strength: 0.6 });
     // a small two-sided hanging board under the beam: "Mithu" with a painted parrot
     kit.add('veranda', 'iron', cylinder(m.x - 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
     kit.add('veranda', 'iron', cylinder(m.x + 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));

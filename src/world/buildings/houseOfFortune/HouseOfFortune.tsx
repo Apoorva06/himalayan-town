@@ -31,6 +31,7 @@ export interface HouseOfFortuneProps {
 }
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
+const MITHU_SIGNS = new Set(['mithu', 'mithuTag', 'fortune']);
 let atlasLoader: KTX2Loader | null = null;
 
 /** Soft additive quads: floor and table pools (flat) or halos around flames (camera-facing), one draw call each. */
@@ -97,9 +98,13 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   }, [gl, signMat]);
   const fringeMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_fringe', map: fringeTexture(), roughness: 1, alphaTest: 0.5, side: THREE.DoubleSide }), []);
   const signGeo = useMemo(() => {
-    const parts = built.signs.map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)));
+    const parts = built.signs.filter((s) => !MITHU_SIGNS.has(s.region)).map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)));
     return mergeQuadList(parts);
   }, [built]);
+  // Mithu's signs glow a little more (lamp-lit paint, not a light box): a second material on the same atlas
+  const mithuSignGeo = useMemo(() => mergeQuadList(built.signs.filter((s) => MITHU_SIGNS.has(s.region)).map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)))), [built]);
+  const mithuSignMat = useMemo(() => { const m = signMat.clone(); m.emissiveIntensity = 0.32; m.emissive.set('#ffe6c4'); return m; }, [signMat]);
+  useEffect(() => { const sync = () => { mithuSignMat.map = signMat.map; mithuSignMat.emissiveMap = signMat.map; mithuSignMat.color.copy(signMat.color); mithuSignMat.needsUpdate = true; }; const id = window.setInterval(() => { if (signMat.map) { sync(); window.clearInterval(id); } }, 200); return () => window.clearInterval(id); }, [signMat, mithuSignMat]);
   const farSignGeo = useMemo(() => mergeQuadList(built.signs.filter((s) => FAR_SIGNS.has(s.region)).map((s) => quad(s.w, s.h, s.x, s.y, s.z, s.rx ?? 0, s.ry, s.rz ?? 0, regionUV(s.region)))), [built]);
 
   // tarot cards: one KTX2 atlas (78 public-domain Rider-Waite-Smith cards + our card back), one merged mesh
@@ -176,9 +181,10 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
         {partGroup('veranda')}
         <mesh name="lattice" geometry={built.lattices.geometry} material={lattice} />
         <mesh name="signs" geometry={signGeo} material={signMat} />
+        <mesh name="signs-mithu" geometry={mithuSignGeo} material={mithuSignMat} />
         <mesh name="cards" geometry={cardGeo} material={cardMat} />
         <mesh name="fringes" geometry={built.fringes} material={fringeMat} />
-        <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} /></group>
+        <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} rim /></group>
       </group>
       <group name="far" visible={false} ref={(g) => { groups.current.far = g; }}>
         {[...far].flatMap(([group, byMat]) => [...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => <mesh key={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />))}
