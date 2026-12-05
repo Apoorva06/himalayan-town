@@ -352,6 +352,26 @@
         "x": -1.73,
         "y": 1.5,
         "z": 3.2
+      },
+      "chest_card_slot": {
+        "x": -2.93,
+        "y": 1.035,
+        "z": 3.08,
+        "note": "top of the open fortune chest, where Mithu's beak picks a card"
+      },
+      "perch": {
+        "x": -1.73,
+        "y": 1.5,
+        "z": 3.2,
+        "faceDeg": 29,
+        "note": "Mithu's feet on the crossbar (same point as .mithu; the bird faces 0.5 rad)"
+      },
+      "delivery": {
+        "x": -2.4,
+        "y": 0.86,
+        "z": 3.36,
+        "faceDeg": 180,
+        "note": "front edge of the table, where the chosen card is laid for the visitor"
       }
     },
     "free_tarot_station": {

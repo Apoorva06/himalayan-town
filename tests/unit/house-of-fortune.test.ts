@@ -52,6 +52,7 @@ describe('House of Fortune config', () => {
 
   it('every required interaction anchor is present, inside its zone and not inside furniture', () => {
     for (const id of ANCHOR_IDS) expect(HOF.anchors).toHaveProperty(id);
+    for (const k of ['mithu', 'chest_card_slot', 'perch', 'delivery']) expect(HOF.anchors.mithu_station, k).toHaveProperty(k);
     const a = HOF.anchors;
     expect(roomAt(a.tarot_room.reader_seat.x, a.tarot_room.reader_seat.z)).toBe('tarot_room');
     expect(roomAt(a.tarot_room.visitor_seat.x, a.tarot_room.visitor_seat.z)).toBe('tarot_room');
