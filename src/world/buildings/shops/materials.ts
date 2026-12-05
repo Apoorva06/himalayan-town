@@ -88,6 +88,24 @@ function bakeLit<T extends THREE.MeshStandardMaterial>(m: T, colour: string, bas
   return m;
 }
 
+/** Camera-facing instanced quads: each instance's quad is laid out in view space around its centre (scale kept). */
+function cameraFacing<T extends THREE.MeshStandardMaterial>(m: T): T {
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
+#ifdef USE_INSTANCING
+  vec4 shopCentre = modelViewMatrix * instanceMatrix * vec4(0.0, 0.04, 0.0, 1.0);
+  float shopScale = length(instanceMatrix[0].xyz);
+#else
+  vec4 shopCentre = modelViewMatrix * vec4(0.0, 0.04, 0.0, 1.0);
+  float shopScale = 1.0;
+#endif
+  vec4 mvPosition = shopCentre + vec4(position.xy * shopScale, 0.0, 0.0);
+  gl_Position = projectionMatrix * mvPosition;`).replace('#include <fog_vertex>', '#include <fog_vertex>\n\tvNormal = vec3(0.0, 0.0, 1.0);');
+  };
+  m.customProgramCacheKey = () => 'shopFacing';
+  return m;
+}
+
 /** Yarn sheen: a soft, light rim where the surface turns away from the eye (fibres catching light), matte elsewhere. */
 function fibreSheen<T extends THREE.MeshStandardMaterial>(m: T): T {
   m.onBeforeCompile = (shader) => {
@@ -163,9 +181,11 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   const stitch = tex('stitch_normal.png', false), stitchColour = tex('stitch_color.png', true), fringe = fringeAlphaMap();
   // matte cotton yarn: the stitch relief, an alpha-tested fibre fringe on the petal edges, a soft fibre rim sheen
   const crochet = () => fibreSheen(new THREE.MeshStandardMaterial({ name: 'shops_crochet', color: '#ffffff', vertexColors: true, map: stitchColour, normalMap: stitch, normalScale: new THREE.Vector2(0.8, 0.8), roughness: 0.96, alphaMap: fringe, alphaTest: 0.5, side: THREE.DoubleSide }));
-  goods.crochet = bakeLit(crochet(), '#ffc8a0', 0.62, 'inside');
+  goods.crochet = bakeLit(crochet(), '#ffd0b4', 0.8, 'inside');
   goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffd2a6', 0.4, 'inside');
-  goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: tex('rose_card.png', true), vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffcaa8', 0.55, 'inside');
+  const roseMap = tex('rose_card.png', true);
+  goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffd8c4', 0.85, 'inside');
+  goods.roseFace = bakeLit(cameraFacing(new THREE.MeshStandardMaterial({ name: 'shops_rose_face', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffd8c4', 0.85, 'inside');
   goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffc890', 0.6, 'inside');
   goods.bulb = new THREE.MeshStandardMaterial({ name: 'shops_string_bulb', color: '#fff2d8', emissive: '#ffcf8a', emissiveIntensity: 2.6, roughness: 0.3 });
   inside.lace = new THREE.MeshBasicMaterial({ name: 'shops_lace', map: laceTexture(), color: '#f8e8d2', alphaTest: 0.4, side: THREE.DoubleSide });

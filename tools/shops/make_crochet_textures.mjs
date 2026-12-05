@@ -46,12 +46,16 @@ const res = await page.evaluate(async (src) => {
   const card = cv(N, N), kg = card.getContext('2d')
   kg.drawImage(img, 870, 110, 520, 440, 0, 0, N, N)
   const kd = kg.getImageData(0, 0, N, N)
+  // albedo normalised: mean luminance 0.75 inside the rose, only the stitch shading kept (so pastel tints read true)
+  let sum = 0, cnt = 0, sq = 0
+  for (let i = 0; i < N * N; i++) { const r = kd.data[i * 4], gg = kd.data[i * 4 + 1], b = kd.data[i * 4 + 2], mx = Math.max(r, gg, b); if (mx && (mx - Math.min(r, gg, b)) / mx > 0.35) { const l = 0.3 * r + 0.59 * gg + 0.11 * b; sum += l; sq += l * l; cnt++ } }
+  const mean = sum / Math.max(1, cnt), sd = Math.sqrt(Math.max(1, sq / Math.max(1, cnt) - mean * mean))
   for (let i = 0; i < N * N; i++) {
     const r = kd.data[i * 4], gg = kd.data[i * 4 + 1], b = kd.data[i * 4 + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b)
     const sat = mx ? (mx - mn) / mx : 0, l = 0.3 * r + 0.59 * gg + 0.11 * b
     const px = (i % N) / N - 0.5, py = Math.floor(i / N) / N - 0.47, inside = (px / 0.5) ** 2 + (py / 0.52) ** 2 < 1
     const a = inside && sat > 0.35 ? 255 : 0
-    const v = Math.min(255, 150 + (l / 160) * 105)
+    const v = Math.max(0, Math.min(255, 255 * (0.75 + ((l - mean) / sd) * 0.09)))
     kd.data.set([v, v, v, a], i * 4)
   }
   kg.putImageData(kd, 0, 0)

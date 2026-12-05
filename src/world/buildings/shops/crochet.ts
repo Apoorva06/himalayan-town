@@ -177,13 +177,13 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
     const base = colour ?? (kd === 'fl-buransh' ? GARDEN.buransh : kd === 'fl-harsingar' ? GARDEN.harsingar : pick(PASTEL));
     // thread dye lots: each flower a touch lighter, darker or warmer than its neighbours
     const c = '#' + new THREE.Color(base).offsetHSL(jit(0.012), jit(0.05), jit(0.04)).getHexString();
-    out.push({ kind: outside ? `${kd}~snow` : kd, p, r: [jit(0.5) + (outside ? 0.9 : 0), r() * 6, jit(0.4)], s: 0.72 * scale * (0.85 + r() * 0.3), c });
+    out.push({ kind: outside ? `${kd}~snow` : kd, p, r: [jit(0.5) + (outside ? 0.9 : 0), r() * 6, jit(0.4)], s: (kd === 'fl-rose' ? 0.95 : 0.72) * scale * (0.85 + r() * 0.3), c });
   };
   const leaf = (p: [number, number, number], outside = false) => out.push({ kind: outside ? 'fl-leaf~snow' : 'fl-leaf', p, r: [jit(0.6), r() * 6, jit(0.6)], s: 0.9 + r() * 0.4, c: pick([GARDEN.leaf, GARDEN.sage, '#7a9a66']) });
   const bulbs: [number, number, number][] = [];
 
   /** A garland between two points: a soft catenary of flowers, leaves and deodar sprigs. */
-  const garland = (a: [number, number, number], b: [number, number, number], sag: number, step = 0.095) => {
+  const garland = (a: [number, number, number], b: [number, number, number], sag: number, step = 0.08) => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
     for (let i = 0; i <= n; i++) {
       const t = i / n, y = a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag;
@@ -289,7 +289,7 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   /** A bouquet: kraft cone with 5-9 crochet flowers and leaves. */
   const bouquet = (x: number, y: number, z: number, tilt = 0, big = 1) => {
     out.push({ kind: 'kraft', p: [x, y, z], r: [tilt, r() * 6, jit(0.1)], s: big * 0.75, c: pick([GARDEN.kraft, '#d6b48a', '#efe6d6']) });
-    const n = Math.round((5 + Math.floor(r() * 3)) * Math.min(1.3, big)), theme = pick([['fl-rose', 'fl-bud'], ['fl-tulip', 'fl-tulip', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-tulip', 'fl-rose', 'fl-five'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-five', 'fl-sprig', 'fl-rose']]);
+    const n = Math.round((7 + Math.floor(r() * 3)) * Math.min(1.4, big)), theme = pick([['fl-rose', 'fl-bud'], ['fl-tulip', 'fl-tulip', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-tulip', 'fl-rose', 'fl-five'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-five', 'fl-sprig', 'fl-rose']]);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + r();
       const ring = i === 0 ? 0 : i < n / 2 ? 1 : 1.9, kd = pick(theme), p: [number, number, number] = [x + Math.cos(a) * 0.065 * big * ring * 1.2, y + 0.23 * big + (2 - ring) * 0.035 * big + jit(0.015), z + Math.sin(a) * 0.065 * big * ring * 1.2 + tilt * 0.08];

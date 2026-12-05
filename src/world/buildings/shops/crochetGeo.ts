@@ -134,7 +134,7 @@ const GOLD: RGB = [1.0, 0.85, 0.45], ORANGE: RGB = [1.0, 0.55, 0.22], GREEN: RGB
 export function flowerGeometry(kind: string, lite = false): THREE.BufferGeometry {
   // hero (shelves, window, door) and lite (garlands, jewellery) versions; triangle counts in the unit test budget
   switch (kind) {
-    case 'fl-rose': return roseCard();   // rolledRose() kept for reference; the photo card reads better (user review)
+    case 'fl-rose': return lite ? roseCard() : roseFace();   // photo rose: crossed cards far, a camera-facing card close
     case 'fl-five': {
       const a = puffyRound(0.036, 5, 0.01, 0.007, 2, lite ? 1 : 2);
       const parts = [a, bobble(0.008, 0.008, GOLD, lite ? 5 : 6, 2)];
@@ -172,9 +172,17 @@ export function flowerGeometry(kind: string, lite = false): THREE.BufferGeometry
   }
 }
 
+/** The close rose: one quad that the roseFace material turns to the camera (no crossed planes at 1 m). */
+export function roseFace(): THREE.BufferGeometry {
+  const g = new THREE.PlaneGeometry(0.11, 0.11);
+  g.setAttribute('uv1', new THREE.Float32BufferAttribute(new Array(8).fill(0), 2));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(12).fill(1), 3));
+  return g;
+}
+
 /** The rose card: two crossed quads carrying the photo rose (an impostor for garlands and tiny jewellery roses). */
 export function roseCard(): THREE.BufferGeometry {
-  const a = new THREE.PlaneGeometry(0.09, 0.09).translate(0, 0.035, 0), b = a.clone().rotateY(Math.PI / 2), c = new THREE.PlaneGeometry(0.09, 0.09).rotateX(-Math.PI / 2).translate(0, 0.03, 0);
+  const a = new THREE.PlaneGeometry(0.11, 0.11).translate(0, 0.04, 0), b = a.clone().rotateY(Math.PI / 2), c = new THREE.PlaneGeometry(0.11, 0.11).rotateX(-Math.PI / 2).translate(0, 0.035, 0);
   const geos = [a, b, c].map((g) => { g.setAttribute('uv1', new THREE.Float32BufferAttribute(new Array(g.getAttribute('position').count * 2).fill(0), 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(g.getAttribute('position').count * 3).fill(1), 3)); return g; });
   return mergeKeep(geos);
 }
