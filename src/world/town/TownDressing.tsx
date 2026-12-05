@@ -16,6 +16,7 @@ import type { LightDirector } from './lightDirector';
 import type { HouseModel } from './layout';
 import { useGround } from './ground';
 import { groundY } from '../terrain/terrain';
+import { streamHole } from './streamGround';
 
 /** The current town's roads and square (tests, onRoad); the scene follows the ground shown (useGround). */
 export const PATHS = ground.paths as Path[];
@@ -38,8 +39,16 @@ function groundMaterial(set: string, metres: number, tint: string, side: THREE.S
 export function TownGround() {
   const g = useGround();
   const { field, roads, square, bays } = useMemo(() => {
-    const field = new THREE.PlaneGeometry(600, 600);
-    field.attributes.uv.array.forEach((_, i, a) => { (a as Float32Array)[i] *= 600; });
+    let field: THREE.BufferGeometry;
+    if (g.stream) {
+      // the snow with the stream's trench cut out (the shape's y is -z; its uvs are metres, like the plane's below)
+      const shape = new THREE.Shape([new THREE.Vector2(-300, -300), new THREE.Vector2(300, -300), new THREE.Vector2(300, 300), new THREE.Vector2(-300, 300)]);
+      shape.holes.push(new THREE.Path(streamHole().map(([x, z]) => new THREE.Vector2(x, -z))));
+      field = new THREE.ShapeGeometry(shape);
+    } else {
+      field = new THREE.PlaneGeometry(600, 600);
+      field.attributes.uv.array.forEach((_, i, a) => { (a as Float32Array)[i] *= 600; });
+    }
     const roadsByKind: Record<string, THREE.BufferGeometry[]> = { paved: [], trodden: [] };
     for (const p of g.paths) {
       const r = ribbon(p.points, p.width, p.kind === 'street' ? 0.03 : 0.025);

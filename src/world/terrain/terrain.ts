@@ -8,12 +8,13 @@
  * Per-frame state (the player's ground) lives here, outside React.
  */
 import meta from '../config/terrain/suggested.json';
-import { PARAMS } from '../../app/testMode';
 import { browserInflate, decodePng } from './png16';
 import { gridFromPng, heightAt, normalAt, slopeAt, type Heightfield } from './heightfield';
 
 export type TerrainMeta = typeof meta;
 export const TERRAIN_META: TerrainMeta = meta;
+// read here, not through app/testMode: the stream and venue code that imports this also runs in node (unit tests)
+const PARAMS = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
 export const terrainOn = PARAMS.get('town') === 'new' && PARAMS.get('terrain') === '1';
 
 let field: Heightfield | null = null;
@@ -47,4 +48,4 @@ export const terrainFrame = { playerGround: 0 };
 /** Collision: too steep to walk (a retaining wall's face, a rock bank). */
 export const tooSteep = (x: number, z: number, r: number): boolean => !!field && slopeAt(field, x, z, r) > meta.rules.maxWalkSlope;
 
-if (terrainOn) (window as unknown as { __terrain?: unknown }).__terrain = { groundY, groundSlope, meta, ready: loadTerrain };
+if (terrainOn && typeof window !== 'undefined') (window as unknown as { __terrain?: unknown }).__terrain = { groundY, groundSlope, meta, ready: loadTerrain };

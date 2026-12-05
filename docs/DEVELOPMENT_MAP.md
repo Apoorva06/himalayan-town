@@ -62,7 +62,7 @@ Updated 2 December 2026 for the approved C-final layout (`docs/layout/MASTER_LAY
 | 2 | **L2 Visual, first part:** V01 Blender, V02 Kath-Kuni house, V03 materials | ✅ COMPLETED |
 | 3 | **Town plan:** C-final master layout with elevations, trees, Town Life, voice rules | ✅ COMPLETED (approved 1–2 Dec 2026; no milestone ID) |
 | 4 | **W00 · C-final layout in the town (greybox):** every place as simple blocks at the approved positions and heights, behind a switch | **NEXT** (waiting for the go-ahead) |
-| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c Chitti Ghar (proposed), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
+| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c The Letter House — Chitthi Ghar (completed 5 Dec 2026, not yet in town), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
 | 6 | **S01 · Multiplayer foundation, town-wide:** guests see each other walk anywhere; reused by café tables, courtyard and bonfire. Sitting, cards, voice and chess build on it | PENDING (after W00) |
 | 7 | **L2 Visual, second part:** V04 GLB into the town (READY_FOR_REVIEW 4 Dec 2026), V05 dusk lighting, V06 café street, V07 approval → **G2** | IN PROGRESS |
 | 8 | **L3 Town** W01→W12 on the C-final layout, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)** | PENDING |
@@ -231,6 +231,22 @@ Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, tok
 
 ### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
 Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
+### V03c · The Letter House — Chitthi Ghar — COMPLETED (approved 5 Dec 2026; writer, town mount and cost follow-ups open)
+Deps: V03 · Tools: the procedural kit of The Mountain Table, V03 Heritage materials, Poly Haven CC0 models, Kalam and Tiro Devanagari Hindi (OFL), Blender 5.2 cloth simulation · Site: the final layout's artisan street (8.65, 37.2, −71.6°) · Built as a self-contained module with its own preview (`tools/chitthi-preview/`), not yet mounted in the town. Report: [chitti_ghar/BUILD_REPORT.md](chitti_ghar/BUILD_REPORT.md)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03c.1 | Floor plan on the final-layout site, 8 visitor seats + writer | Plan checks pass | LOC-01 | COMPLETED (16/16) |
+| V03c.2 | Shell: Kath-Kuni walls, carved door and windows, deep front roof over a porch, slate, snow, icicles, chimney | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.3 | Interior: writer's desk, letter wall, writing corners, postcard rack, fireplace and seating, window display | Renders reviewed; walk check | VIS-05, COL-04 | COMPLETED (walk 3/3) |
+| V03c.4 | Signs with real fonts: carved main sign, signature board, invitation board, signpost + pillar postbox at the street mouth | Texts tested exactly | VIS-05 | COMPLETED |
+| V03c.5 | Resident writer: the shared town character at `writerSeat` (placeholder hidden by default) | Shared character system exists | AV-01 | PENDING |
+| V03c.6 | Mount in the town (Town.tsx, rotated colliders, signpost; switches ownSnow, ownFire + fireAnchor, interiorLights, cullDistance) | Town integration | REG-02, COL-04 | PENDING |
+| V03c.7 | Cost follow-up: a lighter curtain for distance, measure on the Dell and a phone | Measured on devices | PERF-02 | PENDING |
+| V03c.8 | Refinement pass (2 Dec): sign hierarchy, fewer signs, flowers, organic stones, softer light | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.9 | Third pass (4 Dec): final-layout site, shared-library materials, writing corners, layered light, integration switches, rendering cost cut | Renders reviewed | VIS-05, PERF-02 | COMPLETED |
+| V03c.10 | Final visual refinement (4 Dec): letter wall with real envelopes, seals, stamps, notes and photos; muted Himalayan rugs; lime plaster vs dark timber; desk glare; contact shadows; clear glass; shared `heritageInterior` materials | Before/after renders | VIS-05 | COMPLETED |
+| V03c.11 | Fabric and chair correction (5 Dec): cloth-simulated tied-back curtains and Kullu shawls (shared library models, `textiles.ts`, `FabricProps.tsx`); chairs rebuilt as jointed walnut furniture with fitted cushions; matching visitor pair | Renders reviewed; unit 9/9 | VIS-05, PERF-02 | COMPLETED |
 
 ### V04 · Everything into the town (`?town=new`) — READY_FOR_REVIEW (4 Dec 2026, worktree `v04-town`)
 Deps: V03, V03b, ML1/ML2, approved master layout E v2 (`docs/layout/final_layout.json`) · Tools: three's GLTFLoader + KTX2Loader + meshopt decoder (no new dependency), Playwright (existing) · Pre-approved by the user ("decide by your mind"). The new town is opt-in: `/?town=new` (placement tool: `/?town=new&edit=1`, dev server only); the original town stays the default until approval. Known issues: FPS readings are headless and were taken while other sessions loaded the laptop (paired runs in TESTING_BOOK §13); the four venues are dev-only untracked copies in the worktree (not committed; greybox without them); no terrain heights (W01) or new trees (W11); entrance gate, host and garland later.
@@ -318,16 +334,16 @@ A plain-block version of the whole approved town that can be walked, so distance
 | W00.12 | User walkthrough; on approval C-final becomes the default town | User sign-off | T08, T11 | PENDING |
 
 
-### W01 · Terrain, hills and flat gathering spaces — PENDING
-Deps: F03 · Tools: simplex-noise (validate) or own noise · Known issues: the ground is flat today.
+### W01 · Terrain, hills and flat gathering spaces — READY_FOR_REVIEW
+Deps: F03 · Tools: own Python generator (standard library), own 16-bit PNG reader; no new dependency · Built 5 Dec 2026 on the approved layout revision 2 (worktree `terrain`), behind `?terrain=1` (`/?town=new&layout=suggested&terrain=1`); the flat town is unchanged without the flag. Levels toned down on the user's guidance (moderate slopes; venues level with or above the square): see `docs/terrain/README.md`. Known issues: the café balcony's view east is screened by the stream's forest-side trees; the temple's platform stands 3.5 m above the stream's ravine on its south side; the stream's own stone steps to the stars follow the stream's ground, not the terrain (the terrain's own treads show there); the tour camera is not terrain-aware.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors | Unit tested | NAV-09 | PENDING |
-| W01.2 | Plateaus from the **final C-final heights** (TECHNICAL_SPEC §5.1: gate 0, square +1.8, café +2.5, spring +1.5, hall +3.8, bonfire +5, stars +8, trail to +9) with smoothstep blending; W00.4 builds the first version | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
-| W01.3 | Terrain mesh (220 m, ~1 m grid) + skirt to the mountains | No seams; good FPS | PERF-02 | PENDING |
-| W01.4 | Player, camera and props follow `heightAt` | Nothing floating or sunken | NAV-09, CAM-02 | PENDING |
-| W01.5 | **+** Snow ground material from CC0 textures | Visual check | VIS-05 | PENDING |
+| W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors (generated heightfield, `tools/terrain/build_terrain.py`; runtime `src/world/terrain/heightfield.ts`) | Unit tested | NAV-09 | READY_FOR_REVIEW |
+| W01.2 | Plateaus (pads) from the layout with soft banks and dry-stone walls; levels toned down: gate 0, square +1.8, café +2.5, spring +2.5, hall +2.7, bonfire +3.5, stars +5.0, temple +4.6, tower knoll +6.4 | Slope ≤ 2% inside each plateau | NAV-04 | READY_FOR_REVIEW |
+| W01.3 | Terrain mesh: 4 core tiles at 0.5 m (1 m low tier), a 2 m ring and an 8 m far landscape (valley, ridges, mountains) with skirts | No seams; good FPS | PERF-02 | READY_FOR_REVIEW |
+| W01.4 | Player, camera and props follow `heightAt` (houses, venues, shops, stage, landmarks, lanterns, forest, slots, the shared stream) | Nothing floating or sunken | NAV-09, CAM-02 | READY_FOR_REVIEW |
+| W01.5 | **+** Snow ground material from CC0 textures (library snow, setts, flagstones, forest floor, rock, macro variation) | Visual check | VIS-05 | READY_FOR_REVIEW |
 
 ### W02 · Roads, pathways and connecting lanes — PENDING
 Deps: W01
@@ -437,7 +453,7 @@ Deps: W05 · Tools: CC0 water normal map
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | PENDING |
+| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | READY_FOR_REVIEW (prototype, 4 Dec 2026: `docs/stream/README.md`) |
 | W08.2 | Mossy rocks, footbridge, secluded seats | Visual check | — | PENDING |
 | W08.3 | Small bonfire, distinct from the main one | Visual check | — | PENDING |
 | W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |

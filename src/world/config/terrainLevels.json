@@ -84,7 +84,7 @@
     },
     {
       "name": "temple",
-      "level": 5.2
+      "level": 4.6
     },
     {
       "name": "koti_banal_tower",
@@ -96,9 +96,8 @@
     "Welcome garden": 0.15,
     "The Whispering Garden": 2.6,
     "Forest bonfire": 3.5,
-    "Secret spring": 2.4,
+    "Secret spring": 2.5,
     "Stargazing terrace": 5.0,
-    "Small fire": 2.5,
     "chitthi_ghar": 2.1,
     "fortune_cabin": 1.8,
     "bookshop": 2.4,
@@ -106,12 +105,11 @@
     "international_cafe": 2.5,
     "mountain_table": 1.8,
     "main_stage": 1.8,
-    "temple": 5.2,
+    "temple": 4.6,
     "koti_banal_tower": 6.4
   },
   "softPlaces": [
-    "Secret spring",
-    "Small fire"
+    "Secret spring"
   ],
   "farmTerraces": {
     "around": "farmhouse",
@@ -125,31 +123,8 @@
     ]
   },
   "stream": {
-    "comment": "The café's stream (internationalCafe.json, water levels relative to the café floor) is carved as its channel; beyond the café the gully runs on down into the valley.",
-    "source": "internationalCafe.json#stream",
-    "relativeTo": "international_cafe",
-    "bedBelowWater": 0.3,
-    "bankWidth": 1.6,
-    "extend": [
-      [
-        52.0,
-        -4.5
-      ],
-      [
-        64.0,
-        -1.0
-      ],
-      [
-        78.0,
-        3.5
-      ],
-      [
-        94.0,
-        9.0
-      ]
-    ],
-    "extendBankWidth": 3.2,
-    "extendDepth": 0.8
+    "comment": "The shared stream (config/streamTown.json, V04) rides on the terrain: the generator gives each of its points a base height and carves its trench; src/world/terrain/streamOnTerrain.ts adds the base to the stream's levels at runtime.",
+    "source": "streamTown.json"
   },
   "sitePads": {
     "comment": "Venue grounds that reach beyond the building's footprint (built for flat ground at the venue's floor): flat at the venue's pad level. Offsets in metres from the building's position (world axes); they move with the building. The café's ground stops at the stream's east bank except round its bridge and spring path, so the land falls away east of the balcony (the valley view).",

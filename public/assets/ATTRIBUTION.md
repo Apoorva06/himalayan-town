@@ -2,6 +2,62 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## audio-stream-cascade-fall
+
+- File: `audio/stream/cascade-fall.mp3`
+- Author: willstepp (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/willstepp/sounds/188295/
+- Changes: Freesound HQ preview MP3 of "Small Waterfall at the Mill", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade.
+
+## audio-stream-rocky-rush
+
+- File: `audio/stream/rocky-rush.mp3`
+- Author: frnk_cnt (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/frnk_cnt/sounds/572463/
+- Changes: Freesound HQ preview MP3 of "Strong mountain stream", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: strong mountain stream over boulders: the rocky upstream.
+
+## audio-stream-spring-trickle
+
+- File: `audio/stream/spring-trickle.mp3`
+- Author: KEPPLER1332 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/KEPPLER1332/sounds/691616/
+- Changes: Freesound HQ preview MP3 of "Babbling Brook", cut to whole MP3 frames: the first 20.01 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: gentle babbling brook: the trickle where the spring pool spills out.
+
+## audio-stream-village-murmur
+
+- File: `audio/stream/village-murmur.mp3`
+- Author: andrew1280 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/andrew1280/sounds/728092/
+- Changes: Freesound HQ preview MP3 of "Creek_loop_02", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach.
+
+## font-kalam-bold
+
+- File: `fonts/kalam/Kalam-Bold.ttf`
+- Author: Indian Type Foundry
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/kalam
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt
+
+## font-kalam-regular
+
+- File: `fonts/kalam/Kalam-Regular.ttf`
+- Author: Indian Type Foundry
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/kalam
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt
+
+## font-tiro-devanagari-hindi
+
+- File: `fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf`
+- Author: The Indigo Project Authors (Tiro Typeworks)
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin) and the stream's carved sign 'For the Curious — जिज्ञासुओं के लिए' (W08.1). Licence text: assets-src/licences/2026-12-02_tiro-devanagari-hindi-OFL.txt
+
 ## house-cottage-a-far
 
 - File: `models/houses/cottage_a_far.glb`
@@ -253,6 +309,38 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/chinese_console_table
 - Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 50% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (6824 triangles). Licence snapshot: assets-src/licences/2026-12-05_console-table.pdf
 
+## model-curtain-linen-tied-short-left
+
+- File: `models/props/curtain-linen-tied-short-left.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.45 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to -x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (7808 triangles).
+
+## model-curtain-linen-tied-short-right
+
+- File: `models/props/curtain-linen-tied-short-right.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.45 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to +x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (7808 triangles).
+
+## model-curtain-linen-tied-tall-left
+
+- File: `models/props/curtain-linen-tied-tall-left.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.9 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to -x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (8760 triangles).
+
+## model-curtain-linen-tied-tall-right
+
+- File: `models/props/curtain-linen-tied-tall-right.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.9 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to +x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (8760 triangles).
+
 ## model-cushion-aari-blue
 
 - File: `models/props/cushion-aari-blue.glb`
@@ -440,6 +528,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/brass_pot_01
 - Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (3760 triangles). Licence snapshot: assets-src/licences/2026-12-02_pot-brass.pdf
 
+## model-rocks-river
+
+- File: `models/props/rocks-river.glb`
+- Author: Poly Haven: Dario Barresi, Jenelle van Heerden, Kless Gyzen, Rico Cilliers
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/rock_moss_set_01
+- Changes: Nine CC0 scans (rock_moss_set_01 meshes 0/2/4, rock_moss_set_02 meshes 1/3/5, boulder_01, rock_07, stone_01; sources https://polyhaven.com/a/<id>) welded and simplified with meshoptimizer to about 380 triangles each, centred, set on their base and scaled to a 1 m footprint radius; UVs, normals and textures dropped (drawn with the library stone material). tools/stream/fetch_rocks.py + build_rocks.mjs. Shared asset (any venue).
+
 ## model-samovar-kashmiri
 
 - File: `models/props/samovar-kashmiri.glb`
@@ -455,6 +551,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: own-work
 - Source: own-work
 - Changes: Own work: Kashmiri santoor on its low stand, 100 strings, ivory bridges, two walnut mallets. Generated by tools/blender/export_props.py from tools/blender/props/santoor.py (the Kashmiri venue's props) in Blender 5.2; textures drawn in code and saved as WebP; geometry meshopt-compressed with @gltf-transform (554 triangles). Plain wood/gold/ivory materials are named walnut, walnut_dark, walnut_light, antique_gold, ivory for the shared texture sets.
+
+## model-shawl-kullu-chair
+
+- File: `models/props/shawl-kullu-chair.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: woollen shawl draped over a chair's top rail (pattern from the app: Kullu border). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (3640 triangles).
 
 ## model-side-table-tall
 

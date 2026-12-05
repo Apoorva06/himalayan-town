@@ -10,7 +10,8 @@ import { windowLightTexture } from './signs';
 
 /** Snow on the roof and sills: the building's own until the town-wide snow system takes over (ownSnow = false). */
 function snowMaterial(): THREE.MeshStandardMaterial {
-  return new THREE.MeshStandardMaterial({ name: 'hof_snow', color: '#eef2f8', roughness: 0.85, emissive: '#1a2230', emissiveIntensity: 0.15, vertexColors: true });
+  // slightly bluish white; the shared snow set's colour and normal maps (textures/snow, CC0) are attached by the component
+  return new THREE.MeshStandardMaterial({ name: 'hof_snow', color: '#f1f6ff', roughness: 0.7, metalness: 0, emissive: '#0d1424', emissiveIntensity: 1, vertexColors: true, envMapIntensity: 0.6 });
 }
 
 /**
@@ -37,6 +38,7 @@ export function createVenueMaterials(fill = false): Record<string, THREE.Materia
   // small deodars in the planters: the library has no foliage yet, so a plain needle green (own work)
   out.evergreen = new THREE.MeshStandardMaterial({ name: 'hof_deodar_needles', color: '#2f4a32', roughness: 0.95, vertexColors: true, flatShading: true });
   out.glass = lanternGlass();
+  out.ice = new THREE.MeshStandardMaterial({ name: 'hof_icicles', color: '#e6f2ff', roughness: 0.12, transparent: true, opacity: 0.8, emissive: '#101a28', emissiveIntensity: 1, vertexColors: true });
   // the carved parrot emblems are painted (as carved signs in the hills often are): leaf green, a red beak
   out.paintGreen = new THREE.MeshStandardMaterial({ name: 'hof_paint_green', color: '#4f8a3c', roughness: 0.72, vertexColors: true });
   out.paintRed = new THREE.MeshStandardMaterial({ name: 'hof_paint_red', color: '#b0302a', roughness: 0.6, vertexColors: true });

@@ -560,57 +560,101 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
         if w > 0.3:
             wall[k] = 0
     log('pads done')
-    # 4. stream gully: the café's channel at the café's own water levels, then a gully falling on into the valley
-    sc = inp.levels['stream']
-    host = next((p for p in pads if p.id == sc.get('relativeTo')), None)
-    cafe_stream = load('internationalCafe.json').get('stream', {}).get('points', []) if host else []
+    # 4. the shared stream (config/streamTown.json, the V04 stream): each point gets a base height (the terrain's bank level
+    # there, never rising downstream, the café's reach at the café's floor); the banks are levelled to it and the trench
+    # carved out below the stream's own banks and water, which ride on the base (src/world/terrain/streamOnTerrain.ts)
     stream = None
-    if len(cafe_stream) >= 2:
-        ctrl = [(p['x'], p['z'], p['width'] / 2 + 0.3, host.level + p['level'] - sc['bedBelowWater'], sc['bankWidth']) for p in cafe_stream]
-        last = ctrl[-1]
-        for k, (x, z) in enumerate(sc['extend']):
-            ctrl.append((x, z, 0.9, None, sc['extendBankWidth']))
-        dense = []
-        for a in range(len(ctrl) - 1):
-            (ax, az, aw, ab, ak), (bx, bz, bw, bb, bk) = ctrl[a], ctrl[a + 1]
-            m = max(1, int(math.hypot(bx - ax, bz - az) / 0.5))
-            for t in range(m):
-                f = t / m
-                dense.append([ax + (bx - ax) * f, az + (bz - az) * f, aw + (bw - aw) * f, None if ab is None or bb is None else ab + (bb - ab) * f, ak + (bk - ak) * f, ab is not None and bb is None])
-        dense.append([ctrl[-1][0], ctrl[-1][1], ctrl[-1][2], ctrl[-1][3], ctrl[-1][4], False])
+    st_path = os.path.join(CONFIG, 'streamTown.json')
+    if variant == 'suggested' and os.path.exists(st_path):
+        with open(st_path, encoding='utf-8') as f:
+            st = json.load(f)
+        P = st['points']
+        near_idx = [i for i, p in enumerate(P) if not p['character'].startswith('waterfall')]
 
         def sample(x, z):
             fi, fj = (x - x0) / step, (z - z0) / step
-            i, j = min(n - 2, max(0, int(fi))), min(n - 2, max(0, int(fj)))
+            if fi < 0 or fj < 0 or fi > n - 1 or fj > n - 1:
+                return far_height(x, z)
+            i, j = min(n - 2, int(fi)), min(n - 2, int(fj))
             tx, tz = fi - i, fj - j
             a, b = H[j * n + i], H[j * n + i + 1]
             c, d = H[(j + 1) * n + i], H[(j + 1) * n + i + 1]
             return (a + (b - a) * tx) * (1 - tz) + (c + (d - c) * tx) * tz
-        # beyond the café: follow the ground down, never rising
-        for q, p in enumerate(dense):
-            if p[3] is None:
-                p[3] = min(dense[q - 1][3] - 0.01, sample(p[0], p[1]) - sc['extendDepth'])
-        bed = [p[3] for p in dense]
-        reach_max = max(p[2] + p[4] for p in dense)
-        xs = [p[0] for p in dense]; zs = [p[1] for p in dense]
-        for i, j, x, z in cells((min(xs), min(zs), max(xs), max(zs)), reach_max + 0.5):
-            best, bh, hw, bk = 1e9, 0.0, 0.0, 0.0
-            for q in range(len(dense) - 1):
-                ax, az = dense[q][0], dense[q][1]
-                if abs(x - ax) > reach_max + 1 or abs(z - az) > reach_max + 1:
-                    continue
-                d, t = seg_closest(x, z, ax, az, dense[q + 1][0], dense[q + 1][1])
-                if d < best:
-                    best, bh = d, bed[q] + (bed[q + 1] - bed[q]) * t
-                    hw, bk = dense[q][2], dense[q][4]
-            if best > hw + bk:
+        cafe_pad = next((p for p in pads if p.id == 'international_cafe'), None)
+        cb = st.get('cafeBank', {})
+        base = [0.0] * len(P)
+        pin = set()
+        for i in near_idx:
+            p = P[i]
+            if cafe_pad and (p['character'] in ('cafe', 'spring_pool') or (p['character'] in ('calm', 'rocky') and cb and cb['z0'] - 12 <= p['z'] <= cb['z1'] + 2 and abs(p['x'] - cb['x']) < 8)):
+                base[i] = cafe_pad.level
+                pin.add(i)
+            else:
+                base[i] = sample(p['x'], p['z'])
+        sm = base[:]
+        for i in near_idx:  # light smoothing, then never rising downstream
+            nb = [base[k] for k in near_idx if abs(k - i) <= 1]
+            sm[i] = sum(nb) / len(nb) if i not in pin else base[i]
+        pinned = pin
+        for a, b in reversed(list(zip(near_idx, near_idx[1:]))):  # upstream of the café's reach: at least as high
+            if a not in pinned:
+                sm[a] = max(sm[a], sm[b])
+        for a, b in zip(near_idx, near_idx[1:]):                   # downstream: never rising
+            if b not in pinned:
+                sm[b] = min(sm[b], sm[a])
+        base = [round(v, 3) for v in sm]
+        # the centreline as the stream draws it (Catmull-Rom through the near points)
+        dense = []
+        for a in range(len(near_idx) - 1):
+            i1, i2 = near_idx[a], near_idx[a + 1]
+            p1, p2 = P[i1], P[i2]
+            p0 = P[near_idx[a - 1]] if a > 0 else {'x': 2 * p1['x'] - p2['x'], 'z': 2 * p1['z'] - p2['z']}
+            p3 = P[near_idx[min(len(near_idx) - 1, a + 2)]]
+            L = math.hypot(p2['x'] - p1['x'], p2['z'] - p1['z'])
+            m = max(2, round(L / 0.35))
+            r1 = p1.get('bankRun', st['defaults']['bankRun']); r2 = p2.get('bankRun', st['defaults']['bankRun'])
+            for k in range(m):
+                t = k / m; t2 = t * t; t3 = t2 * t
+                cr = lambda A, B, C, D: 0.5 * (2 * B + (-A + C) * t + (2 * A - 5 * B + 4 * C - D) * t2 + (-A + 3 * B - 3 * C + D) * t3)
+                dense.append((cr(p0['x'], p1['x'], p2['x'], p3['x']), cr(p0['z'], p1['z'], p2['z'], p3['z']),
+                              (p1['width'] + (p2['width'] - p1['width']) * t) / 2,
+                              base[i1] + (base[i2] - base[i1]) * t,
+                              r1['village'] + (r2['village'] - r1['village']) * t, r1['forest'] + (r2['forest'] - r1['forest']) * t))
+        # bucket the samples (4 m cells) for the nearest-sample search
+        buckets = {}
+        for q, d in enumerate(dense):
+            buckets.setdefault((int(d[0] // 4), int(d[1] // 4)), []).append(q)
+        xs = [d[0] for d in dense]; zs = [d[1] for d in dense]
+        for i, j, x, z in cells((min(xs), min(zs), max(xs), max(zs)), 8.0):
+            best, bq = 1e9, -1
+            cx, cz = int(x // 4), int(z // 4)
+            for bx in (cx - 2, cx - 1, cx, cx + 1, cx + 2):
+                for bz in (cz - 2, cz - 1, cz, cz + 1, cz + 2):
+                    for q in buckets.get((bx, bz), ()):
+                        d2 = (dense[q][0] - x) ** 2 + (dense[q][1] - z) ** 2
+                        if d2 < best:
+                            best, bq = d2, q
+            if bq < 0:
                 continue
+            sx, sz, hw, bh, rv, rf = dense[bq]
+            a_, b_ = dense[max(0, bq - 1)], dense[min(len(dense) - 1, bq + 1)]
+            tx_, tz_ = b_[0] - a_[0], b_[1] - a_[1]
+            ln = math.hypot(tx_, tz_) or 1
+            side = (x - sx) * (-tz_ / ln) + (z - sz) * (tx_ / ln)  # > 0: the village side
+            half = hw + (rv if side >= 0 else rf)
+            dist = math.sqrt(best)
             k = j * n + i
-            carved = bh + (H[k] - bh) * smoothstep(hw, hw + bk, best)
-            if carved < H[k]:
-                H[k] = carved
-        stream = {'source': sc['source'], 'points': [[round(p[0], 2), round(p[1], 2), round(p[3], 3), round(p[2], 2)] for p in dense[::4]],
-                  'note': 'x, z, bed height (m), half width (m); the water sits bedBelowWater above the bed', 'bedBelowWater': sc['bedBelowWater']}
+            if dist < half - 0.3:
+                H[k] = bh - 2.0                      # under the stream's own water and banks
+                wall[k] = 0
+            elif locked[k]:
+                continue                             # a pad keeps its level (the stream's own banks meet it)
+            elif dist < half + 0.6:
+                H[k] = bh                            # the bank tops, level with the stream's own
+            elif dist < half + 4.5:
+                H[k] = bh + (H[k] - bh) * smoothstep(half + 0.6, half + 4.5, dist)
+        stream = {'source': 'streamTown.json', 'base': base,
+                  'note': 'base: metres added to each stream point (level, ground) so the stream rides on the terrain; 0 for the far waterfall'}
     log('stream done')
 
     def height_at(x, z):

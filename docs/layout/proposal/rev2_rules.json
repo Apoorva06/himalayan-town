@@ -68,24 +68,25 @@
    "granary_farm_3",
    "granary_bonfire_1",
    "granary_bonfire_2"
-  ]
+  ],
+  "cafeVisibilityRealFront": 8.7
  },
  "revision2": {
-  "walkingPoints": 257,
+  "walkingPoints": 292,
   "visibility": {
-   "craft_shop_1": 7.8,
-   "craft_shop_2": 18.3,
-   "craft_shop_3": 24.5,
-   "craft_shop_4": 11.3,
-   "craft_shop_5": 13.2,
-   "craft_shop_6": 10.5,
-   "international_cafe": 14.4,
+   "craft_shop_1": 7.2,
+   "craft_shop_2": 19.2,
+   "craft_shop_3": 24,
+   "craft_shop_4": 12.7,
+   "craft_shop_5": 14.7,
+   "craft_shop_6": 12,
+   "international_cafe": 13.4,
    "mountain_table": 17.1,
-   "chitthi_ghar": 37.4,
-   "fortune_cabin": 8.6,
-   "bookshop": 16.3
+   "chitthi_ghar": 35.3,
+   "fortune_cabin": 7.5,
+   "bookshop": 14.4
   },
-  "visibilityAverage": 16.3,
+  "visibilityAverage": 16.1,
   "corridors": {
    "arrival_tree": [],
    "square_stage": [],
@@ -98,6 +99,7 @@
    "onRoad": []
   },
   "blockedFronts": {},
-  "offValley": []
+  "offValley": [],
+  "cafeVisibilityRealFront": 9.6
  }
 }

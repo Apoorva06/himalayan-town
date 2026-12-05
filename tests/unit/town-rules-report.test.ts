@@ -31,6 +31,8 @@ it('arrangement report: current and revision 2', () => {
       corridors: corridorIntrusions(b, gd.corridors ?? RULES.corridors),
       overlaps: overlaps(b, gd.paths.filter((p) => !p.name.endsWith('door path'))),
       blockedFronts: blockedFronts(b), offValley: offValley(b),
+      // the International café's door and sign face south (its layout angle, -90, is the model's own frame, not its front)
+      cafeVisibilityRealFront: pct(visibilityScores(b.map((x) => (x.id === 'international_cafe' ? { ...x, rotationY: 0 } : x)), pts)).international_cafe,
     };
     console.log(name, JSON.stringify(out[name]));
   }

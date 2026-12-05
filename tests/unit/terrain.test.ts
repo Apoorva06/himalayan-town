@@ -122,3 +122,19 @@ describe('regeneration determinism', () => {
     for (const s of wallStones(w.points, 7)) { expect(s.y).toBeGreaterThanOrEqual(lo); expect(s.y).toBeLessThanOrEqual(hi) }
   })
 })
+
+describe('the shared stream on the terrain', async () => {
+  const { streamOnTerrain } = await import('../../src/world/terrain/streamOnTerrain')
+  const cfg = (await import('../../src/world/config/streamTown.json')).default as unknown as Parameters<typeof streamOnTerrain>[0]
+  it('has a base height for every stream point and its water never runs uphill', () => {
+    expect(meta.stream?.base.length).toBe(cfg.points.length)
+    const moved = streamOnTerrain(cfg, meta.stream!.base)
+    const near = moved.points.filter((p) => !p.character.startsWith('waterfall'))
+    for (let i = 1; i < near.length; i++) expect(near[i].level, `point ${i}`).toBeLessThanOrEqual(near[i - 1].level + 1e-6)
+  })
+  it('keeps the café reach at the café floor (the deck rides at the café pad level)', () => {
+    const moved = streamOnTerrain(cfg, meta.stream!.base) as unknown as { cafe: { deck: { level: number } } }
+    const pad = meta.pads.find((p) => p.id === 'international_cafe')!.level
+    expect(Math.abs(moved.cafe.deck.level - pad)).toBeLessThan(0.02)
+  })
+})

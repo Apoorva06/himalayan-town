@@ -44,6 +44,32 @@ def front(b, extra=0.8):
     return (round(cx + math.sin(r) * extra, 2), round(cz + math.cos(r) * extra, 2))
 
 
+def smooth_pts(pts, n=6):
+    """Catmull-Rom through the control points (metres), n steps per span."""
+    out = []
+    P = [pts[0]] + pts + [pts[-1]]
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for k in range(n):
+            t = k / n
+            out.append([round(0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t ** 3), 2) for j in (0, 1)])
+    out.append(list(pts[-1]))
+    return out
+
+
+def door_report(buildings, paths, sq_r, override):
+    """Distance from every venue's and shop's door to the network (a road, the square or a door path)."""
+    out = {}
+    for b in buildings:
+        if b['kind'] not in ('venue', 'shop'):
+            continue
+        d = override.get(b['id']) or front(b, 0.4)
+        on_sq = math.hypot(*d) - sq_r
+        best = min(seg_dist(d, p['points'][i - 1], p['points'][i]) - p['width'] / 2 for p in paths if not p['hidden'] for i in range(1, len(p['points'])))
+        out[b['id']] = round(max(0, min(best, on_sq)), 2)
+    return out
+
+
 def main():
     plan = load(OUT / 'drawing_plan.json')
     current = load(CFG / 'townBuildings.json')
@@ -69,9 +95,34 @@ def main():
 
     # ---------- ground ----------
     paths = [{'name': p['name'], 'kind': p['kind'], 'width': p['width'], 'hidden': p['hidden'], 'points': p['points']} for p in plan['paths']]
-    # kept from today's ground: the café's hidden steps to the spring and on to the small fire (spring and café unchanged)
-    for name in ('Cafe to spring', 'Spring to small fire'):
-        paths.append(next(p for p in ground_now['paths'] if p['name'] == name))
+    # kept from today's ground: the café's hidden steps to the spring's west bank (spring and café unchanged). The small fire
+    # and its path go: the shared stream's north-east inflow and its ritual space are there now (streamTown.json).
+    paths.append(next(p for p in ground_now['paths'] if p['name'] == 'Cafe to spring'))
+    stream = load(CFG / 'streamTown.json')
+    # the hidden trail from the stars now follows the stream's stone steps from the pool's north-west bank (stream_town.py)
+    for p in paths:
+        if p['name'] == 'Hidden trail down to the spring':
+            p['name'] = 'Stone steps to the stars (hidden)'
+            p['points'] = [[26.1, -37.35], [28.4, -40.2]] + [list(q) for q in stream['steps']['points']]
+    # the stream's village-side walk along the calm stretch
+    side = next(q for q in stream['paths'] if q['id'] == 'PATH_STREAMSIDE')
+    paths.append({'name': 'Streamside walk', 'kind': 'secondary', 'width': 1.6, 'hidden': False, 'points': side['points']})
+    # the International café's lanes (user, 5 Dec 2026: "no road to the International café"), from the café's own data:
+    # the front door is the middle of IC doors.main on the south wall, the rear door IC doors.rear on the north wall
+    ic = load(CFG / 'internationalCafe.json')
+    ox = ic['centre']['x'] - ic['outer']['w'] / 2 + ic['wall']
+    front_z = ic['centre']['z'] + ic['outer']['d'] / 2
+    rear_z = ic['centre']['z'] - ic['outer']['d'] / 2
+    door_x = round(ox + sum(ic['doors']['main']['span']) / 2, 2)
+    rear_x = round(ox + sum(ic['doors']['rear']['span']) / 2, 2)
+    cafe_front = [door_x, round(front_z + 2.2, 2)]  # the threshold, past the potted firs either side of the door
+    paths.append({'name': 'Café lane (square to the International café)', 'kind': 'main', 'width': 3.2, 'hidden': False,
+                  'points': smooth_pts([[1.2, -13.5], [6.0, -14.4], [11.0, -14.7], [15.5, -13.7], [19.5, -13.3], [22.4, -14.3], cafe_front])})
+    for p in paths:
+        if p['name'].startswith('Lane to the International'):  # from the upper path: round to the café's rear door (the path to the bridge)
+            p['points'] = p['points'] + [[24.4, -28.6], [rear_x, round(rear_z - 2.0, 2)]]
+    paths.append({'name': 'Café to the streamside walk', 'kind': 'secondary', 'width': 1.8, 'hidden': False,
+                  'points': smooth_pts([[door_x + 2.2, cafe_front[1] + 0.4], [28.3, -14.0], [30.6, -10.8], side['points'][0]])})
     # door paths: each venue's front joins the nearest visible road or open place (straight or one corner, at most 15 m (houses 20 m), only when
     # nothing stands in the way); a door that opens onto the square needs none
     sq_r = plan['square']['radius']
@@ -80,9 +131,11 @@ def main():
     open_places = [pl for pl in plan['places'] if pl['name'] in ('Stargazing terrace', 'Forest bonfire', 'Welcome garden')]
     door_paths = []
     for b in blds:
-        if b['kind'] not in ('venue', 'house') or b.get('model') == 'granary_a':
+        if b['kind'] not in ('venue', 'house', 'shop') or b.get('model') == 'granary_a' or b['id'] == 'international_cafe':
             continue
         house = b['kind'] == 'house'
+        if b['kind'] == 'shop':
+            door = front(b, 0.4)
         door = front(b)
         if math.hypot(*door) < sq_r + 3:
             continue
@@ -105,7 +158,7 @@ def main():
                 d = math.dist(door, q)
                 if d < best[0]:
                     best, hid = (d, q), False
-        if best[0] < 1.0 or best[0] > (20 if house else 15):
+        if best[0] < (1.5 if b['kind'] == 'shop' else 1.0) or best[0] > (20 if house else 15):
             continue
         q = best[1]
         r = math.radians(b['rotationY'])
@@ -126,7 +179,7 @@ def main():
     areas = []
     for pl in plan['places']:
         name = WG_NAME if pl['name'].startswith('The Whispering Garden') else pl['name']
-        if name in ('Christmas square', 'Arrival portal'):
+        if name in ('Christmas square', 'Arrival portal', 'Small fire'):
             continue
         areas.append({'name': name, 'centre': pl['centre'], 'rx': pl['radius'][0], 'rz': pl['radius'][1],
                       'hidden': name in ('Secret spring', 'Small fire'), 'elevation': elev.get(name, elev.get('Harsingar garden', 0) if name == WG_NAME else 0)})
@@ -156,7 +209,8 @@ def main():
               'square': {'outline': outline, 'tree': fir, 'bays': [{'id': 'wishing_tree_ring', 'centre': wt['ring']['centre'], 'r': wt['ring']['r']}]},
               'arrival': ground_now['arrival'], 'areas': areas, 'paths': paths, 'carts': [],
               'corridors': corridors, 'soundZones': sound,
-              'whisperingGarden': {**wg, 'name': WG_NAME}, 'wishingTree': wt}
+              'whisperingGarden': {**wg, 'name': WG_NAME}, 'wishingTree': wt,
+              'stream': {'config': 'streamTown.json', 'note': 'the shared stream (W08.1) along this layout; tools/layout/stream_town.py'}}
     write(CFG / 'townGround.proposal.json', ground)
 
     # ---------- extras ----------
@@ -201,12 +255,13 @@ def main():
         {'id': 'spring_nook', 'label': 'Spring nook', 'x': sp[0], 'z': sp[1], 'r': 2.5, 'seats': 2, 'why': 'silent; behind the café'},
         {'id': 'stars_terrace', 'label': 'Stargazing terrace', 'x': sk[0], 'z': sk[1], 'r': 4.0, 'seats': 6, 'why': 'silent; open sky'},
     ]
-    cafe = load(CFG / 'internationalCafe.json')
-    stream = [[p['x'], p['z']] for p in cafe['stream']['points']]
+    stream = [[p['x'], p['z']] for p in load(CFG / 'streamTown.json')['points'][2:]]  # the shared stream's near course (streamTown.json)
+    stream_data = load(CFG / 'streamTown.json')
     extras = {'comment': 'Layout revision 2 companion data (approved 5 Dec 2026; generated by tools/layout/rev2_proposal.py). Pockets, vegetation slots, '
                          'benches, the café stream and the arrival reveal are data shown as markers in the placement tool. Terraces, walls and steps '
                          'wait for the W01 height model (redone for revision 2).',
               'pockets': pockets, 'terraces': [], 'walls': [], 'steps': [], 'trees': trees, 'stream': stream,
+              'streamSteps': stream_data['steps']['points'], 'bridge': stream_data['bridge'],
               'benches': [{'pocket': p['id'], 'x': p['x'], 'z': p['z'], 'seats': p['seats']} for p in pockets if p['seats']],
               'reveal': [{'at_m': d, 'note': n} for d, n in [
                   (0, 'gate: the welcome garden and the welcome-host cottage; the fir glimpsed up the street'),
@@ -220,6 +275,7 @@ def main():
     # ---------- metrics ----------
     nodes, edges = network(paths, outline)
     doors = {b['id']: front(b) for b in blds}
+    doors['international_cafe'] = tuple(cafe_front)
     places = {'gate': (-0.9, 52.0), 'square_tree': tuple(fir), 'stage_audience': (pockets[2]['x'], pockets[2]['z']), 'wishing_tree': tuple(wt['ring']['centre']),
               'bonfire': tuple(fb), 'whispering_garden': tuple(wg['centre']), 'spring': tuple(sp), 'stars': tuple(sk),
               'international_cafe_door': doors['international_cafe'], 'mountain_table_door': doors['mountain_table'], 'chitthi_ghar': doors['chitthi_ghar'],
@@ -255,7 +311,7 @@ def main():
         if d > 0.05 or abs(c['rotationY'] - b['rotationY']) > 0.05:
             moves.append({'id': b['id'], 'kind': b['kind'], 'venue': b.get('venue'), 'from': [c['x'], c['z'], c['rotationY']], 'to': [b['x'], b['z'], b['rotationY']],
                           'metres': round(d, 1), 'dx': round(b['x'] - c['x'], 1), 'dz': round(b['z'] - c['z'], 1), 'turn': round(b['rotationY'] - c['rotationY'], 1)})
-    metrics = {'revision': 2, 'walks': walks, 'acoustic': acoustic, 'removed': removed, 'moves': moves,
+    metrics = {'revision': 2, 'walks': walks, 'doorToNetwork_m': door_report(blds, paths, sq_r, {'international_cafe': cafe_front}), 'acoustic': acoustic, 'removed': removed, 'moves': moves,
                'whisperingGarden': {'stageDistance_m': wg['stageDistance_m'], 'musicAllowance': 0},
                'wishingTree': wt['slot'],
                'allowances': {'square': 1.0, 'lanes': 0.5, 'main bonfire': 0.15, 'café': 0.2, 'community hall': 0.1, 'whispering garden / spring / reading / stars': 0},

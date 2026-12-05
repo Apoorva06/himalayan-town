@@ -20,7 +20,7 @@ const VIEWS = {
   '02_arrival_up_the_street': [-0.9, 1.7, 53, -0.5, 2.6, 28],
   '03_square_down_to_valley': [0.5, 1.75, 9.5, -2, -16, 150, true],
   '04_cafe_balcony_valley': [32.6, 4.3, -18.5, 140, -26, -14, true, true],
-  '05_bonfire_clearing': [fb[0] + 9, 1.8, fb[1] + 11, fb[0], 0.6, fb[1]],
+  '05_bonfire_clearing': [fb[0] - 7, 2.2, fb[1] - 10, fb[0] + 3, 0.4, fb[1] + 4],
   '06_spring_and_stargazing': [sp[0] - 9, 2.0, sp[1] + 6, sk[0] + 2, 0.5, sk[1]],
   '07_farm_terraces': [farm.x + 2, 6, farm.z - 16, farm.x + 18, -2.0, farm.z + 12],
   '08_street_from_square': [1.5, 1.7, 14, -2, 1.6, 44],
@@ -55,7 +55,7 @@ if (process.argv.includes('--perf')) {
   const poses = { arrival: VIEWS['02_arrival_up_the_street'], square: VIEWS['03_square_down_to_valley'], street: VIEWS['08_street_from_square'], cafe_balcony: VIEWS['04_cafe_balcony_valley'], overview: VIEWS['01_panorama'] }
   const out = {}
   for (const tier of ['high', 'low']) {
-    await page.addInitScript((q) => { try { const k = Object.keys(localStorage).find((x) => x.includes('settings')) ?? 'himalayan-town-settings'; const v = JSON.parse(localStorage.getItem(k) ?? '{}'); localStorage.setItem(k, JSON.stringify({ ...(v.state ? v : { state: v }), state: { ...(v.state ?? v), quality: q } })) } catch { /* default tier */ } }, tier)
+    await page.addInitScript((q) => { try { const k = 'himalayan-town-settings'; const v = JSON.parse(localStorage.getItem(k) ?? '{}'); localStorage.setItem(k, JSON.stringify({ ...(v.state ? v : { state: v }), state: { ...(v.state ?? v), quality: q } })) } catch { /* default tier */ } }, tier)
     await open('dusk', '&perf')
     for (const [name, v] of Object.entries(poses)) {
       await place(v)

@@ -1,0 +1,169 @@
+{
+  "comment": "Shared town stream, prototype route (W08.1). Town coordinates (metres, x east, z south). Levels are metres relative to the cafe floor / town ground (0). Points run downstream. The cafe stretch reproduces src/world/config/internationalCafe.json 'stream' verbatim (points 10-23), so the cafe's own water can be replaced by this stream. Everything else is a sample route: the final route, gradients and sightlines are set at terrain integration. Anchors along the stream use 'u' = point index + fraction. Sides: 'village' (the cafe and village bank: west of the cafe reach, south of the village stretch) and 'forest' (the explorers' side, reached only over the bridge). groundForest overrides ground on the forest side.",
+  "version": 1,
+  "defaults": { "bankRun": { "village": 1.2, "forest": 1.0 }, "bedDepth": 0.3, "sampleStep": 0.35, "farStep": 4.0 },
+  "points": [
+    { "x": 14.3, "z": -188.5, "width": 2.2, "level": 68.0, "character": "waterfall_far", "ground": 68.0 },
+    { "x": 14.4, "z": -186.4, "width": 3.2, "level": 50.0, "character": "waterfall_far", "ground": 50.0 },
+    { "x": 21.0, "z": -68.0, "width": 1.5, "level": 4.2, "character": "rocky", "ground": 4.95, "bankRun": { "village": 1.7, "forest": 1.4 } },
+    { "x": 23.6, "z": -60.5, "width": 1.8, "level": 3.3, "character": "rocky", "ground": 4.0, "bankRun": { "village": 1.5, "forest": 1.8 } },
+    { "x": 26.6, "z": -53.5, "width": 1.6, "level": 2.4, "character": "rocky", "ground": 3.05, "bankRun": { "village": 1.9, "forest": 1.3 } },
+    { "x": 29.6, "z": -47.4, "width": 2.0, "level": 1.5, "character": "rocky", "ground": 2.15, "bankRun": { "village": 1.4, "forest": 1.7 } },
+    { "x": 31.4, "z": -43.6, "width": 1.7, "level": 0.55, "character": "rocky", "ground": 1.15, "bankRun": { "village": 1.3, "forest": 1.4 } },
+    { "x": 32.9, "z": -41.0, "width": 2.6, "level": 0.0, "character": "spring_pool", "ground": 0.3, "bankRun": { "village": 0.9, "forest": 0.9 } },
+    { "x": 33.9, "z": -39.3, "width": 4.2, "level": 0.0, "character": "spring_pool", "ground": 0.3, "bankRun": { "village": 0.8, "forest": 0.8 } },
+    { "x": 33.75, "z": -37.5, "width": 2.8, "level": 0.0, "character": "spring_pool", "ground": 0.3, "bankRun": { "village": 0.8, "forest": 0.8 } },
+    { "x": 34.0, "z": -36.2, "width": 0.8, "level": 0.0, "character": "rocky", "ground": 0.3 },
+    { "x": 35.6, "z": -35.0, "width": 1.0, "level": -0.9, "character": "rocky", "ground": 0.0 },
+    { "x": 36.6, "z": -33.2, "width": 1.2, "level": -1.0, "character": "rocky", "ground": 0.0 },
+    { "x": 36.4, "z": -31.0, "width": 1.3, "level": -1.05, "character": "calm", "ground": 0.0 },
+    { "x": 35.7, "z": -28.6, "width": 1.4, "level": -1.12, "character": "calm", "ground": 0.0 },
+    { "x": 34.9, "z": -26.6, "width": 1.8, "level": -1.2, "character": "cafe", "ground": 0.0 },
+    { "x": 34.8, "z": -24.0, "width": 2.2, "level": -1.25, "character": "cafe", "ground": 0.0 },
+    { "x": 34.8, "z": -20.0, "width": 2.2, "level": -1.25, "character": "cafe", "ground": 0.0 },
+    { "x": 34.8, "z": -16.0, "width": 2.2, "level": -1.25, "character": "cafe", "ground": 0.0 },
+    { "x": 34.9, "z": -14.3, "width": 2.2, "level": -1.25, "character": "cafe", "ground": 0.0 },
+    { "x": 35.6, "z": -12.2, "width": 1.8, "level": -1.35, "character": "calm", "ground": 0.0 },
+    { "x": 37.2, "z": -9.8, "width": 1.4, "level": -1.45, "character": "calm", "ground": -0.2 },
+    { "x": 39.6, "z": -8.0, "width": 1.4, "level": -1.55, "character": "calm", "ground": -0.45 },
+    { "x": 42.5, "z": -7.2, "width": 1.4, "level": -1.6, "character": "calm", "ground": -0.75 },
+    { "x": 46.4, "z": -6.5, "width": 2.0, "level": -1.66, "character": "calm", "ground": -0.95, "groundForest": -0.75 },
+    { "x": 50.2, "z": -5.0, "width": 2.7, "level": -1.72, "character": "calm", "ground": -1.05, "groundForest": -0.85, "bankRun": { "village": 0.8, "forest": 1.4 } },
+    { "x": 53.4, "z": -2.4, "width": 3.0, "level": -1.78, "character": "calm", "ground": -1.1, "groundForest": -0.9, "bankRun": { "village": 0.8, "forest": 1.4 } },
+    { "x": 55.6, "z": 1.2, "width": 2.5, "level": -1.84, "character": "calm", "ground": -1.15, "groundForest": -0.95 },
+    { "x": 56.8, "z": 4.8, "width": 2.0, "level": -1.9, "character": "calm", "ground": -1.2, "groundForest": -1.0 },
+    { "x": 57.4, "z": 6.6, "width": 1.8, "level": -1.95, "character": "cascade", "ground": -1.3, "groundForest": -1.2 },
+    { "x": 57.52, "z": 6.92, "width": 1.9, "level": -2.0, "character": "cascade", "ground": -1.45, "bed": 0.15 },
+    { "x": 57.6, "z": 7.12, "width": 1.9, "level": -2.42, "character": "cascade", "ground": -1.7, "bed": 0.15 },
+    { "x": 57.7, "z": 7.4, "width": 2.0, "level": -2.47, "character": "cascade", "ground": -1.85, "bed": 0.15 },
+    { "x": 57.78, "z": 7.6, "width": 2.0, "level": -2.88, "character": "cascade", "ground": -2.05, "bed": 0.15 },
+    { "x": 57.9, "z": 7.88, "width": 2.1, "level": -2.93, "character": "cascade", "ground": -2.2, "bed": 0.15 },
+    { "x": 58.0, "z": 8.1, "width": 2.2, "level": -3.25, "character": "cascade", "ground": -2.3, "bed": 0.3 },
+    { "x": 58.5, "z": 9.0, "width": 2.7, "level": -3.3, "character": "cascade", "ground": -2.45, "bed": 0.75, "bankRun": { "village": 1.2, "forest": 1.0 } },
+    { "x": 59.7, "z": 11.0, "width": 1.7, "level": -3.45, "character": "cascade", "ground": -2.7, "groundForest": -2.7 },
+    { "x": 59.5, "z": 15.6, "width": 1.5, "level": -3.8, "character": "cascade", "ground": -3.0, "groundForest": -3.0 },
+    { "x": 62.0, "z": 20.2, "width": 1.4, "level": -4.3, "character": "cascade", "ground": -3.5, "groundForest": -3.5 },
+    { "x": 61.8, "z": 26.0, "width": 1.2, "level": -4.9, "character": "cascade", "ground": -4.0, "groundForest": -4.0 }
+  ],
+  "cafeBank": { "comment": "internationalCafe.json stream.cafeBank: the pebble shore and retaining wall under the balcony (left side).", "x": 31.0, "z0": -26.6, "z1": -14.3, "topLevel": -0.9, "blend": 2.0 },
+  "retainingWalls": [
+    { "id": "WALL_VILLAGE_1", "side": "village", "from": 24.6, "to": 26.4, "top": -1.5, "comment": "dry-stone wall where the village edge comes close; bank top dropped, path stays at 0" }
+  ],
+  "bridge": {
+    "id": "BRIDGE_EXPLORERS", "comment": "The only crossing. The cafe's footbridge IS the explorers' bridge (user, 4 Dec 2026): cafe numbers, explorers' style.",
+    "x0": 33.2, "x1": 38.0, "z": -28.6, "width": 1.8, "deck": 0.0, "railHeight": 0.95, "style": "old_rustic", "sag": 0.06
+  },
+  "sign": {
+    "id": "SIGN_FOR_THE_CURIOUS", "x": 33.0, "z": -27.62, "y": 1.1, "yaw": -0.22, "tilt": 0.07, "width": 0.62, "height": 0.34,
+    "en": "For the Curious", "hi": "जिज्ञासुओं के लिए", "font": "fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf"
+  },
+  "paths": [
+    { "id": "PATH_SPRING", "comment": "internationalCafe.json path; ends at the pool's edge landing instead of the pool centre", "width": 1.1,
+      "points": [[27.25, -26.5], [29.2, -28.5], [31.4, -29.2], [33.2, -28.6], [38.0, -28.6], [39.6, -31.0], [39.8, -35.2], [37.2, -37.9]] },
+    { "id": "PATH_TO_STEPS", "width": 0.9, "points": [[39.8, -35.2], [40.3, -37.4], [40.6, -39.0]] },
+    { "id": "PATH_STREAMSIDE", "comment": "village side walk along the gentle stretch", "width": 1.3,
+      "points": [[36.2, -9.6], [38.6, -6.4], [42.4, -5.0], [46.0, -4.4], [49.4, -2.9], [52.2, -0.4], [53.8, 3.0], [54.6, 6.6]] }
+  ],
+  "steps": {
+    "id": "STEPS_TO_TRAIL", "comment": "irregular natural stone steps from the spring pool into the deodars (hidden trail, tower, stargazing). No lights beyond the first lantern.",
+    "points": [[40.6, -39.5], [41.3, -40.3], [42.1, -41.0], [42.8, -41.9], [43.4, -42.9], [44.2, -43.7], [44.8, -44.8], [45.7, -45.6], [46.2, -46.8], [47.1, -47.6], [47.6, -48.8], [48.5, -49.6], [49.0, -50.9], [49.9, -51.8]],
+    "width": 1.0, "footprints": 6
+  },
+  "hills": [
+    { "comment": "the explorers' high ground: the steps climb this", "x": 54.0, "z": -54.0, "r": 26.0, "h": 6.5 },
+    { "comment": "forest slope across the village stretch", "x": 54.0, "z": -16.0, "r": 14.0, "h": 2.0 },
+    { "comment": "mountain flank above the rocky upstream", "x": 14.0, "z": -74.0, "r": 24.0, "h": 6.0 },
+    { "comment": "the forest falls away below the cascade, so the stream leaves out of sight", "x": 66.0, "z": 30.0, "r": 16.0, "h": -3.0 }
+  ],
+  "lanterns": [
+    { "id": "LANTERN_FIRST_STEP", "x": 40.15, "z": -39.95, "kind": "post", "comment": "one lantern at the first step; darkness beyond" },
+    { "id": "LANTERN_VILLAGE_1", "x": 45.6, "z": -3.7, "kind": "post" },
+    { "id": "LANTERN_VILLAGE_2", "x": 53.1, "z": 1.9, "kind": "post" }
+  ],
+  "seats": [
+    { "id": "SEAT_RITUAL_1", "kind": "rock", "x": 38.4, "z": -40.55, "r": 0.34, "h": 0.42, "area": "ritual_space" },
+    { "id": "SEAT_RITUAL_2", "kind": "rock", "x": 36.75, "z": -41.05, "r": 0.36, "h": 0.4, "area": "ritual_space" },
+    { "id": "SEAT_RITUAL_3", "kind": "rock", "x": 38.3, "z": -39.0, "r": 0.3, "h": 0.36, "area": "ritual_space" },
+    { "id": "SEAT_STREAM_1", "kind": "rock", "x": 47.6, "z": -3.6, "r": 0.38, "h": 0.44, "area": "village" },
+    { "id": "SEAT_STREAM_2", "kind": "rock", "x": 54.6, "z": 0.4, "r": 0.4, "h": 0.42, "area": "village" }
+  ],
+  "outcrops": [
+    { "id": "ROCK_BEND_1", "x": 49.2, "z": -8.6, "r": 1.6, "h": 1.5, "comment": "the village bend follows this formation (forest side)" },
+    { "id": "ROCK_BEND_2", "x": 56.9, "z": -1.4, "r": 1.4, "h": 1.3 },
+    { "id": "ROCK_POOL_LIP", "x": 30.6, "z": -41.9, "r": 1.0, "h": 0.8, "comment": "the inflow drops into the pool beside it" },
+    { "id": "ROCK_CASCADE", "x": 59.6, "z": 7.6, "r": 1.3, "h": 1.2 }
+  ],
+  "iceEdges": [
+    { "id": "ICE_POOL_W", "side": "village", "from": 7.3, "to": 8.6, "reach": 0.45 },
+    { "id": "ICE_VILLAGE_R", "side": "forest", "from": 25.2, "to": 26.3, "reach": 0.4 },
+    { "id": "ICE_BEND_L", "side": "village", "from": 27.1, "to": 27.7, "reach": 0.3 }
+  ],
+  "cascadeSteps": { "comment": "stepped rocks the cascade spills over (u at the edge of each step), and the plunge pool", "edges": [30.0, 32.0, 34.0], "plungePool": 35.0 },
+  "reflection_spot": { "id": "REFLECTION_SPOT", "x": 35.3, "z": -39.1, "y": 0.0, "radius": 1.6, "section": "spring_pool",
+    "comment": "ritual hook: kneel at the pool's north-east edge and see your face. High tier: real-time planar reflection here." },
+  "ritual_space": { "id": "RITUAL_SPACE", "x": 37.3, "z": -39.9, "r": 1.25, "edge": [36.3, -39.6], "seats": ["SEAT_RITUAL_1", "SEAT_RITUAL_2", "SEAT_RITUAL_3"],
+    "ledge": { "x": 36.05, "z": -39.55, "yaw": 1.45, "w": 1.1, "d": 0.75, "y": 0.13, "comment": "a flat kneeling stone reaching a little over the still water: lean over it to see your face" },
+    "people": 3, "comment": "room for 2-3 people to stand or kneel at the still water; no wish UI yet" },
+  "mirrors": [
+    { "id": "MIRROR_POOL", "from": 7.0, "to": 10.0, "tiers": ["low", "high"], "resolution": { "low": 128, "high": 512 }, "maxDistance": 16, "comment": "hidden behind the screen shrubs from the cafe, so it only renders when you are at the pool" },
+    { "id": "MIRROR_BRIDGE_REACH", "from": 13.6, "to": 16.4, "tiers": ["high"], "resolution": { "high": 256 }, "maxDistance": 40,
+      "comment": "calm reach under and just below the bridge, seen from the balcony" }
+  ],
+  "sounds": [
+    { "id": "SND_SPRING", "file": "audio/stream/spring-trickle.mp3", "u": 9.6, "radius": 14, "gain": 0.55 },
+    { "id": "SND_ROCKY", "file": "audio/stream/rocky-rush.mp3", "u": 4.2, "radius": 18, "gain": 0.6 },
+    { "id": "SND_VILLAGE", "file": "audio/stream/village-murmur.mp3", "u": 18.0, "radius": 16, "gain": 0.5 },
+    { "id": "SND_VILLAGE_2", "file": "audio/stream/village-murmur.mp3", "u": 25.5, "radius": 16, "gain": 0.5 },
+    { "id": "SND_CASCADE", "file": "audio/stream/cascade-fall.mp3", "u": 34.5, "radius": 20, "gain": 0.75 }
+  ],
+  "mist": [
+    { "from": 2.0, "to": 6.8, "density": 0.7 },
+    { "from": 7.0, "to": 9.8, "density": 1.0 },
+    { "from": 13.0, "to": 23.0, "density": 0.55 },
+    { "from": 24.0, "to": 29.0, "density": 0.8 },
+    { "from": 29.0, "to": 38.0, "density": 1.0 }
+  ],
+  "waterfall": { "id": "WATERFALL_FAR", "x": 14.3, "z": -186.5, "top": 68.0, "foot": 50.0, "width": 2.6, "yaw": 0.08,
+    "comment": "distant glimpse from the square: a flowing card and a little mist, never the close-up shader" },
+  "vegetation_slots": [
+    { "id": "VEG_S01", "species": "deodar", "x": 18.6, "z": -64.0, "scale": 1.1 },
+    { "id": "VEG_S02", "species": "deodar", "x": 26.4, "z": -63.5, "scale": 1.0 },
+    { "id": "VEG_S03", "species": "deodar", "x": 22.0, "z": -54.6, "scale": 0.95 },
+    { "id": "VEG_S04", "species": "blue_pine", "x": 30.2, "z": -56.0, "scale": 0.9 },
+    { "id": "VEG_S05", "species": "deodar", "x": 26.0, "z": -46.8, "scale": 1.05 },
+    { "id": "VEG_S06", "species": "silver_fir", "x": 33.0, "z": -49.5, "scale": 1.0 },
+    { "id": "VEG_S07", "species": "deodar", "x": 42.6, "z": -45.0, "scale": 1.1, "note": "steps pass between S07 and S08" },
+    { "id": "VEG_S08", "species": "deodar", "x": 46.2, "z": -42.6, "scale": 1.15 },
+    { "id": "VEG_S09", "species": "deodar", "x": 45.6, "z": -49.4, "scale": 1.2 },
+    { "id": "VEG_S10", "species": "silver_fir", "x": 50.6, "z": -48.0, "scale": 1.1 },
+    { "id": "VEG_S11", "species": "deodar", "x": 48.0, "z": -54.0, "scale": 1.25, "note": "the steps vanish behind this one" },
+    { "id": "VEG_S12", "species": "blue_pine", "x": 52.0, "z": -52.4, "scale": 1.0 },
+    { "id": "VEG_S13", "species": "wild_cherry", "x": 40.8, "z": -36.0, "scale": 0.8, "note": "cherry blossom reflected in the pool" },
+    { "id": "VEG_S14", "species": "willow", "x": 30.4, "z": -38.8, "scale": 0.8, "note": "future: willow leaning over the pool (stand-in until the library has it)" },
+    { "id": "VEG_S15", "species": "deodar", "x": 41.2, "z": -27.0, "scale": 1.0 },
+    { "id": "VEG_S16", "species": "blue_pine", "x": 41.6, "z": -19.0, "scale": 0.9 },
+    { "id": "VEG_S17", "species": "wild_cherry", "x": 38.6, "z": -14.2, "scale": 0.75, "note": "blossom across the water from the balcony" },
+    { "id": "VEG_S18", "species": "poplar", "x": 33.6, "z": -9.0, "scale": 0.9, "note": "future: poplar on the village side" },
+    { "id": "VEG_S19", "species": "deodar", "x": 49.0, "z": -12.2, "scale": 1.0 },
+    { "id": "VEG_S20", "species": "silver_fir", "x": 55.2, "z": -6.8, "scale": 1.0 },
+    { "id": "VEG_S21", "species": "willow", "x": 51.4, "z": -1.0, "scale": 0.85, "note": "future: willow at the wide bend" },
+    { "id": "VEG_S22", "species": "deodar", "x": 61.6, "z": 4.6, "scale": 1.15 },
+    { "id": "VEG_S23", "species": "deodar", "x": 55.0, "z": 10.0, "scale": 1.1 },
+    { "id": "VEG_S24", "species": "blue_pine", "x": 62.6, "z": 12.4, "scale": 1.0, "note": "the cascade vanishes between S22-S25" },
+    { "id": "VEG_S25", "species": "deodar", "x": 57.0, "z": 17.0, "scale": 1.2 },
+    { "id": "VEG_S26", "species": "deodar", "x": 64.6, "z": 18.6, "scale": 1.1 },
+    { "id": "VEG_S28", "species": "deodar", "x": 59.4, "z": 23.4, "scale": 1.2, "note": "the stream vanishes behind it" },
+    { "id": "VEG_S27", "species": "silver_fir", "x": 38.4, "z": -45.2, "scale": 0.95 }
+  ],
+  "cafe": {
+    "comment": "stand-in numbers copied from internationalCafe.json (balcony, viewCheck) and tools/cafe/cafe_round3c.py for the prototype and the view tests. At integration read them from the cafe config instead.",
+    "building": { "x0": 19.0, "x1": 31.0, "z0": -26.5, "z1": -17.5, "wall": 0.4, "height": 7.0 },
+    "deck": { "x0": 31.0, "x1": 33.6, "z0": -22.8, "z1": -14.3, "level": 0.0 },
+    "deckSeats": [[33.15, -22.47], [33.15, -21.43], [33.15, -20.77], [33.15, -19.73], [33.15, -19.07], [33.15, -18.03], [33.15, -17.37], [33.15, -16.33], [33.15, -15.67], [33.15, -14.63]],
+    "bayU": 10.4, "bayV": [0.52, 1.17, 1.83, 2.48], "bayLedgeU": [10.7, 11.15], "bayGlassV": [0.15, 2.85],
+    "screen": [[23.2, -31.4, 1.4], [25.6, -32.2, 1.5], [28.1, -32.6, 1.5], [30.6, -32.7, 1.5], [33.1, -32.8, 1.5], [34.4, -33.8, 1.1], [38.2, -33.4, 0.8], [21.0, -30.4, 1.3]],
+    "viewRules": { "bankMaxNearBridge": 0.3, "bankBandZ": [-28.0, -23.0], "signAboveDeck": 0.8, "signFaceTowards": [33.0, -19.0], "lowPlantingCorner": [31.5, -23.0, 1.5] },
+    "eye": 1.2, "sill": 0.45, "ledge": 0.65, "toe": 0.1, "nearEdge": 33.7, "wide": 2.2,
+    "shore": [[31.0, -0.9], [32.4, -1.12], [33.7, -1.25]], "viewWater": -1.25
+  }
+}

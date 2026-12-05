@@ -13,7 +13,7 @@ import { wallStones } from './walls';
 export function TerrainWalls() {
   const parts = useMemo(() => {
     const stones = TERRAIN_META.walls.flatMap((w, i) => wallStones(w.points, 7 + i * 31));
-    const geo = new THREE.IcosahedronGeometry(0.5, 1);
+    const geo = new THREE.IcosahedronGeometry(0.5, 0); // 20 triangles a stone (about 2,000 stones)
     // flatten the stone's faces a little so the wall reads as dressed rubble, not pebbles
     const p = geo.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { p.setX(i, THREE.MathUtils.clamp(p.getX(i) * 1.25, -0.5, 0.5)); p.setY(i, THREE.MathUtils.clamp(p.getY(i) * 1.3, -0.5, 0.5)); p.setZ(i, THREE.MathUtils.clamp(p.getZ(i) * 1.2, -0.5, 0.5)); }

@@ -35,6 +35,14 @@ const REVIEW = {
   '12_spring': [sp[0] - 8, 2.4, sp[1] + 0.5, sp[0], 0.4, sp[1] - 0.5],
   '13_bonfire_hamlet': [-29.5, 3.2, -24, -32, 1.5, -46],
   '14_stargazing_and_temple': [sk[0] - 9, 2.4, sk[1] + 4, temple.x, 4, temple.z],
+  '16_stream_panorama': [70, 45, 30, 30, 0, -30],
+  '17_cafe_balcony_and_bridge': [41, 2.6, -32, 33, 1.2, -21],
+  '18_spring_pool': [28, 2.5, -36, 35, 0, -41],
+  '18b_spring_ritual_side': [39.5, 1.7, -37.2, 33.5, 0, -39.5],
+  '19_village_stretch': [42.3, 1.7, -3.8, 53, 0, -1],
+  '20_cascade': [52, 2.5, 3, 58.5, -2, 10],
+  '21_cafe_lane_from_square': [1.5, 1.7, -12.8, 23, 2.6, -17],
+  '22_cafe_door_arrival': [23.3, 1.7, -10.5, 23.3, 2.3, -17.5],
   '15_top_trail_hamlet': [gh2.x - 6, 3.0, gh2.z + 16, gh2.x + 4, 2.5, gh2.z],
 }
 
@@ -51,10 +59,11 @@ function walk(points, step, eye = 1.7, ahead = 10) {
 const rev = (a) => [...a].reverse()
 const nearestIndex = (pts, p) => pts.reduce((best, q, i) => (Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(pts[best][0] - p[0], pts[best][1] - p[1]) ? i : best), 0)
 const upper = path('Upper path (Kashmiri hall, Whispering Garden, spring)')
-// the main loop: gate, artisan street, square, the lane to the Whispering Garden, the upper path east to the spring, the
-// hidden trail up to the stars, the hidden scenic trail west, the bonfire, the west path and the poets' walk back to the square
-const loop = [...path('Artisan street'), [0, 0], ...path('Lane to the Whispering Garden'), wg, ...upper.slice(nearestIndex(upper, wg)), sp,
-  ...rev(path('Hidden trail down to the spring')), sk, ...rev(path('Hidden scenic trail')), fb, ...rev(path('West path (bookshop, Kashmiri hall, bonfire)')),
+// the main loop: gate, artisan street, square, the café lane to the café's door and back, the lane to the Whispering
+// Garden, the upper path east to the spring, the stone steps up to the stars, the hidden scenic trail west, the bonfire, the west path and the poets' walk back to the square
+const lane = path('Café lane (square to the International café)')
+const loop = [...path('Artisan street'), [0, 0], ...lane, ...rev(lane), ...path('Lane to the Whispering Garden'), wg, ...upper.slice(nearestIndex(upper, wg)),
+  ...path('Stone steps to the stars (hidden)').slice(2), sk, ...rev(path('Hidden scenic trail')), fb, ...rev(path('West path (bookshop, Kashmiri hall, bonfire)')),
   ...rev(path("Poets' walk (square to the literary café)")), [0, 0]]
 
 const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
