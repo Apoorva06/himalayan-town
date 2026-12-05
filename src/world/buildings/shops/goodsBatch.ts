@@ -63,8 +63,21 @@ for (let k = 0; k < 3; k++) {
 }
 KINDS.bigjar = { mat: 'glass', geo: () => new THREE.CylinderGeometry(0.055, 0.058, 0.16, 14).translate(0, 0.08, 0) };
 KINDS.jarfill = { mat: 'kraft', geo: () => new THREE.CylinderGeometry(0.048, 0.05, 0.15, 12).translate(0, 0.075, 0) };
-// a bunch of dried herbs, hung upside down (instance rotation flips it)
-KINDS.herb = { mat: 'kraft', geo: () => new THREE.ConeGeometry(0.045, 0.2, 7, 1, true).translate(0, 0.1, 0) };
+// a bunch of dried herbs hung upside down: stems tied at the top, drooping and splaying, with leaf tufts along them
+KINDS.herb = { mat: 'kraft', geo: () => {
+  const parts: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2, spread = 0.18 + (i % 3) * 0.08, len = 0.2 + (i % 4) * 0.035;
+    const stem = new THREE.CylinderGeometry(0.0025, 0.004, len, 3).translate(0, -len / 2, 0).rotateZ(spread).rotateY(a);
+    parts.push(stem);
+    for (let j = 1; j <= 3; j++) {
+      const t = (j / 3.4) * len, dir = new THREE.Vector3(Math.sin(spread) * Math.cos(a), -Math.cos(spread), -Math.sin(spread) * Math.sin(a));
+      parts.push(new THREE.SphereGeometry(0.012 + j * 0.003, 5, 3).scale(1, 1.6, 0.6).translate(dir.x * t, dir.y * t, dir.z * t));
+    }
+  }
+  parts.push(new THREE.CylinderGeometry(0.012, 0.012, 0.025, 6).translate(0, -0.01, 0));
+  return merge(parts);
+} };
 for (const t of ['kahwa', 'saffron', 'tea']) KINDS[`tin-${t}`] = { mat: 'label', geo: () => atlasUV(new THREE.CylinderGeometry(0.055, 0.055, 0.13, 18, 1, true).translate(0, 0.065, 0), regionUV(`label:${t}`, 3)) };
 
 // the Everlasting Garden's crochet kinds; 'name~snow' = the same geometry in the snow-dusted outdoor material
@@ -106,10 +119,12 @@ export function instMatrix(i: Inst, out = new THREE.Matrix4()): THREE.Matrix4 {
 }
 
 interface Entry { kind: string; matrix: THREE.Matrix4; color: THREE.Color }
+/** Kinds dropped at mid distance. */
+export const MID_HIDE = new Set(['fl-leaf', 'fl-leaf~snow', 'fl-sprig', 'fl-sprig~snow', 'fl-bud', 'fl-bud~snow', 'jcard', 'cap', 'tinlid', 'saffron']);
 
 export class GoodsBatch {
   readonly root = new THREE.Group();
-  private shops = new Map<string, { entries: Entry[]; visible: boolean }>();
+  private shops = new Map<string, { entries: Entry[]; visible: boolean; mid: boolean }>();
   private meshes = new Map<string, THREE.InstancedMesh>();
   private dirty = new Set<string>();
   users = 0;
@@ -117,13 +132,21 @@ export class GoodsBatch {
   constructor(materials: Record<string, THREE.Material>) { this.materials = materials; this.root.name = 'shops-goods'; }
 
   /** Registers (or replaces) a shop's goods; `world` = the shop root's world matrix. */
+  /** Mid distance: small detail kinds (leaves, sprigs, tags, caps) are dropped (the garlands' medium level of detail). */
+  setDetail(key: string, mid: boolean): void {
+    const s = this.shops.get(key);
+    if (!s || s.mid === mid) return;
+    s.mid = mid;
+    s.entries.forEach((en) => { if (MID_HIDE.has(en.kind)) this.dirty.add(en.kind); });
+  }
+
   set(key: string, list: Inst[], world: THREE.Matrix4, tint?: string): void {
     const glow = tint ? new THREE.Color(tint) : null;
     const old = this.shops.get(key);
     old?.entries.forEach((en) => this.dirty.add(en.kind));
     const entries = list.filter((i) => !i.kind.startsWith('glb:')).map((i) => ({ kind: i.kind, matrix: instMatrix(i).premultiply(world), color: (i.c ? new THREE.Color(i.c) : white.clone()).multiply(glow ?? white) }));
     entries.forEach((en) => this.dirty.add(en.kind));
-    this.shops.set(key, { entries, visible: old?.visible ?? true });
+    this.shops.set(key, { entries, visible: old?.visible ?? true, mid: old?.mid ?? false });
   }
 
   setVisible(key: string, visible: boolean): void {
@@ -143,7 +166,7 @@ export class GoodsBatch {
     if (!this.dirty.size) return;
     for (const kind of this.dirty) {
       const list: Entry[] = [];
-      for (const s of this.shops.values()) if (s.visible) for (const en of s.entries) if (en.kind === kind) list.push(en);
+      for (const s of this.shops.values()) if (s.visible && !(s.mid && MID_HIDE.has(kind))) for (const en of s.entries) if (en.kind === kind) list.push(en);
       let mesh = this.meshes.get(kind);
       if (!mesh || mesh.instanceMatrix.count < list.length) {
         if (mesh) { this.root.remove(mesh); mesh.dispose(); }

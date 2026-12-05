@@ -157,7 +157,7 @@
         "overhang": 0.6,
         "sign": "painted-turquoise",
         "canopy": "cloth",
-        "canopyColor": "#2a4f8a",
+        "canopyColor": "#9a2a2e",
         "carving": 2,
         "loft": "window",
         "seed": 23,
@@ -224,7 +224,7 @@
         "feeling": "wonder",
         "glow": "#fff3ea",
         "wall": "#2f7f86",
-        "door": "#2a4f8a",
+        "door": "#2f8088",
         "pool": "#ffdcc0",
         "accents": [
           "#2f8f96",
@@ -325,7 +325,7 @@
         "glow": "#fff0d2",
         "wall": "#a3b292",
         "door": "#2f4a36",
-        "pool": "#ffd8a0",
+        "pool": "#ffd090",
         "accents": [
           "#2f4a36",
           "#a3b292",
@@ -537,10 +537,10 @@
       },
       "palette": {
         "feeling": "romance",
-        "glow": "#ffeee8",
-        "wall": "#f0dad6",
-        "door": "#9fb39a",
-        "pool": "#ffd8cc",
+        "glow": "#ffe8ec",
+        "wall": "#f2e0de",
+        "door": "#a9bfa3",
+        "pool": "#ffd6dc",
         "accents": [
           "#d8a0a8",
           "#efc8c4",

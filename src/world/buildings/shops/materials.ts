@@ -40,6 +40,14 @@ export const SHOP_LIBRARY: Record<string, { id: string; override?: { tint?: stri
   kraft: { id: 'parchment', side: THREE.DoubleSide },
 };
 
+/** Exterior wood: the library's weathered exterior wood, greyed per part (multiplies the material colour; shops-only instances). */
+const OUTSIDE_WOOD: Record<string, { id: string; tint: string }> = {
+  timber: { id: 'wood-weathered-exterior', tint: '#b4b6b8' },
+  carved: { id: 'wood-weathered-exterior', tint: '#cdc8c0' },
+  timberDark: { id: 'timber-structural-dark', tint: '#a6a6a8' },
+  crate: { id: 'wood-weathered-exterior', tint: '#c4c0b8' },
+};
+
 /** Light levels by time of day: the inside "lamp" self-light and the sign lighting (multipliers). */
 export const SHOP_LIGHT = {
   dusk: { inside: 0.55, sign: 0.22, outside: 0.5 }, twilight: { inside: 0.8, sign: 0.32, outside: 1 },
@@ -68,7 +76,7 @@ function bakeLit<T extends THREE.MeshStandardMaterial>(m: T, colour: string, bas
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float warm;\nvarying float vShopWarm;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvShopWarm = warm;');
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vShopWarm;\nuniform float uShopWarm;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance = diffuseColor.rgb * (totalEmissiveRadiance + vec3(1.0, 0.68, 0.4) * vShopWarm * uShopWarm);');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance = diffuseColor.rgb * (totalEmissiveRadiance + vec3(1.0, 0.8, 0.6) * vShopWarm * uShopWarm);');
     } else shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= diffuseColor.rgb;');
   };
   m.customProgramCacheKey = () => `${prevKey()}|shopBakeLit${kind === 'outside' ? 'W' : ''}`;
@@ -99,9 +107,9 @@ export function setShopLight(l: ShopLight): void {
 
 let cache: { outside: Record<string, THREE.Material>; inside: Record<string, THREE.Material>; goods: Record<string, THREE.Material> } | null = null;
 
-function lib(key: string, venue: string, vertexColors: boolean): TownMaterial {
+function lib(key: string, venue: string, vertexColors: boolean, id?: string): TownMaterial {
   const d = SHOP_LIBRARY[key];
-  return createTownMaterial(d.id, { venue, local: key, override: d.override, vertexColors, side: d.side });
+  return createTownMaterial(id ?? d.id, { venue, local: key, override: id ? undefined : d.override, vertexColors, side: d.side });
 }
 
 /** Every material the shops use (built once, shared). */
@@ -110,7 +118,10 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   const outside: Record<string, THREE.Material> = {}, inside: Record<string, THREE.Material> = {}, goods: Record<string, THREE.Material> = {};
   for (const key of ['stone', 'timber', 'timberDark', 'carved', 'honey', 'weathered', 'crate', 'slate', 'plaster', 'floor', 'iron', 'brass', 'copper', 'cloth', 'linen', 'dhurrie']) {
     // outside: a faint cool snow-bounce light (snow lights façades from below at blue hour) plus the baked warm pools
-    outside[key] = bakeLit(lib(key, 'shops', true) as THREE.MeshStandardMaterial, '#9aa8c8', 0.16, 'outside');
+    const out = bakeLit(lib(key, 'shops', true, OUTSIDE_WOOD[key]?.id) as THREE.MeshStandardMaterial, '#9aa8c8', 0.16, 'outside');
+    // outside timber is weathered, silvered deodar (cooler grey-brown); warm walnut stays inside
+    if (OUTSIDE_WOOD[key]) out.color.multiply(new THREE.Color(OUTSIDE_WOOD[key].tint));
+    outside[key] = out;
     // inside: separate instances (own venue key) with the warm baked-lamp self-light
     inside[key] = bakeLit(lib(key, 'shops-interior', true) as THREE.MeshStandardMaterial, '#ffbf80', 0.62, 'inside');
   }

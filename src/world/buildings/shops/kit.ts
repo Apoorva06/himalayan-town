@@ -127,6 +127,25 @@ export function canopyCloth(x0: number, x1: number, z0: number, y0: number, z1: 
   return g;
 }
 
+/**
+ * Soft snow on a sloping board or cloth: a pillow-shaped layer (thickest in the middle, feathered to nothing at the edges)
+ * from the back edge (zb, yb) to the front edge (zf, yf), and a rounded roll overhanging the front.
+ */
+export function softSnow(x0: number, x1: number, zb: number, yb: number, zf: number, yf: number, thick = 0.07): THREE.BufferGeometry {
+  const cols = 14, rows = 5, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+    const u = i / cols, v = j / rows, h = thick * Math.pow(Math.sin(Math.PI * u), 0.35) * Math.pow(Math.sin(Math.PI * (0.15 + 0.85 * v)), 0.5);
+    pos.push(x0 + (x1 - x0) * u, yb + (yf - yb) * v + h, zb + (zf - zb) * v); uv.push(u * (x1 - x0), v);
+  }
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = j * (cols + 1) + i, b = a + cols + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const roll = new THREE.CapsuleGeometry(thick * 0.55, (x1 - x0) * 0.9, 3, 7).rotateZ(Math.PI / 2).translate((x0 + x1) / 2, yf + thick * 0.35, zf + 0.01);
+  const merged = mergeGeometries([g.toNonIndexed(), roll.toNonIndexed()], false)!;
+  return merged;
+}
+
 /** Remap a geometry's 0..1 UVs into an atlas rect. */
 export function atlasUV(g: THREE.BufferGeometry, r: [number, number, number, number], flipU = false): THREE.BufferGeometry {
   const uv = g.getAttribute('uv') as THREE.BufferAttribute;

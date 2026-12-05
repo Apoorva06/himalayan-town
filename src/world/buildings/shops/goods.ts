@@ -92,14 +92,17 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         foldStack(cx(0.45), counterH, counterZ, 3, ['fold-sozni'], IV);
         add(cylinder(cx(-0.6), counterH, counterH + 0.012, counterZ, 0.13, 0.14, 16), 'brass');
       } else {
-        stand(cm, 0.7, 2);
-        foldStack(cx(0), counterH, counterZ, 3, ['fold-sozni', 'fold-kullu'], IV);
+        stand(cm, 0.55, 2);
+        add(cylinder(0, -0.75, 0.75, 0, 0.012, 0.012, 8).rotateZ(Math.PI / 2).translate(0, P + 2.05, wall + 0.06), 'brass');
+        out.push({ kind: 'hang-sozni', p: [0, P + 2.05, wall + 0.06], s: [3.1, 1.25, 0.6], c: '#f2ead8' });
+        out.push({ kind: 'hang-kullu', p: [cx(-0.3), counterH + 0.01, CF + 0.06], c: '#b06a70' });
+        foldStack(cx(0.15), counterH, counterZ, 4, ['fold-sozni', 'fold-kullu'], IV); foldStack(cx(0.5), counterH, counterZ, 2, ['fold-kullu'], BU);
       }
       break;
     }
     case 'papier_mache': {
       // baubles at different heights through the whole window, the jewel of the street
-      const n = teaser ? 7 : Math.floor((cx1 - cx0) / 0.13) * 2;
+      const n = teaser ? 16 : Math.floor((cx1 - cx0) / 0.13) * 2;
       for (let i = 0; i < n; i++) {
         const x = cx0 + 0.12 + r() * (cx1 - cx0 - 0.24), y = lintelY - 0.25 - r() * (teaser ? 0.5 : 0.95), z = CF - 0.05 - r() * (teaser ? 0.2 : 0.9), sc = 0.75 + r() * 0.55;
         add(cylinder(x, y + 0.08, lintelY + 0.1, z, 0.0025, 0.0025, 3), 'linen', '#e8d8a8', false);
@@ -116,7 +119,11 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         for (let i = 0; i < 8; i++) out.push({ kind: `pmbox-${i % 3}`, p: [cx(-0.8 + (i % 4) * 0.5) + jit(0.03), counterH + Math.floor(i / 4) * 0.09, counterZ + jit(0.05)], r: [0, r() * 6, 0], s: 0.9 + r() * 0.4 });
         for (const sx of [-1, 1]) for (const y of shelfY) out.push({ kind: `pmbowl-${(y * 10) % 3 | 0}`, p: [sx * (openX - 0.16), y, 0.2 + jit(0.3)], r: [0, r() * 6, 0] });
         spots.push({ x: cm, y: counterH + 0.01, z: counterZ, size: 1.6, strength: 0.32, flat: true });
-      } else for (let i = 0; i < 3; i++) out.push({ kind: `pmbox-${i}`, p: [cx(-0.3 + i * 0.3), counterH, counterZ], r: [0, r() * 6, 0] });
+      } else {
+        for (let i = 0; i < 5; i++) out.push({ kind: `pmbox-${i % 3}`, p: [cx(-0.5 + i * 0.25), counterH + (i === 2 ? 0.09 : 0), counterZ], r: [0, r() * 6, 0], s: 1.1 });
+        for (let i = 0; i < 2; i++) out.push({ kind: 'pmplate', p: [cx(-0.75 + i * 1.5), counterH + 0.14, counterZ - 0.08], r: [-0.25, 0, 0] });
+        out.push({ kind: 'pmbowl-1', p: [cx(0.1), counterH + 0.17, counterZ] });
+      }
       break;
     }
     case 'kahwa': {
@@ -137,7 +144,7 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
       add(cylinder(0, cx0 + 0.1, cx1 - 0.1, 0, 0.012, 0.012, 6).rotateZ(-Math.PI / 2).translate(0, lintelY - 0.12, CF - 0.12), 'carved');
       for (let x = cx0 + 0.2; x < cx1 - 0.15; x += teaser ? 0.3 : 0.16) {
         add(cylinder(x, lintelY - 0.3, lintelY - 0.12, CF - 0.12, 0.002, 0.002, 3), 'linen', '#8a6a44', false);
-        out.push({ kind: 'herb', p: [x, lintelY - 0.3, CF - 0.12], r: [Math.PI, r() * 6, jit(0.1)], s: 0.8 + r() * 0.4, c: pick(['#7a8a5a', '#8a7a4a', '#6a7a4a', '#9a6a4a']) });
+        out.push({ kind: 'herb', p: [x, lintelY - 0.3, CF - 0.12], r: [0, r() * 6, jit(0.1)], s: 0.8 + r() * 0.4, c: pick(['#7a8a5a', '#8a7a4a', '#6a7a4a', '#9a6a4a']) });
       }
       if (!teaser) {
         jars(shelfY[0], -openX + 0.2, openX - 0.2, back); jars(shelfY[1], -openX + 0.2, openX - 0.2, back);
@@ -155,7 +162,11 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         for (let i = 0; i < 4; i++) out.push({ kind: 'cup', p: [cx(0.1) + i * 0.1, counterH, counterZ + 0.14] });
         out.push({ kind: 'gift', p: [cx(-0.7), counterH, counterZ], r: [0, 0.2, 0], c: '#e8d0a8' });
         out.push({ kind: 'gift', p: [cx(-0.7), counterH + 0.12, counterZ], r: [0, -0.1, 0], c: '#c8d8b8', s: 0.8 });
-      } else jars(counterH, cx(-0.7), cx(-0.3), counterZ);
+      } else {
+        jars(counterH, cx(-0.8), cx(-0.35), counterZ);
+        add(cylinder(cx(0.6), counterH, counterH + 0.015, counterZ, 0.16, 0.17, 16), 'brass');
+        for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2, x = cx(0.6) + Math.cos(a) * 0.09, z = counterZ + Math.sin(a) * 0.09; out.push({ kind: 'jar', p: [x, counterH + 0.015, z] }); out.push({ kind: 'saffron', p: [x, counterH + 0.02, z] }); }
+      }
       break;
     }
     case 'woollens': {
@@ -185,7 +196,15 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         for (let i = 0; i < 4; i++) topi(cx(-0.6) + i * 0.22, counterH, counterZ, r());
         for (let i = 0; i < 3; i++) topi(cx(-0.6) + 0.11 + i * 0.22, counterH + 0.1, counterZ, r());
         for (const sx of [-1, 1]) for (const y of shelfY.slice(0, 2)) for (let i = 0; i < 3; i++) out.push({ kind: 'muffler', p: [sx * (openX - 0.16), y + 0.05, -0.7 + i * 0.13], c: pick(['#ffffff', '#f0e0d0']) });
-      } else { for (let i = 0; i < 3; i++) topi(cx(-0.25 + i * 0.25), counterH, counterZ); yarnBasket(cx(0.6), counterH, counterZ); }
+      } else {
+        // a full little window: mittens on a low line across the opening, topis, a yarn basket, a folded stack
+        add(cylinder(0, cx0 + 0.1, cx1 - 0.1, 0, 0.004, 0.004, 4).rotateZ(-Math.PI / 2).translate(0, counterH + 0.95, CF - 0.25), 'linen', '#d8c8a8', false);
+        for (let x = cx0 + 0.25; x < cx1 - 0.15; x += 0.19) out.push({ kind: r() < 0.6 ? 'mitten' : 'sock', p: [x, counterH + 0.94, CF - 0.25], r: [0, jit(0.2), jit(0.1)], c: pick(WOOL) });
+        for (let i = 0; i < 3; i++) topi(cx(-0.65) + i * 0.22, counterH, counterZ, r());
+        for (let i = 0; i < 2; i++) topi(cx(-0.65) + 0.11 + i * 0.22, counterH + 0.1, counterZ, r());
+        yarnBasket(cx(0.55), counterH, counterZ);
+        foldStack(cx(0.15), counterH, counterZ, 4, ['fold-wool', 'fold-kullu'], WOOL);
+      }
       break;
     }
     case 'crochet': {
@@ -222,7 +241,11 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         if (pop.goods.includes('walnut')) for (let i = 0; i < 3; i++) out.push({ kind: 'wbox', p: [cx(0.2) + i * 0.22, counterH, counterZ + jit(0.04)], r: [0, jit(0.3), 0], s: 0.8 + i * 0.15 });
         if (pop.goods.includes('basket')) out.push({ kind: 'glb:basket-wicker', p: [cx(0.85), counterH, counterZ], r: [0, r() * 6, 0], s: 0.6 });
         add(block(-openX + 0.3, openX - 0.3, P, P + 0.006, -1.0, 0.6), 'dhurrie');
-      } else easel(cx(0.5), 0.9, pop.easels[0] ?? 0, 0);
+      } else {
+        easel(cx(0.5), 0.75, pop.easels[0] ?? 0, -0.15);
+        panel(cx(-0.3), -0.2, pop.panels[0]?.print ?? 0);
+        if (pop.goods.includes('walnut')) for (let i = 0; i < 2; i++) out.push({ kind: 'wbox', p: [cx(0.15) + i * 0.22, counterH, counterZ], s: 0.9 });
+      }
       // the featured-artisan sign (replaceable: the text is config), in every state
       add(atlasUV(quad(0.62, 0.36, 0, 0, 0, -0.15), regionUV('chalk', 2)).translate(cx(-0.45), counterH + 0.3, counterZ - 0.02), 'atlas', '#ffffff', false);
       add(block(-0.34, 0.34, -0.2, 0.2, -0.03, -0.005).rotateX(-0.15).translate(cx(-0.45), counterH + 0.3, counterZ - 0.02), 'carved');
@@ -249,7 +272,8 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
     bundle(-side * (openX - 0.45), P, -0.2, 0.22);
     bundle(side * (openX - 0.5), P + 0.78, -0.55, 0.16);
     // the window teaser is lit like a display: a soft pool on the counter
-    spots.push({ x: cm, y: counterH + 0.01, z: counterZ, size: 1.3, strength: 0.4, flat: true });
+    spots.push({ x: cm, y: counterH + 0.01, z: counterZ, size: 1.8, strength: 0.6, flat: true });
+    spots.push({ x: cm, y: P + 0.01, z: 0.3, size: 2.2, strength: 0.35, flat: true });
   }
 
   /* ---------- the shopkeeper's seat (open and link_out; the woollens have the knitting chair) ---------- */

@@ -9,7 +9,7 @@
  */
 import * as THREE from 'three';
 import { SHOP_DEFAULTS, easelSpot, getShop, resolveState, stateFeatures, type ShopDef, type ShopState } from '../../config/shops';
-import { ShopKit, atlasUV, block, canopyCloth, cylinder, lathe, quad, setBevel, slab, sphere, triangle, type Group, type Pool } from './kit';
+import { ShopKit, atlasUV, block, canopyCloth, cylinder, lathe, quad, setBevel, slab, softSnow, sphere, triangle, type Group, type Pool } from './kit';
 import { regionUV } from './signs';
 import { buildGoods, type Inst } from './goods';
 import type { GardenExtras } from './crochet';
@@ -265,22 +265,22 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
       for (let i = 0; i < lc.count; i++) { const c = Math.floor((lp.getX(i) + hw + 0.05) / 0.3) % 2 ? a : b; lc.setXYZ(i, lc.getX(i) * c.r, lc.getY(i) * c.g, lc.getZ(i) * c.b); }
     }
     for (const sx of [-1, 1]) add(cylinder(0, 0, 0.95, 0, 0.012, 0.012, 5).rotateX(Math.PI / 2 + Math.atan2(0.38, 0.87)).translate(sx * (hw + 0.02), cy0 - 0.02, CF + 0.18), 'iron');
-    add(canopyCloth(-hw * 0.94, hw * 0.94, CF + 0.24, cy0 + 0.025, CF + 0.99, cy0 - 0.33, 0.001), 'snow', '#ffffff', 'snow');
+    add(softSnow(-hw * 0.94, hw * 0.94, CF + 0.24, cy0 - 0.02, CF + 1.0, cy0 - 0.38, 0.06), 'snow', '#ffffff', 'snow');
   } else if (st.canopy === 'slate') {
     const c: [number, number, number][] = [[-hw - 0.1, cy0 - 0.4, CF + 0.95], [hw + 0.1, cy0 - 0.4, CF + 0.95], [hw + 0.1, cy0, CF + 0.18], [-hw - 0.1, cy0, CF + 0.18]];
     add(slab(c, 0.06), 'slate');
-    add(slab(c.map(([x, yy, z]) => [x * 0.96, yy + 0.09, z - 0.03]) as [number, number, number][], 0.08), 'snow', '#ffffff', 'snow');
+    add(softSnow(-hw - 0.05, hw + 0.05, CF + 0.2, cy0 + 0.01, CF + 0.93, cy0 - 0.39, 0.08), 'snow', '#ffffff', 'snow');
     for (const sx of [-1, 1]) add(block(-0.04, 0.04, -0.4, 0.0, -0.03, 0.03).rotateX(-0.9).translate(sx * (hw - 0.05), cy0 - 0.1, CF + 0.35), 'carved');
   } else if (st.canopy === 'shutter-awning') {
     // the top shutter, propped out as an awning on two iron stays (the Old Manali way)
     const c: [number, number, number][] = [[-openX - 0.05, cy0 - 0.42, CF + 0.92], [openX + 0.05, cy0 - 0.42, CF + 0.92], [openX + 0.05, cy0 + 0.02, CF + 0.16], [-openX - 0.05, cy0 + 0.02, CF + 0.16]];
-    add(slab(c, 0.05), 'weathered', '#d8e0d4', 'interior');
+    add(slab(c, 0.05), 'plaster', doorPaint, 'interior');
     for (let i = 0; i < 4; i++) {
       const x = -openX + 0.3 + (i * (2 * openX - 0.6)) / 3;
       add(slab([[x - 0.25, cy0 - 0.4, CF + 0.84], [x + 0.25, cy0 - 0.4, CF + 0.84], [x + 0.25, cy0 - 0.06, CF + 0.26], [x - 0.25, cy0 - 0.06, CF + 0.26]].map(([a, b, cc]) => [a, b - 0.05, cc]) as [number, number, number][], 0.02), 'carved', '#e8d8c4', 'interior');
     }
     for (const sx of [-1, 1]) add(cylinder(0, 0, 0.95, 0, 0.012, 0.012, 5).rotateX(0.62).translate(sx * (openX - 0.1), counterH + 0.6, CF + 0.12), 'iron');
-    add(slab(c.map(([x, yy, z]) => [x * 0.95, yy + 0.07, z]) as [number, number, number][], 0.06), 'snow', '#ffffff', 'snow');
+    add(softSnow(-openX, openX, CF + 0.18, cy0 + 0.03, CF + 0.9, cy0 - 0.4, 0.07), 'snow', '#ffffff', 'snow');
   }
 
   /* ---------- counter, interior ---------- */
@@ -416,7 +416,7 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
  */
 function buildDoor(s: ShopDef, d: Dims, add: (g: THREE.BufferGeometry, mat: string, tint?: string, group?: Group, bake?: boolean) => void, jit: (a: number) => number) {
   const { ds, doorW, P, CF, lintelY, openX, counterH } = d;
-  const hingeX = ds * openX, h = lintelY - P - 0.04, w = doorW - 0.05, door = paint(s.palette.door);
+  const hingeX = ds * openX, h = lintelY - P - 0.04, w = doorW - 0.05, door = s.theme === 'crochet' ? s.palette.door : paint(s.palette.door);
   const xl = Math.min(hingeX, hingeX - ds * doorW), xr = Math.max(hingeX, hingeX - ds * doorW);
   add(block(xl, xr, 0, P + 0.01, CF - 0.14, CF + 0.2), 'stone', '#e8e0d4');
   add(block(xl - 0.02, xl + 0.08, P + 0.01, P + 0.04, CF + 0.02, CF + 0.2), 'snow', '#ffffff', 'snow');

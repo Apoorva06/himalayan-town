@@ -143,7 +143,7 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
   const root = useRef<THREE.Group>(null), close = useRef<THREE.Group>(null), far = useRef<THREE.Group>(null), sway = useRef<THREE.Group>(null);
   const uid = useId(), key = `${id}:${uid}`;
   const [px, py, pz] = position;
-  const isFar = useRef(false);
+  const isFar = useRef(false), isMid = useRef(false);
   const local = useMemo(() => new THREE.Vector3(), []);
   const seedPhase = useMemo(() => getShop(id).style.seed * 0.37, [id]);
 
@@ -173,6 +173,8 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
       if (far.current) far.current.visible = isFar.current;
       goodsBatchFor(scene, mats.goods).setVisible(key, !isFar.current);
     }
+    const midNow = dist > 14;
+    if (midNow !== isMid.current && Math.abs(dist - 14) > 0.6) { isMid.current = midNow; goodsBatchFor(scene, mats.goods).setDetail(key, midNow); }
     goodsBatchFor(scene, mats.goods).flush();
     if (animate && sway.current && !isFar.current) sway.current.rotation.z = Math.sin(clock.elapsedTime * 0.9 + seedPhase) * 0.035 + Math.sin(clock.elapsedTime * 2.3 + seedPhase) * 0.008;
   });
