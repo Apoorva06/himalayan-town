@@ -116,6 +116,21 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
       cardMat.map = t; cardMat.color.set('#ffffff'); cardMat.needsUpdate = true;
     }, undefined, () => { /* keeps the parchment colour if the atlas is missing */ });
   }, [gl, cardMat]);
+  // the shared snow set (public/assets/textures/snow, CC0: colour + normal; fine grain and sparkle) on the roof snow
+  useEffect(() => {
+    const snow = mats.snow as THREE.MeshStandardMaterial;
+    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    // normal map only: the set's colour map has grey crevices that read as dirt at roof scale; the colour stays bluish white
+    for (const [role, slot] of [['normal', 'normalMap']] as const) {
+      atlasLoader.load(`${BASE}assets/textures/snow/snow_${role}_1k.ktx2`, (t) => {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.5, 2.5); t.anisotropy = 4;
+        t.colorSpace = THREE.NoColorSpace;
+        (snow as unknown as Record<string, THREE.Texture>)[slot] = t;
+        if (role === 'normal') snow.normalScale.set(0.5, 0.5);
+        snow.needsUpdate = true;
+      }, undefined, () => { /* plain bluish-white snow if the set is missing */ });
+    }
+  }, [gl, mats]);
   const cardGeo = useMemo(() => mergeQuadList(built.cards.map((c) => quad(c.w, c.h, c.x, c.y, c.z, c.rx, c.ry, c.rz, atlasUV(c.faceUp ? c.index : HOF.tarotAtlas.back)))), [built]);
 
   const root = useRef<THREE.Group>(null);
@@ -164,7 +179,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
     if (!byMat) return null;
     return (
       <group key={group} name={group} ref={(g) => { groups.current[group] = g; }}>
-        {[...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => (
+        {[...byMat].filter(([mat]) => ownSnow || (mat !== 'snow' && mat !== 'ice')).map(([mat, geometry]) => (
           <mesh key={mat} name={`${group}:${mat}`} geometry={geometry} material={(group === 'interior' || group === 'ceiling' ? matsIn : mats)[mat]} />
         ))}
       </group>
@@ -187,7 +202,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
         <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} rim /></group>
       </group>
       <group name="far" visible={false} ref={(g) => { groups.current.far = g; }}>
-        {[...far].flatMap(([group, byMat]) => [...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => <mesh key={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />))}
+        {[...far].flatMap(([group, byMat]) => [...byMat].filter(([mat]) => ownSnow || (mat !== 'snow' && mat !== 'ice')).map(([mat, geometry]) => <mesh key={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />))}
         <mesh name="far-signs" geometry={farSignGeo} material={signMat} />
       </group>
       <mesh name="window-glow" geometry={built.panes.warm} material={panes.warm} />
