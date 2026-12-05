@@ -2,6 +2,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { writeFileSync } from 'node:fs'
+import { execFile } from 'node:child_process'
+import os from 'node:os'
 import { defineConfig, type Plugin } from 'vite'
 import { layoutErrors } from './src/world/town/layout.ts'
 
@@ -41,9 +43,40 @@ function townSave(): Plugin {
   }
 }
 
+/**
+ * Dev server only (W01 terrain): the placement tool's "Rebuild terrain" posts the buildings shown and the terrain generator
+ * (tools/terrain/build_terrain.py) runs on them, so moved buildings get their pads, banks and walls; the page then reloads
+ * the terrain. Placement data in, terrain out. Not part of any build (apply: 'serve').
+ */
+function terrainRebuild(): Plugin {
+  return {
+    name: 'terrain-rebuild',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__terrain/rebuild', (req, res) => {
+        const reply = (status: number, body: object) => { res.statusCode = status; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(body)) }
+        if (req.method !== 'POST') return reply(405, { ok: false, error: 'POST only' })
+        let text = ''
+        req.on('data', (c) => { text += c })
+        req.on('end', () => {
+          try {
+            const tmp = path.join(os.tmpdir(), `terrain-buildings-${Date.now()}.json`)
+            writeFileSync(tmp, JSON.stringify({ buildings: JSON.parse(text).buildings }), 'utf-8')
+            const started = Date.now()
+            execFile('python', [path.join(root, 'tools', 'terrain', 'build_terrain.py'), '--variant', 'suggested', '--buildings', tmp], { cwd: root, timeout: 600000 }, (err, stdout, stderr) => {
+              if (err) return reply(500, { ok: false, error: String(stderr || err.message).slice(-2000) })
+              reply(200, { ok: true, seconds: Math.round((Date.now() - started) / 1000), log: stdout.slice(-1500) })
+            })
+          } catch (e) { reply(400, { ok: false, error: (e as Error).message }) }
+        })
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), townSave()],
+  plugins: [react(), townSave(), terrainRebuild()],
   // other agents' working copies (git worktrees) live under .claude/worktrees. Ignore them relative to this project's
   // root: a plain '**/.claude/**' also matched every file of a server started inside a worktree, so it never saw edits.
   // assets-src (git-ignored models and textures, rewritten by the Blender and compression tools) is only served, never

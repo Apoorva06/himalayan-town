@@ -36,6 +36,10 @@ import { TownSky, SKIES } from './TownSky';
 import { INITIAL_BUILDINGS, useTown } from './store';
 import { DEG, venueDelta, type TownBuilding } from './layout';
 import { PARAMS } from '../../app/testMode';
+// W01 terrain hooks (?terrain=1): heights for everything placed, the terrain meshes, walking and camera limits
+import { groundY, terrainFrame, terrainOn, tooSteep } from '../terrain/terrain';
+import { TerrainMesh } from '../terrain/TerrainMesh';
+import { TerrainWalls } from '../terrain/TerrainWalls';
 
 /** The fir, the two fires and the spring of a ground. */
 function landmarks(g: TownGroundData) {
@@ -74,10 +78,14 @@ export const townStats = { trees: currentTrees.length, treesRemoved: TREES.lengt
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
 
-/** The camera may not be inside any building box (below its top), nor inside a camera-only blocker (pure). */
-export function townCameraSolid(boxes: OrientedBox[], x: number, y: number, z: number, margin = 0.3): boolean {
+/**
+ * The camera may not be inside any building box (below its top), nor inside a camera-only blocker (pure). `ground`: the
+ * terrain height (W01), so each box's bottom and top count from the ground it stands on (0 on the flat town).
+ */
+export function townCameraSolid(boxes: OrientedBox[], x: number, y: number, z: number, margin = 0.3, ground: (x: number, z: number) => number = () => 0): boolean {
   for (const o of boxes) {
-    if (y < (o.bottom ?? 0) - 0.1 || y > (o.top ?? 9) + 0.1) continue;
+    const yb = y - ground(o.x, o.z);
+    if (yb < (o.bottom ?? 0) - 0.1 || yb > (o.top ?? 9) + 0.1) continue;
     if (obbDistance(o, x, z) < margin) return true;
   }
   return false;
@@ -98,9 +106,13 @@ function useTownCollision(director: LightDirector) {
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
       if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
     });
+    if (terrainOn) built.world.extra.push(tooSteep); // W01: wall faces and steep banks block walkers
     setCollisionWorld(built.world);
     (window as unknown as { __town?: { collision?: unknown } }).__town!.collision = built.world; // for the placement checks
-    townCamera.solid = (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
+    // W01: the rig works relative to the player's ground; the camera also stays out of the hillside
+    townCamera.solid = terrainOn
+      ? (x, y, z) => { const wy = y + terrainFrame.playerGround; return wy < groundY(x, z) + 0.35 || townCameraSolid(built.world.boxes, x, wy, z, 0.3, groundY); }
+      : (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
     for (const [id, v] of Object.entries(venues.current)) {
       const b = buildings.find((x) => x.venue === id);
       if (!b || !v?.lights) continue;
@@ -124,7 +136,7 @@ function streetAt(paths: Path[], z: number): number {
   return best[0];
 }
 
-const streetSpans = (paths: Path[]) => [20, 27, 34, 41].map((z) => { const x = streetAt(paths, z); return [[x - 4.4, 4.3, z], [x + 4.4, 4.3, z]] as [[number, number, number], [number, number, number]]; });
+const streetSpans = (paths: Path[]) => [20, 27, 34, 41].map((z) => { const x = streetAt(paths, z), y = 4.3 + groundY(x, z); return [[x - 4.4, y, z], [x + 4.4, y, z]] as [[number, number, number], [number, number, number]]; });
 
 function ShopAt({ b, i }: { b: TownBuilding; i: number }) {
   const s = SHOPS[i % SHOPS.length];
@@ -132,13 +144,13 @@ function ShopAt({ b, i }: { b: TownBuilding; i: number }) {
   if (!live) return null;
   // the six entrance shops' themes (their own kit comes from worktree-shops; until then the old shop stands in)
   const theme = (rules.shopThemes as Record<string, string> | undefined)?.[b.id] ?? s.name;
-  return <Shop position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
+  return <Shop position={[live.x, groundY(live.x, live.z), live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
 }
 
 function StageAt({ b }: { b: TownBuilding }) {
   const live = useTown((st) => st.buildings.find((x) => x.id === b.id));
   if (!live) return null;
-  return <Stage position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} />;
+  return <Stage position={[live.x, groundY(live.x, live.z), live.z]} rotation={live.rotationY * DEG} />;
 }
 
 /** A greybox venue; none when the arrangement shown has left the building out (revision 2 has no art studio). */
@@ -210,7 +222,7 @@ export function NewTown() {
       <TownSky light={light} />
       <group ref={gate} visible={false} name="town">
       {director.pool.map((l) => <primitive key={l.name} object={l} />)}
-      <TownGround />
+      {terrainOn ? <><TerrainMesh /><TerrainWalls /></> : <TownGround />}
       <Entrance />
       {!OFF.has('houses') && <HouseBatches />}
       {buildings.filter((b) => b.kind === 'venue').map((b) => (b.venue && !OFF.has('venues')
@@ -218,15 +230,15 @@ export function NewTown() {
         : <GreyboxAt key={b.id} b={b} />))}
       {shops.map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
-      <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} />
+      <ChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} />
       <BulbStrings spans={spans} />
-      <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
-      <Spring position={[marks.spring[0], 0, marks.spring[1]]} />
-      <Bonfire position={[marks.small[0], 0, marks.small[1]]} scale={0.6} />
-      {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
-      {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
+      <Bonfire position={[marks.fire[0], groundY(marks.fire[0], marks.fire[1]), marks.fire[1]]} scale={1} />
+      <Spring position={[marks.spring[0], groundY(marks.spring[0], marks.spring[1]), marks.spring[1]]} />
+      <Bonfire position={[marks.small[0], groundY(marks.small[0], marks.small[1]), marks.small[1]]} scale={0.6} />
+      {g.whisperingGarden && <group position-y={groundY(...g.whisperingGarden.centre)}><WhisperingGardenSlot slots={g.whisperingGarden.slots} /></group>}
+      {g.wishingTree && <group position-y={groundY(g.wishingTree.slot.x, g.wishingTree.slot.z)}><WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} /></group>}
       {!OFF.has('forest') && <Forest trees={trees} />}
-      <Mountains />
+      {!terrainOn && <Mountains />}
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
       {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} />}

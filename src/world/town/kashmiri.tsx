@@ -11,6 +11,7 @@
  *  - no real lights: the 94 `lights` become data-only sources of the town's light director (5 real lights in all).
  * Venue coordinates: Blender (x, y, z up) is (x, z, -y) in three.js; nav shapes are Blender ground-plane (x, y) + heights.
  */
+import { terrainOn } from '../terrain/terrain';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -74,7 +75,8 @@ export async function loadKashmiri(renderer?: THREE.WebGLRenderer): Promise<{ sc
 
   // the preview's own backdrop: the town has its own mountains and snow
   const drop: THREE.Object3D[] = [];
-  root.traverse((o) => { if (/^far__/.test(o.name)) drop.push(o); });
+  // W01 hook: on the terrain the hall's flat snow ground plate (60 x 60 m at its floor) would cover the square; the terrain is the ground
+  root.traverse((o) => { if (/^far__/.test(o.name) || (terrainOn && o.name === 'main__snow')) drop.push(o); });
   drop.forEach((o) => o.removeFromParent());
 
   let lightMap: THREE.Texture | null = null;

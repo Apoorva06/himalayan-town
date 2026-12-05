@@ -11,6 +11,7 @@ import { cafeView } from '../world/buildings/mountainTable/view';
 import { icView } from '../world/buildings/internationalCafe/view';
 import { stepCamera, EYE, type CameraState } from './cameraRig';
 import { useSettings } from '../app/settings/store';
+import { groundY, terrainFrame } from '../world/terrain/terrain';
 
 
 export function Player() {
@@ -47,7 +48,10 @@ export function Player() {
     // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
     [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
 
-    body.current.position.set(player.x, 0, player.z);
+    // W01 terrain hook: the rig works relative to the ground under the player (0 on the flat town)
+    const ground = groundY(player.x, player.z);
+    terrainFrame.playerGround = ground;
+    body.current.position.set(player.x, ground, player.z);
     body.current.rotation.y = player.heading;
 
     const moving = Math.abs(forward) > 0.05;
@@ -65,8 +69,8 @@ export function Player() {
     cafeView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'mountainTable';
     icView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'internationalCafe';
     body.current.visible = !r.frame.hideAvatar;
-    camera.position.set(r.frame.pos.x, r.frame.pos.y, r.frame.pos.z);
-    look.set(r.frame.look.x, r.frame.look.y, r.frame.look.z);
+    camera.position.set(r.frame.pos.x, r.frame.pos.y + ground, r.frame.pos.z);
+    look.set(r.frame.look.x, r.frame.look.y + ground, r.frame.look.z);
     camera.lookAt(look);
     // priority -1: runs before the buildings' frame code, so a roof hidden for this camera is hidden in this same frame
     // (with the default order the overhead view showed one frame from inside the roof). Negative keeps automatic rendering.

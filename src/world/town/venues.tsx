@@ -8,6 +8,7 @@
  *
  * The hooks each venue module must keep exporting are listed in ADAPTER_HOOKS below (and in TESTING_BOOK §13, V04).
  */
+import { groundY } from '../terrain/terrain';
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -225,7 +226,7 @@ function Carried({ building, native, ownDetail, children }: { building: TownBuil
       if (!b || !ref.current) return;
       const d = venueDelta(native, b);
       const o = d.apply(0, 0); // where the native world origin lands
-      ref.current.position.set(o.x, 0, o.z);
+      ref.current.position.set(o.x, groundY(b.x, b.z), o.z); // W01: the venue stands on its terrain pad (0 when flat)
       ref.current.rotation.set(0, THREE.MathUtils.degToRad(d.yawDeg), 0);
     };
     apply();

@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { TREES } from '../config/trees';
 import { DEODAR_PARTS, treePartMatrix } from './treeParts';
+import { groundY } from '../terrain/terrain';
 
 /**
  * All deodars with instancing: one draw call per tree part (4 in total) instead of one per part
@@ -14,7 +15,7 @@ export function Forest({ trees = TREES }: { trees?: typeof TREES } = {}) {
     return DEODAR_PARTS.map((part) => {
       const mesh = new THREE.InstancedMesh(part.geometry(), new THREE.MeshStandardMaterial({ color: part.color }), trees.length);
       mesh.name = `deodar-${part.name}`;
-      trees.forEach((tree, i) => mesh.setMatrixAt(i, treePartMatrix(tree, part.y, matrix)));
+      trees.forEach((tree, i) => { treePartMatrix(tree, part.y, matrix); matrix.elements[13] += groundY(tree.x, tree.z); mesh.setMatrixAt(i, matrix); }); // W01 ground
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere(); // whole-forest culling bounds, from every instance
       return mesh;

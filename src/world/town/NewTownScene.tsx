@@ -15,11 +15,13 @@ import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
+import { loadTerrain, terrainOn } from '../terrain/terrain'; // W01 terrain hook
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
+const RebuildButton = EDIT ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.RebuildButton }))) : null; // W01
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -82,7 +84,7 @@ export function NewTownScene() {
   useEffect(() => {
     initLibraryTextures(gl, { transcoderPath: DECODER_PATH });
     initHouseLoaders(gl);
-    setReady(true);
+    loadTerrain().then(() => setReady(true)); // W01: the heights are in before anything is placed (no-op when flat)
   }, [gl]);
   if (!ready) return null;
   return (
@@ -117,6 +119,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
         {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
+      {edit && terrainOn && RebuildButton && <Suspense fallback={null}><RebuildButton /></Suspense>}
     </>
   );
 }

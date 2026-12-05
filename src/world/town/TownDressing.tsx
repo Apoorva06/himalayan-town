@@ -15,6 +15,7 @@ import { TEST } from '../../app/testMode';
 import type { LightDirector } from './lightDirector';
 import type { HouseModel } from './layout';
 import { useGround } from './ground';
+import { groundY } from '../terrain/terrain';
 
 /** The current town's roads and square (tests, onRoad); the scene follows the ground shown (useGround). */
 export const PATHS = ground.paths as Path[];
@@ -108,7 +109,7 @@ export function Lanterns({ director }: { director?: LightDirector }) {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
     const halo: number[] = [];
     spots.forEach((s, i) => {
-      m.compose(p.set(s.x, 0, s.z), q.setFromAxisAngle(up, s.rot + Math.PI), one);
+      m.compose(p.set(s.x, groundY(s.x, s.z), s.z), q.setFromAxisAngle(up, s.rot + Math.PI), one); // W01 ground
       for (const mesh of [post, arm, cap, lamp]) mesh.setMatrixAt(i, m);
       const h = new THREE.Vector3(0, 1.99, 0.38).applyMatrix4(m);
       halo.push(h.x, h.y, h.z);
