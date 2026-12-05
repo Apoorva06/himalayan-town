@@ -3164,6 +3164,83 @@
       "addedOn": "2026-12-04",
       "modifications": "Nine CC0 scans (rock_moss_set_01 meshes 0/2/4, rock_moss_set_02 meshes 1/3/5, boulder_01, rock_07, stone_01; sources https://polyhaven.com/a/<id>) welded and simplified with meshoptimizer to about 380 triangles each, centred, set on their base and scaled to a 1 m footprint radius; UVs, normals and textures dropped (drawn with the library stone material). tools/stream/fetch_rocks.py + build_rocks.mjs. Shared asset (any venue).",
       "budget": "building"
+    },
+    {
+      "id": "font-kalam-bold",
+      "file": "fonts/kalam/Kalam-Bold.ttf",
+      "kind": "font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/kalam",
+      "author": "Indian Type Foundry",
+      "license": "OFL-1.1",
+      "addedOn": "2026-12-02",
+      "modifications": "None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt",
+      "budget": "font"
+    },
+    {
+      "id": "font-kalam-regular",
+      "file": "fonts/kalam/Kalam-Regular.ttf",
+      "kind": "font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/kalam",
+      "author": "Indian Type Foundry",
+      "license": "OFL-1.1",
+      "addedOn": "2026-12-02",
+      "modifications": "None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt",
+      "budget": "font"
+    },
+    {
+      "id": "model-curtain-linen-tied-short-left",
+      "file": "models/props/curtain-linen-tied-short-left.glb",
+      "kind": "model",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work: linen curtain panel, 1.45 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to -x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (7808 triangles).",
+      "budget": "building"
+    },
+    {
+      "id": "model-curtain-linen-tied-short-right",
+      "file": "models/props/curtain-linen-tied-short-right.glb",
+      "kind": "model",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work: linen curtain panel, 1.45 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to +x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (7808 triangles).",
+      "budget": "building"
+    },
+    {
+      "id": "model-curtain-linen-tied-tall-left",
+      "file": "models/props/curtain-linen-tied-tall-left.glb",
+      "kind": "model",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work: linen curtain panel, 1.9 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to -x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (8760 triangles).",
+      "budget": "building"
+    },
+    {
+      "id": "model-curtain-linen-tied-tall-right",
+      "file": "models/props/curtain-linen-tied-tall-right.glb",
+      "kind": "model",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work: linen curtain panel, 1.9 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to +x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (8760 triangles).",
+      "budget": "building"
+    },
+    {
+      "id": "model-shawl-kullu-chair",
+      "file": "models/props/shawl-kullu-chair.glb",
+      "kind": "model",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work: woollen shawl draped over a chair's top rail (pattern from the app: Kullu border). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (3640 triangles).",
+      "budget": "building"
     }
   ]
 }
