@@ -51,6 +51,7 @@ export const SHOTS: Record<string, { pos: [number, number, number]; look: [numbe
   'p-blade-back': { pos: [3.82, 1.85, 1.6], look: [3.82, 1.97, 3.55], fov: 28, time: 'evening' },
   'p-mithu-sign': { pos: [-2.36, 1.3, 4.0], look: [-2.36, 1.27, 2.93], fov: 32, time: 'evening' },
   'p-card-sign': { pos: [2.62, 1.3, 4.0], look: [2.62, 1.14, 2.9], fov: 32, time: 'evening' },
+  'c9-figurine': { pos: [2.25, 1.22, -2.4], look: [3.01, 1.06, -2.53], fov: 40 },
   'c8-roof': { pos: [-5.5, 4.6, 7.5], look: [0, 3.6, 0.8], fov: 45 },
   'c7-mithu-sign': { pos: [-2.1, 1.45, 3.95], look: [-2.36, 1.2, 2.93], fov: 42, time: 'evening' },
   'c6-free-card': { pos: [2.0, 1.45, 4.6], look: [2.45, 0.8, 3.1], fov: 42 },

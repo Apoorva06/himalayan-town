@@ -791,7 +791,7 @@ export function buildHouse(): Built {
       const y = F + 0.08 + k * 0.42;
       kit.add('interior', 'walnut', block(bx0, bx1 - 0.03, y - 0.03, y, bz0 + 0.04, bz1 - 0.04));
       // a full shelf of individually varied books, spines facing the room (-x); gaps for the scrolls and the brass disc
-      const gaps: [number, number][] = k === 4 ? [[bz0 + 0.42, bz0 + 0.66]] : k === 3 ? [[bz1 - 0.48, bz1 - 0.22]] : k === 1 ? [[bz0 + 1.1, bz0 + 1.3]] : [];
+      const gaps: [number, number][] = k === 4 ? [[bz0 + 0.42, bz0 + 0.66]] : k === 3 ? [[bz1 - 0.48, bz1 - 0.22]] : k === 1 ? [[bz0 + 1.1, bz0 + 1.3]] : k === 2 ? [[bz0 + 0.6, bz0 + 0.95]] : [];   // k = 2: the porcelain parakeet figurine
       shelfOfBooks(bz0 + 0.05, bz1 - 0.05, y, bx0 + 0.02, 0.28, 'z', 0.37, gaps);
     }
     // rolled manuscripts on the top shelf front, a brass astrolabe-like disc

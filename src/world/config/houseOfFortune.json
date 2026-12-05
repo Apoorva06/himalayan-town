@@ -670,5 +670,15 @@
       "en": "Now serving",
       "hi": "अब बारी"
     }
+  },
+  "props": {
+    "parakeet_figurine": {
+      "file": "models/props/parakeet-figurine.glb",
+      "x": 3.01,
+      "y": 0.98,
+      "z": -2.53,
+      "ryDeg": -90,
+      "note": "porcelain parakeet figurine on the astrologer's bookshelf (third shelf), a nod to Mithu outside; CC BY 4.0, w4dek"
+    }
   }
 }

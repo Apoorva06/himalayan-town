@@ -1793,6 +1793,18 @@
       "addedOn": "2026-12-04",
       "modifications": "Shared book library (VR.2 start): 63 own-design book spines and a page-edge cell painted by src/world/props/books/spines.ts. Titles are public-domain classics or invented (src/world/props/books/titles.json); no cover art copied. Lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, rendered text). Baked by tools/books/bake_spines.mjs; KTX2 (ETC1S, mipmaps) with toktx 4.4.2.",
       "budget": "texture"
+    },
+    {
+      "id": "model-parakeet-figurine",
+      "file": "models/props/parakeet-figurine.glb",
+      "kind": "model",
+      "source": "https://sketchfab.com/3d-models/parakeet-9f2d2ae712774c02a9c84e0b72dba664",
+      "author": "w4dek (https://sketchfab.com/w4dek)",
+      "license": "CC-BY-4.0",
+      "attributionText": "This work is based on \"Parakeet\" (https://sketchfab.com/3d-models/parakeet-9f2d2ae712774c02a9c84e0b72dba664) by w4dek (https://sketchfab.com/w4dek) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "addedOn": "2026-12-06",
+      "modifications": "Used as a porcelain parakeet figurine on the House of Fortune astrologer's bookshelf (not as Mithu). Decimated from 38,261 to 3,000 triangles and scaled to 18 cm tall with the origin at the base in Blender 5.2; texture resized to 512 px and encoded to KTX2 (ETC1S) and geometry compressed with meshopt by gltf-transform. Source and licence text in assets-src/mithu (git-ignored).",
+      "budget": "building"
     }
   ]
 }

@@ -43,6 +43,7 @@ export interface FortuneConfig {
   clearance: { doorway: number; walkway: number; secondary: number; playerRadius: number };
   routes: Route[];
   signAtlas: string;
+  props: Record<string, { file: string; x: number; y: number; z: number; ryDeg: number; note?: string }>;
   tarotAtlas: { file: string; size: number; cols: number; rows: number; cell: [number, number]; back: number };
   palette: Record<string, string>;
   signs: Record<string, unknown> & {
