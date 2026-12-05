@@ -95,7 +95,7 @@ function shotCamera(name: string): { pos: [number, number, number]; look: [numbe
   if (name === 'street') return { pos: street(-9, 0.6, 1.65), look: street(9, -0.4, 2.3), fov: 50 };
   if (name === 'street-back') return { pos: street(24, -0.5, 1.65), look: street(6, 0.3, 2.3), fov: 50 };
   if (name === 'aerial') return { pos: street(-6, 9, 14), look: street(8, 0, 0), fov: 50 };
-  const m = name.match(/^(front|window|sign|far|side|approach|loft|table|counter|door|flowers)-(.+)$/);
+  const m = name.match(/^(front|window|sign|far|side|approach|loft|table|counter|door|flowers|vase)-(.+)$/);
   if (!m) return null;
   const pl = PLACEMENTS.find((p) => p.id === m[2]);
   if (!pl) return null;
@@ -103,6 +103,7 @@ function shotCamera(name: string): { pos: [number, number, number]; look: [numbe
   if (m[1] === 'approach') return { pos: w(-9, 1.65, 11), look: w(0, 2.4, 1.2), fov: 48 };
   if (m[1] === 'loft') return { pos: w(0.3, 3.2, 4.6), look: w(0, 4.2, 1.6), fov: 45 };
   if (m[1] === 'door') { const sh = SHOPS.find((x) => x.id === m[2])!, dx = sh.style.door * (sh.footprint.width / 2 - 0.36 - 0.39); return { pos: w(dx * 0.6, 1.55, 3.6), look: w(dx, 1.35, 1.7), fov: 48 }; }
+  if (m[1] === 'vase') { const sh = SHOPS.find((x) => x.id === m[2])!; const vx = (sh.style.door > 0 ? -0.39 : 0.39) + 0.25; return { pos: w(vx + 0.15, 1.45, 2.85), look: w(vx, 1.15, 1.36), fov: 35 }; }
   if (m[1] === 'flowers') return { pos: w(0.6, 1.25, 2.3), look: w(-0.2, 1.15, 1.45), fov: 40 };
   if (m[1] === 'counter') return { pos: w(0.15, 1.5, 2.45), look: w(0, 1.1, -1.3), fov: 62 };
   if (m[1] === 'table') return { pos: w(0.2, 1.55, 2.75), look: w(0, 0.95, 1.5), fov: 50 };

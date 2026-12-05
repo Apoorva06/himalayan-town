@@ -173,12 +173,12 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   const { hw, hd, T, P, CF, counterH, openX, G, roof, cx0, cx1 } = d;
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const PASTEL = [GARDEN.rose, GARDEN.rose, GARDEN.blush, GARDEN.blush, GARDEN.cream, GARDEN.lilac, GARDEN.lilac, GARDEN.padam, GARDEN.sage];
-  const flower = (p: [number, number, number], scale = 1, outside = false, kind?: string, colour?: string, hero = false) => {
+  const flower = (p: [number, number, number], scale = 1, outside = false, kind?: string, colour?: string) => {
     const kd = kind ?? pick(['fl-rose', 'fl-rose', 'fl-rose', 'fl-five', 'fl-five', 'fl-tulip', 'fl-bud', 'fl-buransh', 'fl-harsingar']);
     const base = colour ?? (kd === 'fl-buransh' ? GARDEN.buransh : kd === 'fl-harsingar' ? GARDEN.harsingar : pick(PASTEL));
     // thread dye lots: each flower a touch lighter, darker or warmer than its neighbours
     const c = '#' + new THREE.Color(base).offsetHSL(jit(0.012), jit(0.05), jit(0.04)).getHexString();
-    const k2 = hero && kd === 'fl-rose' ? 'fl-hero' : outside ? `${kd}~snow` : kd;
+    const k2 = outside ? `${kd}~snow` : kd;
     out.push({ kind: k2, p, r: [jit(0.5) + (outside ? 0.9 : 0), r() * 6, jit(0.4)], s: (kd === 'fl-rose' ? 0.95 : 0.72) * scale * (0.85 + r() * 0.3), c });
   };
   const leaf = (p: [number, number, number], outside = false) => out.push({ kind: outside ? 'fl-leaf~snow' : 'fl-leaf', p, r: [jit(0.6), r() * 6, jit(0.6)], s: 0.9 + r() * 0.4, c: pick([GARDEN.leaf, GARDEN.sage, '#7a9a66']) });
@@ -289,14 +289,14 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   k.add('interior', 'plaster', block(-archR, archR, P, springY + archR * 0.98, back - 0.005, back + 0.005), '#f3e2e0');
 
   /** A bouquet: kraft cone with 5-9 crochet flowers and leaves. */
-  const bouquet = (x: number, y: number, z: number, tilt = 0, big = 1, hero = false) => {
+  const bouquet = (x: number, y: number, z: number, tilt = 0, big = 1) => {
     out.push({ kind: 'kraft', p: [x, y, z], r: [tilt, r() * 6, jit(0.1)], s: big * 0.75, c: pick([GARDEN.kraft, '#d6b48a', '#efe6d6']) });
     const n = Math.round((6 + Math.floor(r() * 3)) * Math.min(1.4, big)), theme = pick([['fl-rose', 'fl-bud'], ['fl-tulip', 'fl-tulip', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-tulip', 'fl-rose', 'fl-five'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-five', 'fl-sprig', 'fl-rose']]);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + r();
       const ring = i === 0 ? 0 : i < n / 2 ? 1 : 1.9, kd = pick(theme), p: [number, number, number] = [x + Math.cos(a) * 0.065 * big * ring * 1.2, y + 0.23 * big + (2 - ring) * 0.035 * big + jit(0.015), z + Math.sin(a) * 0.065 * big * ring * 1.2 + tilt * 0.08];
       if (kd === 'fl-sprig') out.push({ kind: 'fl-sprig', p, r: [0, r() * 6, 0.6], c: GARDEN.deodar });
-      else flower(p, 2.6 + big * 1.2, false, hero && i % 2 === 0 && i < 6 ? 'fl-rose' : kd, undefined, hero);
+      else flower(p, 2.6 + big * 1.2, false, kd);
     }
     for (let i = 0; i < 3; i++) leaf([x + jit(0.07), y + 0.27 * big, z + jit(0.07)]);
   };
@@ -349,6 +349,15 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   k.add('interior', 'plaster', lathe([[0.0, 0], [0.12, 0], [0.12, 0.02], [0.02, 0.02], [0.02, 0.16], [0.08, 0.16], [0.08, 0.18], [0.0, 0.18]], cx1 - 0.2, counterH, cz, 14), white);
   for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; flower([cx1 - 0.2 + Math.cos(a) * 0.09, counterH + 0.03, cz + Math.sin(a) * 0.09], 0.5, false); }
   for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2; flower([cx1 - 0.2 + Math.cos(a) * 0.05, counterH + 0.19, cz + Math.sin(a) * 0.05], 0.45, false); }
+
+  // a single rose in a little stem vase at eye level (the photo rose)
+  {
+    const vx = (cx0 + cx1) / 2 + 0.25, vz = CF - 0.44;
+    k.add('interior', 'plaster', lathe([[0.0, 0], [0.035, 0], [0.045, 0.04], [0.03, 0.12], [0.018, 0.17], [0.024, 0.19], [0.0, 0.185]], vx, counterH, vz, 16), '#f4efe6');
+    k.add('interior', 'linen', cylinder(vx, counterH + 0.17, counterH + 0.27, vz, 0.003, 0.003, 5), '#7f9a66', false);
+    out.push({ kind: 'fl-rose', p: [vx, counterH + 0.22, vz], s: 1.35, c: GARDEN.blush });
+    for (const a of [0.8, -0.9]) out.push({ kind: 'fl-leaf', p: [vx, counterH + 0.21, vz], r: [0.5, a, 0], s: 1.2, c: GARDEN.sage });
+  }
 
   /* ---------- the personalised-gifts corner (side shelf, the side away from the shopkeeper) ---------- */
   const gs = -Math.sign(s.anchors.shopkeeper[0]) || -1, gx = gs * (openX - 0.18);

@@ -3142,30 +3142,6 @@
       "license": "CC0-1.0",
       "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): one rose cut out from the white background (alpha, greyscale), used as a crossed-card impostor for garland and jewellery roses. Made by tools/shops/make_crochet_textures.mjs.",
       "source": "https://wordpress.org/photos/photo/4996a15c6e/"
-    },
-    {
-      "addedOn": "2026-12-06",
-      "author": "yingxuee (https://sketchfab.com/yingxuee)",
-      "license": "CC-BY-4.0",
-      "source": "https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93",
-      "budget": "building",
-      "file": "models/props/crochet-rose.glb",
-      "id": "model-crochet-rose",
-      "kind": "model",
-      "modifications": "This work is based on \"rose\" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: node transforms baked, welded, simplified with meshoptimizer to two levels (hero 1026 and jewel 186 triangles), texture removed (shipped separately), meshopt-compressed; by tools/shops/process_hero_rose.mjs. Downloaded by the user from Sketchfab (login) on 6 Dec 2026; source kept out of git.",
-      "attributionText": "This work is based on \"rose\" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
-    },
-    {
-      "addedOn": "2026-12-06",
-      "author": "yingxuee (https://sketchfab.com/yingxuee)",
-      "license": "CC-BY-4.0",
-      "source": "https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93",
-      "budget": "texture",
-      "file": "textures/crochet/hero_rose_albedo.ktx2",
-      "id": "tex-crochet-hero-rose-albedo",
-      "kind": "texture",
-      "modifications": "This work is based on \"rose\" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: the model's base colour resized to 1024 px, converted to a light neutral (mean luminance 0.75, only the stitch shading kept) so the shop tints it pastel, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2; by tools/shops/make_crochet_textures.mjs.",
-      "attributionText": "This work is based on \"rose\" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
     }
   ]
 }

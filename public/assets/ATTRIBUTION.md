@@ -253,15 +253,6 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/chinese_console_table
 - Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 50% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (6824 triangles). Licence snapshot: assets-src/licences/2026-12-05_console-table.pdf
 
-## model-crochet-rose
-
-- File: `models/props/crochet-rose.glb`
-- Author: yingxuee (https://sketchfab.com/yingxuee)
-- Licence: CC-BY-4.0
-- Source: https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93
-- Credit: This work is based on "rose" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
-- Changes: This work is based on "rose" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: node transforms baked, welded, simplified with meshoptimizer to two levels (hero 543 and jewel 186 triangles), texture removed (shipped separately), meshopt-compressed; by tools/shops/process_hero_rose.mjs. Downloaded by the user from Sketchfab (login) on 6 Dec 2026; source kept out of git.
-
 ## model-cushion-aari-blue
 
 - File: `models/props/cushion-aari-blue.glb`
@@ -825,15 +816,6 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: own-work
 - Source: own-work
 - Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
-
-## tex-crochet-hero-rose-albedo
-
-- File: `textures/crochet/hero_rose_albedo.ktx2`
-- Author: yingxuee (https://sketchfab.com/yingxuee)
-- Licence: CC-BY-4.0
-- Source: https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93
-- Credit: This work is based on "rose" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
-- Changes: This work is based on "rose" (https://sketchfab.com/3d-models/rose-33e20ae850bb44f5892712c02c78bf93) by yingxuee (https://sketchfab.com/yingxuee) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: the model's base colour resized to 1024 px, converted to a light neutral (mean luminance 0.75, only the stitch shading kept) so the shop tints it pastel, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2; by tools/shops/make_crochet_textures.mjs.
 
 ## tex-crochet-rose-card
 

@@ -9,8 +9,7 @@ import { initLibraryTextures } from '../../../materials';
 import { prepareLibraryProp } from '../../town/prepareLibraryProp';
 import { bladeBoard, buildShop, type Glow } from './build';
 import { GLB_PROPS, type Inst } from './goods';
-import { goodsBatchFor, instMatrix, releaseGoodsBatch, setKindGeometry } from './goodsBatch';
-import { loadHeroRose } from './heroRose';
+import { goodsBatchFor, instMatrix, releaseGoodsBatch } from './goodsBatch';
 import { shopMaterials } from './materials';
 import { latticeTexture } from '../houseOfFortune/signs';
 
@@ -159,18 +158,6 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
   const isFar = useRef(false), isMid = useRef(false);
   const local = useMemo(() => new THREE.Vector3(), []);
   const seedPhase = useMemo(() => getShop(id).style.seed * 0.37, [id]);
-
-  // the hero crochet rose (CC BY 4.0 model): swap its geometry and texture in when loaded
-  useEffect(() => {
-    let live = true;
-    if (built.goods.some((i) => i.kind.startsWith('fl-hero'))) loadHeroRose(gl).then(({ hero, jewel, map }) => {
-      if (!live) return;
-      const m = mats.goods.heroRose as THREE.MeshStandardMaterial;
-      if (m.map !== map) { m.map = map; m.alphaTest = 0; m.needsUpdate = true; }
-      setKindGeometry('fl-hero', hero); setKindGeometry('fl-hero~lite', jewel);
-    }).catch(() => { /* keeps the photo card */ });
-    return () => { live = false; };
-  }, [gl, mats, built]);
 
   // goods: batched across shops in world space (re-registered when the placement or the state changes)
   useLayoutEffect(() => {
