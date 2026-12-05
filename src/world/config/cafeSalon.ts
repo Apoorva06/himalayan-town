@@ -33,12 +33,14 @@ export interface Lamp {
   u: number; v: number; y: number;
   /** warm white unless stated (about 2800 K) */
   color: string;
-  /** lumen-like strength for the virtual lamp shader (tuned by eye on the six views) */
+  /** lumen-like strength for the virtual lamp shader (tuned by eye on the six views; round 2, 5 Dec: against a weaker fill) */
   power: number;
   /** soft radius (m): how wide the pool is before it falls off */
   radius: number;
   /** 1 = the shade sends light only downwards (pendants, table and floor lamps); 0 = all round (fire, candles) */
   down: number;
+  /** where the pool ends (m); light fades smoothly to nothing there */
+  range?: number;
 }
 
 export interface Rug { name: string; u: number; v: number; w: number; d: number; turn?: number; round?: boolean; pattern: 'border' | 'herringbone' | 'kilim' | 'plain'; field: string; accent: string }
@@ -64,15 +66,20 @@ const PI = Math.PI;
 /** Town coordinates → room coordinates (u, v). */
 const roomUV = (x: number, z: number) => ({ u: x - IC.centre.x + IC.interior.w / 2, v: z - IC.centre.z + IC.interior.d / 2 });
 
-/** The balcony's five tables for two (positions and seats from internationalCafe.json), with library furniture. */
+/** The balcony's table height (the round table's top, above the deck). */
+export const BALCONY_TABLE_TOP = 0.74;
+/** One candle in a glass storm lantern on each balcony table (room coordinates), slightly off centre, towards the stream. */
+export const BALCONY_CANDLES = () => IC.balcony.tables.map(([x, z]) => { const p = roomUV(x, z); return { u: p.u + 0.08, v: p.v - 0.05 }; });
+
+/**
+ * The balcony's five tables for two (positions and seats from internationalCafe.json), with library furniture. Deep walnut
+ * tables and lighter, honey-toned walnut chairs, so the two read apart (user, 5 Dec 2026); the candles are built in
+ * salon/build.ts.
+ */
 export function balconyPlacements(): Placement[] {
   const out: Placement[] = [];
-  for (const [x, z] of IC.balcony.tables) {
-    const p = roomUV(x, z);
-    out.push({ model: 'table-round', ...p, facing: 0, fit: { w: 0.62, h: 0.74 }, tint: '#b8ada0' });
-    out.push({ model: 'lantern-brass', ...p, y: 0.74, facing: 0, fit: { h: 0.2 }, lit: true });
-  }
-  for (const s of IC.balcony.seats) out.push({ model: 'chair-painted', ...roomUV(s.x, s.z), facing: s.facing, fit: { h: 0.92 }, tint: '#7d6a58' }); // white paint → weathered walnut
+  for (const [x, z] of IC.balcony.tables) out.push({ model: 'table-round', ...roomUV(x, z), facing: 0, fit: { w: 0.62, h: BALCONY_TABLE_TOP }, tint: '#9a8a7c' });
+  for (const s of IC.balcony.seats) out.push({ model: 'chair-painted', ...roomUV(s.x, s.z), facing: s.facing, fit: { h: 0.92 }, tint: '#5c4231' }); // white paint → light walnut
   return out;
 }
 
@@ -102,10 +109,12 @@ export const SALON_PROPS: Placement[] = [
   { model: 'picture-landscape', u: 6.1, v: 0.47, y: 1.55, facing: 0, fit: { w: 0.9 } },
 
   /* ---- 3. the window seats (east): the stream-bay nook and a pair at the glass gable ---- */
-  { model: 'console-table', u: 10.05, v: 1.5, facing: -PI / 2, fit: { w: 1.6, h: 0.68 } },
-  { model: 'armchair-sage', u: 9.25, v: 1.0, facing: PI / 2 - 0.15, fit: { h: 1.0 } },
-  { model: 'armchair-sage', u: 9.25, v: 2.05, facing: PI / 2 + 0.15, fit: { h: 1.0 } },
-  { model: 'lantern-brass', u: 10.05, v: 1.5, y: 0.68, facing: 0, fit: { h: 0.26 }, lit: true },
+  // the two armchairs sit close to the glass so the stream below is in view (agreed: bay seats see the water; walk check 5 Dec
+  // 2026: from 2 m back the sill hides it), with a small lantern table between them, not in front
+  { model: 'armchair-sage', u: 9.85, v: 0.9, facing: PI / 2 - 0.3, fit: { h: 1.0 } },
+  { model: 'armchair-sage', u: 9.85, v: 2.1, facing: PI / 2 + 0.3, fit: { h: 1.0 } },
+  { model: 'side-table-tall', u: 9.75, v: 1.5, facing: 0, fit: { h: 0.62 } },
+  { model: 'lantern-brass', u: 9.75, v: 1.5, y: 0.62, facing: 0, fit: { h: 0.24 }, lit: true },
   { model: 'pillows-throw', u: 10.95, v: 0.7, y: 0.5, facing: -PI / 2, fit: { w: 0.5 }, tint: '#a7ae98' },
   { model: 'pillows-throw', u: 10.95, v: 2.3, y: 0.5, facing: -PI / 2, fit: { w: 0.5 }, tint: '#8f9a80' },
   { model: 'armchair-upholstered', u: 9.75, v: 3.75, facing: PI / 2 + 0.6, fit: { h: 1.0 }, tint: '#efe6d4' },
@@ -123,7 +132,8 @@ export const SALON_PROPS: Placement[] = [
 
   /* ---- 5. the café counter (north-west): dresser behind, stools in front ---- */
   { model: 'dresser-glazed', u: 2.0, v: 0.3, facing: 0, fit: { w: 1.9, h: 2.15 } },
-  ...[1.35, 2.1, 2.85].map((u): Placement => ({ model: 'stool-turned', u, v: 2.5, facing: PI, fit: { h: 0.72 }, tint: '#8a6a52' })),
+  // three stools at the west end; the east end, by the cake and pastries, stays free for ordering (walk check, 5 Dec 2026)
+  ...[1.15, 1.75, 2.35].map((u): Placement => ({ model: 'stool-turned', u, v: 2.5, facing: PI, fit: { h: 0.72 }, tint: '#8a6a52' })),
   // the coffee counter (5 Dec 2026: the café makes coffee, not chai): lever espresso machine, hand grinder, pastries
   { model: 'espresso-lever', u: 1.45, v: 1.8, y: 1.0, facing: 0.35, fit: { h: 0.5 } },
   { model: 'coffee-grinder', u: 2.05, v: 1.78, y: 1.0, facing: -0.3, fit: { h: 0.28 } },
@@ -162,16 +172,19 @@ export const BOOK_ROWS: { v0: number; v1: number; y: number; tint: string }[] = 
 
 /** Lamps and fire: the light they give (the lamp objects are SALON_FIXTURES and the lit props above). */
 export const SALON_LAMPS: Lamp[] = [
-  { name: 'chandelier (social table)', u: 3.3, v: 4.95, y: 1.75, color: '#ffd9b0', power: 3.4, radius: 0.9, down: 0.7 },
-  { name: 'counter pendant west', u: 1.55, v: 1.85, y: 1.95, color: '#ffd9b0', power: 1.8, radius: 0.5, down: 1 },
-  { name: 'counter pendant east', u: 2.7, v: 1.85, y: 1.95, color: '#ffd9b0', power: 1.8, radius: 0.5, down: 1 },
-  { name: 'lounge reading lamp', u: 4.2, v: 1.65, y: 1.15, color: '#ffd2a6', power: 1.3, radius: 0.45, down: 0.6 },
-  { name: 'fire', u: 6.1, v: 1.0, y: 0.45, color: '#ff9a4a', power: 1.1, radius: 0.7, down: 0 },
-  { name: 'bay lantern', u: 10.05, v: 1.5, y: 0.85, color: '#ffc98e', power: 0.7, radius: 0.35, down: 0 },
-  { name: 'gable lantern', u: 10.35, v: 4.4, y: 0.8, color: '#ffc98e', power: 0.7, radius: 0.35, down: 0 },
-  { name: 'piano floor lamp', u: 9.6, v: 7.75, y: 1.5, color: '#ffd2a6', power: 1.5, radius: 0.5, down: 0.6 },
-  { name: 'map sconce north', u: 0.12, v: 5.0, y: 1.85, color: '#ffd2a6', power: 0.45, radius: 0.35, down: 0.3 },
-  { name: 'map sconce south', u: 0.12, v: 7.0, y: 1.85, color: '#ffd2a6', power: 0.45, radius: 0.35, down: 0.3 },
+  { name: 'chandelier (social table)', u: 3.3, v: 4.95, y: 1.75, color: '#ffd9b0', power: 6.8, radius: 0.9, down: 0.7, range: 3.1 },
+  { name: 'counter pendant west', u: 1.55, v: 1.85, y: 1.95, color: '#ffd9b0', power: 5.2, radius: 0.5, down: 1, range: 2 },
+  { name: 'counter pendant east', u: 2.7, v: 1.85, y: 1.95, color: '#ffd9b0', power: 5.2, radius: 0.5, down: 1, range: 2 },
+  { name: 'lounge reading lamp', u: 4.2, v: 1.65, y: 1.15, color: '#ffd2a6', power: 2.6, radius: 0.45, down: 0.6, range: 1.9 },
+  { name: 'fire', u: 6.1, v: 1.0, y: 0.45, color: '#ff9a4a', power: 2.2, radius: 0.7, down: 0, range: 2.7 },
+  { name: 'bay lantern', u: 9.75, v: 1.5, y: 0.8, color: '#ffc98e', power: 1.4, radius: 0.35, down: 0, range: 1.4 },
+  { name: 'gable lantern', u: 10.35, v: 4.4, y: 0.8, color: '#ffc98e', power: 1.4, radius: 0.35, down: 0, range: 1.4 },
+  { name: 'piano floor lamp', u: 9.6, v: 7.75, y: 1.5, color: '#ffd2a6', power: 3, radius: 0.5, down: 0.6, range: 2.2 },
+  { name: 'map sconce north', u: 0.12, v: 5.0, y: 1.85, color: '#ffd2a6', power: 1.8, radius: 0.35, down: 0, range: 1.7 },
+  { name: 'map sconce south', u: 0.12, v: 7.0, y: 1.85, color: '#ffd2a6', power: 1.8, radius: 0.35, down: 0, range: 1.7 },
+  // the balcony candles (user, 5 Dec 2026): about 1,900 K, dim, a small pool on each table and the two faces; their slow
+  // flicker is in Salon.tsx. Calming, not exciting: warm, low, enclosed, gently moving light
+  ...BALCONY_CANDLES().map((c, i): Lamp => ({ name: `balcony candle ${i + 1}`, u: c.u, v: c.v, y: BALCONY_TABLE_TOP + 0.12, color: '#ff9446', power: 0.55, radius: 0.18, down: 0, range: 1.3 })),
 ];
 
 /** Lamp objects built in the café's own code (the library has no fabric-shaded table, floor or wall lamp). */

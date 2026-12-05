@@ -1,11 +1,11 @@
 // Screenshots of the six fixed eye-level views of the café prototype, with the measured cost of each view.
-//     node tools/cafe-preview/shoot.mjs <outDir> [baseUrl=http://localhost:5230] [views=all]
+//     node tools/cafe-preview/shoot.mjs <outDir> [baseUrl=http://localhost:5230] [views=all] [extra query, e.g. fill=0.4&lamps=1.5]
 // Uses the installed Chrome with the laptop's GPU (Direct3D 11), 1600×900. Writes <view>.png and results.json (draw calls,
 // triangles, textures, programs, frame-time p50/p95/p99 and worst over about 6 s standing still) and any page errors.
 import { chromium } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
-const [out = 'docs/cafe/v8/round1', base = 'http://localhost:5230', only = ''] = process.argv.slice(2)
+const [out = 'docs/cafe/v8/round1', base = 'http://localhost:5230', only = '', extra = ''] = process.argv.slice(2)
 const views = only ? only.split(',') : ['entrance', 'lounge', 'social', 'window', 'piano', 'counter']
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
@@ -14,7 +14,7 @@ const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
 page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
-await page.goto(`${base}/?view=${views[0]}&clean=1`, { waitUntil: 'domcontentloaded', timeout: 180000 })
+await page.goto(`${base}/?view=${views[0]}&clean=1${extra ? '&' + extra : ''}`, { waitUntil: 'domcontentloaded', timeout: 180000 })
 await page.waitForFunction(() => Array.isArray(window.__salonMaterials) && window.__salonMaterials.length > 0, null, { timeout: 240000 })
 await page.waitForLoadState('networkidle', { timeout: 240000 }) // every texture and model file has arrived
 await page.waitForTimeout(6000) // and been decoded and uploaded

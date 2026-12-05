@@ -3,7 +3,7 @@ import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { IC, IC_OUTER } from '../../config/internationalCafe';
+import { CAFE_INTERIOR, IC, IC_OUTER } from '../../config/internationalCafe';
 import { isClosed } from '../../areas';
 import { PARAMS, TEST } from '../../../app/testMode';
 import { buildCafe, T } from './build';
@@ -11,6 +11,10 @@ import { icView } from './view';
 import { BAKED, cafeLights, closedSignTexture, createCafeMaterials, createWaterMaterial, DEFAULT_EXTRAS, glowTexture, signTexture, worldMapTexture, type CafeMaterials } from './materials';
 import { CAFE_LOOK } from './look';
 import { PerfProbe } from '../../../dev/PerfProbe';
+import { SalonInterior, salonReplaces, type SalonSurfaces } from './salon/Salon';
+
+/** The travellers' sitting room inside (default since 5 Dec 2026); ?cafe=classic shows the earlier interior (the fallback). */
+const SALON = CAFE_INTERIOR === 'salon';
 
 const WALLS = ['wallN', 'wallS', 'wallW', 'wallE'] as const;
 const HIDDEN_INDOORS = ['roof', 'ceil', 'gallery', 'upper', 'signs'];
@@ -90,12 +94,13 @@ export function InternationalCafe({ onReady }: { onReady?: (h: CafeHandles) => v
   const tex = useMemo(() => ({ sign: signTexture(), glow: glowTexture(), map: worldMapTexture(), closed: closedSignTexture(IC.host.areas[AREA].signText) }), []);
   const groups = useRef(new Map<string, Set<THREE.Object3D>>());
   const [anchors, setAnchors] = useState<Anchors>({});
+  const [surfaces, setSurfaces] = useState<SalonSurfaces | null>(null);
   const fire = useRef<THREE.PointLight>(null);
   const room = useRef<THREE.PointLight>(null);
 
   // v5: the baked lamp and fire light (a missing file just leaves the surface without it)
   useEffect(() => {
-    if (CAFE_LOOK !== 'v5') return;
+    if (CAFE_LOOK !== 'v5' || SALON) return; // the sitting room lights its own surfaces
     const w = window as unknown as { __cafeLightMaps?: number };
     if (TEST) w.__cafeLightMaps = 0; // test scripts wait until all three have arrived
     const loader = new THREE.TextureLoader();
@@ -169,17 +174,21 @@ export function InternationalCafe({ onReady }: { onReady?: (h: CafeHandles) => v
   const lanterns = [
     ...Object.entries(anchors).filter(([n]) => n.startsWith('LANTERN_DOOR')).map(([, p]) => ({ p, scale: 1.1, opacity: 0.8, balcony: false })),
     ...Object.entries(anchors).filter(([n]) => n.startsWith('LANTERN_GALLERY')).map(([, p]) => ({ p, scale: 0.8, opacity: 0.55, balcony: false })),
-    ...built.balconyLanterns.map((l) => ({ p: new THREE.Vector3(l.x, l.y, l.z), scale: 0.9, opacity: 0.7, balcony: true })),
+    // the sitting room's balcony has real brass lanterns instead of glowing boxes
+    ...(SALON ? [] : built.balconyLanterns.map((l) => ({ p: new THREE.Vector3(l.x, l.y, l.z), scale: 0.9, opacity: 0.7, balcony: true }))),
   ];
 
   return (
     <group position={[IC.centre.x, 0, IC.centre.z]} name="international-cafe">
       <Suspense fallback={null}><Shell mats={mats} register={register} onAnchors={setAnchors} /></Suspense>
-      {[...built.parts].map(([group, byMaterial]) => (
+      {[...built.parts].filter(([group]) => !(SALON && salonReplaces(group, ''))).map(([group, byMaterial]) => (
         <group key={group} ref={(g) => { if (g) register(group, g); }} name={group}>
-          {[...byMaterial].map(([mat, geometry]) => <mesh key={mat} geometry={geometry} material={mats[mat]} />)}
+          {[...byMaterial].filter(([mat]) => !(SALON && salonReplaces(group, mat))).map(([mat, geometry]) => (
+            <mesh key={mat} geometry={geometry} material={SALON && surfaces && (mat === 'plaster' || mat === 'ceilBoard') ? surfaces[mat] : mats[mat]} />
+          ))}
         </group>
       ))}
+      {SALON && <SalonInterior register={register} onSurfaces={setSurfaces} />}
       <mesh geometry={built.water} material={water.material} renderOrder={1} />
       <group name="light-spill">
         {Object.entries(anchors).filter(([n]) => n.startsWith('LANTERN_DOOR')).map(([n, p]) => (
@@ -200,10 +209,10 @@ export function InternationalCafe({ onReady }: { onReady?: (h: CafeHandles) => v
           </mesh>
         </group>
       )}
-      <mesh position={[mp.x + 0.03, 1.55, mp.z]} rotation={[0, Math.PI / 2, 0]} name="world-map">
+      {!SALON && <mesh position={[mp.x + 0.03, 1.55, mp.z]} rotation={[0, Math.PI / 2, 0]} name="world-map">
         <planeGeometry args={[1.62, 1.04]} />
         <meshStandardMaterial map={tex.map} roughness={0.8} emissive="#2a1c0c" emissiveIntensity={0.25} emissiveMap={tex.map} />
-      </mesh>
+      </mesh>}
 
       {/* the host's gate across the balcony door, with its small sign (the words are decided later) */}
       <group ref={(g) => { if (g) register('gate', g); }} name="gate" visible={false}>
@@ -220,7 +229,7 @@ export function InternationalCafe({ onReady }: { onReady?: (h: CafeHandles) => v
       </group>
 
       {/* soft glows: pendant lamps, lanterns, and steam from the cups */}
-      {built.pendants.map((l, i) => (
+      {!SALON && built.pendants.map((l, i) => (
         <sprite key={`p${i}`} position={[l.x, l.y, l.z]} scale={[1.2, 1.2, 1]}>
           <spriteMaterial map={tex.glow} transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} />
         </sprite>
@@ -231,14 +240,14 @@ export function InternationalCafe({ onReady }: { onReady?: (h: CafeHandles) => v
           <spriteMaterial map={tex.glow} transparent opacity={l.opacity} depthWrite={false} blending={THREE.AdditiveBlending} />
         </sprite>
       ))}
-      {[...built.steam.map((s) => ({ ...s, balcony: false })), ...built.steamDeck.map((s) => ({ ...s, balcony: true }))].map((s, i) => (
+      {!SALON && [...built.steam.map((s) => ({ ...s, balcony: false })), ...built.steamDeck.map((s) => ({ ...s, balcony: true }))].map((s, i) => (
         <sprite key={`s${i}`} position={[s.x, s.y, s.z]} scale={[0.1, 0.1, 1]} userData={{ y0: s.y, balcony: s.balcony }}
           ref={(sp) => { if (sp) steamSprites.current[i] = sp; }}>
           <spriteMaterial map={tex.glow} color="#ffffff" transparent opacity={0.35} depthWrite={false} />
         </sprite>
       ))}
-      <pointLight ref={fire} position={[bp.x, 1.0, bp.z + 0.4]} color="#ff8a3c" intensity={16} distance={9} decay={2} />
-      <pointLight ref={room} position={[0.5, 2.4, 0.4]} color="#ffc98a" intensity={11} distance={12} decay={2} />
+      {!SALON && <pointLight ref={fire} position={[bp.x, 1.0, bp.z + 0.4]} color="#ff8a3c" intensity={16} distance={9} decay={2} />}
+      {!SALON && <pointLight ref={room} position={[0.5, 2.4, 0.4]} color="#ffc98a" intensity={11} distance={12} decay={2} />}
       {TEST && PARAMS.has('figures') && <ScaleFigures />}
       {TEST && PARAMS.has('perf') && <PerfProbe />}
     </group>

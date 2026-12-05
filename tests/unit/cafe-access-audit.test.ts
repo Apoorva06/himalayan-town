@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { BOXES, ROUNDED, CIRCLES, PLAYER_R, type Box, type Circle } from '../../src/physics/collision';
 import { IC_WALLS as WALLS } from '../../src/world/config/internationalCafe';
-import { IC, IC_OUTER, IC_WALLS, toWorld } from '../../src/world/config/internationalCafe';
+import { IC, IC_OUTER, IC_WALLS, ROOM, toWorld } from '../../src/world/config/internationalCafe';
 import { slideMove } from '../../src/physics/move';
 
 /** The same tests as blocked(), for any radius, with the café walls either square-cornered (as now) or rounded. */
@@ -162,16 +162,22 @@ describe('circulation inside the café', () => {
           if (Math.hypot(x0 + jx * step - x, z0 + jz * step - z) <= within && seen[jx * nz + jz] === 1) return true;
       return false;
     };
-    const f = (n: string) => IC.fixed.find((x) => x.name === n)!;
+    // the active interior (the sitting room by default; ?cafe=classic in the browser)
+    const f = (n: string) => ROOM.fixed.find((x) => x.name === n)!;
+    const wide = new Set(ROOM.seats.filter((s) => s.kind === 'armchair' || s.kind === 'sofa').map((s) => s.id));
     const targets: [string, number, number][] = [
-      ...IC.seats.map((s) => { const w = toWorld(s.x, s.z); return [s.id, w.x, w.z] as [string, number, number]; }),
-      ['coffee counter', toWorld(f('coffee counter').x + f('coffee counter').w / 2, f('coffee counter').z + f('coffee counter').d + 0.35).x, toWorld(0, f('coffee counter').z + f('coffee counter').d + 0.35).z],
+      ...ROOM.seats.map((s) => { const w = toWorld(s.x, s.z); return [s.id, w.x, w.z] as [string, number, number]; }),
       ['piano', toWorld(f('piano').x + f('piano').w / 2, 0).x, toWorld(0, f('piano').z - 0.6).z],
       ['balcony door', toWorld(IC.interior.w - 0.4, 0).x, toWorld(0, (IC.doors.balcony.span[0] + IC.doors.balcony.span[1]) / 2).z],
       ['rear door', toWorld((IC.doors.rear.span[0] + IC.doors.rear.span[1]) / 2, 0).x, toWorld(0, 0.45).z],
     ];
     // armchairs are 0.38 m circles: their standing spot is a little further out
-    const missed = targets.filter(([n, x, z]) => !reach(x, z, n.includes('FIRE') ? 0.85 : 0.6)).map(([n]) => n);
+    // (the sofa's seats are inside its box: their standing spot is in front of it)
+    const missed = targets.filter(([n, x, z]) => !reach(x, z, n.includes('FIRE') || wide.has(n) ? 0.85 : 0.6)).map(([n]) => n);
     expect(missed).toEqual([]);
+    // somewhere along the counter's front a visitor can stand to order (the stools leave one end free)
+    const c = f('coffee counter'), front = toWorld(0, c.z + c.d + 0.35).z;
+    const orderAt = Array.from({ length: Math.round(c.w / 0.1) + 1 }, (_, i) => toWorld(c.x + i * 0.1, 0).x).filter((x) => reach(x, front, 0.3));
+    expect(orderAt.length, 'free places at the counter front').toBeGreaterThan(0);
   }, 60000);
 });

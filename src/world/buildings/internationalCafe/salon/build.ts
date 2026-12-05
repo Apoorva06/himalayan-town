@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Kit } from '../../mountainTable/kit';
 import { IC } from '../../../config/internationalCafe';
-import { BOOK_ROWS, PALETTE, SALON_FIXTURES, SALON_RUGS, type Rug } from '../../../config/cafeSalon';
+import { BALCONY_CANDLES, BALCONY_TABLE_TOP, BOOK_ROWS, PALETTE, SALON_FIXTURES, SALON_RUGS, type Rug } from '../../../config/cafeSalon';
 
 /**
  * The travellers' sitting room: the pieces built in code (prototype, 4 Dec 2026). Everything with a library model is placed
@@ -190,6 +190,16 @@ export function buildSalon(): SalonBuilt {
         k.sphere('bulb', 0, 0.07, 0.17, 0.025);
       });
     }
+  }
+
+  /* ---------------- balcony candles: a storm lantern on each table (walnut base, pillar candle, clear glass chimney) ---------------- */
+  k.group = 'candles';
+  for (const c of BALCONY_CANDLES()) {
+    const p = P(c.u, c.v), y = FLOOR + BALCONY_TABLE_TOP;
+    k.cyl('walnutDark', p.x, y + 0.008, p.z, 0.058, 0.062, 0.016, {}, 24);                    // turned base
+    k.cyl('wax', p.x, y + 0.016 + 0.04, p.z, 0.026, 0.027, 0.08, {}, 18);                    // the pillar candle
+    // the chimney: a profile rising from the base, so its faces point outwards (double-sided glass)
+    k.geometry('glass', lathe([[0.05, 0], [0.062, 0.05], [0.064, 0.11], [0.052, 0.18], [0.045, 0.23]], 28), p.x, y + 0.016, p.z, {});
   }
 
   return { parts: k.build(), rugs: rugGeometry(SALON_RUGS), footprints };
