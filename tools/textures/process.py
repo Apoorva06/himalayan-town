@@ -72,13 +72,14 @@ def process(entry):
         ao = load(os.path.join(folder, 'ao.jpg'), 2048)[:, :, 0]
         rough = load(os.path.join(folder, 'rough.jpg'), 2048)[:, :, 0]
     maps['orm'] = np.stack([ao, rough, np.zeros_like(ao)], axis=2)
-    for size in (2048, 1024):
-        if size == 1024:
+    ship = entry.get('ship', 1024)  # ML1: small decor sets ship at 512 (served as <set>_<map>_512.jpg)
+    for size in (2048, ship):
+        while maps['color'].shape[0] > size:
             maps = {k: halve(v) for k, v in maps.items()}
             maps['normal'] = renormalise(maps['normal'])
-        tag = '2k' if size == 2048 else '1k'
+        tag = {2048: '2k', 1024: '1k'}.get(size, str(size))
         for name, rgb in maps.items():
-            path = os.path.join(OUT[size], entry['id'], f'{entry["id"]}_{name}_{tag}.jpg')
+            path = os.path.join(OUT[2048] if size == 2048 else OUT[1024], entry['id'], f'{entry["id"]}_{name}_{tag}.jpg')
             save(rgb, path, QUALITY[name])
             print(f'{os.path.relpath(path, ROOT)}  {os.path.getsize(path)} bytes')
 

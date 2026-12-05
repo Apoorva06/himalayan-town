@@ -1,0 +1,337 @@
+[
+ {
+  "site": "chitkul",
+  "buildings": 137,
+  "footprint_m2_median": 75.0,
+  "long_side_m_median": 10.7,
+  "short_side_m_median": 7.0,
+  "gap_m": {
+   "p25": 0.9,
+   "median": 1.9,
+   "p75": 4.1,
+   "share_touching_lt_1m": 0.26
+  },
+  "hamlets_gap_lt_6m": {
+   "count_2plus": 19,
+   "singles": 26,
+   "largest": [
+    42,
+    12,
+    8,
+    6,
+    5,
+    5
+   ],
+   "median_size_2plus": 3.0
+  },
+  "orientation_spread_deg_in_hamlets": {
+   "median": 5.4,
+   "p75": 11.5,
+   "p90": 15.6,
+   "within_15": 0.87
+  },
+  "road_frontage": {
+   "share_within_4m_of_road": 0.2,
+   "axis_to_road_deg_median": 6.8,
+   "parallel_within_15": 0.71
+  },
+  "density": [
+   {
+    "ring_m": [
+     0,
+     50
+    ],
+    "buildings_per_ha": 38.2
+   },
+   {
+    "ring_m": [
+     50,
+     100
+    ],
+    "buildings_per_ha": 8.5
+   },
+   {
+    "ring_m": [
+     100,
+     200
+    ],
+    "buildings_per_ha": 7.1
+   },
+   {
+    "ring_m": [
+     200,
+     400
+    ],
+    "buildings_per_ha": 0.5
+   }
+  ]
+ },
+ {
+  "site": "jibhi",
+  "buildings": 0,
+  "note": "too few mapped footprints to measure"
+ },
+ {
+  "site": "kamru",
+  "buildings": 0,
+  "note": "Overpass returned no data"
+ },
+ {
+  "site": "malana",
+  "buildings": 13,
+  "footprint_m2_median": 100.7,
+  "long_side_m_median": 10.8,
+  "short_side_m_median": 8.9,
+  "gap_m": {
+   "p25": 10.9,
+   "median": 17.1,
+   "p75": 25.3,
+   "share_touching_lt_1m": 0.0
+  },
+  "hamlets_gap_lt_6m": {
+   "count_2plus": 0,
+   "singles": 13,
+   "largest": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "median_size_2plus": 0
+  },
+  "orientation_spread_deg_in_hamlets": null,
+  "road_frontage": {
+   "share_within_4m_of_road": 0.08,
+   "axis_to_road_deg_median": 0.1,
+   "parallel_within_15": 1.0
+  },
+  "density": [
+   {
+    "ring_m": [
+     0,
+     50
+    ],
+    "buildings_per_ha": 3.8
+   },
+   {
+    "ring_m": [
+     50,
+     100
+    ],
+    "buildings_per_ha": 0.0
+   },
+   {
+    "ring_m": [
+     100,
+     200
+    ],
+    "buildings_per_ha": 0.0
+   },
+   {
+    "ring_m": [
+     200,
+     400
+    ],
+    "buildings_per_ha": 0.1
+   }
+  ]
+ },
+ {
+  "site": "naggar",
+  "buildings": 9,
+  "footprint_m2_median": 195.8,
+  "long_side_m_median": 17.7,
+  "short_side_m_median": 11.4,
+  "gap_m": {
+   "p25": 33.0,
+   "median": 33.0,
+   "p75": 33.0,
+   "share_touching_lt_1m": 0.0
+  },
+  "hamlets_gap_lt_6m": {
+   "count_2plus": 0,
+   "singles": 9,
+   "largest": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "median_size_2plus": 0
+  },
+  "orientation_spread_deg_in_hamlets": null,
+  "road_frontage": {
+   "share_within_4m_of_road": 0.22,
+   "axis_to_road_deg_median": 3.6,
+   "parallel_within_15": 1.0
+  },
+  "density": [
+   {
+    "ring_m": [
+     0,
+     50
+    ],
+    "buildings_per_ha": 2.5
+   },
+   {
+    "ring_m": [
+     50,
+     100
+    ],
+    "buildings_per_ha": 0.0
+   },
+   {
+    "ring_m": [
+     100,
+     200
+    ],
+    "buildings_per_ha": 0.1
+   },
+   {
+    "ring_m": [
+     200,
+     400
+    ],
+    "buildings_per_ha": 0.1
+   }
+  ]
+ },
+ {
+  "site": "oldmanali",
+  "buildings": 281,
+  "footprint_m2_median": 119.6,
+  "long_side_m_median": 13.0,
+  "short_side_m_median": 8.9,
+  "gap_m": {
+   "p25": 2.3,
+   "median": 4.9,
+   "p75": 10.1,
+   "share_touching_lt_1m": 0.09
+  },
+  "hamlets_gap_lt_6m": {
+   "count_2plus": 50,
+   "singles": 122,
+   "largest": [
+    19,
+    11,
+    7,
+    7,
+    6,
+    6
+   ],
+   "median_size_2plus": 2.0
+  },
+  "orientation_spread_deg_in_hamlets": {
+   "median": 6.2,
+   "p75": 14.8,
+   "p90": 27.2,
+   "within_15": 0.75
+  },
+  "road_frontage": {
+   "share_within_4m_of_road": 0.26,
+   "axis_to_road_deg_median": 6.3,
+   "parallel_within_15": 0.85
+  },
+  "density": [
+   {
+    "ring_m": [
+     0,
+     50
+    ],
+    "buildings_per_ha": 28.0
+   },
+   {
+    "ring_m": [
+     50,
+     100
+    ],
+    "buildings_per_ha": 6.4
+   },
+   {
+    "ring_m": [
+     100,
+     200
+    ],
+    "buildings_per_ha": 3.6
+   },
+   {
+    "ring_m": [
+     200,
+     400
+    ],
+    "buildings_per_ha": 1.9
+   }
+  ]
+ },
+ {
+  "site": "sangla",
+  "buildings": 26,
+  "footprint_m2_median": 126.1,
+  "long_side_m_median": 14.4,
+  "short_side_m_median": 8.3,
+  "gap_m": {
+   "p25": 1.7,
+   "median": 6.9,
+   "p75": 16.3,
+   "share_touching_lt_1m": 0.1
+  },
+  "hamlets_gap_lt_6m": {
+   "count_2plus": 4,
+   "singles": 16,
+   "largest": [
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "median_size_2plus": 2.5
+  },
+  "orientation_spread_deg_in_hamlets": {
+   "median": 4.2,
+   "p75": 9.0,
+   "p90": 15.9,
+   "within_15": 0.83
+  },
+  "road_frontage": {
+   "share_within_4m_of_road": 0.08,
+   "axis_to_road_deg_median": 4.6,
+   "parallel_within_15": 1.0
+  },
+  "density": [
+   {
+    "ring_m": [
+     0,
+     50
+    ],
+    "buildings_per_ha": 7.6
+   },
+   {
+    "ring_m": [
+     50,
+     100
+    ],
+    "buildings_per_ha": 0.8
+   },
+   {
+    "ring_m": [
+     100,
+     200
+    ],
+    "buildings_per_ha": 0.3
+   },
+   {
+    "ring_m": [
+     200,
+     400
+    ],
+    "buildings_per_ha": 0.2
+   }
+  ]
+ }
+]

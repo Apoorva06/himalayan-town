@@ -1,0 +1,242 @@
+{
+ "walks": [
+  {
+   "from": "gate",
+   "to": "square_tree",
+   "metres": 66.2,
+   "seconds_at_4_5": 14.7,
+   "seconds_at_1_3": 50.9
+  },
+  {
+   "from": "square_tree",
+   "to": "bonfire",
+   "metres": 56.8,
+   "seconds_at_4_5": 12.6,
+   "seconds_at_1_3": 43.7
+  },
+  {
+   "from": "square_tree",
+   "to": "stage",
+   "metres": 26.8,
+   "seconds_at_4_5": 6.0,
+   "seconds_at_1_3": 20.6
+  },
+  {
+   "from": "square_tree",
+   "to": "international_cafe_door",
+   "metres": 37.1,
+   "seconds_at_4_5": 8.2,
+   "seconds_at_1_3": 28.5
+  },
+  {
+   "from": "international_cafe_door",
+   "to": "spring",
+   "metres": 23.2,
+   "seconds_at_4_5": 5.2,
+   "seconds_at_1_3": 17.8
+  },
+  {
+   "from": "spring",
+   "to": "stars",
+   "metres": 18.8,
+   "seconds_at_4_5": 4.2,
+   "seconds_at_1_3": 14.5
+  },
+  {
+   "from": "stars",
+   "to": "temple",
+   "metres": 9.1,
+   "seconds_at_4_5": 2.0,
+   "seconds_at_1_3": 7.0
+  },
+  {
+   "from": "square_tree",
+   "to": "harsingar",
+   "metres": 25.4,
+   "seconds_at_4_5": 5.6,
+   "seconds_at_1_3": 19.5
+  },
+  {
+   "from": "square_tree",
+   "to": "kashmiri_arch",
+   "metres": 32.9,
+   "seconds_at_4_5": 7.3,
+   "seconds_at_1_3": 25.3
+  },
+  {
+   "from": "gate",
+   "to": "chitthi_ghar",
+   "metres": 17.4,
+   "seconds_at_4_5": 3.9,
+   "seconds_at_1_3": 13.4
+  },
+  {
+   "from": "gate",
+   "to": "house_of_fortune",
+   "metres": 39.7,
+   "seconds_at_4_5": 8.8,
+   "seconds_at_1_3": 30.5
+  },
+  {
+   "from": "square_tree",
+   "to": "mountain_table_door",
+   "metres": 27.7,
+   "seconds_at_4_5": 6.2,
+   "seconds_at_1_3": 21.3
+  },
+  {
+   "from": "square_tree",
+   "to": "farm",
+   "metres": 49.6,
+   "seconds_at_4_5": 11.0,
+   "seconds_at_1_3": 38.2
+  },
+  {
+   "from": "bonfire",
+   "to": "tower",
+   "metres": 47.9,
+   "seconds_at_4_5": 10.6,
+   "seconds_at_1_3": 36.8
+  }
+ ],
+ "acoustic": [
+  {
+   "loud": "stage",
+   "quiet": "spring (allowance 0)",
+   "metres": 39.4
+  },
+  {
+   "loud": "stage",
+   "quiet": "stars (0)",
+   "metres": 55.4
+  },
+  {
+   "loud": "stage",
+   "quiet": "harsingar garden (quiet)",
+   "metres": 30.5
+  },
+  {
+   "loud": "stage",
+   "quiet": "bookshop / reading (0)",
+   "metres": 39.7
+  },
+  {
+   "loud": "stage",
+   "quiet": "temple",
+   "metres": 65.7
+  },
+  {
+   "loud": "square_tree",
+   "quiet": "spring (allowance 0)",
+   "metres": 48.8
+  },
+  {
+   "loud": "square_tree",
+   "quiet": "stars (0)",
+   "metres": 61.3
+  },
+  {
+   "loud": "square_tree",
+   "quiet": "harsingar garden (quiet)",
+   "metres": 21.1
+  },
+  {
+   "loud": "square_tree",
+   "quiet": "bookshop / reading (0)",
+   "metres": 22.4
+  },
+  {
+   "loud": "square_tree",
+   "quiet": "temple",
+   "metres": 76.1
+  },
+  {
+   "loud": "international_cafe",
+   "quiet": "spring (allowance 0)",
+   "metres": 17.1
+  },
+  {
+   "loud": "international_cafe",
+   "quiet": "stars (0)",
+   "metres": 34.2
+  },
+  {
+   "loud": "international_cafe",
+   "quiet": "harsingar garden (quiet)",
+   "metres": 32.2
+  },
+  {
+   "loud": "international_cafe",
+   "quiet": "bookshop / reading (0)",
+   "metres": 49.9
+  },
+  {
+   "loud": "international_cafe",
+   "quiet": "temple",
+   "metres": 43.3
+  },
+  {
+   "loud": "mountain_table",
+   "quiet": "spring (allowance 0)",
+   "metres": 50.9
+  },
+  {
+   "loud": "mountain_table",
+   "quiet": "stars (0)",
+   "metres": 67.7
+  },
+  {
+   "loud": "mountain_table",
+   "quiet": "harsingar garden (quiet)",
+   "metres": 41.7
+  },
+  {
+   "loud": "mountain_table",
+   "quiet": "bookshop / reading (0)",
+   "metres": 46.5
+  },
+  {
+   "loud": "mountain_table",
+   "quiet": "temple",
+   "metres": 76.3
+  },
+  {
+   "loud": "bonfire",
+   "quiet": "spring (allowance 0)",
+   "metres": 55.1
+  },
+  {
+   "loud": "bonfire",
+   "quiet": "stars (0)",
+   "metres": 51.1
+  },
+  {
+   "loud": "bonfire",
+   "quiet": "harsingar garden (quiet)",
+   "metres": 30.9
+  },
+  {
+   "loud": "bonfire",
+   "quiet": "bookshop / reading (0)",
+   "metres": 37.1
+  },
+  {
+   "loud": "bonfire",
+   "quiet": "temple",
+   "metres": 72.6
+  }
+ ],
+ "allowances": {
+  "square": 1.0,
+  "lanes": 0.5,
+  "main bonfire": 0.15,
+  "caf\u00e9": 0.2,
+  "community hall": 0.1,
+  "spring / reading / stars": 0
+ },
+ "speeds": {
+  "player_walk": 4.5,
+  "player_run": 8.0,
+  "natural": 1.3
+ }
+}

@@ -117,6 +117,13 @@ class AuditTest(unittest.TestCase):
         self.assertProblem(self.model(b'not a model'), 'unreadable GLB')
         self.assertProblem(self.model(glb(1), budget=None), '"budget" must be one of')
 
+    def test_no_transmission_in_town_assets(self):
+        ext = {'KHR_materials_transmission': {'transmissionFactor': 1}}
+        self.assertProblem(self.model(glb(1, {'extensionsUsed': ['KHR_materials_transmission'], 'materials': [{'extensions': ext}]})),
+                           'KHR_materials_transmission')
+        self.assertProblem(self.model(glb(1, {'materials': [{'name': 'glass', 'extensions': ext}]})), 'not allowed in town assets')
+        self.assertEqual(self.model(glb(1, {'materials': [{'name': 'glass', 'alphaMode': 'BLEND'}]})), [])
+
     def test_detailed_house_budget_does_not_loosen_other_buildings(self):
         self.assertEqual(self.model(glb(25000), 'house-detailed'), [])
         self.assertProblem(self.model(glb(25001), 'house-detailed'), 'triangles is over')

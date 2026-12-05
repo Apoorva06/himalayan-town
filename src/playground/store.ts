@@ -7,11 +7,16 @@ import {
 } from './materials/presets';
 import { resetParam, sanitiseValue, type ParamValue } from './materials/schema';
 import { SNOW_KIND, SNOW_PICKS, sanitiseSnow, type SnowOverride, type SnowSettings } from './materials/snow';
+import { DEFAULT_MODEL, HOUSE_MODELS, type HouseModel } from './assets';
+import { EXTRA_PARAMS, parseExtrasFile, sanitiseExtra, sanitiseExtras, toExtrasFile, type CafeExtras } from './materials/cafeExtras';
+import { DEFAULT_EXTRAS } from '../world/buildings/internationalCafe/materials';
 
 export type SetId = 'A' | 'B';
 export type View = 'A' | 'B' | 'split';
 export type Light = 'dusk' | 'twilight' | 'night' | 'day';
 export type Layout = 'one' | 'street';
+/** What the playground shows: the Kath-Kuni house kit, or the International café. */
+export type Subject = 'house' | 'cafe';
 export type LodMode = 'auto' | '0' | '1' | '2';
 export type Assets = 'original' | 'compressed' | 'draco-jpeg' | 'meshopt-jpeg' | 'meshopt-etc1s' | 'meshopt-etc1s-all' | 'meshopt-uastc';
 /** Who the snow panel edits: the whole town, or one house (index into INSTANCES). */
@@ -37,8 +42,24 @@ const initialAssets = (() => {
   return v && ASSET_MODES.includes(v) ? v : 'original';
 })();
 
+/** ?type=cottage_a etc. opens the page with that house type. */
+const initialModel = (() => {
+  const v = new URLSearchParams(window.location.search).get('type');
+  return v && v in HOUSE_MODELS ? (v as HouseModel) : DEFAULT_MODEL;
+})();
+
+const CAFE_KEY = 'himalayan-town.playground.cafe.v2'; // v2: the v5 visual pass (2 Dec 2026) changed the defaults
+const initialSubject: Subject = new URLSearchParams(window.location.search).get('subject') === 'cafe' ? 'cafe' : 'house';
+const initialExtras = (() => {
+  try { const text = storage?.getItem(CAFE_KEY); return text ? sanitiseExtras(JSON.parse(text)) : { ...DEFAULT_EXTRAS }; } catch { return { ...DEFAULT_EXTRAS }; }
+})();
+
 interface State {
   sets: Record<SetId, SlotValues>;
+  subject: Subject;
+  cafeExtras: CafeExtras;
+  /** Hide the café's roof and ceiling, to see inside. */
+  cafeHideRoof: boolean;
   /** What "reset" returns to: the last house look loaded (Heritage House when the page opens). */
   base: SlotValues;
   look: string;
@@ -48,6 +69,8 @@ interface State {
   layout: Layout;
   lod: LodMode;
   assets: Assets;
+  /** Which house type is shown (V03b.10). */
+  model: HouseModel;
   snowTown: SnowSettings;
   snowOverrides: SnowOverride[];
   snowTarget: SnowTarget;
@@ -61,7 +84,11 @@ interface State {
   resetAll(): void;
   copy(from: SetId, to: SetId): void;
   setEditing(id: SetId): void;
-  set<K extends 'view' | 'light' | 'layout' | 'lod' | 'assets'>(key: K, value: State[K]): void;
+  set<K extends 'view' | 'light' | 'layout' | 'lod' | 'assets' | 'model' | 'subject' | 'cafeHideRoof'>(key: K, value: State[K]): void;
+  setCafeExtra(key: keyof CafeExtras, value: string | number): void;
+  resetCafeExtras(): void;
+  exportCafeExtras(): string;
+  importCafeExtras(text: string): void;
   loadLook(id: string): void;
   savePreset(name: string): void;
   loadPreset(name: string): void;
@@ -86,6 +113,9 @@ export const usePlayground = create<State>()((set, get) => {
   };
   return {
     sets: { A: clone(DEFAULT_HOUSE.slots), B: clone(DEFAULT_HOUSE.slots) },
+    subject: initialSubject,
+    cafeExtras: initialExtras,
+    cafeHideRoof: false,
     base: clone(DEFAULT_HOUSE.slots),
     look: DEFAULT_HOUSE.id,
     editing: 'A',
@@ -94,6 +124,7 @@ export const usePlayground = create<State>()((set, get) => {
     layout: 'one',
     lod: 'auto',
     assets: initialAssets,
+    model: initialModel,
     snowTown: { ...DEFAULT_HOUSE.snow },
     snowOverrides: INSTANCES.map(() => ({})),
     snowTarget: 'town',
@@ -154,6 +185,27 @@ export const usePlayground = create<State>()((set, get) => {
     },
     exportText: () => toPresetFile(get().presets.length ? get().presets
       : [{ name: 'Current', slots: get().sets[get().editing], snow: get().snowTown }]),
+    setCafeExtra(key, value) {
+      const def = EXTRA_PARAMS.find((p) => p.key === key);
+      if (!def) return;
+      const current = get().cafeExtras[key];
+      const clean = sanitiseExtra(def, value, current);
+      if (clean === current) return;
+      const cafeExtras = { ...get().cafeExtras, [key]: clean } as CafeExtras;
+      set({ cafeExtras });
+      try { storage?.setItem(CAFE_KEY, JSON.stringify(cafeExtras)); } catch { /* storage unavailable: the change lasts until reload */ }
+    },
+    resetCafeExtras() {
+      set({ cafeExtras: { ...DEFAULT_EXTRAS }, sync: get().sync + 1, message: 'café finishes reset to their defaults' });
+      try { storage?.setItem(CAFE_KEY, JSON.stringify(DEFAULT_EXTRAS)); } catch { /* ignore */ }
+    },
+    exportCafeExtras: () => toExtrasFile(get().cafeExtras),
+    importCafeExtras(text) {
+      const result = parseExtrasFile(text);
+      if (!result.ok) { set({ message: `import failed: ${result.error}` }); return; }
+      set({ cafeExtras: result.extras, sync: get().sync + 1, message: 'imported café finishes' });
+      try { storage?.setItem(CAFE_KEY, JSON.stringify(result.extras)); } catch { /* ignore */ }
+    },
     snowValues() {
       const { snowTarget, snowTown, snowOverrides } = get();
       return snowTarget === 'town' ? snowTown : { ...snowTown, ...snowOverrides[snowTarget] };

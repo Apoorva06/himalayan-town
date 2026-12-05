@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.app.json",
+  "compilerOptions": { "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.chitthi.tsbuildinfo" },
+  "include": [".", "../../src/world/buildings/chitthiGhar", "../../src/world/config/chitthiGhar.ts"]
+}

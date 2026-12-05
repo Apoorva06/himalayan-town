@@ -62,9 +62,9 @@ Updated 2 December 2026 for the approved C-final layout (`docs/layout/MASTER_LAY
 | 2 | **L2 Visual, first part:** V01 Blender, V02 Kath-Kuni house, V03 materials | ✅ COMPLETED |
 | 3 | **Town plan:** C-final master layout with elevations, trees, Town Life, voice rules | ✅ COMPLETED (approved 1–2 Dec 2026; no milestone ID) |
 | 4 | **W00 · C-final layout in the town (greybox):** every place as simple blocks at the approved positions and heights, behind a switch | **NEXT** (waiting for the go-ahead) |
-| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c Chitti Ghar (proposed), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
+| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c The Letter House — Chitthi Ghar (completed 5 Dec 2026, not yet in town), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
 | 6 | **S01 · Multiplayer foundation, town-wide:** guests see each other walk anywhere; reused by café tables, courtyard and bonfire. Sitting, cards, voice and chess build on it | PENDING (after W00) |
-| 7 | **L2 Visual, second part:** V04 GLB into the town, V05 dusk lighting, V06 café street, V07 approval → **G2** | PENDING |
+| 7 | **L2 Visual, second part:** V04 GLB into the town (READY_FOR_REVIEW 4 Dec 2026), V05 dusk lighting, V06 café street, V07 approval → **G2** | IN PROGRESS |
 | 8 | **L3 Town** W01→W12 on the C-final layout, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)** | PENDING |
 | 9 | **L5 Audio** A01→A06 (including the ginger-crushing sound) → **G5** | PENDING |
 | 10 | P05–P06 → **G4 (part 2)** | PENDING |
@@ -184,37 +184,93 @@ Deps: V02, F04 · Tools: Poly Haven (CC0), Blender's Python for image processing
 | V03.13 | **+** Medium and distant versions repainted live from a baked material-weights atlas, so looks, variation and snow match all three detail levels (1 draw call each) | Each look rendered at both switch distances; 55 m switch ≤ 0.36% of pixels | LOD-02 | COMPLETED |
 | V03.14 | **V02 geometry fix found in the V03 review (NEEDS_FIX, 1 Dec 2026):** the left and right galleries ran 0.85 m past the back wall with no joists under them, so they floated. They now stop at the back wall's plane and are closed by a railing bay, a post against the wall, the deck edge and the head beam; the end pillars' capitals stop at the head beam's end. A diagonal joist and strut sit under each front gallery corner. The roof eaves still cover the galleries. Same rule in all three versions (`House.gallery_span/gallery_ends/gallery_corners`). All other parts of the house are unchanged from V02 (section-by-section comparison; the V02 gallery's random numbers are replayed so the roof slates don't shift) | Nothing past the back wall beyond the 4.5 cm beam profile (was 0.98 m); LOD0 24,597 → 24,385 tris; LOD1 4,423 → 4,407; LOD2 572 → 580 | VIS-05, ASSET-05, ASSET-06 | COMPLETED |
 
-### V03b · Additional house types — IN_PROGRESS
-Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, looks, snow and compression · Known issues: — · Added 2 Dec 2026 at the user's request (types chosen 1 Dec 2026), done **before V04**. One Koti-banal tower is an approved exception to PRODUCT_SPEC's "one- and two-storey buildings" (1 Dec 2026).
+### V03b · Additional house types — READY_FOR_REVIEW (V03b.1–10; V03b.11 placement by the main session)
+Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, looks, snow and compression · User review 2 Dec 2026: **hay gets a real straw material, approved as a 7th shared material (exception to the ≤ 6 rule)**: Poly Haven `reed_roof_04` (CC0) as `straw`; hay is now loose haystacks round a pole and tied sheaves, not boxes; the farmhouse's solid stone stair stays as it is; the House type picker moved to the top of the playground panel. Known issues: the reference notes for the cottage and the granary rest on thin sources; not yet in the town (V04) or on a phone · Added 2 Dec 2026 at the user's request (types chosen 1 Dec 2026), done **before V04**. One Koti-banal tower is an approved exception to PRODUCT_SPEC's "one- and two-storey buildings" (1 Dec 2026).
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V03b.1 | Reference notes per type (cottage, farmhouse with byre, granary, Koti-banal tower): links + key proportions and details, nothing copied into the repo | User approves the reference notes | — | PENDING |
-| V03b.2 | Generator split into shared parts (walls, openings, roof, gallery, stair) + a `type` parameter; each type in its own module | Existing gallery house builds **byte-identical** (same hash) | ASSET-06, REG-02 | PENDING |
-| V03b.3 | **Stone cottage**: single storey, low and wide, deep-set small windows, firewood stack, chimney | LOD0/1/2 build; renders reviewed | ASSET-05, VIS-05 | PENDING |
-| V03b.4 | **Kullu farmhouse**: open stone byre/store below (hay, baskets, wooden gate), living floor above via outside stair and balcony | As above | ASSET-05, VIS-05 | PENDING |
-| V03b.5 | **Granary**: small raised timber store on a stone/timber base, carved door; cheap enough to repeat in clusters (instancing-ready) | As above | ASSET-05, PERF-02 | PENDING |
-| V03b.6 | **Koti-banal tower**: 3–4 storeys of stone and timber, top gallery, steep slate roof; one landmark | As above | ASSET-05, VIS-05 | PENDING |
-| V03b.7 | Variation: slate or wooden-shingle roof, gallery on 0–3 sides, seed-based small differences; no two neighbours alike | Renders of 3 seeds per type | VIS-05 | PENDING |
-| V03b.8 | All types use the V03 material library, the three looks, per-house snow, the weights-atlas LODs and meshopt+KTX2 compression | Looks and snow match at all 3 LODs | LOD-02, ASSET-04 | PENDING |
-| V03b.9 | Budgets (provisional, compressed LOD0): granary ≤ 0.3 MB, cottage ≤ 0.8 MB, farmhouse ≤ 1 MB, tower ≤ 1.5 MB; textures shared | Budget check passes | ASSET-05, PERF-05 | PENDING |
-| V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass | — | PENDING |
+| V03b.1 | Reference notes per type (cottage, farmhouse with byre, granary, Koti-banal tower): links + key proportions and details, nothing copied into the repo | User approves the reference notes. `docs/references/houses/types.md` (2 Dec 2026): Wikipedia, Sahapedia, WHE report 150 (Koti-banal numbers), Chehni Kothi, Down To Earth; thin sources flagged (cottage, granary) | — | READY_FOR_REVIEW |
+| V03b.2 | Generator split into shared parts (walls, openings, roof, gallery, stair) + a `type` parameter; each type in its own module | Existing gallery house builds **byte-identical** (same hash): `kathkuni/parts.py` + `house.py`/`cottage.py`/`farmhouse.py`/`granary.py`/`tower.py`; `house_2f_a_lod0.glb` sha256 `cf7f6cf7…`, `_far.glb` `d985a943…`, compressed 560,504 / 735,624 B, all unchanged | ASSET-06, REG-02 | READY_FOR_REVIEW |
+| V03b.3 | **Stone cottage**: single storey, low and wide, deep-set small windows, firewood stack, chimney | LOD0/1/2 build; renders reviewed. LOD0 11,585 tris | ASSET-05, VIS-05 | READY_FOR_REVIEW |
+| V03b.4 | **Kullu farmhouse**: open stone byre/store below (hay, baskets, wooden gate), living floor above via outside stair and balcony | As above. User review 2 Dec 2026 ("just a house and some hay"): two working-farm variants added, `farmhouse_garden` (terrace beds of winter vegetables, path, apple crates) and `farmhouse_harvest` (maize, chillies, pumpkins), both with a reserved animal space (`ANIMALS_01`, W11); produce coloured per vertex on `produce`, the 8th shared material (approved by the user 2 Dec 2026); `farmhouse_a` kept as the plain base. Slope-ready (2 Dec 2026): every type has a 1.5 m dry-stone foundation skirt below the ground line (all three versions), hidden footings under steps, stairs and ground props, `garden_slope` terraces stepping down a hill, and a `slope_ready` note per variant in `buildings.json`; the gallery house's geometry changed on purpose (new pinned hash). Kitchen garden reworked for look and speed (2 Dec 2026): crossed alpha cut-out picture cards, textured cabbages and soil from one own-work produce atlas; garden 2,876 triangles, one draw call for the vegetables. Solid stone stair to the balcony (kept, user 2 Dec 2026); haystack round a pole and tied sheaves in the new `hay` material; LOD0 21,065 tris, compressed 478,556 B | ASSET-05, VIS-05 | READY_FOR_REVIEW |
+| V03b.5 | **Granary**: small raised timber store on a stone/timber base, carved door; cheap enough to repeat in clusters (instancing-ready) | As above. LOD0 6,167 tris, one mesh per shared material, 512 px atlas | ASSET-05, PERF-02 | READY_FOR_REVIEW |
+| V03b.6 | **Koti-banal tower**: 3–4 storeys of stone and timber, top gallery, steep slate roof; one landmark | As above. 4 storeys, 14.4 m, gallery all round on joists and corner struts, raised entrance by stone stair; LOD0 31,965 tris | ASSET-05, VIS-05 | READY_FOR_REVIEW |
+| V03b.7 | Variation: slate or wooden-shingle roof, gallery on 0–3 sides, seed-based small differences; no two neighbours alike | Renders of 3 seeds per type (`tools/blender/variations.json`, `docs/renders/v03b/variations/`) | VIS-05 | READY_FOR_REVIEW |
+| V03b.8 | All types use the V03 material library, the three looks, per-house snow, the weights-atlas LODs and meshopt+KTX2 compression | Looks and snow match at all 3 LODs (playground captures, `docs/renders/v03b/playground/`) | LOD-02, ASSET-04 | READY_FOR_REVIEW |
+| V03b.9 | Budgets (provisional, compressed LOD0): granary ≤ 0.3 MB, cottage ≤ 0.8 MB, farmhouse ≤ 1 MB, tower ≤ 1.5 MB; textures shared | Budget check passes (see TESTING_BOOK §13, 2026-12-03, with the slope-ready skirt): granary 160,892 B, cottage 284,616 B, farmhouse 479,460 B (garden variant 712,444 B, harvest variant 879,728 B), tower 732,100 B | ASSET-05, PERF-05 | READY_FOR_REVIEW |
+| V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass. "House type" is the first control (open folder *Choose house*), follows `?type=` and script changes. Also fixed: `vite.config.ts` watch ignore matched every file of a server started inside a worktree, so such a server never saw edits | — | READY_FOR_REVIEW |
 | V03b.11 | Placement proposal on the C-final layout (doc only): which type goes where and why | User approves the placement | LOC-03 | PENDING |
 
-### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
-Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
-
-### V04 · Integrate GLB model into existing town — PENDING
-Deps: V03, F03 · Tools: drei useGLTF, KTX2Loader, Meshopt decoder
+### ML1 · Shared material library, phase 1 — REVIEWED and committed (3 Dec 2026, `1c508c7`); review fixes READY_FOR_REVIEW
+Deps: V03 (textures, playground material system, compression), V03b's library additions (hay, produce) · Tools: Poly Haven (CC0) via `tools/textures/`, Blender's Python (numpy) for own-work procedural maps, KTX-Software `toktx`, Playwright (existing) · Approved by the user 2 Dec 2026 (visual direction: dreamy, cinematic, intimate, culturally authentic, semi-realistic). Worktree `material-library`. Phase 2 = textiles (schema declared here). Known issues: the gallery's FPS is a headless reading, not a full-screen benchmark; venues are not migrated yet (MIGRATION.md is the plan; each venue's owner migrates)
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V04.1 | Self-host decoders in `public/decoders/` | No CDN requests | ASSET-07 | PENDING |
-| V04.2 | GLB building component + `buildingSource` flag (procedural ↔ GLB) | Both modes render | REG-04 | PENDING |
-| V04.3 | Signs placed at `SIGN_ANCHOR`; window glow controllable | Visual check | VIS-06 | PENDING |
-| V04.4 | Colliders from config match the GLB footprint | Cannot walk through walls | COL-04 | PENDING |
-| V04.5 | **+** Loading fallback, plus an error fallback to the procedural house if the GLB fails | Simulated 404 still renders | — | PENDING |
-| V04.6 | Rollback test: flag off = baseline | Screenshot equals baseline | REG-02 | PENDING |
+| ML1.1 | Inventory of the venues' materials and duplicates (café, Mountain Table, Chitthi Ghar, Kashmiri concept, props) | Mapping table per venue | — | READY_FOR_REVIEW |
+| ML1.2 | Catalogue schema and data (`src/world/config/materials/catalogue/`: textures, materials, emissive, venues, textiles placeholder) with validation (`src/materials/rules.ts`) | Validation finds no problem; broken entries are rejected | unit | READY_FOR_REVIEW |
+| ML1.3 | Architecture set: aged deodar, dark structural timber, polished walnut and honey furniture wood, weathered exterior wood, floorboards (new, CC0), dry-stone and plain rock, laid and cleft slate, mud plaster, lime-washed plaster (own work over the CC0 clay) | In the gallery under three lights | VIS-05 | READY_FOR_REVIEW |
+| ML1.4 | Decorative set: antique brass, aged copper, wrought iron (own-work hammered metal), parchment, glazed and earthen ceramic, clear and frosted glass, candle wax (cheap translucency), leather (new, CC0) | As above | VIS-05 | READY_FOR_REVIEW |
+| ML1.5 | Shared emissive standards: window glow (+ dim), lamp flame, candle flame, fairy lights, fire, with companion lights and sky multipliers | Kit WINDOW_GLOW unchanged (unit test) | unit | READY_FOR_REVIEW |
+| ML1.6 | Standards: real-world scale (scale notes when > 2x from the scan), colour spaces (KTX2 headers checked), resolution budget (1024 / 512 / 256, files checked), chroma band (OKLCH, documented), anti-tiling, one texture cache, KTX2, per-venue load lists, GPU memory measured | Unit tests pass; asset audit 0 problems | unit, ASSET-01..05 | READY_FOR_REVIEW |
+| ML1.7 | Lightweight town builders (`src/materials/`): MeshStandard / MeshPhysical (glass only) + optional cheap anti-tiling and wax chunks; rich playground variant for comparison | FPS of town vs rich measured | PERF-02 | READY_FOR_REVIEW |
+| ML1.8 | Material gallery (`/?playground=1&gallery=1`, dev only): wall corner, floorboards, table with brass lamp and ceramics, window with clear and frosted glass, candle, leather chair, parchment on a desk, slate roof edge, hearth, fairy lights, swatch row; day / dusk / twilight + lanterns; side by side | Headless check: no errors, screenshots of every material under 3 lights | REG-02 | READY_FOR_REVIEW |
+| ML1.9 | Docs: `docs/materials/CATALOGUE.md` (generated), `docs/materials/MIGRATION.md` | Written | — | READY_FOR_REVIEW |
+| ML1.10 | **Review fixes (3 Dec 2026):** window glow warm amber after tone mapping at dusk, twilight and night (`#ff7f1e` x 1.1; the kit's `#ffb648` x 2.2 rendered cream); café glass neutral with the glow behind; houses keep deodar at 5.4 m; lime plaster's worn patches softened and broken up (larger macro variation, rotated detail blend); stone at near-real scale (dry-stone 2.0 m, scan 2.5 m) and crisper (micro-normal layer), plain rock as individual stones; deodar and dark structural timber on a new own-work weathered-deodar texture (raised grain, checks, knots, adze marks, silvering) instead of furniture veneers; `fft_noise` anisotropy fixed (it stretched features across the intended axis: candle drips and glaze runs ran sideways) and all procedural sets regenerated | Unit test with the renderer's ACES curve (hue 25–42°, saturation ≥ 0.55); gallery screenshots incl. night | unit, VIS-05 | READY_FOR_REVIEW |
+
+### ML2 · Shared material library, phase 2: textiles — committed (`656be6a`); follow-up ML2.7–ML2.11 READY_FOR_REVIEW
+Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, toktx, Playwright (existing) · Requested 3 Dec 2026. Venue migration is planned for V04. Known issues: fringes are left to the venues; one rug size (2.0 x 1.4 m, larger rugs repeat the design); FPS readings headless and noisy
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| ML2.1 | Weave relief sets (own work, 512): plain (linen, cotton), 2/2 twill (wool), knotted pile (carpets) at real thread scale | Seamless (unit test); in the gallery | unit | READY_FOR_REVIEW |
+| ML2.2 | Own-design patterns: Kullu-style border band, Kashmiri sozni/aari-style field (paisleys, chinar leaves, vines, raised stitches), Himalayan dhurrie and Kashmiri pile rug (whole rugs), cushion lattice, Gaddi-style blanket check | Reviewed renders; no motif copied | VIS-05 | READY_FOR_REVIEW |
+| ML2.3 | 9 textile materials (linen, cotton, Himalayan wool, Kullu border, sozni, dhurrie, Kashmiri pile, cushion upholstery, woollen blanket) with colourways; per-map scale (`mapMetres`), whole-rug fit, cheap fibre-fuzz rim | Catalogue valid; palettes in the textile band | unit | READY_FOR_REVIEW |
+| ML2.4 | Venue mappings replace the duplicated canvas weave/rug/embroidery/shawl drawings and the Kashmiri carpet; load lists updated | MIGRATION.md tables; download and GPU per venue | — | READY_FOR_REVIEW |
+| ML2.5 | Gallery stations: cushions on a bench, rugs on floorboards, blanket over a chair, shawl on a rail, embroidered panel (+ linen, cotton) under the three lights | Headless check: no errors, screenshots | REG-02 | READY_FOR_REVIEW |
+| ML2.6 | Docs: CATALOGUE (textiles section) and MIGRATION updated | Written | — | READY_FOR_REVIEW |
+| ML2.7 | **Follow-up (4 Dec 2026):** Kashmiri embroidery reads as real sozni/aari work: dense motif coverage, satin fills following each motif and aari chain outlines in the normal map, raised height, silk roughness on stitches and a MeshPhysical sheen | Before/after renders at dusk and night, close up and at 2 m | VIS-05 | READY_FOR_REVIEW |
+| ML2.8 | Shared rug fringe (`createRugFringe`, `rug-fringe`): every venue's rugs end the same way; one merged mesh per rug | Unit test on the geometry; renders | unit | READY_FOR_REVIEW |
+| ML2.9 | Rugs in three sizes per design (runner, medium, large), each its own drawing at real motif spacing | Unit test; renders | unit | READY_FOR_REVIEW |
+| ML2.10 | Named band exceptions in the catalogue and validator; Kashmiri crimson-dark documented as the first | Unit tests (only that material and tint, within its own limit, with a reason) | unit | READY_FOR_REVIEW |
+| ML2.11 | Dreamy pass: textiles and woods judged under warm lantern and fire light at dusk and night (lanterns at every station); fibre fuzz and sheen tuned; the house presets unchanged | Renders at dusk and night; per-venue download and GPU within about 10% | VIS-05 | READY_FOR_REVIEW |
+| ML2.12 | **Realism pass (4 Dec 2026):** sozni as a jaal (ogee trellis) with a different kairi per cell, chinar at the nodes, muted vegetable dyes in three tonal steps per motif, raffal/pashmina twill ground with fuzz; three colourways (oatmeal, charcoal, maroon; one normal and ORM); plain wool heathered, stronger weave and fuzz, cushion piping and tufting in the gallery | Before/after renders at dusk and night, close up, 1.5 m and 2 m; per-venue sizes within 0.3% | VIS-05 | READY_FOR_REVIEW |
+| ML2.13 | **No transmission in town assets:** `prepareLibraryProp()` replaces transmissive glass with plain transparency at load; the asset audit fails on `KHR_materials_transmission`. The kerosene lantern's re-export waits until `public/assets/models/props/` is committed on main | Unit tests (helper 5, audit 1) | unit, ASSET-01 | READY_FOR_REVIEW |
+
+### V03c · The Letter House — Chitthi Ghar — COMPLETED (approved 5 Dec 2026; writer, town mount and cost follow-ups open)
+Deps: V03 · Tools: the procedural kit of The Mountain Table, V03 Heritage materials, Poly Haven CC0 models, Kalam and Tiro Devanagari Hindi (OFL), Blender 5.2 cloth simulation · Site: the final layout's artisan street (8.65, 37.2, −71.6°) · Built as a self-contained module with its own preview (`tools/chitthi-preview/`), not yet mounted in the town. Report: [chitti_ghar/BUILD_REPORT.md](chitti_ghar/BUILD_REPORT.md)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03c.1 | Floor plan on the final-layout site, 8 visitor seats + writer | Plan checks pass | LOC-01 | COMPLETED (16/16) |
+| V03c.2 | Shell: Kath-Kuni walls, carved door and windows, deep front roof over a porch, slate, snow, icicles, chimney | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.3 | Interior: writer's desk, letter wall, writing corners, postcard rack, fireplace and seating, window display | Renders reviewed; walk check | VIS-05, COL-04 | COMPLETED (walk 3/3) |
+| V03c.4 | Signs with real fonts: carved main sign, signature board, invitation board, signpost + pillar postbox at the street mouth | Texts tested exactly | VIS-05 | COMPLETED |
+| V03c.5 | Resident writer: the shared town character at `writerSeat` (placeholder hidden by default) | Shared character system exists | AV-01 | PENDING |
+| V03c.6 | Mount in the town (Town.tsx, rotated colliders, signpost; switches ownSnow, ownFire + fireAnchor, interiorLights, cullDistance) | Town integration | REG-02, COL-04 | PENDING |
+| V03c.7 | Cost follow-up: a lighter curtain for distance, measure on the Dell and a phone | Measured on devices | PERF-02 | PENDING |
+| V03c.8 | Refinement pass (2 Dec): sign hierarchy, fewer signs, flowers, organic stones, softer light | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.9 | Third pass (4 Dec): final-layout site, shared-library materials, writing corners, layered light, integration switches, rendering cost cut | Renders reviewed | VIS-05, PERF-02 | COMPLETED |
+| V03c.10 | Final visual refinement (4 Dec): letter wall with real envelopes, seals, stamps, notes and photos; muted Himalayan rugs; lime plaster vs dark timber; desk glare; contact shadows; clear glass; shared `heritageInterior` materials | Before/after renders | VIS-05 | COMPLETED |
+| V03c.11 | Fabric and chair correction (5 Dec): cloth-simulated tied-back curtains and Kullu shawls (shared library models, `textiles.ts`, `FabricProps.tsx`); chairs rebuilt as jointed walnut furniture with fitted cushions; matching visitor pair | Renders reviewed; unit 9/9 | VIS-05, PERF-02 | COMPLETED |
+
+### V04 · Everything into the town (`?town=new`) — READY_FOR_REVIEW (4 Dec 2026, worktree `v04-town`)
+Deps: V03, V03b, ML1/ML2, approved master layout E v2 (`docs/layout/final_layout.json`) · Tools: three's GLTFLoader + KTX2Loader + meshopt decoder (no new dependency), Playwright (existing) · Pre-approved by the user ("decide by your mind"). The new town is opt-in: `/?town=new` (placement tool: `/?town=new&edit=1`, dev server only); the original town stays the default until approval. Known issues: FPS readings are headless and were taken while other sessions loaded the laptop (paired runs in TESTING_BOOK §13); the four venues are dev-only untracked copies in the worktree (not committed; greybox without them); no terrain heights (W01) or new trees (W11); entrance gate, host and garland later.
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V04.1 | Self-host decoders in `public/decoders/basis/` (meshopt is bundled) | No CDN requests for decoders; production build loads KTX2 | ASSET-07 | READY_FOR_REVIEW |
+| V04.2 | Data-driven building list `src/world/config/townBuildings.json` (+ `townGround.json`: roads, square, areas) generated by `tools/layout/export_town.py` from the approved layout: id, kind, house type or venue, x/z, rotation, footprint, look, snow override; validated by `layout.ts` | 25 buildings, positions equal the layout (unit test) | LOC-01..03, unit | READY_FOR_REVIEW |
+| V04.3 | House loader: compressed V03b GLBs (5 placed types in `public/assets/models/houses/`), per-house LOD (25 m / 60 m x type scale, 10% hysteresis), instancing per (type, look, level, material), weights-atlas repaint of LOD1/LOD2, per-house snow (instanced attribute) and colour variation, greybox while loading or on failure | Draw calls per house type = its material count at LOD0, 1 at LOD1/2, shared by every house of the type and look | LOD-02, PERF-02, unit | READY_FOR_REVIEW |
+| V04.4 | Lightweight look materials (stock MeshStandardMaterial + library textures, one shader for all looks and slots; cheap snow dusting) instead of the playground surface shader | One program for every look; looks match by eye | PERF-02, VIS-05 | READY_FOR_REVIEW |
+| V04.5 | Colliders for every building (oriented footprint boxes at their own angle) and venue (the venue's own walls, furniture and rules, carried to its spot); camera rooms for walk-in venues | Unit tests; cannot walk into buildings | COL-04, unit | READY_FOR_REVIEW |
+| V04.6 | Venue adapters (café, Mountain Table, Chitthi Ghar, Kashmiri hall + courtyard) by `import.meta.glob`: present = venue at its spot, missing or failing = greybox | All four drawn from the dev copies; simulated 404 falls back | REG-04 | READY_FOR_REVIEW |
+| V04.7 | Placement tool `?town=new&edit=1` (dev only): click or list select, gizmo or keys, turn, look, snap, undo, Save (dev middleware writes the JSON), Copy JSON | Save endpoint validated; absent from `dist/` | unit | READY_FOR_REVIEW |
+| V04.8 | `?town=new` switch, loaded on demand; default town unchanged | Baseline e2e | REG-02 | READY_FOR_REVIEW |
+| V04.9 | Dreamy pass: golden dusk / blue twilight / starry night (gradient sky, stars, horizon fog), amber window glow (library standard, sky factors), lanterns along the organic roads with halos, light director (5 real lights follow the camera among 48 sources), chimney smoke on cottages, farmhouse and gallery houses, gentle snow, instanced bulb strings | Renders in `docs/renders/v04/` | VIS-01, VIS-06 | READY_FOR_REVIEW |
+| V04.10 | Loading: town shown once models, textures and venues are in and every shader compiled in one pass (no hitch while walking); "Lighting the lanterns…" meanwhile | Program count constant after reveal | PERF-02 | READY_FOR_REVIEW |
+| V04.12 | **+** Merge with the committed venues (4 Dec 2026): Kashmiri hall + courtyard and temple from main, Mountain Table + International café + town camera from `cafes-camera-integration`; adapters switched to them (Chitthi Ghar stays a dev copy until committed); temple placed beside the stargazing terrace; 90° rotation lock for the two cafés (their camera spaces) | Light walk constant at 5; placement, fallback, unit and audit tests | REG-04, PERF-02 | READY_FOR_REVIEW |
+| V04.13 | **+** Town arrangement (5 Dec 2026, user's spatial brief): research of Himachali settlements, agreed rules (one valley direction ±15°, hamlets 2–4 m, five protected views, commercial visibility), a reversible suggested arrangement with pockets, terraces/walls/steps (W01 data), tree slots (W11 data), stream and trails; placement-tool overlays and buttons; House of Fortune adapter | Rules unit-tested; review images; walkable on the dev server | LOC-03, NAV-01 | PROPOSED (awaiting the user's review) |
+| V04.11 | Signs at `SIGN_ANCHOR` | Deferred: no house in the layout carries a sign; venues bring their own | — | DEFERRED |
 
 ### V05 · Golden dusk lighting and lantern glow — PENDING
 Deps: V04 · Tools: @react-three/postprocessing (validate)
@@ -233,7 +289,7 @@ Deps: V05 · Tools: Blender generator, Pillow, Poly Haven HDRI
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| V06.1 | `cafe_international` variant (two storeys, gallery) | Budgets met | ASSET-05 | PENDING |
+| V06.1 | `cafe_international`: now built procedurally in the app (W05, 2 Dec 2026); a Blender/GLB version only if needed later | Budgets met | ASSET-05 | PENDING |
 | V06.2 | Kashmiri carved door kit piece | Visual check | VIS-05 | PENDING |
 | V06.3 | Procedural pinjrakari lattice alpha mask (our own asset) | Manifest marks it `own-work` | ASSET-02 | PENDING |
 | V06.4 | `shop_open_front` with counter and goods | Visual check | VIS-05 | PENDING |
@@ -330,31 +386,44 @@ Deps: W03
 | W04.4 | Stage lights and string lights | Light budget kept | PERF-02 | PENDING |
 | W04.5 | **+** Stage sound-source and performer anchors | In config | — | PENDING |
 
-### W05 · International Café — PENDING (design round 3c in progress)
-Deps: W02, V06 · Design: `docs/cafe/` round 3c: 12 × 9 m, balcony over the stream, footbridge, spring screen; five open differences from the spec need the user's decision
+### W05 · International Café — READY_FOR_REVIEW (built in the app, 2 Dec 2026; not committed)
+Deps: W02, V06 · **Built ahead of both on the user's go-ahead (2 Dec 2026), like W05b:** the ground is still flat, so the stream is cut as a trench and the balcony stands over it on stilts; heights are re-checked when the terrain exists (W01–W02). Design: `docs/cafe/v3c/` (approved with changes). Build: `src/world/buildings/internationalCafe/`, data `src/world/config/internationalCafe.json` (written by `tools/cafe/export_config.py`).
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W05.1 | Walkable café interior with a communal chai table, small tables and window seating | Can walk in and out | COL-04 | PENDING |
-| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | PENDING |
-| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | PENDING |
-| W05.4 | Rear door and path to the spring | Route exists | NAV-06 | PENDING |
+| W05.1 | Walkable café interior, **no communal table** (2 Dec 2026): stream-bay window seat (4), tables by the glass, armchairs by a bukhari, café table, window tables, piano: 19 seats | Can walk in and out | COL-04, CAFE-01 | READY_FOR_REVIEW |
+| W05.2 | Coffee counter with an **audio anchor** (for the grinder, the espresso machine and cups; the café serves coffee, not chai: 5 Dec 2026) | Anchor in config | — | READY_FOR_REVIEW (anchor only; no sound yet) |
+| W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | READY_FOR_REVIEW (29 ids in the data; sitting needs P05) |
+| W05.4 | Rear door and path to the spring, over the footbridge | Route exists | NAV-06, CAFE-02 | READY_FOR_REVIEW |
 | W05.5 | Smaller cafés: **superseded** by W05b The Mountain Table Khel Khilona (C-final merged the games and card cafés) | — | — | SUPERSEDED |
-| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | PENDING |
+| W05.6 | **+** Warm interior lighting (no extra point lights beyond the budget) | Within budget | PERF-02 | READY_FOR_REVIEW (2 lights; town total 8 of 8) |
+| W05.7 | **+** Balcony on visible timber stilts at floor level: five tables for two, every seat at the safe open railing (toe board), south-west edge rail so it is entered only by its door | Collision tests | CAFE-01 | READY_FOR_REVIEW |
+| W05.8 | **+** Stream from the spring past the café: a trench in the ground, calm 2.2 m reach beside the balcony, low shore, retaining wall; level footbridge (1.8 m); water seen from every bay and balcony seat; spring hidden by shrubs and rocks | View and route tests | CAFE-02, CAFE-03, NAV-06 | READY_FOR_REVIEW |
+| W05.9 | **+** Forest trees cleared from the stream, its banks, the bridge path and a view corridor east | No tree there | CAFE-04 | READY_FOR_REVIEW |
+| W05.10 | **+** Mountain view checked in 3D from a balcony seat | Peaks visible | Visual check | READY_FOR_REVIEW (placeholder mountains; recheck with terrain) |
+| W05.11 | **+** Reserved spots: steaming cups, open books, shawls; barista and attendant standing spots | On furniture; no route blocked | CAFE-05 | READY_FOR_REVIEW (positions only) |
+| W05.12 | **+** Soft stream sound near the window seats | Audible at the bay, not at the spring | AUD (new) | PENDING (audio milestones) |
+| W05.13 | **+** Material Playground: the café as a subject (`?playground=1&subject=cafe`), driven by the house slots, plus café finishes (glass, lamps, interior, balcony, water) with reset, export and import | Edits show live; values cleaned | CAFE-06 | READY_FOR_REVIEW |
 
 ### W05b · The Mountain Table Khel Khilona (games café) — IN_PROGRESS
 Deps: W02 (flat ground is enough for the structure pass) · Plan, checks and screenshots: [cafe/MOUNTAIN_TABLE_PLAN.md](cafe/MOUNTAIN_TABLE_PLAN.md) · Data: `src/world/config/mountainTable.json` · Started 2 Dec 2026 at the user's request. **Order agreed 2 Dec 2026:** visuals first; the town-wide multiplayer foundation (S01/S02, reused by the café tables, the courtyard and the bonfire) comes next; sitting, cards, voice and chess follow. This replaces the separate game café and Chai & cards ideas: one building, not two.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W05b.1 | Floor plan: 22 seats in six areas, half-circle fireside, open floor inside the entrance, porch and benches, no terrace | All plan checks pass | LOC-01, COL-04 | APPROVED (2 Dec 2026, with the half circle and open-floor rules) |
+| W05b.1 | Floor plan: 22 seats in six areas, fireside conversation circle round a tea table, open floor inside the entrance, porch and benches, no terrace; every seat reachable with 22 seated adults, 1.1 m aisles to every area | All plan checks pass | LOC-01, COL-04 | APPROVED (2 Dec 2026); fireside and spacing revised in the second review, READY_FOR_REVIEW |
 | W05b.2 | Exterior structure: Kath-Kuni stone and timber courses, snowy slate roof, carved door with open leaves, porch with two benches, lanterns, amber windows, hand-painted sign | Screenshots reviewed | VIS-05 | READY_FOR_REVIEW |
 | W05b.3 | Interior structure and furniture: beams, stone fireplace, rugs, pendant lamps, shelves, chai counter, boards on the tables | Screenshots reviewed | VIS-05 | READY_FOR_REVIEW |
 | W05b.4 | Wall and furniture collision; every one of the 22 seats can be reached with all seats taken | Unit test uses the app's own `blocked()` | COL-04 | READY_FOR_REVIEW |
-| W05b.5 | Indoor camera: closer and higher, hides the roof, ceiling and porch roof, walls in the way drop to a stub | Screenshots; walking test | CAM-01 | READY_FOR_REVIEW |
+| W05b.5 | Indoor camera: closer and higher, hides the roof, ceiling and porch roof, walls in the way drop to a stub | Screenshots; walking test | CAM-01 | SUPERSEDED by W05b.8c (roof now hidden only in the optional Overhead view) |
 | W05b.6 | Eight anchor points kept in the data file for later (chai maker, attendant, fire, kettle, cups, cards, chess, wind) | Names and count tested | — | READY_FOR_REVIEW |
 | W05b.7 | Two real lights only (fire, room); lamps and lanterns glow without lighting | Within the 8-light budget | PERF-02 | READY_FOR_REVIEW |
-| W05b.8 | Materials and details from the user's reference images (`reference_images/game_cafe/`) | Reviewed against the images | VIS-05 | PENDING (waiting for the images) |
+| W05b.8b | **Second review (2 Dec 2026):** real-world dimension checks and a test crowd of 22 seated adults; circulation fixed by a layout search; matte wood and stone; cream embroidered textiles; fireside conversation circle and tea table; large wall map and boxed postcard deck; wooden plaques; "Chai, Games & Good Company" board; sign clear of porch snow; floating labels hidden while walking (setting + Nearby line); natural card-built firs | Screenshots; unit and plan checks | LOC-01, COL-04, VIS-05, A11Y | READY_FOR_REVIEW |
+| W05b.8c | **Third review (3 Dec 2026):** town-wide camera (Close default, First person, Overhead; V and a "View" button; saved), roof hidden only in Overhead indoors, camera kept out of walls, roofs and ceilings everywhere; dark-screen bug fixed; test crowd at avatar size and solid; walkthrough before and after | Unit camera tests; walkthrough with no frames inside geometry | CAM-01, COL-04 | READY_FOR_REVIEW |
+| W05b.8d | **Completion check (3 Dec 2026):** camera clear of lamps, boards and tall furniture; avatar screen share 8.6%; softer light; name boards for both games; cost measured (draw calls, triangles) | Unit tests; walkthrough; shots | CAM-01, PERF-02, VIS-05 | READY_FOR_REVIEW (frame rate still needs a quiet machine) |
+| T1 | **Smooth town camera (4 Dec 2026):** door approach blend, look through doorways, sticky swing, turn look-ahead, eased move-out, small lamps pass the arm | Unit tests (door crossings, turning); both cafés' walkthroughs | CAM-01, CAM-02 | READY_FOR_REVIEW |
+| T2 | **Far-away interior detail, town-wide (4 Dec 2026):** per-venue distances, lit-window cards, dead band, cross-fade, full inside; lantern transmission removed | Unit tests; before/after shots and perf from identical spots; walk between cafés | PERF-03, VIS-06 | READY_FOR_REVIEW |
+| T1b | **Camera polish after town assembly** (agreed 4 Dec 2026, once every building and door is placed): door-post wedge (camera at the eyes up to 6 frames turning), diagonal exit grazing a jamb (2.5 → 0.55 m dip), chimney-breast niche, ~0.7 m entry step on slow samples | `camera-transitions.test.ts` extended to every door in town; both cafés' walkthroughs | CAM-02 | PENDING |
+| W05b.8 | Visual refinement: CC0 models for furniture and objects, carved frames, soft roof snow, garlands, Himalayan rugs, signature tables, fireplace corner (guided by the user's two reference photos; see `cafe/MOUNTAIN_TABLE_VISUALS.md`) | Screenshots reviewed; frame rate on a quiet machine | VIS-05, PERF-02 | READY_FOR_REVIEW (frame rate still to be measured cleanly) |
 | W05b.9 | Sit at all 22 seats (`SEAT_*` ids are in the data) | Alignment ≤ 5 cm | AV-03 | PENDING (needs P05) |
 | W05b.10 | Card engine and the two decks (Strangers to Stories, Postcards from Somewhere), at least 40 cards each in a separate data file | A game completes | T10 | PENDING (needs the multiplayer foundation) |
 | W05b.11 | Per-table voice, mute and block | Rules in TECHNICAL_SPEC §6.4 | VOI-03, T13 | PENDING (S04, S07) |
@@ -770,6 +839,10 @@ Deps: W03
 | N07.2 | Photo capture (`canvas.toBlob`), saved locally, no auto-upload | Works | — | PENDING |
 | N07.3 | Group photo at the tree | Works | T18 | PENDING |
 
+<!-- BEGIN wishing-ritual pointer (4 Dec 2026) -->
+> **Wishing ritual (approved 4 Dec 2026):** N07.1 and TL.7 follow the approved ritual in `PRODUCT_SPEC.md` §4.1 (bridge → spring reflection → cloth ribbon → carried to the square → tied on a reachable bough of the great fir → light flower drifts up to a free spot anywhere on the fir → closing-ceremony glow; private by default, opt-in anonymous sharing after moderation). Tests RIT-01…RIT-14 in `TESTING_BOOK.md`. A dev-only, walkable proof of concept exists (`?ritual=1`, `src/ritual/`, READY_FOR_REVIEW after the 4 Dec review round); the bridge, trail and spring themselves belong to the stream work. Placement is decided at terrain integration.
+<!-- END wishing-ritual pointer -->
+
 ### N08 · Hidden discoveries — PENDING
 Deps: W11
 
@@ -814,6 +887,7 @@ Deps: S07
 |---|---|---|---|---|
 | E02.1 | Town-wide announcements for authorised hosts only | Others blocked | T13 | PENDING |
 | E02.2 | Event schedule controls + clock-tower cues | Works | — | PENDING |
+| E02.3 | **+** Close an area (first use: the café balcony): gate, small sign (words later), seats unavailable, lanterns dimmed; the piano is never closable | Only hosts can use it; indoor seats stay reachable | CAFE-05, T13 | READY_FOR_REVIEW (demo switch in Settings; host-only needs S07) |
 
 ### E03 · Community performance tokens — PENDING
 Deps: N02, S04
@@ -1040,10 +1114,12 @@ Spots for TL.1–TL.3 are reserved on the C-final plan (`docs/layout/MASTER_LAYO
 | TL.4 | Chai-pouring animation at the chai stall and café counters, in time with the pour sound of the chai cycle (A03.5) | Visual check | — | PENDING |
 | TL.5 | Distant temple bells: occasional and faint. **To decide:** a small shrine on the hidden trail, or a sound from the valley | Not fatiguing | — | PENDING |
 | TL.6 | Wah button. **Proposed:** a brief "Wah!" above your avatar with a soft voice, for performances, poetry and the open mic; rate-limited; next to applause (E04.4) | Works | — | PENDING |
-| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation | Moderated | T13 | PENDING |
+| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation. Approved ritual: `PRODUCT_SPEC.md` §4.1 | Moderated | T13 | PENDING |
 
 ### New ideas
 Add new ideas here, one line each, with the date. They are checked and placed at the end, like the Town Life items.
+
+- 2026-12-04 · **Visual refinement backlog (materials):** VR.1 shared furniture materials with fabric colour variants (separate upholstery/cushion/frame slots, no hard-coded colours); VR.2 shared book asset library (original spine designs, spine atlas + instanced books; The Mountain Table, Literary Café, Chitthi Ghar). Details: `docs/materials/CATALOGUE.md` § Visual refinement backlog. Not started.
 
 | Date | Idea | Notes |
 |---|---|---|

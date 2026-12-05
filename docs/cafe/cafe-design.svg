@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1340" viewBox="0 0 1400 1340" font-family="Segoe UI, sans-serif" fill="#2b1d12">
+<rect x="0.0" y="0.0" width="1400.0" height="1340.0" fill="#f5f0e6" stroke="none" />
+<text x="30.0" y="38.0" font-size="24" text-anchor="start" font-weight="700">International Café: design proposal</text>
+<text x="70.0" y="78.0" font-size="16" text-anchor="start" font-weight="600">A. Ground floor (north up, spring side at the top)</text>
+<rect x="38.8" y="108.8" width="858.0" height="624.0" fill="#6d5444" stroke="#3b2a1e" />
+<rect x="70.0" y="140.0" width="795.6" height="561.6" fill="#e7d3b1" stroke="#3b2a1e" />
+<rect x="409.3" y="701.6" width="124.8" height="31.2" fill="#e7d3b1" stroke="none" />
+<rect x="686.2" y="108.8" width="109.2" height="31.2" fill="#e7d3b1" stroke="none" />
+<rect x="109.0" y="711.0" width="226.2" height="12.5" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="608.2" y="711.0" width="234.0" height="12.5" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="875.0" y="218.0" width="12.5" height="124.8" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="875.0" y="420.8" width="12.5" height="124.8" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="124.6" y="370.1" width="288.6" height="202.8" fill="#a8483c" stroke="none" opacity="0.35"/>
+<rect x="140.2" y="245.3" width="257.4" height="42.9" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="70.0" y="140.0" width="327.6" height="39.0" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="144.1" y="432.5" width="249.6" height="78.0" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="70.0" y="662.6" width="296.4" height="39.0" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="584.8" y="662.6" width="280.8" height="39.0" fill="#9a6b43" stroke="#3b2a1e" />
+<circle cx="651.1" cy="600.2" r="27.3" fill="#9a6b43" stroke="#3b2a1e"/>
+<circle cx="799.3" cy="600.2" r="27.3" fill="#9a6b43" stroke="#3b2a1e"/>
+<rect x="811.0" y="342.8" width="54.6" height="54.6" fill="#35302d" stroke="#3b2a1e" />
+<rect x="70.0" y="319.4" width="19.5" height="93.6" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="158.1" y="388.0" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="220.5" y="388.0" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="282.9" y="388.0" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="345.3" y="388.0" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="158.1" y="520.6" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="220.5" y="520.6" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="282.9" y="520.6" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="345.3" y="520.6" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="99.6" y="454.3" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="403.8" y="454.3" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="91.8" y="664.9" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="162.0" y="664.9" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="232.2" y="664.9" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="302.4" y="664.9" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="645.6" y="664.9" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="770.4" y="664.9" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="633.9" y="524.5" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="782.1" y="524.5" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="754.8" y="263.2" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<rect x="754.8" y="442.6" width="34.3" height="34.3" fill="#c9a06a" stroke="#3b2a1e" rx="6"/>
+<text x="268.9" y="477.7" font-size="13" text-anchor="middle" fill="#fff">communal table, 10</text>
+<text x="335.2" y="271.8" font-size="13" text-anchor="middle" fill="#fff">chai counter</text>
+<text x="233.8" y="165.0" font-size="12" text-anchor="middle" fill="#fff">stove, kettles, cups</text>
+<text x="725.2" y="377.9" font-size="12" text-anchor="start" >bukhari</text>
+<text x="99.6" y="307.7" font-size="12" text-anchor="start" >cup wall</text>
+<text x="740.8" y="182.9" font-size="13" text-anchor="middle" >to the spring</text>
+<text x="471.7" y="689.9" font-size="13" text-anchor="middle" >entrance 1.6 m</text>
+<circle cx="257.2" cy="264.8" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="257.2" y="268.8" font-size="12" text-anchor="middle" fill="#fff">1</text>
+<circle cx="93.4" cy="600.2" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="93.4" y="604.2" font-size="12" text-anchor="middle" fill="#fff">2</text>
+<circle cx="565.3" cy="553.4" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="565.3" y="557.4" font-size="12" text-anchor="middle" fill="#fff">3</text>
+<circle cx="838.3" cy="370.1" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="838.3" y="374.1" font-size="12" text-anchor="middle" fill="#fff">4</text>
+<circle cx="268.9" cy="441.9" r="6.0" fill="#ffb000" stroke="#3b2a1e"/>
+<circle cx="740.8" cy="405.2" r="6.0" fill="#ffb000" stroke="#3b2a1e"/>
+<text x="70.0" y="760.8" font-size="12" text-anchor="start" >1 AUDIO_chai_counter  2 AUDIO_music  3 HOST  4 SMOKE_stove    orange dot: real light</text>
+<text x="960.0" y="78.0" font-size="16" text-anchor="start" font-weight="600">B. Site</text>
+<rect x="960.0" y="110.0" width="418.0" height="682.0" fill="#cfdcc3" stroke="none" />
+<circle cx="1268.0" cy="198.0" r="77.0" fill="#7fb3cf" stroke="#3f7896"/>
+<text x="1268.0" y="202.4" font-size="12" text-anchor="middle" >hidden spring</text>
+<polyline points="1136.0,792.0 1136.0,759.0" fill="none" stroke="#d9bd92" stroke-width="88" stroke-linejoin="round" />
+<polyline points="960.0,561.0 1015.0,660.0" fill="none" stroke="#d9bd92" stroke-width="44" stroke-linejoin="round" />
+<polyline points="1204.2,462.0 1204.2,431.2 1070.0,409.2 1070.0,378.4 1202.0,334.4 1246.0,275.0" fill="none" stroke="#8a6a45" stroke-width="30.799999999999997" stroke-linejoin="round" />
+<rect x="1015.0" y="638.0" width="242.0" height="121.0" fill="#d8c8ac" stroke="#3b2a1e" />
+<circle cx="1048.0" cy="688.6" r="11.0" fill="#9a6b43" stroke="#3b2a1e"/>
+<circle cx="1028.2" cy="688.6" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1067.8" cy="688.6" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1048.0" cy="668.8" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1048.0" cy="708.4" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1224.0" cy="688.6" r="11.0" fill="#9a6b43" stroke="#3b2a1e"/>
+<circle cx="1204.2" cy="688.6" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1243.8" cy="688.6" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1224.0" cy="668.8" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<circle cx="1224.0" cy="708.4" r="4.8" fill="#c9a06a" stroke="#3b2a1e"/>
+<rect x="1015.0" y="462.0" width="242.0" height="176.0" fill="#7b5237" stroke="#3b2a1e" />
+<text x="1136.0" y="556.6" font-size="14" text-anchor="middle" fill="#fff">café 11 × 8 m</text>
+<rect x="960.0" y="671.0" width="22.0" height="110.0" fill="#9b8a7c" stroke="#3b2a1e" />
+<circle cx="986.4" cy="484.0" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="990.8" cy="435.6" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="979.8" cy="385.0" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="1008.4" cy="345.4" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="1039.2" cy="308.0" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="988.6" cy="290.4" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="1078.8" cy="272.8" r="25.3" fill="#2f5a3f" stroke="none"/>
+<circle cx="1127.2" cy="250.8" r="25.3" fill="#2f5a3f" stroke="none"/>
+<text x="1043.6" y="220.0" font-size="12" text-anchor="middle" >deodar and</text>
+<text x="1043.6" y="237.6" font-size="12" text-anchor="middle" >bamboo screen</text>
+<text x="1164.6" y="396.0" font-size="12" text-anchor="middle" >switchback, step-free</text>
+<text x="1136.0" y="739.2" font-size="12" text-anchor="middle" >forecourt terrace, +1.0 m</text>
+<text x="1136.0" y="778.8" font-size="12" text-anchor="middle" >ramp</text>
+<text x="1378.0" y="814.0" font-size="12" text-anchor="end" >North up. Trees are indicative.</text>
+<text x="50.0" y="820.0" font-size="16" text-anchor="start" font-weight="600">C. Front view from the terrace (massing and materials, not final carving)</text>
+<rect x="120.7" y="1277.6" width="700.6" height="12.4" fill="#7c756e" stroke="#3b2a1e" />
+<rect x="130.0" y="1256.5" width="682.0" height="21.1" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="123.8" y="1246.0" width="694.4" height="10.5" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="130.0" y="1224.9" width="682.0" height="21.1" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="123.8" y="1214.4" width="694.4" height="10.5" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="130.0" y="1193.3" width="682.0" height="21.1" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="123.8" y="1182.7" width="694.4" height="10.5" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="130.0" y="1161.7" width="682.0" height="21.1" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="123.8" y="1151.1" width="694.4" height="10.5" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="130.0" y="1130.0" width="682.0" height="21.1" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="123.8" y="1128.8" width="694.4" height="1.2" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="130.0" y="992.4" width="682.0" height="136.4" fill="#6b4428" stroke="#3b2a1e" />
+<rect x="413.3" y="1144.3" width="121.5" height="145.7" fill="#3f2415" stroke="#3b2a1e" />
+<rect x="424.5" y="1156.7" width="99.2" height="133.3" fill="#ffcf78" stroke="#3b2a1e" />
+<rect x="185.8" y="1169.1" width="179.8" height="77.5" fill="#ffc866" stroke="#3b2a1e" />
+<polyline points="208.3,1246.6 208.3,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="230.8,1246.6 230.8,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="253.2,1246.6 253.2,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="275.7,1246.6 275.7,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="298.2,1246.6 298.2,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="320.6,1246.6 320.6,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="343.1,1246.6 343.1,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<rect x="582.6" y="1169.1" width="186.0" height="77.5" fill="#ffc866" stroke="#3b2a1e" />
+<polyline points="605.8,1246.6 605.8,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="629.1,1246.6 629.1,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="652.4,1246.6 652.4,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="675.6,1246.6 675.6,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="698.9,1246.6 698.9,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="722.1,1246.6 722.1,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<polyline points="745.4,1246.6 745.4,1169.1" fill="none" stroke="#5a3a24" stroke-width="2" stroke-linejoin="round" />
+<rect x="86.6" y="1119.5" width="768.8" height="12.4" fill="#40271a" stroke="#3b2a1e" />
+<path d="M164.1,1097.8 V1035.8 Q198.2,995.5 232.3,1035.8 V1097.8 Z" fill="#ffc866" stroke="#2e1a10" stroke-width="3"/>
+<polyline points="183.2,1097.8 183.2,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="201.6,1097.8 201.6,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="220.0,1097.8 220.0,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="164.1,1079.2 232.3,1079.2" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="164.1,1057.5 232.3,1057.5" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="164.1,1035.8 232.3,1035.8" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M272.6,1097.8 V1035.8 Q306.7,995.5 340.8,1035.8 V1097.8 Z" fill="#ffc866" stroke="#2e1a10" stroke-width="3"/>
+<polyline points="291.7,1097.8 291.7,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="310.1,1097.8 310.1,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="328.5,1097.8 328.5,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="272.6,1079.2 340.8,1079.2" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="272.6,1057.5 340.8,1057.5" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="272.6,1035.8 340.8,1035.8" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M381.1,1097.8 V1035.8 Q415.2,995.5 449.3,1035.8 V1097.8 Z" fill="#ffc866" stroke="#2e1a10" stroke-width="3"/>
+<polyline points="400.2,1097.8 400.2,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="418.6,1097.8 418.6,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="437.0,1097.8 437.0,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="381.1,1079.2 449.3,1079.2" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="381.1,1057.5 449.3,1057.5" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="381.1,1035.8 449.3,1035.8" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M489.6,1097.8 V1035.8 Q523.7,995.5 557.8,1035.8 V1097.8 Z" fill="#ffc866" stroke="#2e1a10" stroke-width="3"/>
+<polyline points="508.7,1097.8 508.7,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="527.1,1097.8 527.1,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="545.5,1097.8 545.5,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="489.6,1079.2 557.8,1079.2" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="489.6,1057.5 557.8,1057.5" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="489.6,1035.8 557.8,1035.8" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M598.1,1097.8 V1035.8 Q632.2,995.5 666.3,1035.8 V1097.8 Z" fill="#ffc866" stroke="#2e1a10" stroke-width="3"/>
+<polyline points="617.2,1097.8 617.2,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="635.6,1097.8 635.6,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="654.0,1097.8 654.0,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="598.1,1079.2 666.3,1079.2" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="598.1,1057.5 666.3,1057.5" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="598.1,1035.8 666.3,1035.8" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M706.6,1097.8 V1035.8 Q740.7,995.5 774.8,1035.8 V1097.8 Z" fill="#ffc866" stroke="#2e1a10" stroke-width="3"/>
+<polyline points="725.7,1097.8 725.7,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="744.1,1097.8 744.1,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="762.5,1097.8 762.5,1032.7" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="706.6,1079.2 774.8,1079.2" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="706.6,1057.5 774.8,1057.5" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="706.6,1035.8 774.8,1035.8" fill="none" stroke="#7a4f2c" stroke-width="1.5" stroke-linejoin="round" />
+<rect x="86.6" y="1066.8" width="768.8" height="6.2" fill="#40271a" stroke="#3b2a1e" />
+<rect x="87.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="106.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="125.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="143.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="162.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="180.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="199.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="218.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="236.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="255.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="273.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="292.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="311.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="329.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="348.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="366.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="385.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="404.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="422.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="441.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="459.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="478.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="497.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="515.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="534.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="552.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="571.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="590.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="608.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="627.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="645.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="664.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="683.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="701.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="720.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="738.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="757.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="776.0" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="794.6" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="813.2" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="831.8" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="850.4" y="1073.0" width="4.3" height="46.5" fill="#52331f" stroke="none" />
+<rect x="91.6" y="992.4" width="8.7" height="127.1" fill="#40271a" stroke="#3b2a1e" />
+<rect x="371.8" y="992.4" width="8.7" height="127.1" fill="#40271a" stroke="#3b2a1e" />
+<rect x="560.9" y="992.4" width="8.7" height="127.1" fill="#40271a" stroke="#3b2a1e" />
+<rect x="843.0" y="992.4" width="8.7" height="127.1" fill="#40271a" stroke="#3b2a1e" />
+<polygon points="68.0,995.5 235.4,887.0 706.6,887.0 874.0,995.5" fill="#4e5560" stroke="#2c3138"/>
+<polyline points="232.3,885.8 709.7,885.8" fill="none" stroke="#fbfbff" stroke-width="9" stroke-linejoin="round" />
+<rect x="681.8" y="856.0" width="24.8" height="46.5" fill="#8d8782" stroke="#3b2a1e" />
+<rect x="359.4" y="1121.4" width="223.2" height="28.5" fill="#efe3cc" stroke="#3b2a1e" />
+<text x="471.0" y="1142.4" font-size="20" text-anchor="middle" font-family="Kalam, Segoe Print, cursive">International Café</text>
+<circle cx="356.3" cy="1162.9" r="9.0" fill="#ffb000" stroke="#3b2a1e"/>
+<circle cx="585.7" cy="1162.9" r="9.0" fill="#ffb000" stroke="#3b2a1e"/>
+<polyline points="30.0,1290.0 900.0,1290.0" fill="none" stroke="#7c756e" stroke-width="2" stroke-linejoin="round" />
+<text x="960.0" y="1000.0" font-size="15" text-anchor="start" font-weight="600">Materials</text>
+<text x="960.0" y="1026.0" font-size="13" text-anchor="start" >Dry stone and deodar courses, corner beams proud</text>
+<text x="960.0" y="1052.0" font-size="13" text-anchor="start" >Timber upper gallery on front and sides</text>
+<text x="960.0" y="1078.0" font-size="13" text-anchor="start" >Kashmiri carved door, walnut tone</text>
+<text x="960.0" y="1104.0" font-size="13" text-anchor="start" >Pinjrakari lattice in the upper windows</text>
+<text x="960.0" y="1130.0" font-size="13" text-anchor="start" >Slate roof, thin snow on the ridge</text>
+<text x="960.0" y="1156.0" font-size="13" text-anchor="start" >Hand-lettered sign, two brass lanterns</text>
+</svg>

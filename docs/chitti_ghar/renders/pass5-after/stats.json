@@ -1,0 +1,50 @@
+{
+  "writing-corner-1": {
+    "calls": 89,
+    "triangles": 253540,
+    "textures": 37,
+    "geometries": 88
+  },
+  "7-writing-corner": {
+    "calls": 103,
+    "triangles": 265590,
+    "textures": 38,
+    "geometries": 100
+  },
+  "visitor-chairs": {
+    "calls": 114,
+    "triangles": 272881,
+    "textures": 43,
+    "geometries": 108
+  },
+  "corner-chair": {
+    "calls": 97,
+    "triangles": 258122,
+    "textures": 37,
+    "geometries": 95
+  },
+  "corners-from-room": {
+    "calls": 100,
+    "triangles": 265492,
+    "textures": 39,
+    "geometries": 96
+  },
+  "green-armchair": {
+    "calls": 103,
+    "triangles": 248802,
+    "textures": 36,
+    "geometries": 102
+  },
+  "5-writer-desk": {
+    "calls": 82,
+    "triangles": 259757,
+    "textures": 40,
+    "geometries": 79
+  },
+  "4-interior-entrance": {
+    "calls": 152,
+    "triangles": 322267,
+    "textures": 46,
+    "geometries": 143
+  }
+}

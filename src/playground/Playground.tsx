@@ -1,5 +1,5 @@
 /**
- * Developer-only Material Playground: the approved V02 Kath-Kuni house with live, schema-driven materials,
+ * Developer-only Material Playground: the approved V02 Kath-Kuni house and the V03b house types (selector, or ?type=cottage_a) with live, schema-driven materials,
  * per-house variation and snow, all three detail levels, lighting previews and compression comparison.
  * Open with /?playground=1 on the dev server (npm run dev). Not part of production builds.
  */
@@ -15,10 +15,11 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { SLOTS } from './materials/kinds';
 import { disposeOtherVariants, initTextures, setTextureVariant, textureLoadTimes, textureMemoryBytes, TRANSCODER_PATH } from './materials/textures';
-import { LevaLookControls, LevaSlotControls, LevaSnowControls, LevaViewControls } from './gui/levaAdapter';
+import { LevaCafeControls, LevaLookControls, LevaSlotControls, LevaSnowControls, LevaTypeControls, LevaViewControls } from './gui/levaAdapter';
+import { CafeSubject } from './CafeSubject';
 import { INSTANCES, usePlayground, type Light } from './store';
 import { Rig } from './rig';
-import { ASSET_SOURCES, timings } from './assets';
+import { ASSET_SOURCES, sourceFor, timings, type HouseModel } from './assets';
 
 /** Kept for the build tools' README and checks: the detailed house the playground opens with. */
 const HOUSE_URL = ASSET_SOURCES.original.near;
@@ -85,8 +86,8 @@ function Lighting() {
   );
 }
 
-async function loadAssets(gl: THREE.WebGLRenderer, assets: keyof typeof ASSET_SOURCES) {
-  const source = ASSET_SOURCES[assets];
+async function loadAssets(gl: THREE.WebGLRenderer, assets: keyof typeof ASSET_SOURCES, model: HouseModel) {
+  const source = sourceFor(assets, model);
   const ktx2 = new KTX2Loader().setTranscoderPath(TRANSCODER_PATH).detectSupport(gl);
   const loader = new GLTFLoader()
     .setMeshoptDecoder(MeshoptDecoder)
@@ -95,7 +96,7 @@ async function loadAssets(gl: THREE.WebGLRenderer, assets: keyof typeof ASSET_SO
   const timed = async <T,>(name: string, job: () => Promise<T>) => {
     const t = performance.now();
     const out = await job();
-    timings[`${assets}:${name}`] = performance.now() - t;
+    timings[`${assets}:${model}:${name}`] = performance.now() - t;
     return out;
   };
   const [near, far, weights] = await Promise.all([
@@ -118,20 +119,22 @@ async function loadAssets(gl: THREE.WebGLRenderer, assets: keyof typeof ASSET_SO
 function Houses() {
   const { gl, scene: world, camera, size } = useThree();
   const assets = usePlayground((s) => s.assets);
+  const model = usePlayground((s) => s.model);
   const [rig, setRig] = useState<Rig | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
     setTextureVariant(ASSET_SOURCES[assets].textures);
-    loadAssets(gl, assets).then(({ near, far, weights }) => {
+    loadAssets(gl, assets, model).then(({ near, far, weights }) => {
       if (cancelled) return;
       const next = new Rig(near, far, weights, INSTANCES);
+      next.model = model;
       disposeOtherVariants();
       setRig(next);
-    }).catch((e: Error) => setError(`${ASSET_SOURCES[assets].label}: ${e.message}`));
+    }).catch((e: Error) => setError(`${ASSET_SOURCES[assets].label} (${model}): ${e.message}`));
     return () => { cancelled = true; };
-  }, [gl, assets]);
+  }, [gl, assets, model]);
 
   useEffect(() => {
     if (!rig) return;
@@ -192,8 +195,10 @@ function Setup() {
   useEffect(() => {
     (window as unknown as { __pgStats: () => unknown }).__pgStats = () => ({
       timings, textures: textureMemoryBytes(), textureTimes: textureLoadTimes(), fps: stats.fps, calls: stats.calls,
-      triangles: stats.triangles, modelTriangles: rigRef?.modelTriangles, ready: !!rigRef,
+      triangles: stats.triangles, modelTriangles: rigRef?.modelTriangles, ready: !!rigRef, model: rigRef?.model,
     });
+    // e.g. __pgSet({ light: 'night' }): lighting presets for the automated dusk / twilight / night captures
+    (window as unknown as { __pgSet: (patch: object) => void }).__pgSet = (patch) => usePlayground.setState(patch);
     (window as unknown as { __pgView: (p: number[], t: number[]) => void }).__pgView = (p, t) => {
       camera.position.set(p[0], p[1], p[2]);
       const c = controls as unknown as { target: THREE.Vector3; update: () => void } | null;
@@ -211,10 +216,10 @@ function StatsOverlay() {
       const { bytes, count, format } = textureMemoryBytes();
       const tris = rigRef?.modelTriangles ?? [0, 0, 0];
       const s = usePlayground.getState();
-      const load = Object.entries(timings).filter(([k]) => k.startsWith(`${s.assets}:`)).map(([k, v]) => `${k.split(':')[1]} ${v.toFixed(0)} ms`).join(', ');
+      const load = Object.entries(timings).filter(([k]) => k.startsWith(`${s.assets}:${s.model}:`)).map(([k, v]) => `${k.split(':')[2]} ${v.toFixed(0)} ms`).join(', ');
       if (ref.current) {
         ref.current.textContent = `${stats.fps.toFixed(0)} fps · ${stats.calls} draw calls · ${stats.triangles.toLocaleString()} triangles drawn (incl. shadow pass)\n`
-          + `house triangles: detailed ${tris[0].toLocaleString()} · medium ${tris[1].toLocaleString()} · distant ${tris[2].toLocaleString()}\n`
+          + `${s.model} triangles: detailed ${tris[0].toLocaleString()} · medium ${tris[1].toLocaleString()} · distant ${tris[2].toLocaleString()}\n`
           + `textures: ${count} loaded, ${(bytes / 1048576).toFixed(1)} MB GPU (${format || '-'})\n`
           + `${ASSET_SOURCES[s.assets].label}${load ? ` · load ${load}` : ''}`;
       }
@@ -259,6 +264,8 @@ function Message() {
 
 export default function Playground() {
   const file = useRef<HTMLInputElement>(null);
+  const cafeFile = useRef<HTMLInputElement>(null);
+  const subject = usePlayground((s) => s.subject);
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
@@ -272,13 +279,16 @@ export default function Playground() {
       <Canvas shadows camera={{ position: [11, 5, 15], fov: 45, near: 0.1, far: 600 }} gl={{ antialias: true }}>
         <Setup />
         <Lighting />
-        {!missing && <Houses />}
-        <OrbitControls makeDefault target={[0, 3, 0]} minDistance={1.5} maxDistance={150} maxPolarAngle={Math.PI * 0.495} />
+        {subject === 'house' && !missing && <Houses />}
+        {subject === 'cafe' && <CafeSubject />}
+        <OrbitControls makeDefault target={[0, 3, 0]} minDistance={1.5} maxDistance={220} maxPolarAngle={Math.PI * 0.495} />
       </Canvas>
       <Leva titleBar={{ title: 'Material Playground' }} theme={{ sizes: { rootWidth: '380px', controlWidth: '170px' } }} />
+      <LevaTypeControls />
       <LevaViewControls onExport={() => download(usePlayground.getState().exportText(), 'material-presets.json')}
         onImport={() => file.current?.click()} />
       <LevaLookControls />
+      {subject === 'cafe' && <LevaCafeControls onExport={() => download(usePlayground.getState().exportCafeExtras(), 'cafe-finishes.json')} onImport={() => cafeFile.current?.click()} />}
       <LevaSnowControls />
       {SLOTS.map((slot, i) => <LevaSlotControls key={slot.id} slot={slot} order={i + 2} />)}
       <input ref={file} type="file" accept="application/json,.json" style={{ display: 'none' }} data-testid="pg-import"
@@ -287,10 +297,16 @@ export default function Playground() {
           e.target.value = '';
           if (f) usePlayground.getState().importPresets(await f.text());
         }} />
+      <input ref={cafeFile} type="file" accept="application/json,.json" style={{ display: 'none' }} data-testid="pg-import-cafe"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) usePlayground.getState().importCafeExtras(await f.text());
+        }} />
       <Labels />
       <Message />
       <StatsOverlay />
-      {missing && (
+      {subject === 'house' && missing && (
         <div style={{ position: 'fixed', inset: '30% 20% auto', padding: 16, background: '#000c', color: '#fff', font: '14px sans-serif', borderRadius: 8 }}>
           House model not found at <code>{HOUSE_URL}</code>. Build it from the project root:<br />
           <code>python tools/blender/run.py tools/blender/build_all.py -- --config tools/blender/buildings.json --out assets-src/models/buildings</code>

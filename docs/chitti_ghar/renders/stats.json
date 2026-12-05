@@ -1,0 +1,38 @@
+{
+  "material-fabric": {
+    "calls": 103,
+    "triangles": 187666,
+    "textures": 36,
+    "geometries": 105
+  },
+  "fireplace-seating": {
+    "calls": 169,
+    "triangles": 203647,
+    "textures": 41,
+    "geometries": 169
+  },
+  "writing-corner-1": {
+    "calls": 79,
+    "triangles": 179056,
+    "textures": 36,
+    "geometries": 81
+  },
+  "4-interior-entrance": {
+    "calls": 134,
+    "triangles": 209253,
+    "textures": 41,
+    "geometries": 134
+  },
+  "5-writer-desk": {
+    "calls": 73,
+    "triangles": 152519,
+    "textures": 38,
+    "geometries": 73
+  },
+  "letter-wall": {
+    "calls": 90,
+    "triangles": 151673,
+    "textures": 38,
+    "geometries": 90
+  }
+}

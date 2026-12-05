@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { SPAWN } from '../world/config/landmarks';
 
-export const input = { forward: 0, turn: 0, run: false, joyForward: 0, joyTurn: 0 };
+export const input = { forward: 0, turn: 0, run: false, joyForward: 0, joyTurn: 0, look: 0 };
 export const player = { ...SPAWN };
 
 export function useKeyboard() {
@@ -11,6 +11,7 @@ export function useKeyboard() {
       input.forward = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
       input.turn = (keys.has('a') || keys.has('arrowleft') ? 1 : 0) - (keys.has('d') || keys.has('arrowright') ? 1 : 0);
       input.run = keys.has('shift');
+      input.look = (keys.has('r') ? 1 : 0) - (keys.has('f') ? 1 : 0); // look up and down (first person)
     };
     const down = (e: KeyboardEvent) => {
       // arrow keys used on form controls must not walk the avatar

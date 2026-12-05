@@ -61,7 +61,7 @@ Also from the review:
 1. **Chitthi Ghar is on the artisan street,** as your plan says ("put it on the main path so everyone passes it"). The literary café's old plot on the west side becomes the **Bookshop & reading room**. That plot is 35 m from the stage, so the bookshop can be truly quiet (in A it was only 20 m away).
 2. **The Fortune cabin is at the naula pocket,** halfway up the street, where the side lane begins. Its queue is visible from the street.
 3. **The Mountain Table is on the square's south-east corner,** not the east side, because the stage takes the east edge. The scenic lane arrives between the two buildings and bends round the café's porch.
-4. **Existing positions are kept** for the tree, stage, International café, spring, small fire, stars and bonfire.
+4. **Existing positions are kept** for the tree, stage, International café, spring, small fire, stars and bonfire. The International café is 12 × 9 m on the same centre, with its balcony on stilts over the stream on the east side and a footbridge on the path to the spring (approved 2 Dec 2026).
 5. **The visitor map shows 13 places,** more than the review's suggested 7–9, because the two live stalls need to be easy to find. Arrival and the welcome garden could be merged into one spot.
 
 ## Elevations, trees and water (added 2 December 2026)

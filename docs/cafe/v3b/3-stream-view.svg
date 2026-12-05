@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050" font-family="Segoe UI, sans-serif" fill="#2b1d12">
+<rect x="0.0" y="0.0" width="1400.0" height="1050.0" rx="0" fill="#f4efe4" stroke="none" />
+<text x="28.0" y="40.0" font-size="24" text-anchor="start" fill="#2b1d12" font-weight="700" >Round 3 update, sheet 3: the water from the window seat and the balcony (side view, looking north)</text>
+<text x="40.0" y="102.0" font-size="17" text-anchor="start" fill="#2b1d12" font-weight="600" >A. Stream-bay window seat (all four seats are the same distance from the glass)</text>
+<polygon points="406.5,305.5 406.5,409.0 567.5,434.3 717.0,449.2 717.0,483.8 970.0,483.8 1016.0,391.8 1154.0,380.2 1154.0,506.8 50.0,506.8 50.0,305.5" fill="#c3b39a" stroke="#7d6a52" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="717.0,449.2 979.2,449.2 970.0,483.8 717.0,483.8" fill="#5f9fc4" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="50.0" y="305.5" width="356.5" height="10.3" rx="0" fill="#8a5c36" stroke="none" />
+<rect x="360.5" y="253.8" width="46.0" height="51.8" rx="0" fill="#6a4326" stroke="none" />
+<rect x="397.3" y="115.7" width="6.9" height="138.0" rx="0" fill="#bfe0ee" stroke="#4d7f98" />
+<rect x="303.0" y="230.8" width="51.8" height="8.1" rx="0" fill="#a87649" stroke="#2b1d12" />
+<rect x="326.0" y="238.8" width="6.9" height="66.7" rx="0" fill="#6a4326" stroke="none" />
+<circle cx="259.5" cy="167.5" r="15.0" fill="#a8644a" stroke="none" />
+<polygon points="255.5,182.5 239.7,253.8 282.3,253.8" fill="#7d2f2b" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="268.5,167.5 719.9,449.2" fill="none" stroke="#2e7d46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6"/>
+<polyline points="268.5,167.5 967.7,449.2" fill="none" stroke="#2e7d46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6"/>
+<polyline points="719.9,448.1 970.0,448.1" fill="none" stroke="#2e7d46" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="843.5" y="489.5" font-size="14" text-anchor="middle" fill="#2b1d12" font-weight="600" >stream, 2.2 m wide</text>
+<text x="1360.0" y="150.0" font-size="18" text-anchor="end" fill="#2e7d46" font-weight="700" >2.2 m of the water in view</text>
+<text x="1360.0" y="174.0" font-size="13" text-anchor="end" fill="#2b1d12" font-weight="400" >sill 45 cm, table 65 cm high</text>
+<text x="40.0" y="572.0" font-size="17" text-anchor="start" fill="#2b1d12" font-weight="600" >B. Balcony, seat beside the open railing</text>
+<polygon points="406.5,775.5 406.5,879.0 567.5,904.3 717.0,919.2 717.0,953.8 970.0,953.8 1016.0,861.8 1154.0,850.2 1154.0,976.8 50.0,976.8 50.0,775.5" fill="#c3b39a" stroke="#7d6a52" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="717.0,919.2 979.2,919.2 970.0,953.8 717.0,953.8" fill="#5f9fc4" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="50.0" y="775.5" width="356.5" height="10.3" rx="0" fill="#8a5c36" stroke="none" />
+<rect x="406.5" y="775.5" width="299.0" height="11.5" rx="0" fill="#8a5c36" stroke="#2e1b0f" />
+<rect x="691.7" y="787.0" width="8.1" height="138.0" rx="0" fill="#4a2e1a" stroke="none" />
+<circle cx="700.9" cy="660.5" r="4.0" fill="#2e1b0f" stroke="none" />
+<circle cx="700.9" cy="712.2" r="4.0" fill="#2e1b0f" stroke="none" />
+<rect x="698.6" y="660.5" width="4.6" height="115.0" rx="0" fill="#2e1b0f" stroke="none" opacity="0.35"/>
+<circle cx="644.8" cy="637.5" r="15.0" fill="#a8644a" stroke="none" />
+<polygon points="640.8,652.5 625.0,723.8 667.5,723.8" fill="#7d2f2b" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="653.8,637.5 760.1,919.2" fill="none" stroke="#2e7d46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6"/>
+<polyline points="653.8,637.5 967.7,919.2" fill="none" stroke="#2e7d46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6"/>
+<polyline points="760.1,918.1 970.0,918.1" fill="none" stroke="#2e7d46" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<text x="843.5" y="959.5" font-size="14" text-anchor="middle" fill="#2b1d12" font-weight="600" >stream, 2.2 m wide</text>
+<text x="1360.0" y="620.0" font-size="18" text-anchor="end" fill="#2e7d46" font-weight="700" >1.8 m of the water in view</text>
+<text x="1360.0" y="644.0" font-size="13" text-anchor="end" fill="#2b1d12" font-weight="400" >balcony floor 1.25 m above the water</text>
+<text x="40.0" y="1030.0" font-size="13" text-anchor="start" fill="#2b1d12" font-weight="400" >Green bar: the part of the water seen. Railing posts and bars, other people and uneven snow are not tested. All heights are assumed.</text>
+</svg>
