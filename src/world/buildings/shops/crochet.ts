@@ -254,6 +254,7 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   ];
   for (let i = 0; i < 16; i++) flower([-winW / 2 + 0.12 + i * ((winW - 0.24) / 15), winY - 0.36 + jit(0.02) + (i % 2) * 0.04, wallZ + 0.05 + (i % 3) * 0.02], 2.6, true);
   k.add('shell', 'linen', block(-winW / 2, winW / 2, winY - 0.46, winY - 0.37, wallZ + 0.02, wallZ + 0.13), '#b89a72');   // the window box
+  for (const ex of [-winW / 2 + 0.12, winW / 2 - 0.12]) { out.push({ kind: 'kraft', p: [ex, winY - 0.37, wallZ + 0.08], r: [0, r() * 6, 0], s: 1.3, c: GARDEN.kraft }); for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; flower([ex + Math.cos(a) * 0.08, winY + 0.02 + (i % 2) * 0.05, wallZ + 0.08 + Math.sin(a) * 0.06], 3.0, true); } }
 
   if (!f.fullDisplay) return { bulbs, lace };
 
@@ -277,17 +278,21 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   /** A bouquet: kraft cone with 5-9 crochet flowers and leaves. */
   const bouquet = (x: number, y: number, z: number, tilt = 0, big = 1) => {
     out.push({ kind: 'kraft', p: [x, y, z], r: [tilt, r() * 6, jit(0.1)], s: big, c: pick([GARDEN.kraft, '#d6b48a', '#efe6d6']) });
-    const n = 11 + Math.floor(r() * 4), theme = pick([['fl-rose', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-poinsettia', 'fl-sprig', 'fl-rose']]);
+    const n = Math.round((11 + Math.floor(r() * 4)) * Math.min(1.6, big)), theme = pick([['fl-rose', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-five', 'fl-sprig', 'fl-rose']]);
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + r(), rr = i === 0 ? 0 : 0.05 * big;
-      const kd = pick(theme), p: [number, number, number] = [x + Math.cos(a) * rr * 1.9, y + 0.3 * big + (i === 0 ? 0.03 : 0) + jit(0.015), z + Math.sin(a) * rr + tilt * 0.08];
+      const a = (i / n) * Math.PI * 2 + r();
+      const ring = i === 0 ? 0 : i < n / 2 ? 1 : 1.9, kd = pick(theme), p: [number, number, number] = [x + Math.cos(a) * 0.05 * big * ring * 1.2, y + 0.3 * big + (2 - ring) * 0.03 * big + jit(0.015), z + Math.sin(a) * 0.05 * big * ring * 1.2 + tilt * 0.08];
       if (kd === 'fl-sprig') out.push({ kind: 'fl-sprig', p, r: [0, r() * 6, 0.6], c: GARDEN.deodar });
-      else flower(p, big * 2.3, false, kd);
+      else flower(p, 2.6 + big * 1.2, false, kd);
     }
     for (let i = 0; i < 3; i++) leaf([x + jit(0.07), y + 0.27 * big, z + jit(0.07)]);
   };
-  for (const y of inShelf) for (let i = 0; i < 3; i++) bouquet(-archR + 0.28 + i * ((2 * archR - 0.56) / 2), y, back + 0.15, 0, 0.75);
-  bouquet(0, P, back + 0.18, 0, 1.0);
+  // fewer, much fuller bouquets: two per arched shelf, big heads spilling over the kraft
+  for (const y of inShelf) for (let i = 0; i < 2; i++) bouquet(-archR * 0.45 + i * archR * 0.9, y, back + 0.15, 0, 1.25);
+  bouquet(0, P, back + 0.2, 0, 1.6);
+  // statement bouquets: two at the ends of the counter, seen from the street
+  bouquet(cx0 + 0.18, counterH, CF - 0.3, -0.15, 1.7);
+  bouquet(cx1 - 0.18, counterH, CF - 0.3, -0.15, 1.7);
   for (const sx of [-1, 1]) for (const y of outShelf) {
     const x = sx * (archR + (openX - archR) / 2);
     if (r() < 0.5) bouquet(x, y, back + 0.14, 0, 0.7);

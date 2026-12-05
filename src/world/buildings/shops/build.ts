@@ -73,6 +73,8 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   const st = s.style, r = rng(st.seed);
   const k = new ShopKit();
   const pal = s.palette, doorPaint = paint(pal.door);
+  // shutters: weathered wood with only a hint of the palette (the colour comes from the goods and the light)
+  const shutterWood = '#' + new THREE.Color('#cfc6ba').lerp(new THREE.Color(pal.door), 0.22).getHexString();
   k.glow = new THREE.Color(pal.glow);
   const { ds, cx0, cx1 } = d;
   const lamp = { x: 0, y: G - 0.75, z: 0.55 };
@@ -345,17 +347,18 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
     parts.push(block(-leafW / 2, -leafW / 2 + 0.06, 0, leafH, -0.025, 0.025), block(leafW / 2 - 0.06, leafW / 2, 0, leafH, -0.025, 0.025));
     parts.push(block(-leafW / 2 + 0.06, leafW / 2 - 0.06, leafH * 0.48, leafH * 0.52, -0.025, 0.025));
     for (const [y0, y1] of [[0.06, leafH * 0.48], [leafH * 0.52, leafH - 0.06]]) parts.push(block(-leafW / 2 + 0.06, leafW / 2 - 0.06, y0, y1, -0.015, 0.03));
-    for (const g of parts) add(g.rotateY(ry).translate(cx, leafY0 + dy, cz), 'plaster', doorPaint, 'interior');
+    for (const g of parts) add(g.rotateY(ry).translate(cx, leafY0 + dy, cz), 'weathered', shutterWood, 'interior');
     if (st.carving >= 1) for (const yy of [leafH * 0.26, leafH * 0.76]) add(cylinder(0, 0, 0.02, 0, 0.06, 0.045, 8).rotateX(Math.PI / 2).translate(0, yy, 0.03).rotateY(ry).translate(cx, leafY0 + dy, cz), 'carved', '#f4e2c8', 'interior');
     if (snow) add(block(-leafW / 2, leafW / 2, leafH, leafH + 0.02, -0.03, 0.03).rotateY(ry).translate(cx, leafY0 + dy, cz), 'snow', '#ffffff', 'snow');
   };
   for (const sx of [-1, 1]) {
     if (f.shuttersHalfClosed) {
-      // bifold: the outer leaf closed in the front plane, the inner leaf swung about 70 degrees out, so the middle of the
-      // opening shows the lit inside
-      leaf(ccx + sx * (chw - leafW / 2), CF + 0.07, 0, true);
-      const hx = ccx + sx * (chw - leafW), al = 1.2 + jit(0.12);
-      leaf(hx - sx * Math.cos(al) * (leafW / 2), CF + 0.07 + Math.sin(al) * (leafW / 2), Math.atan2(-Math.sin(al), -sx * Math.cos(al)), true);
+      // propped open, not yet trading: each bifold pair folded together and swung out about 75 degrees, so the whole
+      // window and its lit teaser show; the leaves frame it at the sides
+      const al = 1.3 + jit(0.08), hx = ccx + sx * chw;
+      const dx = -sx * Math.cos(al), dz = Math.sin(al), nx = sx * Math.sin(al), nz = Math.cos(al), ry = Math.atan2(-dz, dx);
+      leaf(hx + dx * (leafW / 2), CF + 0.07 + dz * (leafW / 2), ry, true);
+      leaf(hx + dx * (leafW / 2) + nx * 0.055, CF + 0.07 + dz * (leafW / 2) + nz * 0.055, ry, true);
     } else {
       // open: the leaves taken down and leaned inside against the side walls, behind the counter
       if (sx !== ds) for (let i = 0; i < 2; i++) leaf(sx * (openX - 0.05 - i * 0.06), CF - 0.62 - i * 0.05, Math.PI / 2 + sx * 0.04, false, P - leafY0);
@@ -416,7 +419,7 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
  */
 function buildDoor(s: ShopDef, d: Dims, add: (g: THREE.BufferGeometry, mat: string, tint?: string, group?: Group, bake?: boolean) => void, jit: (a: number) => number) {
   const { ds, doorW, P, CF, lintelY, openX, counterH } = d;
-  const hingeX = ds * openX, h = lintelY - P - 0.04, w = doorW - 0.05, door = s.theme === 'crochet' ? s.palette.door : paint(s.palette.door);
+  const hingeX = ds * openX, h = lintelY - P - 0.04, w = doorW - 0.05, door = s.theme === 'crochet' ? '#8fb08a' : paint(s.palette.door);
   const xl = Math.min(hingeX, hingeX - ds * doorW), xr = Math.max(hingeX, hingeX - ds * doorW);
   add(block(xl, xr, 0, P + 0.01, CF - 0.14, CF + 0.2), 'stone', '#e8e0d4');
   add(block(xl - 0.02, xl + 0.08, P + 0.01, P + 0.04, CF + 0.02, CF + 0.2), 'snow', '#ffffff', 'snow');
@@ -430,14 +433,15 @@ function buildDoor(s: ShopDef, d: Dims, add: (g: THREE.BufferGeometry, mat: stri
   for (const [y0, y1] of [[0.08, h * 0.38], [h * 0.42, h * 0.72], [h * 0.76, h - 0.08]]) { box(a + 0.08, b - 0.08, y0, y1, -0.012, 0.012); box(a + 0.14, b - 0.14, y0 + 0.06, y1 - 0.06, -0.012, 0.03); }
   box(a + 0.08, b - 0.08, h * 0.38, h * 0.42, -0.025, 0.025); box(a + 0.08, b - 0.08, h * 0.72, h * 0.76, -0.025, 0.025);
   const mid = (a + b) / 2;
-  for (const yy of [h * 0.23, h * 0.57]) parts.push([cylinder(0, 0, 0.02, 0, 0.07, 0.05, 10).rotateX(Math.PI / 2).translate(mid, yy, 0.03), 'carved', '#f4e2c8']);
+  for (const yy of [h * 0.23, h * 0.57]) parts.push([cylinder(0, 0, 0.02, 0, 0.07, 0.05, 10).rotateX(Math.PI / 2).translate(mid, yy, 0.03), 'plaster', s.theme === 'crochet' ? '#f2ede0' : '#e8d8c0']);
   if (s.theme === 'crochet') {
     // the Everlasting Garden: a carved floral arch of small rosettes on the top panel
-    for (let i = 0; i <= 8; i++) { const t = (i / 8) * Math.PI; parts.push([cylinder(0, 0, 0.018, 0, 0.026, 0.02, 8).rotateX(Math.PI / 2).translate(mid + Math.cos(t) * (w / 2 - 0.16), h * 0.8 + Math.sin(t) * 0.12, 0.03), 'carved', '#f6ead8']); }
+    for (let i = 0; i <= 8; i++) { const t = (i / 8) * Math.PI; parts.push([cylinder(0, 0, 0.018, 0, 0.026, 0.02, 8).rotateX(Math.PI / 2).translate(mid + Math.cos(t) * (w / 2 - 0.16), h * 0.8 + Math.sin(t) * 0.12, 0.03), 'plaster', '#f6f0e4']); }
   }
   const pullX = ds > 0 ? a + 0.1 : b - 0.1;
   parts.push([cylinder(0, 0, 0.012, 0, 0.035, 0.035, 10).rotateX(Math.PI / 2).translate(pullX, counterH - P + 0.05, 0.03), 'brass', '#ffffff']);
-  for (const [g, mat, tint] of parts) add(g.rotateY(ang).translate(hingeX, P, CF - 0.04), mat, tint, 'interior');
+  // outside materials (not the inside's palette tint): the door keeps its true colour, lit by the façade glow
+  for (const [g, mat, tint] of parts) add(g.rotateY(ang).translate(hingeX, P, CF - 0.04), mat, tint, 'shell');
 }
 
 /** Blade board geometry (its own sway group, pivot at the origin = the bracket rings). Both faces read correctly. */

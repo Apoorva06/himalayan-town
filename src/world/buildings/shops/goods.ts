@@ -272,8 +272,8 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
     bundle(-side * (openX - 0.45), P, -0.2, 0.22);
     bundle(side * (openX - 0.5), P + 0.78, -0.55, 0.16);
     // the window teaser is lit like a display: a soft pool on the counter
-    spots.push({ x: cm, y: counterH + 0.01, z: counterZ, size: 1.8, strength: 0.6, flat: true });
-    spots.push({ x: cm, y: P + 0.01, z: 0.3, size: 2.2, strength: 0.35, flat: true });
+    spots.push({ x: cm, y: counterH + 0.01, z: counterZ, size: 2.0, strength: 0.9, flat: true });
+    spots.push({ x: cm, y: P + 0.01, z: 0.3, size: 2.4, strength: 0.5, flat: true });
   }
 
   /* ---------- the shopkeeper's seat (open and link_out; the woollens have the knitting chair) ---------- */

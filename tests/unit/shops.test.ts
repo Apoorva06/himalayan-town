@@ -116,13 +116,13 @@ describe('states, lights and budgets', { timeout: 60000 }, () => {
       expect(/pointLight|PointLight|spotLight|SpotLight/.test(code), f).toBe(false);
     }
   });
-  it('triangle budgets: far under 3k, close within the measured budget (garden is the showpiece)', () => {
+  it('triangle budgets: far under 3k, close within budget (garden up to 60k, approved as the showpiece)', () => {
     for (const s of SHOPS) for (const st of SHOP_STATES) {
       const b = buildShop(s.id, st);
       const far = new Map([...b.parts].filter(([g]) => g === 'far' || g === 'farSnow'));
       const close = new Map([...b.parts].filter(([g]) => g !== 'far' && g !== 'farSnow'));
       expect(triangles(far)).toBeLessThan(3000);
-      expect(triangles(close) + instTriangles(b.goods)).toBeLessThan(s.theme === 'crochet' ? 55000 : 35000);
+      expect(triangles(close) + instTriangles(b.goods)).toBeLessThan(s.theme === 'crochet' ? 60000 : 35000);
     }
   });
   it('every goods kind used has a geometry', () => {

@@ -42,10 +42,10 @@ export const SHOP_LIBRARY: Record<string, { id: string; override?: { tint?: stri
 
 /** Exterior wood: the library's weathered exterior wood, greyed per part (multiplies the material colour; shops-only instances). */
 const OUTSIDE_WOOD: Record<string, { id: string; tint: string }> = {
-  timber: { id: 'wood-weathered-exterior', tint: '#b4b6b8' },
-  carved: { id: 'wood-weathered-exterior', tint: '#cdc8c0' },
-  timberDark: { id: 'timber-structural-dark', tint: '#a6a6a8' },
-  crate: { id: 'wood-weathered-exterior', tint: '#c4c0b8' },
+  timber: { id: 'wood-weathered-exterior', tint: '#d8d6d2' },
+  carved: { id: 'wood-weathered-exterior', tint: '#e6e0d6' },
+  timberDark: { id: 'timber-structural-dark', tint: '#cfcac4' },
+  crate: { id: 'wood-weathered-exterior', tint: '#dcd6cc' },
 };
 
 /** Light levels by time of day: the inside "lamp" self-light and the sign lighting (multipliers). */
@@ -60,8 +60,8 @@ const selfLit: { m: THREE.MeshStandardMaterial; base: number; kind: LitKind }[] 
 let level: ShopLight = 'twilight';
 
 /** Strength of the baked warm pools on the outside (lantern, sign lamp, the spill from the open front), by time of day. */
-const WARM = { value: 0.55 };
-const WARM_BY_LIGHT = { dusk: 0.18, twilight: 0.36, evening: 0.42, night: 0.46 } as const;
+const WARM = { value: 0.62 };
+const WARM_BY_LIGHT = { dusk: 0.5, twilight: 0.62, evening: 0.7, night: 0.75 } as const;
 
 /**
  * Emissive = albedo x emissive colour (the baked-lamp look); one shader variant shared by every patched material.
@@ -118,7 +118,7 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   const outside: Record<string, THREE.Material> = {}, inside: Record<string, THREE.Material> = {}, goods: Record<string, THREE.Material> = {};
   for (const key of ['stone', 'timber', 'timberDark', 'carved', 'honey', 'weathered', 'crate', 'slate', 'plaster', 'floor', 'iron', 'brass', 'copper', 'cloth', 'linen', 'dhurrie']) {
     // outside: a faint cool snow-bounce light (snow lights façades from below at blue hour) plus the baked warm pools
-    const out = bakeLit(lib(key, 'shops', true, OUTSIDE_WOOD[key]?.id) as THREE.MeshStandardMaterial, '#9aa8c8', 0.16, 'outside');
+    const out = bakeLit(lib(key, 'shops', true, OUTSIDE_WOOD[key]?.id) as THREE.MeshStandardMaterial, '#9aa8c8', 0.24, 'outside');
     // outside timber is weathered, silvered deodar (cooler grey-brown); warm walnut stays inside
     if (OUTSIDE_WOOD[key]) out.color.multiply(new THREE.Color(OUTSIDE_WOOD[key].tint));
     outside[key] = out;
