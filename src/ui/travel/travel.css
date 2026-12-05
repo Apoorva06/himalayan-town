@@ -1,0 +1,109 @@
+/* Quick travel and the wishing guide: warm parchment and walnut, in the town's evening colours. */
+.tv {
+  --tv-paper: #f4e7cf; --tv-paper2: #ead6b2; --tv-ink: #3b2413; --tv-ink2: #6d4a2c; --tv-wood: #5a3519; --tv-wood2: #7a4a24;
+  --tv-amber: #e08a2e; --tv-glow: #ffd27a; --tv-line: #b98d5c66;
+  font-family: Georgia, 'Times New Roman', serif; color: var(--tv-ink);
+}
+.tv-hi { font-family: 'Noto Serif Devanagari', 'Nirmala UI', 'Mangal', Georgia, serif; }
+
+.tv-open-btn {
+  position: fixed; right: 16px; top: 124px; z-index: 20; display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 22px; cursor: pointer;
+  background: linear-gradient(180deg, var(--tv-wood2), var(--tv-wood)); color: var(--tv-paper);
+  border: 1px solid #f3e9d855; box-shadow: 0 2px 10px #0006; font: 15px Georgia, serif;
+}
+.tv-open-btn:hover, .tv-open-btn:focus-visible { outline: 2px solid var(--tv-glow); outline-offset: 2px; }
+.tv-open-btn .tv-hi { font-size: 13px; opacity: 0.8; }
+.tv-key { font: 11px system-ui, sans-serif; opacity: 0.65; border: 1px solid #f3e9d866; border-radius: 4px; padding: 0 4px; }
+
+.tv-panel {
+  position: fixed; right: 16px; top: 176px; z-index: 21; width: 330px; max-height: calc(100vh - 250px);
+  display: flex; flex-direction: column; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(180deg, var(--tv-paper), var(--tv-paper2));
+  border: 1px solid #8a5a2c; box-shadow: 0 10px 34px #000a, inset 0 0 0 3px #fff3, inset 0 0 40px #b9874a33;
+}
+.tv-head { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 14px 8px; border-bottom: 1px solid var(--tv-line); }
+.tv-title { font-size: 18px; letter-spacing: 0.02em; }
+.tv-title .tv-hi { font-size: 14px; color: var(--tv-ink2); margin-left: 6px; }
+.tv-close { background: none; border: none; font-size: 22px; line-height: 1; color: var(--tv-ink2); cursor: pointer; min-width: 36px; min-height: 36px; border-radius: 18px; }
+.tv-close:focus-visible { outline: 2px solid var(--tv-amber); }
+.tv-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.tv-item {
+  width: 100%; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; text-align: left;
+  min-height: 48px; padding: 6px 8px; border: none; border-radius: 10px; background: none; cursor: pointer; color: var(--tv-ink);
+  font: 15px Georgia, serif;
+}
+.tv-item:hover, .tv-item:focus-visible { background: #fff7e6; outline: none; box-shadow: inset 0 0 0 1px #c4925a; }
+.tv-item:disabled { opacity: 0.5; cursor: default; }
+.tv-ico { width: 34px; height: 34px; border-radius: 17px; display: grid; place-items: center; background: #6b3f1e14; color: var(--tv-wood); }
+.tv-name { display: flex; flex-direction: column; line-height: 1.2; }
+.tv-name .tv-hi { font-size: 13px; color: var(--tv-ink2); }
+.tv-now {
+  font: 11px system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: #fff8e8; white-space: nowrap;
+  background: #b5452b; border-radius: 9px; padding: 2px 7px; box-shadow: 0 0 8px #ff8a4a88;
+}
+.tv-now small { text-transform: none; letter-spacing: 0; opacity: 0.9; margin-left: 4px; }
+.tv-found { font: italic 12px Georgia, serif; color: #2f6b5a; }
+.tv-sep { margin: 8px 10px 4px; font: italic 12px Georgia, serif; color: var(--tv-ink2); border-top: 1px dashed var(--tv-line); padding-top: 6px; }
+.tv-wish {
+  margin: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #c2452f, #8e2a1e); color: #fff4df; border: 1px solid #5a160d; font: 16px Georgia, serif;
+  box-shadow: 0 2px 8px #7a1e1255;
+}
+.tv-wish:focus-visible, .tv-wish:hover { outline: 2px solid var(--tv-glow); outline-offset: 1px; }
+.tv-foot { padding: 6px 12px 10px; font: 11px system-ui, sans-serif; color: var(--tv-ink2); opacity: 0.85; }
+
+/* the warm mist of a transition (opacity driven per frame by the controller, not by React) */
+.tv-mist {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 55%, #fff4e0 0%, #f2dcb8 45%, #d9b48a 100%);
+}
+.tv-mist-caption { font: 22px Georgia, serif; color: #5a3519; letter-spacing: 0.04em; text-shadow: 0 1px 0 #fff8; }
+
+/* the wishing guide: a small card at the bottom-left, above the joystick area on phones it moves to the top */
+.tv-guide {
+  position: fixed; left: 16px; bottom: 160px; z-index: 22; width: 320px; border-radius: 14px; padding: 12px 14px;
+  background: linear-gradient(180deg, var(--tv-paper), var(--tv-paper2)); border: 1px solid #8a5a2c; box-shadow: 0 8px 28px #0009;
+}
+.tv-steps { display: flex; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.tv-steps li { flex: 1; height: 4px; border-radius: 2px; background: #c9a77d55; }
+.tv-steps li.on { background: var(--tv-amber); }
+.tv-guide h3 { margin: 0 0 2px; font: 17px Georgia, serif; }
+.tv-guide p { margin: 4px 0 8px; font-size: 14px; line-height: 1.4; color: var(--tv-ink2); }
+.tv-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tv-btn {
+  min-height: 44px; padding: 8px 14px; border-radius: 10px; cursor: pointer; font: 15px Georgia, serif;
+  background: linear-gradient(180deg, var(--tv-wood2), var(--tv-wood)); color: var(--tv-paper); border: 1px solid #3b2413;
+}
+.tv-btn.quiet { background: none; color: var(--tv-ink2); border-color: var(--tv-line); }
+.tv-btn:focus-visible { outline: 2px solid var(--tv-amber); outline-offset: 1px; }
+.tv-btn:disabled { opacity: 0.5; }
+.tv-ribbon {
+  width: 100%; box-sizing: border-box; min-height: 64px; resize: none; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid #9e1f2a; background: repeating-linear-gradient(90deg, #b3242a 0 2px, #a91f26 2px 4px); color: #fff3de;
+  font: 16px Georgia, serif;
+}
+.tv-ribbon::placeholder { color: #f6d9c0aa; }
+.tv-rules { font-size: 12px; color: var(--tv-ink2); margin: 6px 0; line-height: 1.35; }
+.tv-check { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 8px; min-height: 32px; }
+.tv-in-hand { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: #9e1f2a; }
+
+.tv-hint {
+  position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 19; display: flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 6px 16px; border-radius: 22px; cursor: pointer;
+  background: #2a1a10d9; color: #ffe7c2; border: 1px solid #ffd27a66; font: 15px Georgia, serif; box-shadow: 0 0 18px #ff9a5a55;
+}
+.tv-hint:focus-visible { outline: 2px solid var(--tv-glow); }
+
+/* phones: a big tap target; the list is a bottom sheet that never reaches the middle of the screen */
+@media (max-width: 640px), (pointer: coarse) and (max-height: 500px) {
+  .tv-open-btn { top: auto; bottom: 156px; right: 12px; min-height: 56px; min-width: 56px; padding: 8px 18px; font-size: 16px; }
+  .tv-open-btn .tv-key { display: none; }
+  .tv-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44vh; border-radius: 16px 16px 0 0; }
+  .tv-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .tv-item { grid-template-columns: 30px 1fr; font-size: 14px; min-height: 52px; }
+  .tv-item .tv-now, .tv-item .tv-found { grid-column: 2; justify-self: start; }
+  .tv-item .tv-now { white-space: normal; text-transform: none; letter-spacing: 0; font-size: 11px; max-width: 100%; }
+  .tv-guide { left: 8px; right: 8px; width: auto; top: 8px; bottom: auto; max-height: 40vh; overflow-y: auto; }
+  .tv-hint { bottom: 156px; }
+}

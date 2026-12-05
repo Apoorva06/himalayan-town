@@ -1,0 +1,64 @@
+{
+  "comment": "Quick travel (Go to panel) and the guided wishing ritual. Read by src/world/travel. Each destination has an arrival anchor: 'frame' is what it stands relative to ('building:<id>' from the live building list, so it follows the placement tool; 'place:<name>' from townGround.json areas, alternatives separated by '|'; 'landmark:<id>' registered at runtime by a landmark component, e.g. the wishing tree). 'stand' and 'look' are local [x, z] in that frame (three.js rotation.y convention: +z = the building's front); 'front' = stand this many metres in front of the footprint's front edge, facing it. 'fallback' is the frame used until the real one is known (x, z in metres, rotationY in degrees; with 'of', local to that frame: the wishing tree waits beside the main stage until its component registers its real slot). 'hidden' places appear only after the visitor has walked into 'discoverRadius' of the look point once.",
+  "destinations": [
+    { "id": "welcome_garden", "en": "Welcome garden", "hi": "स्वागत उद्यान", "icon": "gate",
+      "anchor": { "frame": "place:Welcome garden", "stand": [0, 2.2], "look": [0, -12] }, "fallback": { "x": -0.9, "z": 44.4, "rotationY": 0 } },
+    { "id": "christmas_square", "en": "Christmas square", "hi": "क्रिसमस चौक", "icon": "fir",
+      "anchor": { "frame": "place:Christmas tree", "stand": [0, 8.5], "look": [0, 0] }, "fallback": { "x": 0, "z": -1.5, "rotationY": 0 } },
+    { "id": "wishing_tree", "en": "Wishing tree", "hi": "मन्नत का पेड़", "icon": "blossom",
+      "anchor": { "frame": "landmark:wishing_tree", "stand": [0, 4.6], "look": [0, 0] }, "fallback": { "of": "building:main_stage", "x": 6.5, "z": 0.5, "rotationY": 0 } },
+    { "id": "main_stage", "en": "Main stage", "hi": "मुख्य मंच", "icon": "stage", "activity": "main_stage",
+      "anchor": { "frame": "building:main_stage", "front": 6.0 } },
+    { "id": "artisan_street", "en": "Artisan street", "hi": "कारीगर गली", "icon": "shop",
+      "anchor": { "frame": "building:craft_shop_4", "front": 2.6 } },
+    { "id": "house_of_fortune", "en": "House of Fortune", "hi": "किस्मत का पिटारा", "icon": "card", "activity": "fortune_cabin",
+      "anchor": { "frame": "building:fortune_cabin", "front": 2.6 } },
+    { "id": "chitthi_ghar", "en": "Chitthi Ghar", "hi": "चिट्ठी घर", "icon": "letter", "activity": "chitthi_ghar",
+      "anchor": { "frame": "building:chitthi_ghar", "front": 2.6 } },
+    { "id": "mountain_table", "en": "The Mountain Table", "hi": "खेल खिलौना", "icon": "dice",
+      "anchor": { "frame": "building:mountain_table", "front": 3.0 } },
+    { "id": "international_cafe", "en": "International café", "hi": "अंतरराष्ट्रीय कैफ़े", "icon": "cup",
+      "anchor": { "frame": "building:international_cafe", "front": 3.0 } },
+    { "id": "kashmiri_hall", "en": "Kashmiri hall", "hi": "कश्मीरी हॉल", "icon": "hall", "activity": "kashmiri_hall",
+      "anchor": { "frame": "building:kashmiri_hall", "front": 3.5 } },
+    { "id": "bookshop", "en": "Literary café & bookshop", "hi": "साहित्य कैफ़े", "icon": "book", "activity": "bookshop",
+      "anchor": { "frame": "building:bookshop", "front": 2.6 } },
+    { "id": "whispering_garden", "en": "The Whispering Garden", "hi": "फुसफुसाता बाग़", "icon": "leaf", "activity": "whispering_garden",
+      "anchor": { "frame": "place:The Whispering Garden|Whispering Garden|Harsingar garden", "stand": [0, 5.0], "look": [0, 0] }, "fallback": { "x": -1.65, "z": -34.5, "rotationY": 0 } },
+    { "id": "forest_bonfire", "en": "Forest bonfire", "hi": "वन अलाव", "icon": "fire",
+      "anchor": { "frame": "place:Forest bonfire", "stand": [0, 5.0], "look": [0, 0] }, "fallback": { "x": -24.0, "z": -51.75, "rotationY": 0 } },
+    { "id": "temple", "en": "Temple", "hi": "मंदिर", "icon": "temple",
+      "anchor": { "frame": "building:temple", "front": 4.0 } },
+    { "id": "secret_spring", "en": "Secret spring", "hi": "गुप्त झरना", "icon": "spring", "hidden": true, "discoverRadius": 5.0,
+      "anchor": { "frame": "landmark:spring", "stand": [0, 1.9], "look": [0, 0] }, "fallback": { "x": 33.4, "z": -39.3, "rotationY": 84 } },
+    { "id": "explorers_bridge", "en": "Explorers' bridge", "hi": "जिज्ञासुओं का पुल", "icon": "bridge", "hidden": true, "discoverRadius": 3.0,
+      "anchor": { "frame": "building:international_cafe", "stand": [-6.6, -7.4], "look": [-6.6, -10.6] } },
+    { "id": "stargazing_terrace", "en": "Stargazing terrace", "hi": "तारों की छत", "icon": "star", "hidden": true, "discoverRadius": 5.5,
+      "anchor": { "frame": "place:Stargazing terrace", "stand": [0, 3.0], "look": [0, -6] }, "fallback": { "x": 24.3, "z": -58.5, "rotationY": 0 } }
+  ],
+  "ritual": {
+    "comment": "The guided wishing ritual: reflection at the still spring pool, write a wish on a ribbon, carry it to the wishing tree, tie it, watch the light-flower bloom. 'spring' anchor = the stream's reflection_spot (stream.json, 35.3, -39.1, facing the pool); the tree = wishing_tree.arrival (wishingTree.json).",
+    "spring": "secret_spring",
+    "tree": "wishing_tree",
+    "arriveRadius": 2.6,
+    "reflectSeconds": 4,
+    "bloomSeconds": 3,
+    "hintRadius": 9,
+    "maxWishLength": 90
+  },
+  "transition": {
+    "comment": "Milliseconds. A fade to warm mist and back; short, clear hops glide instead (never with reduce motion).",
+    "fadeOut": 420, "hold": 180, "fadeIn": 420,
+    "reducedFadeOut": 300, "reducedHold": 120, "reducedFadeIn": 300,
+    "glideMaxDistance": 16, "glideMs": 950
+  },
+  "activityStatus": {
+    "comment": "DEMO DATA, not live: a stub until events are wired (stage programme, storytelling sessions, venue hosts). Keys are destination 'activity' ids.",
+    "demo": true,
+    "live": {
+      "main_stage": { "en": "Performance now", "hi": "अभी प्रस्तुति" },
+      "whispering_garden": { "en": "Storytelling", "hi": "कथा चल रही है" },
+      "chitthi_ghar": { "en": "A reader is here", "hi": "पाठक उपस्थित" }
+    }
+  }
+}

@@ -20,6 +20,8 @@ import { PARAMS } from '../../app/testMode';
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
+// [travel hook] quick travel + the wishing guide (worktree-travel), behind ?travel=1 until approved
+const TravelUi = PARAMS.has('travel') ? lazy(() => import('../../ui/travel/TravelUi')) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -117,6 +119,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
         {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
+      {TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
     </>
   );
 }
