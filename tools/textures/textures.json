@@ -25,6 +25,12 @@
     { "id": "wool-herringbone", "polyhaven": "poly_wool_herringbone", "role": "fabric", "label": "Wool herringbone (upholstery; tint)" },
     { "id": "wool-knit", "polyhaven": "knitted_fleece", "role": "fabric", "label": "Knitted wool (blankets, shawls, cushions; tint)" },
     { "id": "floor-planks-matte", "polyhaven": "wood_planks", "role": "floor", "label": "Wide matte plank floor, low contrast (interiors)" },
-    { "id": "floor-oak-quiet", "polyhaven": "laminate_floor_02", "role": "floor", "label": "Quiet oak boards, very low contrast (interiors)" }
+    { "id": "floor-oak-quiet", "polyhaven": "laminate_floor_02", "role": "floor", "label": "Quiet oak boards, very low contrast (interiors)" },
+    { "id": "bark-deodar", "polyhaven": "bark_brown_02", "role": "bark", "label": "Deep-furrowed grey-brown bark (deodar; vegetation library round 1)" },
+    { "id": "bark-pine", "polyhaven": "pine_bark", "role": "bark", "label": "Scaly pine bark (Himalayan blue pine; vegetation library round 1)", "ship": 512},
+    { "id": "bark-fir", "polyhaven": "bark_brown_01", "role": "bark", "label": "Rough grey fir bark (Himalayan silver fir; vegetation library round 1)", "ship": 512},
+    { "id": "bark-cherry", "polyhaven": "sakura_bark", "role": "bark", "label": "Glossy cherry bark with horizontal lenticels (Himalayan wild cherry; vegetation library round 1)" },
+    { "id": "bark-chinar", "polyhaven": "bark_platanus", "role": "bark", "label": "Mottled plane-tree bark (chinar; vegetation library round 2)" },
+    { "id": "bark-willow", "polyhaven": "bark_willow_02", "role": "bark", "label": "Furrowed grey willow bark (willow, poplar; vegetation library round 2)", "ship": 512 }
   ]
 }

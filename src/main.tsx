@@ -7,9 +7,12 @@ import App from './app/App.tsx'
 // production build drop it, and Leva with it, completely.
 // ML1: &gallery=1 opens the shared material library's gallery instead of the house playground.
 const params = new URLSearchParams(window.location.search)
-const Playground = import.meta.env.DEV && params.has('playground')
-  ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
-  : null
+// Vegetation library: /?vegetation=1 opens the separate vegetation playground (dev-only, lazy-loaded).
+const Playground = import.meta.env.DEV && params.has('vegetation')
+  ? lazy(() => import('./playground/vegetation/VegetationPlayground.tsx'))
+  : import.meta.env.DEV && params.has('playground')
+    ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
+    : null
 // Developer-only House of Fortune preview (/?venue=fortune on the dev server); dropped from the production build.
 const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
 

@@ -1,0 +1,24 @@
+{
+  "comment": "Reference photos for the vegetation library (study only, never shipped). Read by tools/vegetation/fetch_refs.py. commons: Wikimedia Commons file searches (first good hits per query); inat: iNaturalist research-grade observations with freely licensed photos, Kullu district first, then Himachal Pradesh, then anywhere. Photos are git-ignored; REFERENCES.md per folder is committed.",
+  "places": { "kullu": 32194, "himachal": 9248 },
+  "licences": ["cc0", "cc-by", "cc-by-sa"],
+  "topics": [
+    { "folder": "trees/deodar", "title": "Deodar (Cedrus deodara)", "taxon": "Cedrus deodara", "inat": 4,
+      "commons": [["Cedrus deodara Manali", 2], ["Deodar tree Himachal", 1], ["Cedrus deodara snow", 2], ["Cedrus deodara bark", 1], ["Cedrus deodara foliage cones", 1], ["Deodar forest Kullu", 1]] },
+    { "folder": "trees/blue-pine", "title": "Himalayan blue pine / kail (Pinus wallichiana)", "taxon": "Pinus wallichiana", "inat": 4,
+      "commons": [["Pinus wallichiana", 2], ["Pinus wallichiana Himachal", 1], ["Pinus wallichiana snow", 1], ["Pinus wallichiana bark", 1], ["Pinus wallichiana cone", 1]] },
+    { "folder": "trees/silver-fir", "title": "Himalayan silver fir / tosh (Abies pindrow)", "taxon": "Abies pindrow", "inat": 4,
+      "commons": [["Abies pindrow", 3], ["Abies pindrow forest", 1], ["Abies pindrow bark", 1], ["fir forest snow Himachal", 1]] },
+    { "folder": "trees/wild-cherry", "title": "Himalayan wild cherry / padam (Prunus cerasoides)", "taxon": "Prunus cerasoides", "inat": 4,
+      "commons": [["Prunus cerasoides", 3], ["Prunus cerasoides flowers", 2], ["Prunus cerasoides bark", 1], ["Prunus cerasoides tree", 1]] },
+    { "folder": "flowers/winter", "title": "Plants honest in a December scene (flowers, berries, evergreen foliage)", "inat": 0,
+      "commons": [["Sarcococca saligna", 2], ["Daphne papyracea", 2], ["Prinsepia utilis", 2], ["Pyracantha crenulata berries", 2], ["Cotoneaster microphyllus berries", 1], ["Rosa macrophylla hips", 1], ["Skimmia anquetilia", 1], ["Nyctanthes arbor-tristis", 2], ["Rhododendron arboreum leaves", 1], ["Viburnum grandiflorum", 2]] },
+    { "folder": "flowers/spring", "title": "Spring and snowmelt flowers (future seasonal versions only)", "inat": 0,
+      "commons": [["Rhododendron arboreum flowers", 2], ["Pyrus pashia flowers", 2], ["Primula denticulata", 2], ["Colchicum luteum", 2], ["Salix catkins Kashmir", 1], ["Bergenia ciliata flower", 1]] }
+  ],
+  "phenology": [
+    "Prunus cerasoides", "Rhododendron arboreum", "Viburnum grandiflorum", "Daphne papyracea", "Sarcococca saligna", "Pyrus pashia",
+    "Primula denticulata", "Colchicum luteum", "Prinsepia utilis", "Pyracantha crenulata", "Nyctanthes arbor-tristis", "Bergenia ciliata",
+    "Skimmia anquetilia", "Cotoneaster", "Rosa macrophylla", "Rosa moschata", "Salix", "Jasminum humile", "Berberis lycium"
+  ]
+}
