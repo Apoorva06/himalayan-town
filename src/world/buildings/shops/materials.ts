@@ -185,6 +185,7 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffd2a6', 0.4, 'inside');
   const roseMap = tex('rose_card.png', true);
   goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffd8c4', 0.85, 'inside');
+  goods.heroRose = bakeLit(fibreSheen(new THREE.MeshStandardMaterial({ name: 'shops_hero_rose', map: roseMap, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffd8c4', 0.85, 'inside');
   goods.roseFace = bakeLit(cameraFacing(new THREE.MeshStandardMaterial({ name: 'shops_rose_face', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffd8c4', 0.85, 'inside');
   goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffc890', 0.6, 'inside');
   goods.bulb = new THREE.MeshStandardMaterial({ name: 'shops_string_bulb', color: '#fff2d8', emissive: '#ffcf8a', emissiveIntensity: 2.6, roughness: 0.3 });

@@ -9,6 +9,8 @@ import { atlasUV, hangingCloth } from './kit';
 import { regionUV } from './signs';
 import type { Inst } from './goods';
 import { FLOWER_GEOMETRY, FLOWER_GEOMETRY_LITE, FLOWER_MAT } from './crochet';
+import { roseCard } from './crochetGeo';
+import { HERO_TRIS } from './heroRose';
 
 interface KindDef { mat: string; geo: () => THREE.BufferGeometry }
 
@@ -61,6 +63,8 @@ for (let k = 0; k < 3; k++) {
   KINDS[`pmbox-${k}`] = { mat: 'lacquer', geo: () => pmUV(new THREE.CylinderGeometry(0.07, 0.07, 0.085, 18).translate(0, 0.0425, 0), k) };
   KINDS[`pmbowl-${k}`] = { mat: 'lacquer', geo: () => pmUV(new THREE.LatheGeometry([[0.0, 0], [0.04, 0.0], [0.08, 0.03], [0.1, 0.07], [0.095, 0.072], [0.075, 0.035], [0.0, 0.012]].map(([a, b]) => new THREE.Vector2(a, b)), 18), k) };
 }
+// the hero rose: the crossed photo card until the model has loaded (Shop.tsx swaps it in)
+KINDS['fl-hero'] = { mat: 'heroRose', geo: roseCard };
 KINDS.bigjar = { mat: 'glass', geo: () => new THREE.CylinderGeometry(0.055, 0.058, 0.16, 14).translate(0, 0.08, 0) };
 KINDS.jarfill = { mat: 'kraft', geo: () => new THREE.CylinderGeometry(0.048, 0.05, 0.15, 12).translate(0, 0.075, 0) };
 // a bunch of dried herbs hung upside down: stems tied at the top, drooping and splaying, with leaf tufts along them
@@ -86,18 +90,26 @@ for (const [k, geo] of Object.entries(FLOWER_GEOMETRY)) KINDS[k] = { mat: FLOWER
 /** Material key of a kind (the ~snow variants use the snow-dusted crochet). */
 export function kindMaterial(kind: string): string {
   const [base, variant] = kind.split('~');
+  if (base === 'fl-hero') return 'heroRose';   // the CC BY 4.0 Sketchfab crochet rose (heroRose.ts)
   if (base === 'fl-rose') return variant ? 'roseCard' : 'roseFace';   // the photo rose (CC0): crossed cards far, camera-facing close
   return variant === 'snow' ? 'crochetSnow' : KINDS[base].mat;   // '~lite': same material, lighter geometry
 }
 
 const geoCache = new Map<string, THREE.BufferGeometry>();
+const allBatches = new Set<GoodsBatch>();
+
+/** Swap a kind's geometry when its model has loaded (the hero rose): the cache and every live batch's mesh. */
+export function setKindGeometry(key: string, g: THREE.BufferGeometry): void {
+  geoCache.set(key, g);
+  for (const b of allBatches) b.replaceGeometry(key, g);
+}
 export function kindGeometry(kind: string): THREE.BufferGeometry {
-  const [base, variant] = kind.split('~'), lite = !!variant && !!FLOWER_GEOMETRY_LITE[base], key = lite ? `${base}~lite` : base;
+  const [base, variant] = kind.split('~'), lite = !!variant && (!!FLOWER_GEOMETRY_LITE[base] || base === 'fl-hero'), key = lite ? `${base}~lite` : base;
   let g = geoCache.get(key);
   if (!g) {
     const def = KINDS[base];
     if (!def) throw new Error(`unknown goods kind ${kind}`);
-    g = lite ? FLOWER_GEOMETRY_LITE[base]() : def.geo();
+    g = lite ? (FLOWER_GEOMETRY_LITE[base] ?? def.geo)() : def.geo();
     for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'uv1', 'color'].includes(a)) g.deleteAttribute(a);
     g.computeBoundingSphere();
     geoCache.set(key, g);
@@ -107,7 +119,10 @@ export function kindGeometry(kind: string): THREE.BufferGeometry {
 
 export function instTriangles(list: Inst[]): number {
   let n = 0;
-  for (const i of list) { if (i.kind.startsWith('glb:')) continue; const g = kindGeometry(i.kind); n += (g.index ? g.index.count : g.getAttribute('position').count) / 3; }
+  for (const i of list) {
+    if (i.kind.startsWith('glb:')) continue;
+    if (i.kind.startsWith('fl-hero')) { n += i.kind.includes('~') ? HERO_TRIS.jewel : HERO_TRIS.hero; continue; }
+    const g = kindGeometry(i.kind); n += (g.index ? g.index.count : g.getAttribute('position').count) / 3; }
   return n;
 }
 
@@ -130,7 +145,11 @@ export class GoodsBatch {
   private dirty = new Set<string>();
   users = 0;
   private materials: Record<string, THREE.Material>;
-  constructor(materials: Record<string, THREE.Material>) { this.materials = materials; this.root.name = 'shops-goods'; }
+  constructor(materials: Record<string, THREE.Material>) { this.materials = materials; this.root.name = 'shops-goods'; allBatches.add(this); }
+
+  replaceGeometry(key: string, g: THREE.BufferGeometry): void {
+    for (const [kind, mesh] of this.meshes) { const [b, v] = kind.split('~'); if ((v ? `${b}~lite` : b) === key) { mesh.geometry = g; mesh.computeBoundingSphere(); } }
+  }
 
   /** Registers (or replaces) a shop's goods; `world` = the shop root's world matrix. */
   /** Mid distance: small detail kinds (leaves, sprigs, tags, caps) are dropped (the garlands' medium level of detail). */
@@ -188,7 +207,7 @@ export class GoodsBatch {
 
   stats() { let calls = 0, instances = 0; for (const m of this.meshes.values()) if (m.visible) { calls++; instances += m.count; } return { kinds: this.meshes.size, calls, instances }; }
 
-  dispose(): void { for (const m of this.meshes.values()) m.dispose(); this.meshes.clear(); this.shops.clear(); }
+  dispose(): void { for (const m of this.meshes.values()) m.dispose(); this.meshes.clear(); this.shops.clear(); allBatches.delete(this); }
 }
 
 const batches = new WeakMap<THREE.Scene, GoodsBatch>();

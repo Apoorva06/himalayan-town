@@ -2,9 +2,11 @@
 // Tilak Bahadur Karki, WordPress photo directory; see docs/visual-references/crochet/sources.csv): a seamless 256 px stitch tile (greyscale colour, so the instance colour tints it, and a normal map
 // derived from it) and a 256 px rose card (the brooch cut out from its white background, greyscale, alpha).
 //   node tools/shops/make_crochet_textures.mjs   (needs the dev server on 5204: it serves the study photo to the page)
-// Output: public/assets/textures/crochet/{stitch_color,stitch_normal,rose_card}.png
+// Output: public/assets/textures/crochet/{stitch_color,stitch_normal,rose_card}.png and hero_rose_albedo.ktx2 (from the
+// CC BY 4.0 Sketchfab rose's texture, albedo normalised to a light neutral so the pastel instance tints read true)
 import { chromium } from '@playwright/test'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -59,9 +61,30 @@ const res = await page.evaluate(async (src) => {
     kd.data.set([v, v, v, a], i * 4)
   }
   kg.putImageData(kd, 0, 0)
-  return { colour: colour.toDataURL('image/png'), normal: normal.toDataURL('image/png'), card: card.toDataURL('image/png') }
+  // 3. the hero rose's texture ("rose" by yingxuee, CC BY 4.0): 1024 px, albedo normalised like the card
+  const hero = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = '/assets-src/crochet/rose/extracted/textures/material_baseColor.jpeg' })
+  const H = 1024, hc = cv(H, H), hg = hc.getContext('2d')
+  hg.drawImage(hero, 0, 0, H, H)
+  const hd = hg.getImageData(0, 0, H, H)
+  let s1 = 0, s2 = 0, n = 0
+  for (let i = 0; i < H * H; i++) { const l = 0.3 * hd.data[i * 4] + 0.59 * hd.data[i * 4 + 1] + 0.11 * hd.data[i * 4 + 2]; if (l > 8) { s1 += l; s2 += l * l; n++ } }
+  const hm = s1 / n, hs = Math.sqrt(Math.max(1, s2 / n - hm * hm))
+  for (let i = 0; i < H * H; i++) {
+    const l = 0.3 * hd.data[i * 4] + 0.59 * hd.data[i * 4 + 1] + 0.11 * hd.data[i * 4 + 2]
+    const v = Math.max(0, Math.min(255, 255 * (0.74 + ((l - hm) / hs) * 0.2)))
+    hd.data.set([v, v, v, 255], i * 4)
+  }
+  hg.putImageData(hd, 0, 0)
+  return { colour: colour.toDataURL('image/png'), normal: normal.toDataURL('image/png'), card: card.toDataURL('image/png'), hero: hc.toDataURL('image/png') }
 }, PHOTO)
 await browser.close()
 mkdirSync(OUT, { recursive: true })
 for (const [k, f] of [['colour', 'stitch_color.png'], ['normal', 'stitch_normal.png'], ['card', 'rose_card.png']]) writeFileSync(path.join(OUT, f), Buffer.from(res[k].split(',')[1], 'base64'))
+// the hero texture: PNG kept in assets-src (not committed), KTX2 (ETC1S, mipmaps) shipped
+const heroPng = path.join(ROOT, 'assets-src', 'crochet', 'rose', 'hero_rose_albedo.png')
+writeFileSync(heroPng, Buffer.from(res.hero.split(',')[1], 'base64'))
+const TOKTX = process.env.TOKTX ?? path.join(process.env.LOCALAPPDATA ?? '', 'Programs', 'KTX-Software', '4.4.2', 'bin', 'toktx.exe')
+const ktx = path.join(OUT, 'hero_rose_albedo.ktx2')
+if (existsSync(ktx)) rmSync(ktx)
+execFileSync(TOKTX, ['--t2', '--genmipmap', '--assign_oetf', 'srgb', '--encode', 'etc1s', '--clevel', '4', '--qlevel', '200', ktx, heroPng])
 console.log('wrote', OUT)
