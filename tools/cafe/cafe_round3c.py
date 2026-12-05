@@ -40,7 +40,7 @@ IW, ID = CAFE[1] - CAFE[0] - 2 * WALL, CAFE[3] - CAFE[2] - 2 * WALL
 MAIN_DOOR, REAR_DOOR = (3.1, 4.7), (7.2, 8.5)   # u ranges
 BAY_GLASS, TALL_GLASS, DECK_DOOR = (0.15, 2.85), (3.0, 7.35), (5.6, 7.0)   # v ranges on the east wall
 SOLID = [  # name, kind, u, v, w, d
-    ('stove shelves', 'wood', 0.0, 0.0, 3.4, 0.5), ('chai counter', 'wood', 0.85, 1.55, 2.55, 0.55),
+    ('stove shelves', 'wood', 0.0, 0.0, 3.4, 0.5), ('coffee counter', 'wood', 0.85, 1.55, 2.55, 0.55),
     ('cup wall', 'wall', 3.75, 0.0, 1.5, 0.18), ('bukhari', 'dark', 5.75, 1.45, 0.7, 0.7),
     ('bookshelves', 'wood', 0.0, 2.55, 0.35, 2.4), ('world map', 'wall', 0.0, 5.15, 0.18, 1.7),
     ('stream-bay table', 'wood', 10.7, 0.35, 0.45, 2.3),
@@ -58,7 +58,7 @@ SEATS = (BAY
          + [(0.38, 7.57), (1.78, 7.57), (5.33, 7.57), (6.73, 7.57)]   # south window tables
          + [(8.47, ID - 0.95)])                                       # piano stool
 PENDANTS = [(2.1, 1.82), (3.05, 4.5), (9.35, 3.9), (8.35, 5.8), (10.9, 1.5), (1.07, 7.57), (6.02, 7.57)]
-ANCHORS = {'1 chai sound': (2.1, 1.82), '2 stream sound': (10.9, 0.9), '3 host': (4.9, 6.2)}
+ANCHORS = {'1 coffee sound': (2.1, 1.82), '2 stream sound': (10.9, 0.9), '3 host': (4.9, 6.2)}
 
 # balcony: table centres in world metres, and their seats
 DECK_TABLES = [(33.1, z) for z in (-21.95, -20.25, -18.55, -16.85, -15.15)]
@@ -77,7 +77,7 @@ PROP_CUPS_DECK = [(33.04, -21.95), (33.04, -18.55), (33.04, -15.15)]            
 PROP_BOOKS = [(1.07, 7.57), (5.05, 3.05)]                                                    # open books
 PROP_SHAWLS = [(6.92, 3.4), (10.4, 2.48)]                                                    # a shawl on a chair
 PROP_SHAWLS_DECK = [(33.15, -19.07)]
-STAFF = {'chai-wala': (2.1, 1.02), 'attendant': (10.6, 7.55)}                                # standing spots, interior (u, v)
+STAFF = {'barista': (2.1, 1.02), 'attendant': (10.6, 7.55)}                                # standing spots, interior (u, v)
 
 
 def world(u, v):
@@ -241,9 +241,9 @@ def checks():
     seats_ok = all(any(math.dist(seat, c) <= 1.0 for c in still) for seat in SEATS)
     door_ok = any(math.dist(c, (IW, sum(DECK_DOOR) / 2)) <= 0.11 for c in still) and any(math.dist(c, (sum(REAR_DOOR) / 2, 0)) <= 0.11 for c in still)
     out.append(('an attendant standing at the balcony door blocks nothing', 'doors and seats still reachable' if seats_ok and door_ok else 'blocked', seats_ok and door_ok))
-    counter = next(x for x in SOLID if x[0] == 'chai counter')
+    counter = next(x for x in SOLID if x[0] == 'coffee counter')
     gap = counter[3] - 0.5
-    out.append(('working gap behind the chai counter, at least 1.0 m', f'{gap:.2f} m between the stove shelves and the counter', gap >= 1.0))
+    out.append(('working gap behind the coffee counter, at least 1.0 m', f'{gap:.2f} m between the stove shelves and the counter', gap >= 1.0))
     heights = [SPRING_WATER, BRIDGE_WATER, VIEW_WATER, SOUTH_WATER]
     out.append(('water always flows downhill', ' > '.join(f'+{h:.2f}' for h in heights), all(a > b for a, b in zip(heights, heights[1:]))))
     for name, pts, drop in (('rear door to bridge', REAR_PATH[:4], FLOOR - BRIDGE_DECK), ('bridge to spring bank', REAR_PATH[4:], BRIDGE_DECK - 1.7)):
@@ -284,7 +284,7 @@ def plan_sheet():
         s.rect(*P(u - 0.21, v - 0.21), 0.42 * k, 0.42 * k, '#d9b47c', '#2b1d12', 9)
     for u, v in PENDANTS:
         s.circle(*P(u, v), 8, '#ffcf5a', '#8a5a10')
-    for u, v, label, colour in ((1.7, 0.3, 'stove, kettles', '#fff'), (2.75, 1.88, 'chai counter', '#fff'), (4.5, 0.48, 'cup wall', '#2b1d12'),
+    for u, v, label, colour in ((1.7, 0.3, 'stove, kettles', '#fff'), (2.75, 1.88, 'coffee counter', '#fff'), (4.5, 0.48, 'cup wall', '#2b1d12'),
                                 (6.1, 2.72, 'bukhari', '#2b1d12'), (6.1, 4.05, 'two armchairs', '#2b1d12'), (9.3, 1.4, 'stream-bay', '#2b1d12'),
                                 (9.3, 1.68, 'window seat, 4', '#2b1d12'), (9.35, 3.2, 'mountain view', '#2b1d12'), (3.9, ID - 0.15, 'main door', '#2b1d12'),
                                 (7.85, 0.35, 'to the stream', '#2b1d12'), (8.47, ID - 0.25, 'piano', '#fff'), (3.05, 2.95, 'café table, 4', '#2b1d12'),
@@ -608,7 +608,7 @@ def spots_sheet():
     s.rect(sx - 18, sy - 10, 14, 20, '#f6ecd0', '#5a3a1a', 2)
     ly = oy + (ID + 0.9) * k
     for i, (kind, text) in enumerate((('cup', 'steaming cup, 5 inside + 3 on the balcony'), ('book', 'open book, 2'), ('shawl', 'shawl on a chair, 2 + 1 on the balcony'),
-                                      ('staff', 'chai-wala (C) behind the counter; attendant (A) beside the balcony door'), ('gate', 'gate and sign: only used when the host closes the balcony'))):
+                                      ('staff', 'barista (B) behind the counter; attendant (A) beside the balcony door'), ('gate', 'gate and sign: only used when the host closes the balcony'))):
         x, y = ox + 14, ly + i * 30
         {'cup': lambda: cup(x, y), 'book': lambda: book(x, y), 'shawl': lambda: shawl(x, y),
          'staff': lambda: s.poly([(x, y - 11), (x + 11, y), (x, y + 11), (x - 11, y)], '#1f5c4a', '#fff'),

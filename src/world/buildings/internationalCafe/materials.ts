@@ -209,7 +209,7 @@ export function signTexture(): THREE.CanvasTexture {
       c.beginPath(); c.moveTo(512 + sx * 150, 146); c.bezierCurveTo(512 + sx * 250, 132, 512 + sx * 320, 160, 512 + sx * 420, 140); c.stroke();
     }
     c.font = '600 26px Georgia, serif'; c.fillStyle = '#e8c887';
-    c.fillText('CHAI  ·  COFFEE  ·  STORIES', 512, 146);
+    c.fillText('COFFEE  ·  CAKE  ·  STORIES', 512, 146);
   });
   t.premultiplyAlpha = false;
   return t;

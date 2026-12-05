@@ -12,7 +12,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import { dedup, flatten, join as joinMeshes, meshopt, prune, simplify, textureCompress, weld } from '@gltf-transform/functions'
+import { dedup, flatten, join as joinMeshes, meshopt, metalRough, prune, simplify, textureCompress, weld } from '@gltf-transform/functions'
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer'
 import sharp from 'sharp'
 
@@ -31,12 +31,15 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const stats = {}
 for (const m of config.models) {
   if (only.length && !only.includes(m.id)) continue
-  const dir = join(project, 'assets-src', 'models', 'polyhaven', m.id)
+  // Poly Haven sources come from fetch.py; Sketchfab ones (source: 'sketchfab', CC-BY) are unzipped by hand into their own folder
+  const dir = join(project, 'assets-src', 'models', m.source === 'sketchfab' ? 'sketchfab' : 'polyhaven', m.id)
   const gltf = readdirSync(dir).find((f) => f.endsWith('.gltf'))
   const doc = await io.read(join(dir, gltf))
   const root = doc.getRoot()
   if (!m.normal) for (const mat of root.listMaterials()) mat.setNormalTexture(null)
   await doc.transform(
+    // older specular-glossiness materials (some Sketchfab files) become standard metal-rough, which three.js reads
+    ...(root.listExtensionsUsed().some((e) => e.extensionName === 'KHR_materials_pbrSpecularGlossiness') ? [metalRough()] : []),
     dedup(),
     flatten(),
     joinMeshes(),

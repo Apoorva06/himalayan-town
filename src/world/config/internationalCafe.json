@@ -128,9 +128,9 @@
       "d": 0.5
     },
     {
-      "id": "chai_counter",
+      "id": "coffee_counter",
       "kind": "wood",
-      "name": "chai counter",
+      "name": "coffee counter",
       "x": 0.85,
       "z": 1.55,
       "w": 2.55,
@@ -421,7 +421,7 @@
     ]
   ],
   "anchors": {
-    "1 chai sound": [
+    "1 coffee sound": [
       2.1,
       1.82
     ],
@@ -654,7 +654,7 @@
     ]
   },
   "staff": {
-    "chaiwala": [
+    "barista": [
       2.1,
       1.02
     ],

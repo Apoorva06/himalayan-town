@@ -105,7 +105,7 @@ describe('walking in the café (the real collision)', { timeout: 30000 }, () => 
   it('is blocked by the walls, the counter, the piano and the bukhari', () => {
     expect(blocked(21, IC_OUTER.maxZ - 0.2)).toBe(true) // south wall beside the door
     expect(blocked(IC_OUTER.maxX - 0.2, -24.5)).toBe(true) // east wall by the bay
-    const counter = IC.fixed.find((f) => f.name === 'chai counter')!
+    const counter = IC.fixed.find((f) => f.name === 'coffee counter')!
     const c = toWorld(counter.x + counter.w / 2, counter.z + counter.d / 2)
     expect(blocked(c.x, c.z)).toBe(true)
     const piano = IC.fixed.find((f) => f.name === 'piano')!

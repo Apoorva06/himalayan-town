@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>International café: sitting room prototype</title>
+    <style>
+      html, body, #root { height: 100%; margin: 0; background: #1d1b2a; font: 13px system-ui, sans-serif; color: #f3e9d4; }
+      .panel { position: fixed; background: #170f0ccc; border-radius: 8px; padding: 8px 10px; }
+      body.clean .panel { display: none; }
+      button { background: #3d2c20; color: #f3e9d4; border: 1px solid #b08a4a; border-radius: 6px; padding: 5px 9px; cursor: pointer; margin: 2px; }
+      button.on { background: #7d6a3e; }
+      .badge { position: fixed; left: 8px; bottom: 8px; background: #000a; color: #e8dcc4; font: 11px ui-monospace, monospace; padding: 4px 8px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

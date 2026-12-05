@@ -23,6 +23,8 @@
     { "id": "floor-walnut", "polyhaven": "old_wooden_floor_03", "role": "floor", "label": "Wide walnut floorboards (interiors)" },
     { "id": "boards-whitewash", "polyhaven": "white_planks_clean", "role": "ceiling", "label": "Whitewashed boards (ceilings, panelling)" },
     { "id": "wool-herringbone", "polyhaven": "poly_wool_herringbone", "role": "fabric", "label": "Wool herringbone (upholstery; tint)" },
-    { "id": "wool-knit", "polyhaven": "knitted_fleece", "role": "fabric", "label": "Knitted wool (blankets, shawls, cushions; tint)" }
+    { "id": "wool-knit", "polyhaven": "knitted_fleece", "role": "fabric", "label": "Knitted wool (blankets, shawls, cushions; tint)" },
+    { "id": "floor-planks-matte", "polyhaven": "wood_planks", "role": "floor", "label": "Wide matte plank floor, low contrast (interiors)" },
+    { "id": "floor-oak-quiet", "polyhaven": "laminate_floor_02", "role": "floor", "label": "Quiet oak boards, very low contrast (interiors)" }
   ]
 }

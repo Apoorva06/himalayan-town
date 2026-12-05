@@ -165,7 +165,7 @@ describe('circulation inside the café', () => {
     const f = (n: string) => IC.fixed.find((x) => x.name === n)!;
     const targets: [string, number, number][] = [
       ...IC.seats.map((s) => { const w = toWorld(s.x, s.z); return [s.id, w.x, w.z] as [string, number, number]; }),
-      ['chai counter', toWorld(f('chai counter').x + f('chai counter').w / 2, f('chai counter').z + f('chai counter').d + 0.35).x, toWorld(0, f('chai counter').z + f('chai counter').d + 0.35).z],
+      ['coffee counter', toWorld(f('coffee counter').x + f('coffee counter').w / 2, f('coffee counter').z + f('coffee counter').d + 0.35).x, toWorld(0, f('coffee counter').z + f('coffee counter').d + 0.35).z],
       ['piano', toWorld(f('piano').x + f('piano').w / 2, 0).x, toWorld(0, f('piano').z - 0.6).z],
       ['balcony door', toWorld(IC.interior.w - 0.4, 0).x, toWorld(0, (IC.doors.balcony.span[0] + IC.doors.balcony.span[1]) / 2).z],
       ['rear door', toWorld((IC.doors.rear.span[0] + IC.doors.rear.span[1]) / 2, 0).x, toWorld(0, 0.45).z],

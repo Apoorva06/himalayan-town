@@ -118,7 +118,7 @@ export function buildCafe(version: CafeLook = CAFE_LOOK): Built {
   for (const f of IC.fixed) {
     const c = place(f.x + f.w / 2, f.z + f.d / 2);
     switch (f.name) {
-      case 'chai counter':
+      case 'coffee counter':
         k.box('walnut', c.x, 0.5, c.z, f.w, 1.0, f.d, { tile: 0.8 });
         k.box('wood', c.x, 1.03, c.z, f.w + 0.1, 0.06, f.d + 0.12, { tile: 0.8 });
         for (const dx of [-0.7, 0.2]) k.cyl('dark', c.x + dx, 1.17, c.z, 0.11, 0.14, 0.22, {}, 10); // kettles
