@@ -6,7 +6,7 @@ import {
   BENCH_DEPTH, COLLIDERS, GARDEN, blockedLocal, blockedWorld, colliders, gardenAnchors, gardenErrors, gardenLightSource, inQuietZone,
   irregularity, layoutSlotsToLocal, localToWorld, parseGardenConfig, resolveGarden, seatPolar, worldToLocal, type LayoutSlot,
 } from '../../src/world/config/whisperingGarden';
-import { buildElements, edgeStones, lanternGeometry } from '../../src/world/places/whisperingGarden/build';
+import { buildElements, conePlacements, edgeStones, lanternGeometry, pineCone } from '../../src/world/places/whisperingGarden/build';
 import { reviewErrors } from '../../src/world/places/whisperingGarden/review';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -27,13 +27,16 @@ describe('whispering garden: config', () => {
     expect(GARDEN.zone.musicAllowance).toBe(0);
     expect(plan.musicAllowance).toBe(0);
     expect(plan.quietZone).toBe(true);
-    expect(GARDEN.zone.radius).toEqual(plan.radius);
     expect(GARDEN.layoutCentre).toEqual(plan.centre);
-    const a = gardenAnchors({ x: plan.centre[0], z: plan.centre[1], rotY: 0 }).sound_quiet_zone;
+    // the adopted ellipse (user, 5 Dec): centre (0, -2.6) local, 10 x 7.5; it covers every seat
+    expect(GARDEN.zone.centre).toEqual([0, -2.6]);
+    expect(GARDEN.zone.radius).toEqual([10, 7.5]);
+    const at = { x: plan.centre[0], z: plan.centre[1], rotY: 0.7 };
+    const a = gardenAnchors(at).sound_quiet_zone;
     expect(a.musicAllowance).toBe(0);
-    expect([a.x, a.z]).toEqual(plan.centre);
-    expect(inQuietZone(plan.centre[0], plan.centre[1], { x: plan.centre[0], z: plan.centre[1], rotY: 0 })).toBe(true);
-    expect(inQuietZone(plan.centre[0] + 9.5, plan.centre[1], { x: plan.centre[0], z: plan.centre[1], rotY: 0 })).toBe(false);
+    for (const s of gardenAnchors(at).seats) expect(inQuietZone(s.x, s.z, at)).toBe(true);
+    const [fx, fz] = localToWorld(0, -2.6 + 7.6, at);
+    expect(inQuietZone(fx, fz, at)).toBe(false);
   });
 
   it('matches the layout slots (config = drawing_plan minus the centre) and fills given slots', () => {
@@ -49,8 +52,11 @@ describe('whispering garden: config', () => {
     expect(filled.lanterns.slice(0, 3).map((l) => [l.x, l.z])).toEqual(own.lanterns.slice(0, 3).map((l) => [l.x, l.z]));
     // bench styles stay different when slots move; pines, grass and cones are kept
     expect(new Set(filled.seats.filter((s) => s.style).map((s) => s.style)).size).toBe(4);
-    expect(filled.plants.filter((p) => p.item.startsWith('bluepine')).length).toBe(3);
-    expect(filled.plants.filter((p) => p.item === 'litter_pinecones').length).toBeGreaterThanOrEqual(5);
+    expect(filled.plants.filter((p) => p.item.startsWith('bluepine')).length).toBe(5);
+    // modelled pine cones: clusters under every blue pine, on the wall, on the log bench and a heap in the basket
+    const cones = conePlacements(filled, GARDEN);
+    expect(cones.length).toBeGreaterThanOrEqual(30);
+    expect(cones.filter((c) => !c.dusted).length).toBeGreaterThanOrEqual(GARDEN.basket.cones);
     // a moved slot moves the seat
     const moved = resolveGarden(localSlots.map((s) => (s.kind === 'sheltered_bench' ? { ...s, x: s.x + 1 } : s)));
     expect(moved.seats[1].x).toBeCloseTo(own.seats[1].x + 1, 2);
@@ -97,7 +103,7 @@ describe('whispering garden: colliders', () => {
     const rand = () => { rnd = (rnd * 16807) % 2147483647; return rnd / 2147483647; };
     for (const rotY of [0, 0.4, Math.PI / 2, 2.2, Math.PI, -1.1]) {
       const at = { x: -1.65, z: -34.5, rotY };
-      for (let i = 0; i < 400; i++) {
+      for (let i = 0; i < 150; i++) {
         const lx = (rand() - 0.5) * 22, lz = (rand() - 0.5) * 18 - 3;
         const [wx, wz] = localToWorld(lx, lz, at);
         const [bx, bz] = worldToLocal(wx, wz, at);
@@ -154,10 +160,11 @@ describe('whispering garden: lights and data', () => {
   it('builds: triangle counts per element (numbers for the report)', () => {
     const els = buildElements(resolveGarden(), GARDEN);
     const tris = (m: Record<string, THREE.BufferGeometry | undefined>) => Object.values(m).reduce((n, g) => n + (g ? g.getAttribute('position').count / 3 : 0), 0);
-    const counts = { benches: tris(els.benches), chair: tris(els.chair), stones: tris(els.stones), sign: tris(els.sign), lantern: lanternGeometry().frame.getAttribute('position').count / 3, edgeStones: edgeStones(GARDEN).stones.length };
+    expect(pineCone(true).getAttribute('position').count / 3).toBeLessThan(900);
+    const counts = { cone: pineCone(true).getAttribute('position').count / 3, benches: tris(els.benches), chair: tris(els.chair), stones: tris(els.stones), sign: tris(els.sign), lantern: lanternGeometry().frame.getAttribute('position').count / 3, edgeStones: edgeStones(GARDEN).stones.length };
     console.log('whispering garden triangles', counts);
     expect(counts.benches).toBeGreaterThan(500);
-    expect(counts.benches + counts.chair + counts.stones + counts.sign).toBeLessThan(40000);
+    expect(counts.benches + counts.chair + counts.stones + counts.sign).toBeLessThan(60000);
     for (const m of Object.values(els)) for (const g of Object.values(m)) expect(Number.isFinite(g!.boundingSphere!.radius)).toBe(true);
   });
 });

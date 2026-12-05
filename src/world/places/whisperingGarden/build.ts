@@ -9,20 +9,24 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { seeded } from '../../seeded';
 import { DEG, type GardenConfig, type Lantern, type ResolvedGarden, type Seat } from '../../config/whisperingGarden';
 
-export type MatKey = 'weathered' | 'bark' | 'walnut' | 'slate' | 'snow' | 'wool' | 'shawl' | 'iron' | 'enamel' | 'deodar';
+export type MatKey = 'weathered' | 'bark' | 'walnut' | 'slate' | 'snow' | 'wool' | 'twill' | 'shawl' | 'iron' | 'enamel' | 'deodar' | 'flag' | 'rug';
 export type Buckets = Partial<Record<MatKey, THREE.BufferGeometry[]>>;
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
 
-/** Box-projected UVs in metres (after the part is placed, so the grain runs along the longest side of a plank). */
-export function metricUV(g: THREE.BufferGeometry, scale = 1): THREE.BufferGeometry {
+/**
+ * Box-projected UVs in metres. `grain` (0 x, 1 y, 2 z) is put in u wherever a face can show it, so timber grain runs
+ * along each piece's length; `offset` shifts the texture so neighbouring boards do not repeat the same patch.
+ */
+export function metricUV(g: THREE.BufferGeometry, scale = 1, grain = -1, offset: [number, number] = [0, 0]): THREE.BufferGeometry {
   const p = g.getAttribute('position'), n = g.getAttribute('normal');
   const uv = new Float32Array(p.count * 2);
   for (let i = 0; i < p.count; i++) {
     const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    const [u, v] = ay >= ax && ay >= az ? [x, z] : ax >= az ? [z, y] : [x, y];
-    uv[i * 2] = u * scale; uv[i * 2 + 1] = v * scale;
+    const c = [p.getX(i), p.getY(i), p.getZ(i)];
+    let axes = ay >= ax && ay >= az ? [0, 2] : ax >= az ? [2, 1] : [0, 1];
+    if (grain >= 0 && axes[1] === grain) axes = [axes[1], axes[0]];
+    uv[i * 2] = c[axes[0]] * scale + offset[0]; uv[i * 2 + 1] = c[axes[1]] * scale + offset[1];
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   return g;
@@ -31,15 +35,36 @@ export function metricUV(g: THREE.BufferGeometry, scale = 1): THREE.BufferGeomet
 /** Keeps position, normal and uv only, non-indexed (so every part merges with every other). */
 function clean(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const out = g.index ? g.toNonIndexed() : g;
-  for (const k of Object.keys(out.attributes)) if (!['position', 'normal', 'uv'].includes(k)) out.deleteAttribute(k);
+  for (const k of Object.keys(out.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) out.deleteAttribute(k);
   return out;
 }
 
-/** Places a part (position, Euler rotation, optional scale) and gives it metric UVs. */
+/** Places a part (position, Euler rotation, optional scale); UVs are made in the part's own frame, grain along its length. */
 export function place(g: THREE.BufferGeometry, pos: [number, number, number], rot: [number, number, number] = [0, 0, 0], scale: [number, number, number] = [1, 1, 1]): THREE.BufferGeometry {
+  const out = clean(g);
+  out.computeBoundingBox();
+  const size = out.boundingBox!.getSize(V);
+  const grain = size.x >= size.y && size.x >= size.z ? 0 : size.y >= size.z ? 1 : 2;
+  if (!out.userData.keepUV) metricUV(out, 1, grain, [pos[0] * 1.37 + pos[2] * 0.71, pos[1] * 0.93 + pos[2] * 0.29]);
   M.compose(V.set(...pos), Q.setFromEuler(E.set(...rot)), S.set(...scale));
-  g.applyMatrix4(M);
-  return metricUV(clean(g));
+  out.applyMatrix4(M);
+  return out;
+}
+
+/**
+ * Sawn timber with chamfered (eased) long edges, as a carpenter planes them: length along x (axis 'x'), y or z.
+ * c = chamfer in metres. About 28 triangles.
+ */
+export function timber(len: number, a: number, b: number, axis: 'x' | 'y' | 'z' = 'x', c = 0.008): THREE.BufferGeometry {
+  const s = new THREE.Shape(), hw = a / 2, hh = b / 2, k = Math.min(c, hw * 0.4, hh * 0.4);
+  s.moveTo(-hw + k, -hh); s.lineTo(hw - k, -hh); s.lineTo(hw, -hh + k); s.lineTo(hw, hh - k); s.lineTo(hw - k, hh);
+  s.lineTo(-hw + k, hh); s.lineTo(-hw, hh - k); s.lineTo(-hw, -hh + k); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false, curveSegments: 1 });
+  g.translate(0, 0, -len / 2);
+  if (axis === 'x') g.rotateY(Math.PI / 2);         // profile a (along z) x b (along y)
+  else if (axis === 'y') g.rotateX(Math.PI / 2);    // profile a (along x) x b (along z)
+  g.computeVertexNormals();
+  return g;
 }
 
 /** A soft snow cushion: a subdivided box whose top is domed and whose edges roll over (the snow on roofs and armrests). */
@@ -116,7 +141,9 @@ export function drape(profile: [number, number][], width: number, seed = 1, segs
     for (let j = 0; j <= segs; j++) { uv[(i * (segs + 1) + j) * 2] = (j / segs) * width; uv[(i * (segs + 1) + j) * 2 + 1] = len; }
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-  return g.toNonIndexed();
+  const out = g.toNonIndexed();
+  out.userData.keepUV = true;
+  return out;
 }
 
 /** A turned leg or finial (lathe), height h, base at y 0. */
@@ -132,9 +159,27 @@ const B = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
 /** Adds `g`, placed in the seat's frame, to a bucket. */
 function add(b: Buckets, key: MatKey, g: THREE.BufferGeometry) { (b[key] ??= []).push(g); }
 
-/** A rough deodar board: slightly out of true (twist and sag), as a hand-built bench is. */
-function board(w: number, h: number, d: number, pos: [number, number, number], r: () => number, rot: [number, number, number] = [0, 0, 0]) {
-  return place(B(w * (0.98 + r() * 0.04), h, d * (0.96 + r() * 0.08)), pos, [rot[0] + (r() - 0.5) * 0.02, rot[1] + (r() - 0.5) * 0.03, rot[2] + (r() - 0.5) * 0.015]);
+/** A hand-planed piece: chamfered, slightly out of true (twist, sag), each one a little different. */
+function piece(len: number, a: number, bb: number, axis: 'x' | 'y' | 'z', pos: [number, number, number], r: () => number, rot: [number, number, number] = [0, 0, 0], c = 0.008) {
+  return place(timber(len * (0.985 + r() * 0.03), a * (0.96 + r() * 0.08), bb * (0.96 + r() * 0.08), axis, c), pos,
+    [rot[0] + (r() - 0.5) * 0.02, rot[1] + (r() - 0.5) * 0.025, rot[2] + (r() - 0.5) * 0.02]);
+}
+
+/** Seat of three planks with uneven gaps on two bearers, four splayed legs and stretchers (bench frame). */
+function seatFrame(b: Buckets, L: number, H: number, r: () => number, legInset = 0.16) {
+  for (const z of [-0.145 - r() * 0.01, 0, 0.142 + r() * 0.012]) add(b, 'weathered', piece(L, 0.13, 0.045, 'x', [0, H - 0.022, z], r, [0, 0, 0], 0.01));
+  for (const s of [-1, 1]) {
+    const x = s * (L / 2 - legInset);
+    add(b, 'weathered', piece(0.46, 0.075, 0.075, 'z', [x, H - 0.08, 0], r));                          // bearer under the planks
+    for (const zz of [-0.17, 0.17]) add(b, 'weathered', piece(H - 0.1, 0.07, 0.07, 'y', [x + s * 0.012, (H - 0.1) / 2, zz * 1.04], r, [zz * 0.12, 0, -s * 0.05], 0.01)); // splayed legs
+    add(b, 'weathered', piece(0.38, 0.045, 0.05, 'z', [x, 0.13, 0], r));                              // low stretcher
+  }
+  add(b, 'weathered', piece(L - 2 * legInset, 0.045, 0.05, 'x', [0, 0.14, 0], r));                    // long stretcher
+}
+
+/** A soft cushion (wool), its base at y 0. */
+export function cushion(w: number, d: number, seed: number): THREE.BufferGeometry {
+  return pillow(w, 0.075, d, seed, 0.25);
 }
 
 /** One bench in its own frame (centre on the ground, length along x, front +z, seat 0.45 m). */
@@ -142,120 +187,156 @@ export function benchParts(seat: Seat, seed: number): Buckets {
   const b: Buckets = {}, r = seeded(seed * 7919 + 3), L = seat.length ?? 1.5, H = 0.45;
   const style = seat.style ?? 'plank_back';
   if (style === 'log') {
-    // a split deodar log on two stumps, bark below, worn flat on top
-    const log = new THREE.CylinderGeometry(0.19, 0.2, L, 14, 1);
-    add(b, 'bark', place(log, [0, H - 0.07, 0], [0, 0, Math.PI / 2], [1, 1, 0.75]));
-    add(b, 'weathered', place(B(L - 0.04, 0.02, 0.24), [0, H + 0.005, 0.01], [0, 0.01, 0]));
-    for (const s of [-1, 1]) add(b, 'bark', place(new THREE.CylinderGeometry(0.15, 0.17, 0.32, 10), [s * (L / 2 - 0.28 - r() * 0.05), 0.16, (r() - 0.5) * 0.04]));
-    for (const s of [-1, 1]) add(b, 'snow', place(pillow(0.22, 0.05, 0.26, seed + s), [s * (L / 2 - 0.1), H + 0.03, 0], [0, 0, 0]));
+    // a split deodar log on two stumps: bark below, the adzed top worn flat; a folded twill blanket at one end
+    add(b, 'bark', place(new THREE.CylinderGeometry(0.19, 0.205, L, 16, 3), [0, H - 0.07, 0], [0, 0, Math.PI / 2 + 0.01], [1, 1, 0.75]));
+    add(b, 'weathered', place(new THREE.BoxGeometry(L - 0.06, 0.025, 0.23, 6, 1, 2), [0, H + 0.004, 0.01], [0, 0.012, 0]));
+    for (const s of [-1, 1]) add(b, 'bark', place(new THREE.CylinderGeometry(0.15, 0.18, 0.32, 12), [s * (L / 2 - 0.28 - r() * 0.05), 0.16, (r() - 0.5) * 0.04], [0, r() * 3, (r() - 0.5) * 0.05]));
+    for (const s of [-1, 1]) add(b, 'bark', place(new THREE.CircleGeometry(0.15, 12), [s * (L / 2 + 0.002), H - 0.07, 0], [0, s * Math.PI / 2, 0], [1, 0.75, 1])); // end grain
+    add(b, 'snow', place(pillow(0.2, 0.045, 0.24, seed + 1), [L / 2 - 0.1, H + 0.03, 0]));
+    add(b, 'twill', place(cushion(0.34, 0.28, seed + 5), [-L / 2 + 0.24, H + 0.012, 0.0], [0, 0.18, 0]));
     return b;
   }
-  // seat: three planks with uneven gaps, on two bearers and four legs
-  const gaps = [-0.145 - r() * 0.01, 0, 0.142 + r() * 0.012];
-  for (const z of gaps) add(b, 'weathered', board(L, 0.045, 0.13, [0, H - 0.02, z], r));
-  for (const s of [-1, 1]) {
-    const x = s * (L / 2 - 0.16);
-    add(b, 'weathered', board(0.08, 0.07, 0.44, [x, H - 0.08, 0], r));
-    for (const zz of [-0.17, 0.17]) add(b, 'weathered', board(0.075, H - 0.1, 0.075, [x, (H - 0.1) / 2, zz], r));
-    add(b, 'weathered', board(0.05, 0.05, 0.36, [x, 0.12, 0], r)); // low stretcher
-  }
+  seatFrame(b, L, H, r);
   if (style === 'slate_roof') {
-    // two back posts carry a small mono-pitch slate roof on brackets; a backrest of two rails
-    const postH = 1.95 + r() * 0.06;
+    // a small pergola: four posts on the bench's corners with knee braces, two top plates, five rafters, boarded and
+    // slated mono-pitch roof with a carved fascia and a soft cushion of snow; a seat cushion and the draped blanket
+    const back = -0.26, front = 0.33, hB = 1.98 + r() * 0.04, hF = 2.1 + r() * 0.03, px = L / 2 + 0.06;
     for (const s of [-1, 1]) {
-      const x = s * (L / 2 - 0.05);
-      add(b, 'weathered', board(0.09, postH, 0.09, [x, postH / 2, -0.24], r));
-      add(b, 'weathered', place(B(0.07, 0.07, 0.72), [x, postH - 0.02, 0.05], [-0.1, 0, 0]));            // roof beam
-      add(b, 'weathered', place(B(0.05, 0.05, 0.42), [x, postH - 0.2, -0.08], [0.75, 0, 0]));            // bracket
+      add(b, 'weathered', piece(hB, 0.1, 0.1, 'y', [s * px, hB / 2, back], r, [0, 0, s * 0.012], 0.012));
+      add(b, 'weathered', piece(hF, 0.1, 0.1, 'y', [s * px, hF / 2, front], r, [0, 0, s * 0.01], 0.012));
+      add(b, 'weathered', piece(front - back + 0.3, 0.08, 0.12, 'z', [s * px, (hB + hF) / 2 + 0.05, (front + back) / 2 + 0.05], r, [-Math.atan2(hF - hB, front - back), 0, 0]));
+      for (const z of [back, front]) {
+        const h = z === back ? hB : hF;
+        add(b, 'weathered', piece(0.42, 0.055, 0.055, 'x', [s * (px - 0.15), h - 0.16, z], r, [0, 0, s * 0.75]));   // knee brace along the length
+      }
     }
-    for (const y of [0.66, 0.86]) add(b, 'weathered', board(L, 0.09, 0.04, [0, y, -0.23], r, [0.12, 0, 0]));
-    const rw = L + 0.42, rd = 0.98, ry = postH + 0.1;
-    add(b, 'weathered', place(B(rw, 0.025, rd), [0, ry - 0.03, 0.06], [-0.2, 0, 0]));                    // boarding
-    add(b, 'slate', place(B(rw + 0.04, 0.035, rd + 0.04), [0, ry, 0.06], [-0.2, 0, 0]));
-    add(b, 'snow', place(pillow(rw - 0.02, 0.11, rd - 0.06, seed, 0.7), [0, ry + 0.06, 0.07], [-0.2, 0, 0]));
-    add(b, 'deodar', place(B(rw + 0.06, 0.07, 0.06), [0, ry - 0.07, 0.06 + Math.cos(0.2) * rd / 2], [0, 0, 0])); // carved fascia
+    add(b, 'weathered', piece(2 * px + 0.34, 0.09, 0.12, 'x', [0, hB + 0.02, back], r));                 // back top plate
+    add(b, 'weathered', piece(2 * px + 0.34, 0.09, 0.12, 'x', [0, hF + 0.02, front], r));                // front top plate
+    const pitch = Math.atan2(hF - hB, front - back);
+    for (let i = 0; i < 5; i++) {
+      const x = -px - 0.12 + (i / 4) * (2 * px + 0.24);
+      add(b, 'weathered', piece(1.12, 0.06, 0.08, 'z', [x, (hB + hF) / 2 + 0.13, (front + back) / 2 + 0.06], r, [-pitch, 0, 0]));
+    }
+    const rw = 2 * px + 0.5, rd = 1.18, ry = (hB + hF) / 2 + 0.2, rz = (front + back) / 2 + 0.06;
+    add(b, 'weathered', place(B(rw, 0.022, rd), [0, ry, rz], [-pitch, 0, 0]));
+    add(b, 'slate', place(B(rw + 0.04, 0.035, rd + 0.04), [0, ry + 0.028, rz], [-pitch, 0, 0]));
+    add(b, 'snow', place(pillow(rw - 0.04, 0.12, rd - 0.08, seed, 0.7), [0, ry + 0.09, rz], [-pitch, 0, 0]));
+    const fy = ry - Math.sin(pitch) * rd / 2, fz = rz + Math.cos(pitch) * rd / 2;
+    add(b, 'deodar', piece(rw + 0.04, 0.03, 0.13, 'x', [0, fy - 0.035, fz + 0.01], r));                 // fascia board
+    for (let i = 0; i < 13; i++) add(b, 'deodar', place(new THREE.CylinderGeometry(0.018, 0.012, 0.05, 6), [-rw / 2 + 0.06 + i * (rw - 0.12) / 12, fy - 0.115, fz + 0.025])); // carved drops
+    // backrest: two rails on the back posts, leaning a little
+    for (const y of [0.66, 0.86]) add(b, 'weathered', piece(2 * px, 0.035, 0.1, 'x', [0, y, back + 0.03], r, [0.12, 0, 0]));
+    add(b, 'wool', place(cushion(0.5, 0.36, seed + 2), [0.35, H + 0.012, 0.02], [0, -0.1, 0]));
+    for (const l of pergolaLanterns(seat)) add(b, 'iron', place(B(0.005, hF - 0.04 - (l.y + 0.27), 0.005), [l.x, (hF - 0.04 + l.y + 0.27) / 2, l.z])); // fine chains
     return b;
   }
   if (style === 'carved_back') {
-    // a tall back of five boards and an arched, pierced crest rail; arms with snow
+    // a tall back of five shaped boards and an arched, pierced crest rail; turned arm supports; a Kullu throw on one arm
     const backH = 1.2 + r() * 0.05;
-    for (const s of [-1, 1]) add(b, 'weathered', board(0.08, backH, 0.08, [s * (L / 2 - 0.05), backH / 2, -0.22], r));
+    for (const s of [-1, 1]) add(b, 'weathered', piece(backH, 0.08, 0.08, 'y', [s * (L / 2 - 0.05), backH / 2, -0.22], r, [0.04, 0, 0], 0.012));
     for (let i = 0; i < 5; i++) {
       const x = -L / 2 + 0.24 + i * ((L - 0.48) / 4);
-      add(b, 'weathered', board(0.15 + r() * 0.02, backH - 0.62, 0.025, [x, H + (backH - 0.62) / 2 + 0.06, -0.225], r, [0.08, 0, 0]));
+      add(b, 'weathered', piece(backH - 0.62, 0.15 + r() * 0.02, 0.025, 'y', [x, H + (backH - 0.62) / 2 + 0.06, -0.225], r, [0.08, 0, 0], 0.006));
     }
+    add(b, 'weathered', piece(L - 0.1, 0.06, 0.05, 'x', [0, H + 0.07, -0.225], r));
     const crest = new THREE.Shape();
     const cw = L - 0.12;
     crest.moveTo(-cw / 2, 0); crest.lineTo(cw / 2, 0); crest.lineTo(cw / 2, 0.14);
     crest.quadraticCurveTo(cw / 4, 0.17, 0, 0.3); crest.quadraticCurveTo(-cw / 4, 0.17, -cw / 2, 0.14); crest.lineTo(-cw / 2, 0);
     for (const hx of [-cw / 3, 0, cw / 3]) {
       const hole = new THREE.Path(), hy = hx === 0 ? 0.14 : 0.085, hr = hx === 0 ? 0.055 : 0.035;
-      // pierced rosettes: an eight-pointed cut-out
       for (let k = 0; k <= 16; k++) { const a = (k / 16) * Math.PI * 2, rr = k % 2 ? hr * 0.55 : hr; const px = hx + Math.cos(a) * rr, py = hy + Math.sin(a) * rr; if (k) hole.lineTo(px, py); else hole.moveTo(px, py); }
       crest.holes.push(hole);
     }
     const crestG = new THREE.ExtrudeGeometry(crest, { depth: 0.035, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 1, curveSegments: 6 });
     add(b, 'deodar', place(crestG, [0, backH - 0.2, -0.245]));
-    add(b, 'snow', place(pillow(cw * 0.5, 0.035, 0.07, seed + 4, 0.8), [0, backH + 0.11, -0.228]));
+    add(b, 'snow', place(pillow(cw * 0.45, 0.03, 0.06, seed + 4, 0.8), [0.08, backH + 0.105, -0.228]));
     for (const s of [-1, 1]) {
       const x = s * (L / 2 - 0.02);
-      add(b, 'weathered', board(0.065, 0.24, 0.065, [x, H + 0.12, 0.17], r));
-      add(b, 'weathered', board(0.08, 0.045, 0.5, [x, H + 0.26, -0.02], r));
-      add(b, 'snow', place(pillow(0.1, 0.045, 0.46, seed + s * 3, 0.4), [x, H + 0.3, -0.03]));
+      add(b, 'walnut', place(turned(0.24, 0.026, seed + s), [x, H + 0.01, 0.17]));
+      add(b, 'weathered', piece(0.52, 0.085, 0.045, 'z', [x, H + 0.26, -0.02], r, [0, 0, 0], 0.012));
+      if (s > 0) add(b, 'snow', place(pillow(0.1, 0.04, 0.4, seed + 3, 0.4), [x, H + 0.3, -0.04]));
     }
+    // a Kullu-border throw folded over the left arm, falling to both sides
+    add(b, 'shawl', place(drape([[0.42, -0.16], [0.6, -0.1], [0.73, -0.05], [0.75, 0.0], [0.73, 0.05], [0.58, 0.1], [0.44, 0.14]], 0.5, seed + 7), [-(L / 2 - 0.02), 0, -0.04], [0, Math.PI / 2, 0]));
+    add(b, 'twill', place(cushion(0.44, 0.34, seed + 8), [0.25, H + 0.012, 0.02], [0, 0.12, 0]));
     return b;
   }
-  // plank_back: two back rails on short posts, arms with snow
+  // plank_back: two back rails on short posts, arms with snow, a cushion
   const backH = 0.86 + r() * 0.04;
   for (const s of [-1, 1]) {
     const x = s * (L / 2 - 0.04);
-    add(b, 'weathered', board(0.075, backH, 0.075, [x, backH / 2, -0.2], r));
-    add(b, 'weathered', board(0.065, 0.24, 0.065, [x, H + 0.12, 0.18], r));
-    add(b, 'weathered', board(0.09, 0.045, 0.48, [x, H + 0.25, -0.01], r));
+    add(b, 'weathered', piece(backH, 0.075, 0.075, 'y', [x, backH / 2, -0.2], r, [0.05, 0, 0], 0.01));
+    add(b, 'weathered', piece(0.24, 0.065, 0.065, 'y', [x, H + 0.12, 0.18], r));
+    add(b, 'weathered', piece(0.5, 0.09, 0.045, 'z', [x, H + 0.25, -0.01], r, [0, 0, 0], 0.012));
     add(b, 'snow', place(pillow(0.11, 0.05, 0.44, seed + s, 0.4), [x, H + 0.295, -0.02]));
   }
-  for (const y of [0.64, 0.8]) add(b, 'weathered', board(L - 0.04, 0.11, 0.035, [0, y, -0.22], r, [0.1, 0, 0]));
+  for (const y of [0.64, 0.8]) add(b, 'weathered', piece(L - 0.04, 0.035, 0.11, 'x', [0, y, -0.22], r, [0.1, 0, 0]));
   add(b, 'snow', place(pillow(L - 0.25, 0.03, 0.05, seed + 9, 0.6), [0.05, 0.875, -0.225]));
+  add(b, 'wool', place(cushion(0.42, 0.34, seed + 6), [-0.3, H + 0.012, 0.02], [0, -0.15, 0]));
   return b;
+}
+
+/** Where the pergola's two small lanterns hang (bench frame): from the front top plate. */
+export function pergolaLanterns(seat: Seat): { x: number; y: number; z: number }[] {
+  const L = seat.length ?? 1.5;
+  return [{ x: -L * 0.28, y: 1.62, z: 0.33 }, { x: L * 0.31, y: 1.66, z: 0.33 }];
 }
 
 /** The storyteller's chair (own frame, front +z): carved walnut, turned legs, a pierced back splat and a crest. */
 export function chairParts(seed: number, shawl: boolean): Buckets {
   const b: Buckets = {}, r = seeded(seed), W = 0.56, D = 0.5, H = 0.47;
-  add(b, 'walnut', place(B(W, 0.05, D), [0, H, 0]));
-  add(b, 'walnut', place(B(W + 0.03, 0.03, D + 0.03), [0, H - 0.035, 0]));
-  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    if (z < 0) continue;
-    add(b, 'walnut', place(turned(H - 0.05, 0.03, seed + x * 3), [x * (W / 2 - 0.04), 0, z * (D / 2 - 0.04)]));
-  }
-  // back posts run from the floor to above the crest, with turned finials
+  add(b, 'walnut', piece(W, D, 0.045, 'x', [0, H, 0], r, [0, 0, 0], 0.012));
+  add(b, 'walnut', piece(W + 0.03, D + 0.03, 0.03, 'x', [0, H - 0.035, 0], r, [0, 0, 0], 0.01));
+  for (const x of [-1, 1]) add(b, 'walnut', place(turned(H - 0.05, 0.03, seed + x * 3), [x * (W / 2 - 0.04), 0, D / 2 - 0.04]));
   const backH = 1.32;
   for (const s of [-1, 1]) {
-    add(b, 'walnut', place(B(0.055, backH, 0.055), [s * (W / 2 - 0.035), backH / 2, -(D / 2 - 0.035)], [-0.06, 0, 0]));
+    add(b, 'walnut', piece(backH, 0.055, 0.055, 'y', [s * (W / 2 - 0.035), backH / 2, -(D / 2 - 0.035)], r, [-0.06, 0, 0], 0.01));
     add(b, 'walnut', place(new THREE.SphereGeometry(0.038, 10, 8), [s * (W / 2 - 0.035), backH + 0.03, -(D / 2 - 0.035) - 0.04]));
-    // arms on turned supports
     add(b, 'walnut', place(turned(0.22, 0.02, seed + s), [s * (W / 2 - 0.03), H + 0.01, D / 2 - 0.06]));
-    add(b, 'walnut', place(B(0.065, 0.035, D + 0.04), [s * (W / 2 - 0.02), H + 0.245, 0.01]));
+    add(b, 'walnut', piece(D + 0.04, 0.065, 0.035, 'z', [s * (W / 2 - 0.02), H + 0.245, 0.01], r, [0, 0, 0], 0.01));
+    add(b, 'walnut', piece(D - 0.08, 0.03, 0.03, 'z', [s * (W / 2 - 0.04), 0.16, 0], r));
   }
-  for (const y of [0.16]) for (const s of [-1, 1]) add(b, 'walnut', place(B(0.03, 0.03, D - 0.08), [s * (W / 2 - 0.04), y, 0]));
   const splat = new THREE.Shape(), sw = 0.3;
   splat.moveTo(-sw / 2, 0); splat.lineTo(sw / 2, 0); splat.quadraticCurveTo(sw / 2 + 0.04, 0.3, sw / 2 - 0.02, 0.55);
   splat.lineTo(-sw / 2 + 0.02, 0.55); splat.quadraticCurveTo(-sw / 2 - 0.04, 0.3, -sw / 2, 0);
   const lotus = new THREE.Path();
   for (let k = 0; k <= 24; k++) { const a = (k / 24) * Math.PI * 2, rr = 0.06 + 0.035 * Math.abs(Math.cos(a * 2.5)); const px = Math.cos(a) * rr * 0.8, py = 0.33 + Math.sin(a) * rr; if (k) lotus.lineTo(px, py); else lotus.moveTo(px, py); }
   splat.holes.push(lotus);
-  const diamond = new THREE.Path([new THREE.Vector2(0, 0.08), new THREE.Vector2(0.04, 0.14), new THREE.Vector2(0, 0.2), new THREE.Vector2(-0.04, 0.14)]);
-  splat.holes.push(diamond);
+  splat.holes.push(new THREE.Path([new THREE.Vector2(0, 0.08), new THREE.Vector2(0.04, 0.14), new THREE.Vector2(0, 0.2), new THREE.Vector2(-0.04, 0.14)]));
   add(b, 'walnut', place(new THREE.ExtrudeGeometry(splat, { depth: 0.022, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.005, bevelSegments: 1, curveSegments: 8 }), [0, H + 0.1, -(D / 2 - 0.03)], [-0.06, 0, 0]));
   const crest = new THREE.Shape(), cw = W - 0.02;
   crest.moveTo(-cw / 2, 0); crest.lineTo(cw / 2, 0); crest.lineTo(cw / 2, 0.08); crest.quadraticCurveTo(0.12, 0.1, 0, 0.2); crest.quadraticCurveTo(-0.12, 0.1, -cw / 2, 0.08); crest.lineTo(-cw / 2, 0);
   add(b, 'walnut', place(new THREE.ExtrudeGeometry(crest, { depth: 0.04, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 8 }), [0, backH - 0.12, -(D / 2 - 0.01) - 0.05], [-0.06, 0, 0]));
-  void r;
+  add(b, 'wool', place(cushion(0.46, 0.42, seed + 1), [0, H + 0.022, 0.01]));
   if (shawl) {
-    // a Kullu shawl folded over the crest: down the back, over the top, a short fall in front
     const zb = -0.27; // the crest's mid-depth
     add(b, 'shawl', place(drape([[0.72, zb - 0.085], [1.1, zb - 0.075], [1.37, zb - 0.045], [1.44, zb + 0.01], [1.39, zb + 0.07], [1.2, zb + 0.095], [1.04, zb + 0.105]], 0.4, seed), [0.03, 0, 0], [0, 0.03, 0]));
   }
+  return b;
+}
+
+/** The storytelling corner's low platform: irregular cleft-slate flags, 8 cm high, and a dhurrie rug under the chair. */
+export function platformParts(seed: number): Buckets {
+  const b: Buckets = {}, r = seeded(seed);
+  const flags: [number, number, number, number][] = [[-0.34, -0.2, 0.78, 0.66], [0.42, -0.25, 0.7, 0.6], [-0.3, 0.45, 0.72, 0.62], [0.4, 0.42, 0.74, 0.58]];
+  for (const [x, z, w, d] of flags) {
+    const s = new THREE.Shape(), n = 11;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + r() * 0.25, k = 0.74 + r() * 0.3;
+      const px = Math.cos(a) * w / 2 * k, pz = Math.sin(a) * d / 2 * k;
+      if (i) s.lineTo(px, pz); else s.moveTo(px, pz);
+    }
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.07 + r() * 0.02, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.012, bevelSegments: 1 });
+    add(b, 'flag', place(g, [x, 0.085, z], [Math.PI / 2 + (r() - 0.5) * 0.02, 0, r() * 0.4]));
+  }
+  const rug = new THREE.PlaneGeometry(1.15, 0.8, 6, 4);
+  const p = rug.getAttribute('position'), uv = rug.getAttribute('uv');
+  for (let i = 0; i < p.count; i++) p.setZ(i, 0.004 * Math.sin(p.getX(i) * 9) * Math.cos(p.getY(i) * 7));
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2.0, uv.getY(i) * 1.4); // the dhurrie is fitted to 2 x 1.4 m: show it once
+  rug.computeVertexNormals();
+  rug.userData.keepUV = true;
+  add(b, 'rug', place(rug, [0.04, 0.113, 0.08], [-Math.PI / 2, 0, 0.06]));
   return b;
 }
 
@@ -407,7 +488,9 @@ export function buildElements(g: ResolvedGarden, cfg: GardenConfig): { benches: 
     benches.push(transformBuckets(b, s.x, s.z, s.rot * DEG));
   });
   const st = g.storyteller;
-  const chair = [transformBuckets(chairParts(5, st.shawl), st.x, st.z, st.rot * DEG)];
+  const lift = (st as { platform?: boolean }).platform ? cfg.platform.height : 0;
+  const chair = [transformBuckets(chairParts(5, st.shawl), st.x, st.z, st.rot * DEG, lift)];
+  if (lift) chair.push(transformBuckets(platformParts(7), st.x, st.z, st.rot * DEG));
   // stone seats' companions: folded blankets, the thermos on the tea stone
   const stones: Buckets[] = [];
   g.seats.forEach((s, i) => {
@@ -436,4 +519,183 @@ export function buildElements(g: ResolvedGarden, cfg: GardenConfig): { benches: 
 export function signFace(cfg: GardenConfig): { w: number; h: number; y: number; z: number } {
   const sg = cfg.sign;
   return { w: sg.width - 0.06, h: sg.height - 0.05, y: sg.postHeight - sg.height / 2 - 0.04, z: 0.0265 };
+}
+
+/* ---------- pine cones (own work): Himalayan blue pine, long, slender, slightly curved ---------- */
+
+/**
+ * One cone lying along +x (stalk at x 0, tip at x = length), about 600 triangles: a thin core and rings of woody scales
+ * set on a spiral, each tilted open towards the stalk. Vertex colours: dark at the scale base, warm and lighter at the
+ * tips; `dusted` adds a light snow dusting on the upper side.
+ */
+export function pineCone(dusted: boolean, length = 0.2, seed = 3): THREE.BufferGeometry {
+  const r = seeded(seed), parts: THREE.BufferGeometry[] = [];
+  const axisY = (t: number) => 0.012 * Math.sin(Math.PI * t) * (1 + t);         // a gentle curve
+  const rad = (t: number) => 0.024 * Math.pow(Math.sin(Math.PI * (0.12 + 0.86 * t)), 0.75) * (1 - 0.25 * t);
+  const core = new THREE.CylinderGeometry(0.009, 0.006, length, 6, 1).rotateZ(-Math.PI / 2).translate(length / 2, 0, 0);
+  parts.push(clean(core));
+  // scales: thin plates lying along the cone's surface, their free ends towards the tip, lifted a little open
+  const rings = 11, per = 6;
+  for (let i = 0; i < rings; i++) for (let j = 0; j < per; j++) {
+    const t = 0.04 + (i / (rings - 1)) * 0.88, a = j * (Math.PI * 2 / per) + i * 0.52 + r() * 0.15, rr = rad(t);
+    const len = 0.034 * (1 - 0.3 * t), wid = 0.017 * (1 - 0.35 * t) + rr * 0.2;
+    const sc = new THREE.BoxGeometry(len, 0.0045, wid, 1, 1, 1);
+    // round the plate's outer end (narrower towards its tip) and thicken it a little: the scale's woody apophysis
+    const sp = sc.getAttribute('position');
+    for (let k = 0; k < sp.count; k++) { const u = sp.getX(k) / len + 0.5; sp.setZ(k, sp.getZ(k) * (1 - 0.45 * u * u)); sp.setY(k, sp.getY(k) * (1 + 0.8 * u)); }
+    sc.translate(len / 2, 0, 0);
+    sc.rotateZ(0.32 + r() * 0.18 + (t > 0.85 ? -0.15 : 0));
+    sc.translate(0, rr * 0.82, 0);
+    sc.rotateX(a);
+    sc.translate(t * length - len * 0.45, axisY(t), 0);
+    sc.computeVertexNormals();
+    parts.push(clean(sc));
+  }
+  const g = mergeGeometries(parts)!;
+  const p = g.getAttribute('position'), n = g.getAttribute('normal'), col = new Float32Array(p.count * 3);
+  const dark = new THREE.Color('#3e2a1c'), warm = new THREE.Color('#8a6446'), tip = new THREE.Color('#bf9a76'), snow = new THREE.Color('#f2f5fa'), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const out = Math.hypot(p.getY(i) - axisY(p.getX(i) / length), p.getZ(i)) / 0.032;
+    c.copy(dark).lerp(warm, Math.min(1, out * 1.1)).lerp(tip, Math.max(0, out - 0.8) * 1.5);
+    if (dusted && n.getY(i) > 0.45 && p.getY(i) > 0.004) c.lerp(snow, 0.75);
+    col.set([c.r, c.g, c.b], i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.deleteAttribute('uv');
+  g.computeBoundingSphere();
+  return g;
+}
+
+export interface ConeSpot { x: number; y: number; z: number; yaw: number; roll: number; scale: number; dusted: boolean }
+
+/** Where the cones lie (local): clusters under the blue pines, by bench legs, on the wall, on a bench, a heap in the basket. */
+export function conePlacements(g: ResolvedGarden, cfg: GardenConfig): ConeSpot[] {
+  const r = seeded(91), out: ConeSpot[] = [];
+  const lying = (x: number, z: number, sunk = 0) => out.push({ x, y: 0.02 - sunk, z, yaw: r() * Math.PI * 2, roll: (r() - 0.5) * 0.6, scale: 0.85 + r() * 0.35, dusted: true });
+  for (const p of g.plants.filter((q) => q.item.startsWith('bluepine_'))) {
+    const n = 4 + Math.floor(r() * 3), base = r() * Math.PI * 2;
+    for (let i = 0; i < n; i++) {
+      const a = base + (r() - 0.5) * 1.6, d = 0.9 + r() * 1.6;   // in a loose cluster on one side, as they fall and roll
+      lying(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d, r() < 0.4 ? 0.012 : 0);
+    }
+  }
+  g.seats.forEach((s, i) => {
+    if (s.kind !== 'sheltered_bench') return;
+    const rot = s.rot * DEG, L = s.length ?? 1.5, side = i % 2 ? 1 : -1;
+    const lx = side * (L / 2 - 0.1), lz = 0.28;
+    lying(s.x + Math.cos(rot) * lx + Math.sin(rot) * lz, s.z - Math.sin(rot) * lx + Math.cos(rot) * lz, 0.006);
+  });
+  // on the stone edge's snowy top
+  const e = cfg.edge;
+  for (const k of [0.18, 0.52, 0.83]) {
+    const a = (e.fromDeg + k * (e.toDeg - e.fromDeg)) * DEG;
+    out.push({ x: e.centre[0] + e.radius * Math.sin(a), y: e.height + 0.035, z: e.centre[1] + e.radius * Math.cos(a), yaw: a + r(), roll: 0.2, scale: 1, dusted: true });
+  }
+  // two on the log bench, beside the folded blanket
+  const log = g.seats.find((s) => s.style === 'log');
+  if (log) {
+    const rot = log.rot * DEG;
+    for (const [lx, lz] of [[0.05, 0.04], [0.16, -0.05]]) out.push({ x: log.x + Math.cos(rot) * lx + Math.sin(rot) * lz, y: 0.47, z: log.z - Math.sin(rot) * lx + Math.cos(rot) * lz, yaw: rot + r() * 2, roll: 0.1, scale: 1.05, dusted: false });
+  }
+  // a heap in the basket (not dusted: they were gathered and kept dry)
+  const b = cfg.basket;
+  for (let i = 0; i < b.cones; i++) {
+    const a = i * 2.4, d = i < 5 ? 0.07 : 0.03;
+    out.push({ x: b.x + Math.sin(a) * d - 0.08, y: 0.1 + (i < 5 ? 0 : 0.045) + r() * 0.015, z: b.z + Math.cos(a) * d * 0.6, yaw: 0.3 + (r() - 0.5) * 0.7 + (i % 2) * Math.PI, roll: (r() - 0.5) * 0.3, scale: 0.9 + r() * 0.15, dusted: false });
+  }
+  return out;
+}
+
+/* ---------- snow drifts ---------- */
+
+/** A soft drift (unit: 2 long, 1 high, 2 deep; base at y 0), lumpy and lower at the ends. */
+export function driftGeometry(seed = 5): THREE.BufferGeometry {
+  const g = new THREE.SphereGeometry(1, 20, 6, 0, Math.PI * 2, 0, Math.PI / 2), p = g.getAttribute('position'), r = seeded(seed);
+  const ph = [r() * 6, r() * 6];
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), y = p.getY(i);
+    p.setY(i, y * (0.75 + 0.25 * Math.sin(x * 3 + ph[0]) * Math.cos(z * 2 + ph[1])) * (1 - 0.3 * x * x));
+  }
+  g.computeVertexNormals();
+  return clean(g);
+}
+
+/** Drift matrices (local): heaped against the inside and outside of the stone edge, behind benches and their legs, behind stone seats. */
+export function driftMatrices(g: ResolvedGarden, cfg: GardenConfig): THREE.Matrix4[] {
+  const r = seeded(33), out: THREE.Matrix4[] = [], e = cfg.edge;
+  const put = (x: number, z: number, yaw: number, len: number, h: number, d: number) =>
+    out.push(new THREE.Matrix4().compose(new THREE.Vector3(x, -0.01, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(len / 2, h, d / 2)));
+  for (const side of [-1, 1]) {
+    let a = e.fromDeg * DEG + r() * 0.1;
+    while (a < e.toDeg * DEG) {
+      const rad = e.radius + side * (e.width / 2 + 0.12), len = 0.8 + r() * 0.9;
+      put(e.centre[0] + rad * Math.sin(a), e.centre[1] + rad * Math.cos(a), a + Math.PI / 2, len, side > 0 ? 0.32 + r() * 0.16 : 0.17 + r() * 0.1, side > 0 ? 0.7 + r() * 0.3 : 0.45 + r() * 0.2);
+      a += (len * (0.75 + r() * 0.5)) / e.radius;
+    }
+  }
+  for (const s of g.seats) {
+    const rot = s.rot * DEG, bx = -Math.sin(rot), bz = -Math.cos(rot); // behind the seat
+    if (s.kind === 'sheltered_bench') {
+      const L = s.length ?? 1.5;
+      put(s.x + bx * 0.5, s.z + bz * 0.5, rot, L * 0.9, 0.17 + r() * 0.07, 0.5);
+      for (const k of [-1, 1]) put(s.x + Math.cos(rot) * k * (L / 2 - 0.16) + bx * 0.2, s.z - Math.sin(rot) * k * (L / 2 - 0.16) + bz * 0.2, rot + r(), 0.28, 0.07, 0.22);
+    } else {
+      put(s.x + bx * 0.36, s.z + bz * 0.36, rot, (s.size?.[0] ?? 0.6) * 1.0, 0.15 + r() * 0.05, 0.3);
+    }
+  }
+  return out;
+}
+
+/* ---------- baked lantern light ---------- */
+
+export interface BakeLight { x: number; y: number; z: number; k: number }
+const AMBER = new THREE.Color('#ffa257');
+
+/** Warm light per vertex (attribute `bake`), from the lanterns (local frame): soft inverse-square falloff and facing. */
+export function bakeVertices(g: THREE.BufferGeometry, lights: BakeLight[], reach = 1.1): THREE.BufferGeometry {
+  const p = g.getAttribute('position'), n = g.getAttribute('normal'), out = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    let s = 0;
+    for (const l of lights) {
+      const dx = l.x - p.getX(i), dy = l.y - p.getY(i), dz = l.z - p.getZ(i), d = Math.hypot(dx, dy, dz) || 1e-3;
+      const facing = n ? Math.max(0, (dx * n.getX(i) + dy * n.getY(i) + dz * n.getZ(i)) / d) : 1;
+      s += l.k * (0.25 + 0.75 * facing) / (1 + (d / reach) ** 2);
+    }
+    out.set([AMBER.r * s, AMBER.g * s, AMBER.b * s], i * 3);
+  }
+  g.setAttribute('bake', new THREE.BufferAttribute(out, 3));
+  return g;
+}
+
+/** The same light for whole instances (at each instance's position): an instanced `bake` attribute. */
+export function bakeInstances(matrices: THREE.Matrix4[], lights: BakeLight[], lift = 0.2, reach = 1.1): THREE.InstancedBufferAttribute {
+  const out = new Float32Array(matrices.length * 3), v = new THREE.Vector3();
+  matrices.forEach((m, i) => {
+    v.setFromMatrixPosition(m);
+    let s = 0;
+    for (const l of lights) s += l.k * 0.6 / (1 + (Math.hypot(l.x - v.x, l.y - v.y - lift, l.z - v.z) / reach) ** 2);
+    out.set([AMBER.r * s, AMBER.g * s, AMBER.b * s], i * 3);
+  });
+  return new THREE.InstancedBufferAttribute(out, 3);
+}
+
+/** Shared strength of the baked light (follows the time of day through the component's `glow`). */
+export const bakeUniform = { value: 1 };
+
+/** Adds the baked warm light to a material (keeps its own shader patches). Geometry without `bake` gets none. */
+export function withBake<T extends THREE.Material>(m: T): T {
+  if (m.userData.baked) return m;
+  m.userData.baked = true;
+  const prev = m.onBeforeCompile.bind(m), prevKey = m.customProgramCacheKey.bind(m);
+  m.onBeforeCompile = (sh, renderer) => {
+    prev(sh, renderer);
+    sh.uniforms.uBake = bakeUniform;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake;\nvarying vec3 vBake;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBake;\nuniform float uBake;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vBake * diffuseColor.rgb * uBake;');
+  };
+  m.customProgramCacheKey = () => `${prevKey()}-wgbake`;
+  m.needsUpdate = true;
+  return m;
 }

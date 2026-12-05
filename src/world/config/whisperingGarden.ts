@@ -28,6 +28,8 @@ export interface GardenConfig {
   footprints: { seed: number; trails: { points: [number, number][] }[] };
   teaStone: { x: number; z: number; rot: number; size: [number, number, number]; thermos: boolean; cups: number };
   basket: { x: number; z: number; rot: number; cones: number };
+  pots: { x: number; z: number; width: number; plant: string }[];
+  platform: { height: number; rug: boolean };
   sign: { x: number; z: number; rot: number; width: number; height: number; postHeight: number; variant: string; textures: Record<string, string> };
   snowfall: { count: number; size: number; speed: number; radius: number };
   lod: { farDistance: number; hysteresis: number };
@@ -119,7 +121,8 @@ export function resolveGarden(slots?: LayoutSlot[], cfg: GardenConfig = GARDEN):
 
 /* ---------- seats, anchors ---------- */
 
-export const SEAT_HEIGHT = { bench: 0.45, stone: 0.42, chair: 0.47 };
+/** Seat heights; the chair stands on the storytelling corner's 10 cm platform and has a cushion. */
+export const SEAT_HEIGHT = { bench: 0.45, stone: 0.42, chair: 0.62 };
 
 /** Sitting spots of one seat (local): benches give 2 or 3 along their length, stones 1. y = seat height. */
 export function sitSpots(s: Seat): { x: number; y: number; z: number; facing: number }[] {
@@ -198,7 +201,7 @@ export type Collider =
   | { kind: 'circle'; id: string; x: number; z: number; r: number };
 
 /** Benches' and the chair's footprint depth (local, metres). Roof posts sit inside it. */
-export const BENCH_DEPTH = { log: 0.42, slate_roof: 0.62, carved_back: 0.56, plank_back: 0.56 } as const;
+export const BENCH_DEPTH = { log: 0.42, slate_roof: 0.74, carved_back: 0.56, plank_back: 0.56 } as const;
 
 /** Edge stones as boxes along the arc (local). */
 export function edgeSegments(cfg: GardenConfig = GARDEN): { x: number; z: number; rot: number; len: number }[] {
@@ -216,10 +219,12 @@ export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig
   out.push({ kind: 'box', id: 'storyteller_chair', x: st.x, z: st.z, hx: 0.36, hz: 0.33, rot: st.rot * DEG });
   g.seats.forEach((s, i) => {
     if (s.kind === 'stone_seat') out.push({ kind: 'circle', id: `stone_${i}`, x: s.x, z: s.z, r: Math.max(s.size?.[0] ?? 0.6, s.size?.[2] ?? 0.5) / 2 });
-    else out.push({ kind: 'box', id: `bench_${i}`, x: s.x, z: s.z, hx: (s.length ?? 1.5) / 2 + 0.08, hz: BENCH_DEPTH[s.style ?? 'plank_back'] / 2, rot: s.rot * DEG });
+    else out.push({ kind: 'box', id: `bench_${i}`, x: s.x, z: s.z, hx: (s.length ?? 1.5) / 2 + (s.style === 'slate_roof' ? 0.12 : 0.08), hz: BENCH_DEPTH[s.style ?? 'plank_back'] / 2, rot: s.rot * DEG });
   });
   for (const l of g.lanterns) if (l.mount !== 'ground') out.push({ kind: 'circle', id: `lantern_${l.id}`, x: l.x, z: l.z, r: l.mount === 'stone' ? 0.3 : 0.12 });
   const t = cfg.teaStone;
+  for (const [i, p] of cfg.pots.entries()) out.push({ kind: 'circle', id: `pot_${i}`, x: p.x, z: p.z, r: p.width / 2 + 0.02 });
+  out.push({ kind: 'circle', id: 'basket', x: cfg.basket.x, z: cfg.basket.z, r: 0.19 });
   out.push({ kind: 'box', id: 'tea_stone', x: t.x, z: t.z, hx: t.size[0] / 2, hz: t.size[2] / 2, rot: t.rot * DEG });
   const sg = cfg.sign, sr = sg.rot * DEG;
   for (const side of [-1, 1]) {

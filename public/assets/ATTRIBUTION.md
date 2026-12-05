@@ -2703,3 +2703,27 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: own-work
 - Source: own-work
 - Changes: Sign lettering drawn in code with Tiro Devanagari Hindi (The Indigo Project Authors / Tiro Typeworks, OFL-1.1, https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi), baked to KTX2 by tools/garden/bake_sign.mjs.
+
+## model-rock-scan-07
+
+- File: `models/props/rock-scan-07.glb`
+- Author: Jenelle van Heerden (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/rock_07
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 10% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (5530 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-07.pdf
+
+## model-rock-scan-09
+
+- File: `models/props/rock-scan-09.glb`
+- Author: Jenelle van Heerden (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/rock_09
+- Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 10% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (5144 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-09.pdf
+
+## model-pot-terracotta
+
+- File: `models/props/pot-terracotta.glb`
+- Author: Amal Kumar (Poly Haven)
+- Licence: CC0-1.0
+- Source: https://polyhaven.com/a/planter_pot_clay
+- Changes: Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3080 triangles). Licence snapshot: assets-src/licences/2026-12-05_pot-terracotta.pdf

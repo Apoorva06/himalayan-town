@@ -42,7 +42,7 @@ const at = { x: -1.65, z: -34.5, rotY: 0 };
   sign posts, 14 edge segments, trunks, shrubs) and `blockedWorld(wx, wz, at, r)`; exact for any `rotY` (tested against
   three.js `rotation.y`).
 - **Anchors** (`gardenAnchors(at)`): `storyteller_seat`, `listener_seats[]` (15: benches 2–3 sit spots each, stones 1;
-  `{ id, x, y = seat height, z, facing }`), `seats` (all), `sound_quiet_zone` (ellipse `x, z, rx 9.4, rz 6.0, rotY`,
+  `{ id, x, y = seat height, z, facing }`), `seats` (all), `sound_quiet_zone` (ellipse `x, z, rx 10, rz 7.5, rotY`, centre (0, −2.6) local,
   `zoneTags ['quiet']`, `musicAllowance 0`, `soundAllowance 0`). `inQuietZone(wx, wz, at)` tests a point.
 - **Light:** no real lights. `gardenLightSource(at)` = one data source for the 5-light pool (the storyteller's lantern,
   `#ffb066`, intensity 1.1, distance 6, decay 2, y 0.35).
@@ -51,16 +51,37 @@ const at = { x: -1.65, z: -34.5, rotY: 0 };
 
 ## Decisions and notes for the user
 
-- **Hindi name.** "फुसफुसाता बाग़" is correct (masculine बाग़, nukta shaped correctly with Tiro Devanagari Hindi), but it reads
-  like a translation. Proposed alternative: **"किस्सों का बाग़"** (garden of tales), more natural and closer to the purpose.
-  Both are baked; switch in the review panel (Sign) or `sign.variant`.
+- **Hindi name.** Default **"किस्सों का बाग़"** (garden of tales, user decision 5 Dec); "फुसफुसाता बाग़" stays switchable
+  (review panel, `sign.variant`).
 - **Seats vs the drawn slots.** The drawn slots repeat neighbouring angle steps (−14.9/−15.1°), turns (−15/−15°) and
   spacings (1.53/1.55/1.53 m), and stone 2 stood in front of the slate bench. Six seats are nudged ≤ 0.3 m / 4°
   (`seatsNote`); suggested for the layout.
-- **Quiet ellipse.** The layout's ellipse (centre at the layout centre, 9.4 × 6.0 m) leaves the back benches (z −6.4) and
-  the stone edge just outside. Suggested: centre (0, −2.6) local, radii 10 × 7.5 (`zone.suggested*`).
+- **Quiet ellipse (adopted 5 Dec).** Centre (0, −2.6) local, radii 10 × 7.5, so every seat and the edge are inside.
+  **V04:** update drawing_plan.json `whisperingGarden` (it still has the layout centre and 9.4 × 6.0).
 - **Upper path.** The drawn upper path crosses the garden's open side (local z 0.8–4.3); the sign, entrance lantern and
   trodden entrance stop at its edge.
 - **Vegetation** comes from the shared library (`worktree-trees`, merged): deodar, Himalayan blue pine, sweet box, bare
   shrub, ferns, dry grass, moss, fallen pine cones (also heaped in the wicker basket). Those items are still
   `READY_FOR_REVIEW` in the library.
+
+## Visual refinement (5 Dec 2026, user review)
+
+- **Furniture:** chamfered, hand-planed timber (grain along each piece), splayed legs and stretchers; wool cushions
+  (Gaddi check, Himalayan twill), a Kullu-border throw folded over the carved bench's arm, the draped blanket.
+- **Pergola:** four posts with knee braces, two top plates, five rafters, boarded slate roof with a snow cushion, a carved
+  fascia with drops, and two small lanterns hanging on fine chains.
+- **Storytelling corner:** a 10 cm platform of irregular flags with a dhurrie rug, the chair (now with a cushion; seat
+  anchor y 0.62), its lantern, the basket heaped with cones, two terracotta pots of sweet box, two young blue pines framing it.
+- **Light:** each lantern's warm light is baked into the furniture, stones, snow and cones (vertex/instance `bake`,
+  scaled by `glow`), plus warm pools under every lantern and one broad faint pool over the circle. Still no real lights.
+- **Ground:** snow drifts against both sides of the edge, behind benches and legs and behind the stone seats; thinner snow
+  with needle litter and earth under the trees; scanned exposed stones; footprints.
+- **Pine cones (own work):** blue-pine shape (20 cm, curved, 66 open scales, ~740 triangles, warm brown with lighter scale
+  tips, snow-dusted when lying outside), instanced: clusters under the 5 blue pines, by the bench legs, on the edge, two
+  on the log bench, a heap in the basket. Not yet hanging in the pines (needs branch positions from the library).
+- **Assets (CC0, Poly Haven, through `prepareLibraryProp`, in the manifest):** `rock-scan-07`, `rock-scan-09` (seat
+  stones, tea stone, cairn, exposed stones), `pot-terracotta`. Fetch: `python tools/garden/fetch_models.py`, then
+  `node tools/models/process.mjs rock-scan-07 rock-scan-09 pot-terracotta`.
+- **For the vegetation library (not fixable in the garden):** blue-pine and deodar needle cards still read flat and
+  feathery up close; alpha-to-coverage is switched on in the high tier here (softer edges). Snow on the tiers is raised to
+  0.7 in the preview only (library default 0.55).

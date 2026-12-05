@@ -3714,6 +3714,39 @@
       "addedOn": "2026-12-05",
       "modifications": "Carved, painted lettering for the Whispering Garden sign ('The Whispering Garden' / 'किस्सों का बाग़'), drawn in code (src/world/places/whisperingGarden/textures.ts drawSign) with Tiro Devanagari Hindi (OFL-1.1, rendered text: no font file shipped here) and baked to KTX2 UASTC by tools/garden/bake_sign.mjs; 1024x512 master in assets-src/whispering-garden/.",
       "budget": "texture"
+    },
+    {
+      "id": "model-rock-scan-07",
+      "file": "models/props/rock-scan-07.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/rock_07",
+      "author": "Jenelle van Heerden (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-05",
+      "modifications": "Converted from the Poly Haven 1K glTF to GLB; reduced to about 5% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3194 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-07.pdf",
+      "budget": "building"
+    },
+    {
+      "id": "model-rock-scan-09",
+      "file": "models/props/rock-scan-09.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/rock_09",
+      "author": "Jenelle van Heerden (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-05",
+      "modifications": "Converted from the Poly Haven 1K glTF to GLB; reduced to about 5% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (2994 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-09.pdf",
+      "budget": "building"
+    },
+    {
+      "id": "model-pot-terracotta",
+      "file": "models/props/pot-terracotta.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/planter_pot_clay",
+      "author": "Amal Kumar (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-05",
+      "modifications": "Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3080 triangles). Licence snapshot: assets-src/licences/2026-12-05_pot-terracotta.pdf",
+      "budget": "building"
     }
   ]
 }

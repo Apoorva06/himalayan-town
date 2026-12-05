@@ -26,19 +26,22 @@ const EYE = params.get('eye') === '1';
 
 /** Review cameras (garden local frame). */
 export const SHOTS: Record<string, { pos: [number, number, number]; look: [number, number, number]; fov: number }> = {
-  overview: { pos: [3.5, 5.2, 9.5], look: [-0.2, 0.4, -4.2], fov: 50 },
   entrance: { pos: [-2.25, 1.6, 2.4], look: [0.2, 0.9, -4.5], fov: 55 },
+  corner: { pos: [-0.35, 1.45, -4.45], look: [0.35, 0.72, -1.45], fov: 52 },
+  pergola: { pos: [0.55, 1.55, -3.55], look: [-1.25, 1.05, -6.1], fov: 52 },
   seated: { pos: [-1.05, 1.18, -5.75], look: [0.3, 0.85, -1.5], fov: 58 },
-  chair: { pos: [1.15, 1.2, -2.95], look: [0.3, 0.78, -1.62], fov: 44 },
+  cones: { pos: [-1.2, 0.72, -2.25], look: [-0.5, 0.16, -1.3], fov: 42 },
+  chair: { pos: [1.15, 1.25, -2.95], look: [0.3, 0.85, -1.62], fov: 44 },
+  overview: { pos: [3.5, 5.2, 9.5], look: [-0.2, 0.4, -4.2], fov: 50 },
   far: { pos: [4, 4, 46], look: [0, 1, -3], fov: 35 },
   top: { pos: [0, 15, -3.3], look: [0, 0, -3.4], fov: 60 },
 };
 
 const TIMES: Record<Time, { sun: [number, number, number]; sky: boolean; dir: { color: string; intensity: number }; hemi: [string, string, number]; fog: string; fogNear: number; glow: number; light: 'dusk' | 'twilight' | 'night'; bg: string; stars: boolean }> = {
   dusk: { sun: [-60, 7, 80], sky: true, dir: { color: '#ffb877', intensity: 2.3 }, hemi: ['#b4c2e2', '#8a8296', 0.95], fog: '#d4b2a6', fogNear: 25, glow: 0.45, light: 'dusk', bg: '#caa7a6', stars: false },
-  twilight: { sun: [-60, -2, 80], sky: true, dir: { color: '#9fb4e4', intensity: 0.7 }, hemi: ['#9aaad8', '#6a6c8c', 1.25], fog: '#5d6890', fogNear: 20, glow: 0.85, light: 'twilight', bg: '#4a5276', stars: false },
-  evening: { sun: [-60, -6, 80], sky: true, dir: { color: '#8a9fd6', intensity: 0.5 }, hemi: ['#8494c8', '#5a6084', 1.05], fog: '#3f4766', fogNear: 16, glow: 1.0, light: 'twilight', bg: '#363d5c', stars: false },
-  night: { sun: [0, -30, 0], sky: false, dir: { color: '#a8bcf0', intensity: 0.35 }, hemi: ['#4a5a8c', '#343a5a', 0.75], fog: '#141a2c', fogNear: 14, glow: 1.25, light: 'night', bg: '#0b1020', stars: true },
+  twilight: { sun: [-60, -2, 80], sky: true, dir: { color: '#a8b4d8', intensity: 0.6 }, hemi: ['#9ca6c8', '#6e6a78', 1.15], fog: '#646a86', fogNear: 20, glow: 0.85, light: 'twilight', bg: '#4a5276', stars: false },
+  evening: { sun: [-60, -6, 80], sky: true, dir: { color: '#98a4c8', intensity: 0.42 }, hemi: ['#8a92b0', '#5e5a66', 0.95], fog: '#4a4e64', fogNear: 16, glow: 1.0, light: 'twilight', bg: '#363d5c', stars: false },
+  night: { sun: [0, -30, 0], sky: false, dir: { color: '#aab6dc', intensity: 0.32 }, hemi: ['#4e5878', '#3a3844', 0.75], fog: '#161a28', fogNear: 14, glow: 1.25, light: 'night', bg: '#0b1020', stars: true },
 };
 
 export const stats = { fps: 0, calls: 0, triangles: 0, geometries: 0, textures: 0, programs: 0, points: 0, ready: false, pointLights: 0 };
@@ -155,6 +158,7 @@ function Lighting({ time }: { time: Time }) {
     setGlowForLight(t.light);
     scene.background = t.sky ? null : new THREE.Color(t.bg);
     vegUniforms.uSunColor.value.set(t.dir.color);
+    vegUniforms.uSnow.value = 0.7; // a little more snow resting on the tiers than the library default (0.55)
     // lanterns tint nearby foliage (the vegetation shader's fake lantern term, no real light)
     const g = resolveGarden();
     setLanterns(g.lanterns.slice(0, 4).map((l) => { const p = lanternPose(l); return { x: p.x, y: p.y + 0.15, z: p.z, intensity: 0.6 * t.glow * l.glow }; }));
@@ -207,7 +211,7 @@ function ReviewPanel({ review, setReview, signVariant, setSignVariant }: { revie
           <input value={review.items[k].note} onChange={(e) => note(k, e.target.value)} placeholder="note" style={{ width: '100%', marginTop: 2, fontSize: 11, background: '#222', color: '#eee', border: '1px solid #444' }} />
         </div>
       ))}
-      <div style={{ margin: '6px 0' }}>Sign: {['phusphusata', 'kisson'].map((v) => (
+      <div style={{ margin: '6px 0' }}>Sign: {['kisson', 'phusphusata'].map((v) => (
         <button key={v} onClick={() => setSignVariant(v)} style={{ fontSize: 11, marginLeft: 4, background: signVariant === v ? '#f0c060' : '#333', color: signVariant === v ? '#111' : '#ddd', border: 0, borderRadius: 3 }}>
           {v === 'phusphusata' ? 'फुसफुसाता बाग़' : 'किस्सों का बाग़'}
         </button>
@@ -243,8 +247,8 @@ export default function GardenPreview() {
         <Surroundings time={time} />
         <WhisperingGarden glow={TIMES[time].glow} hidden={hidden} signVariant={signVariant} quality={QUALITY} onReady={onReady} />
         {/* 1.7 m figures: the storyteller seated, three listeners seated, two standing at the edge */}
-        {shot !== 'chair' && <Figure x={anchors.storyteller_seat.x} y={anchors.storyteller_seat.y} z={anchors.storyteller_seat.z} facing={anchors.storyteller_seat.facing} seated />}
-        {[l[1], l[5], l[9]].filter(Boolean).map((a, i) => <Figure key={i} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
+        {shot !== 'chair' && shot !== 'corner' && shot !== 'cones' && <Figure x={anchors.storyteller_seat.x} y={anchors.storyteller_seat.y} z={anchors.storyteller_seat.z} facing={anchors.storyteller_seat.facing} seated />}
+        {shot !== 'pergola' && shot !== 'cones' && [l[1], l[5], l[9]].filter(Boolean).map((a, i) => <Figure key={i} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
         <Figure x={-4.9} z={-1.2} facing={2.1} />
         <Figure x={4.6} z={-1.9} facing={-2.0} />
         <Walker shot={shot} />
@@ -254,8 +258,8 @@ export default function GardenPreview() {
       {showUi && (
         <>
           <div style={{ position: 'fixed', top: 12, left: 12, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
-            <div style={{ fontSize: 22 }}>The Whispering Garden · फुसफुसाता बाग़ (dev preview)</div>
-            <div style={{ fontSize: 13, opacity: 0.85 }}>W/S or ↑/↓ walk · A/D or ←/→ turn · Shift run · &eye=1 eye level · &q=low · &shot=overview|entrance|seated|chair|far</div>
+            <div style={{ fontSize: 22 }}>The Whispering Garden · किस्सों का बाग़ (dev preview)</div>
+            <div style={{ fontSize: 13, opacity: 0.85 }}>W/S or ↑/↓ walk · A/D or ←/→ turn · Shift run · &eye=1 eye level · &q=low · &shot=entrance|corner|pergola|seated|cones|chair|overview|far</div>
             <div style={{ marginTop: 6 }}>{(Object.keys(TIMES) as Time[]).map((k) => (
               <button key={k} onClick={() => setTime(k)} style={{ marginRight: 4, background: time === k ? '#d7b98a' : '#333', color: time === k ? '#111' : '#ddd', border: 0, borderRadius: 3, padding: '2px 6px' }}>
                 {k === 'dusk' ? 'golden dusk' : k === 'twilight' ? 'blue twilight' : k === 'night' ? 'starry night' : 'lantern-evening'}

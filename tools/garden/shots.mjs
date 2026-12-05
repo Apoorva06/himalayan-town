@@ -32,7 +32,7 @@ async function open(query) {
 if (args[0] === 'perf') {
   const rows = []
   for (const q of ['high', 'low']) {
-    for (const shot of ['overview', 'entrance', 'seated', 'far']) {
+    for (const shot of ['overview', 'entrance', 'corner', 'seated', 'far']) {
       await open(`&q=${q}&shot=${shot}&time=evening`)
       await page.waitForTimeout(5000)
       const s = await page.evaluate(() => ({ ...window.__garden, gpu: (() => { const g = document.querySelector('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown' })() }))
@@ -42,7 +42,7 @@ if (args[0] === 'perf') {
   }
   writeFileSync(path.join(OUT, 'perf.json'), JSON.stringify({ date: new Date().toISOString(), note: 'preview scene incl. surroundings and 6 figures; vsync off', rows }, null, 1))
 } else {
-  const list = args[0] === 'one' ? [[args[1], args[2] ?? 'evening']] : ['overview', 'entrance', 'seated', 'chair'].flatMap((s) => [[s, 'dusk'], [s, 'evening']])
+  const list = args[0] === 'one' ? [[args[1], args[2] ?? 'evening']] : ['entrance', 'corner', 'pergola', 'seated', 'cones', 'overview'].flatMap((s) => [[s, 'dusk'], [s, 'evening']])
   for (const [shot, time] of list) {
     await open(`&shot=${shot}&time=${time}`)
     await page.screenshot({ path: path.join(OUT, `${shot}__${time}.png`) })
