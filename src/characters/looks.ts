@@ -124,7 +124,7 @@ export const LOOKS: Look[] = [
   {
     id: 'fairy', title: 'Fairy (Himalayan light spirit)', group: 'Hosts', build: 'fairy', height: 1.56,
     sleeves: 'long', garment: 'long', hair: 'long',
-    colours: { skin: '#efdccb', hair: '#f1e2bc', top: '#f4f0fb', sleeve: '#eef0fb', bottom: '#e9e6f6', shin: '#e9e6f6', shoe: '#e9e6f6', eye: '#3a3040', lip: '#c48a7e' },
+    colours: { skin: '#e8cdb6', hair: '#e6cf98', top: '#e7e2f2', sleeve: '#dfe4f4', bottom: '#d9d6ee', shin: '#d4d8ef', shoe: '#d4d8ef', eye: '#2e2838', lip: '#b87a6e' },
     accent: ['#d8c27a', '#a8c8e8'], attach: ['wings', 'aura'], glow: '#cfe0ff',
     status: 'design to be approved', note: 'Stand-in: a soft, light-filled spirit, not a cartoon: pale robes that glow faintly (emissive only, no lights), translucent veined wings, a halo of slow motes.',
   },

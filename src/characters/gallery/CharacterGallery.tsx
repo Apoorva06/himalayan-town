@@ -53,11 +53,11 @@ function LookView({ look, clip }: { look: string; clip: string }) {
 }
 
 /** A minimal stage for routines: counter for standing work, chair + table for seated work. */
-function Stage({ pose, station }: { pose: string; station?: string }) {
+function Stage({ pose, station, counter = true }: { pose: string; station?: string; counter?: boolean }) {
   const g = useMemo(() => {
     const grp = new THREE.Group()
     const wood = new THREE.MeshStandardMaterial({ color: '#7a5636', roughness: 0.8 })
-    if (pose === 'stand') {
+    if (pose === 'stand' && counter) {
       const c = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.92, 0.5), wood); c.position.set(0, 0.46, 0.62); grp.add(c)
       if (station === 'chai') {
         const mortar = makeProp('diya'); mortar.scale.setScalar(2.2); mortar.position.set(0.06, 0.92, 0.5); grp.add(mortar)
@@ -186,7 +186,7 @@ export default function CharacterGallery() {
           <Suspense fallback={null}>
             {sel.kind === 'look' && <LookView look={sel.id} clip="breath" />}
             {sel.kind === 'clip' && <LookView look={look} clip={sel.id} />}
-            {sel.kind === 'routine' && npc && at && <><NpcView key={sel.id + (routine ?? '')} def={npc} at={at} clock={clock} speed={speed} routine={routine} tier="frame" onRuntime={onRuntime} /><Stage pose={at.pose} station={npc.station} /></>}
+            {sel.kind === 'routine' && npc && at && <><NpcView key={sel.id + (routine ?? '')} def={npc} at={at} clock={clock} speed={speed} routine={routine} tier="frame" onRuntime={onRuntime} /><Stage pose={at.pose} station={npc.station} counter={!npc.bench} /></>}
             {sel.kind === 'player' && <PlayerRig look={look} speed={() => (live.playing ? live.playerSpeed : 0)} />}
           </Suspense>
           <OrbitControls ref={controls} makeDefault />

@@ -19,7 +19,7 @@ const CLIPS = [...HAND_KEYED, ...CHARACTER_CLIPS]
  */
 export function clothMaterial(look: Look, metre: number, up: THREE.Vector3): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, flatShading: false })
-  if (look.glow) { m.emissive = new THREE.Color(look.glow); m.emissiveIntensity = 0.35 }
+  if (look.glow) { m.emissive = new THREE.Color(look.glow); m.emissiveIntensity = 0.14 }
   const uniforms = { uUp: { value: up.clone() }, uMetre: { value: metre }, uA1: { value: new THREE.Color(look.accent[0]) }, uA2: { value: new THREE.Color(look.accent[1]) } }
   m.userData.uniforms = uniforms
   m.onBeforeCompile = (s) => {
