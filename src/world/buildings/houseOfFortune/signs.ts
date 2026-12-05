@@ -33,8 +33,8 @@ export const REGIONS: Record<string, [number, number, number, number]> = {
   card: [496, 560, 480, 628],
   blade: [992, 560, 512, 512],
   kundali: [1520, 560, 512, 512],
-  plaqueTarot: [992, 1088, 512, 198],
-  plaqueAstro: [1520, 1088, 512, 198],
+  plaqueTarot: [992, 1630, 512, 256],
+  plaqueAstro: [1520, 1630, 512, 256],
   serving: [992, 1300, 512, 307],
   manuscript: [1520, 1300, 512, 315],
   starchart: [0, 1210, 700, 500],
@@ -175,10 +175,9 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
     within(name, (w, h) => {
       woodPanel(g, w, h, P.walnut, name.length * 7, 0.15);
       brassBorder(g, w, h, 10, 4);
-      // scaled to fit inside the brass border (Astrology · ज्योतिष is the longest)
-      g.font = `400 64px ${SERIF}`;
-      const label = `${S.rooms[room].en}  ·  ${S.rooms[room].hi}`, fit = Math.min(1, (w - 70) / g.measureText(label).width);
-      g.save(); g.translate(w / 2, 0); g.scale(fit, 1); text(g, label, 0, h / 2 + 4, `400 64px ${SERIF}`, P.parchment); g.restore();
+      // two rows (English above Devanagari) with comfortable margins inside the brass border
+      text(g, S.rooms[room].en, w / 2, h * 0.37, `400 70px ${SERIF}`, P.parchment);
+      text(g, S.rooms[room].hi, w / 2, h * 0.72, `400 66px ${SERIF}`, P.brass);
     });
   }
   within('serving', (w, h) => {
