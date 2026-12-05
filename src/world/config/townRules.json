@@ -1,0 +1,118 @@
+{
+ "comment": "Town arrangement rules (agreed with the user 5 Dec 2026; research: docs/layout/HIMACHAL_TOWN_PATTERNS.md). valleyDeg: the one direction every house faces (three.js rotation.y in degrees; 0 = the front faces +z, south: downhill, the valley and the winter sun), within houseToleranceDeg, adjusted to its lane. corridors: views no building may stand in (band = from/to with a width in metres; disc = centre and radius). commercial: buildings whose fronts must be seen from the walking routes (visibility metric: route points every sampleStep metres, front and sign seen unblocked within visibleWithin metres and within signAngleDeg of the front's normal). shopThemes: the six entrance shops being built on worktree-shops (labels until their kit lands).",
+ "valleyDeg": 0,
+ "houseToleranceDeg": 15,
+ "hamletGap": [
+  2,
+  4
+ ],
+ "sampleStep": 2,
+ "visibleWithin": 25,
+ "signAngleDeg": 70,
+ "routeKinds": [
+  "street",
+  "main",
+  "secondary"
+ ],
+ "corridors": [
+  {
+   "id": "arrival_tree",
+   "label": "Arrival → square and the fir",
+   "kind": "band",
+   "from": [
+    0,
+    51.4
+   ],
+   "to": [
+    -5,
+    -5
+   ],
+   "width": 2.5,
+   "colour": "#ffd27a"
+  },
+  {
+   "id": "square_stage",
+   "label": "Square → main stage",
+   "kind": "band",
+   "from": [
+    -0.2,
+    0
+   ],
+   "to": [
+    13,
+    -3
+   ],
+   "width": 5,
+   "colour": "#ff9f6a",
+   "of": [
+    "main_stage"
+   ]
+  },
+  {
+   "id": "square_mountains",
+   "label": "Square → mountains and the distant waterfall (north, over the garden path)",
+   "kind": "band",
+   "from": [
+    -0.2,
+    0
+   ],
+   "to": [
+    -9,
+    -40
+   ],
+   "width": 3,
+   "colour": "#9fc3ff"
+  },
+  {
+   "id": "balcony_bridge",
+   "label": "Café balcony → explorers' bridge",
+   "kind": "band",
+   "from": [
+    32.3,
+    -18.5
+   ],
+   "to": [
+    35.6,
+    -28.6
+   ],
+   "width": 3,
+   "colour": "#8fe3d0",
+   "of": [
+    "international_cafe"
+   ]
+  },
+  {
+   "id": "stars_sky",
+   "label": "Stargazing terrace → open sky",
+   "kind": "disc",
+   "centre": [
+    29,
+    -56
+   ],
+   "r": 8,
+   "colour": "#c9b8ff"
+  }
+ ],
+ "commercial": [
+  "craft_shop_1",
+  "craft_shop_2",
+  "craft_shop_3",
+  "craft_shop_4",
+  "craft_shop_5",
+  "craft_shop_6",
+  "international_cafe",
+  "mountain_table",
+  "chitthi_ghar",
+  "fortune_cabin",
+  "art_studio",
+  "bookshop"
+ ],
+ "shopThemes": {
+  "craft_shop_1": "Pashmina & Shawls",
+  "craft_shop_2": "Papier-mâché & Kashmiri Crafts",
+  "craft_shop_3": "Kahwa, Saffron & Kangra Tea",
+  "craft_shop_4": "Kullu Woollens",
+  "craft_shop_5": "The Everlasting Garden (crochet)",
+  "craft_shop_6": "Guest Artisan Pop-up (incl. Himalayan art)"
+ }
+}

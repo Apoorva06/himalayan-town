@@ -1,0 +1,175 @@
+{
+ "seconds": 30,
+ "groupsMs": {
+  "other JavaScript": 32305,
+  "idle": 12020,
+  "garbage collection": 1071,
+  "app scene building (build*, procedural geometry, canvas textures)": 614,
+  "three.js renderer (projecting, sorting, state)": 558,
+  "text (troika)": 196,
+  "React (mounting components)": 13,
+  "model loading and decoding (GLTF, meshopt, KTX2, images)": 8
+ },
+ "topFunctions": [
+  [
+   "onFirstUse (index-CtHigNA6.js:57384)",
+   24341
+  ],
+  [
+   "(idle) (:-1)",
+   10841
+  ],
+  [
+   "(program) (:-1)",
+   1180
+  ],
+  [
+   "BufferAttribute (index-CtHigNA6.js:23593)",
+   1098
+  ],
+  [
+   "(garbage collector) (:-1)",
+   1071
+  ],
+  [
+   "setPolygonOffset (index-CtHigNA6.js:59337)",
+   660
+  ],
+  [
+   "refreshFogUniforms (index-CtHigNA6.js:61490)",
+   483
+  ],
+  [
+   "LinearToSRGB (index-CtHigNA6.js:16341)",
+   385
+  ],
+  [
+   "(anonymous) (index-CtHigNA6.js:96560)",
+   326
+  ],
+  [
+   "fromBufferAttribute (index-CtHigNA6.js:15736)",
+   272
+  ],
+  [
+   "toNonIndexed (index-CtHigNA6.js:25312)",
+   218
+  ],
+  [
+   "rotateX (index-CtHigNA6.js:24962)",
+   214
+  ],
+  [
+   "getUv (index-CtHigNA6.js:84468)",
+   203
+  ],
+  [
+   "computeBoundingSphere (index-CtHigNA6.js:25116)",
+   197
+  ],
+  [
+   "setIndex (index-CtHigNA6.js:24818)",
+   191
+  ],
+  [
+   "convertBufferAttribute (index-CtHigNA6.js:25313)",
+   187
+  ],
+  [
+   "getProgramCacheKeyBooleans (index-CtHigNA6.js:57849)",
+   183
+  ],
+  [
+   "(anonymous) (index-CtHigNA6.js:92302)",
+   177
+  ],
+  [
+   "write (index-CtHigNA6.js:88662)",
+   166
+  ],
+  [
+   "(anonymous) (index-CtHigNA6.js:88562)",
+   155
+  ],
+  [
+   "copy (index-CtHigNA6.js:14996)",
+   155
+  ],
+  [
+   "useStore$1 (index-CtHigNA6.js:65778)",
+   149
+  ],
+  [
+   "setStyle (index-CtHigNA6.js:21805)",
+   127
+  ],
+  [
+   "BoxGeometry (index-CtHigNA6.js:32410)",
+   121
+  ],
+  [
+   "buildPlane (index-CtHigNA6.js:32448)",
+   113
+  ],
+  [
+   "add (index-CtHigNA6.js:84256)",
+   106
+  ],
+  [
+   "(anonymous) (index-CtHigNA6.js:88251)",
+   101
+  ],
+  [
+   "makeRotationFromEuler (index-CtHigNA6.js:18941)",
+   92
+  ],
+  [
+   "Float32BufferAttribute (index-CtHigNA6.js:24335)",
+   90
+  ],
+  [
+   "getContext (index-CtHigNA6.js:62708)",
+   80
+  ],
+  [
+   "build (index-CtHigNA6.js:84310)",
+   76
+  ],
+  [
+   "setXY (index-CtHigNA6.js:23980)",
+   72
+  ],
+  [
+   "snowSlope (index-CtHigNA6.js:84617)",
+   72
+  ],
+  [
+   "setAttribute (index-CtHigNA6.js:24860)",
+   66
+  ],
+  [
+   "normalizeNormals (index-CtHigNA6.js:25298)",
+   63
+  ],
+  [
+   "RoundedBoxGeometry (index-CtHigNA6.js:84503)",
+   61
+  ],
+  [
+   "(anonymous) (index-CtHigNA6.js:88604)",
+   61
+  ],
+  [
+   "PerfPanel (index-CtHigNA6.js:96658)",
+   59
+  ],
+  [
+   "getX (index-CtHigNA6.js:23886)",
+   58
+  ],
+  [
+   "Uint16BufferAttribute (index-CtHigNA6.js:24183)",
+   57
+  ]
+ ]
+}

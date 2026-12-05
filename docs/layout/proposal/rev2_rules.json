@@ -1,0 +1,103 @@
+{
+ "current": {
+  "walkingPoints": 253,
+  "visibility": {
+   "craft_shop_1": 7.5,
+   "craft_shop_2": 8.7,
+   "craft_shop_3": 20.6,
+   "craft_shop_4": 6.3,
+   "craft_shop_5": 18.6,
+   "craft_shop_6": 15.8,
+   "international_cafe": 6.3,
+   "mountain_table": 28.1,
+   "chitthi_ghar": 4,
+   "fortune_cabin": 8.3,
+   "art_studio": 34,
+   "bookshop": 3.2
+  },
+  "visibilityAverage": 13.4,
+  "corridors": {
+   "arrival_tree": [
+    "craft_shop_3"
+   ],
+   "square_stage": [],
+   "square_mountains": [
+    "gallery_house_1",
+    "gallery_house_2"
+   ],
+   "balcony_bridge": [],
+   "stars_sky": [
+    "temple"
+   ]
+  },
+  "overlaps": {
+   "pairs": [
+    [
+     "gallery_house_1",
+     "gallery_house_2"
+    ],
+    [
+     "granary_farm_1",
+     "granary_farm_2"
+    ],
+    [
+     "granary_bonfire_1",
+     "granary_bonfire_2"
+    ]
+   ],
+   "onRoad": [
+    "mountain_table",
+    "gallery_house_1",
+    "gallery_house_2",
+    "bookshop",
+    "international_cafe",
+    "trail_cottage",
+    "farmhouse",
+    "koti_banal_tower"
+   ]
+  },
+  "blockedFronts": {
+   "bookshop": [
+    "gallery_house_2"
+   ]
+  },
+  "offValley": [
+   "welcome_host_cottage",
+   "gallery_house_2",
+   "farmhouse",
+   "granary_farm_3",
+   "granary_bonfire_1",
+   "granary_bonfire_2"
+  ]
+ },
+ "revision2": {
+  "walkingPoints": 257,
+  "visibility": {
+   "craft_shop_1": 7.8,
+   "craft_shop_2": 18.3,
+   "craft_shop_3": 24.5,
+   "craft_shop_4": 11.3,
+   "craft_shop_5": 13.2,
+   "craft_shop_6": 10.5,
+   "international_cafe": 14.4,
+   "mountain_table": 17.1,
+   "chitthi_ghar": 37.4,
+   "fortune_cabin": 8.6,
+   "bookshop": 16.3
+  },
+  "visibilityAverage": 16.3,
+  "corridors": {
+   "arrival_tree": [],
+   "square_stage": [],
+   "square_mountains": [],
+   "balcony_bridge": [],
+   "stars_sky": []
+  },
+  "overlaps": {
+   "pairs": [],
+   "onRoad": []
+  },
+  "blockedFronts": {},
+  "offValley": []
+ }
+}

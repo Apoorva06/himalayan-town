@@ -1,0 +1,9228 @@
+{
+ "player": {
+  "x": 23.3,
+  "z": -20.2,
+  "heading": 0.04509632679489653
+ },
+ "stats": {
+  "fps": 18.20609297239872,
+  "avgFps": 6.57916225333837,
+  "low1Fps": 0.3612586250494786,
+  "frameMs": 54.92666666681568,
+  "worstMs": 4483.29999999702,
+  "spikes": 102,
+  "frames": 141,
+  "calls": 1020,
+  "triangles": 822558,
+  "geometries": 782,
+  "textures": 126,
+  "programs": 76,
+  "textureMB": 251.09162666666666,
+  "lights": 10,
+  "shadowLights": 0,
+  "venues": [
+   {
+    "name": "the-mountain-table",
+    "visible": true
+   },
+   {
+    "name": "international-cafe",
+    "visible": true
+   }
+  ],
+  "assets": {
+   "files": 59,
+   "transferredMB": 13.414797,
+   "seconds": 16.5575
+  },
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": "1280×720",
+  "camera": [
+   22.837653225687237,
+   1.95,
+   -22.681679967337164
+  ]
+ },
+ "meshes": [
+  {
+   "path": "Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "9aa149e4",
+   "mat": "ShaderMaterial:SkyShader:",
+   "matId": "c9199915",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "radius": 866.03
+  },
+  {
+   "path": "Mesh",
+   "geo": "ShapeGeometry",
+   "geoId": "c7f36a41",
+   "mat": "MeshStandardMaterial::e9e7f0",
+   "matId": "8d4fa6c9",
+   "tris": 200,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "radius": 353.55
+  },
+  {
+   "path": "Mesh",
+   "geo": "CircleGeometry",
+   "geoId": "85e85598",
+   "mat": "MeshStandardMaterial::c9b8a6",
+   "matId": "331a485e",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "radius": 16
+  },
+  {
+   "path": "Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ad230435",
+   "mat": "MeshStandardMaterial::b7a594",
+   "matId": "e517efe7",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    0,
+    32
+   ],
+   "radius": 16.38
+  },
+  {
+   "path": "Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "8d1d9ddb",
+   "mat": "MeshStandardMaterial::b7a594",
+   "matId": "85f3f9ba",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    0,
+    -12
+   ],
+   "radius": 12.26
+  },
+  {
+   "path": "Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ae7f5796",
+   "mat": "MeshStandardMaterial::b7a594",
+   "matId": "7b22b2bd",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    21,
+    0,
+    1
+   ],
+   "radius": 15.13
+  },
+  {
+   "path": "Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "076e5c8f",
+   "mat": "MeshStandardMaterial::b7a594",
+   "matId": "447e9ac1",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -17,
+    0,
+    28
+   ],
+   "radius": 13.15
+  },
+  {
+   "path": "Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "d9483042",
+   "mat": "MeshStandardMaterial::b7a594",
+   "matId": "78a70381",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    17,
+    0,
+    28
+   ],
+   "radius": 13.15
+  },
+  {
+   "path": "Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "f959a6d9",
+   "mat": "MeshStandardMaterial::b7a594",
+   "matId": "35609380",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -9
+   ],
+   "radius": 9.22
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "a7734091",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "76fb5c18",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -4,
+    2.5,
+    50
+   ],
+   "radius": 2.54
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "3d135888",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "bff441e4",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    4,
+    2.5,
+    50
+   ],
+   "radius": 2.54
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "6ff938ac",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "d82c3f78",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    5.2,
+    50
+   ],
+   "radius": 4.83
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "07c40606",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "CA10B72E",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0,
+    5.2,
+    50.5
+   ],
+   "radius": 4.66
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "e698a82f",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "8b01b9b4",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -4,
+    4.6,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "cf12e88b",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "8a493fe3",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3.5,
+    4.4,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "e4b04150",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "26dec368",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -2.9,
+    4.3,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "e29ec4e1",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "763ca782",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -2.4,
+    4.1,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "c2bc0937",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "abc033a9",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1.9,
+    4,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "fbbaab85",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "2a04e495",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1.3,
+    3.9,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "4ef093b0",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "11ae8214",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -0.8,
+    3.8,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "ffc0f458",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "e9ef0b7c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -0.3,
+    3.8,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "c689af42",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "090e2272",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0.3,
+    3.8,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "aa3b935c",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "6bb67943",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0.8,
+    3.8,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "af41fe27",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "65b6f8d5",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1.3,
+    3.9,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "c639a17f",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "e6634ce8",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1.9,
+    4,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "b09ea2c5",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "7e94ba25",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    2.4,
+    4.1,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "96a2c7af",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "c4d2cb73",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    2.9,
+    4.3,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "0d3303d8",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "7bbc95fe",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3.5,
+    4.4,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "54fa5a87",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "d87e6690",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    4,
+    4.6,
+    50.5
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "96491609",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "7e0b2bcc",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -10.3,
+    1.5,
+    20
+   ],
+   "radius": 2.92
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "152c2b0c",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "e9ccbac4",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    1.5,
+    22.4
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "7081c1ef",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "3210fc68",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    1.5,
+    17.6
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "82f3adc5",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "f3bca49c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    3.2,
+    20
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "97e793bf",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "43d95d07",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    0.5,
+    20
+   ],
+   "radius": 2.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "ee561886",
+   "mat": "MeshStandardMaterial::e7b33a",
+   "matId": "b7529110",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    21.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "09ae5343",
+   "mat": "MeshStandardMaterial::e7b33a",
+   "matId": "e8ddfeb9",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    20.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b6ff4314",
+   "mat": "MeshStandardMaterial::e7b33a",
+   "matId": "befa6eac",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    19.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "4516316a",
+   "mat": "MeshStandardMaterial::e7b33a",
+   "matId": "7b9fea2f",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    18.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "2a090660",
+   "mat": "MeshStandardMaterial::b8232f",
+   "matId": "f54f09a1",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.4,
+    2.6,
+    20
+   ],
+   "radius": 2.6
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "6c1d07b4",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "5be8cc65",
+   "tris": 264,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.6,
+    2.1,
+    18.1
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8bee3f99",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "3f896f42",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.5,
+    3.5,
+    20
+   ],
+   "radius": 2.12
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "97ba00eb",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "DDB3C040",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.4,
+    3.5,
+    20
+   ],
+   "radius": 1.28
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "e0d82621",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "f670275e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -10.3,
+    1.5,
+    28
+   ],
+   "radius": 2.92
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "a21a670d",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "27ccc4f5",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    1.5,
+    30.4
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "ccb7e521",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "f24fcd57",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    1.5,
+    25.6
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "93f433df",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "fa4491af",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    3.2,
+    28
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "bb66931e",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "ae1f2c74",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    0.5,
+    28
+   ],
+   "radius": 2.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "62e58e29",
+   "mat": "MeshStandardMaterial::d9452b",
+   "matId": "f202e7d6",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    29.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "403727d1",
+   "mat": "MeshStandardMaterial::d9452b",
+   "matId": "939c22ab",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    28.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "18f9e2f3",
+   "mat": "MeshStandardMaterial::d9452b",
+   "matId": "3b408824",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    27.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "643bbf24",
+   "mat": "MeshStandardMaterial::d9452b",
+   "matId": "7a3f9cef",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    26.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "46c8e3b8",
+   "mat": "MeshStandardMaterial::e0a21a",
+   "matId": "cdf29a91",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.4,
+    2.6,
+    28
+   ],
+   "radius": 2.6
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "1d43a7be",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "8896404f",
+   "tris": 264,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.6,
+    2.1,
+    26.1
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "7bb29629",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "47ce9716",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.5,
+    3.5,
+    28
+   ],
+   "radius": 2.12
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "d0d3df60",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "81DC88E1",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.4,
+    3.5,
+    28
+   ],
+   "radius": 1.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f0ca02a6",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "72b5a0cf",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -10.3,
+    1.5,
+    36
+   ],
+   "radius": 2.92
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "4984215f",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "a83a8747",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    1.5,
+    38.4
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "5b988c25",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "b670e538",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    1.5,
+    33.6
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "26b90aef",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "135244bd",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -8.5,
+    3.2,
+    36
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "83920795",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "2f70b34f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    0.5,
+    36
+   ],
+   "radius": 2.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "46caba4a",
+   "mat": "MeshStandardMaterial::3f8fd1",
+   "matId": "dc87f054",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    37.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "d4589306",
+   "mat": "MeshStandardMaterial::3f8fd1",
+   "matId": "ccae98a6",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    36.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "7c6dcf85",
+   "mat": "MeshStandardMaterial::3f8fd1",
+   "matId": "472c0f8b",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    35.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "8ea89246",
+   "mat": "MeshStandardMaterial::3f8fd1",
+   "matId": "af685305",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -7.2,
+    1.2,
+    34.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "1aabe391",
+   "mat": "MeshStandardMaterial::2457a8",
+   "matId": "bf56d2a7",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.4,
+    2.6,
+    36
+   ],
+   "radius": 2.6
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "bafa7eae",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "1aff6429",
+   "tris": 264,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.6,
+    2.1,
+    34.1
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0777b245",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "dec2dc5c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.5,
+    3.5,
+    36
+   ],
+   "radius": 2.12
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "425c95b4",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "10F6C1ED",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -6.4,
+    3.5,
+    36
+   ],
+   "radius": 1.33
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "e5646b12",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "fd2e6a52",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.3,
+    1.5,
+    20
+   ],
+   "radius": 2.92
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "2d3ea36b",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "fb98ee4f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    1.5,
+    17.6
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "5088978b",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "debaac9f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    1.5,
+    22.4
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "d71b4c12",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "a093b0f5",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    3.2,
+    20
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "33a6ee5a",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "4b6b4da4",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    0.5,
+    20
+   ],
+   "radius": 2.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "fb166b7c",
+   "mat": "MeshStandardMaterial::f2c14e",
+   "matId": "88268726",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    18.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "6d215b2b",
+   "mat": "MeshStandardMaterial::f2c14e",
+   "matId": "fb82da52",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    19.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "929bded7",
+   "mat": "MeshStandardMaterial::f2c14e",
+   "matId": "9eba50da",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    20.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "79455c84",
+   "mat": "MeshStandardMaterial::f2c14e",
+   "matId": "dafa040f",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    21.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "3bfb4303",
+   "mat": "MeshStandardMaterial::d9622b",
+   "matId": "8e18fea3",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.4,
+    2.6,
+    20
+   ],
+   "radius": 2.6
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "f97acf55",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "9c6b3908",
+   "tris": 264,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.6,
+    2.1,
+    21.9
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "d85c81f7",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "78290b03",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.5,
+    3.5,
+    20
+   ],
+   "radius": 2.12
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "55815909",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "02687BBB",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.4,
+    3.5,
+    20
+   ],
+   "radius": 1.06
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "92a8b437",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "7714dc2c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.3,
+    1.5,
+    28
+   ],
+   "radius": 2.92
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "7a19f6ea",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "6cc35982",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    1.5,
+    25.6
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "944f5bc7",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "661e12b9",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    1.5,
+    30.4
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "19ac53af",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "14f97e15",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    3.2,
+    28
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "1ce13081",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "3371dae8",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    0.5,
+    28
+   ],
+   "radius": 2.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "c8ef858c",
+   "mat": "MeshStandardMaterial::b07d3c",
+   "matId": "28d4a41d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    26.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "1277da42",
+   "mat": "MeshStandardMaterial::b07d3c",
+   "matId": "b7a8d48e",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    27.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "ae80d458",
+   "mat": "MeshStandardMaterial::b07d3c",
+   "matId": "6fe21bff",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    28.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "7a402f06",
+   "mat": "MeshStandardMaterial::b07d3c",
+   "matId": "4263289a",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    29.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "04c7d62a",
+   "mat": "MeshStandardMaterial::8a5a2b",
+   "matId": "c9bf55e1",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.4,
+    2.6,
+    28
+   ],
+   "radius": 2.6
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "6e1cb8b4",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "974d3fa6",
+   "tris": 264,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.6,
+    2.1,
+    29.9
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "a78b03ae",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "14e30ea2",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.5,
+    3.5,
+    28
+   ],
+   "radius": 2.12
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "12f7146f",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "43DC1100",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.4,
+    3.5,
+    28
+   ],
+   "radius": 1.32
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "59386cb1",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "aeab78cb",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.3,
+    1.5,
+    36
+   ],
+   "radius": 2.92
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "61540c8b",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "ddd3b3ae",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    1.5,
+    33.6
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "55928b8b",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "2a4f039b",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    1.5,
+    38.4
+   ],
+   "radius": 2.46
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "e81fb679",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "9116f050",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    8.5,
+    3.2,
+    36
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "23b57f01",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "27a46c6f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    0.5,
+    36
+   ],
+   "radius": 2.29
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "35496e8e",
+   "mat": "MeshStandardMaterial::2f6f6a",
+   "matId": "0481baae",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    34.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "07b46f5d",
+   "mat": "MeshStandardMaterial::2f6f6a",
+   "matId": "c7c7b2d9",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    35.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b3667fc1",
+   "mat": "MeshStandardMaterial::2f6f6a",
+   "matId": "9fc3db1d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    36.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "28186dc0",
+   "mat": "MeshStandardMaterial::2f6f6a",
+   "matId": "fc61b6f3",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.2,
+    1.2,
+    37.5
+   ],
+   "radius": 0.36
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "93a6880d",
+   "mat": "MeshStandardMaterial::7a1f2b",
+   "matId": "fa0b6dc7",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.4,
+    2.6,
+    36
+   ],
+   "radius": 2.6
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "38a17bc4",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "a4c3d638",
+   "tris": 264,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.6,
+    2.1,
+    37.9
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "11643535",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "27a804fd",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.5,
+    3.5,
+    36
+   ],
+   "radius": 2.12
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "976399b9",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "5C656F1E",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    6.4,
+    3.5,
+    36
+   ],
+   "radius": 1.65
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f3b1850a",
+   "mat": "MeshStandardMaterial::6f6a66",
+   "matId": "f22183b5",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    0.3,
+    -14
+   ],
+   "radius": 4.13
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "1d832cc4",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "391b7849",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    0.8,
+    -14
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "76df701e",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "f6af134e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    1.3,
+    -14
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "72f5a5ba",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "0083a9b1",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    1.7,
+    -14
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "672ba5a4",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "48139054",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    2.2,
+    -14
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8de7f396",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "9541a829",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    2.6,
+    -14
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "81828c94",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "5c14b116",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    16.5,
+    1.6,
+    -11.4
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "9ee731eb",
+   "mat": "MeshStandardMaterial::2e1a10",
+   "matId": "1d7250b8",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    1.4,
+    -11.4
+   ],
+   "radius": 1.1
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8a7d4c0a",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "32455ffe",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    4,
+    -12.8
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "2001affc",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "7d2040fb",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    4,
+    -15.3
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "26e2ec36",
+   "mat": "MeshStandardMaterial::f4f4f8",
+   "matId": "6211bce6",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15,
+    4.9,
+    -14
+   ],
+   "radius": 3.51
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "6bd76917",
+   "mat": "MeshStandardMaterial::6f6a66",
+   "matId": "3a86dc88",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    0.3,
+    28
+   ],
+   "radius": 4.13
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "577ad6c2",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "83022d63",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    0.8,
+    28
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "645a84cf",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "feb7dbf5",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    1.3,
+    28
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f3110e98",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "59736611",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    1.7,
+    28
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f0120abf",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "3ea404d5",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    2.2,
+    28
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b186226c",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "be2a0f6c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    2.6,
+    28
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "6170c65e",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "d4872632",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    3.1,
+    28
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "24298420",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "a38a73c2",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    3.5,
+    28
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f2cd654e",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "803c990c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    4,
+    28
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "9d3021f6",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "bd8fd1a1",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    4.4,
+    28
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "ebcce56c",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "5cbe28e3",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    4.9,
+    28
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "7639108f",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "43cfb8e3",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    5.3,
+    28
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "39f6caf7",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "68f42c69",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    1.6,
+    26.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "cbb99572",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "2356b223",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    1.6,
+    29.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "1a68908f",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "c9eec713",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    4.2,
+    26.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "4e848249",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "85268674",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    4.2,
+    29.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "3481da0c",
+   "mat": "MeshStandardMaterial::2e1a10",
+   "matId": "6a54ff96",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    1.4,
+    28
+   ],
+   "radius": 1.1
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "d5245cc5",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "8de04078",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19,
+    2.8,
+    28
+   ],
+   "radius": 2.16
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "bd2a65ba",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "400281e6",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    20.8,
+    6.6,
+    28
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "64d878fb",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "d3177aec",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    6.6,
+    28
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "94ceb5a9",
+   "mat": "MeshStandardMaterial::f4f4f8",
+   "matId": "cbab3508",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    7.5,
+    28
+   ],
+   "radius": 3.51
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "693a6d9d",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "d186d35e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    2.5,
+    28
+   ],
+   "radius": 2.4
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "1dc74ad1",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "60E0A005",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.3,
+    2.5,
+    28
+   ],
+   "radius": 1.21
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b6a5fd87",
+   "mat": "MeshStandardMaterial::6f6a66",
+   "matId": "285ab961",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    0.3,
+    18
+   ],
+   "radius": 4.13
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "9aa76bc6",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "f7a565a6",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    0.8,
+    18
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "754d7650",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "deb8d321",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    1.3,
+    18
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "eaca745d",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "24f96852",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    1.7,
+    18
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "161c2c68",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "1d161abf",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    2.2,
+    18
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "993a4dc6",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "e5236650",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    2.6,
+    18
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0bc73d69",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "03078c86",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    1.6,
+    16.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b4845598",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "455d6ce2",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    1.6,
+    19.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0504dec7",
+   "mat": "MeshStandardMaterial::2e1a10",
+   "matId": "b8a460e3",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    1.4,
+    18
+   ],
+   "radius": 1.1
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "fa3e2e0b",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "e0c4a7dd",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    20.8,
+    4,
+    18
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "d7a693a9",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "14f132bc",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    4,
+    18
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "e04b42a6",
+   "mat": "MeshStandardMaterial::f4f4f8",
+   "matId": "6f58e02f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    4.9,
+    18
+   ],
+   "radius": 3.51
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "96a79fc5",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "5968c6ce",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.4,
+    2.5,
+    18
+   ],
+   "radius": 2.4
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "3017829b",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "B6D876D4",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.3,
+    2.5,
+    18
+   ],
+   "radius": 1.08
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f7891f17",
+   "mat": "MeshStandardMaterial::6f6a66",
+   "matId": "faa4467d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    0.3,
+    6
+   ],
+   "radius": 4.13
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "ddd723d8",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "f235b8eb",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    0.8,
+    6
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8c86ea90",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "c7da008d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    1.3,
+    6
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "f3dd2123",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "53dfd2aa",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    1.7,
+    6
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "df137207",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "1e0fb162",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    2.2,
+    6
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "86f8a2d1",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "b400c3ea",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    2.6,
+    6
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "e88b5a5a",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "4907aa65",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    3.1,
+    6
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "2b84b6e4",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "e8e16026",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    3.5,
+    6
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "298a9a59",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "ebd5aac1",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    4,
+    6
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "913c02a3",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "68348be6",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    4.4,
+    6
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8e416bdb",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "33056245",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    4.9,
+    6
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8db5c2d5",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "62141b3f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    5.3,
+    6
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "5af9752f",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "8bbc2f94",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.4,
+    1.6,
+    4.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "452f6c3a",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "1d772e3d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.4,
+    1.6,
+    7.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "3b0d22db",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "19a2aabd",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.4,
+    4.2,
+    4.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "7625f9b2",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "09be13da",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.4,
+    4.2,
+    7.5
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "2c48d682",
+   "mat": "MeshStandardMaterial::2e1a10",
+   "matId": "4fd18207",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.4,
+    1.4,
+    6
+   ],
+   "radius": 1.1
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "243cc79b",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "ceecb8ba",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28,
+    2.8,
+    6
+   ],
+   "radius": 2.16
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0677f432",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "79590337",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    29.8,
+    6.6,
+    6
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "36fc9428",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "b8709475",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    32.3,
+    6.6,
+    6
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "4b27f819",
+   "mat": "MeshStandardMaterial::f4f4f8",
+   "matId": "c1568e03",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    31,
+    7.5,
+    6
+   ],
+   "radius": 3.51
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "88bca6ce",
+   "mat": "MeshStandardMaterial::efe3cc",
+   "matId": "5372c7c2",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.4,
+    2.5,
+    6
+   ],
+   "radius": 1.61
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "22a245de",
+   "mat": "MeshBasicMaterial::3b2414",
+   "matId": "77EF0E76",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    28.3,
+    2.5,
+    6
+   ],
+   "radius": 0.78
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0df19336",
+   "mat": "MeshStandardMaterial::6f6a66",
+   "matId": "f038024c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    0.3,
+    45
+   ],
+   "radius": 4.13
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b71cb383",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "30d0772e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    0.8,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "36266c28",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "2f5ecdba",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    1.3,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "737e3dfd",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "648c4070",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    1.7,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "19e2aac4",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "1665f21c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    2.2,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "cda3d019",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "258bb76d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    2.6,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "a0a2f933",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "6d779a20",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    3.1,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "ee155025",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "cd2f0000",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    3.5,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "01c0add5",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "6ca16189",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    4,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "205023db",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "7dc79b18",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    4.4,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "187ac15a",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "a1b661c4",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    4.9,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "d6a48f08",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "b2daf9a0",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    5.3,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0e7a287f",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "383dee69",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -13.5,
+    1.6,
+    47.6
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "0d82e902",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "01034e4e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -10.5,
+    1.6,
+    47.6
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "849ded7f",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "e214ae02",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -13.5,
+    4.2,
+    47.6
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "4b0aa01d",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "03fca489",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -10.5,
+    4.2,
+    47.6
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "46faafe9",
+   "mat": "MeshStandardMaterial::2e1a10",
+   "matId": "3fac0802",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    1.4,
+    47.6
+   ],
+   "radius": 1.1
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "9642da8b",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "460df361",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    2.8,
+    48
+   ],
+   "radius": 2.16
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "41c948b9",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "9344db8e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    6.6,
+    46.3
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b1a0c97a",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "b8eeab00",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    6.6,
+    43.8
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "29b63d7e",
+   "mat": "MeshStandardMaterial::f4f4f8",
+   "matId": "d181cb1f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -12,
+    7.5,
+    45
+   ],
+   "radius": 3.51
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "2822359e",
+   "mat": "MeshStandardMaterial::6f6a66",
+   "matId": "a7d59058",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    0.3,
+    45
+   ],
+   "radius": 4.13
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "fa310370",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "247ee4db",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    0.8,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "8fc87011",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "264afa91",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    1.3,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "11e10e83",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "1ffe2e0f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    1.7,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "a634f9f4",
+   "mat": "MeshStandardMaterial::8d8782",
+   "matId": "3826179f",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    2.2,
+    45
+   ],
+   "radius": 3.91
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "575695d1",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "53b880e0",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    2.6,
+    45
+   ],
+   "radius": 3.97
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "80c7e451",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "d1f3ba41",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.5,
+    1.6,
+    47.6
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "02415aeb",
+   "mat": "MeshStandardMaterial::ffb84d",
+   "matId": "49ff9b41",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.5,
+    1.6,
+    47.6
+   ],
+   "radius": 0.64
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "4e841ffa",
+   "mat": "MeshStandardMaterial::2e1a10",
+   "matId": "27f70dc6",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    1.4,
+    47.6
+   ],
+   "radius": 1.1
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "62ac8083",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "6ab8ab9e",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    4,
+    46.3
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "aa250dc3",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "a9de56ce",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    4,
+    43.8
+   ],
+   "radius": 3.9
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "b316114a",
+   "mat": "MeshStandardMaterial::f4f4f8",
+   "matId": "b005e0b9",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    4.9,
+    45
+   ],
+   "radius": 3.51
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "2488d7fb",
+   "mat": "MeshStandardMaterial:stone:ded3d3",
+   "matId": "f44bda1e",
+   "tris": 792,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.72
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f04ed88d",
+   "mat": "MeshStandardMaterial:stone_interior:cac0c0",
+   "matId": "371ef95d",
+   "tris": 780,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.73
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "75ffcef8",
+   "mat": "MeshStandardMaterial:firebox:14100d",
+   "matId": "5868de25",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.72
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "b6cd3955",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 168,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.76
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "8742eaa3",
+   "mat": "MeshStandardMaterial:timber_interior:a39282",
+   "matId": "fbc466ce",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.75
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "350ae306",
+   "mat": "MeshStandardMaterial:carved:916e51",
+   "matId": "d976cac7",
+   "tris": 568,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.28
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a429fc2c",
+   "mat": "MeshStandardMaterial:painted_outdoor:ffffff",
+   "matId": "6d4c497b",
+   "tris": 84,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "af4a36a1",
+   "mat": "MeshStandardMaterial:window_pane:fff0d8",
+   "matId": "9949189c",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.94
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "4508ddfa",
+   "mat": "MeshStandardMaterial:walnut:ae8869",
+   "matId": "207c8181",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.14
+  },
+  {
+   "path": "the-mountain-table/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "b1512ee0",
+   "mat": "MeshStandardMaterial:snow:f3f6fc",
+   "matId": "9fc0069d",
+   "tris": 300,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.89
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "d3285928",
+   "mat": "MeshStandardMaterial:stone:ded3d3",
+   "matId": "f44bda1e",
+   "tris": 816,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.72
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "1b98c6f0",
+   "mat": "MeshStandardMaterial:stone_interior:cac0c0",
+   "matId": "371ef95d",
+   "tris": 792,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.73
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a0946dcb",
+   "mat": "MeshStandardMaterial:firebox:14100d",
+   "matId": "5868de25",
+   "tris": 120,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.72
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "6bc532a4",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 204,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.76
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "b02ead7d",
+   "mat": "MeshStandardMaterial:timber_interior:a39282",
+   "matId": "fbc466ce",
+   "tris": 132,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.75
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "bae73f74",
+   "mat": "MeshStandardMaterial:carved:916e51",
+   "matId": "d976cac7",
+   "tris": 1136,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.45
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "73b0831f",
+   "mat": "MeshStandardMaterial:painted_outdoor:ffffff",
+   "matId": "6d4c497b",
+   "tris": 168,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.18
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "73337460",
+   "mat": "MeshStandardMaterial:window_pane:fff0d8",
+   "matId": "9949189c",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.13
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "2907e9de",
+   "mat": "MeshStandardMaterial:walnut:ae8869",
+   "matId": "207c8181",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.31
+  },
+  {
+   "path": "the-mountain-table/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "3d7af8a1",
+   "mat": "MeshStandardMaterial:snow:f3f6fc",
+   "matId": "9fc0069d",
+   "tris": 600,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.19
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "e64781e7",
+   "mat": "MeshStandardMaterial:stone:ded3d3",
+   "matId": "f44bda1e",
+   "tris": 480,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.43
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "3492590f",
+   "mat": "MeshStandardMaterial:stone_interior:cac0c0",
+   "matId": "371ef95d",
+   "tris": 444,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.42
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "235b9333",
+   "mat": "MeshStandardMaterial:firebox:14100d",
+   "matId": "5868de25",
+   "tris": 180,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.42
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "9cc3c921",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 228,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.68
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "22279a1b",
+   "mat": "MeshStandardMaterial:timber_interior:a39282",
+   "matId": "fbc466ce",
+   "tris": 180,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.67
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "cab8ff5c",
+   "mat": "MeshStandardMaterial:carved:916e51",
+   "matId": "d976cac7",
+   "tris": 2140,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.12
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "5914a3ad",
+   "mat": "MeshStandardMaterial:painted_outdoor:ffffff",
+   "matId": "6d4c497b",
+   "tris": 168,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.81
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "2fae959e",
+   "mat": "MeshStandardMaterial:window_pane:fff0d8",
+   "matId": "9949189c",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.77
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "cc122878",
+   "mat": "MeshStandardMaterial:walnut:ae8869",
+   "matId": "207c8181",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.93
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "3f4fe27f",
+   "mat": "MeshStandardMaterial:snow:f3f6fc",
+   "matId": "9fc0069d",
+   "tris": 600,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.84
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "abf66caa",
+   "mat": "MeshStandardMaterial:brass:c79a52",
+   "matId": "cd647340",
+   "tris": 384,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.9
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "507e65b7",
+   "mat": "MeshStandardMaterial:pine:ffffff",
+   "matId": "666da81a",
+   "tris": 3280,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.78
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "9fe95dad",
+   "mat": "MeshStandardMaterial:fairy_lights:fff2d0",
+   "matId": "a14da555",
+   "tris": 1800,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.68
+  },
+  {
+   "path": "the-mountain-table/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f3f26c1c",
+   "mat": "MeshStandardMaterial:painted:ffffff",
+   "matId": "b35b6fd6",
+   "tris": 780,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.74
+  },
+  {
+   "path": "the-mountain-table/wallE/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "01dfabeb",
+   "mat": "MeshStandardMaterial:stone:ded3d3",
+   "matId": "f44bda1e",
+   "tris": 624,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.41
+  },
+  {
+   "path": "the-mountain-table/wallE/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "835b930c",
+   "mat": "MeshStandardMaterial:stone_interior:cac0c0",
+   "matId": "371ef95d",
+   "tris": 624,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.42
+  },
+  {
+   "path": "the-mountain-table/wallE/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "6abf5357",
+   "mat": "MeshStandardMaterial:firebox:14100d",
+   "matId": "5868de25",
+   "tris": 72,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.42
+  },
+  {
+   "path": "the-mountain-table/wallE/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "15143e00",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 108,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.68
+  },
+  {
+   "path": "the-mountain-table/wallE/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "98840061",
+   "mat": "MeshStandardMaterial:timber_interior:a39282",
+   "matId": "fbc466ce",
+   "tris": 60,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.67
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a4d6830f",
+   "mat": "MeshStandardMaterial:carved:916e51",
+   "matId": "d976cac7",
+   "tris": 564,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.07
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "60189688",
+   "mat": "MeshStandardMaterial:firebox:14100d",
+   "matId": "5868de25",
+   "tris": 36,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.87
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "63d14bb6",
+   "mat": "MeshStandardMaterial:stone:ded3d3",
+   "matId": "f44bda1e",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.74
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "ec0edf65",
+   "mat": "MeshStandardMaterial:snow:f3f6fc",
+   "matId": "9fc0069d",
+   "tris": 9588,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 10.32
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "6e249ded",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 192,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.67
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f941459b",
+   "mat": "MeshStandardMaterial:wood:b89c7d",
+   "matId": "69ce141d",
+   "tris": 1356,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.62
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "af0a0c17",
+   "mat": "MeshStandardMaterial:fabric:ffffff",
+   "matId": "85914d33",
+   "tris": 900,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.38
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f3d391dc",
+   "mat": "MeshStandardMaterial:fir_sprigs:ffffff",
+   "matId": "9b7f14eb",
+   "tris": 1042,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.04
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "459bc69c",
+   "mat": "MeshStandardMaterial:fairy_lights:fff2d0",
+   "matId": "a14da555",
+   "tris": 2160,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.81
+  },
+  {
+   "path": "the-mountain-table/porch/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "29758604",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffe3b8",
+   "matId": "308699d8",
+   "tris": 336,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.29
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "4e08d01a",
+   "mat": "MeshStandardMaterial:carved:916e51",
+   "matId": "d976cac7",
+   "tris": 1168,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.19
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "cdfa50f6",
+   "mat": "MeshStandardMaterial:slate:798698",
+   "matId": "5d822b7d",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.06
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "c397009e",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 120,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.03
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "58ce3b25",
+   "mat": "MeshStandardMaterial:snow:f3f6fc",
+   "matId": "9fc0069d",
+   "tris": 1568,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.09
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "ffda0982",
+   "mat": "MeshStandardMaterial:pine:ffffff",
+   "matId": "666da81a",
+   "tris": 2000,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.61
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "8027eb7e",
+   "mat": "MeshStandardMaterial:fairy_lights:fff2d0",
+   "matId": "a14da555",
+   "tris": 2808,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.61
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "ec892534",
+   "mat": "MeshStandardMaterial:painted:ffffff",
+   "matId": "b35b6fd6",
+   "tris": 396,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.63
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "621b9a79",
+   "mat": "MeshStandardMaterial:brass:c79a52",
+   "matId": "cd647340",
+   "tris": 1008,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.62
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "85e9c341",
+   "mat": "MeshStandardMaterial:iron:2a2622",
+   "matId": "ee245e84",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.63
+  },
+  {
+   "path": "the-mountain-table/porchTop/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "fde65291",
+   "mat": "MeshStandardMaterial:walnut:ae8869",
+   "matId": "207c8181",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.39
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a0974b43",
+   "mat": "MeshStandardMaterial:timber:907d69",
+   "matId": "2b3eb7f0",
+   "tris": 520,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 5.8
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "aecab8c7",
+   "mat": "MeshStandardMaterial:carved:916e51",
+   "matId": "d976cac7",
+   "tris": 336,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 6.71
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "8daff44d",
+   "mat": "MeshStandardMaterial:fairy_lights:fff2d0",
+   "matId": "a14da555",
+   "tris": 4752,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 6.68
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "6e95b49c",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffe3b8",
+   "matId": "308699d8",
+   "tris": 20,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.2
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "35b603ca",
+   "mat": "MeshStandardMaterial:slate:798698",
+   "matId": "5d822b7d",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 6.64
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "ca823cb1",
+   "mat": "MeshStandardMaterial:snow:f3f6fc",
+   "matId": "9fc0069d",
+   "tris": 12948,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 6.76
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "8dcd1615",
+   "mat": "MeshStandardMaterial:icicles:e8f1ff",
+   "matId": "45630396",
+   "tris": 330,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 6.26
+  },
+  {
+   "path": "the-mountain-table/roof/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "9744b95d",
+   "mat": "MeshStandardMaterial:stone:ded3d3",
+   "matId": "f44bda1e",
+   "tris": 104,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.18
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "93f82038",
+   "mat": "MeshStandardMaterial:firebox:14100d",
+   "matId": "5868de25",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 5.17
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "74478b71",
+   "mat": "MeshStandardMaterial:floor:9b7e62",
+   "matId": "2fff5a98",
+   "tris": 1464,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 5.14
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "5aff0d4e",
+   "mat": "MeshStandardMaterial:stone_interior:cac0c0",
+   "matId": "371ef95d",
+   "tris": 5268,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.15
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f97b14ac",
+   "mat": "MeshStandardMaterial:walnut:ae8869",
+   "matId": "207c8181",
+   "tris": 5632,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 5.14
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "15516d7f",
+   "mat": "MeshStandardMaterial:pine:ffffff",
+   "matId": "666da81a",
+   "tris": 1320,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.45
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "069b03fa",
+   "mat": "MeshStandardMaterial:fairy_lights:fff2d0",
+   "matId": "a14da555",
+   "tris": 720,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.99
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "57985f15",
+   "mat": "MeshStandardMaterial:painted:ffffff",
+   "matId": "b35b6fd6",
+   "tris": 14002,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.98
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "8c886cff",
+   "mat": "MeshStandardMaterial:brass:c79a52",
+   "matId": "cd647340",
+   "tris": 608,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.74
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "c185bb73",
+   "mat": "MeshStandardMaterial:paper:ffffff",
+   "matId": "f0dd314f",
+   "tris": 528,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.15
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "dc32d3ec",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffe3b8",
+   "matId": "308699d8",
+   "tris": 300,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.42
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "b17a3fb3",
+   "mat": "MeshStandardMaterial:iron:2a2622",
+   "matId": "ee245e84",
+   "tris": 408,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.59
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "023ef92c",
+   "mat": "MeshStandardMaterial:fire:ff9a40",
+   "matId": "122d928f",
+   "tris": 232,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.31
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "33d338ed",
+   "mat": "MeshStandardMaterial:fabric:ffffff",
+   "matId": "85914d33",
+   "tris": 3000,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.5
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a205a145",
+   "mat": "MeshStandardMaterial:wood:b89c7d",
+   "matId": "69ce141d",
+   "tris": 2204,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.42
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "974222d1",
+   "mat": "MeshStandardMaterial:embroidered:ffffff",
+   "matId": "495f3032",
+   "tris": 2712,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.87
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f2998f1f",
+   "mat": "MeshStandardMaterial:ceramic:ffffff",
+   "matId": "3e117e64",
+   "tris": 7184,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.49
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "341ce07d",
+   "mat": "MeshStandardMaterial:leather:ffffff",
+   "matId": "ba249fae",
+   "tris": 324,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.13
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "58f8c3db",
+   "mat": "MeshStandardMaterial:copper:c0704a",
+   "matId": "bc45fdc7",
+   "tris": 576,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.51
+  },
+  {
+   "path": "the-mountain-table/static/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a09abfa1",
+   "mat": "MeshStandardMaterial:window_pane:fff0d8",
+   "matId": "9949189c",
+   "tris": 504,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.25
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "389882a4",
+   "mat": "MeshStandardMaterial:ceiling:9c8770",
+   "matId": "63a42b44",
+   "tris": 528,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 5.14
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "02909dce",
+   "mat": "MeshStandardMaterial:timber_interior:a39282",
+   "matId": "fbc466ce",
+   "tris": 60,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 4.32
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "4e89076c",
+   "mat": "MeshStandardMaterial:paper:ffffff",
+   "matId": "f0dd314f",
+   "tris": 132,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.29
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "e251fe17",
+   "mat": "MeshStandardMaterial:iron:2a2622",
+   "matId": "ee245e84",
+   "tris": 392,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 3.69
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "48383d7a",
+   "mat": "MeshStandardMaterial:brass:c79a52",
+   "matId": "cd647340",
+   "tris": 168,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.87
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "43332213",
+   "mat": "MeshStandardMaterial:fabric:ffffff",
+   "matId": "85914d33",
+   "tris": 240,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.67
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "264abd4b",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffe3b8",
+   "matId": "308699d8",
+   "tris": 744,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2.98
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a2828dbc",
+   "mat": "MeshStandardMaterial:copper:c0704a",
+   "matId": "bc45fdc7",
+   "tris": 160,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.23
+  },
+  {
+   "path": "the-mountain-table/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "c68453e7",
+   "mat": "MeshStandardMaterial:walnut:ae8869",
+   "matId": "207c8181",
+   "tris": 600,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 2
+  },
+  {
+   "path": "the-mountain-table/props/chair-leather:dining_chair_02",
+   "geo": "BufferGeometry",
+   "geoId": "f65be3a6",
+   "mat": "MeshStandardMaterial:dining_chair_02:ffffff",
+   "matId": "3c1d9203",
+   "tris": 33018,
+   "instances": 6,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.24
+  },
+  {
+   "path": "the-mountain-table/props/chair-painted:painted_wooden_chair_01",
+   "geo": "BufferGeometry",
+   "geoId": "9c50391e",
+   "mat": "MeshStandardMaterial:painted_wooden_chair_01:ffffff",
+   "matId": "3e3d8dc3",
+   "tris": 1448,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.23
+  },
+  {
+   "path": "the-mountain-table/props/stool-block:wooden_stool_02",
+   "geo": "BufferGeometry",
+   "geoId": "094b78cb",
+   "mat": "MeshStandardMaterial:wooden_stool_02:ffffff",
+   "matId": "ddd9a978",
+   "tris": 6684,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.4
+  },
+  {
+   "path": "the-mountain-table/props/stool-turned:wooden_stool_01",
+   "geo": "BufferGeometry",
+   "geoId": "a9755a36",
+   "mat": "MeshStandardMaterial:wooden_stool_01:ffffff",
+   "matId": "fa6cea85",
+   "tris": 10176,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.7
+  },
+  {
+   "path": "the-mountain-table/props/armchair-upholstered:Armchair_01",
+   "geo": "BufferGeometry",
+   "geoId": "1b3a21de",
+   "mat": "MeshStandardMaterial:Armchair_01:ffffff",
+   "matId": "a44b5c8b",
+   "tris": 22504,
+   "instances": 4,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.47
+  },
+  {
+   "path": "the-mountain-table/props/table-round:round_wooden_table_01",
+   "geo": "BufferGeometry",
+   "geoId": "3ae53ee0",
+   "mat": "MeshStandardMaterial:round_wooden_table_01:ffffff",
+   "matId": "f3795492",
+   "tris": 15552,
+   "instances": 3,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.59
+  },
+  {
+   "path": "the-mountain-table/props/tea-set:tea_set_01",
+   "geo": "BufferGeometry",
+   "geoId": "5ec25ad9",
+   "mat": "MeshStandardMaterial:tea_set_01:ffffff",
+   "matId": "da2c0afd",
+   "tris": 24174,
+   "instances": 3,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.14
+  },
+  {
+   "path": "the-mountain-table/props/lantern-kerosene:Lantern_01_brass",
+   "geo": "BufferGeometry",
+   "geoId": "4d7f1dd1",
+   "mat": "MeshPhysicalMaterial:Lantern_01_brass:ffffff",
+   "matId": "ea4a1f17",
+   "tris": 30825,
+   "instances": 5,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.13
+  },
+  {
+   "path": "the-mountain-table/props/lantern-kerosene:Lantern_01_glass",
+   "geo": "BufferGeometry",
+   "geoId": "14ba6758",
+   "mat": "MeshStandardMaterial:Lantern_01_glass:ffffff",
+   "matId": "5407c0c2",
+   "tris": 12050,
+   "instances": 5,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.71
+  },
+  {
+   "path": "the-mountain-table/props/table-tea:chinese_tea_table",
+   "geo": "BufferGeometry",
+   "geoId": "57342fd0",
+   "mat": "MeshStandardMaterial:chinese_tea_table:ffffff",
+   "matId": "02d3fa27",
+   "tris": 2508,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.53
+  },
+  {
+   "path": "the-mountain-table/props/compass:seadogs_compass",
+   "geo": "BufferGeometry",
+   "geoId": "ab90c2e9",
+   "mat": "MeshStandardMaterial:seadogs_compass:ffffff",
+   "matId": "1ecc0019",
+   "tris": 4657,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.3
+  },
+  {
+   "path": "the-mountain-table/props/plate-carved:carved_wooden_plate",
+   "geo": "BufferGeometry",
+   "geoId": "7d0bcfef",
+   "mat": "MeshStandardMaterial:carved_wooden_plate:ffffff",
+   "matId": "8f9d5b46",
+   "tris": 4224,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.41
+  },
+  {
+   "path": "the-mountain-table/props/postcards:postcard_set_01",
+   "geo": "BufferGeometry",
+   "geoId": "2dd2735d",
+   "mat": "MeshStandardMaterial:postcard_set_01:ffffff",
+   "matId": "1c01fafd",
+   "tris": 2720,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.28
+  },
+  {
+   "path": "the-mountain-table/props/oil-lamp:vintage_oil_lamp_glass",
+   "geo": "BufferGeometry",
+   "geoId": "c8f5b9e5",
+   "mat": "MeshStandardMaterial:vintage_oil_lamp_glass:ffffff",
+   "matId": "95bf5db5",
+   "tris": 806,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.01
+  },
+  {
+   "path": "the-mountain-table/props/oil-lamp:vintage_oil_lamp",
+   "geo": "BufferGeometry",
+   "geoId": "8168f1e8",
+   "mat": "MeshStandardMaterial:vintage_oil_lamp:ffffff",
+   "matId": "e803b45a",
+   "tris": 3512,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.2
+  },
+  {
+   "path": "the-mountain-table/props/oil-lamp:vintage_oil_lamp_flame",
+   "geo": "BufferGeometry",
+   "geoId": "f5e3bab5",
+   "mat": "MeshPhysicalMaterial:vintage_oil_lamp_flame:ffffff",
+   "matId": "1dca8ab7",
+   "tris": 8,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.16
+  },
+  {
+   "path": "the-mountain-table/props/lantern-brass:brass_diya_lantern",
+   "geo": "BufferGeometry",
+   "geoId": "169fdf13",
+   "mat": "MeshStandardMaterial:brass_diya_lantern:ffffff",
+   "matId": "1320581e",
+   "tris": 4944,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.01
+  },
+  {
+   "path": "the-mountain-table/props/lantern-brass:brass_diya_lantern",
+   "geo": "BufferGeometry",
+   "geoId": "8c6a6028",
+   "mat": "MeshStandardMaterial:brass_diya_lantern:ffffff",
+   "matId": "18ec2c2d",
+   "tris": 7558,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.64
+  },
+  {
+   "path": "the-mountain-table/props/lantern-brass:brass_diya_lantern_glass",
+   "geo": "BufferGeometry",
+   "geoId": "c17ff7e8",
+   "mat": "MeshStandardMaterial:brass_diya_lantern_glass:ffffff",
+   "matId": "743c73e8",
+   "tris": 244,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.25
+  },
+  {
+   "path": "the-mountain-table/props/lantern-brass:brass_diya_lantern_flame",
+   "geo": "BufferGeometry",
+   "geoId": "3ef87a61",
+   "mat": "MeshStandardMaterial:brass_diya_lantern_flame:ffffff",
+   "matId": "b67844c7",
+   "tris": 144,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.29
+  },
+  {
+   "path": "the-mountain-table/props/jug-floral:jug_01",
+   "geo": "BufferGeometry",
+   "geoId": "64fed205",
+   "mat": "MeshStandardMaterial:jug_01:ffffff",
+   "matId": "f4de43e9",
+   "tris": 3540,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.4
+  },
+  {
+   "path": "the-mountain-table/props/pot-brass:brass_pot_01",
+   "geo": "BufferGeometry",
+   "geoId": "08de9867",
+   "mat": "MeshStandardMaterial:brass_pot_01:ffffff",
+   "matId": "6833beec",
+   "tris": 7520,
+   "instances": 2,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.71
+  },
+  {
+   "path": "the-mountain-table/props/basket-wicker:wicker_basket_01",
+   "geo": "BufferGeometry",
+   "geoId": "ae1b9f7d",
+   "mat": "MeshStandardMaterial:wicker_basket_01:ffffff",
+   "matId": "31226544",
+   "tris": 2862,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.3
+  },
+  {
+   "path": "the-mountain-table/props/milk-can:metal_jug",
+   "geo": "BufferGeometry",
+   "geoId": "769e0613",
+   "mat": "MeshStandardMaterial:metal_jug:ffffff",
+   "matId": "4bb53e88",
+   "tris": 3624,
+   "instances": 1,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 1.39
+  },
+  {
+   "path": "the-mountain-table/signs/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "785a01bd",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "9907b336",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    9.4,
+    3.8,
+    10
+   ],
+   "radius": 1.28
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "f0ec7f6e",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "6a026344",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    7.9,
+    0.6,
+    11.7
+   ],
+   "radius": 0.38
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "77d1635a",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "54c94f8f",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.3,
+    0.8,
+    8.2
+   ],
+   "radius": 0.06
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ccfcf0d6",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "5f6af276",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.5,
+    0.8,
+    8.3
+   ],
+   "radius": 0.06
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "0234cfc9",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "d02c5f12",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.6,
+    0.8,
+    8.2
+   ],
+   "radius": 0.06
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "85a8ba5b",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "fdb230a0",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.7,
+    0.8,
+    8.2
+   ],
+   "radius": 0.06
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "18d027ab",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "972f315f",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12.9,
+    0.9,
+    8.3
+   ],
+   "radius": 0.23
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "772a1aec",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "501363a3",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13,
+    0.9,
+    8.3
+   ],
+   "radius": 0.23
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "b280ccfb",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "426a13b6",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.5,
+    0.5,
+    12.1
+   ],
+   "radius": 0.34
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "e2d4068e",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "97ad24e6",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.9,
+    0.6,
+    12.3
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "206943fb",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "5a53e6ce",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.7,
+    0.5,
+    12
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "945523b4",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "d27b693e",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.8,
+    0.5,
+    12
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "77cf7eb8",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "ec3e4581",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.8,
+    0.5,
+    12
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "f0a1d29d",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "4a773998",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.9,
+    0.5,
+    12
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "657e4685",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "dce5c38f",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    12,
+    0.5,
+    11.8
+   ],
+   "radius": 0.06
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "32e8318a",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "122d42e0",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.9,
+    0.5,
+    11.8
+   ],
+   "radius": 0.06
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "b560a5bb",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "4b48909a",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.5,
+    0.6,
+    11.8
+   ],
+   "radius": 0.17
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "28a213da",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "912e562c",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.5,
+    0.6,
+    11.8
+   ],
+   "radius": 0.17
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "fd985201",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "134f1862",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14.1,
+    1.9,
+    13.1
+   ],
+   "radius": 0.8
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "3d04cd59",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "da7dd28c",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.4,
+    0.8,
+    7.8
+   ],
+   "radius": 0.3
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "203adf2a",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "dba126fd",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.9,
+    0.8,
+    12.3
+   ],
+   "radius": 0.33
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "371885d5",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "bc19bde4",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    16.9,
+    0.6,
+    12.8
+   ],
+   "radius": 0.27
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "c54abc2c",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "a722abc0",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    17.2,
+    0.1,
+    9.9
+   ],
+   "radius": 0.63
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "4672397a",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "feceb080",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.4,
+    2.2,
+    8.8
+   ],
+   "radius": 0.31
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "208a1728",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "da8e1dad",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.4,
+    2.2,
+    8.7
+   ],
+   "radius": 0.31
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "a881f33b",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "f0847ec4",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.6,
+    2.2,
+    11.6
+   ],
+   "radius": 0.31
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "9b9ffc5b",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "d3b21354",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.6,
+    2.2,
+    11.6
+   ],
+   "radius": 0.31
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "8354b1ee",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "2855ff52",
+   "tris": 1216,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.2,
+    0.7,
+    12.3
+   ],
+   "radius": 0.1
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ca0e1aa4",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "04e0868b",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13.4,
+    0.1,
+    8.2
+   ],
+   "radius": 1.95
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "d5833427",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "857c1d03",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.6,
+    0.1,
+    12.1
+   ],
+   "radius": 1.48
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "c18d997d",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "60804130",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14.1,
+    0.1,
+    12.1
+   ],
+   "radius": 1.21
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "f6363b10",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "0413e131",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    16.6,
+    0.1,
+    9.9
+   ],
+   "radius": 1.8
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "24cb1ad5",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "aeb5ab33",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    11.2,
+    0.1,
+    10
+   ],
+   "radius": 1.12
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "5ea95383",
+   "mat": "MeshBasicMaterial::ffffff",
+   "matId": "03886ab7",
+   "tris": 68,
+   "instances": 34,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.71
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "fefd0b63",
+   "mat": "MeshBasicMaterial::ffffff",
+   "matId": "df1fce0b",
+   "tris": 22,
+   "instances": 11,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0,
+    10
+   ],
+   "radius": 0.71
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "a904372b",
+   "mat": "MeshBasicMaterial::ffffff",
+   "matId": "53fd204e",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0.1,
+    7.1
+   ],
+   "radius": 4.1
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ebbb050f",
+   "mat": "MeshBasicMaterial::ffffff",
+   "matId": "e7407cd4",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    14,
+    0.1,
+    12.9
+   ],
+   "radius": 4.1
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "428f1bb9",
+   "mat": "MeshBasicMaterial::ffffff",
+   "matId": "cd00ea8f",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.1,
+    0.1,
+    10
+   ],
+   "radius": 3.11
+  },
+  {
+   "path": "the-mountain-table/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "2033b59d",
+   "mat": "MeshBasicMaterial::ffffff",
+   "matId": "de845dea",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    17.9,
+    0.1,
+    10
+   ],
+   "radius": 3.11
+  },
+  {
+   "path": "international-cafe/entrance/entrance_carved",
+   "geo": "BufferGeometry",
+   "geoId": "5a8238be",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 492,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    20,
+    0.5,
+    -18.4
+   ],
+   "radius": 2.37
+  },
+  {
+   "path": "international-cafe/entrance/entrance_glow",
+   "geo": "BufferGeometry",
+   "geoId": "7659d576",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffd9a0",
+   "matId": "bddaeeec",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    2.1,
+    -17.2
+   ],
+   "radius": 1.44
+  },
+  {
+   "path": "international-cafe/entrance/entrance_slate",
+   "geo": "BufferGeometry",
+   "geoId": "38c638ea",
+   "mat": "MeshStandardMaterial:cafe_slate:798698",
+   "matId": "7f1426e4",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    18.7,
+    1,
+    -19
+   ],
+   "radius": 1.25
+  },
+  {
+   "path": "international-cafe/entrance/entrance_stone",
+   "geo": "BufferGeometry",
+   "geoId": "a436511c",
+   "mat": "MeshStandardMaterial:cafe_stone:ddd6cb",
+   "matId": "60a7d87f",
+   "tris": 20,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    20.8,
+    0.2,
+    -17
+   ],
+   "radius": 0.79
+  },
+  {
+   "path": "international-cafe/entrance/entrance_timber",
+   "geo": "BufferGeometry",
+   "geoId": "3c90e509",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 72,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    2.2,
+    -17.3
+   ],
+   "radius": 1.49
+  },
+  {
+   "path": "international-cafe/gallery/gallery_carved",
+   "geo": "BufferGeometry",
+   "geoId": "0fdb9940",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 3119,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    3.5,
+    -17
+   ],
+   "radius": 6.15
+  },
+  {
+   "path": "international-cafe/gallery/gallery_glow",
+   "geo": "BufferGeometry",
+   "geoId": "1cfe53c9",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffd9a0",
+   "matId": "bddaeeec",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25.8,
+    3.8,
+    -17
+   ],
+   "radius": 4.57
+  },
+  {
+   "path": "international-cafe/gallery/gallery_glow_dim",
+   "geo": "BufferGeometry",
+   "geoId": "709fecec",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW_DIM:b8742f",
+   "matId": "66cb6bdd",
+   "tris": 36,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    3.4,
+    -17.3
+   ],
+   "radius": 4.55
+  },
+  {
+   "path": "international-cafe/gallery/gallery_timber",
+   "geo": "BufferGeometry",
+   "geoId": "e60eef5b",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 1663,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    3.6,
+    -17
+   ],
+   "radius": 6.15
+  },
+  {
+   "path": "international-cafe/roof/roof_carved",
+   "geo": "BufferGeometry",
+   "geoId": "5d239e24",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 104,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    6.5,
+    -22
+   ],
+   "radius": 8.67
+  },
+  {
+   "path": "international-cafe/roof/roof_slate",
+   "geo": "BufferGeometry",
+   "geoId": "e97865f6",
+   "mat": "MeshStandardMaterial:cafe_slate:798698",
+   "matId": "7f1426e4",
+   "tris": 3648,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    6.2,
+    -22
+   ],
+   "radius": 9.48
+  },
+  {
+   "path": "international-cafe/roof/roof_snow",
+   "geo": "BufferGeometry",
+   "geoId": "bbd37859",
+   "mat": "MeshStandardMaterial:snow:ffffff",
+   "matId": "7941fff4",
+   "tris": 144,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    8.4,
+    -23.2
+   ],
+   "radius": 7.1
+  },
+  {
+   "path": "international-cafe/roof/roof_timber",
+   "geo": "BufferGeometry",
+   "geoId": "0e744e53",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 456,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    6.3,
+    -22
+   ],
+   "radius": 9.54
+  },
+  {
+   "path": "international-cafe/upper/upper_carved",
+   "geo": "BufferGeometry",
+   "geoId": "456629c0",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 2534,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    24.9,
+    3.7,
+    -22
+   ],
+   "radius": 7.71
+  },
+  {
+   "path": "international-cafe/upper/upper_glow",
+   "geo": "BufferGeometry",
+   "geoId": "c176f3a5",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW:ffd9a0",
+   "matId": "bddaeeec",
+   "tris": 30,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22.2,
+    3.8,
+    -19.9
+   ],
+   "radius": 4.08
+  },
+  {
+   "path": "international-cafe/upper/upper_glow_dim",
+   "geo": "BufferGeometry",
+   "geoId": "9d5ad4e7",
+   "mat": "MeshStandardMaterial:WINDOW_GLOW_DIM:b8742f",
+   "matId": "66cb6bdd",
+   "tris": 30,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    26.2,
+    3.8,
+    -22
+   ],
+   "radius": 5.93
+  },
+  {
+   "path": "international-cafe/upper/upper_timber",
+   "geo": "BufferGeometry",
+   "geoId": "68110d30",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 792,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    24.9,
+    3.8,
+    -22
+   ],
+   "radius": 7.7
+  },
+  {
+   "path": "international-cafe/wallN/wallN_carved",
+   "geo": "BufferGeometry",
+   "geoId": "8b20c30a",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 284,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.2,
+    -26.4
+   ],
+   "radius": 6.1
+  },
+  {
+   "path": "international-cafe/wallN/wallN_shadow",
+   "geo": "BufferGeometry",
+   "geoId": "393338cf",
+   "mat": "MeshStandardMaterial:shadow_gap:1b140f",
+   "matId": "ce402213",
+   "tris": 24,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.5,
+    -26.2
+   ],
+   "radius": 6.17
+  },
+  {
+   "path": "international-cafe/wallN/wallN_stone",
+   "geo": "BufferGeometry",
+   "geoId": "3f33f58d",
+   "mat": "MeshStandardMaterial:cafe_stone:ddd6cb",
+   "matId": "60a7d87f",
+   "tris": 1920,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.5,
+    -26.5
+   ],
+   "radius": 6.33
+  },
+  {
+   "path": "international-cafe/wallN/wallN_timber",
+   "geo": "BufferGeometry",
+   "geoId": "5a699df4",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 402,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.2,
+    -26.2
+   ],
+   "radius": 6.25
+  },
+  {
+   "path": "international-cafe/wallS/wallS_carved",
+   "geo": "BufferGeometry",
+   "geoId": "ec7a46cf",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 1345,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.4,
+    -17.6
+   ],
+   "radius": 6.17
+  },
+  {
+   "path": "international-cafe/wallS/wallS_glass",
+   "geo": "BufferGeometry",
+   "geoId": "9d239875",
+   "mat": "MeshStandardMaterial:window_pane:fff1dc",
+   "matId": "405efb3d",
+   "tris": 36,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.5,
+    -17.7
+   ],
+   "radius": 5.47
+  },
+  {
+   "path": "international-cafe/wallS/wallS_shadow",
+   "geo": "BufferGeometry",
+   "geoId": "48fa407f",
+   "mat": "MeshStandardMaterial:shadow_gap:1b140f",
+   "matId": "ce402213",
+   "tris": 80,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.5,
+    -17.8
+   ],
+   "radius": 6.17
+  },
+  {
+   "path": "international-cafe/wallS/wallS_stone",
+   "geo": "BufferGeometry",
+   "geoId": "89f1515f",
+   "mat": "MeshStandardMaterial:cafe_stone:ddd6cb",
+   "matId": "60a7d87f",
+   "tris": 1464,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.4,
+    -17.3
+   ],
+   "radius": 6.37
+  },
+  {
+   "path": "international-cafe/wallS/wallS_timber",
+   "geo": "BufferGeometry",
+   "geoId": "35db37b0",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 982,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    1.4,
+    -17.6
+   ],
+   "radius": 6.29
+  },
+  {
+   "path": "international-cafe/wallW/wallW_carved",
+   "geo": "BufferGeometry",
+   "geoId": "633fe29c",
+   "mat": "MeshStandardMaterial:cafe_carved:a07a5c",
+   "matId": "2d8be710",
+   "tris": 432,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19,
+    1.4,
+    -22
+   ],
+   "radius": 4.62
+  },
+  {
+   "path": "international-cafe/wallW/wallW_shadow",
+   "geo": "BufferGeometry",
+   "geoId": "e3410e62",
+   "mat": "MeshStandardMaterial:shadow_gap:1b140f",
+   "matId": "ce402213",
+   "tris": 32,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.3,
+    1.5,
+    -22
+   ],
+   "radius": 4.73
+  },
+  {
+   "path": "international-cafe/wallW/wallW_stone",
+   "geo": "BufferGeometry",
+   "geoId": "ff7196af",
+   "mat": "MeshStandardMaterial:cafe_stone:ddd6cb",
+   "matId": "60a7d87f",
+   "tris": 1546,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    19.1,
+    1.5,
+    -22
+   ],
+   "radius": 4.9
+  },
+  {
+   "path": "international-cafe/wallW/wallW_timber",
+   "geo": "BufferGeometry",
+   "geoId": "21011b0f",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 430,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    18.9,
+    1.4,
+    -22
+   ],
+   "radius": 4.75
+  },
+  {
+   "path": "international-cafe/wallS/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "c2879e1a",
+   "mat": "MeshStandardMaterial:plaster:efe6d6",
+   "matId": "f07c0182",
+   "tris": 120,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 5.78
+  },
+  {
+   "path": "international-cafe/wallN/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "5e7efd7b",
+   "mat": "MeshStandardMaterial:plaster:efe6d6",
+   "matId": "f07c0182",
+   "tris": 36,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 5.78
+  },
+  {
+   "path": "international-cafe/wallW/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "713e85a7",
+   "mat": "MeshStandardMaterial:plaster:efe6d6",
+   "matId": "f07c0182",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 4.35
+  },
+  {
+   "path": "international-cafe/floor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "5ad20555",
+   "mat": "MeshStandardMaterial:floor:8a95a6",
+   "matId": "7a05b298",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.94
+  },
+  {
+   "path": "international-cafe/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "bcc6cb01",
+   "mat": "MeshStandardMaterial:ceiling_boards:e1d8c8",
+   "matId": "17c7a2a4",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.94
+  },
+  {
+   "path": "international-cafe/ceil/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "b204e215",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.44
+  },
+  {
+   "path": "international-cafe/furniture/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "365e2e1a",
+   "mat": "MeshStandardMaterial:walnut:8b7769",
+   "matId": "97a4f2cf",
+   "tris": 1696,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.87
+  },
+  {
+   "path": "international-cafe/furniture/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "79db8ea2",
+   "mat": "MeshStandardMaterial:wood:ccbaa5",
+   "matId": "bb941d61",
+   "tris": 888,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.86
+  },
+  {
+   "path": "international-cafe/furniture/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "399fc995",
+   "mat": "MeshStandardMaterial:painted:ffffff",
+   "matId": "fd5655ca",
+   "tris": 3696,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.55
+  },
+  {
+   "path": "international-cafe/furniture/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a98136ed",
+   "mat": "MeshStandardMaterial:iron:262321",
+   "matId": "a7521003",
+   "tris": 540,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 6.41
+  },
+  {
+   "path": "international-cafe/furniture/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "d367a5c8",
+   "mat": "MeshStandardMaterial:lamp:fff1dc",
+   "matId": "69a61cf4",
+   "tris": 336,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 5.85
+  },
+  {
+   "path": "international-cafe/balcony/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "7c366f04",
+   "mat": "MeshStandardMaterial:deck:83725f",
+   "matId": "dc87c485",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 4.45
+  },
+  {
+   "path": "international-cafe/balcony/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "2fe4fcff",
+   "mat": "MeshStandardMaterial:cafe_timber:c9b6a4",
+   "matId": "76b60fe6",
+   "tris": 672,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 4.7
+  },
+  {
+   "path": "international-cafe/balcony/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "0700483c",
+   "mat": "MeshStandardMaterial:iron:262321",
+   "matId": "a7521003",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 4.44
+  },
+  {
+   "path": "international-cafe/site/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "181d8bee",
+   "mat": "MeshStandardMaterial:snow:ffffff",
+   "matId": "7941fff4",
+   "tris": 10416,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 18.32
+  },
+  {
+   "path": "international-cafe/site/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "c1bee8d7",
+   "mat": "MeshStandardMaterial:rock:9a968f",
+   "matId": "811f7881",
+   "tris": 1728,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 18.86
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "8f68a008",
+   "mat": "MeshStandardMaterial:foliage:ffffff",
+   "matId": "b3c0b301",
+   "tris": 322,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 7.3
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "1764e579",
+   "mat": "MeshStandardMaterial:painted:ffffff",
+   "matId": "fd5655ca",
+   "tris": 2808,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 7.06
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "7159f59f",
+   "mat": "MeshStandardMaterial:lamp:fff1dc",
+   "matId": "69a61cf4",
+   "tris": 540,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 1.23
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "f15fa366",
+   "mat": "MeshStandardMaterial:fabric:ffffff",
+   "matId": "45ce42f0",
+   "tris": 72,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 1.14
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "4205c553",
+   "mat": "MeshStandardMaterial:wood:ccbaa5",
+   "matId": "bb941d61",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 2.18
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "fc154cb8",
+   "mat": "MeshStandardMaterial:iron:262321",
+   "matId": "a7521003",
+   "tris": 224,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 2.16
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "37bb704a",
+   "mat": "MeshStandardMaterial:bank:838991",
+   "matId": "3d390735",
+   "tris": 96,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 2.15
+  },
+  {
+   "path": "international-cafe/decor/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "9d15b30f",
+   "mat": "MeshStandardMaterial:fir:ffffff",
+   "matId": "02c24645",
+   "tris": 16,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 2.43
+  },
+  {
+   "path": "international-cafe/stream/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "a87aa996",
+   "mat": "MeshStandardMaterial:bank:838991",
+   "matId": "3d390735",
+   "tris": 1358,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 16.82
+  },
+  {
+   "path": "international-cafe/stream/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "1eeddfaa",
+   "mat": "MeshStandardMaterial:cafe_stone:ddd6cb",
+   "matId": "60a7d87f",
+   "tris": 88,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 8.7
+  },
+  {
+   "path": "international-cafe/Mesh",
+   "geo": "BufferGeometry",
+   "geoId": "76fb1edf",
+   "mat": "MeshStandardMaterial:stream_water:3f7fa6",
+   "matId": "03b64a37",
+   "tris": 194,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25,
+    0,
+    -22
+   ],
+   "radius": 15.59
+  },
+  {
+   "path": "international-cafe/light-spill/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ae831ebb",
+   "mat": "MeshBasicMaterial::ffd2a4",
+   "matId": "c802ddf8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    22,
+    1.9,
+    -17.4
+   ],
+   "radius": 1.77
+  },
+  {
+   "path": "international-cafe/light-spill/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "ecfddb71",
+   "mat": "MeshBasicMaterial::ffd2a4",
+   "matId": "c802ddf8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    24.7,
+    1.9,
+    -17.4
+   ],
+   "radius": 1.77
+  },
+  {
+   "path": "international-cafe/light-spill/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "a67b5e03",
+   "mat": "MeshBasicMaterial::ffd2a4",
+   "matId": "c802ddf8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    20.8,
+    0,
+    -16.4
+   ],
+   "radius": 2.39
+  },
+  {
+   "path": "international-cafe/light-spill/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "a8af712e",
+   "mat": "MeshBasicMaterial::ffd2a4",
+   "matId": "c802ddf8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    25.6,
+    0,
+    -16.4
+   ],
+   "radius": 2.22
+  },
+  {
+   "path": "international-cafe/light-spill/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "149d72c0",
+   "mat": "MeshBasicMaterial::ffd2a4",
+   "matId": "c802ddf8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    29.7,
+    0,
+    -16.4
+   ],
+   "radius": 1.98
+  },
+  {
+   "path": "international-cafe/light-spill/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "e4ec9d64",
+   "mat": "MeshBasicMaterial::ffd2a4",
+   "matId": "c802ddf8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    0,
+    -16.4
+   ],
+   "radius": 2.06
+  },
+  {
+   "path": "international-cafe/signs/Mesh",
+   "geo": "PlaneGeometry",
+   "geoId": "6de926cb",
+   "mat": "MeshStandardMaterial::ffffff",
+   "matId": "9132f532",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    3.5,
+    -16.5
+   ],
+   "radius": 1.39
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "565ddde0",
+   "mat": "MeshStandardMaterial::6b4430",
+   "matId": "942ce5be",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13,
+    0.4,
+    -3
+   ],
+   "radius": 4.73
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "777150c8",
+   "mat": "MeshStandardMaterial::4a2f1f",
+   "matId": "b0e4e627",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15.4,
+    2.8,
+    -3
+   ],
+   "radius": 4.47
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "1a482c02",
+   "mat": "MeshStandardMaterial::3a2416",
+   "matId": "7f093c1b",
+   "tris": 128,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.7,
+    2.9,
+    -6.8
+   ],
+   "radius": 2.11
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "cca1d77d",
+   "mat": "MeshStandardMaterial::3a2416",
+   "matId": "a163d058",
+   "tris": 128,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.7,
+    2.9,
+    0.8
+   ],
+   "radius": 2.11
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "473a098c",
+   "mat": "MeshStandardMaterial::3a2416",
+   "matId": "e6126979",
+   "tris": 128,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15.3,
+    2.9,
+    -6.8
+   ],
+   "radius": 2.11
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "c6e576c8",
+   "mat": "MeshStandardMaterial::3a2416",
+   "matId": "6fe1765d",
+   "tris": 128,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15.3,
+    2.9,
+    0.8
+   ],
+   "radius": 2.11
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "BoxGeometry",
+   "geoId": "9da76111",
+   "mat": "MeshStandardMaterial::4e5560",
+   "matId": "88676ae7",
+   "tris": 12,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    13,
+    5,
+    -3
+   ],
+   "radius": 5.22
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "InstancedBufferGeometry",
+   "geoId": "9f9551bc",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "88FFB0D8",
+   "tris": 2,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    15.2,
+    3.6,
+    -3
+   ],
+   "radius": 1.61
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "d3064da7",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "15e9486a",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.6,
+    -5.8
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "ee799799",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "c202332e",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.4,
+    -5.3
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "1611a990",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "3180e75c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.4,
+    -4.8
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "44e7fac7",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "f813727a",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.3,
+    -4.3
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "ff7550c4",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "88c07d47",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.2,
+    -3.8
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "2d58a98a",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "52a8f64c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.2,
+    -3.3
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "84e112c6",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "c147304e",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.2,
+    -2.7
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "3e7784e2",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "901acc06",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.2,
+    -2.2
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "0549d6c0",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "37c1b3b8",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.3,
+    -1.7
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "29a257d6",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "a3092624",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.4,
+    -1.2
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "07a33788",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "f25ee1db",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.4,
+    -0.7
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "6495f0e4",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "916bdfef",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.6,
+    -0.2
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "9290d5a0",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "c083b879",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.7,
+    0.3
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "6dfe012f",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "cae91268",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    10.6,
+    4.8,
+    0.8
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "866fd471",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "e501ad28",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -5,
+    4.5,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "094e349f",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "27df1b23",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -4.3,
+    4.3,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "824b679e",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "af21861a",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3.7,
+    4.2,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "8d68ccf1",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "2fdfdcda",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3,
+    4,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "c81bcbf7",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "38ae0835",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -2.3,
+    3.9,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "4e05d91f",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "e65a0371",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1.7,
+    3.8,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "cb9b54d3",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "ee509eb6",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1,
+    3.7,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "a2da9c2d",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "2f786f8c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -0.3,
+    3.7,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "9137e5d2",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "0f352b59",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0.3,
+    3.7,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "78b35c4a",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "1fa7d04c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1,
+    3.7,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "deaa9ea8",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "33853037",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1.7,
+    3.8,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "a64d8142",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "cc8896d5",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    2.3,
+    3.9,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "00285b75",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "d85ee919",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3,
+    4,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "1125ae3b",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "ddf47d5c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3.7,
+    4.2,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "9e00c368",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "7c98f0b5",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    4.3,
+    4.3,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "69e8ad66",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "242f08bc",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    5,
+    4.5,
+    16
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "d2afdfc7",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "c4607d72",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -5,
+    4.5,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "d13fb04c",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "f8a2b826",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -4.3,
+    4.3,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "9e60827f",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "e1c9f431",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3.7,
+    4.2,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "31a4b1e7",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "3aec64f6",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3,
+    4,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "76e46612",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "0af77e0b",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -2.3,
+    3.9,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "ed9f6789",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "3a747f48",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1.7,
+    3.8,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "c80961af",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "be79eb91",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1,
+    3.7,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "edcbac10",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "843d958a",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -0.3,
+    3.7,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "7b3b66db",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "2981920b",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0.3,
+    3.7,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "d6f4c90a",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "45f2c3bb",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1,
+    3.7,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "096bff8c",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "e32b7078",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1.7,
+    3.8,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "1cf4c9bd",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "cdb2fd89",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    2.3,
+    3.9,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "0cd09f76",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "f00ad182",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3,
+    4,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "eea005e5",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "d58a7c62",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3.7,
+    4.2,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "fb1bbe68",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "1b3edefd",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    4.3,
+    4.3,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "0f6cc4f1",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "8dfa5fba",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    5,
+    4.5,
+    24
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "62f34cc0",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "7e8524cf",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -5,
+    4.5,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "e08fd9ed",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "03e195ef",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -4.3,
+    4.3,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "2e5c3118",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "6fa77d10",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3.7,
+    4.2,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "4f0a60ba",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "928f6390",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -3,
+    4,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "cfe8105f",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "35bf52b0",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -2.3,
+    3.9,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "fa5e0210",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "d863d274",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1.7,
+    3.8,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "54bcfb77",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "457a4ec5",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -1,
+    3.7,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "5a46c39b",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "5ef11116",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    -0.3,
+    3.7,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "4e74179d",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "f9f94f68",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    0.3,
+    3.7,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "f0494846",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "34c3b706",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1,
+    3.7,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "c7b238a0",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "7e11be7c",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    1.7,
+    3.8,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "f67bd23f",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "cbcabd0a",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    2.3,
+    3.9,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "a9d59440",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "c8929501",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3,
+    4,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "ae619630",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "2ad90edc",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    3.7,
+    4.2,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "e85b0d3a",
+   "mat": "MeshBasicMaterial::ffd27a",
+   "matId": "16693d1f",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    4.3,
+    4.3,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "192f4fb5",
+   "mat": "MeshBasicMaterial::ff9f4a",
+   "matId": "3b3256f4",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    5,
+    4.5,
+    32
+   ],
+   "radius": 0.09
+  },
+  {
+   "path": "Group/Group/Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "4f120ee7",
+   "mat": "MeshStandardMaterial::2b2a33",
+   "matId": "d790900d",
+   "tris": 128,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.2,
+    0.4,
+    -20.2
+   ],
+   "radius": 0.37
+  },
+  {
+   "path": "Group/Group/Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "e834df0c",
+   "mat": "MeshStandardMaterial::2b2a33",
+   "matId": "ac1b7949",
+   "tris": 128,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.4,
+    0.4,
+    -20.2
+   ],
+   "radius": 0.37
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "59eb9a0b",
+   "mat": "MeshStandardMaterial::7a1f2b",
+   "matId": "16409751",
+   "tris": 48,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    1.1,
+    -20.2
+   ],
+   "radius": 0.47
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "TorusGeometry",
+   "geoId": "88b53fd1",
+   "mat": "MeshStandardMaterial::e7c06a",
+   "matId": "5c9b5eaa",
+   "tris": 256,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    1.3,
+    -20.2
+   ],
+   "radius": 0.27
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "17966aad",
+   "mat": "MeshStandardMaterial::b9825c",
+   "matId": "26e01a66",
+   "tris": 480,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    1.6,
+    -20.2
+   ],
+   "radius": 0.17
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "CylinderGeometry",
+   "geoId": "7f405e6e",
+   "mat": "MeshStandardMaterial::2f6f6a",
+   "matId": "067813ab",
+   "tris": 64,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    1.7,
+    -20.2
+   ],
+   "radius": 0.18
+  },
+  {
+   "path": "Group/Group/Mesh",
+   "geo": "SphereGeometry",
+   "geoId": "f79fe081",
+   "mat": "MeshStandardMaterial::a8724f",
+   "matId": "d17ce688",
+   "tris": 112,
+   "instances": 0,
+   "castShadow": false,
+   "receiveShadow": false,
+   "frustumCulled": true,
+   "at": [
+    23.3,
+    1.6,
+    -20
+   ],
+   "radius": 0.03
+  }
+ ]
+}

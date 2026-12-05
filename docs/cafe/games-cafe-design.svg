@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1300" viewBox="0 0 1400 1300" font-family="Segoe UI, sans-serif" fill="#2b1d12">
+<rect x="0.0" y="0.0" width="1400.0" height="1300.0" fill="#f5f0e6" stroke="none" />
+<text x="30.0" y="38.0" font-size="24" text-anchor="start" font-weight="700">Chess &amp; Carrom Café: design proposal</text>
+<text x="30.0" y="78.0" font-size="16" text-anchor="start" font-weight="600">A. Ground floor (lane and entrance at the bottom, north to the left)</text>
+<rect x="31.6" y="101.6" width="768.0" height="672.0" fill="#6d5444" stroke="#3b2a1e" />
+<rect x="70.0" y="140.0" width="691.2" height="595.2" fill="#e7d3b1" stroke="#3b2a1e" />
+<rect x="338.8" y="735.2" width="153.6" height="38.4" fill="#e7d3b1" stroke="none" />
+<rect x="98.8" y="746.7" width="201.6" height="15.4" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="530.8" y="746.7" width="201.6" height="15.4" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="137.2" y="308.0" width="201.6" height="201.6" fill="#a8483c" stroke="none" opacity="0.3" rx="10"/>
+<rect x="492.4" y="308.0" width="201.6" height="201.6" fill="#a8483c" stroke="none" opacity="0.3" rx="10"/>
+<rect x="194.8" y="365.6" width="86.4" height="86.4" fill="#e9c98f" stroke="#3b2a1e" />
+<rect x="550.0" y="365.6" width="86.4" height="86.4" fill="#e9c98f" stroke="#3b2a1e" />
+<rect x="156.4" y="615.2" width="67.2" height="67.2" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="607.6" y="615.2" width="67.2" height="67.2" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="98.8" y="140.0" width="345.6" height="48.0" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="530.8" y="140.0" width="230.4" height="57.6" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="70.0" y="495.2" width="19.2" height="86.4" fill="#9a6b43" stroke="#3b2a1e" />
+<rect x="751.6" y="447.2" width="9.6" height="134.4" fill="#9a6b43" stroke="#3b2a1e" />
+<circle cx="203.4" cy="374.2" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="203.4" cy="443.4" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="272.6" cy="374.2" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="272.6" cy="443.4" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="238.0" cy="408.8" r="11.5" fill="none" stroke="#a8483c"/>
+<circle cx="558.6" cy="374.2" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="558.6" cy="443.4" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="627.8" cy="374.2" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="627.8" cy="443.4" r="5.0" fill="#3b2a1e" stroke="#3b2a1e"/>
+<circle cx="593.2" cy="408.8" r="11.5" fill="none" stroke="#a8483c"/>
+<rect x="167.0" y="625.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="167.0" y="637.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="167.0" y="648.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="167.0" y="660.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="178.5" y="625.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="178.5" y="637.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="178.5" y="648.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="178.5" y="660.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="190.0" y="625.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="190.0" y="637.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="190.0" y="648.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="190.0" y="660.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="201.5" y="625.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="201.5" y="637.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="201.5" y="648.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="201.5" y="660.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="618.2" y="625.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="618.2" y="637.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="618.2" y="648.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="618.2" y="660.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="629.7" y="625.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="629.7" y="637.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="629.7" y="648.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="629.7" y="660.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="641.2" y="625.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="641.2" y="637.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="641.2" y="648.8" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="641.2" y="660.3" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="652.7" y="625.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="652.7" y="637.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="652.7" y="648.8" width="11.5" height="11.5" fill="#3b2a1e" stroke="none" />
+<rect x="652.7" y="660.3" width="11.5" height="11.5" fill="#f1e4c8" stroke="none" />
+<rect x="144.9" y="387.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="288.9" y="387.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="216.9" y="315.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="216.9" y="459.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="500.1" y="387.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="644.1" y="387.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="572.1" y="315.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="572.1" y="459.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="106.5" y="627.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="231.3" y="627.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="557.7" y="627.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="682.5" y="627.7" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="125.7" y="142.9" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="202.5" y="142.9" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="279.3" y="142.9" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<rect x="356.1" y="142.9" width="42.2" height="42.2" fill="#c9a06a" stroke="#3b2a1e" rx="8"/>
+<text x="238.0" y="301.3" font-size="13" text-anchor="middle" >carrom, 4</text>
+<text x="593.2" y="301.3" font-size="13" text-anchor="middle" >carrom, 4</text>
+<text x="190.0" y="600.8" font-size="13" text-anchor="middle" >chess, 2</text>
+<text x="641.2" y="600.8" font-size="13" text-anchor="middle" >chess, 2</text>
+<text x="271.6" y="209.1" font-size="13" text-anchor="middle" >watching bench, 4</text>
+<text x="646.0" y="174.6" font-size="13" text-anchor="middle" fill="#fff">chai shelf</text>
+<text x="98.8" y="543.2" font-size="13" text-anchor="start" >shared board</text>
+<text x="742.0" y="596.0" font-size="13" text-anchor="end" >chalk slate</text>
+<text x="415.6" y="720.8" font-size="13" text-anchor="middle" >entrance 1.6 m</text>
+<circle cx="238.0" cy="434.7" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="238.0" y="438.7" font-size="12" text-anchor="middle" fill="#fff">1</text>
+<circle cx="593.2" cy="434.7" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="593.2" y="438.7" font-size="12" text-anchor="middle" fill="#fff">2</text>
+<circle cx="190.0" cy="704.5" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="190.0" y="708.5" font-size="12" text-anchor="middle" fill="#fff">3</text>
+<circle cx="742.0" cy="221.6" r="11.0" fill="#1f5c4a" stroke="#fff"/>
+<text x="742.0" y="225.6" font-size="12" text-anchor="middle" fill="#fff">4</text>
+<text x="70.0" y="801.6" font-size="12" text-anchor="start" >1 AUDIO_carrom_N   2 AUDIO_carrom_S   3 AUDIO_chess   4 AUDIO_kettle</text>
+<text x="920.0" y="78.0" font-size="16" text-anchor="start" font-weight="600">B. Site (north up)</text>
+<rect x="920.0" y="120.0" width="456.0" height="720.0" fill="#cfdcc3" stroke="none" />
+<rect x="1040.0" y="276.0" width="96.0" height="372.0" fill="#d9bd92" stroke="none" />
+<rect x="920.0" y="552.0" width="216.0" height="96.0" fill="#d9bd92" stroke="none" />
+<text x="1088.0" y="408.0" font-size="12" text-anchor="middle" >café lane</text>
+<rect x="968.0" y="156.0" width="240.0" height="120.0" fill="#d8c8ac" stroke="#3b2a1e" />
+<text x="1088.0" y="220.8" font-size="13" text-anchor="middle" fill="#2b1d12">International Café forecourt</text>
+<rect x="1172.0" y="648.0" width="120.0" height="144.0" fill="#9b8a7c" stroke="#3b2a1e" />
+<text x="1232.0" y="724.8" font-size="13" text-anchor="middle" fill="#fff">bookshop</text>
+<rect x="1172.0" y="384.0" width="168.0" height="192.0" fill="#7b5237" stroke="#3b2a1e" />
+<text x="1256.0" y="484.8" font-size="13" text-anchor="middle" fill="#fff"></text>
+<text x="1256.0" y="398.4" font-size="13" text-anchor="middle" fill="#fff">games café 8 × 7 m</text>
+<rect x="1172.0" y="408.0" width="120.0" height="144.0" fill="none" stroke="#ffd98a" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="1232.0" y="540.0" font-size="11" text-anchor="middle" fill="#ffd98a">dashed: today, 6 × 5</text>
+<text x="920.0" y="862.0" font-size="12" text-anchor="start" >Main stage centre is 15.5 m west of the door.</text>
+<text x="30.0" y="885.0" font-size="16" text-anchor="start" font-weight="600">C. Front view from the lane (massing and materials, not final carving)</text>
+<rect x="140.0" y="1220.5" width="576.0" height="24.5" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="132.8" y="1208.3" width="590.4" height="12.2" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="140.0" y="1183.8" width="576.0" height="24.5" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="132.8" y="1171.6" width="590.4" height="12.2" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="140.0" y="1147.1" width="576.0" height="24.5" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="132.8" y="1134.8" width="590.4" height="12.2" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="140.0" y="1110.4" width="576.0" height="24.5" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="132.8" y="1098.1" width="590.4" height="12.2" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="140.0" y="1073.6" width="576.0" height="24.5" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="132.8" y="1061.4" width="590.4" height="12.2" fill="#5a3a24" stroke="#3b2a1e" />
+<rect x="140.0" y="1043.4" width="576.0" height="18.0" fill="#a29a90" stroke="#3b2a1e" />
+<rect x="358.9" y="1079.4" width="138.2" height="165.6" fill="#3f2415" stroke="#3b2a1e" />
+<rect x="370.4" y="1090.9" width="115.2" height="154.1" fill="#ffcf78" stroke="#3b2a1e" />
+<rect x="190.4" y="1097.4" width="151.2" height="93.6" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="165.9" y="1097.4" width="24.5" height="93.6" fill="#6b4428" stroke="#3b2a1e" />
+<rect x="341.6" y="1097.4" width="24.5" height="93.6" fill="#6b4428" stroke="#3b2a1e" />
+<polyline points="240.8,1191.0 240.8,1097.4" fill="none" stroke="#5a3a24" stroke-width="3" />
+<polyline points="291.2,1191.0 291.2,1097.4" fill="none" stroke="#5a3a24" stroke-width="3" />
+<rect x="514.4" y="1097.4" width="151.2" height="93.6" fill="#ffc866" stroke="#3b2a1e" />
+<rect x="489.9" y="1097.4" width="24.5" height="93.6" fill="#6b4428" stroke="#3b2a1e" />
+<rect x="665.6" y="1097.4" width="24.5" height="93.6" fill="#6b4428" stroke="#3b2a1e" />
+<polyline points="564.8,1191.0 564.8,1097.4" fill="none" stroke="#5a3a24" stroke-width="3" />
+<polyline points="615.2,1191.0 615.2,1097.4" fill="none" stroke="#5a3a24" stroke-width="3" />
+<polygon points="82.4,1039.8 255.2,931.8 600.8,931.8 773.6,1039.8" fill="#4e5560" stroke="#2c3138"/>
+<polyline points="251.6,930.4 604.4,930.4" fill="none" stroke="#fbfbff" stroke-width="9" />
+<rect x="327.2" y="1042.0" width="201.6" height="33.1" fill="#efe3cc" stroke="#3b2a1e" />
+<text x="428.0" y="1066.4" font-size="24" text-anchor="middle" font-family="Kalam, Segoe Print, cursive">Chess &amp; Carrom</text>
+<circle cx="366.8" cy="1101.0" r="9.0" fill="#ffb000" stroke="#3b2a1e"/>
+<circle cx="489.2" cy="1101.0" r="9.0" fill="#ffb000" stroke="#3b2a1e"/>
+<polyline points="30.0,1245.0 830.0,1245.0" fill="none" stroke="#7c756e" stroke-width="2" />
+<text x="920.0" y="1000.0" font-size="15" text-anchor="start" font-weight="600">Materials</text>
+<text x="920.0" y="1028.0" font-size="13" text-anchor="start" >Dry stone and deodar courses, corner beams proud</text>
+<text x="920.0" y="1056.0" font-size="13" text-anchor="start" >One storey with a deep slate roof</text>
+<text x="920.0" y="1084.0" font-size="13" text-anchor="start" >Wide windows, timber shutters folded open</text>
+<text x="920.0" y="1112.0" font-size="13" text-anchor="start" >Floor level with the lane at the door</text>
+<text x="920.0" y="1140.0" font-size="13" text-anchor="start" >Hand-lettered sign, two brass lanterns</text>
+<text x="920.0" y="1168.0" font-size="13" text-anchor="start" >Worn walnut-tone tables, wool rugs</text>
+</svg>

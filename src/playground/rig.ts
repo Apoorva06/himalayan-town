@@ -54,6 +54,8 @@ export class Rig {
   readonly root = new THREE.Group();
   readonly instances: Instance[] = [];
   readonly modelTriangles: number[] = [0, 0, 0];
+  /** Which house type this rig shows (V03b.10). */
+  model = '';
 
   constructor(near: THREE.Object3D, far: THREE.Object3D, weights: THREE.Texture, places: { x: number; seed: number }[]) {
     for (const place of places) this.instances.push(this.build(near, far, weights, place));
@@ -87,6 +89,17 @@ export class Rig {
       mesh.castShadow = mesh.receiveShadow = true;
       const name = (mesh.material as THREE.Material).name;
       const slot = SLOTS.find((s) => s.gltfName === name)?.id ?? null;
+      if (name === library.shared.produce.gltfName) {
+        // V03b farm produce keeps its own material from the GLB: the produce atlas (own work) times vertex colours,
+        // alpha cut-out (alphaTest, no blending, so no sorting problems), both sides drawn for the picture cards
+        const m = mesh.material as THREE.MeshStandardMaterial;
+        m.vertexColors = !!mesh.geometry.attributes.color;
+        m.alphaTest = Math.max(m.alphaTest, 0.5);
+        m.transparent = false;
+        m.side = THREE.DoubleSide;
+        nearMeshes.push({ mesh, slot: null });
+        return;
+      }
       if (!slot) {
         if (!fixed.has(name)) fixed.set(name, this.fixedMaterial(name, snow, glow));
         mesh.material = fixed.get(name)!;

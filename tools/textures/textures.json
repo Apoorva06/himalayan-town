@@ -1,5 +1,5 @@
 {
-  "comment": "V03 texture set. All from Poly Haven (CC0-1.0). role = the shared material slot the set feeds; ids become file names.",
+  "comment": "V03 texture set. All from Poly Haven (CC0-1.0). role = the shared material slot the set feeds; ids become file names. ship: optional shipped size (default 1024; ML1 decor sets 512).",
   "licence": "CC0-1.0",
   "licencePage": "https://polyhaven.com/license",
   "sizes": [1024, 2048],
@@ -15,6 +15,22 @@
     { "id": "slate-tiles", "polyhaven": "roof_slates_02", "role": "slate", "label": "Irregular slate tiles (for flat roof shapes)" },
     { "id": "plaster-clay", "polyhaven": "clay_plaster", "role": "plaster", "label": "Clay plaster" },
     { "id": "snow", "polyhaven": "snow_02", "role": "snow", "label": "Snow" },
-    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" }
+    { "id": "ground-forest", "polyhaven": "forest_leaves_04", "role": "ground", "label": "Pine-needle forest ground" },
+    { "id": "straw", "polyhaven": "reed_roof_04", "role": "hay", "label": "Dry straw / hay (V03b, 7th shared material approved 2 Dec 2026)" },
+    { "id": "floor-boards", "polyhaven": "old_wood_floor", "role": "floor", "label": "Old wooden floorboards (ML1 material library)" },
+    { "id": "leather-brown", "polyhaven": "brown_leather", "role": "leather", "label": "Brown leather (ML1 material library)", "ship": 512 },
+    { "id": "plaster-lime", "polyhaven": "white_plaster_02", "role": "plaster", "label": "Lime plaster, hand-finished (interiors; tint cream)" },
+    { "id": "floor-walnut", "polyhaven": "old_wooden_floor_03", "role": "floor", "label": "Wide walnut floorboards (interiors)" },
+    { "id": "boards-whitewash", "polyhaven": "white_planks_clean", "role": "ceiling", "label": "Whitewashed boards (ceilings, panelling)" },
+    { "id": "wool-herringbone", "polyhaven": "poly_wool_herringbone", "role": "fabric", "label": "Wool herringbone (upholstery; tint)" },
+    { "id": "wool-knit", "polyhaven": "knitted_fleece", "role": "fabric", "label": "Knitted wool (blankets, shawls, cushions; tint)" },
+    { "id": "floor-planks-matte", "polyhaven": "wood_planks", "role": "floor", "label": "Wide matte plank floor, low contrast (interiors)" },
+    { "id": "floor-oak-quiet", "polyhaven": "laminate_floor_02", "role": "floor", "label": "Quiet oak boards, very low contrast (interiors)" },
+    { "id": "bark-deodar", "polyhaven": "bark_brown_02", "role": "bark", "label": "Deep-furrowed grey-brown bark (deodar; vegetation library round 1)" },
+    { "id": "bark-pine", "polyhaven": "pine_bark", "role": "bark", "label": "Scaly pine bark (Himalayan blue pine; vegetation library round 1)", "ship": 512},
+    { "id": "bark-fir", "polyhaven": "bark_brown_01", "role": "bark", "label": "Rough grey fir bark (Himalayan silver fir; vegetation library round 1)", "ship": 512},
+    { "id": "bark-cherry", "polyhaven": "sakura_bark", "role": "bark", "label": "Glossy cherry bark with horizontal lenticels (Himalayan wild cherry; vegetation library round 1)" },
+    { "id": "bark-chinar", "polyhaven": "bark_platanus", "role": "bark", "label": "Mottled plane-tree bark (chinar; vegetation library round 2)" },
+    { "id": "bark-willow", "polyhaven": "bark_willow_02", "role": "bark", "label": "Furrowed grey willow bark (willow, poplar; vegetation library round 2)", "ship": 512 }
   ]
 }

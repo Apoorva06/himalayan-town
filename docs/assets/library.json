@@ -1,0 +1,1132 @@
+{
+ "fonts/kalam/Kalam-Bold.ttf": {
+  "kind": "font",
+  "files": [
+   "fonts/kalam/Kalam-Bold.ttf"
+  ],
+  "bytes": 460896,
+  "gpuBytes": 0,
+  "textures": [],
+  "source": "https://github.com/google/fonts/tree/main/ofl/kalam",
+  "author": "Indian Type Foundry",
+  "license": "OFL-1.1",
+  "venues": [
+   "chitthiGhar"
+  ],
+  "shared": false,
+  "attribution": "OFL-1.1"
+ },
+ "fonts/kalam/Kalam-Regular.ttf": {
+  "kind": "font",
+  "files": [
+   "fonts/kalam/Kalam-Regular.ttf"
+  ],
+  "bytes": 427360,
+  "gpuBytes": 0,
+  "textures": [],
+  "source": "https://github.com/google/fonts/tree/main/ofl/kalam",
+  "author": "Indian Type Foundry",
+  "license": "OFL-1.1",
+  "venues": [
+   "chitthiGhar"
+  ],
+  "shared": false,
+  "attribution": "OFL-1.1"
+ },
+ "fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf": {
+  "kind": "font",
+  "files": [
+   "fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf"
+  ],
+  "bytes": 423224,
+  "gpuBytes": 0,
+  "textures": [],
+  "source": "https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi",
+  "author": "The Indigo Project Authors (Tiro Typeworks)",
+  "license": "OFL-1.1",
+  "venues": [
+   "chitthiGhar"
+  ],
+  "shared": false,
+  "attribution": "OFL-1.1"
+ },
+ "models/props/armchair-upholstered.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/armchair-upholstered.glb"
+  ],
+  "bytes": 165748,
+  "gpuBytes": 4382071,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/ArmChair_01",
+  "author": "Kirill Sannikov (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 5626,
+  "venues": [
+   "chitthiGhar",
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/basket-wicker.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/basket-wicker.glb"
+  ],
+  "bytes": 82256,
+  "gpuBytes": 831378,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/wicker_basket_01",
+  "author": "Kuutti Siitonen (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 2862,
+  "venues": [
+   "chitthiGhar",
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/buildings/cafe_international.glb": {
+  "kind": "model",
+  "files": [
+   "models/buildings/cafe_international.glb"
+  ],
+  "bytes": 612344,
+  "gpuBytes": 1815096,
+  "textures": [],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 23866,
+  "venues": [
+   "internationalCafe"
+  ],
+  "shared": false,
+  "attribution": "own-work"
+ },
+ "models/props/chair-leather.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/chair-leather.glb"
+  ],
+  "bytes": 117656,
+  "gpuBytes": 4376307,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/dining_chair_02",
+  "author": "James Ray Cock (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 5503,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/chair-painted.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/chair-painted.glb"
+  ],
+  "bytes": 87456,
+  "gpuBytes": 4235759,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/painted_wooden_chair_01",
+  "author": "Kuutti Siitonen (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 724,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/compass.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/compass.glb"
+  ],
+  "bytes": 96768,
+  "gpuBytes": 901622,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/seadogs_compass",
+  "author": "Benny Weimer (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 4657,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/jug-floral.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/jug-floral.glb"
+  ],
+  "bytes": 46384,
+  "gpuBytes": 805562,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/jug_01",
+  "author": "Kuutti Siitonen (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 3540,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/lantern-brass.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/lantern-brass.glb"
+  ],
+  "bytes": 160856,
+  "gpuBytes": 4460251,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/brass_diya_lantern",
+  "author": "Bhargav Kubal (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 6445,
+  "venues": [
+   "chitthiGhar",
+   "mountainTable",
+   "temple"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/lantern-kerosene.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/lantern-kerosene.glb"
+  ],
+  "bytes": 191764,
+  "gpuBytes": 4486355,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/Lantern_01",
+  "author": "Rajil Jose Macatangay (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 8575,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/milk-can.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/milk-can.glb"
+  ],
+  "bytes": 45228,
+  "gpuBytes": 810602,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/metal_jug",
+  "author": "Anzor Lezhava (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 3624,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/oil-lamp.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/oil-lamp.glb"
+  ],
+  "bytes": 80848,
+  "gpuBytes": 1889969,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/vintage_oil_lamp",
+  "author": "Monsta3D (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 4326,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/plate-carved.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/plate-carved.glb"
+  ],
+  "bytes": 31244,
+  "gpuBytes": 763882,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/carved_wooden_plate",
+  "author": "Jan Martens (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 2112,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/postcards.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/postcards.glb"
+  ],
+  "bytes": 81788,
+  "gpuBytes": 2904362,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/postcard_set_01",
+  "author": "James Ray Cock, Jurita Burger (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 2720,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/pot-brass.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/pot-brass.glb"
+  ],
+  "bytes": 49796,
+  "gpuBytes": 816170,
+  "textures": [
+   "256x256"
+  ],
+  "source": "https://polyhaven.com/a/brass_pot_01",
+  "author": "Rico Cilliers (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 3760,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/stool-block.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/stool-block.glb"
+  ],
+  "bytes": 163284,
+  "gpuBytes": 4305319,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/wooden_stool_02",
+  "author": "Kuutti Siitonen (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 3342,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/stool-turned.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/stool-turned.glb"
+  ],
+  "bytes": 175520,
+  "gpuBytes": 4373695,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/wooden_stool_01",
+  "author": "Kuutti Siitonen (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 5088,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/table-round.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/table-round.glb"
+  ],
+  "bytes": 102672,
+  "gpuBytes": 4381727,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/round_wooden_table_01",
+  "author": "Ulan Cabanilla (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 5184,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/table-tea.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/table-tea.glb"
+  ],
+  "bytes": 78460,
+  "gpuBytes": 4288143,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/chinese_tea_table",
+  "author": "Kirill Sannikov (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 2508,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/tea-set.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/tea-set.glb"
+  ],
+  "bytes": 134332,
+  "gpuBytes": 3053794,
+  "textures": [
+   "512x512"
+  ],
+  "source": "https://polyhaven.com/a/tea_set_01",
+  "author": "James Ray Cock, Jurita Burger, Rico Cilliers (Poly Haven)",
+  "license": "CC0-1.0",
+  "triangles": 8058,
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/boards-whitewash": {
+  "kind": "texture set",
+  "files": [
+   "textures/boards-whitewash/boards-whitewash_color_1k.jpg",
+   "textures/boards-whitewash/boards-whitewash_color_1k.ktx2",
+   "textures/boards-whitewash/boards-whitewash_normal_1k.jpg",
+   "textures/boards-whitewash/boards-whitewash_normal_1k.ktx2",
+   "textures/boards-whitewash/boards-whitewash_orm_1k.jpg",
+   "textures/boards-whitewash/boards-whitewash_orm_1k.ktx2"
+  ],
+  "bytes": 380704,
+  "bytesKtx2": 344625,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/white_planks_clean",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "internationalCafe"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/cafe-international": {
+  "kind": "texture set",
+  "files": [
+   "textures/cafe-international/cafe-ceiling_light.jpg",
+   "textures/cafe-international/cafe-floor_light.jpg",
+   "textures/cafe-international/cafe-walls_light.jpg"
+  ],
+  "bytes": 149445,
+  "bytesKtx2": 0,
+  "gpuBytes": 9786708,
+  "textures": [
+   "1024x1024",
+   "2048x256",
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "venues": [
+   "internationalCafe"
+  ],
+  "shared": false,
+  "attribution": "own-work"
+ },
+ "textures/carved-wood": {
+  "kind": "texture set",
+  "files": [
+   "textures/carved-wood/carved-wood_color_1k.jpg",
+   "textures/carved-wood/carved-wood_color_1k.ktx2",
+   "textures/carved-wood/carved-wood_normal_1k.jpg",
+   "textures/carved-wood/carved-wood_normal_1k.ktx2",
+   "textures/carved-wood/carved-wood_orm_1k.jpg",
+   "textures/carved-wood/carved-wood_orm_1k.ktx2"
+  ],
+  "bytes": 325050,
+  "bytesKtx2": 362215,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/smoked_walnut_veneer",
+  "author": "Jenelle van Heerden (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "chitthiGhar",
+   "internationalCafe",
+   "material playground (tool)",
+   "mountainTable",
+   "temple",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/floor-walnut": {
+  "kind": "texture set",
+  "files": [
+   "textures/floor-walnut/floor-walnut_color_1k.jpg",
+   "textures/floor-walnut/floor-walnut_color_1k.ktx2",
+   "textures/floor-walnut/floor-walnut_normal_1k.jpg",
+   "textures/floor-walnut/floor-walnut_normal_1k.ktx2",
+   "textures/floor-walnut/floor-walnut_orm_1k.jpg",
+   "textures/floor-walnut/floor-walnut_orm_1k.ktx2"
+  ],
+  "bytes": 476973,
+  "bytesKtx2": 452942,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/old_wooden_floor_03",
+  "author": "Charlotte Baglioni, Jenelle van Heerden (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "internationalCafe"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/ground-forest": {
+  "kind": "texture set",
+  "files": [
+   "textures/ground-forest/ground-forest_color_1k.jpg",
+   "textures/ground-forest/ground-forest_color_1k.ktx2",
+   "textures/ground-forest/ground-forest_normal_1k.jpg",
+   "textures/ground-forest/ground-forest_normal_1k.ktx2",
+   "textures/ground-forest/ground-forest_orm_1k.jpg",
+   "textures/ground-forest/ground-forest_orm_1k.ktx2"
+  ],
+  "bytes": 1686123,
+  "bytesKtx2": 917134,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/forest_leaves_04",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "internationalCafe",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/maps": {
+  "kind": "texture set",
+  "files": [
+   "textures/maps/world-vintage.jpg"
+  ],
+  "bytes": 81182,
+  "bytesKtx2": 0,
+  "gpuBytes": 2796202,
+  "textures": [
+   "1024x512"
+  ],
+  "source": "own-work",
+  "author": "Project (own work); map data Natural Earth",
+  "license": "own-work",
+  "venues": [
+   "mountainTable"
+  ],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "textures/plaster-clay": {
+  "kind": "texture set",
+  "files": [
+   "textures/plaster-clay/plaster-clay_color_1k.jpg",
+   "textures/plaster-clay/plaster-clay_color_1k.ktx2",
+   "textures/plaster-clay/plaster-clay_normal_1k.jpg",
+   "textures/plaster-clay/plaster-clay_normal_1k.ktx2",
+   "textures/plaster-clay/plaster-clay_orm_1k.jpg",
+   "textures/plaster-clay/plaster-clay_orm_1k.ktx2"
+  ],
+  "bytes": 396128,
+  "bytesKtx2": 388291,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/clay_plaster",
+  "author": "Amal Kumar (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "chitthiGhar",
+   "internationalCafe",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/plaster-lime": {
+  "kind": "texture set",
+  "files": [
+   "textures/plaster-lime/plaster-lime_color_1k.jpg",
+   "textures/plaster-lime/plaster-lime_color_1k.ktx2",
+   "textures/plaster-lime/plaster-lime_normal_1k.jpg",
+   "textures/plaster-lime/plaster-lime_normal_1k.ktx2",
+   "textures/plaster-lime/plaster-lime_orm_1k.jpg",
+   "textures/plaster-lime/plaster-lime_orm_1k.ktx2"
+  ],
+  "bytes": 949168,
+  "bytesKtx2": 701959,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/white_plaster_02",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "internationalCafe",
+   "temple"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/rock-surface": {
+  "kind": "texture set",
+  "files": [
+   "textures/rock-surface/rock-surface_color_1k.jpg",
+   "textures/rock-surface/rock-surface_color_1k.ktx2",
+   "textures/rock-surface/rock-surface_normal_1k.jpg",
+   "textures/rock-surface/rock-surface_normal_1k.ktx2",
+   "textures/rock-surface/rock-surface_orm_1k.jpg",
+   "textures/rock-surface/rock-surface_orm_1k.ktx2"
+  ],
+  "bytes": 1015195,
+  "bytesKtx2": 734239,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/rock_surface",
+  "author": "Amal Kumar (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "internationalCafe",
+   "material playground (tool)",
+   "temple",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/slate-tiles": {
+  "kind": "texture set",
+  "files": [
+   "textures/slate-tiles/slate-tiles_color_1k.jpg",
+   "textures/slate-tiles/slate-tiles_color_1k.ktx2",
+   "textures/slate-tiles/slate-tiles_normal_1k.jpg",
+   "textures/slate-tiles/slate-tiles_normal_1k.ktx2",
+   "textures/slate-tiles/slate-tiles_orm_1k.jpg",
+   "textures/slate-tiles/slate-tiles_orm_1k.ktx2"
+  ],
+  "bytes": 1032288,
+  "bytesKtx2": 794124,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/roof_slates_02",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "material playground (tool)",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/snow": {
+  "kind": "texture set",
+  "files": [
+   "textures/snow/snow_color_1k.jpg",
+   "textures/snow/snow_color_1k.ktx2",
+   "textures/snow/snow_normal_1k.jpg",
+   "textures/snow/snow_normal_1k.ktx2",
+   "textures/snow/snow_orm_1k.jpg",
+   "textures/snow/snow_orm_1k.ktx2"
+  ],
+  "bytes": 761496,
+  "bytesKtx2": 646289,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/snow_02",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "chitthiGhar",
+   "internationalCafe",
+   "material playground (tool)",
+   "mountainTable",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/stone-grey": {
+  "kind": "texture set",
+  "files": [
+   "textures/stone-grey/stone-grey_color_1k.jpg",
+   "textures/stone-grey/stone-grey_color_1k.ktx2",
+   "textures/stone-grey/stone-grey_normal_1k.jpg",
+   "textures/stone-grey/stone-grey_normal_1k.ktx2",
+   "textures/stone-grey/stone-grey_orm_1k.jpg",
+   "textures/stone-grey/stone-grey_orm_1k.ktx2"
+  ],
+  "bytes": 1349970,
+  "bytesKtx2": 890320,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/castle_wall_slates",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "material playground (tool)",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/stone-rustic": {
+  "kind": "texture set",
+  "files": [
+   "textures/stone-rustic/stone-rustic_color_1k.jpg",
+   "textures/stone-rustic/stone-rustic_color_1k.ktx2",
+   "textures/stone-rustic/stone-rustic_normal_1k.jpg",
+   "textures/stone-rustic/stone-rustic_normal_1k.ktx2",
+   "textures/stone-rustic/stone-rustic_orm_1k.jpg",
+   "textures/stone-rustic/stone-rustic_orm_1k.ktx2"
+  ],
+  "bytes": 1023305,
+  "bytesKtx2": 793496,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/rustic_stone_wall_02",
+  "author": "Amal Kumar (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "material playground (tool)",
+   "temple"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/timber-dark": {
+  "kind": "texture set",
+  "files": [
+   "textures/timber-dark/timber-dark_color_1k.jpg",
+   "textures/timber-dark/timber-dark_color_1k.ktx2",
+   "textures/timber-dark/timber-dark_normal_1k.jpg",
+   "textures/timber-dark/timber-dark_normal_1k.ktx2",
+   "textures/timber-dark/timber-dark_orm_1k.jpg",
+   "textures/timber-dark/timber-dark_orm_1k.ktx2"
+  ],
+  "bytes": 475622,
+  "bytesKtx2": 450277,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/dark_wood",
+  "author": "Dario Barresi, Dimitrios Savva, Rico Cilliers (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "material playground (tool)",
+   "temple",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/timber-honey": {
+  "kind": "texture set",
+  "files": [
+   "textures/timber-honey/timber-honey_color_1k.jpg",
+   "textures/timber-honey/timber-honey_color_1k.ktx2",
+   "textures/timber-honey/timber-honey_normal_1k.jpg",
+   "textures/timber-honey/timber-honey_normal_1k.ktx2",
+   "textures/timber-honey/timber-honey_orm_1k.jpg",
+   "textures/timber-honey/timber-honey_orm_1k.ktx2"
+  ],
+  "bytes": 669039,
+  "bytesKtx2": 563219,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/oak_veneer_01",
+  "author": "Jenelle van Heerden (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "chitthiGhar",
+   "internationalCafe",
+   "material playground (tool)",
+   "mountainTable",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/timber-weathered": {
+  "kind": "texture set",
+  "files": [
+   "textures/timber-weathered/timber-weathered_color_1k.jpg",
+   "textures/timber-weathered/timber-weathered_color_1k.ktx2",
+   "textures/timber-weathered/timber-weathered_normal_1k.jpg",
+   "textures/timber-weathered/timber-weathered_normal_1k.ktx2",
+   "textures/timber-weathered/timber-weathered_orm_1k.jpg",
+   "textures/timber-weathered/timber-weathered_orm_1k.ktx2"
+  ],
+  "bytes": 820321,
+  "bytesKtx2": 722532,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/rough_wood",
+  "author": "Rob Tuytel (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "chitthiGhar",
+   "internationalCafe",
+   "material playground (tool)",
+   "mountainTable",
+   "temple",
+   "town (shared code)"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/wool-herringbone": {
+  "kind": "texture set",
+  "files": [
+   "textures/wool-herringbone/wool-herringbone_color_1k.jpg",
+   "textures/wool-herringbone/wool-herringbone_color_1k.ktx2",
+   "textures/wool-herringbone/wool-herringbone_normal_1k.jpg",
+   "textures/wool-herringbone/wool-herringbone_normal_1k.ktx2",
+   "textures/wool-herringbone/wool-herringbone_orm_1k.jpg",
+   "textures/wool-herringbone/wool-herringbone_orm_1k.ktx2"
+  ],
+  "bytes": 1042836,
+  "bytesKtx2": 714718,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/poly_wool_herringbone",
+  "author": "Rico Cilliers, colormass (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "textures/wool-knit": {
+  "kind": "texture set",
+  "files": [
+   "textures/wool-knit/wool-knit_color_1k.jpg",
+   "textures/wool-knit/wool-knit_color_1k.ktx2",
+   "textures/wool-knit/wool-knit_normal_1k.jpg",
+   "textures/wool-knit/wool-knit_normal_1k.ktx2",
+   "textures/wool-knit/wool-knit_orm_1k.jpg",
+   "textures/wool-knit/wool-knit_orm_1k.ktx2"
+  ],
+  "bytes": 1195827,
+  "bytesKtx2": 707779,
+  "gpuBytes": 16777215,
+  "textures": [
+   "1024x1024"
+  ],
+  "source": "https://polyhaven.com/a/knitted_fleece",
+  "author": "Rico Cilliers, colormass (Poly Haven)",
+  "license": "CC0-1.0",
+  "gpuKtx2": 4194303,
+  "venues": [
+   "chitthiGhar",
+   "internationalCafe"
+  ],
+  "shared": true,
+  "attribution": "none (CC0)"
+ },
+ "models/props/santoor.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/santoor.glb"
+  ],
+  "bytes": 48860,
+  "gpuBytes": 14015564,
+  "textures": [
+   "1024x512",
+   "2048x1024"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 554,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/samovar-kashmiri.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/samovar-kashmiri.glb"
+  ],
+  "bytes": 208928,
+  "gpuBytes": 17682526,
+  "textures": [
+   "1024x1024",
+   "128x128",
+   "2048x1024",
+   "512x256"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 3848,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/kahwa-service.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/kahwa-service.glb"
+  ],
+  "bytes": 102496,
+  "gpuBytes": 6684588,
+  "textures": [
+   "1024x1024",
+   "256x256",
+   "512x256"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 2014,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/kahwa-cup.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/kahwa-cup.glb"
+  ],
+  "bytes": 15832,
+  "gpuBytes": 1058119,
+  "textures": [
+   "256x256",
+   "512x256"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 302,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/table-walnut-carved.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/table-walnut-carved.glb"
+  ],
+  "bytes": 51860,
+  "gpuBytes": 6998442,
+  "textures": [
+   "1024x1024",
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 128,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/bolster-crewel-ivory.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/bolster-crewel-ivory.glb"
+  ],
+  "bytes": 11920,
+  "gpuBytes": 705482,
+  "textures": [
+   "512x256"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 200,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/tree-chinar.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/tree-chinar.glb"
+  ],
+  "bytes": 817704,
+  "gpuBytes": 7969252,
+  "textures": [
+   "1024x1024",
+   "256x512",
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 6764,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/cushion-crewel-ivory.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/cushion-crewel-ivory.glb"
+  ],
+  "bytes": 46832,
+  "gpuBytes": 1409973,
+  "textures": [
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 392,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/cushion-aari-crimson.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/cushion-aari-crimson.glb"
+  ],
+  "bytes": 22004,
+  "gpuBytes": 1409973,
+  "textures": [
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 392,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/cushion-aari-blue.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/cushion-aari-blue.glb"
+  ],
+  "bytes": 27396,
+  "gpuBytes": 1409973,
+  "textures": [
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 392,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ },
+ "models/props/cushion-aari-wine.glb": {
+  "kind": "model",
+  "files": [
+   "models/props/cushion-aari-wine.glb"
+  ],
+  "bytes": 21444,
+  "gpuBytes": 1409973,
+  "textures": [
+   "512x512"
+  ],
+  "source": "own-work",
+  "author": "Himalayan Town project",
+  "license": "own-work",
+  "triangles": 392,
+  "venues": [],
+  "shared": true,
+  "attribution": "own-work"
+ }
+}

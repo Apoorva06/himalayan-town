@@ -42,9 +42,10 @@ The goal is a **mesmerising** town: immersive visuals, authentic craftsmanship a
 3. **No new dependency without validation:** check licence, size and need, and get the user's approval before installing.
 4. Change app code only for approved implementation tasks. Keep `npm run build` passing. Refactors must not change behaviour (compare against the screenshots in `tests/baseline/`).
 5. Never claim an untested result. Log results with dates.
-6. Don't reverse agreed creative decisions: Kath-Kuni architecture; tree in the square with **no bonfire there**; main stage beside the tree; a separate community stage; main bonfire in a nearby, slightly elevated deodar clearing; **hidden spring behind the café**; no stage music in quiet zones; dusk → twilight → night; gentle snow; step-free main routes.
+6. Don't reverse agreed creative decisions: Kath-Kuni architecture (the International café is the one agreed exception: Himalayan + European, with a tall glass gable); tree in the square with **no bonfire there**; main stage beside the tree; a separate community stage; main bonfire in a nearby, slightly elevated deodar clearing; **hidden spring behind the café**; no stage music in quiet zones; dusk → twilight → night; gentle snow; step-free main routes.
 7. Keep the world data-driven (`src/world/config/`). Keep per-frame state out of React. Write logic as pure, testable functions.
 8. The user is a Python/data engineer. Briefly explain unfamiliar frontend, 3D and audio concepts, and prefer Python for tooling.
+9. **Shared asset library (2 Dec 2026):** before downloading or modelling any asset, check `docs/assets/LIBRARY.md`. Load shared files by path (`public/assets/models/props/`, `public/assets/textures/<set>/`); never copy them into a venue folder. Add reusable assets there (textures through `tools/textures/`, with `TEXTURE_SETS=` for new sets only), then run `python tools/audit/library_catalogue.py`.
 
 ## Commands (run in `himalayan-town/`)
 

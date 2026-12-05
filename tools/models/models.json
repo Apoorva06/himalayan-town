@@ -1,0 +1,357 @@
+{
+  "comment": "Props from Poly Haven (CC0-1.0) for The Mountain Table. id = our file name (public/assets/models/props/<id>.glb); textureSize = longest texture side shipped; normal = keep the normal map. Small props get small textures to keep graphics memory low. simplify = share of triangles kept (meshoptimizer), for dense models used several times; simplifyError = allowed shape change (default 0.002).",
+  "licence": "CC0-1.0",
+  "licencePage": "https://polyhaven.com/license",
+  "models": [
+    {
+      "id": "armchair-upholstered",
+      "polyhaven": "ArmChair_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "fireside armchairs (F)"
+    },
+    {
+      "id": "chair-leather",
+      "polyhaven": "dining_chair_02",
+      "textureSize": 512,
+      "normal": true,
+      "use": "communal table chairs (A)",
+      "simplify": 0.25
+    },
+    {
+      "id": "chair-painted",
+      "polyhaven": "painted_wooden_chair_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "chess window chairs (C)"
+    },
+    {
+      "id": "stool-turned",
+      "polyhaven": "wooden_stool_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "little game table stools (E)",
+      "simplify": 0.35
+    },
+    {
+      "id": "stool-block",
+      "polyhaven": "wooden_stool_02",
+      "textureSize": 512,
+      "normal": true,
+      "use": "booth stools (D)",
+      "simplify": 0.3
+    },
+    {
+      "id": "table-round",
+      "polyhaven": "round_wooden_table_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "communal table (A) and chess table (C)",
+      "simplify": 0.6
+    },
+    {
+      "id": "table-tea",
+      "polyhaven": "chinese_tea_table",
+      "textureSize": 512,
+      "normal": true,
+      "use": "traveller's table (B), lowered"
+    },
+    {
+      "id": "lantern-kerosene",
+      "polyhaven": "Lantern_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "porch lanterns, communal table lantern",
+      "simplify": 0.2
+    },
+    {
+      "id": "lantern-brass",
+      "polyhaven": "brass_diya_lantern",
+      "textureSize": 512,
+      "normal": true,
+      "use": "hanging brass lamps",
+      "simplify": 0.5
+    },
+    {
+      "id": "oil-lamp",
+      "polyhaven": "vintage_oil_lamp",
+      "textureSize": 256,
+      "normal": false,
+      "use": "chess table lamp",
+      "simplify": 0.6
+    },
+    {
+      "id": "tea-set",
+      "polyhaven": "tea_set_01",
+      "textureSize": 512,
+      "normal": false,
+      "use": "teapot and cups",
+      "simplify": 0.2
+    },
+    {
+      "id": "jug-floral",
+      "polyhaven": "jug_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "counter",
+      "simplify": 0.6
+    },
+    {
+      "id": "pot-brass",
+      "polyhaven": "brass_pot_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "counter, hearth"
+    },
+    {
+      "id": "milk-can",
+      "polyhaven": "metal_jug",
+      "textureSize": 256,
+      "normal": false,
+      "use": "beside the hearth",
+      "simplify": 0.6
+    },
+    {
+      "id": "compass",
+      "polyhaven": "seadogs_compass",
+      "textureSize": 256,
+      "normal": false,
+      "use": "traveller's table",
+      "simplify": 0.4
+    },
+    {
+      "id": "postcards",
+      "polyhaven": "postcard_set_01",
+      "textureSize": 512,
+      "normal": false,
+      "use": "pinned postcards, traveller's table"
+    },
+    {
+      "id": "basket-wicker",
+      "polyhaven": "wicker_basket_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "firewood basket",
+      "simplify": 0.15,
+      "simplifyError": 0.01
+    },
+    {
+      "id": "plate-carved",
+      "polyhaven": "carved_wooden_plate",
+      "textureSize": 256,
+      "normal": false,
+      "use": "table dressing"
+    },
+    {
+      "id": "armchair-sage",
+      "polyhaven": "GreenChair_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: fireside and window armchairs"
+    },
+    {
+      "id": "cake-carrot",
+      "polyhaven": "carrot_cake",
+      "textureSize": 256,
+      "normal": false,
+      "use": "International café: pastry display on the counter",
+      "simplify": 0.5,
+      "simplifyError": 0.01
+    },
+    {
+      "id": "candleholders-brass",
+      "polyhaven": "brass_candleholders",
+      "textureSize": 256,
+      "normal": true,
+      "use": "International café: mantel, piano",
+      "simplify": 0.25,
+      "simplifyError": 0.01
+    },
+    {
+      "id": "cezve-copper",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/cezve-3b5bb5d4a48c425eb66bfb757390b5f9",
+      "author": "wwwlas",
+      "licence": "CC-BY-4.0",
+      "credit": "This work is based on \"Cezve\" (https://sketchfab.com/3d-models/cezve-3b5bb5d4a48c425eb66bfb757390b5f9) by wwwlas (https://sketchfab.com/avlasova11) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: counter (Turkish coffee)"
+    },
+    {
+      "id": "chair-bentwood",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/thonet-no14-8fadb3165a874c36993a39d4704c897d",
+      "author": "Alba Gonzalez",
+      "licence": "CC-BY-4.0",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: social table chairs",
+      "credit": "This work is based on \"Thonet nº14\" (https://sketchfab.com/3d-models/thonet-no14-8fadb3165a874c36993a39d4704c897d) by Alba Gonzalez (https://sketchfab.com/albgonval) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "id": "chandelier-brass",
+      "polyhaven": "Chandelier_02",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: over the social table",
+      "simplify": 0.5
+    },
+    {
+      "id": "clock-mantel",
+      "polyhaven": "mantel_clock_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "International café: mantel",
+      "simplify": 0.3
+    },
+    {
+      "id": "coffee-grinder",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/coffee-grinder-bcdd3c1ba9a04ec1b18b334fabe03190",
+      "author": "Mateusz Woliński (SpatialNeglect)",
+      "licence": "CC-BY-4.0",
+      "credit": "This work is based on \"Coffee Grinder\" (https://sketchfab.com/3d-models/coffee-grinder-bcdd3c1ba9a04ec1b18b334fabe03190) by Mateusz Woliński (https://sketchfab.com/jeandiz) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: counter"
+    },
+    {
+      "id": "console-table",
+      "polyhaven": "chinese_console_table",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: stream-bay table",
+      "simplify": 0.5
+    },
+    {
+      "id": "dresser-glazed",
+      "polyhaven": "vintage_cabinet_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: dresser behind the counter",
+      "simplify": 0.17,
+      "simplifyError": 0.01
+    },
+    {
+      "id": "espresso-lever",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/willoughsby-coffee-maker-1-f6d95cb77fe74da494e440d7a523e7da",
+      "author": "Kuba Wójcik",
+      "licence": "CC-BY-4.0",
+      "credit": "This work is based on \"Willoughsby Coffee Maker 1\" (https://sketchfab.com/3d-models/willoughsby-coffee-maker-1-f6d95cb77fe74da494e440d7a523e7da) by Kuba Wójcik (https://sketchfab.com/KWojcik) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "textureSize": 1024,
+      "normal": true,
+      "use": "International café: the coffee counter centrepiece"
+    },
+    {
+      "id": "moka-pot",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143",
+      "author": "Kuba Wójcik",
+      "licence": "CC-BY-4.0",
+      "credit": "This work is based on \"Moka Pot\" (https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143) by Kuba Wójcik (https://sketchfab.com/KWojcik) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: counter and shelves"
+    },
+    {
+      "id": "ottoman-leather",
+      "polyhaven": "Ottoman_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: fireside footstool",
+      "simplify": 0.5
+    },
+    {
+      "id": "pastry-croissant",
+      "polyhaven": "croissant",
+      "textureSize": 256,
+      "normal": false,
+      "use": "International café: pastry display on the counter"
+    },
+    {
+      "id": "piano-upright",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/brown-cherry-wood-upright-piano-ae0529d9da834820b8a9c30ec0b6228f",
+      "author": "Glowbox 3D",
+      "licence": "CC-BY-4.0",
+      "textureSize": 1024,
+      "normal": true,
+      "use": "International café: piano corner",
+      "credit": "This work is based on \"Brown Cherry Wood Upright Piano\" (https://sketchfab.com/3d-models/brown-cherry-wood-upright-piano-ae0529d9da834820b8a9c30ec0b6228f) by Glowbox 3D (https://sketchfab.com/ra3id) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "id": "picture-landscape",
+      "polyhaven": "fancy_picture_frame_01",
+      "textureSize": 512,
+      "normal": false,
+      "use": "International café: above the piano and mantel"
+    },
+    {
+      "id": "pillows-throw",
+      "polyhaven": "throw_pillows_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: window bench, sofa (tinted)"
+    },
+    {
+      "id": "plant-potted",
+      "polyhaven": "potted_plant_02",
+      "textureSize": 512,
+      "normal": false,
+      "use": "International café: piano corner, windows",
+      "simplify": 0.15,
+      "simplifyError": 0.03
+    },
+    {
+      "id": "side-table-tall",
+      "polyhaven": "side_table_tall_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: lounge and window side tables"
+    },
+    {
+      "id": "sofa-linen",
+      "polyhaven": "Sofa_01",
+      "textureSize": 512,
+      "normal": true,
+      "use": "International café: fireside sofa",
+      "simplify": 0.5
+    },
+    {
+      "id": "stove-iron",
+      "source": "sketchfab",
+      "sketchfab": "https://sketchfab.com/3d-models/iron-woodstove-060914f6c2f84a2094ddd20fb12efc96",
+      "author": "Jace B. (snomss)",
+      "licence": "CC-BY-4.0",
+      "textureSize": 1024,
+      "normal": true,
+      "use": "International café: fireplace (bukhari)",
+      "credit": "This work is based on \"Iron Woodstove\" (https://sketchfab.com/3d-models/iron-woodstove-060914f6c2f84a2094ddd20fb12efc96) by Jace B. (https://sketchfab.com/snomss) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "id": "vase-brass",
+      "polyhaven": "brass_vase_03",
+      "textureSize": 256,
+      "normal": true,
+      "use": "International café: mantel, counter"
+    },
+    {
+      "id": "vase-ceramic-blue",
+      "polyhaven": "antique_ceramic_vase_01",
+      "textureSize": 256,
+      "normal": false,
+      "use": "International café: shelves",
+      "simplify": 0.4
+    },
+    {
+      "id": "vase-ceramic-white",
+      "polyhaven": "ceramic_vase_02",
+      "textureSize": 256,
+      "normal": false,
+      "use": "International café: shelves",
+      "simplify": 0.4
+    }
+  ]
+}

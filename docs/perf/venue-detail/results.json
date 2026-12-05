@@ -1,0 +1,401 @@
+{
+ "date": "2026-12-03T23:50:07.924Z",
+ "spots": {
+  "vd-ic-window": {
+   "before": {
+    "fps": 10.9,
+    "frameMedian": 78,
+    "frameP95": 190.2,
+    "frameMax": 201.1,
+    "calls": 1102,
+    "triangles": 813896,
+    "textures": 123,
+    "geometries": 562,
+    "programs": 76,
+    "heapMB": 61.8,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "glass": {
+    "fps": 39.7,
+    "frameMedian": 21,
+    "frameP95": 45.2,
+    "frameMax": 66.8,
+    "calls": 585,
+    "triangles": 451958,
+    "textures": 122,
+    "geometries": 562,
+    "programs": 52,
+    "heapMB": 67.9,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "after": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.8,
+    "frameMax": 29.1,
+    "calls": 491,
+    "triangles": 223429,
+    "textures": 123,
+    "geometries": 563,
+    "programs": 52,
+    "heapMB": 47,
+    "detail": {
+     "full": false,
+     "cover": 1,
+     "interior": false
+    }
+   }
+  },
+  "vd-ic-door": {
+   "before": {
+    "fps": 15.3,
+    "frameMedian": 61.2,
+    "frameP95": 101.8,
+    "frameMax": 126.7,
+    "calls": 1003,
+    "triangles": 784418,
+    "textures": 112,
+    "geometries": 510,
+    "programs": 74,
+    "heapMB": 76.6,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "glass": {
+    "fps": 59.8,
+    "frameMedian": 16.7,
+    "frameP95": 16.9,
+    "frameMax": 35.1,
+    "calls": 531,
+    "triangles": 437114,
+    "textures": 111,
+    "geometries": 510,
+    "programs": 52,
+    "heapMB": 48,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "after": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.8,
+    "frameMax": 19.8,
+    "calls": 437,
+    "triangles": 208585,
+    "textures": 112,
+    "geometries": 511,
+    "programs": 52,
+    "heapMB": 64.4,
+    "detail": {
+     "full": false,
+     "cover": 1,
+     "interior": false
+    }
+   }
+  },
+  "vd-street": {
+   "before": {
+    "fps": 10.5,
+    "frameMedian": 88.9,
+    "frameP95": 145.7,
+    "frameMax": 194.4,
+    "calls": 886,
+    "triangles": 748158,
+    "textures": 104,
+    "geometries": 450,
+    "programs": 71,
+    "heapMB": 79.7,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "glass": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.9,
+    "frameMax": 24.3,
+    "calls": 471,
+    "triangles": 418945,
+    "textures": 103,
+    "geometries": 450,
+    "programs": 52,
+    "heapMB": 55.8,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "after": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.9,
+    "frameMax": 20.4,
+    "calls": 377,
+    "triangles": 190416,
+    "textures": 104,
+    "geometries": 451,
+    "programs": 52,
+    "heapMB": 68.2,
+    "detail": {
+     "full": false,
+     "cover": 1,
+     "interior": false
+    }
+   }
+  },
+  "vd-square": {
+   "before": {
+    "fps": 16.3,
+    "frameMedian": 61.6,
+    "frameP95": 93.2,
+    "frameMax": 110.4,
+    "calls": 955,
+    "triangles": 830903,
+    "textures": 124,
+    "geometries": 475,
+    "programs": 77,
+    "heapMB": 54.5,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "glass": {
+    "fps": 59.8,
+    "frameMedian": 16.7,
+    "frameP95": 16.9,
+    "frameMax": 33,
+    "calls": 527,
+    "triangles": 460441,
+    "textures": 123,
+    "geometries": 475,
+    "programs": 52,
+    "heapMB": 72.5,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "after": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.8,
+    "frameMax": 17.7,
+    "calls": 433,
+    "triangles": 231912,
+    "textures": 124,
+    "geometries": 476,
+    "programs": 52,
+    "heapMB": 67,
+    "detail": {
+     "full": false,
+     "cover": 1,
+     "interior": false
+    }
+   }
+  },
+  "vd-band": {
+   "before": {
+    "fps": 16.3,
+    "frameMedian": 61.5,
+    "frameP95": 83.4,
+    "frameMax": 131.8,
+    "calls": 856,
+    "triangles": 825137,
+    "textures": 124,
+    "geometries": 424,
+    "programs": 77,
+    "heapMB": 69.7,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "glass": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.9,
+    "frameMax": 19.7,
+    "calls": 476,
+    "triangles": 457517,
+    "textures": 123,
+    "geometries": 424,
+    "programs": 52,
+    "heapMB": 58.6,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "after": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 16.8,
+    "frameMax": 22.9,
+    "calls": 476,
+    "triangles": 457517,
+    "textures": 124,
+    "geometries": 425,
+    "programs": 52,
+    "heapMB": 58.4,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   }
+  },
+  "mt-entrance": {
+   "before": {
+    "fps": 16,
+    "frameMedian": 51.1,
+    "frameP95": 132.4,
+    "frameMax": 148.2,
+    "calls": 623,
+    "triangles": 807941,
+    "textures": 123,
+    "geometries": 308,
+    "programs": 76,
+    "heapMB": 72.6,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "glass": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 17.2,
+    "frameMax": 19.6,
+    "calls": 353,
+    "triangles": 448883,
+    "textures": 122,
+    "geometries": 308,
+    "programs": 52,
+    "heapMB": 60.3,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   },
+   "after": {
+    "fps": 60,
+    "frameMedian": 16.7,
+    "frameP95": 17.2,
+    "frameMax": 22.9,
+    "calls": 353,
+    "triangles": 448883,
+    "textures": 123,
+    "geometries": 309,
+    "programs": 52,
+    "heapMB": 60.6,
+    "detail": {
+     "full": true,
+     "cover": 0,
+     "interior": true
+    }
+   }
+  }
+ },
+ "walk": {
+  "before": {
+   "fps": 49.8,
+   "frameMedian": 16.9,
+   "frameP95": 29.6,
+   "frameMax": 548.4,
+   "calls": 241,
+   "triangles": 145132,
+   "textures": 124,
+   "geometries": 795,
+   "programs": 77,
+   "seconds": 39.902,
+   "reached": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "s": 0.469,
+     "full": true,
+     "x": 23.3,
+     "z": -14.2
+    }
+   ]
+  },
+  "after": {
+   "fps": 59.6,
+   "frameMedian": 16.7,
+   "frameP95": 18.8,
+   "frameMax": 48.8,
+   "calls": 251,
+   "triangles": 153586,
+   "textures": 124,
+   "geometries": 796,
+   "programs": 52,
+   "seconds": 36.718,
+   "reached": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "changes": [
+    {
+     "s": 0.448,
+     "full": true,
+     "x": 23.3,
+     "z": -14.2
+    },
+    {
+     "s": 0.88,
+     "full": false,
+     "x": 23.3,
+     "z": -14.2
+    },
+    {
+     "s": 4.848,
+     "full": true,
+     "x": 21.6,
+     "z": -7.7
+    }
+   ]
+  }
+ },
+ "errors": [],
+ "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

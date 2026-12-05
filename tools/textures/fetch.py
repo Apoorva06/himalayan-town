@@ -60,8 +60,12 @@ def snapshot(url, target):
         print('  Chrome not found: save', url, 'as', target.name, 'by hand')
         return
     target.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([chrome, '--headless=new', '--disable-gpu', '--virtual-time-budget=15000', '--no-pdf-header-footer',
-                    f'--print-to-pdf={target}', url], check=True, capture_output=True, timeout=120)
+    try:
+        subprocess.run([chrome, '--headless=new', '--disable-gpu', '--virtual-time-budget=15000', '--no-pdf-header-footer',
+                        f'--print-to-pdf={target}', url], check=True, capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:  # ML1: a hung page must not lose the downloads; retry the snapshot later
+        print('  snapshot timed out: retry, or save', url, 'as', target.name, 'by hand')
+        return
     print('  snapshot', target.name, f'{target.stat().st_size} bytes')
 
 
@@ -69,13 +73,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--size', default='2k', help='Poly Haven resolution to download (default 2k)')
     parser.add_argument('--snapshots', action='store_true')
+    parser.add_argument('--only', nargs='*', help='fetch only these set ids (sources.json keeps the other sets)')
     args = parser.parse_args(argv)
     config = json.loads(CONFIG.read_text(encoding='utf-8'))
     today = datetime.date.today().isoformat()
-    sources = {}
-    if args.snapshots:
+    sources = json.loads((RAW / 'sources.json').read_text(encoding='utf-8')) if args.only and (RAW / 'sources.json').exists() else {}
+    if args.snapshots and not args.only:
         snapshot(config['licencePage'], LICENCES / f'{today}_polyhaven-license.pdf')
     for entry in config['sets']:
+        if args.only and entry['id'] not in args.only:
+            continue
         ph = entry['polyhaven']
         info, files = get_json(f'{API}/info/{ph}'), get_json(f'{API}/files/{ph}')
         record = {'polyhaven': ph, 'page': f'https://polyhaven.com/a/{ph}', 'name': info['name'],

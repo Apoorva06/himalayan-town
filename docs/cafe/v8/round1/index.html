@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International café · sitting-room prototype · round 1 against the references</title>
+<style>
+  :root { --bg: #f4efe6; --ink: #2b241d; --muted: #6d6256; --line: #d9cfbf; --ok: #4f6b45; --gap: #8a4a32; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Georgia, 'Iowan Old Style', serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; font-weight: normal; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-family: system-ui, sans-serif; font-size: 13px; }
+  section { border-top: 1px solid var(--line); padding: 24px 0; }
+  h2 { font-size: 21px; font-weight: normal; margin: 0 0 12px; }
+  .row { display: grid; grid-template-columns: 2.2fr 1fr; gap: 16px; align-items: start; }
+  .row img { width: 100%; display: block; border-radius: 4px; }
+  .refs { display: grid; gap: 8px; }
+  .refs figure { margin: 0; }
+  figcaption { font: 12px system-ui, sans-serif; color: var(--muted); margin-top: 3px; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; font-family: system-ui, sans-serif; font-size: 13.5px; }
+  .notes h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 4px; }
+  .ok h3 { color: var(--ok); } .gap h3 { color: var(--gap); }
+  .notes ul { margin: 0; padding-left: 18px; }
+  table { border-collapse: collapse; font: 13px system-ui, sans-serif; margin-top: 8px; }
+  td, th { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  @media (max-width: 900px) { .row, .notes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>The travellers' sitting room: round 1, against the references</h1>
+<p class="sub">
+  4–5 December 2026 · isolated prototype (the town café is unchanged) · fixed cameras at eye height, ceiling visible · town's dusk light · rendered by the production renderer on the Dell (Iris Xe, Chrome D3D11, 1600×900) ·
+  live page: <a href="http://localhost:5230/">localhost:5230</a> · asset table: <code>docs/cafe/v8/ASSET_TABLE.md</code>
+</p>
+
+<section>
+  <h2>1 · Entrance</h2>
+  <div class="row">
+    <img src="entrance.png" alt="Entrance view">
+    <div class="refs">
+      <figure><img src="../reference-tea-room.png" alt=""><figcaption>Your reference (4 Dec): walnut cabinetry, map focal wall, real lamps</figcaption></figure>
+      <figure><img src="../../../visual-references/international_cafe/interior/08_lounge-pools-of-lamplight.jpg" alt=""><figcaption>#8 pools of lamplight</figcaption></figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="ok"><h3>Matches</h3><ul><li>From the door: social table and chandelier in front, counter and dresser to the left, fire ahead, window seats to the right: distinct places, no rows</li><li>Lamps read as lamps (brass, linen); no glow discs</li><li>Matte boards, cream limewash</li></ul></div>
+    <div class="gap"><h3>Still missing</h3><ul><li><b>Light contrast.</b> The reference has bright pools and deep shadow; this room is evenly lit (no bounce light or soft shadows yet: the Blender bake is round 2)</li><li>Ceiling beams still read heavy against the boards</li><li>Walls are bare where the reference has cabinetry and jars</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Fireplace lounge</h2>
+  <div class="row">
+    <img src="lounge.png" alt="Fireplace lounge view">
+    <div class="refs">
+      <figure><img src="../../../visual-references/international_cafe/fireplace/11_stone-hearth-sofas-books.jpg" alt=""><figcaption>#11 hearth, sofas, books</figcaption></figure>
+      <figure><img src="../../../visual-references/international_cafe/fireplace/13_river-stone-fireplace.jpg" alt=""><figcaption>#13 fireplace as the room's focal wall</figcaption></figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="ok"><h3>Matches</h3><ul><li>A sofa and two armchairs face the fire round a low table, on a rug</li><li>Mantel with clock, candles and a landscape; reading lamp beside the sage armchair</li></ul></div>
+    <div class="gap"><h3>Still missing</h3><ul><li>The chimney breast is a plain plastered box; the references get their warmth from mass, texture and the fire's light on the floor</li><li>Now the real cast-iron stove (Sketchfab, 5 Dec); its fire window does not glow yet</li><li>The rear door shows placeholder shrubs outside</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Social table</h2>
+  <div class="row">
+    <img src="social.png" alt="Social table view">
+    <div class="refs">
+      <figure><img src="../../../visual-references/international_cafe/seating/15_farmhouse-table-benches-books.jpg" alt=""><figcaption>#15 table beside the books</figcaption></figure>
+      <figure><img src="../../../visual-references/international_cafe/world_wall/30_postcards-loose-arrangement.jpg" alt=""><figcaption>#30 postcards, loosely arranged</figcaption></figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="ok"><h3>Matches</h3><ul><li>Round table for six, as you chose, under a brass and linen chandelier, on a round bordered rug</li><li>Behind it: styled bookshelves, the vintage world map, wall lights and postcards</li></ul></div>
+    <div class="gap"><h3>Still missing</h3><ul><li>Now bentwood café chairs (Sketchfab, 5 Dec), the café's own chair</li><li>The pool of light on the table is weak</li><li>The postcards should be looser and larger</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Window seating</h2>
+  <div class="row">
+    <img src="window.png" alt="Window seating view">
+    <div class="refs">
+      <figure><img src="../../../visual-references/international_cafe/seating/18_window-bar-snowy-trees.jpg" alt=""><figcaption>#18 seats facing a snowy view</figcaption></figure>
+      <figure><img src="../../../visual-references/international_cafe/seating/14_mountain-hut-window-table.jpg" alt=""><figcaption>#14 a bay round one table</figcaption></figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="ok"><h3>Matches</h3><ul><li>Stream bay: built-in cushioned bench, a table, two sage armchairs facing it and the glass</li><li>Glass gable: two oatmeal armchairs angled to the view with a lantern table</li><li>Balcony outside now has real chairs, tables and lanterns</li></ul></div>
+    <div class="gap"><h3>Still missing</h3><ul><li><b>The view out.</b> A flat pink sky and the café's own roof as a grey triangle, where the references have blue dusk and snow (the town's sky and terrain, and the shell refinement)</li><li>Window frames are heavy, with the streaky texture (Blender re-export, round 2)</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>5 · Piano corner</h2>
+  <div class="row">
+    <img src="piano.png" alt="Piano corner view">
+    <div class="refs">
+      <figure><img src="../../../visual-references/international_cafe/seating/17_sofa-conversation-lamps.jpg" alt=""><figcaption>#17 low lamps, people close</figcaption></figure>
+      <figure><img src="../reference-tea-room.png" alt=""><figcaption>Your reference: floor lamp beside an armchair</figcaption></figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="ok"><h3>Matches</h3><ul><li>Upright piano against the wall with a floor lamp, candles, a landscape above and a plant</li><li>A listening armchair; the corner has its own rug</li></ul></div>
+    <div class="gap"><h3>Still missing</h3><ul><li>Now the real upright piano (Sketchfab, 5 Dec); the leather ottoman still stands in for its bench</li><li>The corner is a little sparse; it wants the lamp's pool on the floor and a second listening seat</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>6 · Café counter</h2>
+  <div class="row">
+    <img src="counter.png" alt="Café counter view">
+    <div class="refs">
+      <figure><img src="../../../visual-references/international_cafe/cafe_counter/21_kissaten-timber-counter.jpg" alt=""><figcaption>#21 dark timber counter, the making in view</figcaption></figure>
+      <figure><img src="../../../visual-references/international_cafe/cafe_counter/22_teapot-pigeonholes.jpg" alt=""><figcaption>#22 handmade pots as the cup wall</figcaption></figure>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="ok"><h3>Matches</h3><ul><li>Panelled walnut counter, slate top, brass foot rail, three turned stools, two brass pendants</li><li>Glazed walnut dresser behind, as in your reference</li></ul></div>
+    <div class="gap"><h3>Still missing</h3><ul><li>Now coffee-making in view (5 Dec): lever espresso machine, hand grinder, milk jug, carrot cake and croissants; moka pots and a copper cezve on the shelves. The dresser's glass still shows empty shelves</li><li>The cup shelves are sparse next to reference #22</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Measured cost (whole frame: room, building, balcony, town ground and mountains)</h2>
+  <table>
+    <tr><th>View</th><th>Draw calls</th><th>Triangles</th><th>Textures</th><th>Shader programs</th><th>Frame median</th><th>95th %</th><th>Worst</th></tr>
+    <tr><td>Entrance</td><td>159</td><td>392k</td><td>138</td><td>43</td><td>17.5 ms</td><td>60 ms</td><td>8.0 s*</td></tr>
+    <tr><td>Fireplace lounge</td><td>132</td><td>350k</td><td>138</td><td>43</td><td>19.0 ms</td><td>88 ms</td><td>2.0 s*</td></tr>
+    <tr><td>Social table</td><td>128</td><td>292k</td><td>141</td><td>44</td><td>28.4 ms</td><td>82 ms</td><td>2.0 s*</td></tr>
+    <tr><td>Window seating</td><td>91</td><td>223k</td><td>141</td><td>44</td><td>17.0 ms</td><td>47 ms</td><td>70 ms</td></tr>
+    <tr><td>Piano corner</td><td>83</td><td>224k</td><td>151</td><td>46</td><td>16.7 ms</td><td>28 ms</td><td>1.0 s*</td></tr>
+    <tr><td>Café counter</td><td>117</td><td>285k</td><td>151</td><td>46</td><td>16.7 ms</td><td>31 ms</td><td>70 ms</td></tr>
+  </table>
+  <p class="sub" style="margin-top:8px">
+    Latest run, 5 December (with the coffee counter), while other sessions loaded the CPU. 16.7 ms is the screen's 60 Hz cap; earlier quiet runs held it in all six views. * The multi-second worst frames are first sight of new models and materials loading, which the town's shader warm-up prepares (the prototype page does not have it yet); they are not steady-state cost.
+    Triangles are over the 120k I proposed. The largest are library models shared with The Mountain Table (seven lanterns 45k, six round tables 31k) plus the chandelier, dresser, plant and espresso machine (about 10k each): lighter versions of repeated small props are round 2, coordinated with that session.
+  </p>
+</section>
+</main>
+</body>
+</html>

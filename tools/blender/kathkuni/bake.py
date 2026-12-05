@@ -18,7 +18,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from .export import MATERIALS, _linear
-from .geometry import Builder
+from .geometry import PALETTE, Builder
 from .house import House
 
 # the same order as House.build(), so the random stones come out identical
@@ -47,13 +47,14 @@ class TaggedBuilder(Builder):
 
 def tagged_house(params):
     """LOD0 built section by section. Fails if it differs in any way from the normal LOD0 build."""
-    house = House(params, 0)
+    from .registry import building  # every house type (V03b)
+    house = building(params, 0)
     builder = TaggedBuilder()
     house.g = builder
-    for section in SECTIONS:
+    for section in (SECTIONS if isinstance(house, House) else house.SECTIONS):
         builder.section = section
         getattr(house, section)()
-    reference, _ = House(params, 0).build()
+    reference, _ = building(params, 0).build()
     if builder.parts != reference.parts:
         raise RuntimeError('tagged build differs from LOD0: SECTIONS no longer matches House.build()')
     return house, builder
@@ -225,7 +226,7 @@ def _pack(sizes, width, height, reserved):
 
 
 class Atlas:
-    def __init__(self, panels, size):
+    def __init__(self, panels, size, used=()):
         self.size = size
         reserved = SWATCH + 3 * GUTTER
         for ppm in range(128, 16, -1):
@@ -237,7 +238,11 @@ class Atlas:
             raise RuntimeError('panels do not fit in the atlas')
         self.ppm, self.places = ppm, places
         self.panels = {p.name: p for p in panels}
-        self.swatches = {key: (GUTTER + i * (SWATCH + 2 * GUTTER), GUTTER) for i, key in enumerate(MATERIALS)}
+        # hay (V03b) gets a swatch only where a building uses it, so the other atlases stay as they were
+        keys = [k for k in MATERIALS if k not in ('hay', 'produce') or k in used]
+        if 'produce' in used:  # one swatch per palette colour for the farm produce
+            keys += [f'produce:{name}' for name in PALETTE]
+        self.swatches = {key: (GUTTER + i * (SWATCH + 2 * GUTTER), GUTTER) for i, key in enumerate(keys)}
 
     def uv(self, name, point):
         panel = self.panels[name]
@@ -265,7 +270,12 @@ def _save(pixels, path):
 def bake_atlas(house, builder, folder, size=1024):
     """Writes atlas_colour.png, atlas_glow.png and atlas_weights.png. Returns (atlas, colour path, glow path)."""
     os.makedirs(folder, exist_ok=True)
-    atlas = Atlas(house_panels(house), size)
+    if isinstance(house, House):
+        panels = house_panels(house)
+    else:
+        from .lod_types import panels as type_panels  # V03b types
+        panels = type_panels(house)
+    atlas = Atlas(panels, size, used=set(builder.parts))
     colour = np.zeros((size, size, 4), dtype=np.float32)
     glow = np.zeros((size, size, 4), dtype=np.float32)
     glow[..., 3] = 1
@@ -293,7 +303,8 @@ def bake_atlas(house, builder, folder, size=1024):
         weights[box] = np.pad(mix, pad, mode='edge')
         print('baked', name, f'{w}x{h}')
     for key, (x, y) in atlas.swatches.items():
-        rgb = [int(MATERIALS[key][1][i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        hex_colour = PALETTE[key.split(':')[1]] if ':' in key else MATERIALS[key][1]
+        rgb = [int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
         box = (slice(y - GUTTER, y + SWATCH + GUTTER), slice(x - GUTTER, x + SWATCH + GUTTER))
         colour[box] = rgb + [1.0]
         glow[box] = (rgb if key == 'glow' else [0, 0, 0]) + [1.0]

@@ -1,0 +1,43 @@
+{
+  "comment": "International café looks that are not part of the house material slots: glass, lamps, water, interior finishes and light. The Material Playground edits these values; the exterior stone, timber, carved wood and slate come from the house look (houses.json). v5 visual pass (2 Dec 2026): cream lime plaster, walnut floor, natural walnut furniture, whitewashed ceiling boards; roomLight*/fireLight*: the two real lights (warm white room light, the bukhari fire); skyIndoor: how much of the town sky light reaches interior surfaces (walls cannot block it in a real-time renderer); bakedLight: strength of the light baked in Blender from the lamps and the fire (tools/blender/bake_cafe_light.py). The pre-v5 look is kept in cafe-v4.json (?cafeLook=v4).",
+  "format": "himalayan-town/cafe-extras",
+  "version": 1,
+  "extras": {
+    "glassGlow": 0.08,
+    "glassOpacity": 0.2,
+    "glassColor": "#fff1dc",
+    "lampGlow": 0.9,
+    "windowGlow": 1.0,
+    "plasterTint": "#efe6d6",
+    "plasterBrightness": 1.0,
+    "floorTint": "#8a95a6",
+    "floorBrightness": 1.0,
+    "furnitureTint": "#d6c3ad",
+    "furnitureBrightness": 0.9,
+    "deckTint": "#9a8670",
+    "deckBrightness": 0.7,
+    "waterColor": "#3f7fa6",
+    "waterOpacity": 0.82,
+    "waterRoughness": 0.12,
+    "waterFlow": 0.18,
+    "stoneColor": "#ddd6cb",
+    "stoneBrightness": 1.6,
+    "stoneScale": 1.6,
+    "lightSpill": 0.3,
+    "ceilingTint": "#e9e0d0",
+    "ceilingBrightness": 0.92,
+    "roomLightColor": "#ffe6cc",
+    "roomLightIntensity": 7,
+    "fireLightColor": "#ff9248",
+    "fireLightIntensity": 9,
+    "skyIndoor": 0.35,
+    "bakedLight": 8.0
+  },
+  "snow": {
+    "coverage": 0.62,
+    "thickness": 1.0,
+    "distribution": 0.8,
+    "softness": 0.32,
+    "ledges": 0.35
+  }
+}
