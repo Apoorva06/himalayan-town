@@ -9,12 +9,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from archetypes import ARCHETYPES, shade  # noqa: E402
-from build import params  # noqa: E402
+from build import params, resolve  # noqa: E402
 from geom import Mesh, card, frames, tube  # noqa: E402
 from glb import Builder, read_glb_json, write_png  # noqa: E402
 from layout import CELLS, cell_rect  # noqa: E402
 
-SPECIES = json.loads(Path(__file__).with_name('species.json').read_text(encoding='utf-8'))['species']
+SPECIES = resolve(json.loads(Path(__file__).with_name('species.json').read_text(encoding='utf-8')))  # 'inherits' resolved (hero trees)
 
 
 def make(sid, variant, lod=1):
@@ -71,7 +71,16 @@ class Species(unittest.TestCase):
 
     def test_at_least_three_variants_per_species(self):
         for sid, sp in SPECIES.items():
+            if sp['round'] == 0:  # hero specimens for landmarks (the square's Christmas fir and wishing cherry): one variant
+                continue
             self.assertGreaterEqual(len(sp['variants']), 3, sid)
+
+    def test_hero_trees_inherit_and_export_anchors(self):
+        for sid, base in (('xmasfir', 'silverfir'), ('wishcherry', 'cherry')):
+            self.assertEqual(SPECIES[sid]['archetype'], SPECIES[base]['archetype'])
+            self.assertEqual(SPECIES[sid]['defaults']['bark_set'], SPECIES[base]['defaults']['bark_set'])
+            _, plant = make(sid, 'hero', lod=0)
+            self.assertGreater(len(plant.tips), 50)
 
     def test_deterministic(self):
         _, a = make('cherry', 'young')

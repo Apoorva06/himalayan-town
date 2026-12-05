@@ -23,6 +23,8 @@ class Plant:
         self.meshes = {}
         self.masked = set()
         self.centres = []
+        self.tips = []  # bough and twig tips: (tip point, outward direction, branch length), for ornament and wish anchors
+        self.boughs = []  # points along the limbs (broadleaf), for ribbons tied on the wood
 
     def mesh(self, name, masked=False):
         if masked:
@@ -209,6 +211,7 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
     wind_at = lambda i: (0.15 + 0.6 * i / k, 1.0, 0.9, WOOD)  # noqa: E731
     tube(plant.mesh(p['bark']), path, radii, (5 if lod == 0 else 3), wind_at, tile=p.get('bark_tile', 1.0))
     outward = norm(np.array([np.cos(az), 0.0, np.sin(az)]))
+    plant.tips.append((path[-1], outward, length))
     cell = p['cell']
     if style == 'spray':
         sw, sl = p['spray_width'], p['spray_length']
@@ -312,7 +315,10 @@ def grow(plant, start, d, length, radius, level, lod, rng, h):
             s = np.array([np.cos(az) * radius * 0.5, radius * 0.8, np.sin(az) * radius * 0.5])
             tube(plant.mesh(p['bark']), [s, s + direction(az, -0.5) * radius * 2.5], [radius * 0.4, radius * 0.08], 5,
                  lambda i: (0, 0.6, 0.85, WOOD), tile=0.8)
+    if level >= 1:
+        plant.boughs.extend(path[1:])
     if level >= levels:
+        plant.tips.append((path[-1], norm(np.array([path[-1][0], 0, path[-1][2]]) + 1e-6), length))
         twigs(plant, path, dd, level, lod, rng, h)
         return
     lo, hi = p['children'][min(level, len(p['children']) - 1)]

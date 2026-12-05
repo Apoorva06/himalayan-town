@@ -15,10 +15,13 @@ const Playground = import.meta.env.DEV && params.has('vegetation')
     : null
 // Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
 const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
+// Developer-only Christmas tree preview (/?tree=1 on the dev server), dropped from production builds.
+const Tree = import.meta.env.DEV && params.has('tree') ? lazy(() => import('./playground/xmasTree/XmasTreePage.tsx')) : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
+    {Tree ? <Suspense fallback={null}><Tree /></Suspense>
+      : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense> : <App />}
   </StrictMode>,
 )

@@ -1441,6 +1441,78 @@
           ]
         }
       }
+    },
+    "xmasfir": {
+      "inherits": "silverfir",
+      "round": 0,
+      "anchors": true,
+      "label": "Town Christmas fir (hero silver fir)",
+      "latin": "Abies pindrow",
+      "lod": [
+        45,
+        120
+      ],
+      "note": "The square's wishing tree: an old, open-grown silver fir, broad at the base (16 m, 10 m across) so a ring of visitors can tie ribbons on the lowest boughs. Same generator, needles and bark as the silver fir.",
+      "defaults": {
+        "crown_base": 0.145,
+        "shape": [
+          1.0,
+          0.01
+        ],
+        "pitch": [
+          -6,
+          8
+        ],
+        "droop": 0.2,
+        "tip_up": 0.14,
+        "whorl_spacing": 0.34,
+        "per_whorl": [
+          7,
+          9
+        ],
+        "shoots_per_m": 2.6,
+        "spray_width": 0.85,
+        "spray_length": 0.85,
+        "layers": 2,
+        "missing": 0.04,
+        "irregular": 0.3,
+        "length_jitter": 0.18
+      },
+      "variants": {
+        "hero": {
+          "seed": 43,
+          "age": "old, open-grown",
+          "height": 16,
+          "trunk_radius": 0.5,
+          "crown_radius": 4.4,
+          "stubs": 4,
+          "leader_sprays": 6
+        }
+      }
+    },
+    "wishcherry": {
+      "inherits": "cherry",
+      "round": 0,
+      "anchors": true,
+      "label": "Wishing tree (hero wild cherry, padam)",
+      "latin": "Prunus cerasoides",
+      "lod": [35, 90],
+      "note": "The square's wishing tree beside the main stage (user decision 5 Dec 2026): a mature, open-grown wild cherry with low, spreading limbs a visitor can reach, bare dark wood, sparse December blossom and snow on the branches. Same generator, bark and blossom cards as the library cherry.",
+      "defaults": {
+        "spread": [70, 36, 32, 30],
+        "gravity": [0.32, 0.06, 0.02, -0.05],
+        "length_ratio": [2.0, 0.7, 0.62, 0.55],
+        "child_start": 0.25,
+        "children": [[5, 6], [3, 4], [3, 4], [3, 4]],
+        "limb_scale": 1.0,
+        "cards": [
+          {"cell": "twig", "size": 0.9, "count": 2, "density": 0.9, "from": 0.5, "snow": 0.45},
+          {"cell": "cherry", "size": 0.75, "count": 2, "density": 0.3, "from": 0.35, "snow": 0.25}
+        ]
+      },
+      "variants": {
+        "hero": {"seed": 47, "age": "mature, spreading, open-grown", "height": 8.5, "fork_height": 0.95, "trunk_radius": 0.27, "roots": 4, "kink": 0.16}
+      }
     }
   }
 }

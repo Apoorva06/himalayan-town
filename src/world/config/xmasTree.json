@@ -1,0 +1,131 @@
+{
+  "comment": "The town's Christmas tree: the great fir in the centre of the square (decorative only; the wishing ritual is on the separate wishing tree, user decision 5 Dec 2026). Read by src/world/landmarks/xmasTree. Positions are local to the tree's base centre (metres, +z = the front, towards the square's entrance). The fir is the vegetation library item xmasfir_hero (tools/vegetation/species.json); its anchors are generated next to the catalogue. In the closing ceremony (closing.glow) its fairy lights brighten in a gentle rising wave.",
+  "item": "xmasfir_hero",
+  "lod": {
+    "medium": 45,
+    "far": 120,
+    "hysteresis": 0.08
+  },
+  "visitorRing": 6.0,
+  "ornaments": {
+    "density": {
+      "sparse": 140,
+      "normal": 220,
+      "rich": 300
+    },
+    "minSpacing": 0.5,
+    "mix": {
+      "bauble": 0.24,
+      "crochetFlower": 0.14,
+      "crochetSnowflake": 0.12,
+      "bell": 0.14,
+      "pompom": 0.16,
+      "star": 0.12,
+      "bundle": 0.08
+    },
+    "bundleMaxY": 7.0
+  },
+  "lights": {
+    "high": 460,
+    "low": 300,
+    "turns": 8.5,
+    "colour": "#ffb35c",
+    "warmWhite": "#ffd9a0",
+    "twinkleSeconds": [
+      3.5,
+      8.0
+    ]
+  },
+  "lightSource": {
+    "comment": "Optional entry for the town's 5-light pool (data only: the tree itself has no real light). A warm fill at the lower crown so faces and the ground ring catch the tree's glow.",
+    "id": "xmas-tree-glow",
+    "position": [
+      0,
+      2.6,
+      2.2
+    ],
+    "color": "#ffb066",
+    "intensity": 9,
+    "distance": 11,
+    "decay": 2,
+    "priority": "landmark"
+  },
+  "fakeGlow": {
+    "comment": "Fairy-light bounce on the needles through the vegetation library's lantern uniforms (no real lights).",
+    "points": [
+      [
+        0,
+        2.4,
+        0,
+        1.0
+      ],
+      [
+        0,
+        5.5,
+        0,
+        0.8
+      ],
+      [
+        0,
+        9.0,
+        0,
+        0.6
+      ],
+      [
+        0,
+        12.4,
+        0,
+        0.45
+      ]
+    ]
+  },
+  "base": {
+    "wallRadius": 2.7,
+    "wallHeight": 0.42,
+    "wallThickness": 0.42,
+    "stones": 84,
+    "gifts": 9,
+    "lanterns": 6,
+    "giftRing": [
+      3.0,
+      4.3
+    ]
+  },
+  "sign": {
+    "position": [
+      0.0,
+      0.0,
+      5.6
+    ],
+    "facing": 0,
+    "size": [
+      0.8,
+      0.4
+    ],
+    "texture": "textures/xmas-tree/christmas-sign_color.jpg",
+    "lines": [
+      "Christmas Tree"
+    ]
+  },
+  "stage": {
+    "comment": "Preview only: the main stage beside the tree (W04), for scale. World position in the preview square.",
+    "position": [
+      11.5,
+      0,
+      -2.0
+    ],
+    "size": [
+      8.0,
+      0.9,
+      5.5
+    ]
+  },
+  "elements": [
+    "tree",
+    "ornaments",
+    "lights",
+    "topper",
+    "base",
+    "sign"
+  ]
+}

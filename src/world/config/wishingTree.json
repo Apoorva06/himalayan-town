@@ -1,0 +1,84 @@
+{
+  "comment": "The square's WISHING TREE (user decision 5 Dec 2026): a mature Himalayan wild cherry (padam) beside the main stage, separate from the Christmas fir. The whole wishing ritual is here: ribbons on the reachable boughs, light-flowers (cherry blossoms) anywhere on the tree, the closing-ceremony wave, the carved board. Read by src/world/landmarks/wishingTree. Positions local to the trunk base; +z = the tree's front. V04 places the slot (worldSlot is the preview's spot beside the stage). scale: the generated cherry (4.8 m) is shown 1.3x (about 6.2 m tall, about 11 m across), so its low limbs stay within reach.",
+  "item": "wishcherry_hero",
+  "worldSlot": {
+    "position": [
+      13.0,
+      0,
+      6.6
+    ],
+    "facing": -0.5
+  },
+  "lod": {
+    "medium": 35,
+    "far": 90,
+    "hysteresis": 0.08
+  },
+  "visitorRing": 3.6,
+  "reachInset": 0.9,
+  "maxWishes": 600,
+  "base": {
+    "kerbRadius": 0.75,
+    "kerbHeight": 0.32,
+    "stones": 22
+  },
+  "sign": {
+    "position": [
+      0.0,
+      0.0,
+      3.3
+    ],
+    "facing": 0,
+    "size": [
+      0.96,
+      0.48
+    ],
+    "texture": "textures/wishing-tree/wishing-sign_color.jpg",
+    "lines": [
+      "Wishing Tree",
+      "मन्नत का पेड़"
+    ]
+  },
+  "anchors": {
+    "comment": "Named spots for quick travel and the ritual (local to the tree; the component returns them in world space).",
+    "wishing_tree.arrival": {
+      "position": [
+        0.0,
+        0,
+        4.6
+      ],
+      "lookAt": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    "wishing_tree.tie_ring": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3.6,
+      "minY": 0.95,
+      "maxY": 1.75
+    },
+    "wishes_board": {
+      "position": [
+        -3.6,
+        0,
+        3.2
+      ],
+      "facing": 0.75,
+      "comment": "The ritual's own 'Wishes from the town' board (src/ritual/Board.tsx) is not rebuilt here: this is its intended spot."
+    }
+  },
+  "elements": [
+    "tree",
+    "ribbons",
+    "flowers",
+    "board",
+    "base"
+  ],
+  "scale": 1.3
+}
