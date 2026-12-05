@@ -1,5 +1,5 @@
 {
- "comment": "Town arrangement rules (agreed with the user 5 Dec 2026; research: docs/layout/HIMACHAL_TOWN_PATTERNS.md). valleyDeg: the one direction every house faces (three.js rotation.y in degrees; 0 = the front faces +z, south: downhill, the valley and the winter sun), within houseToleranceDeg, adjusted to its lane. corridors: views no building may stand in (band = from/to with a width in metres; disc = centre and radius). commercial: buildings whose fronts must be seen from the walking routes (visibility metric: route points every sampleStep metres, front and sign seen unblocked within visibleWithin metres and within signAngleDeg of the front's normal).",
+ "comment": "Town arrangement rules (agreed with the user 5 Dec 2026; research: docs/layout/HIMACHAL_TOWN_PATTERNS.md). valleyDeg: the one direction every house faces (three.js rotation.y in degrees; 0 = the front faces +z, south: downhill, the valley and the winter sun), within houseToleranceDeg, adjusted to its lane. corridors: views no building may stand in (band = from/to with a width in metres; disc = centre and radius). commercial: buildings whose fronts must be seen from the walking routes (visibility metric: route points every sampleStep metres, front and sign seen unblocked within visibleWithin metres and within signAngleDeg of the front's normal). shopThemes: the six entrance shops being built on worktree-shops (labels until their kit lands).",
  "valleyDeg": 0,
  "houseToleranceDeg": 15,
  "hamletGap": [
@@ -106,5 +106,13 @@
   "fortune_cabin",
   "art_studio",
   "bookshop"
- ]
+ ],
+ "shopThemes": {
+  "craft_shop_1": "Pashmina & Shawls",
+  "craft_shop_2": "Papier-mâché & Kashmiri Crafts",
+  "craft_shop_3": "Kahwa, Saffron & Kangra Tea",
+  "craft_shop_4": "Kullu Woollens",
+  "craft_shop_5": "Himalayan Art",
+  "craft_shop_6": "Guest Artisan Pop-up"
+ }
 }

@@ -89,7 +89,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   const signMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_signs', color: '#5a4030', roughness: 0.78, emissive: '#ffffff', emissiveIntensity: 0.06, polygonOffset: true, polygonOffsetFactor: -1 }), []);
   useEffect(() => {
     const use = (t: THREE.Texture) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; signMat.map = t; signMat.emissiveMap = t; signMat.color.set('#ffffff'); signMat.needsUpdate = true; };
-    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    atlasLoader ??= new KTX2Loader().setTranscoderPath(`${BASE}decoders/basis/`).detectSupport(gl);
     atlasLoader.load(`${BASE}assets/${HOF.signAtlas}`, use, undefined, () => {
       const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c);
       const t = new THREE.CanvasTexture(c); use(t);
@@ -110,7 +110,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   // tarot cards: one KTX2 atlas (78 public-domain Rider-Waite-Smith cards + our card back), one merged mesh
   const cardMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_tarot_cards', color: '#e6d7bd', roughness: 0.72, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }), []);
   useEffect(() => {
-    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    atlasLoader ??= new KTX2Loader().setTranscoderPath(`${BASE}decoders/basis/`).detectSupport(gl);
     atlasLoader.load(`${BASE}assets/${HOF.tarotAtlas.file}`, (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       cardMat.map = t; cardMat.color.set('#ffffff'); cardMat.needsUpdate = true;

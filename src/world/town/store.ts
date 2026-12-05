@@ -5,10 +5,15 @@
  */
 import { create } from 'zustand';
 import data from '../config/townBuildings.json';
+import proposalData from '../config/townBuildings.proposal.json';
 import { parseTownLayout, pushHistory, type LookId, type TownBuilding, type TownLayoutFile } from './layout';
 
 export const TOWN_FILE = data as unknown as TownLayoutFile;
 export const INITIAL_BUILDINGS: TownBuilding[] = parseTownLayout(TOWN_FILE);
+/** The suggested arrangement (townBuildings.proposal.json): shown on request, never written over townBuildings.json. */
+export const PROPOSAL_FILE = proposalData as unknown as TownLayoutFile;
+export const SUGGESTED_BUILDINGS: TownBuilding[] = parseTownLayout(PROPOSAL_FILE);
+export type Variant = 'current' | 'suggested';
 
 export type Light = 'dusk' | 'twilight' | 'night';
 
@@ -19,6 +24,10 @@ interface TownState {
   /** bumps when any placement changes (cheap change signal for non-React listeners) */
   version: number;
   light: Light;
+  /** which arrangement is shown: the current town (what Save writes) or the suggested one (read only until "Use suggested") */
+  variant: Variant;
+  /** the current town's buildings kept aside while the suggested one is shown */
+  stashed: TownBuilding[] | null;
   /** the town is shown once its models and venues are in and every shader is compiled (one pass, no hitches later) */
   revealed: boolean;
   select: (id: string | null) => void;
@@ -27,6 +36,10 @@ interface TownState {
   checkpoint: () => void;
   undo: () => void;
   setLight: (l: Light) => void;
+  /** Shows the current town or the suggested arrangement (the current one, with its edits, is kept and comes back). */
+  setVariant: (v: Variant) => void;
+  /** Makes the suggested arrangement the current town (one undo step); Save then writes it. */
+  useSuggested: () => void;
 }
 
 export const useTown = create<TownState>((set) => ({
@@ -47,6 +60,17 @@ export const useTown = create<TownState>((set) => ({
     ? { buildings: s.history[s.history.length - 1], history: s.history.slice(0, -1), version: s.version + 1 }
     : s)),
   setLight: (light) => set({ light }),
+  variant: 'current',
+  stashed: null,
+  setVariant: (v) => set((s) => {
+    if (v === s.variant) return s;
+    if (v === 'suggested') return { variant: v, stashed: s.buildings, buildings: SUGGESTED_BUILDINGS.map((b) => ({ ...b })), version: s.version + 1, selected: null };
+    return { variant: v, buildings: s.stashed ?? s.buildings, stashed: null, version: s.version + 1, selected: null };
+  }),
+  useSuggested: () => set((s) => {
+    const current = s.stashed ?? s.buildings;
+    return { variant: 'current', stashed: null, history: pushHistory(s.history, current), buildings: SUGGESTED_BUILDINGS.map((b) => ({ ...b })), version: s.version + 1 };
+  }),
 }));
 
 export const buildingById = (id: string): TownBuilding | undefined => useTown.getState().buildings.find((b) => b.id === id);

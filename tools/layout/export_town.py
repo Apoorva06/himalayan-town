@@ -35,7 +35,11 @@ LOOKS = {
 }
 
 # Layout types that are drawn by a venue adapter (the rest of the "venue" rows are greybox venues until built).
-VENUES = {'chitthi_ghar', 'mountain_table', 'international_cafe', 'kashmiri_hall', 'temple'}
+VENUES = {'chitthi_ghar', 'mountain_table', 'international_cafe', 'kashmiri_hall', 'temple', 'fortune_cabin'}
+
+# Venues whose own approved design fixed their site after the master layout (5 Dec 2026): the House of Fortune
+# (src/world/config/houseOfFortune.json: footprint 7.0 x 7.5 m, centre (-11.77, 24.95), front towards the naula).
+VENUE_SITES = {'fortune_cabin': {'name': 'House of Fortune', 'x': -11.77, 'z': 24.95, 'rotationY': 87.9, 'footprint': {'w': 7.0, 'd': 7.5}}}
 
 # Buildings approved after the master layout (not in final_layout.json). The temple (approved 4 Dec 2026, 4c87621):
 # provisionally beside the stargazing terrace (29, -56), not on it, among the deodars at the top of the explorers' route,
@@ -75,6 +79,8 @@ def export(layout):
             'look': look,
             'snow': snow,
         })
+    for r in rows:
+        r.update(VENUE_SITES.get(r['id'], {}))
     rows += [dict(e) for e in EXTRA]
     return {
         'comment': 'Town buildings (V04). Generated from docs/layout/final_layout.json by tools/layout/export_town.py, then '

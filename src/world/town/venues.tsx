@@ -24,8 +24,8 @@ import { PARAMS } from '../../app/testMode';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Mod = Record<string, any>;
-const COMPONENTS = import.meta.glob<Mod>(['../buildings/mountainTable/MountainTable.tsx', '../buildings/internationalCafe/InternationalCafe.tsx', '../buildings/chitthiGhar/ChitthiGhar.tsx', '../buildings/temple/Temple.tsx']);
-const CONFIGS = import.meta.glob<Mod>(['../config/mountainTable.ts', '../config/internationalCafe.ts', '../config/chitthiGhar.ts', '../config/temple.ts', '../config/cafeStream.ts', '../areas.ts']);
+const COMPONENTS = import.meta.glob<Mod>(['../buildings/mountainTable/MountainTable.tsx', '../buildings/internationalCafe/InternationalCafe.tsx', '../buildings/chitthiGhar/ChitthiGhar.tsx', '../buildings/temple/Temple.tsx', '../buildings/houseOfFortune/HouseOfFortune.tsx']);
+const CONFIGS = import.meta.glob<Mod>(['../config/mountainTable.ts', '../config/internationalCafe.ts', '../config/chitthiGhar.ts', '../config/temple.ts', '../config/houseOfFortune.ts', '../config/cafeStream.ts', '../areas.ts']);
 const cfg = (name: string) => CONFIGS[`../config/${name}.ts`]?.() ?? Promise.reject(new Error(`no ${name}`));
 
 /** What the town reads from each venue's modules (the adapter hooks). */
@@ -34,6 +34,7 @@ export const ADAPTER_HOOKS = {
   international_cafe: 'buildings/internationalCafe/InternationalCafe.tsx: InternationalCafe. config/internationalCafe.ts: IC (centre, wall), IC_OUTER, IC_WALLS, IC_ROUNDED, IC_CIRCLES, BALCONY_GATE, onWalkway; config/cafeStream.ts: inTrench; areas.ts: isClosed.',
   chitthi_ghar: 'buildings/chitthiGhar/ChitthiGhar.tsx: ChitthiGhar({ y, streetMouth }). config/chitthiGhar.ts: CG (site.centre, interior), ROT_Y, COLLIDERS (local [x0, x1, z0, z1]), HX, HZ, T, WH.',
   kashmiri_hall: 'public/assets/venues/kashmiri/ venue.glb + lightmap.webp + venue.json (docs/kashmiri/INTEGRATION.md): nav, lights, instances, ownTrees, textures, lightmap.',
+  fortune_cabin: 'buildings/houseOfFortune/HouseOfFortune.tsx: HouseOfFortune({ position, rotationY (radians), cutaway, ownSnow, lights, animate, cullDistance, farDistance }). config/houseOfFortune.ts: HOF (site, anchors), ROT_Y, toWorld, colliders(), blockedWorld, cameraPose, collideCamera (docs/fortune/V04_API.md).',
   temple: 'buildings/temple/Temple.tsx: Temple({ position, rotationY }). config/temple.ts: COLLIDERS (local [x0, x1, z0, z1]), heightAt, ANCHORS.',
 };
 
@@ -123,6 +124,27 @@ const LOADERS: Record<string, Loader> = {
       },
       lights: lampSources(loaded.info.lights),
       data: { targets: loaded.info.nav.targets, surfaces: loaded.info.nav.surfaces, soft: loaded.info.nav.soft, spawn: loaded.info.nav.spawn, doorY: loaded.info.nav.doorY },
+    };
+  },
+  fortune_cabin: async () => {
+    const load = COMPONENTS['../buildings/houseOfFortune/HouseOfFortune.tsx'];
+    if (!load) return null;
+    const [m, c] = await Promise.all([load(), cfg('houseOfFortune')]);
+    type LBox = [number, number, number, number];
+    const [cx, cz] = c.HOF.site.centre as [number, number];
+    const rotY = c.ROT_Y as number;
+    const toW = (x: number, z: number) => c.toWorld(x, z) as { x: number; z: number };
+    // drawn at its own site on flat ground (no pad until W01) and carried to its spot; it switches to its far version at
+    // 28 m by itself (ownDetail), and its 2 real lights stay mounted (the light director draws them)
+    const Placed = () => <m.HouseOfFortune position={[cx, 0, cz]} rotationY={rotY} />;
+    return {
+      Component: Placed,
+      ownDetail: true,
+      colliders: {
+        native: { x: cx, z: cz, rotationY: c.HOF.site.rotationYDeg as number },
+        oriented: (c.colliders() as LBox[]).map((b) => { const p = toW((b[0] + b[1]) / 2, (b[2] + b[3]) / 2); return { ...p, hw: (b[1] - b[0]) / 2, hd: (b[3] - b[2]) / 2, rot: rotY, top: 6 }; }),
+      },
+      data: { anchors: c.HOF.anchors, blockedWorld: c.blockedWorld, cameraPose: c.cameraPose, collideCamera: c.collideCamera },
     };
   },
   temple: async () => {

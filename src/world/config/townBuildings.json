@@ -22,16 +22,16 @@
   },
   {
    "id": "fortune_cabin",
-   "name": "Fortune cabin",
+   "name": "House of Fortune",
    "kind": "venue",
    "model": null,
-   "venue": null,
-   "x": -10.5,
-   "z": 24.5,
+   "venue": "fortune_cabin",
+   "x": -11.77,
+   "z": 24.95,
    "rotationY": 87.9,
    "footprint": {
-    "w": 6.0,
-    "d": 5.0
+    "w": 7.0,
+    "d": 7.5
    },
    "elevation": 1.02,
    "look": null,

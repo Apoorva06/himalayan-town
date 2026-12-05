@@ -10,7 +10,7 @@ const base = process.argv.find((a) => a.startsWith('http')) ?? 'http://127.0.0.1
 const SHOTS = process.argv.includes('--shots')
 if (SHOTS) mkdirSync('docs/renders/v04/turn', { recursive: true })
 const KINDS = ['gallery_house_1', 'welcome_host_cottage', 'granary_farm_1', 'koti_banal_tower', 'farmhouse', 'chitthi_ghar', 'kashmiri_hall',
-  'temple', 'mountain_table', 'international_cafe', 'art_studio']
+  'temple', 'mountain_table', 'international_cafe', 'fortune_cabin', 'art_studio']
 const QUARTER = new Set(['mountain_table', 'international_cafe'])
 
 const b = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
@@ -47,8 +47,9 @@ for (const id of KINDS) {
   const b0 = await state(id)
   const span = Math.max(b0.footprint.w, b0.footprint.d)
   const dist = Math.max(14, span * 1.6)
-  // frame it from the south-east and above (the panel covers the right of the screen)
-  await p.evaluate(([c]) => window.__town.setCam(c), [[b0.x + dist * 0.55, dist * 0.8, b0.z + dist * 0.75, b0.x, 1.5, b0.z]])
+  // frame it from in front and above, as a visitor on its lane would see it (nothing between the camera and its front)
+  const fr = b0.rotationY * Math.PI / 180
+  await p.evaluate(([c]) => window.__town.setCam(c), [[b0.x + Math.sin(fr) * dist * 0.9, dist * 0.8, b0.z + Math.cos(fr) * dist * 0.9, b0.x, 1.5, b0.z]])
   await p.keyboard.press('Escape')
   await settle()
   // 1. click it in the 3D view
@@ -123,7 +124,7 @@ for (const id of KINDS) {
   console.log(id, JSON.stringify(r))
 }
 
-await p.click('text=Save')
+await p.click('[data-testid="save"]')
 await p.waitForSelector('[data-testid="edit-message"]:has-text("Saved")')
 const now = await p.evaluate(() => window.__town.store.getState().buildings.map((b) => [b.id, b.rotationY]))
 const savedOk = !!saved && now.every(([id, r]) => saved.buildings.find((x) => x.id === id).rotationY === Math.round(r * 10) / 10)

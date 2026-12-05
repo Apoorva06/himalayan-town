@@ -21,7 +21,7 @@ describe('town layout parsing (V04)', () => {
     for (const b of finalLayout.buildings) {
       const t = list.find((x) => x.id === b.id)!;
       expect(t, b.id).toBeDefined();
-      if (!file.edited) {
+      if (!file.edited && b.id !== 'fortune_cabin') { // the House of Fortune's own design fixed its site (houseOfFortune.json)
         expect(t.x).toBeCloseTo(b.x, 2);
         expect(t.z).toBeCloseTo(b.z, 2);
         expect(t.rotationY).toBeCloseTo(b.rotation_y_deg, 1);
@@ -30,7 +30,7 @@ describe('town layout parsing (V04)', () => {
     }
     expect(list.filter((b) => b.kind === 'house').map((b) => b.model).sort()).toEqual(
       ['cottage_a', 'cottage_a', 'farmhouse_garden', 'granary_a', 'granary_a', 'granary_a', 'granary_a', 'granary_a', 'house_2f_a', 'house_2f_a', 'tower_a']);
-    expect(list.filter((b) => b.venue).map((b) => b.venue).sort()).toEqual(['chitthi_ghar', 'international_cafe', 'kashmiri_hall', 'mountain_table', 'temple']);
+    expect(list.filter((b) => b.venue).map((b) => b.venue).sort()).toEqual(['chitthi_ghar', 'fortune_cabin', 'international_cafe', 'kashmiri_hall', 'mountain_table', 'temple']);
   });
 
   it('rejects broken entries with every problem listed', () => {

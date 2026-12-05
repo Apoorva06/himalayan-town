@@ -19,6 +19,7 @@ import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import ground from '../config/townGround.json';
+import rules from '../config/townRules.json';
 import { obbDistance, setCollisionWorld, type Circle, type OrientedBox } from '../../physics/collision';
 import { townCamera } from '../cameraSpaces';
 import { buildTownCollision } from './colliders';
@@ -39,14 +40,16 @@ const area = (name: string) => ground.areas.find((a) => a.name === name)!;
 const TREE_AT = ground.square.tree as [number, number];
 const FIRE = area('Forest bonfire').centre, SPRING_AT = area('Secret spring').centre, SMALL = area('Small fire').centre;
 /** The forest as it is (no new trees), with the trees standing on a building, a road or the square taken out. */
-const KEPT_TREES = clearTrees(TREES, INITIAL_BUILDINGS, PATHS, SQUARE);
-const LANDMARK_CIRCLES: Circle[] = [
+/** The forest as it is (no new trees), with the trees standing on a building, a road or the square taken out. */
+const keptTrees = (buildings: TownBuilding[]) => clearTrees(TREES, buildings, PATHS, SQUARE);
+const landmarkCircles = (trees: typeof TREES): Circle[] => [
   { x: TREE_AT[0], z: TREE_AT[1], r: 3.6 }, { x: FIRE[0], z: FIRE[1], r: 1.6 }, { x: SMALL[0], z: SMALL[1], r: 1.0 }, { x: SPRING_AT[0], z: SPRING_AT[1], r: 3.4 },
-  ...KEPT_TREES.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
+  ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
 ];
+let currentTrees = keptTrees(INITIAL_BUILDINGS);
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
-export const townStats = { trees: KEPT_TREES.length, treesRemoved: TREES.length - KEPT_TREES.length, revealMs: 0, lightSources: 0, transmissionStripped: 0 };
+export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0 };
 
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
@@ -69,7 +72,7 @@ function useTownCollision(director: LightDirector) {
   const rebuild = useCallback(() => {
     const buildings = useTown.getState().buildings;
     const colliders = Object.fromEntries(Object.entries(venues.current).map(([id, v]) => [id, v?.colliders]));
-    const built = buildTownCollision(buildings, colliders, LANDMARK_CIRCLES);
+    const built = buildTownCollision(buildings, colliders, landmarkCircles(currentTrees));
     // houses: their camera height by type (the footprint boxes come in building order)
     built.world.boxes.forEach((o) => {
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
@@ -106,7 +109,9 @@ const STREET_SPANS = [20, 27, 34, 41].map((z) => { const x = streetAt(z); return
 function ShopAt({ b, i }: { b: TownBuilding; i: number }) {
   const s = SHOPS[i % SHOPS.length];
   const live = useTown((st) => st.buildings.find((x) => x.id === b.id)!);
-  return <Shop position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} name={s.name} awning={s.a} goods={s.g} />;
+  // the six entrance shops' themes (their own kit comes from worktree-shops; until then the old shop stands in)
+  const theme = (rules.shopThemes as Record<string, string> | undefined)?.[b.id] ?? s.name;
+  return <Shop position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
 }
 
 function StageAt({ b }: { b: TownBuilding }) {
@@ -162,6 +167,15 @@ export function NewTown() {
   });
   townStats.lightSources = director.sourceCount;
   const onColliders = useTownCollision(director);
+  // the forest clears round the buildings of the arrangement shown (recomputed when switching current / suggested)
+  const variant = useTown((s) => s.variant);
+  const arrangement = useTown((s) => s.stashed === null && s.variant === 'current' ? s.history.length : -1);
+  const trees = useMemo(() => {
+    currentTrees = keptTrees(useTown.getState().buildings);
+    townStats.trees = currentTrees.length; townStats.treesRemoved = TREES.length - currentTrees.length;
+    return currentTrees;
+  }, [variant, arrangement]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { useTown.setState((s) => ({ version: s.version + 1 })); }, [trees]); // colliders follow the new forest
   const buildings = INITIAL_BUILDINGS; // identity and kind never change; positions are read live
   const shops = useMemo(() => buildings.filter((b) => b.kind === 'shop'), [buildings]);
   return (
@@ -182,7 +196,7 @@ export function NewTown() {
       <Bonfire position={[FIRE[0], 0, FIRE[1]]} scale={1} />
       <Spring position={[SPRING_AT[0], 0, SPRING_AT[1]]} />
       <Bonfire position={[SMALL[0], 0, SMALL[1]]} scale={0.6} />
-      {!OFF.has('forest') && <Forest trees={KEPT_TREES} />}
+      {!OFF.has('forest') && <Forest trees={trees} />}
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}

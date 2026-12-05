@@ -13,6 +13,10 @@ import { TransformControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { applyPlacements, LOOK_IDS, normaliseDeg, serialiseLayout, snap, type LookId, type Placement } from '../layout';
 import { TOWN_FILE, useTown } from '../store';
+import { Overlays, scoreColour, setOverlay, useOverlayFlags, useRuleState, type OverlayFlags } from './Overlays';
+import { RULES, alignToLane, faceValley } from '../rules';
+import ground from '../../config/townGround.json';
+import type { Path } from '../dressing';
 import { LOOK_NAMES } from '../lookMaterials';
 
 /** Venues whose colliders and camera spaces only support quarter turns for now (Mountain Table session): rotation snaps to 90°. */
@@ -61,6 +65,11 @@ export function currentFileText(): string {
 
 /* ---------- in the canvas: pick boxes and the gizmo ---------- */
 
+/** Pick boxes about as tall as the building, so a low shop does not catch clicks meant for the building behind it. */
+const PICK_HEIGHT: Record<string, number> = { tower_a: 15, house_2f_a: 9, farmhouse_garden: 8, cottage_a: 5.5, granary_a: 4.5 };
+const pickHeight = (b: { kind: string; model: string | null; id: string }) =>
+  b.kind === 'house' ? PICK_HEIGHT[b.model ?? ''] ?? 7 : b.kind === 'shop' ? 3.6 : b.kind === 'stage' ? 4 : b.id === 'temple' ? 13 : 6.5;
+
 const pickMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
 const selectedMaterial = new THREE.MeshBasicMaterial({ color: '#ffcf4a', wireframe: true });
 
@@ -80,13 +89,14 @@ export function EditScene() {
   return (
     <>
       {buildings.map((b) => (
-        <mesh key={b.id} position={[b.x, 3, b.z]} rotation-y={THREE.MathUtils.degToRad(b.rotationY)}
+        <mesh key={b.id} position={[b.x, pickHeight(b) / 2, b.z]} rotation-y={THREE.MathUtils.degToRad(b.rotationY)}
           material={b.id === selected ? selectedMaterial : pickMaterial}
           onClick={(e) => { e.stopPropagation(); if (e.delta > 5 || dragging.current) return; select(b.id); }}> {/* a drag (the gizmo, the view) is not a pick */}
-          <boxGeometry args={[b.footprint.w, 6, b.footprint.d]} />
+          <boxGeometry args={[b.footprint.w, pickHeight(b), b.footprint.d]} />
         </mesh>
       ))}
       <primitive object={proxy} />
+      <Overlays />
       {sel && (
         <TransformControls object={proxy} mode={opts.mode} size={opts.mode === 'rotate' ? 2.2 : 1.2} showY={opts.mode === 'rotate'} showX={opts.mode === 'translate'} showZ={opts.mode === 'translate'}
           translationSnap={opts.snap ? 0.25 : null} rotationSnap={QUARTER_TURN_ONLY.has(sel.id) ? Math.PI / 2 : opts.snap ? THREE.MathUtils.degToRad(5) : null}
@@ -113,6 +123,7 @@ export function EditPanel() {
   const opts = useSettings();
   const [message, setMessage] = useState('');
   const sel = buildings.find((b) => b.id === selected);
+  const variant = useTown((s) => s.variant);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -166,6 +177,12 @@ export function EditPanel() {
           <div style={row}>x {num('x', sel.x)} z {num('z', sel.z)}</div>
           <div style={row}>turn° {num('rotationY', sel.rotationY)}</div>
           <div style={row}>
+            <button style={button} data-testid="face-valley" title="Turn the front to the valley (south), leaning towards its lane by up to 15°"
+              onClick={() => update(sel.id, { rotationY: faceValley(sel, ground.paths as Path[], RULES, QUARTER_TURN_ONLY.has(sel.id)) }, true)}>Face the valley</button>
+            <button style={button} data-testid="align-lane" title="Turn the front to the nearest lane"
+              onClick={() => update(sel.id, { rotationY: alignToLane(sel, ground.paths as Path[], QUARTER_TURN_ONLY.has(sel.id)) }, true)}>Align to lane</button>
+          </div>
+          <div style={row}>
             <button style={button} onClick={() => turnSelected(1)} data-testid="turn-left" title="Turn anticlockwise, seen from above (U): turn° goes up">↺ Turn {QUARTER_TURN_ONLY.has(sel.id) ? '+90°' : '+5°'}</button>
             <button style={button} onClick={() => turnSelected(-1)} data-testid="turn-right" title="Turn clockwise, seen from above (O): turn° goes down">Turn {QUARTER_TURN_ONLY.has(sel.id) ? '−90°' : '−5°'} ↻</button>
           </div>
@@ -183,13 +200,14 @@ export function EditPanel() {
           </div>
         </>
       )}
+      <Arrangement />
       <div style={row}>
         <label><input type="checkbox" checked={opts.snap} onChange={(e) => { settings.snap = e.target.checked; changed(); e.target.blur(); }} /> Snap (0.25 m, 5°)</label>
       </div>
       <div style={row}>
         <button style={button} onClick={undo} disabled={!history}>Undo ({history})</button>
-        <button style={button} onClick={save}>Save</button>
-        <button style={button} onClick={copy}>Copy JSON</button>
+        <button style={button} data-testid="save" onClick={save} disabled={variant === 'suggested'} title={variant === 'suggested' ? 'Showing the suggested arrangement: "Use suggested" first, or switch back to Current' : 'Write the positions to townBuildings.json'}>Save</button>
+        <button style={button} data-testid="copy-json" onClick={copy}>Copy JSON</button>
       </div>
       <div style={{ opacity: 0.75, fontSize: 11, lineHeight: 1.4 }}>
         Keys: I/K/J/L move, U/O turn (Alt = fine; or ↺↻, or Turn (ring) and drag the ring), Ctrl+Z undo, Esc deselect. Positions are saved before terrain heights (W01) and trees (W11).
@@ -221,5 +239,52 @@ function NumberField({ label, value, step, onCommit }: { label: string; value: n
         if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); // leaving the box applies the value
         if (e.key === 'Escape') { cancelled.current = true; (e.target as HTMLInputElement).blur(); }
       }} />
+  );
+}
+
+/** Current ⇄ Suggested, "Use suggested", the overlay switches and their numbers. */
+function Arrangement() {
+  const variant = useTown((s) => s.variant);
+  const f = useOverlayFlags();
+  const { intrusions, scores } = useRuleState();
+  const [confirm, setConfirm] = useState(false);
+  const tab = (on: boolean): CSSProperties => ({ flex: 1, padding: '5px 8px', borderRadius: 6, cursor: 'pointer', border: '1px solid #f3e9d855',
+    background: on ? '#f28c28' : '#2b2850', color: on ? '#3b1406' : '#f3e9d8', fontWeight: on ? 600 : 400 });
+  const box = (k: keyof OverlayFlags, label: string) => (
+    <label style={{ display: 'block', margin: '3px 0' }}><input type="checkbox" data-testid={`overlay-${k}`} checked={f[k]} onChange={(e) => { setOverlay(k, e.target.checked); e.target.blur(); }} /> {label}</label>
+  );
+  const blocked = Object.entries(intrusions).filter(([, v]) => v.length);
+  return (
+    <div style={{ borderTop: '1px solid #f3e9d833', borderBottom: '1px solid #f3e9d833', margin: '8px 0', padding: '6px 0' }}>
+      <div style={{ display: 'flex', gap: 4 }} data-testid="arrangement">
+        <button style={tab(variant === 'current')} onClick={() => useTown.getState().setVariant('current')} data-testid="variant-current">Current</button>
+        <button style={tab(variant === 'suggested')} onClick={() => useTown.getState().setVariant('suggested')} data-testid="variant-suggested">Suggested</button>
+      </div>
+      {variant === 'suggested' && (
+        <div style={{ margin: '6px 0', fontSize: 12 }}>
+          Suggested arrangement (for review; your saved town is kept as Current).
+          {!confirm
+            ? <button style={{ marginTop: 4, padding: '4px 8px', borderRadius: 6, cursor: 'pointer' }} onClick={() => setConfirm(true)} data-testid="use-suggested">Use suggested…</button>
+            : <span> Make it the current town (Undo brings yours back; Save writes it)?{' '}
+                <button onClick={() => { useTown.getState().useSuggested(); setConfirm(false); }} data-testid="use-suggested-yes">Yes, use it</button>{' '}
+                <button onClick={() => setConfirm(false)}>Cancel</button></span>}
+        </div>
+      )}
+      {box('corridors', 'View corridors (red = blocked)')}
+      {f.corridors && (
+        <div style={{ fontSize: 11, margin: '0 0 4px 18px', color: blocked.length ? '#ff8a80' : '#9fe3b0' }} data-testid="corridor-status">
+          {blocked.length ? blocked.map(([id, v]) => `${RULES.corridors.find((c) => c.id === id)?.label}: ${v.join(', ')}`).join(' · ') : 'all five views clear'}
+        </div>
+      )}
+      {box('visibility', 'Shop visibility (share of walkers who see the front)')}
+      {f.visibility && (
+        <div style={{ fontSize: 11, margin: '0 0 4px 18px', lineHeight: 1.5 }} data-testid="visibility-list">
+          {RULES.commercial.map((id) => (
+            <div key={id}><span style={{ display: 'inline-block', width: 9, height: 9, background: `#${scoreColour(scores[id] ?? 0).getHexString()}`, marginRight: 5 }} />{id.replace(/_/g, ' ')}: {Math.round((scores[id] ?? 0) * 100)}%</div>
+          ))}
+        </div>
+      )}
+      {box('proposal', 'Proposal data (pockets, trees, stream, terraces, walls, trails)')}
+    </div>
   );
 }

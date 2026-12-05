@@ -23,6 +23,8 @@ const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ def
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
+// ?layout=suggested opens the suggested arrangement (review links, screenshots)
+if (PARAMS.get('layout') === 'suggested') useTown.getState().setVariant('suggested');
 
 /** Live numbers for automated checks and the report (window.__town). */
 const stats = { fps: 0, calls: 0, triangles: 0, programs: 0, frames: 0, since: performance.now(), houses: houseStats, town: townStats };

@@ -27,11 +27,11 @@ await p.click('text=Snap (0.25 m, 5°)')
 await p.evaluate(() => document.activeElement?.blur()) // keys typed in a form control do not move buildings
 await p.keyboard.press('Alt+l')
 checks.fineMoveNoSnap = Math.abs((await get()).x - 2.6) < 1e-9
-await p.click('text=Save')
+await p.click('[data-testid="save"]')
 await p.waitForSelector('[data-testid="edit-message"]:has-text("Saved")')
 const g = saved?.buildings.find((x) => x.id === 'gallery_house_1')
 checks.saveBody = !!g && g.x === 2.6 && g.look === 'winter-cottage' && saved.edited === true && saved.buildings.length === 26
-await p.click('text=Copy JSON')
+await p.click('[data-testid="copy-json"]')
 await p.waitForSelector('[data-testid="edit-message"]:has-text("copied")')
 const clip = JSON.parse(await p.evaluate(() => navigator.clipboard.readText()))
 checks.copyJson = clip.buildings.find((x) => x.id === 'gallery_house_1').x === 2.6
@@ -67,6 +67,28 @@ const t3 = await gran()
 await p.keyboard.press('u')
 const t4 = await gran()
 checks.typedThenU = t3.r === 33 && t4.r !== 33
+// arrangement (5 Dec 2026): Face the valley / Align to lane, the overlays, Current ⇄ Suggested, Use suggested
+await p.selectOption('[aria-label="building"]', 'welcome_host_cottage')
+await p.click('[data-testid="face-valley"]')
+const fv = await p.evaluate(() => window.__town.store.getState().buildings.find((x) => x.id === 'welcome_host_cottage').rotationY)
+await p.click('[data-testid="align-lane"]')
+const al = await p.evaluate(() => window.__town.store.getState().buildings.find((x) => x.id === 'welcome_host_cottage').rotationY)
+checks.faceValleyAlignLane = Math.abs(fv) <= 15 && al !== fv
+await p.click('[data-testid="overlay-corridors"]'); await p.click('[data-testid="overlay-visibility"]'); await p.click('[data-testid="overlay-proposal"]')
+checks.overlays = (await p.isVisible('[data-testid="corridor-status"]')) && (await p.textContent('[data-testid="visibility-list"]')).includes('%')
+const before = await p.evaluate(() => window.__town.store.getState().buildings.find((x) => x.id === 'farmhouse').x)
+await p.click('[data-testid="variant-suggested"]')
+const sug = await p.evaluate(() => ({ v: window.__town.store.getState().variant, x: window.__town.store.getState().buildings.find((x) => x.id === 'farmhouse').x }))
+const saveOff = await p.isDisabled('[data-testid="save"]')
+checks.corridorsClearInSuggested = (await p.textContent('[data-testid="corridor-status"]')).includes('clear')
+await p.click('[data-testid="variant-current"]')
+const back = await p.evaluate(() => window.__town.store.getState().buildings.find((x) => x.id === 'farmhouse').x)
+checks.variantSwitch = sug.v === 'suggested' && sug.x !== before && saveOff && back === before
+await p.click('[data-testid="variant-suggested"]'); await p.click('[data-testid="use-suggested"]'); await p.click('[data-testid="use-suggested-yes"]')
+const used = await p.evaluate(() => ({ v: window.__town.store.getState().variant, x: window.__town.store.getState().buildings.find((x) => x.id === 'farmhouse').x }))
+await p.keyboard.press('Control+z')
+const undone = await p.evaluate(() => window.__town.store.getState().buildings.find((x) => x.id === 'farmhouse').x)
+checks.useSuggestedAndUndo = used.v === 'current' && used.x === sug.x && undone === before && !(await p.isDisabled('[data-testid="save"]'))
 await p.keyboard.press('Escape')
 checks.deselect = (await get()).selected === null
 const ok = Object.values(checks).every(Boolean)
