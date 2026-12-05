@@ -40,13 +40,13 @@ PATHS = {
     'Artisan street': ('street', 4.0, False, [(282, 832), (277, 800), (266, 770), (268, 745), (288, 720), (310, 695), (318, 665), (308, 635), (292, 608), (284, 585), (286, 566)]),
     'Little side lane': ('secondary', 1.8, False, [(266, 742), (222, 728), (172, 712), (130, 690), (107, 652), (108, 610), (125, 584), (166, 562), (205, 534), (222, 522)]),
     'Scenic lane': ('secondary', 1.8, False, [(312, 652), (352, 630), (398, 615), (436, 596), (452, 566), (450, 532), (430, 500), (402, 476), (378, 466)]),
-    'Lane to the Harsingar garden': ('main', 3.2, False, [(296, 390), (284, 355), (266, 322), (256, 296)]),
+    'Lane to the Whispering Garden': ('main', 3.2, False, [(296, 390), (284, 355), (266, 322), (256, 296)]),
     "Poets' walk (square to the literary café)": ('main', 3.2, False, [(292, 392), (262, 382), (230, 377), (196, 372), (168, 364)]),
     'West path (bookshop, Kashmiri hall, bonfire)': ('main', 3.2, False, [(150, 332), (128, 302), (108, 268), (96, 232), (100, 196)]),
-    'Upper path (Kashmiri hall, Harsingar garden, spring)': ('main', 3.2, False, [(168, 262), (212, 252), (250, 262), (290, 268), (330, 262), (372, 260), (410, 250), (434, 230)]),
+    'Upper path (Kashmiri hall, Whispering Garden, spring)': ('main', 3.2, False, [(168, 262), (212, 252), (250, 262), (290, 268), (330, 262), (372, 260), (410, 250), (440, 240), (462, 231)]),
     'Lane to the International café': ('main', 3.2, False, [(380, 258), (410, 272), (430, 284)]),
     'Hidden scenic trail': ('trail', 1.6, True, [(140, 95), (176, 76), (230, 66), (300, 66), (356, 72), (382, 86)]),
-    'Hidden trail down to the spring': ('trail', 1.6, True, [(462, 110), (476, 138), (474, 162), (458, 182)]),
+    'Hidden trail down to the spring': ('trail', 1.6, True, [(462, 110), (482, 135), (495, 160), (496, 192)]),
 }
 SQUARE_R_DRAWN = 92           # px: 13.8 m in the drawing
 SQUARE_R = 11.0               # m: real size kept near the approved square (336 m2): 380 m2
@@ -54,11 +54,13 @@ TREE = (288, 470)
 PLACES = {  # name: (drawing px centre, drawn radius px), places that are open ground (not buildings)
     'Welcome garden': ((282, 776), (68, 24)),
     'Christmas square': ((288, 480), (92, 92)),
-    'Harsingar garden (quiet storytelling)': ((277, 250), (63, 40)),
+    'The Whispering Garden (stories, quiet)': ((277, 250), (63, 40)),
     'Forest bonfire': ((128, 135), (58, 43)),
-    'Secret spring': ((450, 195), (45, 35)),
+    # kept at today's built spot (31, -38) behind the International café: the café's stream source, the explorers' bridge,
+    # reflection_spot / ritual_space and the balcony view lines depend on it (coordinator, 5 Dec 2026); drawn 8 m west
+    'Secret spring': ((288 + 31 / 0.15, 480 - 38 / 0.15), (45, 35)),
     'Stargazing terrace': ((450, 90), (68, 23)),
-    'Small fire': ((502, 163), (8, 8)),
+    'Small fire': ((288 + 37 / 0.15, 480 - 42 / 0.15), (8, 8)),  # stays beside the kept spring, at its built spot (37, -42)
     'Arrival portal': ((282, 830), (15, 10)),
 }
 
@@ -82,19 +84,20 @@ DRAWN_AT = {'kashmiri_hall': (125, 237), 'bookshop': (118, 350), 'international_
 # houses in the in-between areas (drawing has trees there; hamlets fill them), drawing px targets
 HOUSES = {
     'welcome_host_cottage': ('Welcome-host cottage', (200, 790)),
-    # user's notes (5 Dec 2026): not between the square and the International café (crowds the square, blocks the north
-    # view), not beside the secret spring (it must feel hidden and peaceful): one inside the little side lane's loop behind
-    # the west shops, one east of the street below the scenic lane, both in the drawing's open in-between ground
-    'gallery_house_1': ('Gallery house (inside the side-lane loop)', (181, 640)),
-    'gallery_house_2': ('Gallery house (east, below the scenic lane)', (408, 713)),
+    # user's notes (5 Dec 2026): out of the market area (the street is for the six shops) and away from the square, the
+    # north view and the secret spring. A: upper north-west, a small hamlet with the two bonfire granaries west of the
+    # Kashmiri hall; B: upper north-east, beyond the café and the spring, a quiet hamlet with the trail cottage by the top
+    # trail, clear of the stargazing sky
+    'gallery_house_1': ('Gallery house A (bonfire hamlet)', (48, 227)),
+    'gallery_house_2': ('Gallery house B (top-trail hamlet)', (371, 7)),
     'farmhouse': ('Farmhouse (scenic lane)', (510, 640)),
     'granary_farm_1': ('Granary (farm)', (500, 590)),
     'granary_farm_2': ('Granary (farm)', (530, 590)),
     'granary_farm_3': ('Granary (farm)', (530, 690)),
     'granary_bonfire_1': ('Granary (bonfire)', (60, 150)),
     'granary_bonfire_2': ('Granary (bonfire)', (60, 190)),
-    'trail_cottage': ('Cottage (by the trail)', (420, 40)),
-    'koti_banal_tower': ('Koti-banal tower', (300, 20)),
+    'trail_cottage': ('Trail cottage (top-trail hamlet)', (451, 13)),
+    'koti_banal_tower': ('Koti-banal tower (alone)', (248, 13)),
 }
 # real extents, local [minX, maxX, minZ, maxZ] (front = +z)
 EXTENTS = {'farmhouse_garden': (-12.5, 7.2, -4.6, 7.7), 'house_2f_a': (-5.7, 5.7, -4.2, 7.4), 'cottage_a': (-4.2, 4.2, -3.2, 3.4),
@@ -183,7 +186,7 @@ def plan():
     street = paths['Artisan street']['points']
     sq = (0.0, 0.0)
     corridors = [('arrival → fir', m((282, 830)), m(TREE), 2.5), ('square → stage', sq, m((363, 445)), 5.0),
-                 ('square → mountains (north, over the Harsingar lane)', sq, m((262, 120)), 3.0)]
+                 ('square → mountains (north, over the Whispering Garden lane)', sq, m((262, 120)), 3.0)]
     placed, notes = [], {}
 
     def ext_of(b):
@@ -219,6 +222,10 @@ def plan():
             if bid == 'main_stage' and 'stage' in name:
                 continue
             if any(seg_dist(v, a, b) < w / 2 for v in poly) or poly_path_dist(corners(x, z, rot, ext), [a, b]) < w / 2:
+                return False
+        for name, keep in (('Stargazing terrace', 8.0), ('Secret spring', 12.0)):
+            c = m(PLACES[name][0])
+            if kind == 'house' and any(math.hypot(v[0] - c[0], v[1] - c[1]) < keep for v in poly):
                 return False
         for name, (c, r) in PLACES.items():
             if name in ('Christmas square', 'Arrival portal'):
@@ -288,6 +295,67 @@ def plan():
     return paths, placed, corridors
 
 
+WG = 'The Whispering Garden (stories, quiet)'
+
+
+def whispering_slots(paths=None):
+    """The Whispering Garden (user decisions 5 Dec 2026): stories, memories and quiet conversation only; not a flower garden.
+    Slots only (no new assets). Seating is an IRREGULAR SEMICIRCLE on the garden's north half: sheltered wooden benches
+    (small roof or back) mixed with natural stone seats, each turned to the storyteller's chair, which sits at the open
+    (south) side, so listeners look past the storyteller down to the valley. A few subdued warm lanterns (fake glow, no
+    real lights). Winter planting that matches the landscape: deodars and snowy shrubs. The upper path still crosses the
+    garden's south edge; every slot keeps clear of it (checked below when paths are given)."""
+    cx, cz = m(PLACES[WG][0])
+    chair = (cx + 0.3, cz - 1.7)
+    out = [{'kind': 'storyteller_chair', 'x': round(chair[0], 2), 'z': round(chair[1], 2), 'rot': 180,
+            'note': 'small carved wooden chair at the open side of the semicircle, facing the listeners (north)'}]
+    # hand-placed arc: (angle deg from east, counter-clockwise towards north; radius m; kind) - uneven on purpose
+    arc = [(198, 4.3, 'stone_seat'), (214, 4.9, 'sheltered_bench'), (236, 4.1, 'stone_seat'), (251, 4.6, 'sheltered_bench'),
+           (266, 3.9, 'stone_seat'), (279, 4.8, 'sheltered_bench'), (297, 4.2, 'stone_seat'), (316, 4.7, 'sheltered_bench'),
+           (334, 4.0, 'stone_seat')]
+    for ang, r, kind in arc:
+        a = math.radians(ang)
+        x, z = chair[0] + r * math.cos(a), chair[1] + r * math.sin(a)
+        rot = round(math.degrees(math.atan2(chair[0] - x, chair[1] - z)))  # faces the chair (0 = facing +z / south)
+        out.append({'kind': kind, 'x': round(x, 2), 'z': round(z, 2), 'rot': rot})
+    for ang, r in ((190, 6.0), (262, 6.4), (345, 5.8)):  # three subdued lanterns, behind the seats
+        a = math.radians(ang)
+        out.append({'kind': 'lantern_glow', 'x': round(chair[0] + r * math.cos(a), 2), 'z': round(chair[1] + r * math.sin(a), 2),
+                    'glow': 'fake (emissive + sprite), no real light', 'warmth': 'subdued warm'})
+    for ang, r, kind in ((200, 9.0, 'deodar'), (220, 8.2, 'snowy_shrub'), (232, 9.0, 'deodar'), (258, 8.2, 'snowy_shrub'),
+                         (283, 9.2, 'deodar'), (306, 8.1, 'snowy_shrub'), (330, 8.8, 'deodar'), (350, 8.0, 'snowy_shrub')):
+        a = math.radians(ang)
+        out.append({'kind': kind, 'x': round(chair[0] + r * math.cos(a), 2), 'z': round(chair[1] + r * math.sin(a), 2)})
+    if paths:
+        for sl in out:
+            if sl['kind'] in ('deodar',):
+                need = 1.6
+            else:
+                need = 0.6
+            for name, pth in paths.items():
+                pts = pth['points']
+                d = min(seg_dist((sl['x'], sl['z']), pts[i - 1], pts[i]) for i in range(1, len(pts)))
+                assert d >= pth['width'] / 2 + need, (sl, name, round(d, 2))
+    return out
+
+
+def whispering_zone(paths, placed):
+    cx, cz = m(PLACES[WG][0])
+    st = next(b for b in placed if b.get('id') == 'main_stage')
+    sx, sz = st['x'], st['z']
+    return {'name': 'The Whispering Garden', 'formerly': 'Harsingar garden', 'centre': [round(cx, 2), round(cz, 2)],
+            'radius': [round(PLACES[WG][1][0] * S, 1), round(PLACES[WG][1][1] * S, 1)],
+            'purpose': 'storytelling sessions, memories and quiet conversation; no other major activity; not a flower garden',
+            'quietZone': True, 'zoneTags': ['quiet'], 'musicAllowance': 0, 'soundAllowance': 0,
+            'audio': 'quiet zone for the spatial audio system: stage and venue music must reach 0 inside this ellipse (attenuate/duck); '
+                     'only voices and ambient winter sound',
+            'stageDistance_m': round(math.hypot(cx - sx, cz - sz), 1), 'stageDistanceGuideline_m': 30,
+            'lighting': 'a few subdued warm lanterns, fake glow only, no real lights',
+            'vegetation': 'deodars and snowy shrubs matching the winter landscape; no harsingar tree',
+            'seating': 'irregular semicircle of sheltered wooden benches (small roofs or backs) and natural stone seats; storyteller chair at the open side',
+            'slots': whispering_slots(paths)}
+
+
 def svg_plan(paths, placed, corridors, img64, mode):
     """mode: 'drawing' | 'plan' | 'overlay' (all in the drawing's own pixel frame)."""
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Segoe UI, Arial, sans-serif">']
@@ -318,7 +386,23 @@ def svg_plan(paths, placed, corridors, img64, mode):
     for name, p in paths.items():
         dash = ' stroke-dasharray="7 6"' if p['hidden'] else ''
         g.append(f'<polyline points="{P(p["points"])}" fill="none" stroke="#a8865f" stroke-width="{max(5, p["width"] / S):.1f}" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"{dash}/>')
-    g.append('<path d="M196,292 Q277,262 356,292" fill="none" stroke="#7f9a6a" stroke-width="6" stroke-dasharray="4 7"/>')
+    wc, wr = PLACES[WG]
+    g.append(f'<ellipse cx="{wc[0]}" cy="{wc[1]}" rx="{wr[0]}" ry="{wr[1]}" fill="none" stroke="#5a6f8a" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    g.append(f'<text x="{wc[0]}" y="{wc[1] - wr[1] - 4}" font-size="9" text-anchor="middle" fill="#3a4f6a">quiet zone · music 0</text>')
+    g.append('<ellipse cx="450" cy="195" rx="45" ry="35" fill="none" stroke="#4a8a9a" stroke-width="1.2" stroke-dasharray="3 4"/>')
+    g.append('<text x="440" y="200" font-size="9" text-anchor="middle" fill="#3a6a7a">drawn spring (kept at built spot)</text>')
+    for slot in whispering_slots(paths):
+        x, y = px((slot['x'], slot['z']))
+        if slot['kind'] == 'stone_seat':
+            g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.8" fill="#9a9a92" stroke="#fff" stroke-width="1"/>')
+        elif slot['kind'] == 'sheltered_bench':
+            g.append(f'<g transform="translate({x:.1f},{y:.1f}) rotate({-slot["rot"]})"><rect x="-7" y="-3" width="14" height="6" fill="#8a6a44" stroke="#fff" stroke-width="1"/><rect x="-8" y="-5.5" width="16" height="2.5" fill="#5a3e24"/></g>')
+        elif slot['kind'] == 'storyteller_chair':
+            g.append(f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" width="12" height="12" fill="#6a4a2a" stroke="#fff" stroke-width="1.5"/>')
+        elif slot['kind'] == 'lantern_glow':
+            g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#ffc46b" opacity="0.9"/>')
+        else:
+            g.append(f'<path d="M{x:.1f},{y - 8:.1f} L{x - 6:.1f},{y + 4:.1f} L{x + 6:.1f},{y + 4:.1f} Z" fill="#4f7d5f"/>')
     tx, ty = px(m(TREE))
     g.append(f'<path d="M{tx},{ty - 28} L{tx - 22},{ty + 16} L{tx + 22},{ty + 16} Z" fill="#2f5d45"/>')
     g.append(f'<path d="M{CX - 12},{H - 50} q12,-22 24,0" fill="none" stroke="#7a5a3a" stroke-width="7"/>')
@@ -361,7 +445,8 @@ def main():
             'tree': list(m(TREE)),
             'paths': [{'name': n, **p} for n, p in paths.items()],
             'places': [{'name': n, 'centre': list(m(c)), 'radius': [round(r[0] * S, 1), round(r[1] * S, 1)]} for n, (c, r) in PLACES.items()],
-            'buildings': [{k: v for k, v in b.items() if k not in ('poly',)} for b in placed]}
+            'buildings': [{k: v for k, v in b.items() if k not in ('poly',)} for b in placed],
+            'whisperingGarden': whispering_zone(paths, placed)}
     (OUT / 'drawing_plan.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     panels = [('Your drawing', svg_plan(paths, placed, corridors, img64, 'drawing')), ('Plan traced from it (real sizes)', svg_plan(paths, placed, corridors, img64, 'plan')),
               ('Plan over the drawing', svg_plan(paths, placed, corridors, img64, 'overlay'))]

@@ -699,7 +699,7 @@
    ]
   },
   {
-   "name": "Lane to the Harsingar garden",
+   "name": "Lane to the Whispering Garden",
    "kind": "main",
    "width": 3.2,
    "hidden": false,
@@ -999,7 +999,7 @@
    ]
   },
   {
-   "name": "Upper path (Kashmiri hall, Harsingar garden, spring)",
+   "name": "Upper path (Kashmiri hall, Whispering Garden, spring)",
    "kind": "main",
    "width": 3.2,
    "hidden": false,
@@ -1129,52 +1129,76 @@
      -33.0
     ],
     [
-     13.61,
-     -33.16
+     13.6,
+     -33.18
     ],
     [
-     14.62,
-     -33.36
+     14.59,
+     -33.41
     ],
     [
-     15.62,
-     -33.58
+     15.56,
+     -33.67
     ],
     [
-     16.58,
-     -33.84
+     16.51,
+     -33.96
     ],
     [
-     17.48,
-     -34.15
+     17.43,
+     -34.24
     ],
     [
      18.3,
      -34.5
     ],
     [
-     19.06,
-     -34.95
+     19.13,
+     -34.75
     ],
     [
-     19.79,
-     -35.5
+     19.93,
+     -35.01
     ],
     [
-     20.46,
-     -36.09
+     20.7,
+     -35.26
     ],
     [
-     21.04,
-     -36.67
+     21.43,
+     -35.51
     ],
     [
-     21.53,
-     -37.16
+     22.13,
+     -35.76
     ],
     [
-     21.9,
-     -37.5
+     22.8,
+     -36.0
+    ],
+    [
+     23.46,
+     -36.25
+    ],
+    [
+     24.11,
+     -36.51
+    ],
+    [
+     24.73,
+     -36.77
+    ],
+    [
+     25.29,
+     -37.01
+    ],
+    [
+     25.75,
+     -37.2
+    ],
+    [
+     26.1,
+     -37.35
     ]
    ]
   },
@@ -1381,76 +1405,76 @@
      -55.5
     ],
     [
-     26.36,
-     -55.04
+     26.44,
+     -55.09
     ],
     [
-     26.73,
-     -54.39
+     26.92,
+     -54.53
     ],
     [
-     27.17,
-     -53.63
+     27.48,
+     -53.86
     ],
     [
-     27.6,
-     -52.81
+     28.07,
+     -53.14
     ],
     [
-     27.96,
-     -52.01
+     28.63,
+     -52.42
     ],
     [
-     28.2,
-     -51.3
+     29.1,
+     -51.75
     ],
     [
-     28.31,
-     -50.66
+     29.51,
+     -51.14
     ],
     [
-     28.36,
-     -50.03
+     29.89,
+     -50.54
     ],
     [
-     28.33,
-     -49.42
+     30.25,
+     -49.94
     ],
     [
-     28.24,
-     -48.83
+     30.57,
+     -49.33
     ],
     [
-     28.1,
-     -48.26
+     30.84,
+     -48.69
     ],
     [
-     27.9,
-     -47.7
+     31.05,
+     -48.0
     ],
     [
-     27.59,
-     -47.13
+     31.18,
+     -47.21
     ],
     [
-     27.17,
-     -46.54
+     31.24,
+     -46.3
     ],
     [
-     26.68,
-     -45.98
+     31.25,
+     -45.37
     ],
     [
-     26.2,
-     -45.46
+     31.23,
+     -44.48
     ],
     [
-     25.79,
-     -45.02
+     31.2,
+     -43.73
     ],
     [
-     25.5,
-     -44.7
+     31.2,
+     -43.2
     ]
    ]
   }
@@ -1479,7 +1503,7 @@
    ]
   },
   {
-   "name": "Harsingar garden (quiet storytelling)",
+   "name": "The Whispering Garden (stories, quiet)",
    "centre": [
     -1.65,
     -34.5
@@ -1503,8 +1527,8 @@
   {
    "name": "Secret spring",
    "centre": [
-    24.3,
-    -42.75
+    31.0,
+    -38.0
    ],
    "radius": [
     6.8,
@@ -1525,8 +1549,8 @@
   {
    "name": "Small fire",
    "centre": [
-    32.1,
-    -47.55
+    37.0,
+    -42.0
    ],
    "radius": [
     1.2,
@@ -1771,14 +1795,14 @@
    "id": "temple",
    "label": "Temple (beside the stargazing terrace)",
    "x": 40.3,
-   "z": -66.5,
+   "z": -67.0,
    "rotationY": -90,
    "kind": "venue",
    "drawn": [
     34.8,
     -61.5
    ],
-   "off": 7.4,
+   "off": 7.8,
    "drawnVenue": [
     34.8,
     -61.5
@@ -1799,29 +1823,29 @@
   },
   {
    "id": "gallery_house_1",
-   "label": "Gallery house (inside the side-lane loop)",
-   "x": -16.05,
-   "z": 24.0,
-   "rotationY": -15,
+   "label": "Gallery house A (bonfire hamlet)",
+   "x": -37.0,
+   "z": -37.95,
+   "rotationY": 15,
    "kind": "house",
    "drawn": [
-    -16.05,
-    24.0
+    -36.0,
+    -37.95
    ],
-   "off": 0.0
+   "off": 1.0
   },
   {
    "id": "gallery_house_2",
-   "label": "Gallery house (east, below the scenic lane)",
-   "x": 18.5,
-   "z": 35.45,
-   "rotationY": -15,
+   "label": "Gallery house B (top-trail hamlet)",
+   "x": 12.45,
+   "z": -70.95,
+   "rotationY": -13.0,
    "kind": "house",
    "drawn": [
-    18.0,
-    34.95
+    12.45,
+    -70.95
    ],
-   "off": 0.7
+   "off": 0.0
   },
   {
    "id": "farmhouse",
@@ -1891,41 +1915,190 @@
   {
    "id": "granary_bonfire_2",
    "label": "Granary (bonfire)",
-   "x": -34.2,
-   "z": -43.5,
+   "x": -37.2,
+   "z": -45.0,
    "rotationY": 15,
    "kind": "house",
    "drawn": [
     -34.2,
     -43.5
    ],
-   "off": 0.0
+   "off": 3.4
   },
   {
    "id": "trail_cottage",
-   "label": "Cottage (by the trail)",
-   "x": 19.8,
-   "z": -66.0,
+   "label": "Trail cottage (top-trail hamlet)",
+   "x": 22.95,
+   "z": -76.55,
    "rotationY": -15,
    "kind": "house",
    "drawn": [
-    19.8,
-    -66.0
+    24.45,
+    -70.05
    ],
-   "off": 0.0
+   "off": 6.7
   },
   {
    "id": "koti_banal_tower",
-   "label": "Koti-banal tower",
-   "x": 1.8,
-   "z": -69.0,
-   "rotationY": -2.4,
+   "label": "Koti-banal tower (alone)",
+   "x": -6.0,
+   "z": -70.05,
+   "rotationY": 1.3,
    "kind": "house",
    "drawn": [
-    1.8,
-    -69.0
+    -6.0,
+    -70.05
    ],
    "off": 0.0
   }
- ]
+ ],
+ "whisperingGarden": {
+  "name": "The Whispering Garden",
+  "formerly": "Harsingar garden",
+  "centre": [
+   -1.65,
+   -34.5
+  ],
+  "radius": [
+   9.4,
+   6.0
+  ],
+  "purpose": "storytelling sessions, memories and quiet conversation; no other major activity; not a flower garden",
+  "quietZone": true,
+  "zoneTags": [
+   "quiet"
+  ],
+  "musicAllowance": 0,
+  "soundAllowance": 0,
+  "audio": "quiet zone for the spatial audio system: stage and venue music must reach 0 inside this ellipse (attenuate/duck); only voices and ambient winter sound",
+  "stageDistance_m": 30.7,
+  "stageDistanceGuideline_m": 30,
+  "lighting": "a few subdued warm lanterns, fake glow only, no real lights",
+  "vegetation": "deodars and snowy shrubs matching the winter landscape; no harsingar tree",
+  "seating": "irregular semicircle of sheltered wooden benches (small roofs or backs) and natural stone seats; storyteller chair at the open side",
+  "slots": [
+   {
+    "kind": "storyteller_chair",
+    "x": -1.35,
+    "z": -36.2,
+    "rot": 180,
+    "note": "small carved wooden chair at the open side of the semicircle, facing the listeners (north)"
+   },
+   {
+    "kind": "stone_seat",
+    "x": -5.44,
+    "z": -37.53,
+    "rot": 72
+   },
+   {
+    "kind": "sheltered_bench",
+    "x": -5.41,
+    "z": -38.94,
+    "rot": 56
+   },
+   {
+    "kind": "stone_seat",
+    "x": -3.64,
+    "z": -39.6,
+    "rot": 34
+   },
+   {
+    "kind": "sheltered_bench",
+    "x": -2.85,
+    "z": -40.55,
+    "rot": 19
+   },
+   {
+    "kind": "stone_seat",
+    "x": -1.62,
+    "z": -40.09,
+    "rot": 4
+   },
+   {
+    "kind": "sheltered_bench",
+    "x": -0.6,
+    "z": -40.94,
+    "rot": -9
+   },
+   {
+    "kind": "stone_seat",
+    "x": 0.56,
+    "z": -39.94,
+    "rot": -27
+   },
+   {
+    "kind": "sheltered_bench",
+    "x": 2.03,
+    "z": -39.46,
+    "rot": -46
+   },
+   {
+    "kind": "stone_seat",
+    "x": 2.25,
+    "z": -37.95,
+    "rot": -64
+   },
+   {
+    "kind": "lantern_glow",
+    "x": -7.26,
+    "z": -37.24,
+    "glow": "fake (emissive + sprite), no real light",
+    "warmth": "subdued warm"
+   },
+   {
+    "kind": "lantern_glow",
+    "x": -2.24,
+    "z": -42.54,
+    "glow": "fake (emissive + sprite), no real light",
+    "warmth": "subdued warm"
+   },
+   {
+    "kind": "lantern_glow",
+    "x": 4.25,
+    "z": -37.7,
+    "glow": "fake (emissive + sprite), no real light",
+    "warmth": "subdued warm"
+   },
+   {
+    "kind": "deodar",
+    "x": -9.81,
+    "z": -39.28
+   },
+   {
+    "kind": "snowy_shrub",
+    "x": -7.63,
+    "z": -41.47
+   },
+   {
+    "kind": "deodar",
+    "x": -6.89,
+    "z": -43.29
+   },
+   {
+    "kind": "snowy_shrub",
+    "x": -3.05,
+    "z": -44.22
+   },
+   {
+    "kind": "deodar",
+    "x": 0.72,
+    "z": -45.16
+   },
+   {
+    "kind": "snowy_shrub",
+    "x": 3.41,
+    "z": -42.75
+   },
+   {
+    "kind": "deodar",
+    "x": 6.27,
+    "z": -40.6
+   },
+   {
+    "kind": "snowy_shrub",
+    "x": 6.53,
+    "z": -37.59
+   }
+  ]
+ }
 }
