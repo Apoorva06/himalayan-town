@@ -1,0 +1,163 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import {
+  BENCH_DEPTH, COLLIDERS, GARDEN, blockedLocal, blockedWorld, colliders, gardenAnchors, gardenErrors, gardenLightSource, inQuietZone,
+  irregularity, layoutSlotsToLocal, localToWorld, parseGardenConfig, resolveGarden, seatPolar, worldToLocal, type LayoutSlot,
+} from '../../src/world/config/whisperingGarden';
+import { buildElements, edgeStones, lanternGeometry } from '../../src/world/places/whisperingGarden/build';
+import { reviewErrors } from '../../src/world/places/whisperingGarden/review';
+
+const ROOT = path.resolve(__dirname, '../..');
+const plan = JSON.parse(readFileSync(path.join(ROOT, 'docs/layout/proposal/drawing_plan.json'), 'utf-8')).whisperingGarden;
+const localSlots: LayoutSlot[] = layoutSlotsToLocal(plan.slots, plan.centre);
+
+describe('whispering garden: config', () => {
+  it('parses and validates', () => {
+    expect(gardenErrors(GARDEN)).toEqual([]);
+    expect(() => parseGardenConfig({ ...GARDEN, seats: [] })).toThrow();
+    expect(gardenErrors({ ...GARDEN, zone: { ...GARDEN.zone, musicAllowance: 0.3 } })[0]).toMatch(/quiet/);
+    expect(gardenErrors({ ...GARDEN, seats: [{ ...GARDEN.seats[1], style: 'throne' }] }).join()).toMatch(/bench style/);
+    expect(gardenErrors({ ...GARDEN, lightSource: { ...GARDEN.lightSource, lantern: 'nope' } }).join()).toMatch(/lightSource/);
+  });
+
+  it('is a quiet zone matching the layout block (music 0)', () => {
+    expect(GARDEN.zone.zoneTags).toContain('quiet');
+    expect(GARDEN.zone.musicAllowance).toBe(0);
+    expect(plan.musicAllowance).toBe(0);
+    expect(plan.quietZone).toBe(true);
+    expect(GARDEN.zone.radius).toEqual(plan.radius);
+    expect(GARDEN.layoutCentre).toEqual(plan.centre);
+    const a = gardenAnchors({ x: plan.centre[0], z: plan.centre[1], rotY: 0 }).sound_quiet_zone;
+    expect(a.musicAllowance).toBe(0);
+    expect([a.x, a.z]).toEqual(plan.centre);
+    expect(inQuietZone(plan.centre[0], plan.centre[1], { x: plan.centre[0], z: plan.centre[1], rotY: 0 })).toBe(true);
+    expect(inQuietZone(plan.centre[0] + 9.5, plan.centre[1], { x: plan.centre[0], z: plan.centre[1], rotY: 0 })).toBe(false);
+  });
+
+  it('matches the layout slots (config = drawing_plan minus the centre) and fills given slots', () => {
+    const own = resolveGarden(), filled = resolveGarden(localSlots);
+    expect(filled.seats.length).toBe(9);
+    // the config follows the drawn slots, nudged at most 0.3 m / 4 degrees for irregularity (seatsNote)
+    filled.seats.forEach((s, i) => {
+      expect(s.kind).toBe(own.seats[i].kind);
+      expect(Math.hypot(s.x - own.seats[i].x, s.z - own.seats[i].z)).toBeLessThan(0.31);
+      expect(Math.abs(s.rot - own.seats[i].rot)).toBeLessThanOrEqual(4);
+    });
+    expect(Math.hypot(filled.storyteller.x - own.storyteller.x, filled.storyteller.z - own.storyteller.z)).toBeLessThan(0.02);
+    expect(filled.lanterns.slice(0, 3).map((l) => [l.x, l.z])).toEqual(own.lanterns.slice(0, 3).map((l) => [l.x, l.z]));
+    // bench styles stay different when slots move; pines, grass and cones are kept
+    expect(new Set(filled.seats.filter((s) => s.style).map((s) => s.style)).size).toBe(4);
+    expect(filled.plants.filter((p) => p.item.startsWith('bluepine')).length).toBe(3);
+    expect(filled.plants.filter((p) => p.item === 'litter_pinecones').length).toBeGreaterThanOrEqual(5);
+    // a moved slot moves the seat
+    const moved = resolveGarden(localSlots.map((s) => (s.kind === 'sheltered_bench' ? { ...s, x: s.x + 1 } : s)));
+    expect(moved.seats[1].x).toBeCloseTo(own.seats[1].x + 1, 2);
+  });
+});
+
+describe('whispering garden: an irregular semicircle', () => {
+  it('no two neighbouring seats repeat the same angle step, spacing or turn', () => {
+    const r = irregularity();
+    expect(r.repeatedStep).toBe(false);
+    expect(r.repeatedGap).toBe(false);
+    expect(r.repeatedRot).toBe(false);
+    // not a ring: the distances to the chair vary by more than 30 cm
+    expect(Math.max(...r.distances) - Math.min(...r.distances)).toBeGreaterThan(0.3);
+  });
+
+  it('a symmetric ring is caught', () => {
+    const ring = { ...resolveGarden(), seats: Array.from({ length: 7 }, (_, i) => {
+      const a = (-60 + i * 20) * Math.PI / 180;
+      return { kind: 'stone_seat' as const, x: 0.3 + 4 * Math.sin(a + Math.PI), z: -1.7 + 4 * Math.cos(a + Math.PI), rot: -60 + i * 20 };
+    }) };
+    const r = irregularity(ring);
+    expect(r.repeatedStep || r.repeatedGap).toBe(true);
+  });
+
+  it('every listener faces the storyteller (within 35 degrees) and the chair faces the listeners', () => {
+    const a = gardenAnchors();
+    for (const l of a.listener_seats) {
+      const want = Math.atan2(GARDEN.storyteller.x - l.x, GARDEN.storyteller.z - l.z);
+      const diff = Math.abs(Math.atan2(Math.sin(want - l.facing), Math.cos(want - l.facing)));
+      expect(diff).toBeLessThan(35 * Math.PI / 180);
+    }
+    const polar = seatPolar();
+    // all seats lie behind the chair (the open side, +z, is towards the valley)
+    expect(polar.every((p) => Math.abs(p.angle) > 90)).toBe(true);
+    expect(a.storyteller_seat.facing).toBeCloseTo(Math.PI, 5);
+    expect(a.listener_seats.length).toBeGreaterThanOrEqual(14);
+  });
+});
+
+describe('whispering garden: colliders', () => {
+  it('blockedWorld equals blockedLocal for any rotation (exact transform)', () => {
+    let rnd = 7;
+    const rand = () => { rnd = (rnd * 16807) % 2147483647; return rnd / 2147483647; };
+    for (const rotY of [0, 0.4, Math.PI / 2, 2.2, Math.PI, -1.1]) {
+      const at = { x: -1.65, z: -34.5, rotY };
+      for (let i = 0; i < 400; i++) {
+        const lx = (rand() - 0.5) * 22, lz = (rand() - 0.5) * 18 - 3;
+        const [wx, wz] = localToWorld(lx, lz, at);
+        const [bx, bz] = worldToLocal(wx, wz, at);
+        expect(bx).toBeCloseTo(lx, 9); expect(bz).toBeCloseTo(lz, 9);
+        expect(blockedWorld(wx, wz, at, 0.3)).toBe(blockedLocal(lx, lz, 0.3));
+      }
+    }
+  });
+
+  it('matches three.js rotation.y (a bench box rotated in the scene)', () => {
+    const s = GARDEN.seats[3]; // slate-roof bench
+    const group = new THREE.Group(); group.position.set(5, 0, -20); group.rotation.y = 0.9; group.updateMatrixWorld();
+    const bench = new THREE.Object3D(); bench.position.set(s.x, 0, s.z); bench.rotation.y = s.rot * Math.PI / 180; group.add(bench); bench.updateMatrixWorld();
+    const at = { x: 5, z: -20, rotY: 0.9 };
+    const half = (s.length ?? 1.5) / 2, depth = BENCH_DEPTH.slate_roof / 2;
+    // just inside the bench's end along its own x, and just outside it
+    const inside = new THREE.Vector3(half - 0.05, 0, 0).applyMatrix4(bench.matrixWorld), outside = new THREE.Vector3(half + 0.5, 0, 0).applyMatrix4(bench.matrixWorld);
+    expect(blockedWorld(inside.x, inside.z, at, 0.01)).toBe(true);
+    expect(blockedWorld(outside.x, outside.z, at, 0.01, COLLIDERS.filter((c) => c.id === 'bench_3'))).toBe(false);
+    const front = new THREE.Vector3(0, 0, depth + 0.4).applyMatrix4(bench.matrixWorld);
+    expect(blockedWorld(front.x, front.z, at, 0.3, COLLIDERS.filter((c) => c.id === 'bench_3'))).toBe(false);
+  });
+
+  it('keeps the seats reachable: the storyteller and every seat front are free to stand at', () => {
+    const list = colliders();
+    for (const l of gardenAnchors().listener_seats) {
+      // where a visitor stands to sit down: 0.6 m in front of the spot
+      const fx = l.x + Math.sin(l.facing) * 0.6, fz = l.z + Math.cos(l.facing) * 0.6;
+      expect(blockedLocal(fx, fz, 0.2, list)).toBe(false);
+    }
+    // the centre of the circle and the entrance are open
+    expect(blockedLocal(0.1, -3.6, 0.3, list)).toBe(false);
+    expect(blockedLocal(GARDEN.entrance.via[0], GARDEN.entrance.via[1], 0.3, list)).toBe(false);
+  });
+});
+
+describe('whispering garden: lights and data', () => {
+  it('creates no real lights (fake glow only) and declares exactly one light source as data', () => {
+    const dir = path.join(ROOT, 'src/world/places/whisperingGarden');
+    for (const f of readdirSync(dir)) {
+      const src = readFileSync(path.join(dir, f), 'utf-8');
+      expect(src, f).not.toMatch(/PointLight\(|<pointLight|SpotLight|<spotLight|createEmissiveLight|transmission/);
+    }
+    const s = gardenLightSource({ x: -1.65, z: -34.5, rotY: 0 });
+    expect(s.distance).toBeLessThanOrEqual(8);
+    expect(s.id).toBe('whispering-garden');
+  });
+
+  it('review file is valid', () => {
+    expect(reviewErrors(JSON.parse(readFileSync(path.join(ROOT, 'src/world/config/whisperingGardenReview.json'), 'utf-8')))).toEqual([]);
+    expect(reviewErrors({ items: { benches: { verdict: 'maybe', note: '' } } }).length).toBeGreaterThan(0);
+  });
+
+  it('builds: triangle counts per element (numbers for the report)', () => {
+    const els = buildElements(resolveGarden(), GARDEN);
+    const tris = (m: Record<string, THREE.BufferGeometry | undefined>) => Object.values(m).reduce((n, g) => n + (g ? g.getAttribute('position').count / 3 : 0), 0);
+    const counts = { benches: tris(els.benches), chair: tris(els.chair), stones: tris(els.stones), sign: tris(els.sign), lantern: lanternGeometry().frame.getAttribute('position').count / 3, edgeStones: edgeStones(GARDEN).stones.length };
+    console.log('whispering garden triangles', counts);
+    expect(counts.benches).toBeGreaterThan(500);
+    expect(counts.benches + counts.chair + counts.stones + counts.sign).toBeLessThan(40000);
+    for (const m of Object.values(els)) for (const g of Object.values(m)) expect(Number.isFinite(g!.boundingSphere!.radius)).toBe(true);
+  });
+});

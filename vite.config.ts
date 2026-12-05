@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { writeFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import { layoutErrors } from './src/world/town/layout.ts'
+import { reviewErrors } from './src/world/places/whisperingGarden/review.ts'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -41,9 +42,38 @@ function townSave(): Plugin {
   }
 }
 
+const GARDEN_REVIEW = path.join(root, 'src', 'world', 'config', 'whisperingGardenReview.json')
+
+/** Dev server only: the Whispering Garden preview's Approve / Replace / Reject verdicts (?venue=garden). */
+function gardenReview(): Plugin {
+  return {
+    name: 'garden-review',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__garden/review', (req, res) => {
+        const reply = (status: number, body: object) => { res.statusCode = status; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(body)) }
+        if (req.method !== 'POST') return reply(405, { ok: false, error: 'POST only' })
+        let text = ''
+        req.on('data', (c) => { text += c })
+        req.on('end', () => {
+          try {
+            const data = JSON.parse(text)
+            const errors = reviewErrors(data)
+            if (errors.length) return reply(400, { ok: false, error: errors.join('; ') })
+            writeFileSync(GARDEN_REVIEW, `${JSON.stringify(data, null, 2)}
+`, 'utf-8')
+            reply(200, { ok: true, file: 'src/world/config/whisperingGardenReview.json' })
+          } catch (e) { reply(400, { ok: false, error: (e as Error).message }) }
+        })
+      })
+    },
+    handleHotUpdate(ctx) { if (ctx.file === GARDEN_REVIEW.split(path.sep).join('/')) return [] },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), townSave()],
+  plugins: [react(), townSave(), gardenReview()],
   // other agents' working copies (git worktrees) live under .claude/worktrees. Ignore them relative to this project's
   // root: a plain '**/.claude/**' also matched every file of a server started inside a worktree, so it never saw edits.
   // assets-src (git-ignored models and textures, rewritten by the Blender and compression tools) is only served, never
