@@ -82,6 +82,8 @@
     { "id": "kh_audience_1", "look": "visitor_woman", "routine": "kh_audience_lead", "seed": 5909, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.back chairs", "offset": [-0.6, 0], "faceDeg": 180, "pose": "chair", "y": 0.45 } },
     { "id": "kh_audience_2", "look": "himachali_woman", "routine": "kh_audience", "seed": 6010, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.back chairs", "offset": [0.1, 0], "faceDeg": 180, "pose": "chair", "y": 0.45 } },
     { "id": "kh_audience_3", "look": "visitor_man", "routine": "kh_audience", "seed": 6111, "scene": 57, "anchor": { "venue": "kashmiri_hall", "ref": "targets.back chairs", "offset": [0.8, 0], "faceDeg": 180, "pose": "chair", "y": 0.45 } },
+    { "id": "mt_cards_1", "look": "visitor_man", "routine": "games_player", "seed": 9414, "anchor": { "venue": "mountain_table", "ref": "seats.0", "faceDeg": -90, "pose": "chair", "y": 0.46 } },
+    { "id": "mt_cards_2", "look": "himachali_woman", "routine": "games_player", "seed": 9515, "anchor": { "venue": "mountain_table", "ref": "seats.3", "faceDeg": 90, "pose": "chair", "y": 0.46 } },
     { "id": "host_elder", "look": "elder_host", "routine": "elder_host", "seed": 7212, "anchor": { "venue": "building", "building": "welcome_host_cottage", "offset": [0, 3.4], "faceDeg": 0, "pose": "stand" }, "bench": true },
     { "id": "fairy", "look": "fairy", "routine": "fairy", "seed": 8313, "anchor": { "venue": "square", "ref": "tree", "offset": [3.2, 4.5], "faceDeg": 200, "pose": "hover", "y": 0.35 } }
   ]

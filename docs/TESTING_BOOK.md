@@ -540,4 +540,4 @@ Keep this list current; each item names how it will be resolved.
 - Unit: `tests/unit/characters-npc.test.ts` 14/14 pass (runner determinism, every event once under random frame steps, chai scheduler ranges and pestle phase-lock, shared performance programme, anchor resolution incl. Kashmiri nav, npcs.json valid, no lights in src/characters).
 - Build pass; lint: 0 errors (warnings of the same R3F-mutation kind as the rest of the code).
 - Asset audit: new `characters/cc0-body-a.glb` has a manifest entry; the two remaining failures (total size, kerosene lantern transmission) predate this branch.
-- Town, high tier, suggested layout: lights 24 with NPCs off and on (constant); 13 NPCs; +27k triangles; scheduler CPU ≈ 0.7 ms average.
+- Town, suggested layout (tools/characters/measure.mjs): lights 24 with NPCs off and on on both tiers (constant); high: +27k triangles, scheduler ≈ 0.7 ms; low: 6–11 of 15 NPC tasks frozen by distance, scheduler 0.16–0.37 ms; FPS differences within headless noise.

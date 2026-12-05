@@ -36,7 +36,8 @@ Status words: **ready-for-review**, **stand-in** (works, look to be improved), *
 | Elderly woman host | building `welcome_host_cottage`, 3.4 m in front | **design to be approved**: namaste welcome, open-handed welcome, blessing (blessing.give), sits on a bench and stands. |
 | Fairy | the square fir (`ground.square.tree`) | **design to be approved**: soft light spirit (emissive robes, translucent veined wings, motes; no lights), hover bob, appear / vanish fade (fairy.appear / fairy.vanish), greet, guide. |
 | Nati dance | backlog / needs-mocap | nati.basic exists in the library; not convincing hand-keyed as a group. |
-| Wishing-tree ribbon, game players | backlog | Clips exist (ribbon.tie, cards / dice / piece); `games_player` routine is defined, not placed (games café anchors pending). |
+| Card players (Mountain Table, table A) | ready-for-review | `MT.seats` A1 and A4, facing each other: shuffle (cards.shuffle), deal (cards.deal), think, place cards, roll dice, move a piece, celebrate. |
+| Wishing-tree ribbon | backlog | ribbon.tie exists; the wishing tree belongs to the ritual branch (no anchor exported yet). |
 
 ## 4. Framework
 | Item | Status |
@@ -50,6 +51,15 @@ Status words: **ready-for-review**, **stand-in** (works, look to be improved), *
 See TESTING_BOOK §13 entry "Phase 2 characters". High tier, suggested layout, dusk: light count 24 with and without NPCs
 (constant); 13 NPCs add ≈ 27k triangles and ≈ 29–46 draw calls; scheduler CPU ≈ 0.7 ms/frame average with all NPCs
 (all animation tasks together).
+
+| Tier | View | NPCs | FPS median (off → on) | Lights (off / on) | Triangles added | NPC tasks frozen | Scheduler CPU (avg ms) |
+|---|---|---|---|---|---|---|---|
+| high | Kashmiri hall, 6 NPCs in view | 13 | 3.4 (warm-up) → 24.7 | 24 / 24 | +26k | 0 | 0.70 |
+| high | over the square | 13 | 14.8 → 14.0 | 24 / 24 | +27k | 0 | 0.72 |
+| low | Kashmiri hall | 15 | 25.8 → 32.6 | 24 / 24 | +23k | 6 | 0.37 |
+| low | over the square | 15 | 17.4 → 18.8 | 24 / 24 | +11k | 11 | 0.16 |
+Headless Chrome on a shared machine: FPS moves ±30% between runs (no NPC cost shows above that noise). The light count is
+constant (NPCs use emissive and sprites only). `node tools/characters/measure.mjs high|low` repeats it.
 
 ## 6. Open issues
 - The CC0 body is stylised low-poly; dressing lifts it but realism needs a better body (Mixamo character or MPFB2).
