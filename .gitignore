@@ -66,3 +66,6 @@ docs/benchmarks/images/*.png
 
 # Other agents' working copies (git worktrees); each has its own branch
 .claude/worktrees/
+
+# Pinterest study copies for the wishing ritual (mood only, never committed)
+docs/visual-references/wishing-ritual/_pinterest-study/
