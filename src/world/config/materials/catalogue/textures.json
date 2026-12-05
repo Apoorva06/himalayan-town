@@ -30,6 +30,12 @@
     "rug-kashmiri": { "size": 1024, "maps": ["color"], "source": "own-work", "sourceMetres": 2.0, "licence": "own-work", "use": "large", "note": "ML2 whole rug (2.0 x 1.4 m), Kashmiri pile carpet layout (medallion, corner pieces, boteh border); not tiling" },
     "pattern-lattice": { "size": 512, "maps": ["color"], "source": "own-work", "sourceMetres": 0.12, "licence": "own-work", "use": "decor", "note": "ML2 two-tone diamond lattice (greyscale, tinted per cushion)" },
     "pattern-blanket": { "size": 1024, "maps": ["color"], "source": "own-work", "sourceMetres": 0.6, "licence": "own-work", "use": "large", "note": "ML2 Gaddi-style woollen check" },
-    "macro-variation": { "size": 256, "maps": ["orm"], "source": "own-work", "sourceMetres": 8.0, "licence": "own-work", "use": "small", "note": "anti-tiling data, not an ORM: red = large blotches, green = medium, blue = a second large field (all linear)" }
+    "macro-variation": { "size": 256, "maps": ["orm"], "source": "own-work", "sourceMetres": 8.0, "licence": "own-work", "use": "small", "note": "anti-tiling data, not an ORM: red = large blotches, green = medium, blue = a second large field (all linear)" },
+    "bark-deodar": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:bark_brown_02", "sourceMetres": 1.0, "licence": "CC0-1.0", "use": "large", "note": "vegetation library: deodar trunks and roots" },
+    "bark-pine": { "size": 512, "maps": ["color", "normal", "orm"], "source": "polyhaven:pine_bark", "sourceMetres": 2.0, "licence": "CC0-1.0", "use": "decor", "note": "vegetation library: blue pine trunks, cones" },
+    "bark-fir": { "size": 512, "maps": ["color", "normal", "orm"], "source": "polyhaven:bark_brown_01", "sourceMetres": 1.0, "licence": "CC0-1.0", "use": "decor", "note": "vegetation library: silver fir trunks (tinted grey), harsingar" },
+    "bark-cherry": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:sakura_bark", "sourceMetres": 1.6, "licence": "CC0-1.0", "use": "large", "note": "vegetation library: wild cherry (horizontal lenticels); tinted for shrub stems" },
+    "bark-chinar": { "size": 1024, "maps": ["color", "normal", "orm"], "source": "polyhaven:bark_platanus", "sourceMetres": 1.5, "licence": "CC0-1.0", "use": "large", "note": "vegetation library round 2: chinar (plane tree) mottled bark" },
+    "bark-willow": { "size": 512, "maps": ["color", "normal", "orm"], "source": "polyhaven:bark_willow_02", "sourceMetres": 2.15, "licence": "CC0-1.0", "use": "decor", "note": "vegetation library round 2: willow and poplar" }
   }
 }
