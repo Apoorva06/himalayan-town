@@ -64,7 +64,7 @@ function Probe() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
-  Object.assign((window as unknown as { __town: object }).__town, { scene, camera });
+  Object.assign((window as unknown as { __town: object }).__town, { scene, camera, gl });
   useFrame(() => {
     stats.frames++;
     const now = performance.now();

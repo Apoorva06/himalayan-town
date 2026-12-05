@@ -99,7 +99,12 @@ const LOADERS: Record<string, Loader> = {
     // its own floor pad height and its layout-D signpost belong to its old site: flat ground and no signpost here
     // its own interior culling stays on: its lights are drawn through the town's light director, so hiding them no longer
     // changes the light count (which made every material recompile)
-    const Placed = () => <m.ChitthiGhar y={0} streetMouth={false} />;
+    // its four interior lights stay sources of the town's light pool even while its 24 m culling hides the interior
+    const Placed = () => {
+      const ref = useRef<THREE.Group>(null);
+      useEffect(() => { ref.current?.traverse((o) => { if ((o as THREE.PointLight).isPointLight) o.userData.alwaysSource = true; }); }, []);
+      return <group ref={ref}><m.ChitthiGhar y={0} streetMouth={false} /></group>;
+    };
     return {
       Component: Placed,
       colliders: {

@@ -72,9 +72,10 @@ export class LightDirector {
   private sources(): Source[] {
     const out: Source[] = [];
     for (const l of this.lights) {
-      // a light its venue has switched off (hidden group) is not a source
+      // a light its venue has switched off (hidden group) is not a source, unless the venue's adapter marked it as always
+      // on (Chitthi Ghar culls its interior at 24 m, but its four lights keep glowing out of its windows)
       let on = true;
-      for (let n: THREE.Object3D | null = l; n; n = n.parent) if (!n.visible) { on = false; break; }
+      if (!l.userData.alwaysSource) for (let n: THREE.Object3D | null = l; n; n = n.parent) if (!n.visible) { on = false; break; }
       if (!on || l.intensity <= 0) continue;
       l.getWorldPosition(world);
       out.push({ x: world.x, y: world.y, z: world.z, color: l.color, intensity: l.intensity, distance: l.distance, decay: l.decay, light: l });
