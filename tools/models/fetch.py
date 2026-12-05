@@ -73,6 +73,8 @@ def main(argv=None):
     if args.snapshots:
         snapshot(config['licencePage'], LICENCES / f'{today}_polyhaven-license.pdf')
     for entry in config['models']:
+        if entry.get('source') == 'sketchfab':
+            continue  # downloaded by hand from Sketchfab (CC-BY); unzipped into assets-src/models/sketchfab/<id>
         ph = entry['polyhaven']
         info, files = get_json(f'{API}/info/{ph}'), get_json(f'{API}/files/{ph}')
         gltf = files['gltf']['1k']['gltf']

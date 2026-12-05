@@ -20,7 +20,7 @@ export const IC = data as unknown as {
   balcony: { deck: { x0: number; x1: number; z0: number; z1: number }; tables: Span[]; tableRadius: number; seats: Seat[]; lanterns: Span[] };
   host: { closable: string[]; notClosable: string[]; areas: Record<string, { label: string; gate: Span[]; sign: Span; signText: string | null }> };
   props: { cups: Span[]; cupsDeck: Span[]; books: Span[]; shawls: Span[]; shawlsDeck: Span[] };
-  staff: { chaiwala: Span; attendant: Span };
+  staff: { barista: Span; attendant: Span };
   stream: { bridge: { x0: number; x1: number; z: number; width: number; deckLevel: number } };
   path: { x: number; z: number }[]; screen: { x: number; z: number; r: number }[];
   viewCheck: { eye: number; sill: number; ledge: number; toe: number; nearEdge: number; wide: number };
@@ -171,7 +171,7 @@ export const IC_CAMERA_SOLIDS: { minX: number; maxX: number; minZ: number; maxZ:
   const top = IC.heights.wall;
   for (const [u, v] of IC.pendants) { const p = toWorld(u, v); out.push({ minX: p.x - 0.22, maxX: p.x + 0.22, minZ: p.z - 0.22, maxZ: p.z + 0.22, y0: 2.15, y1: top }); }
   const tops: Record<string, [number, number]> = {
-    bukhari: [0, 1.1], piano: [0, 1.35], bookshelves: [0, 2.2], 'stove shelves': [0, 2.15], 'cup wall': [1.1, 2.0], 'chai counter': [0, 1.25],
+    bukhari: [0, 1.1], piano: [0, 1.35], bookshelves: [0, 2.2], 'stove shelves': [0, 2.15], 'cup wall': [1.1, 2.0], 'coffee counter': [0, 1.25],
   };
   for (const f of IC.fixed) {
     const range = tops[f.name];

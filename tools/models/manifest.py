@@ -18,7 +18,24 @@ MANIFEST = PROJECT / 'public' / 'assets' / 'assets.manifest.json'
 
 def entries(config, sources, stats):
     for m in config['models']:
-        source, s = sources[m['id']], stats[m['id']]
+        s = stats[m['id']]
+        if m.get('source') == 'sketchfab':
+            # downloaded by hand from Sketchfab (CC-BY 4.0): author, page and licence are in models.json, the licence text
+            # from the download is kept in assets-src/licences/
+            changes = ['Converted from the Sketchfab glTF download to GLB']
+            if m.get('simplify'):
+                changes.append(f'reduced to about {round(m["simplify"] * 100)}% of the triangles (meshoptimizer)')
+            changes.append(f'textures resized to {m["textureSize"]} px and encoded as WebP; geometry meshopt-compressed '
+                           f'({s["triangles"]} triangles)')
+            yield {
+                'id': f'model-{m["id"]}', 'file': f'models/props/{m["id"]}.glb', 'kind': 'model',
+                'source': m['sketchfab'], 'author': f'{m["author"]} (Sketchfab)', 'license': m['licence'], 'addedOn': '2026-12-05',
+                'attributionText': m['credit'],
+                'modifications': '; '.join(changes) + f'. Licence text: assets-src/licences/2026-12-05_sketchfab_{m["id"]}.txt',
+                'budget': 'building',
+            }
+            continue
+        source = sources[m['id']]
         changes = ['Converted from the Poly Haven 1K glTF to GLB']
         if not m['normal']:
             changes.append('normal map removed')

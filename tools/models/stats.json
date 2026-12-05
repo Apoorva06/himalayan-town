@@ -190,5 +190,286 @@
       "256x256",
       "256x256"
     ]
+  },
+  "armchair-sage": {
+    "bytes": 137456,
+    "triangles": 4213,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "cake-carrot": {
+    "bytes": 120936,
+    "triangles": 6894,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "256x256",
+      "256x256"
+    ]
+  },
+  "candleholders-brass": {
+    "bytes": 294544,
+    "triangles": 10514,
+    "materials": 5,
+    "meshes": 3,
+    "textures": [
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256",
+      "256x256"
+    ]
+  },
+  "cezve-copper": {
+    "bytes": 155992,
+    "triangles": 2536,
+    "materials": 3,
+    "meshes": 3,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "chair-bentwood": {
+    "bytes": 78252,
+    "triangles": 1680,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "chandelier-brass": {
+    "bytes": 234352,
+    "triangles": 10967,
+    "materials": 2,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "clock-mantel": {
+    "bytes": 103864,
+    "triangles": 7715,
+    "materials": 2,
+    "meshes": 2,
+    "textures": [
+      "256x256",
+      "256x256"
+    ]
+  },
+  "coffee-grinder": {
+    "bytes": 146376,
+    "triangles": 3107,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "console-table": {
+    "bytes": 244944,
+    "triangles": 6824,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "dresser-glazed": {
+    "bytes": 273240,
+    "triangles": 10397,
+    "materials": 3,
+    "meshes": 2,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "espresso-lever": {
+    "bytes": 551972,
+    "triangles": 10668,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "1024x1024",
+      "1024x1024",
+      "1024x1024"
+    ]
+  },
+  "moka-pot": {
+    "bytes": 92300,
+    "triangles": 1774,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "ottoman-leather": {
+    "bytes": 97296,
+    "triangles": 2120,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "pastry-croissant": {
+    "bytes": 40000,
+    "triangles": 1990,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "256x256",
+      "256x256"
+    ]
+  },
+  "piano-upright": {
+    "bytes": 249264,
+    "triangles": 3604,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "1024x1024",
+      "1024x1024",
+      "1024x1024"
+    ]
+  },
+  "picture-landscape": {
+    "bytes": 76512,
+    "triangles": 938,
+    "materials": 2,
+    "meshes": 2,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "pillows-throw": {
+    "bytes": 237212,
+    "triangles": 6362,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "plant-potted": {
+    "bytes": 241952,
+    "triangles": 10426,
+    "materials": 2,
+    "meshes": 2,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "side-table-tall": {
+    "bytes": 114472,
+    "triangles": 6408,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "sofa-linen": {
+    "bytes": 89364,
+    "triangles": 2079,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "stove-iron": {
+    "bytes": 385608,
+    "triangles": 3020,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "1024x1024",
+      "1024x1024",
+      "1024x1024"
+    ]
+  },
+  "vase-brass": {
+    "bytes": 47612,
+    "triangles": 2616,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "256x256",
+      "256x256",
+      "256x256"
+    ]
+  },
+  "vase-ceramic-blue": {
+    "bytes": 51012,
+    "triangles": 3762,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "256x256",
+      "256x256"
+    ]
+  },
+  "vase-ceramic-white": {
+    "bytes": 68708,
+    "triangles": 4544,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "256x256",
+      "256x256"
+    ]
   }
 }

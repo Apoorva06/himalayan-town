@@ -130,7 +130,7 @@ data = {
         'books': [[r(u), r(v)] for u, v in d.PROP_BOOKS], 'shawls': [[r(u), r(v)] for u, v in d.PROP_SHAWLS],
         'shawlsDeck': [[r(x), r(z)] for x, z in d.PROP_SHAWLS_DECK],
     },
-    'staff': {'chaiwala': [r(d.STAFF['chai-wala'][0]), r(d.STAFF['chai-wala'][1])], 'attendant': [r(d.STAFF['attendant'][0]), r(d.STAFF['attendant'][1])]},
+    'staff': {'barista': [r(d.STAFF['barista'][0]), r(d.STAFF['barista'][1])], 'attendant': [r(d.STAFF['attendant'][0]), r(d.STAFF['attendant'][1])]},
     'stream': {'points': [{'x': x, 'z': z, 'width': w, 'level': lv} for x, z, w, lv in stream], 'bankRun': {'west': 1.2, 'east': 1.0},
                'cafeBank': {'x': d.CAFE[1], 'z0': d.DECK[2] - 3.8, 'z1': d.DECK[3], 'topLevel': -0.9, 'blend': 2.0},
                'bridge': {'x0': 33.2, 'x1': 38.0, 'z': -28.6, 'width': 1.8, 'deckLevel': 0.0}},

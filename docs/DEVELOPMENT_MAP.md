@@ -336,7 +336,7 @@ Deps: W02, V06 · **Built ahead of both on the user's go-ahead (2 Dec 2026), lik
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | W05.1 | Walkable café interior, **no communal table** (2 Dec 2026): stream-bay window seat (4), tables by the glass, armchairs by a bukhari, café table, window tables, piano: 19 seats | Can walk in and out | COL-04, CAFE-01 | READY_FOR_REVIEW |
-| W05.2 | Chai counter with an **audio anchor** (for the ginger-crushing and kettle sounds) | Anchor in config | — | READY_FOR_REVIEW (anchor only; no sound yet) |
+| W05.2 | Coffee counter with an **audio anchor** (for the grinder, the espresso machine and cups; the café serves coffee, not chai: 5 Dec 2026) | Anchor in config | — | READY_FOR_REVIEW (anchor only; no sound yet) |
 | W05.3 | `SEAT_*` anchors on all seats | Count matches the seats | AV-03 | READY_FOR_REVIEW (29 ids in the data; sitting needs P05) |
 | W05.4 | Rear door and path to the spring, over the footbridge | Route exists | NAV-06, CAFE-02 | READY_FOR_REVIEW |
 | W05.5 | Smaller cafés: **superseded** by W05b The Mountain Table Khel Khilona (C-final merged the games and card cafés) | — | — | SUPERSEDED |
@@ -345,7 +345,7 @@ Deps: W02, V06 · **Built ahead of both on the user's go-ahead (2 Dec 2026), lik
 | W05.8 | **+** Stream from the spring past the café: a trench in the ground, calm 2.2 m reach beside the balcony, low shore, retaining wall; level footbridge (1.8 m); water seen from every bay and balcony seat; spring hidden by shrubs and rocks | View and route tests | CAFE-02, CAFE-03, NAV-06 | READY_FOR_REVIEW |
 | W05.9 | **+** Forest trees cleared from the stream, its banks, the bridge path and a view corridor east | No tree there | CAFE-04 | READY_FOR_REVIEW |
 | W05.10 | **+** Mountain view checked in 3D from a balcony seat | Peaks visible | Visual check | READY_FOR_REVIEW (placeholder mountains; recheck with terrain) |
-| W05.11 | **+** Reserved spots: steaming cups, open books, shawls; chai-wala and attendant standing spots | On furniture; no route blocked | CAFE-05 | READY_FOR_REVIEW (positions only) |
+| W05.11 | **+** Reserved spots: steaming cups, open books, shawls; barista and attendant standing spots | On furniture; no route blocked | CAFE-05 | READY_FOR_REVIEW (positions only) |
 | W05.12 | **+** Soft stream sound near the window seats | Audible at the bay, not at the spring | AUD (new) | PENDING (audio milestones) |
 | W05.13 | **+** Material Playground: the café as a subject (`?playground=1&subject=cafe`), driven by the house slots, plus café finishes (glass, lamps, interior, balcony, water) with reset, export and import | Edits show live; values cleaned | CAFE-06 | READY_FOR_REVIEW |
 

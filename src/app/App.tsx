@@ -17,6 +17,7 @@ import { POSE, SHOT } from './testMode';
 import { ShotCamera } from './ShotCamera';
 import { PerfCollector, PerfPanel } from '../dev/PerfOverlay';
 import { ShaderWarmup } from './loading/ShaderWarmup';
+import { BuildBadge } from '../dev/BuildBadge';
 
 // the condition lets the production build drop the overlay completely
 const DebugOverlay = import.meta.env.DEV ? lazy(() => import('../dev/DebugOverlay')) : null;
@@ -67,6 +68,7 @@ export default function App() {
         <ShaderWarmup />
       </Canvas>
       <PerfPanel />
+      <BuildBadge />
 
       {!SHOT && <div style={{ position: 'fixed', top: 16, left: 16, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
         <div style={{ fontSize: 26 }}>An Indian winter evening</div>

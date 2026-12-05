@@ -32,7 +32,7 @@ const BAKED_FILES: Record<(typeof BAKED)[number], string> = { floor: 'cafe-floor
 export interface CafeHandles { materials: CafeMaterials; water: THREE.MeshStandardMaterial; spill: THREE.MeshBasicMaterial }
 type Anchors = Record<string, THREE.Vector3>;
 
-function Shell({ mats, register, onAnchors }: { mats: CafeMaterials; register: (group: string, o: THREE.Object3D) => () => void; onAnchors: (a: Anchors) => void }) {
+export function Shell({ mats, register, onAnchors }: { mats: CafeMaterials; register: (group: string, o: THREE.Object3D) => () => void; onAnchors: (a: Anchors) => void }) {
   const gltf = useLoader(GLTFLoader, SHELL_URL, (loader) => { (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
   const { groups, anchors } = useMemo(() => {
     const groups = new Map<string, THREE.Group>();
