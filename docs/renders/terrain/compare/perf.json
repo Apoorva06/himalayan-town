@@ -1,0 +1,134 @@
+{
+ "1_entrance_uphill": {
+  "A1": {
+   "fps": 24,
+   "calls": 773,
+   "triangles": 1033473
+  },
+  "B1": {
+   "fps": 26,
+   "calls": 773,
+   "triangles": 1069129
+  },
+  "A2": {
+   "fps": 11,
+   "calls": 773,
+   "triangles": 1033473
+  },
+  "B2": {
+   "fps": 24,
+   "calls": 773,
+   "triangles": 1069129
+  }
+ },
+ "2_street_to_the_tree": {
+  "A1": {
+   "fps": 41,
+   "calls": 693,
+   "triangles": 1011580
+  },
+  "B1": {
+   "fps": 6,
+   "calls": 693,
+   "triangles": 1047236
+  },
+  "A2": {
+   "fps": 14,
+   "calls": 693,
+   "triangles": 1011580
+  },
+  "B2": {
+   "fps": 17,
+   "calls": 693,
+   "triangles": 1047236
+  }
+ },
+ "3_square_down_to_valley": {
+  "A1": {
+   "fps": 60,
+   "calls": 124,
+   "triangles": 243768
+  },
+  "B1": {
+   "fps": 8,
+   "calls": 124,
+   "triangles": 279424
+  },
+  "A2": {
+   "fps": 42,
+   "calls": 124,
+   "triangles": 243768
+  },
+  "B2": {
+   "fps": 31,
+   "calls": 124,
+   "triangles": 279424
+  }
+ },
+ "4_international_cafe_balcony": {
+  "A1": {
+   "fps": 60,
+   "calls": 97,
+   "triangles": 452378
+  },
+  "B1": {
+   "fps": 25,
+   "calls": 98,
+   "triangles": 487984
+  },
+  "A2": {
+   "fps": 61,
+   "calls": 97,
+   "triangles": 452378
+  },
+  "B2": {
+   "fps": 22,
+   "calls": 98,
+   "triangles": 487984
+  }
+ },
+ "5_approach_to_the_bonfire": {
+  "A1": {
+   "fps": 60,
+   "calls": 110,
+   "triangles": 570535
+  },
+  "B1": {
+   "fps": 5,
+   "calls": 110,
+   "triangles": 606191
+  },
+  "A2": {
+   "fps": 52,
+   "calls": 110,
+   "triangles": 570535
+  },
+  "B2": {
+   "fps": 33,
+   "calls": 110,
+   "triangles": 606191
+  }
+ },
+ "6_stargazing_back_at_the_town": {
+  "A1": {
+   "fps": 34,
+   "calls": 669,
+   "triangles": 964478
+  },
+  "B1": {
+   "fps": 32,
+   "calls": 671,
+   "triangles": 1000200
+  },
+  "A2": {
+   "fps": 35,
+   "calls": 669,
+   "triangles": 964478
+  },
+  "B2": {
+   "fps": 36,
+   "calls": 671,
+   "triangles": 1000200
+  }
+ }
+}

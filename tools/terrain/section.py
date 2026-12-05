@@ -53,7 +53,7 @@ def write_sections(path, height_at, pads, inp):
         seen = set()
         for (s, x, z), h in zip(pts, hs):
             for p in pads:
-                if p.id in seen or p.kind == 'field':
+                if p.id in seen or p.kind in ('field', 'step'):
                     continue
                 if p.sdf(x, z) < -0.5:
                     seen.add(p.id)

@@ -7,7 +7,8 @@ import { describe, it, expect, beforeAll } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { inflateSync } from 'node:zlib'
-import meta from '../../src/world/config/terrain/suggested.json'
+import metaA from '../../src/world/config/terrain/A.json'
+import metaB from '../../src/world/config/terrain/B.json'
 import ground from '../../src/world/config/townGround.proposal.json'
 import layout from '../../src/world/config/townBuildings.proposal.json'
 import { decodePng } from '../../src/world/terrain/png16'
@@ -15,6 +16,8 @@ import { gridFromPng, heightAt, sampleGrid, slopeAt, type Heightfield } from '..
 import { wallStones } from '../../src/world/terrain/walls'
 
 const file = (f: string) => readFileSync(`public/${f}`)
+
+function suite(V: string, meta: typeof metaA) {
 let t: Heightfield
 beforeAll(async () => {
   const near = await decodePng(new Uint8Array(file(meta.near.file)), (b) => new Uint8Array(inflateSync(b)))
@@ -22,7 +25,7 @@ beforeAll(async () => {
   t = { near: gridFromPng(meta.near, near), far: gridFromPng(meta.far, far) }
 })
 
-describe('NAV-09 heightAt', () => {
+describe(`NAV-09 heightAt [terrain ${V}]`, () => {
   it('returns the grid heights at grid points and blends bilinearly between them', () => {
     const g = t.near, k = 140 * g.n + 200
     const x = g.x0 + 200 * g.step, z = g.z0 + 140 * g.step
@@ -38,13 +41,13 @@ describe('NAV-09 heightAt', () => {
       expect(Math.abs(sampleGrid(t.near, x, z) - sampleGrid(t.far!, x, z))).toBeLessThan(0.6)
     }
   })
-  it('keeps the gate at the datum and the square at +1.8 m', () => {
+  it('keeps the gate at the datum and the square at its level', () => {
     expect(heightAt(t, -0.9, 52)).toBeCloseTo(0, 1)
-    expect(heightAt(t, 0, 0)).toBeCloseTo(1.8, 2)
+    expect(heightAt(t, 0, 0)).toBeCloseTo(meta.pads.find((p) => p.id === 'square')!.level, 2)
   })
 })
 
-describe('NAV-04 pads and buildings', () => {
+describe(`NAV-04 pads and buildings [terrain ${V}]`, () => {
   const pads = Object.fromEntries(meta.pads.map((p) => [p.id, p.level]))
   it('every building stands on a flat pad: no corner floats or is buried by more than 5 cm', () => {
     for (const b of layout.buildings) {
@@ -59,7 +62,7 @@ describe('NAV-04 pads and buildings', () => {
   it('the square is level (slope at most 2%)', () => {
     for (let a = 0; a < 16; a++) for (const rr of [0, 4, 8, 10.5]) {
       const x = rr * Math.cos(a * Math.PI / 8), z = rr * Math.sin(a * Math.PI / 8)
-      expect(Math.abs(heightAt(t, x, z) - 1.8)).toBeLessThan(0.01)
+      expect(Math.abs(heightAt(t, x, z) - meta.pads.find((p) => p.id === 'square')!.level)).toBeLessThan(0.01)
     }
   })
 })
@@ -76,7 +79,7 @@ function along(points: number[][], step: number) {
   return out
 }
 
-describe('NAV-03 step-free main routes', () => {
+describe(`NAV-03 step-free main routes [terrain ${V}]`, () => {
   const mains = ground.paths.filter((p) => p.kind === 'main' || p.kind === 'street')
   it('no stretch of a main route is steeper than 1:12 (over 2 m)', () => {
     for (const p of mains) {
@@ -97,7 +100,7 @@ describe('NAV-03 step-free main routes', () => {
   })
 })
 
-describe('terrain views (user guidance 5 Dec 2026)', () => {
+describe(`terrain views (user guidance 5 Dec 2026) [terrain ${V}]`, () => {
   it('no hill hides the square or the stage from the arrival and the main lanes', () => {
     for (const s of meta.report.sightlines) expect(s.clear, `${s.from} -> ${s.to}`).toBe(true)
   })
@@ -109,7 +112,7 @@ describe('terrain views (user guidance 5 Dec 2026)', () => {
   })
 })
 
-describe('regeneration determinism', () => {
+describe(`regeneration determinism [terrain ${V}]`, () => {
   it('the files on disk are the ones the generator recorded', () => {
     for (const [k, f] of [['height', meta.near.file], ['far', meta.far.file], ['splat', meta.splat.file]] as const) {
       expect(createHash('sha256').update(file(f)).digest('hex'), k).toBe(meta.sha256[k])
@@ -123,7 +126,7 @@ describe('regeneration determinism', () => {
   })
 })
 
-describe('the shared stream on the terrain', async () => {
+describe(`the shared stream on the terrain [terrain ${V}]`, async () => {
   const { streamOnTerrain } = await import('../../src/world/terrain/streamOnTerrain')
   const cfg = (await import('../../src/world/config/streamTown.json')).default as unknown as Parameters<typeof streamOnTerrain>[0]
   it('has a base height for every stream point and its water never runs uphill', () => {
@@ -138,3 +141,7 @@ describe('the shared stream on the terrain', async () => {
     expect(Math.abs(moved.cafe.deck.level - pad)).toBeLessThan(0.02)
   })
 })
+}
+
+suite('A', metaA)
+suite('B', metaB as unknown as typeof metaA)

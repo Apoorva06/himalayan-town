@@ -2,7 +2,8 @@
 
 The V04 town (layout revision 2) on a south-facing Himalayan slope: the mountains rise behind it to the north, and a misty valley falls away to the south and east. Shown behind a flag until it's approved:
 
-- Terrain: `/?town=new&layout=suggested&terrain=1`
+- Terrain A (moderate, default): `/?town=new&layout=suggested&terrain=1`
+- Terrain B (moderately steeper, trial): `/?town=new&layout=suggested&terrain=1&terrainVariant=B` (a dev toggle top right switches A | B)
 - Flat ground (unchanged): `/?town=new&layout=suggested`
 
 Datum: the gate is 0 m. Elevations are moderate (user guidance, 5 Dec 2026). The old +8/+9 m levels are toned down to at most +6.4 m.
@@ -17,8 +18,8 @@ Datum: the gate is 0 m. Elevations are moderate (user guidance, 5 Dec 2026). The
     - `public/assets/terrain/suggested/height.png`: 16-bit, 0.5 m grid over 192 × 192 m
     - `public/assets/terrain/suggested/far.png`: 16-bit, 8 m grid out to ±640 m
     - `public/assets/terrain/suggested/splat.png`: ground blend
-    - `src/world/config/terrain/suggested.json`: pads, walls, steps, the stream base, reports and hashes
-    - `docs/terrain/section_suggested.svg`: cross-sections
+    - `src/world/config/terrain/A.json`: pads, walls, steps, the stream base, reports and hashes
+    - `docs/terrain/section_A.svg`: cross-sections
 - **The surface:**
   1. Natural ground: a regional slope plus a smooth surface through the anchors, plus gentle noise.
   2. Lanes: a profile along each lane, pinned to the pads it enters and to the lanes it joins, and gradient-limited.
@@ -91,9 +92,38 @@ There are 12 dry-stone walls, 205 m in all:
 
 - **Live:** moved buildings already stand at the terrain's height under their centre. The stone skirt covers small differences.
 - **Rebuild:** in the placement tool (`?town=new&layout=suggested&terrain=1&edit=1`, dev server), **Rebuild terrain** sends the live positions to the generator and reloads. A rebuild takes about 1–3 minutes on the laptop. The building gets its own flat pad, banks and walls.
-- **From the command line:** `python tools/terrain/build_terrain.py [--variant suggested] [--buildings file.json]`.
+- **From the command line:** `python tools/terrain/build_terrain.py --terrain A|B [--variant suggested] [--buildings file.json]` (levels: `src/world/config/terrainLevels.A.json` / `terrainLevels.B.json`; outputs `public/assets/terrain/<A|B>/`, `src/world/config/terrain/<A|B>.json`, `docs/terrain/section_<A|B>.svg`).
 
 ## Tests
 
 - `npx vitest run tests/unit/terrain.test.ts`: heightAt, pads, buildings, gradients, the walk, sightlines, venues, determinism and the stream.
 - `python -m unittest discover -s tools/terrain -p "test_*.py"`: helpers, plus a full rebuild compared byte for byte with the committed files.
+
+## Variant B: moderately steeper (trial, 5 Dec 2026)
+
+Same layout, rules and generator; only the levels file differs (`terrainLevels.B.json`: the regional slope ×1.83 in the town, easing back to ×1.25 at the forest edge so the backdrop and the valley stay as in A).
+
+| Place | A | B |
+|---|---|---|
+| Entrance | 0 | 0 |
+| Welcome garden | 0.15 (flat) | follows the slope (the street climbs through it) |
+| Square, stage, The Mountain Table, House of Fortune | 1.8 | 3.1 |
+| Chitthi Ghar | 2.1 | 3.4 |
+| Bookshop | 2.4 | 4.0 |
+| Whispering Garden, Kashmiri hall + forecourt | 2.6 / 2.7 | 4.1 |
+| International café, spring pool | 2.5 | 4.2 |
+| Bonfire clearing | 3.5 | 5.0 |
+| Temple | 4.6 | 7.0 |
+| Stargazing terrace | 5.0 | 8.0 |
+| Tower knoll | 6.4 | 9.5 |
+| Houses | from the slope | from the slope: gallery house 2 9.7, trail cottage 9.4, gallery house 1 4.0, bonfire granaries 4.6/5.0, farm 0.7 |
+
+B main routes (worst 2 m / average): street 7.4/7.0%, Whispering Garden lane 7.5/6.5%, Poets' walk 6.7/4.7%, west path 7.2/4.0%, upper path 8.0/1.8%, café lane 7.5/4.8%, lane to the International café 8.1/2.7%. All within 1:12; the street cannot reach 1:15 at square +3.1 (44 m for 3.1 m).
+B walls: 19, 226 m; the tallest 3.5 m is the temple's uphill (west) side cut below the stargazing terrace, the rest ≤ 1.6 m. Steps: 61 treads. Sightlines: all clear (smallest margin 1.03 m). Venues: all fronts in view from the square, all level with or above it (0 to +3.9 m).
+
+## Both variants (5 Dec 2026 fixes)
+
+- **Temple set into the slope:** irregular stepped dry-stone base on the downhill side only (steps 0.75–0.8 m, wobbly outlines; 2 steps in A, 4 in B), soft earth-and-snow banks where the ground falls further (no tall fill wall), boulders along the steps and shrub slots (`shrubSlots` in the metadata, for the vegetation library). Tallest temple wall: A 1.6 m (was 3.5 m). No wall stones in the stream's trench or on its banks.
+- **Walls** die into the slope at both ends (top falls to the ground over 1.6 m, a boulder at each end), ragged tops, snow in lumps on the top stones instead of a white cap.
+- **One set of steps to the stars:** the terrain's irregular treads; the stream's own slabs (which followed the stream's flat ground and were buried) are left out when the terrain is on.
+- **Paving:** setts darker and warmer, snow only in the joints and at the edges, so the street and main lanes read against the snow.

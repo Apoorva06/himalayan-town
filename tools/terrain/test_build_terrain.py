@@ -1,4 +1,4 @@
-"""W01 terrain generator tests: python -m unittest discover -s tools/terrain -p "test_*.py"  (about a minute: one full build)."""
+"""W01 terrain generator tests: python -m unittest discover -s tools/terrain -p "test_*.py"  (a few minutes: one full build per terrain variant)."""
 import json
 import os
 import sys
@@ -31,11 +31,14 @@ class Helpers(unittest.TestCase):
         self.assertEqual(bt.apply_feature(2.5, 2.0, 5.0, True, rules)[0], 2.5)       # beyond the bank: untouched
 
 
-class FullBuild(unittest.TestCase):
+class FullBuildA(unittest.TestCase):
+    """Variant A (moderate). Variant B is the same class with another levels file."""
+    TERRAIN = 'A'
+
     @classmethod
     def setUpClass(cls):
-        cls.meta, cls.H = bt.build('suggested', write=False, log=lambda *_: None)
-        with open(os.path.join(bt.CONFIG, 'terrain', 'suggested.json'), encoding='utf-8') as f:
+        cls.meta, cls.H = bt.build('suggested', write=False, log=lambda *_: None, terrain=cls.TERRAIN)
+        with open(os.path.join(bt.CONFIG, 'terrain', f'{cls.TERRAIN}.json'), encoding='utf-8') as f:
             cls.saved = json.load(f)
 
     def test_regeneration_is_deterministic(self):
@@ -50,6 +53,18 @@ class FullBuild(unittest.TestCase):
     def test_buildings_on_their_pads(self):
         for b in self.meta['report']['buildings']:
             self.assertLessEqual(b['maxDeviation'], 0.05, b['id'])
+
+    def test_no_wall_stones_in_the_stream_trench(self):
+        """Walls stop at the stream's banks (the temple's base and every other wall)."""
+        base = self.meta['stream']['base']
+        self.assertTrue(base)
+        for w in self.meta['walls']:
+            for p in w['points']:
+                self.assertGreater(p[2], -5, w['pad'])
+
+
+class FullBuildB(FullBuildA):
+    TERRAIN = 'B'
 
 
 if __name__ == '__main__':

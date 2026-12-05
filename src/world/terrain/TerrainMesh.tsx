@@ -103,15 +103,17 @@ col = mix(col, mix(earth, snow * 0.9, 0.35), forest * 0.8);
 float rk = smoothstep(0.30, 0.52, slope + (macro - 0.5) * 0.25);
 col = mix(col, rock, rk);
 // trodden snow on lanes, stone setts under packed snow on the street and main routes, flagstones in the square
-vec3 trod = mix(snow * vec3(0.86, 0.83, 0.82), earth * 1.1, 0.18 * smoothstep(0.4, 0.8, macro));
+vec3 trod = mix(snow * vec3(0.8, 0.76, 0.74), earth * 1.05, 0.28 * smoothstep(0.35, 0.8, macro));
 col = mix(col, trod, sp.g);
-vec3 setts = texture2D(uPaved, wp / 2.2).rgb * vec3(0.86, 0.82, 0.79);
-col = mix(col, mix(setts, snow * 0.92, 0.32 + 0.3 * smoothstep(0.55, 0.9, macro)), sp.r);
+// stone setts under packed, trodden snow: darker and warmer than the field, snow only in the joints and at the edges
+vec3 setts = texture2D(uPaved, wp / 1.8).rgb * vec3(0.62, 0.56, 0.52);
+float packed = 0.12 + 0.18 * smoothstep(0.6, 0.95, macro) + 0.25 * (1.0 - smoothstep(0.55, 0.95, sp.r));
+col = mix(col, mix(setts, snow * 0.88, packed), smoothstep(0.08, 0.6, sp.r));
 vec3 flags = texture2D(uFlag, wp / 3.6).rgb * vec3(0.72, 0.7, 0.69);
 col = mix(col, mix(flags, snow * 0.95, 0.22), sp.b);
 diffuseColor.rgb *= col;`);
   };
-  m.customProgramCacheKey = () => 'terrain-ground-v1';
+  m.customProgramCacheKey = () => 'terrain-ground-v2';
   return m;
 }
 

@@ -3243,36 +3243,69 @@
       "budget": "building"
     },
     {
-      "id": "terrain-suggested-height",
-      "file": "terrain/suggested/height.png",
+      "id": "terrain-a-height",
+      "file": "terrain/A/height.png",
       "kind": "data",
       "source": "own-work",
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-05",
-      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.json; metadata in src/world/config/terrain/suggested.json. 16-bit greyscale heights, 0.5 m grid over 192 x 192 m.",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.A.json; metadata in src/world/config/terrain/A.json. 16-bit greyscale heights, 0.5 m grid over 192 x 192 m. Terrain variant A (moderate).",
       "budget": "data"
     },
     {
-      "id": "terrain-suggested-far",
-      "file": "terrain/suggested/far.png",
+      "id": "terrain-b-height",
+      "file": "terrain/B/height.png",
       "kind": "data",
       "source": "own-work",
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-05",
-      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.json; metadata in src/world/config/terrain/suggested.json. 16-bit greyscale heights, 8 m grid out to +-640 m (valley, ridges, mountains).",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.B.json; metadata in src/world/config/terrain/B.json. 16-bit greyscale heights, 0.5 m grid over 192 x 192 m. Terrain variant B (moderately steeper, trial).",
       "budget": "data"
     },
     {
-      "id": "terrain-suggested-splat",
-      "file": "terrain/suggested/splat.png",
+      "id": "terrain-a-far",
+      "file": "terrain/A/far.png",
+      "kind": "data",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.A.json; metadata in src/world/config/terrain/A.json. 16-bit greyscale heights, 8 m grid out to +-640 m (valley, ridges, mountains). Terrain variant A (moderate).",
+      "budget": "data"
+    },
+    {
+      "id": "terrain-b-far",
+      "file": "terrain/B/far.png",
+      "kind": "data",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.B.json; metadata in src/world/config/terrain/B.json. 16-bit greyscale heights, 8 m grid out to +-640 m (valley, ridges, mountains). Terrain variant B (moderately steeper, trial).",
+      "budget": "data"
+    },
+    {
+      "id": "terrain-a-splat",
+      "file": "terrain/A/splat.png",
       "kind": "texture",
       "source": "own-work",
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-05",
-      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.json; metadata in src/world/config/terrain/suggested.json. RGBA ground blend: paved, trodden, flagstones, forest floor.",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.A.json; metadata in src/world/config/terrain/A.json. RGBA ground blend: paved, trodden, flagstones, forest floor. Terrain variant A (moderate).",
+      "budget": "texture"
+    },
+    {
+      "id": "terrain-b-splat",
+      "file": "terrain/B/splat.png",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py (W01) from the town layout data and src/world/config/terrainLevels.B.json; metadata in src/world/config/terrain/B.json. RGBA ground blend: paved, trodden, flagstones, forest floor. Terrain variant B (moderately steeper, trial).",
       "budget": "texture"
     }
   ]

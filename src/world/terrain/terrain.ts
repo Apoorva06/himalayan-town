@@ -7,15 +7,21 @@
  *   the terrain is off or not loaded, so every hook is a no-op on the flat town.
  * Per-frame state (the player's ground) lives here, outside React.
  */
-import meta from '../config/terrain/suggested.json';
+import metaA from '../config/terrain/A.json';
+import metaB from '../config/terrain/B.json';
 import { browserInflate, decodePng } from './png16';
 import { gridFromPng, heightAt, normalAt, slopeAt, type Heightfield } from './heightfield';
 
-export type TerrainMeta = typeof meta;
-export const TERRAIN_META: TerrainMeta = meta;
 // read here, not through app/testMode: the stream and venue code that imports this also runs in node (unit tests)
 const PARAMS = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
 export const terrainOn = PARAMS.get('town') === 'new' && PARAMS.get('terrain') === '1';
+/** Terrain variants (5 Dec 2026): A moderate (default), B moderately steeper; ?terrainVariant=A|B. Both generated and committed. */
+export type TerrainVariant = 'A' | 'B';
+export const TERRAIN_VARIANT: TerrainVariant = PARAMS.get('terrainVariant') === 'B' ? 'B' : 'A';
+export type TerrainMeta = typeof metaA;
+export const TERRAIN_METAS: Record<TerrainVariant, TerrainMeta> = { A: metaA, B: metaB as unknown as TerrainMeta };
+export const TERRAIN_META: TerrainMeta = TERRAIN_METAS[TERRAIN_VARIANT];
+const meta = TERRAIN_META;
 
 let field: Heightfield | null = null;
 let pending: Promise<Heightfield | null> | null = null;

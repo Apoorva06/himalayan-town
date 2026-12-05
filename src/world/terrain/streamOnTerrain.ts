@@ -28,5 +28,8 @@ export function streamOnTerrain(cfg: StreamConfig, base: number[]): StreamConfig
   if (any.cafe?.deck) { const d = any.cafe.deck; d.level += near((d.x0 + d.x1) / 2, (d.z0 + d.z1) / 2); }
   if (any.reflection_spot) any.reflection_spot.y += near(any.reflection_spot.x, any.reflection_spot.z);
   if (any.ritual_space?.ledge) any.ritual_space.ledge.y += near(any.ritual_space.ledge.x, any.ritual_space.ledge.z);
+  // one set of steps up to the stars: the terrain's own (the stream's slabs follow the stream's ground, which the
+  // terrain buries there); the stream's step points become the terrain's tread positions in the generator report
+  if (c.steps) c.steps = { ...c.steps, points: [] };
   return c;
 }

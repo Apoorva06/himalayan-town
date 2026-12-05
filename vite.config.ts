@@ -61,9 +61,11 @@ function terrainRebuild(): Plugin {
         req.on('end', () => {
           try {
             const tmp = path.join(os.tmpdir(), `terrain-buildings-${Date.now()}.json`)
-            writeFileSync(tmp, JSON.stringify({ buildings: JSON.parse(text).buildings }), 'utf-8')
+            const body = JSON.parse(text)
+            const terrain = body.terrain === 'B' ? 'B' : 'A'
+            writeFileSync(tmp, JSON.stringify({ buildings: body.buildings }), 'utf-8')
             const started = Date.now()
-            execFile('python', [path.join(root, 'tools', 'terrain', 'build_terrain.py'), '--variant', 'suggested', '--buildings', tmp], { cwd: root, timeout: 600000 }, (err, stdout, stderr) => {
+            execFile('python', [path.join(root, 'tools', 'terrain', 'build_terrain.py'), '--variant', 'suggested', '--terrain', terrain, '--buildings', tmp], { cwd: root, timeout: 600000 }, (err, stdout, stderr) => {
               if (err) return reply(500, { ok: false, error: String(stderr || err.message).slice(-2000) })
               reply(200, { ok: true, seconds: Math.round((Date.now() - started) / 1000), log: stdout.slice(-1500) })
             })

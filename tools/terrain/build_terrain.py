@@ -83,8 +83,17 @@ def seg_closest(px, pz, ax, az, bx, bz):
 CENTRE = (5.0, -10.0)  # middle of the town, for the valley and mountain directions
 
 
+TREND = {'scale': 1.0, 'farScale': 1.0}  # set per terrain variant (terrainLevels.<variant>.json "trend")
+
+
 def trend(x, z):
-    """Regional slope: gate 0 m, square +1.8, rising more steeply into the forest north of the town."""
+    """Regional slope: gate 0 m, square +1.8 (times the variant's scale), rising into the forest north of the town; the
+    forest backdrop keeps its height (the scale eases to farScale beyond the town)."""
+    k = TREND['scale'] + (TREND['farScale'] - TREND['scale']) * smoothstep(-70, -112, z)
+    return k * _trend(x, z)
+
+
+def _trend(x, z):
     if z >= 0:
         t = 1.8 - 0.0346 * z
     else:
@@ -127,10 +136,11 @@ def far_height(x, z):
 
 
 class Inputs:
-    def __init__(self, variant, buildings_file=None):
+    def __init__(self, variant, buildings_file=None, terrain='A'):
         suffix = '.proposal' if variant == 'suggested' else ''
         self.variant = variant
-        self.levels = load('terrainLevels.json')
+        self.levels = load(f'terrainLevels.{terrain}.json')
+        self.terrain = terrain
         self.buildings = load(f'townBuildings{suffix}.json')['buildings']
         if buildings_file:  # the placement tool's live positions (Rebuild terrain)
             with open(buildings_file, encoding='utf-8') as f:
@@ -191,8 +201,8 @@ def detail_noise(x, z):
 class Pad:
     """A flat pad: an oriented rounded rectangle, a circle or an ellipse, at one level."""
 
-    def __init__(self, pid, kind, level, shape, walls=True, label=None, wall_threshold=None):
-        self.wall_threshold = wall_threshold
+    def __init__(self, pid, kind, level, shape, walls=True, label=None, wall_threshold=None, wobble=0.0, fill_only=False):
+        self.wall_threshold, self.wobble, self.fill_only, self.seed = wall_threshold, wobble, fill_only, sum(map(ord, pid)) % 997
         self.id, self.kind, self.level, self.shape, self.walls, self.label = pid, kind, level, shape, walls, label or pid
         s = shape
         if s['type'] == 'rect':
@@ -204,6 +214,10 @@ class Pad:
         self.bbox = (s['cx'] - ext, s['cz'] - ext, s['cx'] + ext, s['cz'] + ext)
 
     def sdf(self, x, z):
+        d = self._sdf(x, z)
+        return d + self.wobble * (value_noise(x / 3.1, z / 3.1, self.seed) + 0.6 * value_noise(x / 1.3, z / 1.3, self.seed + 1)) if self.wobble else d
+
+    def _sdf(self, x, z):
         s = self.shape
         dx, dz = x - s['cx'], z - s['cz']
         if s['type'] == 'circle':
@@ -218,7 +232,17 @@ class Pad:
         return math.hypot(max(qx, 0), max(qz, 0)) + min(max(qx, qz), 0) - rr
 
     def outline(self, spacing=0.5):
-        """Points round the edge with outward normals."""
+        """Points round the edge with outward normals (moved onto the wobbled edge)."""
+        pts = self._outline(spacing)
+        if not self.wobble:
+            return pts
+        out = []
+        for x, z, nx, nz in pts:
+            w = self.sdf(x, z) - self._sdf(x, z)
+            out.append((x - nx * w, z - nz * w, nx, nz))
+        return out
+
+    def _outline(self, spacing=0.5):
         s, pts = self.shape, []
         if s['type'] in ('circle', 'ellipse'):
             rx = s.get('rx', s.get('r')); rz = s.get('rz', s.get('r'))
@@ -265,17 +289,34 @@ def rect_shape(cx, cz, w, d, rot_deg, margin, rnd=1.0):
 def make_pads(inp, hill):
     lv, rules, pads = inp.levels['padLevels'], inp.rules, []
     soft = set(inp.levels.get('softPlaces', []))
+    stepped = inp.levels.get('steppedBases', {})
+    unpadded = set(inp.levels.get('unpaddedPlaces', []))
     for a in inp.ground['areas']:
+        if a['name'] in unpadded:  # follows the slope (a garden the street climbs through)
+            continue
         level = lv.get(a['name'], round(hill(*a['centre']), 2))
+        sb = stepped.get(a['name'])
+        if sb:
+            for k, (margin, drop) in reversed(list(enumerate(sb['steps']))):
+                ring = {'type': 'ellipse', 'cx': a['centre'][0], 'cz': a['centre'][1], 'rx': a['rx'] + 0.6 + margin, 'rz': a['rz'] + 0.6 + margin}
+                pads.append(Pad(f"{a['name']}_step_{k + 1}", 'step', round(level - drop, 2), ring, wall_threshold=sb.get('wallThreshold', 0.45),
+                                wobble=sb.get('wobble', 0.8), fill_only=True, label=f"{a['name']} step {k + 1}"))
         shape = {'type': 'ellipse', 'cx': a['centre'][0], 'cz': a['centre'][1], 'rx': a['rx'] + 0.6, 'rz': a['rz'] + 0.6}
-        pads.append(Pad(a['name'], 'place', level, shape, walls=a['name'] not in soft))
+        pads.append(Pad(a['name'], 'place', level, shape, walls=a['name'] not in soft, wall_threshold=sb.get('wallThreshold') if sb else None,
+                        wobble=sb.get('wobble', 0.0) * 0.5 if sb else 0.0))
     # the arrival forecourt outside the gate
     pads.append(Pad('arrival', 'place', 0.0, {'type': 'ellipse', 'cx': -0.9, 'cz': 55.5, 'rx': 7.0, 'rz': 3.0}))
     farm = next((b for b in inp.buildings if b['id'] == inp.levels['farmTerraces']['around']), None)
     for b in inp.buildings:
         f = b['footprint']
         level = lv.get(b['id'], round(hill(b['x'], b['z']), 2))
-        pads.append(Pad(b['id'], b['kind'], level, rect_shape(b['x'], b['z'], f['w'], f['d'], b['rotationY'], rules['padMargin']), label=b['name']))
+        sb = stepped.get(b['id'])
+        if sb:  # set into the slope: irregular dry-stone steps on the downhill side only, widest first
+            for k, (margin, drop) in reversed(list(enumerate(sb['steps']))):
+                pads.append(Pad(f"{b['id']}_step_{k + 1}", 'step', round(level - drop, 2), rect_shape(b['x'], b['z'], f['w'], f['d'], b['rotationY'], rules['padMargin'] + margin, 2.5),
+                                wall_threshold=sb.get('wallThreshold', 0.45), wobble=sb.get('wobble', 0.8), fill_only=True, label=f"{b['name']} step {k + 1}"))
+        pads.append(Pad(b['id'], b['kind'], level, rect_shape(b['x'], b['z'], f['w'], f['d'], b['rotationY'], rules['padMargin']), label=b['name'],
+                        wall_threshold=sb.get('wallThreshold') if sb else None, wobble=sb.get('wobble', 0.0) * 0.5 if sb else 0.0))
     if farm:
         ft = inp.levels['farmTerraces']
         a = math.radians(farm['rotationY'])
@@ -297,16 +338,20 @@ def make_pads(inp, hill):
         pads.append(Pad(sp['id'], 'site', byid[sp['follows']].level, shape, walls=False, label=sp['id'].replace('_', ' ')))
     sq = inp.ground['square']
     r = max(math.hypot(x, z) for x, z in sq['outline']) + 1.0
-    pads.append(Pad('square', 'square', 1.8, {'type': 'circle', 'cx': 0.0, 'cz': 0.0, 'r': r}))
+    pads.append(Pad('square', 'square', lv.get('square', 1.8), {'type': 'circle', 'cx': 0.0, 'cz': 0.0, 'r': r}))
     return pads
 
 
-def apply_feature(h, level, d, walls, rules, threshold=None):
-    """Blend a height h toward a feature's level at signed distance d (<= 0 inside). Returns (new h, wall?, weight)."""
+def apply_feature(h, level, d, walls, rules, threshold=None, fill_only=False):
+    """Blend a height h toward a feature's level at signed distance d (<= 0 inside). Returns (new h, wall?, weight).
+    fill_only: only raises lower ground (a step of a stepped base on the downhill side; never cuts into the slope)."""
+    if fill_only and h >= level:
+        return h, False, 0.0
     if d <= 0:
         return level, False, 1.0
     diff = abs(level - h)
-    if walls and diff > (threshold or rules['wallThreshold']):
+    # a stepped base's low steps get walls; where the ground falls away more than that (a valley rim) it banks out softly
+    if walls and diff > (threshold or rules['wallThreshold']) and not (fill_only and diff > 1.4):
         band = rules['wallBand']
         if d >= band:
             return h, False, 0.0
@@ -346,7 +391,7 @@ class PathProfile:
             best = None
             for k, p in enumerate(pads):
                 b = p.bbox
-                if p.kind == 'field' or x < b[0] - within or x > b[2] + within or z < b[1] - within or z > b[3] + within:
+                if p.kind in ('field', 'step') or x < b[0] - within or x > b[2] + within or z < b[1] - within or z > b[3] + within:
                     continue
                 d = p.sdf(x, z)
                 if d < within and (best is None or (round(d, 1), -k) < best[0]):
@@ -449,14 +494,16 @@ class PathProfile:
 
 # ---------------------------------------------------------------- the build
 
-def build(variant='suggested', write=True, log=print, buildings_file=None):
-    inp = Inputs(variant, buildings_file)
+def build(variant='suggested', write=True, log=print, buildings_file=None, terrain='A'):
+    inp = Inputs(variant, buildings_file, terrain)
+    TREND.update(inp.levels.get('trend', {'scale': 1.0, 'farScale': 1.0}))
     rules = inp.rules
     hill = hillside_fn(inp)
     n, step, x0, z0 = inp.n, inp.step, inp.x0, inp.z0
     pads = make_pads(inp, hill)
     pads_sorted = [p for p in pads if p.kind == 'field'] + [p for p in pads if p.kind == 'place'] + \
-        [p for p in pads if p.kind not in ('field', 'place', 'square')] + [p for p in pads if p.kind == 'square']
+        [p for p in pads if p.kind == 'site'] + [p for p in pads if p.kind == 'step'] + \
+        [p for p in pads if p.kind not in ('field', 'place', 'square', 'site', 'step')] + [p for p in pads if p.kind == 'square']
 
     def base_with_pads(x, z):
         h = hill(x, z)
@@ -464,7 +511,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
             b = p.bbox
             if x < b[0] - 9 or x > b[2] + 9 or z < b[1] - 9 or z > b[3] + 9:
                 continue
-            h, _, _ = apply_feature(h, p.level, p.sdf(x, z), p.walls, rules)
+            h, _, _ = apply_feature(h, p.level, p.sdf(x, z), p.walls, rules, p.wall_threshold, p.fill_only)
         return h
 
     paths = [p for p in inp.ground['paths'] if len(p['points']) >= 2]
@@ -536,7 +583,9 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
             k = j * n + i
             if d > 0 and locked[k]:
                 continue
-            nh, is_wall, w = apply_feature(H[k], p.level, d, p.walls, rules, p.wall_threshold)
+            if p.fill_only and H[k] >= p.level:
+                continue
+            nh, is_wall, w = apply_feature(H[k], p.level, d, p.walls, rules, p.wall_threshold, p.fill_only)
             H[k] = nh
             if d <= 0:
                 locked[k] = 1
@@ -560,6 +609,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
         if w > 0.3:
             wall[k] = 0
     log('pads done')
+    smask = bytearray(n * n)  # cells the stream's trench and banks own (no wall stones there)
     # 4. the shared stream (config/streamTown.json, the V04 stream): each point gets a base height (the terrain's bank level
     # there, never rising downstream, the café's reach at the café's floor); the banks are levelled to it and the trench
     # carved out below the stream's own banks and water, which ride on the base (src/world/terrain/streamOnTerrain.ts)
@@ -646,11 +696,13 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
             k = j * n + i
             if dist < half - 0.3:
                 H[k] = bh - 2.0                      # under the stream's own water and banks
+                smask[k] = 1
                 wall[k] = 0
             elif locked[k]:
                 continue                             # a pad keeps its level (the stream's own banks meet it)
             elif dist < half + 0.6:
                 H[k] = bh                            # the bank tops, level with the stream's own
+                smask[k] = 1
             elif dist < half + 4.5:
                 H[k] = bh + (H[k] - bh) * smoothstep(half + 0.6, half + 4.5, dist)
         stream = {'source': 'streamTown.json', 'base': base,
@@ -675,6 +727,8 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
         for (x, z, nx, nz) in pts + pts[:1]:
             i, j = int(round((x + nx * 0.2 - x0) / step)), int(round((z + nz * 0.2 - z0) / step))
             ok = 0 <= i < n and 0 <= j < n and wall[j * n + i] == 1
+            io, jo = int(round((x + nx * 1.2 - x0) / step)), int(round((z + nz * 1.2 - z0) / step))
+            ok = ok and not (0 <= io < n and 0 <= jo < n and (smask[jo * n + io] or smask[j * n + i]))
             inside, outside = height_at(x - nx * 0.4, z - nz * 0.4), height_at(x + nx * 0.9, z + nz * 0.9)
             ok = ok and abs(inside - outside) > (p.wall_threshold or rules['wallThreshold']) * 0.7
             if ok:
@@ -702,6 +756,35 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
         w['length'] = round(sum(math.hypot(pts[q + 1][0] - pts[q][0], pts[q + 1][1] - pts[q][1]) for q in range(len(pts) - 1)), 1)
         w['maxHeight'] = round(max(p[3] - p[2] - 0.3 for p in pts), 2)
     log(f'walls: {len(walls)}')
+
+    # 5b. rock outcrops and shrub slots: along stepped bases on their downhill side, and at the ends of walls (a wall
+    # dies into the slope behind a boulder, not with a cut end)
+    rocks, shrubs = [], []
+    rk = lambda *a: value_noise(*a) + 0.5
+    for p in pads_sorted:
+        if p.kind != 'step':
+            continue
+        host = next(q for q in pads if q.id == p.id.rsplit('_step_', 1)[0])  # the building or place it steps down from
+        for q, (x, z, nx, nz) in enumerate(p.outline(0.5)):
+            if q % 5 or height_at(x + nx * 1.5, z + nz * 1.5) > host.level - 0.5:
+                continue
+            if smask[int(round((z + nz - z0) / step)) * n + int(round((x + nx - x0) / step))]:
+                continue
+            u = rk(x * 0.7, z * 0.7, 501)
+            if u < 0.35:
+                continue
+            r = 0.35 + 0.6 * rk(x, z, 502)
+            ox, oz = x + nx * (0.3 + r * 0.5), z + nz * (0.3 + r * 0.5)
+            rocks.append([round(ox, 2), round(oz, 2), round(height_at(ox, oz) - r * 0.35, 2), round(r, 2), round(rk(x, z, 503) * 6.28, 2)])
+            if u > 0.75:
+                shrubs.append({'kind': 'snowy_shrub', 'x': round(x + nx * 2.2, 2), 'z': round(z + nz * 2.2, 2), 'y': round(height_at(x + nx * 2.2, z + nz * 2.2), 2), 'near': host.id})
+    for w in walls:
+        for end, nxt in ((w['points'][0], w['points'][1]), (w['points'][-1], w['points'][-2])):
+            dx, dz = end[0] - nxt[0], end[1] - nxt[1]
+            L = math.hypot(dx, dz) or 1
+            r = 0.45 + 0.4 * rk(end[0], end[1], 504)
+            x, z = end[0] + dx / L * r * 0.6, end[1] + dz / L * r * 0.6
+            rocks.append([round(x, 2), round(z, 2), round(height_at(x, z) - r * 0.4, 2), round(r, 2), round(rk(x, z, 505) * 6.28, 2)])
 
     # 6. stone steps on steep secondary paths and trails
     steps = []
@@ -783,6 +866,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
         return worst  # > 0: the hillside cuts the line
 
     eye = 1.6
+    SQ = next(p.level for p in pads if p.id == 'square')
     sq_eye = [(0.0, 9.0), (-6.0, 6.0), (6.0, -4.0), (0.0, -9.0)]
     venues = [b for b in inp.buildings if b['kind'] in ('venue', 'stage')]
     for v in venues:
@@ -792,7 +876,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
         fx, fz = v['x'] + dx / L * min(f['w'], f['d']) / 2, v['z'] + dz / L * min(f['w'], f['d']) / 2
         base = next(x for x in pads if x.id == v['id']).level
         best = min(sight(ex, ez, height_at(ex, ez) + eye, fx, fz, base + 2.4) for ex, ez in sq_eye)
-        report['venues'].append({'id': v['id'], 'pad': base, 'aboveSquare': round(base - 1.8, 2), 'frontSignClear': best < -0.2, 'margin': round(-best, 2),
+        report['venues'].append({'id': v['id'], 'pad': base, 'aboveSquare': round(base - SQ, 2), 'frontSignClear': best < -0.2, 'margin': round(-best, 2),
                                  'front': [round(fx, 1), round(fz, 1)], 'fromSquare': round(math.hypot(fx, fz), 1),
                                  'bearing': round(math.degrees(math.atan2(fx, -fz)) % 360)})  # 0 = north (up the hill), 90 = east
     lookouts = [('arrival (gate)', -0.9, 52.0), ('street, shops', -1.5, 32.0), ('street top', -0.6, 16.0), ("Poets' walk", -12.0, -15.6),
@@ -800,7 +884,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
     stage = next(b for b in inp.buildings if b['id'] == 'main_stage')
     for name, x, z in lookouts:
         y = height_at(x, z) + eye
-        for tname, tx, tz, ty in (('square (fir)', 0.0, -1.5, 1.8 + 3.0), ('stage', stage['x'], stage['z'], 1.8 + 2.0)):
+        for tname, tx, tz, ty in (('square (fir)', 0.0, -1.5, SQ + 3.0), ('stage', stage['x'], stage['z'], SQ + 2.0)):
             m = sight(x, z, y, tx, tz, ty, skip=3.0)
             report['sightlines'].append({'from': name, 'to': tname, 'clear': m < -0.2, 'margin': round(-m, 2)})
     report['walls'] = {'count': len(walls), 'totalLength': round(sum(w['length'] for w in walls), 1), 'maxHeight': max([w['maxHeight'] for w in walls] or [0])}
@@ -815,17 +899,20 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
     meta = {
         'comment': 'Generated by tools/terrain/build_terrain.py (W01). Do not edit: change terrainLevels.json or the layout and rebuild.',
         'variant': variant,
-        'near': {'file': f'assets/terrain/{variant}/height.png', 'x0': x0, 'z0': z0, 'size': inp.size, 'n': n, 'min': hmin, 'max': hmax},
-        'far': {'file': f'assets/terrain/{variant}/far.png', 'x0': -far['half'], 'z0': -far['half'], 'size': far['half'] * 2, 'n': fn, 'min': fmin, 'max': fmax},
-        'splat': {'file': f'assets/terrain/{variant}/splat.png', 'size': S},
+        'terrain': terrain,
+        'near': {'file': f'assets/terrain/{terrain}/height.png', 'x0': x0, 'z0': z0, 'size': inp.size, 'n': n, 'min': hmin, 'max': hmax},
+        'far': {'file': f'assets/terrain/{terrain}/far.png', 'x0': -far['half'], 'z0': -far['half'], 'size': far['half'] * 2, 'n': fn, 'min': fmin, 'max': fmax},
+        'splat': {'file': f'assets/terrain/{terrain}/splat.png', 'size': S},
         'rules': rules,
         'pads': [{'id': p.id, 'kind': p.kind, 'level': p.level, 'label': p.label} for p in pads],
         'walls': walls,
         'steps': steps,
+        'rocks': rocks,
+        'shrubSlots': shrubs,
         'stream': stream,
         'report': report,
     }
-    out = os.path.join(ROOT, 'public', 'assets', 'terrain', variant)
+    out = os.path.join(ROOT, 'public', 'assets', 'terrain', terrain)
     if write:
         os.makedirs(out, exist_ok=True)
     target = (lambda name: os.path.join(out, name)) if write else (lambda name: None)
@@ -836,20 +923,21 @@ def build(variant='suggested', write=True, log=print, buildings_file=None):
     }
     if write:
         os.makedirs(os.path.join(CONFIG, 'terrain'), exist_ok=True)
-        with open(os.path.join(CONFIG, 'terrain', f'{variant}.json'), 'w', encoding='utf-8', newline='\n') as f:
+        with open(os.path.join(CONFIG, 'terrain', f'{terrain}.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(meta, f, indent=1, ensure_ascii=False)
             f.write('\n')
         from section import write_sections
-        write_sections(os.path.join(ROOT, 'docs', 'terrain', f'section_{variant}.svg'), height_at, pads, inp)
+        write_sections(os.path.join(ROOT, 'docs', 'terrain', f'section_{terrain}.svg'), height_at, pads, inp)
     return meta, H
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--variant', default='suggested', choices=['suggested', 'current'])
+    ap.add_argument('--terrain', default='A', help='terrain variant: reads src/world/config/terrainLevels.<terrain>.json (A, B)')
     ap.add_argument('--buildings', help='a JSON file {"buildings": [...]} with live positions (the placement tool)')
     a = ap.parse_args(argv)
-    meta, _ = build(a.variant, buildings_file=a.buildings)
+    meta, _ = build(a.variant, buildings_file=a.buildings, terrain=a.terrain)
     r = meta['report']
     for p in r['paths']:
         if p['kind'] in ('street', 'main'):

@@ -1,5 +1,5 @@
 {
-  "comment": "W01 terrain inputs (read by tools/terrain/build_terrain.py). Datum: the gate = 0 m. 'anchors' shape the hillside (a smooth surface through them); 'padLevels' fix a building's or place's flat pad; every other building gets a pad at the hillside's height under it, so moved buildings re-seat when the terrain is rebuilt. Levels toned down from the old +9 m scheme (user guidance 5 Dec 2026: moderate, believable slopes; venues level with or just above the square).",
+  "comment": "Terrain variant A (moderate, 5 Dec 2026). W01 terrain inputs (read by tools/terrain/build_terrain.py). Datum: the gate = 0 m. 'anchors' shape the hillside (a smooth surface through them); 'padLevels' fix a building's or place's flat pad; every other building gets a pad at the hillside's height under it, so moved buildings re-seat when the terrain is rebuilt. Levels toned down from the old +9 m scheme (user guidance 5 Dec 2026: moderate, believable slopes; venues level with or just above the square).",
   "grid": {
     "x0": -96,
     "z0": -112,
@@ -106,7 +106,8 @@
     "mountain_table": 1.8,
     "main_stage": 1.8,
     "temple": 4.6,
-    "koti_banal_tower": 6.4
+    "koti_banal_tower": 6.4,
+    "square": 1.8
   },
   "softPlaces": [
     "Secret spring"
@@ -163,5 +164,26 @@
         "round": 1.0
       }
     ]
+  },
+  "trend": {
+    "scale": 1.0,
+    "farScale": 1.0
+  },
+  "steppedBases": {
+    "comment": "Buildings set into the slope: low irregular dry-stone steps on the downhill side only (each step: [extra margin m, drop below the building's pad m]), wobbly outlines that follow the ground, rock outcrops along them and at wall ends.",
+    "temple": {
+      "steps": [
+        [
+          2.2,
+          0.75
+        ],
+        [
+          4.6,
+          1.5
+        ]
+      ],
+      "wallThreshold": 0.45,
+      "wobble": 0.8
+    }
   }
 }

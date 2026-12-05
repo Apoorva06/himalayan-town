@@ -22,6 +22,8 @@ const EDIT = import.meta.env.DEV && PARAMS.has('edit');
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
 const RebuildButton = EDIT ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.RebuildButton }))) : null; // W01
+const TEST_UI = PARAMS.has('cam'); // screenshots: no toggle in the frame
+const VariantToggle = import.meta.env.DEV ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.TerrainVariantToggle }))) : null; // W01 A | B
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -120,6 +122,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
       {edit && terrainOn && RebuildButton && <Suspense fallback={null}><RebuildButton /></Suspense>}
+      {terrainOn && !TEST_UI && VariantToggle && <Suspense fallback={null}><VariantToggle /></Suspense>}
     </>
   );
 }
