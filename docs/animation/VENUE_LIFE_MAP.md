@@ -288,3 +288,32 @@ default light; empty = silent). Cards, dice, writing, pouring and ginger crushin
 player clip markers). Quiet zones are protected from café and stage bleed and keep their own local sounds. The temple
 bell's swing and sound start on the same `temple.bell` event. At integration the sound engine subscribes to `townBus`
 and reads this file.
+
+### Frame captures (in the town, twilight)
+Mithu's full sequence (perch → chest, pick → hop along the table → slip laid → back to the perch):
+![Mithu sequence](venue-life/frames-mithu-seq.jpg)
+The cat by the hearth (breathing is a few millimetres: compare frames in the town, not in stills):
+![Cat](venue-life/frames-cat.jpg)
+Samovar steam (Kashmiri hall) · porch lanterns (Mountain Table) and the Kashmiri arcade · the temple bell swinging after a strike:
+![Samovar](venue-life/frames-samovar.jpg)
+![Lanterns](venue-life/frames-lanterns.jpg)
+![Bell](venue-life/frames-bell.jpg)
+Re-shoot: `node tools/anim/town_life_shots.mjs <outDir> [cat,samovar,lanterns,bell,mithu]` with the dev server on 5202.
+
+### Cost (6 Dec 2026, Dell laptop, Iris Xe, real Chrome 1600×900, overview of the square; machine shared, CPU 39 %)
+| Tier | FPS without `anim=town` | FPS with | Animation CPU per frame | Lights (overview and the walk past all six venues) |
+|---|---|---|---|---|
+| High | 36 (min 29) | 34 (min 31) | 0.025 ms | 24, never changed |
+| Low | 32 (min 29) | 30 (min 28) | 0.004 ms | 24, never changed |
+An earlier run under heavier load gave 45 → 33 (high) and 27 → 30 (low): FPS here is indicative only; the ≈ 2 fps
+cost is the extra overlay particles and the first shader compiles of the patched materials. `node tools/anim/town_life_perf.mjs`.
+
+### Remaining blockers
+- **Owner changes:** door leaves as separate hinged objects (International café, Mountain Table); merged parts that
+  cannot move on their own (Mountain Table porch bells and indoor prayer flags, Chitthi Ghar hanging board and bracket
+  lanterns, House of Fortune pillar lanterns and "Mithu" board); adopt the cat split above (Chitthi Ghar).
+- **Mithu's real model:** being integrated on `worktree-fortune` with the same `onParts` interface; the binder reads
+  `root.userData.parts`, so it needs no change. A rigged model with clips would use the bone map in `mithu.json`.
+- **Sound:** nothing plays on this branch (the engine is on `worktree-sound`); every sound is a candidate and every
+  distance / volume provisional (`venueSounds.json`).
+- **Phase 2 (people):** `docs/animation/PHASE2_CHARACTER_BACKLOG.md`.
