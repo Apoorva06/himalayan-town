@@ -24,8 +24,10 @@ import { townCamera } from '../cameraSpaces';
 import { buildTownCollision } from './colliders';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
-import { activeGround, areaOf, useGround, type TownGroundData } from './ground';
+import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
 import { WhisperingGardenSlot, WishingTreeSlot } from './slots';
+import { TownStream } from './TownStream';
+import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
 import { Venue, venuesMounted, type LoadedVenue } from './venues';
@@ -40,8 +42,9 @@ import { PARAMS } from '../../app/testMode';
 /** The fir, the two fires and the spring of a ground. */
 function landmarks(g: TownGroundData) {
   const at = (name: string) => areaOf(g, name)!.centre;
-  return { tree: g.square.tree, fire: at('Forest bonfire'), spring: at('Secret spring'), small: at('Small fire') };
+  return { tree: g.square.tree, fire: at('Forest bonfire'), spring: at('Secret spring'), small: areaOf(g, 'Small fire')?.centre ?? null };
 }
+const SMALL_DEFAULT = areaOf(GROUNDS.current, 'Small fire')?.centre ?? [37, -42];
 /** Clear ground the forest keeps off: the square, its bays, the Whispering Garden and the wishing tree's ring. */
 function openGround(g: TownGroundData): [number, number][][] {
   const disc = (c: [number, number], r: number) => Array.from({ length: 24 }, (_, i) => [c[0] + r * Math.cos(i * Math.PI / 12), c[1] + r * Math.sin(i * Math.PI / 12)] as [number, number]);
@@ -53,14 +56,16 @@ function openGround(g: TownGroundData): [number, number][][] {
 /** The forest as it is (no new trees), with the trees standing on a building, a road, the square or a garden taken out. */
 const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
   const open = openGround(g);
-  return clearTrees(TREES, buildings, g.paths, g.square.outline).filter((t) => open.every((poly) => !inPolygon(poly, t.x, t.z)));
+  return clearTrees(TREES, buildings, g.paths, g.square.outline).filter((t) => open.every((poly) => !inPolygon(poly, t.x, t.z))
+    && !(g.stream && streamBlocks(t.x, t.z, 0.6 * t.s)));
 };
 const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   const l = landmarks(g);
   const wt = g.wishingTree;
   const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
   return [
-    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 }, { x: l.small[0], z: l.small[1], r: 1.0 }, { x: l.spring[0], z: l.spring[1], r: 3.4 },
+    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 },
+    ...(l.small ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
     ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
@@ -98,6 +103,7 @@ function useTownCollision(director: LightDirector) {
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
       if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
     });
+    if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
     setCollisionWorld(built.world);
     (window as unknown as { __town?: { collision?: unknown } }).__town!.collision = built.world; // for the placement checks
     townCamera.solid = (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
@@ -221,8 +227,13 @@ export function NewTown() {
       <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} />
       <BulbStrings spans={spans} />
       <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
-      <Spring position={[marks.spring[0], 0, marks.spring[1]]} />
-      <Bonfire position={[marks.small[0], 0, marks.small[1]]} scale={0.6} />
+      {g.stream && !OFF.has('stream') && <TownStream light={light} />}
+      {/* the old spring stays mounted (hidden under the stream) so its light is in the director's pool from the start:
+          mounting it later would add a real light and recompile every shader */}
+      <group visible={!g.stream}><Spring position={[marks.spring[0], 0, marks.spring[1]]} /></group>
+      {/* the small spring fire: always mounted (its light stays in the pool), hidden where the ground has none (rev 2: the
+          stream's ritual space is there) */}
+      <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], 0, (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
       {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
       {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}

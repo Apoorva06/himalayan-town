@@ -28,6 +28,8 @@ export interface TownGroundData {
   soundZones?: SoundZone[];
   whisperingGarden?: WhisperingGardenData;
   wishingTree?: WishingTreeData;
+  /** the shared stream runs through this ground (config/streamTown.json) */
+  stream?: { config: string; note?: string };
 }
 
 export const GROUNDS: Record<Variant, TownGroundData> = {
