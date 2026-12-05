@@ -9,6 +9,7 @@ import { baseLanterns, crownCentreAt, crownRadiusAt, fairyLights, HERO, placeOrn
 import { createGlowPoints } from '../../src/world/landmarks/xmasTree/lights';
 
 const shape = wishingShape();
+const CHERRY_REACH = Math.max(...[...CHERRY.boughs, ...CHERRY.tips, ...CHERRY.shell].map((p) => Math.hypot(p[0], p[2])));
 const samples = shape.samples!;
 const near = (p: [number, number, number], pts: { position: [number, number, number] }[], d: number) => pts.some((s) => dist(s.position, p) <= d);
 
@@ -45,7 +46,7 @@ describe('wishing tree (wild cherry): wish placement on the real tree', () => {
         expect(s.position[1]).toBeLessThanOrEqual(REACH.maxY);
         const r = Math.hypot(s.position[0], s.position[2]);
         expect(r).toBeGreaterThan(0.4);
-        expect(r).toBeLessThanOrEqual(Math.max(...CHERRY.tiers.map((t) => t.radius)) + 0.5); // on the tree's own low limbs, not in the air
+        expect(r).toBeLessThanOrEqual(CHERRY_REACH + 0.6); // on the tree's own low limbs, not in the air
         expect(near(s.position, samples.reach, 0.55)).toBe(true); // jitter: 0.45 m along the bough, 0.2 m up or down
       }
     });

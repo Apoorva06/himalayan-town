@@ -47,7 +47,7 @@ export function placeOrnaments(count: number, seed = 5, minSpacing = XMAS.orname
     const pos: Vec3 = [p[0] + (p[0] / rad) * 0.08, p[1] - hang, p[2] + (p[2] / rad) * 0.08];
     if (out.some((o) => Math.hypot(o.position[0] - pos[0], o.position[1] - pos[1], o.position[2] - pos[2]) < spacing)) continue;
     // ornaments shrink a little towards the top, so the tree keeps its scale
-    const s = (1.05 - 0.3 * (p[1] / HERO.height)) * (0.85 + 0.3 * r());
+    const s = XMAS.ornaments.scale * (1.05 - 0.3 * (p[1] / HERO.height)) * (0.85 + 0.3 * r());
     out.push({ kind, variant: Math.floor(r() * 3), position: pos, yaw: Math.atan2(p[0], p[2]) + (r() - 0.5) * 0.8, scale: s, tilt: (r() - 0.5) * 0.25 });
   }
   return out;
@@ -55,13 +55,13 @@ export function placeOrnaments(count: number, seed = 5, minSpacing = XMAS.orname
 
 // ---------------------------------------------------------------- fairy lights
 
-/** The dense foliage's edge at height y around a centre (80th percentile within +/- 0.5 m). */
+/** The dense foliage's edge at height y around a centre (70th percentile within +/- 0.5 m). */
 function localRadius(pts: number[][], y: number, cx: number, cz: number): number {
   const rs: number[] = [];
   for (const p of pts) if (Math.abs(p[1] - y) < 0.5) rs.push(Math.hypot(p[0] - cx, p[2] - cz));
   if (!rs.length) return crownRadiusAt(y);
   rs.sort((a, b) => a - b);
-  return rs[Math.floor(rs.length * 0.8)]; // the dense crown edge, not the odd long bough sticking out
+  return rs[Math.floor(rs.length * 0.7)]; // the dense crown edge, not the odd long bough sticking out
 
 }
 
@@ -84,7 +84,9 @@ export function fairyLights(count: number, seed = 21, turns = XMAS.lights.turns)
     const a = t * turns * Math.PI * 2 + Math.sin(t * 37) * 0.25;
     // around the crown's own centre at this height (the old fir's top leans off the base axis), at its own radius
     const [cx, cz] = crownCentreAt(y);
-    const rad = localRadius(pts, y, cx, cz) * (0.82 + 0.08 * Math.sin(t * 53));
+    // a share of the bulbs is tucked deeper inside the crown, so the tree glows from within
+    const deep = r() < XMAS.lights.deepShare;
+    const rad = localRadius(pts, y, cx, cz) * (deep ? 0.55 + 0.2 * r() : 0.82 + 0.08 * Math.sin(t * 53));
     let sx = cx + Math.cos(a) * rad, sz = cz + Math.sin(a) * rad, sy = y - 0.18 * Math.abs(Math.sin(t * turns * Math.PI * 6)); // the string sags between boughs
     // snap towards the closest real foliage point (within 0.6 m)
     let best = -1, bd = 0.6;
@@ -92,7 +94,7 @@ export function fairyLights(count: number, seed = 21, turns = XMAS.lights.turns)
       const d = Math.hypot(pts[j][0] - sx, pts[j][1] - sy, pts[j][2] - sz);
       if (d < bd) { bd = d; best = j; }
     }
-    if (best >= 0) { sx = sx * 0.4 + pts[best][0] * 0.6; sy = sy * 0.4 + pts[best][1] * 0.6; sz = sz * 0.4 + pts[best][2] * 0.6; }
+    if (best >= 0 && !deep) { sx = sx * 0.4 + pts[best][0] * 0.6; sy = sy * 0.4 + pts[best][1] * 0.6; sz = sz * 0.4 + pts[best][2] * 0.6; }
     const [qx, qz] = crownCentreAt(sy);
     let dx = sx - qx, dz = sz - qz, rr = Math.hypot(dx, dz) || 1;
     const cap = localRadius(pts, sy, qx, qz) * 0.93 - 0.12; // never outside the crown: a stray point must not pull a bulb into the air

@@ -71,7 +71,7 @@ export interface GlowPoints { points: THREE.Points; dispose(): void }
  * Build the glow layer. `bulbs` are the fairy lights; `topper` the star's centre; `lanterns` the ground lanterns'
  * pane centres. Sizes are world metres (the halo's diameter).
  */
-export function createGlowPoints(bulbs: FairyLight[], topper: Vec3, lanterns: Vec3[], colour: string, warmWhite: string): GlowPoints {
+export function createGlowPoints(bulbs: FairyLight[], topper: Vec3, lanterns: Vec3[], colour: string, warmWhite: string, bulbSize = 0.34): GlowPoints {
   const n = bulbs.length + 1 + lanterns.length;
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
   const phase = new Float32Array(n), speed = new Float32Array(n), size = new Float32Array(n), kind = new Float32Array(n);
@@ -80,7 +80,7 @@ export function createGlowPoints(bulbs: FairyLight[], topper: Vec3, lanterns: Ve
     pos.set(b.position, i * 3);
     c.copy(b.warm ? amber : white);
     col.set([c.r, c.g, c.b], i * 3);
-    phase[i] = b.phase; speed[i] = b.speed; size[i] = 0.26 * b.size; kind[i] = 0;
+    phase[i] = b.phase; speed[i] = b.speed; size[i] = bulbSize * b.size; kind[i] = 0;
   });
   let i = bulbs.length;
   pos.set(topper, i * 3); col.set([1, 0.78, 0.45], i * 3); size[i] = 2.6; kind[i] = 1; speed[i] = 0; i++;

@@ -65,6 +65,11 @@ export function kerbStones(seed = 4): Stone[] {
   return out;
 }
 
+/** Glow per flower for `count` wishes on this small tree: 1 up to 40, then 1/sqrt(count/40), never below 0.3. */
+export function crowdGlow(count: number): number {
+  return Math.max(0.3, Math.min(1, Math.sqrt(40 / Math.max(count, 1))));
+}
+
 export const WISH_LOD: readonly [number, number] = [WISH.lod.medium, WISH.lod.far];
 export function wishingLod(distance: number, previous: Lod | null, scale = 1): 0 | 1 | 2 {
   return pickLod(distance, WISH_LOD, previous, scale, WISH.lod.hysteresis) as 0 | 1 | 2;

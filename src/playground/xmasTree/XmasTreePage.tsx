@@ -39,19 +39,20 @@ interface Sky { label: string; sun: string; sunI: number; sunPos: [number, numbe
   fogD: number; stars: number; env: number; glow: number; warm: number; pane: number; exposure: number; rim: [string, number]; wishGlow: number }
 const SKIES: Record<Light, Sky> = {
   dusk: { label: 'Golden dusk', sun: '#ffb877', sunI: 1.6, sunPos: [-40, 11, -26], sky: '#e3c7cf', ground: '#4a4660', hemi: 1.05, bg: '#c9b2bd', fog: '#c7b3be',
-    fogD: 0.011, stars: 0, env: 0.35, glow: 0.6, warm: 0.04, pane: 1.4, exposure: 1.0, rim: ['#ffb070', 0.95], wishGlow: 0.75 },
+    fogD: 0.011, stars: 0, env: 0.35, glow: 0.6, warm: 0.1, pane: 1.4, exposure: 1.0, rim: ['#ffb070', 0.95], wishGlow: 0.75 },
   twilight: { label: 'Blue twilight', sun: '#8ea4ff', sunI: 0.55, sunPos: [-30, 6, -24], sky: '#5b6fae', ground: '#1b1a2c', hemi: 0.75, bg: '#2e3a68', fog: '#39457a',
-    fogD: 0.014, stars: 0.35, env: 0.18, glow: 0.9, warm: 0.1, pane: 2.2, exposure: 1.05, rim: ['#9aa8e0', 0.3], wishGlow: 1.05 },
+    fogD: 0.014, stars: 0.35, env: 0.18, glow: 0.9, warm: 0.24, pane: 2.2, exposure: 1.05, rim: ['#9aa8e0', 0.3], wishGlow: 1.05 },
   night: { label: 'Starry night', sun: '#a9bcff', sunI: 0.3, sunPos: [20, 40, -12], sky: '#22305a', ground: '#07080f', hemi: 0.42, bg: '#060a18', fog: '#0c1426',
-    fogD: 0.016, stars: 1, env: 0.07, glow: 1.0, warm: 0.16, pane: 2.8, exposure: 1.12, rim: ['#a0b0e0', 0.15], wishGlow: 1.25 },
+    fogD: 0.016, stars: 1, env: 0.07, glow: 1.0, warm: 0.32, pane: 2.8, exposure: 1.12, rim: ['#a0b0e0', 0.15], wishGlow: 1.25 },
   ceremony: { label: 'Closing ceremony', sun: '#a9bcff', sunI: 0.26, sunPos: [20, 40, -12], sky: '#22305a', ground: '#07080f', hemi: 0.38, bg: '#060a18', fog: '#0c1426',
-    fogD: 0.016, stars: 1, env: 0.06, glow: 1.0, warm: 0.18, pane: 2.8, exposure: 1.12, rim: ['#a0b0e0', 0.15], wishGlow: 1.35 },
+    fogD: 0.016, stars: 1, env: 0.06, glow: 1.0, warm: 0.34, pane: 2.8, exposure: 1.12, rim: ['#a0b0e0', 0.15], wishGlow: 1.35 },
 };
 const [WX, , WZ] = WISH.worldSlot.position as [number, number, number];
 const VIEWS: Record<string, { pos: [number, number, number]; target: [number, number, number] }> = {
   full: { pos: [4, 6.5, 33], target: [0, 7.6, 0] },
   eye: { pos: [4.5, 1.6, 16.5], target: [0, 6.2, 0] },
   ornaments: { pos: [1.0, 4.6, 8.2], target: [0.4, 3.8, 3.9] },
+  firClose: { pos: [2.2, 1.7, 9.2], target: [0.4, 3.6, 0] },
   ornamentsHigh: { pos: [0.6, 9.6, 5.8], target: [0.2, 9.0, 2.6] },
   base: { pos: [4.0, 1.7, 8.6], target: [0.6, 0.5, 3.4] },
   sign: { pos: [0.3, 1.05, 7.0], target: [0, 0.8, 5.6] },

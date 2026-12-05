@@ -70,6 +70,7 @@ export class XmasTree {
   private dressing = new THREE.Group(); // ornaments, topper, base, sign: close and medium only (baked into the impostor)
   private atlas = createCraftAtlas();
   private craft: THREE.MeshStandardMaterial;
+  private foliage: THREE.MeshStandardMaterial;
   private batch: THREE.BatchedMesh | null = null;
   private glow: GlowPoints;
   private impostor: { mesh: THREE.Mesh; target: THREE.WebGLRenderTarget } | null = null;
@@ -85,8 +86,12 @@ export class XmasTree {
     this.craft = craftMaterial(this.atlas);
     const item = lib.items.get(XMAS.item);
     if (!item) throw new Error(`vegetation item ${XMAS.item} not loaded`);
+    // the hero fir's own needle material: the shared atlas, lifted to a rich deep green that reads at twilight and night
+    // (the shared library's silver fir is untouched)
+    this.foliage = createVegMaterial('foliage', { map: lib.atlas, alphaTest: lib.foliage.alphaTest });
+    this.foliage.color.setRGB(...(XMAS.foliageLift as [number, number, number]));
     item.lods.forEach((parts, k) => parts.forEach((p) => {
-      const mesh = new THREE.Mesh(p.geometry, p.material);
+      const mesh = new THREE.Mesh(p.geometry, p.name === 'foliage' ? this.foliage : p.material);
       mesh.castShadow = k === 0; mesh.receiveShadow = true; mesh.name = `xmasfir_lod${k}_${p.name}`;
       this.lodGroups[k].add(mesh);
     }));
@@ -96,7 +101,7 @@ export class XmasTree {
     this.buildBatch();
     this.buildBase();
     const bulbs = fairyLights(options.tier === 'low' ? XMAS.lights.low : XMAS.lights.high);
-    this.glow = createGlowPoints(bulbs, TOPPER_AT, baseLanterns(), XMAS.lights.colour, XMAS.lights.warmWhite);
+    this.glow = createGlowPoints(bulbs, TOPPER_AT, baseLanterns(), XMAS.lights.colour, XMAS.lights.warmWhite, XMAS.lights.bulbSize);
     this.group.add(this.glow.points);
     this.mark('lights', this.glow.points);
     lightUniforms.uTreeH.value = HERO.height;
@@ -314,6 +319,7 @@ export class XmasTree {
     this.glow.dispose();
     this.atlas.dispose();
     this.craft.dispose();
+    this.foliage.dispose();
     if (this.impostor) { this.impostor.target.dispose(); this.impostor.mesh.geometry.dispose(); (this.impostor.mesh.material as THREE.Material).dispose(); }
     this.disposables.forEach((d) => d.dispose());
   }

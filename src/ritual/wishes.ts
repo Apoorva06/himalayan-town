@@ -16,10 +16,11 @@ export const wishUniforms = {
   uBloom: { value: BLOOM_SECONDS },
   uGlow: { value: 1 }, // per-lighting strength (dusk is brighter, so glow is softer)
   uDrift: { value: DRIFT_SECONDS },
+  uCrowd: { value: 1 }, // 1 = few wishes; lower softens and shrinks each halo when hundreds share one small tree
 };
 
 const GLSL_COMMON = /* glsl */ `
-  uniform float uTime, uCeremony, uTreeH, uBloom, uGlow, uDrift;
+  uniform float uTime, uCeremony, uTreeH, uBloom, uGlow, uDrift, uCrowd;
   attribute float aBirth;
   attribute float aSeed;
   attribute vec3 aFrom; // ribbon position minus final flower position (world space)
@@ -117,7 +118,7 @@ const FLOWER_VERT = /* glsl */ `
       vCentre = 0.0;
     }
     vAlong = position.y; vAcross = position.x; vOpen = po;
-    vGlow = b.z * uGlow + cer * 0.9;
+    vGlow = (b.z * uGlow + cer * 0.9) * mix(0.6, 1.0, uCrowd);
     float s = b.x * (1.0 + 0.12 * cer);
     vec4 world = modelMatrix * instanceMatrix * vec4(p * s, 1.0);
     world.xyz += driftOffset(uTime - aBirth);
@@ -152,10 +153,10 @@ const HALO_VERT = /* glsl */ `
     vec4 centre = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     float cer = ceremony(centre.y);
     float twinkle = 0.18 * pow(0.5 + 0.5 * sin(uTime * 2.3 + aSeed * 40.0), 12.0) * step(uDrift + uBloom, age);
-    vGlow = b.z * uGlow + cer;
-    vSparkle = b.w + twinkle + cer * 0.25;
+    vGlow = (b.z * uGlow + cer) * uCrowd;
+    vSparkle = (b.w + twinkle + cer * 0.25) * mix(0.5, 1.0, uCrowd);
     vUv = position.xy;
-    float size = 0.35 * b.x + 0.45 * smoothstep(0.0, 1.0, bloomQ(age)) + 0.25 * cer + 0.3 * b.w; // the light swells as it opens
+    float size = (0.35 * b.x + 0.45 * smoothstep(0.0, 1.0, bloomQ(age)) + 0.25 * cer + 0.3 * b.w) * mix(0.5, 1.0, uCrowd); // the light swells as it opens
     vec4 mv = viewMatrix * (modelMatrix * centre + vec4(driftOffset(age), 0.0));
     mv.xy += position.xy * size;
     gl_Position = projectionMatrix * mv;
@@ -168,7 +169,7 @@ const HALO_FRAG = /* glsl */ `
   void main() {
     vec2 q = vUv * 2.0;
     float r2 = dot(q, q);
-    float halo = exp(-r2 * 7.0) * 0.55 * vGlow;
+    float halo = min(exp(-r2 * 7.0) * 0.55 * vGlow, 0.6); // capped: many halos add up without merging into one blob
     float star = (exp(-abs(q.x) * 45.0) * exp(-abs(q.y) * 5.0) + exp(-abs(q.y) * 45.0) * exp(-abs(q.x) * 5.0)) * vSparkle;
     vec3 col = vec3(1.0, 0.62, 0.42) * halo + vec3(1.0, 0.86, 0.78) * star * 0.6;
     gl_FragColor = vec4(col, 1.0);

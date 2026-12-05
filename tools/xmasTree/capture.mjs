@@ -76,6 +76,10 @@ const SHOTS = [
   ['both-twilight', 'show=both&light=twilight&wishes=200', 'both'],
   ['both-night', 'show=both&light=night&wishes=200', 'both'],
   ['both-ceremony', 'show=both&light=ceremony&wishes=500', 'both', 7000],
+  ['both-ceremony-200', 'show=both&light=ceremony&wishes=200', 'both', 7000],
+  ['wish-ceremony-200', 'show=wishing&light=ceremony&wishes=200', 'wishFull', 7000],
+  ['xmas-close-eye-twilight', 'show=christmas&light=twilight', 'firClose'],
+  ['xmas-close-eye-night', 'show=christmas&light=night', 'firClose'],
   ['both-eye-level', 'show=both&light=twilight&wishes=200', 'bothEye'],
 ]
 if (has('--shots')) {

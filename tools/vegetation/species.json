@@ -1463,17 +1463,20 @@
           -6,
           8
         ],
-        "droop": 0.2,
+        "droop": 0.27,
         "tip_up": 0.14,
-        "whorl_spacing": 0.34,
+        "whorl_spacing": 0.29,
         "per_whorl": [
           7,
           9
         ],
-        "shoots_per_m": 2.6,
-        "spray_width": 0.85,
-        "spray_length": 0.85,
+        "shoots_per_m": 4.6,
+        "bare_inner": 0.04,
+        "roll": 0.32,
+        "spray_width": 0.62,
+        "spray_length": 0.66,
         "layers": 2,
+        "lod1_spacing": 2.6,
         "missing": 0.04,
         "irregular": 0.3,
         "length_jitter": 0.18
@@ -1499,8 +1502,8 @@
       "lod": [35, 90],
       "note": "The square's wishing tree beside the main stage (user decision 5 Dec 2026): a mature, open-grown wild cherry with low, spreading limbs a visitor can reach, bare dark wood, sparse December blossom and snow on the branches. Same generator, bark and blossom cards as the library cherry.",
       "defaults": {
-        "spread": [70, 36, 32, 30],
-        "gravity": [0.32, 0.06, 0.02, -0.05],
+        "spread": [52, 36, 32, 30],
+        "gravity": [0.36, 0.08, 0.02, -0.05],
         "length_ratio": [2.0, 0.7, 0.62, 0.55],
         "child_start": 0.25,
         "children": [[5, 6], [3, 4], [3, 4], [3, 4]],
@@ -1511,7 +1514,7 @@
         ]
       },
       "variants": {
-        "hero": {"seed": 47, "age": "mature, spreading, open-grown", "height": 8.5, "fork_height": 0.95, "trunk_radius": 0.27, "roots": 4, "kink": 0.16}
+        "hero": {"seed": 5, "age": "mature, spreading, open-grown", "height": 8.5, "fork_height": 1.05, "trunk_radius": 0.27, "roots": 4, "kink": 0.16}
       }
     }
   }

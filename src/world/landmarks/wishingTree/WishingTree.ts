@@ -17,7 +17,7 @@ import type { VegLibrary } from '../../vegetation/library/loader';
 import type { Lod } from '../../vegetation/library/lod';
 import { loadSignTexture } from '../carvedSign';
 import { treeBus } from '../treeEvents';
-import { CHERRY_TOP, kerbStones, namedAnchors, WISH, wishingLod, wishingShape, type NamedAnchor } from './layout';
+import { CHERRY_TOP, crowdGlow, kerbStones, namedAnchors, WISH, wishingLod, wishingShape, type NamedAnchor } from './layout';
 
 export type WishElement = 'tree' | 'ribbons' | 'flowers' | 'board' | 'base';
 
@@ -107,7 +107,8 @@ export class WishingTree {
   /** Show `count` wishes already on the tree (fully bloomed). Visitors' own new wishes are added by tieHere(). */
   setWishes(count: number) {
     this.count = Math.min(count, MAX_WISHES - 1);
-    this.flowers = placeWishes(this.count, this.shape).slots;
+    this.flowers = placeWishes(this.count, this.shape, { spacing: WISH.flowerSpacing }).slots;
+    wishUniforms.uCrowd.value = crowdGlow(this.count);
     this.ribbons = placeRibbons(this.count, this.shape).slots;
     this.births = new Array(this.count).fill(-1000);
     this.wishes.set(this.flowers, this.ribbons, this.births);
@@ -121,7 +122,8 @@ export class WishingTree {
   tieHere(visitor: Vec3, text = ''): { ribbon: Vec3; flower: Vec3; text: string } {
     const local = this.group.worldToLocal(new THREE.Vector3(...visitor));
     const ribbon = nearestFreeRibbon([local.x, local.y, local.z], this.ribbons, this.shape);
-    const flower = placeWishes(this.flowers.length + 1, this.shape).slots.at(-1)!;
+    const flower = placeWishes(this.flowers.length + 1, this.shape, { spacing: WISH.flowerSpacing }).slots.at(-1)!;
+    wishUniforms.uCrowd.value = crowdGlow(this.flowers.length + 1);
     const at = this.clock + 0.1, index = this.flowers.length;
     this.ribbons.push(ribbon); this.flowers.push(flower); this.births.push(at);
     this.wishes.set(this.flowers, this.ribbons, this.births);

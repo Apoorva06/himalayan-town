@@ -1,5 +1,5 @@
 {
-  "comment": "The square's WISHING TREE (user decision 5 Dec 2026): a mature Himalayan wild cherry (padam) beside the main stage, separate from the Christmas fir. The whole wishing ritual is here: ribbons on the reachable boughs, light-flowers (cherry blossoms) anywhere on the tree, the closing-ceremony wave, the carved board. Read by src/world/landmarks/wishingTree. Positions local to the trunk base; +z = the tree's front. V04 places the slot (worldSlot is the preview's spot beside the stage). scale: the generated cherry (4.8 m) is shown 1.3x (about 6.2 m tall, about 11 m across), so its low limbs stay within reach.",
+  "comment": "The square's WISHING TREE (user decision 5 Dec 2026): a mature Himalayan wild cherry (padam) beside the main stage, separate from the Christmas fir. The whole wishing ritual is here: ribbons on the reachable boughs, light-flowers (cherry blossoms) anywhere on the tree, the closing-ceremony wave, the carved board. Read by src/world/landmarks/wishingTree. Positions local to the trunk base; +z = the tree's front. V04 places the slot (worldSlot is the preview's spot beside the stage). scale: the generated cherry (5.7 m) is shown 1.22x: about 7 m tall, a graceful upright-spreading crown (refinement 5 Dec 2026).",
   "item": "wishcherry_hero",
   "worldSlot": {
     "position": [
@@ -15,7 +15,7 @@
     "hysteresis": 0.08
   },
   "visitorRing": 3.6,
-  "reachInset": 0.9,
+  "reachInset": 1.8,
   "maxWishes": 600,
   "base": {
     "kerbRadius": 0.75,
@@ -80,5 +80,15 @@
     "board",
     "base"
   ],
-  "scale": 1.3
+  "scale": 1.22,
+  "flowerSpacing": 0.5,
+  "squareFit": {
+    "comment": "Sizes for the V04 adapter (checked 5 Dec 2026).",
+    "collisionRadius": 0.85,
+    "crownRadius": 5.0,
+    "tieRingRadius": 3.6,
+    "keepClearRadius": 4.4,
+    "height": 7.0,
+    "slot": "centre about 12-13 m from the fir (outside the fir's 6.6 m keep-clear ring plus the cherry's own 4.4 m), at the square's edge beside the main stage"
+  }
 }
