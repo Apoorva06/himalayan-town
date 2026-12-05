@@ -566,11 +566,12 @@ export function buildHouse(): Built {
     // antique card box and a brass candleholder with a candle
     kit.add('veranda', 'walnut', block(2.12, 2.26, t.h + 0.006, t.h + 0.06, 2.95, 3.13));
     kit.add('veranda', 'brass', block(2.11, 2.27, t.h + 0.06, t.h + 0.068, 2.94, 3.14));
-    kit.add('veranda', 'brass', lathe([[0, 0], [0.05, 0], [0.04, 0.01], [0.012, 0.02], [0.01, 0.09], [0.03, 0.1], [0, 0.1]], 2.75, t.h + 0.006, 2.98, 10));
-    kit.add('veranda', 'wax', cylinder(2.75, t.h + 0.1, t.h + 0.2, 2.98, 0.012, 0.012, 8));
-    kit.add('veranda', 'flame', sphere(2.75, t.h + 0.215, 2.98, 0.008, 1, 2, 1, 6, 4), '#ffffff', false);
-    flames.push({ x: 2.75, y: t.h + 0.22, z: 2.98, size: 0.25, strength: 0.8 });
-    signs.push({ region: 'card', w: 0.42, h: 0.55, x: 2.62, y: t.h + 0.3, z: 2.9, ry: 0, rx: -0.12 });
+    kit.add('veranda', 'brass', lathe([[0, 0], [0.05, 0], [0.04, 0.01], [0.012, 0.02], [0.01, 0.09], [0.03, 0.1], [0, 0.1]], 2.16, t.h + 0.006, 3.32, 10));
+    kit.add('veranda', 'wax', cylinder(2.16, t.h + 0.1, t.h + 0.2, 3.32, 0.012, 0.012, 8));
+    kit.add('veranda', 'flame', sphere(2.16, t.h + 0.215, 3.32, 0.008, 1, 2, 1, 6, 4), '#ffffff', false);
+    flames.push({ x: 2.16, y: t.h + 0.22, z: 3.32, size: 0.25, strength: 0.8 });
+    // in front of its backing board even with the backward lean (the top was sinking into the board)
+    signs.push({ region: 'card', w: 0.42, h: 0.55, x: 2.62, y: t.h + 0.3, z: 2.935, ry: 0, rx: -0.12 });
     kit.add('veranda', 'carved', block(2.39, 2.85, t.h, t.h + 0.59, 2.85, 2.88));
   }
   /* ---------------- veranda: booking point and waiting benches ---------------- */
@@ -849,10 +850,12 @@ export function buildHouse(): Built {
     kit.add('shell', 'brass', relief(starShape(), 0.07, 0.012).translate(0.45, 0.72, 0.0).rotateX(lean).translate(0, sy, sz));
     kit.add('shell', 'brass', relief(starShape(8, 0.4), 0.09, 0.012).translate(0, 1.3, -0.01).rotateX(lean).translate(0, sy, sz));
   }
-  // room plaques beside the doors
+  // room plaques: a two-row carved board centred over each door, above the overdoor carving (clear of the door frames,
+  // the windows and the lattice, which covered part of the old side plaques)
   for (const d of HOF.doors) {
-    const x = d.id.startsWith('tarot') ? d.x1 + 0.38 : d.x0 - 0.38;
-    signs.push({ region: d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro', w: 0.44, h: 0.17, x, y: 1.62, z: BODY_FRONT + 0.035, ry: 0 });
+    const x = (d.x0 + d.x1) / 2, y = d.height + 0.6, zf = BODY_FRONT + 0.06;
+    kit.add('veranda', 'carved', block(x - 0.3, x + 0.3, y - 0.165, y + 0.165, BODY_FRONT + 0.02, zf - 0.003));
+    signs.push({ region: d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro', w: 0.56, h: 0.28, x, y, z: zf, ry: 0 });
   }
   // a projecting blade sign on the right corner, readable from both directions along the street
   {
