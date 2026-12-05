@@ -69,3 +69,5 @@ docs/benchmarks/images/*.png
 
 # House of Fortune: local mood study copies (Pinterest etc.), never committed
 docs/visual-references/house-of-fortune/study-local/
+# Pinterest study copies for the wishing ritual (mood only, never committed)
+docs/visual-references/wishing-ritual/_pinterest-study/

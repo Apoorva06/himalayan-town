@@ -1124,6 +1124,8 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
 - Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
+- Credit: Kalam by Indian Type Foundry, SIL Open Font License 1.1 (licence text: docs/licenses/Kalam-OFL.txt)
+- Changes: None (unmodified Kalam-Regular.ttf, Latin + Devanagari). Used for handwritten wish ribbons (wishing ritual POC).
 
 ## tex-candle-wax-color-256
 

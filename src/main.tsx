@@ -15,9 +15,13 @@ const Playground = import.meta.env.DEV && params.has('vegetation')
     : null
 // Developer-only House of Fortune preview (/?venue=fortune on the dev server); dropped from the production build.
 const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
+// Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
+const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Playground ? <Suspense fallback={null}><Playground /></Suspense> : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense> : <App />}
+    {Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
+      : Playground ? <Suspense fallback={null}><Playground /></Suspense>
+      : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense> : <App />}
   </StrictMode>,
 )
