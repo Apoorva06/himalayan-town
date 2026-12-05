@@ -113,7 +113,7 @@ export const FAR_SIGNS = new Set(['main', 'blade']);
 export function buildHouse(): Built {
   const pools: Pool[] = LANTERNS.map((l) => ({ x: l.x, y: l.y + (l.hang ? -0.1 : 0.15), z: l.z, strength: l.hang ? 0.4 : 0.45, radius: l.hang ? 1.2 : 0.85 }));
   // Mithu's station: the warmest spot on the veranda, its own baked pool over the table, perch and floor (no real light)
-  pools.push({ x: -2.3, y: 1.15, z: 3.05, strength: 0.75, radius: 1.15 });
+  pools.push({ x: -2.5, y: 0.95, z: 3.15, strength: 2.6, radius: 0.9 }, { x: -2.0, y: 0.5, z: 3.5, strength: 0.9, radius: 1.2 });
   // ambient: darker towards the floor and the room corners; the veranda is lighter (open to the sky)
   const ambient = (y: number, x: number, z: number) => {
     const inside = z < BODY_FRONT - 0.05 && Math.abs(x) < HX - 0.05;
@@ -491,7 +491,7 @@ export function buildHouse(): Built {
     kit.add('veranda', 'brass', relief(starShape(), 0.06, 0.012).translate(m.x, m.y + 0.62, m.z - 0.046));
     glowPools.push({ x: m.x, y: F + 0.018, z: m.z + 0.2, size: 1.3, strength: 0.4 });
     // a soft pool on the table top and a wider one on the floor and kerb in front, and the arch's own glow around Mithu
-    glowPools.push({ x: -2.55, y: t.h + 0.016, z: 3.12, size: 1.2, strength: 0.55 }, { x: -2.2, y: F + 0.02, z: 3.6, size: 2.4, strength: 0.42 });
+    glowPools.push({ x: -2.5, y: t.h + 0.016, z: 3.12, size: 1.35, strength: 0.85 }, { x: -2.2, y: F + 0.02, z: 3.6, size: 2.6, strength: 0.55 });
     flames.push({ x: m.x, y: m.y + 0.15, z: m.z - 0.08, size: 0.9, strength: 0.45 }, { x: m.x, y: m.y + 0.62, z: m.z - 0.05, size: 0.3, strength: 0.6 });
     // a small two-sided hanging board under the beam: "Mithu" with a painted parrot
     kit.add('veranda', 'iron', cylinder(m.x - 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
@@ -501,8 +501,8 @@ export function buildHouse(): Built {
     signs.push({ region: 'mithuTag', w: 0.4, h: 0.19, x: m.x, y: 2.195, z: HOF.pillars[0].z - 0.02, ry: Math.PI });
     // a fan of fortune slips in front of the chest for Mithu to pick from
     for (let i = 0; i < 9; i++) signs.push({ region: 'fortune', w: 0.06, h: 0.09, x: -2.5 + Math.sin((i - 4) * 0.16) * 0.2, y: t.h + 0.014 + i * 0.0006, z: 3.28 - Math.cos((i - 4) * 0.16) * 0.2, ry: -(i - 4) * 0.16, rx: -Math.PI / 2 });
-    signs.push({ region: 'mithu', w: 0.44, h: 0.58, x: -2.72, y: t.h + 0.42, z: 2.93, ry: 0, rx: -0.12 });
-    kit.add('veranda', 'carved', block(-2.96, -2.48, t.h, t.h + 0.72, 2.88, 2.91));
+    signs.push({ region: 'mithu', w: 0.44, h: 0.58, x: -2.36, y: t.h + 0.43, z: 2.93, ry: 0, rx: -0.12 });
+    kit.add('veranda', 'carved', block(-2.6, -2.12, t.h, t.h + 0.73, 2.88, 2.91));
   }
   /* ---------------- veranda: the free card ---------------- */
   {

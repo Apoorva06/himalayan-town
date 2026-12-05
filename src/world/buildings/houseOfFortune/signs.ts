@@ -18,10 +18,12 @@ const HAND = "'HOF Kalam', 'Nirmala UI', 'Segoe Print', cursive";
 const HAND_BOLD = "'HOF Kalam Bold', 'HOF Kalam', 'Nirmala UI', 'Segoe Print', cursive";
 
 /** Loads the shared fonts (resolves even if a file is missing: the fallback fonts are then used). */
-export function loadSignFonts(): Promise<boolean[]> {
-  return Promise.all(FONTS.map(async (f) => {
+export async function loadSignFonts(): Promise<boolean[]> {
+  const ok = await Promise.all(FONTS.map(async (f) => {
     try { const face = new FontFace(f.family, `url(${f.url})`); await face.load(); document.fonts.add(face); return true; } catch { return false; }
   }));
+  await document.fonts.ready;   // shaping (Devanagari conjuncts) uses the loaded faces only once they are ready
+  return ok;
 }
 
 /** Atlas regions in pixels: x, y, w, h (y down). */
@@ -73,11 +75,11 @@ function brassBorder(g: CanvasRenderingContext2D, w: number, h: number, inset: n
 }
 
 function crescent(g: CanvasRenderingContext2D, x: number, y: number, r: number, colour: string) {
+  // the moon disc minus an offset disc, as a clipped even-odd fill (no transparent hole: the KTX2 bake has no alpha)
   g.save();
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.clip();
   g.fillStyle = colour;
-  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-  g.globalCompositeOperation = 'destination-out';
-  g.beginPath(); g.arc(x + r * 0.42, y - r * 0.2, r * 0.88, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.rect(x - r, y - r, 2 * r, 2 * r); g.arc(x + r * 0.42, y - r * 0.2, r * 0.88, 0, Math.PI * 2, true); g.fill('evenodd');
   g.restore();
 }
 
@@ -143,7 +145,8 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
     parrot(g, w / 2 + 40, 150, 0.95);
     text(g, 'Meet Mithu', w / 2, 300, `700 56px ${HAND_BOLD}`, P.burgundy, 'center', false);
     text(g, 'The Little Oracle', w / 2, 352, `400 38px ${HAND}`, P.forest, 'center', false);
-    text(g, S.mithu.hi, w / 2, 400, `400 36px ${HAND}`, P.walnut, 'center', false);
+    // Devanagari in Tiro (full conjunct shaping: मिट्ठू), not the handwriting face
+    text(g, S.mithu.hi, w / 2, 400, `400 36px ${SERIF}`, P.walnut, 'center', false);
     g.font = `400 27px ${HAND}`;
     wrap(g, S.mithu.line, w / 2, 452, w - 80, 34, P.walnut);
     text(g, S.mithu.foot, w / 2, h - 64, `700 25px ${HAND_BOLD}`, P.burgundy, 'center', false);
@@ -172,7 +175,10 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
     within(name, (w, h) => {
       woodPanel(g, w, h, P.walnut, name.length * 7, 0.15);
       brassBorder(g, w, h, 10, 4);
-      text(g, `${S.rooms[room].en}  ·  ${S.rooms[room].hi}`, w / 2, h / 2 + 4, `400 64px ${SERIF}`, P.parchment);
+      // scaled to fit inside the brass border (Astrology · ज्योतिष is the longest)
+      g.font = `400 64px ${SERIF}`;
+      const label = `${S.rooms[room].en}  ·  ${S.rooms[room].hi}`, fit = Math.min(1, (w - 70) / g.measureText(label).width);
+      g.save(); g.translate(w / 2, 0); g.scale(fit, 1); text(g, label, 0, h / 2 + 4, `400 64px ${SERIF}`, P.parchment); g.restore();
     });
   }
   within('serving', (w, h) => {
@@ -180,7 +186,8 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
     const r = mulberry(9);
     for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.04})`; g.fillRect(r() * w, r() * h, 4 + r() * 20, 1 + r() * 2); }
     g.strokeStyle = '#6b4a2e'; g.lineWidth = 16; g.strokeRect(0, 0, w, h);
-    text(g, `${S.booking.en} · ${S.booking.hi}`, w / 2, 90, `400 50px ${HAND}`, '#e9e4d8', 'center', false);
+    text(g, S.booking.en, w / 2 - 70, 90, `400 48px ${HAND}`, '#e9e4d8', 'center', false);
+    text(g, `· ${S.booking.hi}`, w / 2 + 120, 92, `400 44px ${SERIF}`, '#e9e4d8', 'center', false);
     text(g, '— 7 —', w / 2, 200, `700 92px ${HAND_BOLD}`, '#f1ead0', 'center', false);
   });
   within('kundali', (w, h) => {
