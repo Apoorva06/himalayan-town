@@ -10,7 +10,7 @@
  * - The town draws its own sky, mountains and flat snow, so the stream's terrain, backdrop and sky are left out; the café's
  *   own trench water and banks are hidden (the stream draws the same reach from the same data).
  */
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { StreamWorld } from '../stream/world';
@@ -18,8 +18,38 @@ import { StreamAudio } from '../stream/audio';
 import { chooseTier, medianFps, type TierResult } from '../stream/quality';
 import { STREAM_TOWN } from './streamGround';
 import { useTown, type Light } from './store';
+import { SKIES } from './TownSky';
 
-export const streamStats = { tier: null as TierResult | null, bakeMs: 0, cafeTrenchHidden: 0, audio: null as StreamAudio['status'] | null, describe: null as unknown };
+/**
+ * What the stream's cheap reflection is baked from: the town's sky gradient for the light (zenith, horizon, the glow toward
+ * the sun), not the whole town. Baking the whole town rendered every town material into a cube render target, which
+ * compiled a second variant of each shader at once (a 17 s freeze on the laptop's D3D11 driver). The high tier's planar
+ * mirrors still reflect the real scene.
+ */
+const bakeScenes = new Map<Light, THREE.Scene>();
+function bakeSky(light: Light): THREE.Scene {
+  let s = bakeScenes.get(light);
+  if (s) return s;
+  const k = SKIES[light];
+  const geo = new THREE.SphereGeometry(300, 32, 16);
+  const pos = geo.attributes.position, col: number[] = [];
+  const zen = new THREE.Color(k.zenith), hor = new THREE.Color(k.horizon), glow = new THREE.Color(k.glow), c = new THREE.Color();
+  const sun = new THREE.Vector3(...k.sunPos).normalize(), v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).normalize();
+    c.copy(hor).lerp(zen, Math.max(0, v.y) ** 0.6);
+    c.lerp(glow, Math.max(0, v.dot(sun)) ** 6 * k.glowStrength);
+    if (v.y < 0) c.copy(hor).multiplyScalar(0.55);
+    col.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  s = new THREE.Scene();
+  s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false })));
+  bakeScenes.set(light, s);
+  return s;
+}
+
+export const streamStats = (window as unknown as { __streamStats?: unknown }).__streamStats = { tier: null as TierResult | null, bakeMs: 0, cafeTrenchHidden: 0, audio: null as StreamAudio['status'] | null, describe: null as unknown };
 
 function deviceInfo(gl: THREE.WebGLRenderer, fps: number) {
   const ctx = gl.getContext();
@@ -48,13 +78,23 @@ function streamWorldFor(gl: THREE.WebGLRenderer): StreamWorld {
 export function TownStream({ light }: { light: Light }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
   const world = useMemo(() => streamWorldFor(gl), [gl]);
+  // shown with the town: its shaders compile in the town's one reveal pass. Switched in later (the placement tool's
+  // Current -> Suggested): compile them first without blocking, then add it, so the page never freezes on a compile.
+  const [ready, setReady] = useState(() => !useTown.getState().revealed);
+  useEffect(() => {
+    if (ready) return;
+    let live = true;
+    gl.compileAsync(world.root, camera, scene).catch(() => {}).finally(() => { if (live) setReady(true); });
+    return () => { live = false; };
+  }, [ready, gl, world, camera, scene]);
   const revealed = useTown((s) => s.revealed);
   // the look follows the town's light; the cube maps are baked again once the town is shown
   useEffect(() => {
     world.setLook(light);
-    if (revealed) streamStats.bakeMs = world.bakeEnvironment(scene);
-  }, [light, revealed, world, scene]);
+    if (revealed) streamStats.bakeMs = world.bakeEnvironment(bakeSky(light));
+  }, [light, revealed, world]);
   // sound: only after a user gesture
   const audio = useRef<StreamAudio | null>(null);
   useEffect(() => {
@@ -79,9 +119,19 @@ export function TownStream({ light }: { light: Light }) {
       if (!probe.current) probe.current = { frames: [], until: performance.now() + 3000 };
       probe.current.frames.push(dt * 1000);
       if (performance.now() > probe.current.until) {
-        streamStats.tier = chooseTier(deviceInfo(gl, medianFps(probe.current.frames)), 'auto');
-        world.setTier(streamStats.tier.tier, streamStats.tier.poolMirrorOnLow);
-        streamStats.describe = world.describe();
+        const t = (streamStats.tier = chooseTier(deviceInfo(gl, medianFps(probe.current.frames)), 'auto'));
+        if (t.tier === 'high' || t.poolMirrorOnLow) {
+          // planar mirrors render the town into a render target: compile that variant of every shader first, without
+          // blocking (the compile starts with the render target bound, so the programs match), then switch them on
+          const rt = new THREE.WebGLRenderTarget(4, 4);
+          gl.setRenderTarget(rt);
+          const done = gl.compileAsync(state.scene, state.camera);
+          gl.setRenderTarget(null);
+          done.catch(() => {}).finally(() => { rt.dispose(); world.setTier(t.tier, t.poolMirrorOnLow); streamStats.describe = world.describe(); });
+        } else {
+          world.setTier(t.tier, t.poolMirrorOnLow);
+          streamStats.describe = world.describe();
+        }
       }
     }
     // the café draws its own trench for the same reach: hide its water, banks and wall (below ground), once it is in
@@ -103,5 +153,5 @@ export function TownStream({ light }: { light: Light }) {
       audio.current.update({ x: state.camera.position.x, z: state.camera.position.z, yaw: Math.atan2(dir.x, -dir.z) }, dt);
     }
   });
-  return <primitive object={world.root} />;
+  return ready ? <primitive object={world.root} /> : null;
 }
