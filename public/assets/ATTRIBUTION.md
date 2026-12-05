@@ -144,7 +144,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/sakura_bark
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-cherry.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-cherry.pdf
 
 ## tex-bark-cherry-color-1k-ktx2
 
@@ -152,7 +152,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/sakura_bark
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-cherry.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-cherry.pdf
 
 ## tex-bark-cherry-normal-1k
 
@@ -160,7 +160,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/sakura_bark
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-cherry.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-cherry.pdf
 
 ## tex-bark-cherry-normal-1k-ktx2
 
@@ -168,7 +168,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/sakura_bark
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-cherry.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-cherry.pdf
 
 ## tex-bark-cherry-orm-1k
 
@@ -176,7 +176,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/sakura_bark
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-cherry.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-cherry.pdf
 
 ## tex-bark-cherry-orm-1k-ktx2
 
@@ -184,7 +184,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/sakura_bark
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-cherry.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-cherry.pdf
 
 ## tex-bark-chinar-color-1k
 
@@ -192,7 +192,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_platanus
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-chinar.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-chinar.pdf
 
 ## tex-bark-chinar-color-1k-ktx2
 
@@ -200,7 +200,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_platanus
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-chinar.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-chinar.pdf
 
 ## tex-bark-chinar-normal-1k
 
@@ -208,7 +208,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_platanus
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-chinar.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-chinar.pdf
 
 ## tex-bark-chinar-normal-1k-ktx2
 
@@ -216,7 +216,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_platanus
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-chinar.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-chinar.pdf
 
 ## tex-bark-chinar-orm-1k
 
@@ -224,7 +224,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_platanus
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-chinar.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-chinar.pdf
 
 ## tex-bark-chinar-orm-1k-ktx2
 
@@ -232,7 +232,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_platanus
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-chinar.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-chinar.pdf
 
 ## tex-bark-deodar-color-1k
 
@@ -240,7 +240,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_02
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-deodar.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-deodar.pdf
 
 ## tex-bark-deodar-color-1k-ktx2
 
@@ -248,7 +248,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_02
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-deodar.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-deodar.pdf
 
 ## tex-bark-deodar-normal-1k
 
@@ -256,7 +256,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_02
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-deodar.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-deodar.pdf
 
 ## tex-bark-deodar-normal-1k-ktx2
 
@@ -264,7 +264,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_02
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-deodar.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-deodar.pdf
 
 ## tex-bark-deodar-orm-1k
 
@@ -272,7 +272,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_02
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-deodar.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-deodar.pdf
 
 ## tex-bark-deodar-orm-1k-ktx2
 
@@ -280,7 +280,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_02
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-deodar.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-deodar.pdf
 
 ## tex-bark-fir-color-512
 
@@ -288,7 +288,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_01
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-fir.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-fir.pdf
 
 ## tex-bark-fir-color-512-ktx2
 
@@ -296,7 +296,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_01
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-fir.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-fir.pdf
 
 ## tex-bark-fir-normal-512
 
@@ -304,7 +304,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_01
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-fir.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-fir.pdf
 
 ## tex-bark-fir-normal-512-ktx2
 
@@ -312,7 +312,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_01
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-fir.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-fir.pdf
 
 ## tex-bark-fir-orm-512
 
@@ -320,7 +320,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_01
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-fir.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-fir.pdf
 
 ## tex-bark-fir-orm-512-ktx2
 
@@ -328,7 +328,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Rob Tuytel (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_brown_01
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-fir.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-fir.pdf
 
 ## tex-bark-pine-color-512
 
@@ -336,7 +336,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/pine_bark
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-pine.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-pine.pdf
 
 ## tex-bark-pine-color-512-ktx2
 
@@ -344,7 +344,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/pine_bark
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-pine.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-pine.pdf
 
 ## tex-bark-pine-normal-512
 
@@ -352,7 +352,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/pine_bark
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-pine.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-pine.pdf
 
 ## tex-bark-pine-normal-512-ktx2
 
@@ -360,7 +360,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/pine_bark
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-pine.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-pine.pdf
 
 ## tex-bark-pine-orm-512
 
@@ -368,7 +368,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/pine_bark
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-pine.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-pine.pdf
 
 ## tex-bark-pine-orm-512-ktx2
 
@@ -376,7 +376,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Dimitrios Savva (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/pine_bark
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-pine.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-pine.pdf
 
 ## tex-bark-willow-color-512
 
@@ -384,7 +384,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-willow.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
 
 ## tex-bark-willow-color-512-ktx2
 
@@ -392,7 +392,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
-- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-willow.pdf
+- Changes: Resized colour map from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
 
 ## tex-bark-willow-normal-512
 
@@ -400,7 +400,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-willow.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
 
 ## tex-bark-willow-normal-512-ktx2
 
@@ -408,7 +408,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
-- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-willow.pdf
+- Changes: Resized OpenGL normal map (vectors renormalised) from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
 
 ## tex-bark-willow-orm-512
 
@@ -416,7 +416,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-willow.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
 
 ## tex-bark-willow-orm-512-ktx2
 
@@ -424,7 +424,7 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Author: Charlotte Baglioni (Poly Haven)
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/bark_willow_02
-- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-04_bark-willow.pdf
+- Changes: Packed AO (red) and roughness (green), metalness 0 from the 2K JPEG by tools/textures/process.py, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py. Vegetation library bark. Licence snapshot: assets-src/licences/2026-12-05_bark-willow.pdf
 
 ## tex-candle-wax-color-256
 

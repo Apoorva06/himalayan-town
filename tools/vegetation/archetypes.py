@@ -48,6 +48,8 @@ def trunk_path(p, rng, lod):
     h = p['height']
     n = max(4, int(h / (1.2 if lod == 0 else 3.0)) + 1)
     ys = np.linspace(0, h, n)
+    if lod == 0:  # extra rings near the ground: the root flare curves smoothly instead of in facets
+        ys = np.unique(np.r_[ys, [y for y in (0.12, 0.3, 0.55, 0.85) if y < h * 0.2]])
     lean = np.radians(p.get('lean', 0))
     lean_az = rng.uniform(0, 2 * np.pi)
     wob = p.get('wobble', 0.04) * h
@@ -81,7 +83,7 @@ def trunk_point(pts, y):
 
 def add_trunk(plant, pts, radius, lod, rng):
     p = plant.p
-    sides = p.get('trunk_sides', 10) if lod == 0 else 6
+    sides = p.get('trunk_sides_close', p.get('trunk_sides', 10)) if lod == 0 else 6  # rounder trunk only up close
     h = p['height']
     tube(plant.mesh(p['bark']), pts, [radius(q[1]) for q in pts], sides,
          lambda i: (0.02 + 0.25 * (pts[i][1] / h) ** 2, 0.25, 1.0, WOOD), tile=p.get('bark_tile', 1.2), cap=True)
@@ -212,6 +214,7 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
     cell = p['cell']
     if style == 'spray':
         sw, sl = p['spray_width'], p['spray_length']
+        low_tier = y < h * (p['crown_base'] + (1 - p['crown_base']) * 0.35)  # the lower tiers seen from the path
         step = sl * (0.5 if lod == 0 else 0.85)
         f = p.get('bare_inner', 0.15)
         while f < 1.0:
@@ -222,6 +225,10 @@ def branch(plant, pts, radius, y, az, pitch, length, lmax, lod, rng, style):
             roll = rng.normal(0, p.get('roll', 0.22))
             spray(plant, cell, at, dirs[i], w, min(ll, length * (1.05 - f) + 0.2), rng, roll=roll, bend=p.get('bend', 0.08) * ll,
                   outward=outward, wind=0.3 + 0.6 * f, layers=p.get('layers', 1) if lod == 0 else 1)
+            if lod == 0 and low_tier and f < p.get('depth_inner', 0.0):  # foreground depth near the trunk
+                spray(plant, cell, at + UP * 0.05, dirs[i], w * 0.6, min(ll, length * (1.05 - f) + 0.2) * 0.85, rng,
+                      roll=roll + (1.1 if rng.random() < 0.5 else -1.1), bend=p.get('bend', 0.08) * ll * 1.8, outward=outward,
+                      wind=0.3 + 0.6 * f, snow=0.6)
             f += step / max(length, 0.5)
         # side shoots: short sprays angled off the branch, both sides
         shoots = int(length * p.get('shoots_per_m', 1.2) * (1 if lod == 0 else 0.6))

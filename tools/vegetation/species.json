@@ -14,7 +14,7 @@
       "note": "Hero tree of Kullu: tiered, gently drooping branches, nodding leader, dense blue-green needles; snow rests on the flat tiers.",
       "defaults": {
         "bark_set": "bark-deodar",
-        "bark_tint": "#8a8079",
+        "bark_tint": "#ad9f92",
         "bark_tile": 1.2,
         "cell": "deodar",
         "foliage_style": "spray",
@@ -37,7 +37,7 @@
         "tip_up": 0.0,
         "spray_width": 0.95,
         "spray_length": 0.9,
-        "shoots_per_m": 1.3,
+        "shoots_per_m": 1.05,
         "tier": 2.2,
         "tier_fill": 0.55,
         "nod": 1.1,
@@ -52,7 +52,9 @@
         "layers": 2,
         "leader_sprays": 8,
         "snow_shadow": 0.1,
-        "lod1_spacing": 1.3
+        "lod1_spacing": 1.3,
+        "trunk_sides_close": 16,
+        "depth_inner": 0.3
       },
       "variants": {
         "young": {
@@ -130,7 +132,7 @@
       "note": "Long, soft, drooping grey-blue needle bunches; open crown; long hanging cones; snow caught in the bunches.",
       "defaults": {
         "bark_set": "bark-pine",
-        "bark_tint": "#8e8680",
+        "bark_tint": "#aa9f94",
         "bark_tile": 1.0,
         "cell": "pine",
         "foliage_style": "tuft",
@@ -161,7 +163,8 @@
         "taper": 0.8,
         "trunk_sides": 9,
         "twig_from": 0.4,
-        "tuft_cards": 4
+        "tuft_cards": 4,
+        "trunk_sides_close": 16
       },
       "variants": {
         "young": {
@@ -214,7 +217,7 @@
       "note": "Tall, narrow, dark, very symmetric spire with natural irregularity; the misty forest wall behind the town.",
       "defaults": {
         "bark_set": "bark-fir",
-        "bark_tint": "#8c8884",
+        "bark_tint": "#a8a098",
         "bark_tile": 1.0,
         "cell": "fir",
         "foliage_style": "spray",
@@ -245,7 +248,9 @@
         "bare_inner": 0.1,
         "nod": 0,
         "trunk_sides": 9,
-        "length_jitter": 0.25
+        "length_jitter": 0.25,
+        "trunk_sides_close": 16,
+        "depth_inner": 0.4
       },
       "variants": {
         "young": {
