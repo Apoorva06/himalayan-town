@@ -217,7 +217,7 @@ Deps: V03 (textures, playground material system, compression), V03b's library ad
 | ML1.9 | Docs: `docs/materials/CATALOGUE.md` (generated), `docs/materials/MIGRATION.md` | Written | — | READY_FOR_REVIEW |
 | ML1.10 | **Review fixes (3 Dec 2026):** window glow warm amber after tone mapping at dusk, twilight and night (`#ff7f1e` x 1.1; the kit's `#ffb648` x 2.2 rendered cream); café glass neutral with the glow behind; houses keep deodar at 5.4 m; lime plaster's worn patches softened and broken up (larger macro variation, rotated detail blend); stone at near-real scale (dry-stone 2.0 m, scan 2.5 m) and crisper (micro-normal layer), plain rock as individual stones; deodar and dark structural timber on a new own-work weathered-deodar texture (raised grain, checks, knots, adze marks, silvering) instead of furniture veneers; `fft_noise` anisotropy fixed (it stretched features across the intended axis: candle drips and glaze runs ran sideways) and all procedural sets regenerated | Unit test with the renderer's ACES curve (hue 25–42°, saturation ≥ 0.55); gallery screenshots incl. night | unit, VIS-05 | READY_FOR_REVIEW |
 
-### ML2 · Shared material library, phase 2: textiles — READY_FOR_REVIEW
+### ML2 · Shared material library, phase 2: textiles — committed (`656be6a`); follow-up ML2.7–ML2.11 READY_FOR_REVIEW
 Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, toktx, Playwright (existing) · Requested 3 Dec 2026. Venue migration is planned for V04. Known issues: fringes are left to the venues; one rug size (2.0 x 1.4 m, larger rugs repeat the design); FPS readings headless and noisy
 
 | # | Subtask | Done when | Tests | Status |
@@ -228,6 +228,13 @@ Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, tok
 | ML2.4 | Venue mappings replace the duplicated canvas weave/rug/embroidery/shawl drawings and the Kashmiri carpet; load lists updated | MIGRATION.md tables; download and GPU per venue | — | READY_FOR_REVIEW |
 | ML2.5 | Gallery stations: cushions on a bench, rugs on floorboards, blanket over a chair, shawl on a rail, embroidered panel (+ linen, cotton) under the three lights | Headless check: no errors, screenshots | REG-02 | READY_FOR_REVIEW |
 | ML2.6 | Docs: CATALOGUE (textiles section) and MIGRATION updated | Written | — | READY_FOR_REVIEW |
+| ML2.7 | **Follow-up (4 Dec 2026):** Kashmiri embroidery reads as real sozni/aari work: dense motif coverage, satin fills following each motif and aari chain outlines in the normal map, raised height, silk roughness on stitches and a MeshPhysical sheen | Before/after renders at dusk and night, close up and at 2 m | VIS-05 | READY_FOR_REVIEW |
+| ML2.8 | Shared rug fringe (`createRugFringe`, `rug-fringe`): every venue's rugs end the same way; one merged mesh per rug | Unit test on the geometry; renders | unit | READY_FOR_REVIEW |
+| ML2.9 | Rugs in three sizes per design (runner, medium, large), each its own drawing at real motif spacing | Unit test; renders | unit | READY_FOR_REVIEW |
+| ML2.10 | Named band exceptions in the catalogue and validator; Kashmiri crimson-dark documented as the first | Unit tests (only that material and tint, within its own limit, with a reason) | unit | READY_FOR_REVIEW |
+| ML2.11 | Dreamy pass: textiles and woods judged under warm lantern and fire light at dusk and night (lanterns at every station); fibre fuzz and sheen tuned; the house presets unchanged | Renders at dusk and night; per-venue download and GPU within about 10% | VIS-05 | READY_FOR_REVIEW |
+| ML2.12 | **Realism pass (4 Dec 2026):** sozni as a jaal (ogee trellis) with a different kairi per cell, chinar at the nodes, muted vegetable dyes in three tonal steps per motif, raffal/pashmina twill ground with fuzz; three colourways (oatmeal, charcoal, maroon; one normal and ORM); plain wool heathered, stronger weave and fuzz, cushion piping and tufting in the gallery | Before/after renders at dusk and night, close up, 1.5 m and 2 m; per-venue sizes within 0.3% | VIS-05 | READY_FOR_REVIEW |
+| ML2.13 | **No transmission in town assets:** `prepareLibraryProp()` replaces transmissive glass with plain transparency at load; the asset audit fails on `KHR_materials_transmission`. The kerosene lantern's re-export waits until `public/assets/models/props/` is committed on main | Unit tests (helper 5, audit 1) | unit, ASSET-01 | READY_FOR_REVIEW |
 
 ### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
 Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
@@ -1093,6 +1100,8 @@ Spots for TL.1–TL.3 are reserved on the C-final plan (`docs/layout/MASTER_LAYO
 
 ### New ideas
 Add new ideas here, one line each, with the date. They are checked and placed at the end, like the Town Life items.
+
+- 2026-12-04 · **Visual refinement backlog (materials):** VR.1 shared furniture materials with fabric colour variants (separate upholstery/cushion/frame slots, no hard-coded colours); VR.2 shared book asset library (original spine designs, spine atlas + instanced books; The Mountain Table, Literary Café, Chitthi Ghar). Details: `docs/materials/CATALOGUE.md` § Visual refinement backlog. Not started.
 
 | Date | Idea | Notes |
 |---|---|---|
