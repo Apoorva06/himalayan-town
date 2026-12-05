@@ -42,6 +42,7 @@ export const SHOTS: Record<string, { pos: [number, number, number]; look: [numbe
   'c3-pillar-door': { pos: [1.8, 1.7, 5.4], look: [1.2, 1.7, 3.0], fov: 50, time: 'evening' },
   'c4-tarot-table': { pos: [-0.75, 1.5, 0.3], look: [-1.64, 0.7, -1.55], fov: 55 },
   'c5-astro-desk': { pos: [1.0, 1.55, -0.3], look: [1.75, 0.8, -2.0], fov: 55 },
+  'c8-roof': { pos: [-5.5, 4.6, 7.5], look: [0, 3.6, 0.8], fov: 45 },
   'c7-mithu-sign': { pos: [-2.1, 1.45, 3.95], look: [-2.36, 1.2, 2.93], fov: 42, time: 'evening' },
   'c6-free-card': { pos: [2.0, 1.45, 4.6], look: [2.45, 0.8, 3.1], fov: 42 },
   'top': { pos: [0, 15, 9], look: [0, 0, 0], fov: 45 },
