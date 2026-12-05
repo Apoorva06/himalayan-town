@@ -1,0 +1,376 @@
+"""The town traced from the user's own concept drawing (5 Dec 2026): the master composition for the arrangement.
+
+    python tools/layout/drawing_plan.py <path to concept-user.png>
+
+The drawing (docs/layout/review/concept-user.png on main, 580 x 870 px, north up, arrival at the bottom) is traced here
+in its own pixels: the path network, the square, the places and the buildings. One drawing pixel is 0.15 m, with the
+drawing's square centred on the town's origin. That scale keeps the approved walking specs: square to bonfire 40-60 m,
+spring within 25 m behind the café, quiet places at least 30 m from the stage.
+
+Buildings keep their real sizes (models and venue footprints). Where a real size cannot sit where the drawing puts it,
+it moves to the nearest legal spot (no overlap, not on a path, not in the square, out of the protected views) and the
+deviation is listed. Writes docs/layout/proposal/drawing_plan.json and docs/layout/proposal/drawing_vs_plan.html
+(the drawing, the plan, and the plan over the drawing), rendered to PNG by scripts/render-drawing-plan.mjs.
+Nothing is placed in the town by this script.
+"""
+import base64
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'docs' / 'layout' / 'proposal'
+S = 0.15                      # metres per drawing pixel
+CX, CY = 288, 480             # the drawing's square centre -> town (0, 0)
+W, H = 580, 870
+
+
+def m(p):
+    return (round((p[0] - CX) * S, 2), round((p[1] - CY) * S, 2))
+
+
+def px(q):
+    return (q[0] / S + CX, q[1] / S + CY)
+
+
+# ---------- the drawing, traced (drawing pixels) ----------
+
+PATHS = {
+    'Artisan street': ('street', 4.0, False, [(282, 832), (277, 800), (266, 770), (268, 745), (288, 720), (310, 695), (318, 665), (308, 635), (292, 608), (284, 585), (286, 566)]),
+    'Little side lane': ('secondary', 1.8, False, [(266, 742), (222, 728), (172, 712), (130, 690), (107, 652), (108, 610), (125, 584), (166, 562), (205, 534), (222, 522)]),
+    'Scenic lane': ('secondary', 1.8, False, [(312, 652), (352, 630), (398, 615), (436, 596), (452, 566), (450, 532), (430, 500), (402, 476), (378, 466)]),
+    'Lane to the Harsingar garden': ('main', 3.2, False, [(296, 390), (284, 355), (266, 322), (256, 296)]),
+    "Poets' walk (square to the literary café)": ('main', 3.2, False, [(292, 392), (262, 382), (230, 377), (196, 372), (168, 364)]),
+    'West path (bookshop, Kashmiri hall, bonfire)': ('main', 3.2, False, [(150, 332), (128, 302), (108, 268), (96, 232), (100, 196)]),
+    'Upper path (Kashmiri hall, Harsingar garden, spring)': ('main', 3.2, False, [(168, 262), (212, 252), (250, 262), (290, 268), (330, 262), (372, 260), (410, 250), (434, 230)]),
+    'Lane to the International café': ('main', 3.2, False, [(380, 258), (410, 272), (430, 284)]),
+    'Hidden scenic trail': ('trail', 1.6, True, [(140, 95), (176, 76), (230, 66), (300, 66), (356, 72), (382, 86)]),
+    'Hidden trail down to the spring': ('trail', 1.6, True, [(462, 110), (476, 138), (474, 162), (458, 182)]),
+}
+SQUARE_R_DRAWN = 92           # px: 13.8 m in the drawing
+SQUARE_R = 11.0               # m: real size kept near the approved square (336 m2): 380 m2
+TREE = (288, 470)
+PLACES = {  # name: (drawing px centre, drawn radius px), places that are open ground (not buildings)
+    'Welcome garden': ((282, 776), (68, 24)),
+    'Christmas square': ((288, 480), (92, 92)),
+    'Harsingar garden (quiet storytelling)': ((277, 250), (63, 40)),
+    'Forest bonfire': ((128, 135), (58, 43)),
+    'Secret spring': ((450, 195), (45, 35)),
+    'Stargazing terrace': ((450, 90), (68, 23)),
+    'Small fire': ((502, 163), (8, 8)),
+    'Arrival portal': ((282, 830), (15, 10)),
+}
+
+# the six shops, as drawn (3 west, 3 east), and the shop agent's themes
+SHOPS = [('craft_shop_1', 'Pashmina & Shawls', (158, 714), 'W'), ('craft_shop_2', 'Papier-mâché & Kashmiri Crafts', (216, 664), 'W'),
+         ('craft_shop_3', 'Kahwa, Saffron & Kangra Tea', (202, 610), 'W'), ('craft_shop_4', 'Kullu Woollens', (375, 722), 'E'),
+         ('craft_shop_5', 'Himalayan Art', (378, 670), 'E'), ('craft_shop_6', 'Guest Artisan Pop-up', (362, 612), 'E')]
+# venues: id: (drawing label, drawn centre px, facing rule)
+VENUES = {
+    'main_stage': ('Stage', (363, 445), 'square'),
+    'chitthi_ghar': ('Art & poetry = Chitthi Ghar', (198, 405), 'square'),
+    'fortune_cabin': ('Chai & cards = House of Fortune', (112, 553), 'lane'),
+    'bookshop': ('Literary café / Bookshop', (118, 360), 'lane'),
+    'kashmiri_hall': ('Kashmiri hall (+ forecourt)', (161, 212), ('deg', 0)),
+    'international_cafe': ('International café (valley terrace)', (454.7, 333.3), ('deg', -90)),
+    'mountain_table': ('Game café = The Mountain Table', (462, 520), ('deg', -90)),
+    'temple': ('Temple (beside the stargazing terrace)', (520, 70), ('deg', -90)),
+    'art_studio': ('Art studio (not in the drawing)', (165, 470), 'square'),
+}
+# where the drawing itself puts each venue (the targets above may differ: see the deviations list)
+DRAWN_AT = {'kashmiri_hall': (125, 237), 'bookshop': (118, 350), 'international_cafe': (447, 298), 'temple': (520, 70)}
+# houses in the in-between areas (drawing has trees there; hamlets fill them), drawing px targets
+HOUSES = {
+    'welcome_host_cottage': ('Welcome-host cottage', (200, 790)),
+    'gallery_house_1': ('Gallery house (north-east hamlet)', (352, 365)),
+    'gallery_house_2': ('Gallery house (upper row)', (355, 207)),
+    'farmhouse': ('Farmhouse (scenic lane)', (510, 640)),
+    'granary_farm_1': ('Granary (farm)', (500, 590)),
+    'granary_farm_2': ('Granary (farm)', (530, 590)),
+    'granary_farm_3': ('Granary (farm)', (530, 690)),
+    'granary_bonfire_1': ('Granary (bonfire)', (60, 150)),
+    'granary_bonfire_2': ('Granary (bonfire)', (60, 190)),
+    'trail_cottage': ('Cottage (by the trail)', (420, 40)),
+    'koti_banal_tower': ('Koti-banal tower', (300, 20)),
+}
+# real extents, local [minX, maxX, minZ, maxZ] (front = +z)
+EXTENTS = {'farmhouse_garden': (-12.5, 7.2, -4.6, 7.7), 'house_2f_a': (-5.7, 5.7, -4.2, 7.4), 'cottage_a': (-4.2, 4.2, -3.2, 3.4),
+           'granary_a': (-1.9, 1.9, -1.9, 2.3), 'tower_a': (-5.2, 4.2, -4.2, 4.2), 'temple': (-10, 11.75, -9, 12.44),
+           'kashmiri_hall': (-7.5, 7.5, -4.7, 18.3)}  # the hall plus its forecourt in front
+VALLEY = 0.0
+
+
+# ---------- geometry ----------
+
+def corners(x, z, rot, ext, margin=0.0):
+    r = math.radians(rot); c, s = math.cos(r), math.sin(r)
+    return [(x + lx * c + lz * s, z - lx * s + lz * c) for lx, lz in
+            ((ext[0] - margin, ext[2] - margin), (ext[1] + margin, ext[2] - margin), (ext[1] + margin, ext[3] + margin), (ext[0] - margin, ext[3] + margin))]
+
+
+def seg_dist(p, a, b):
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    l2 = dx * dx + dz * dz
+    t = 0 if not l2 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / l2))
+    return math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t)
+
+
+def in_poly(poly, x, z):
+    inside, j = False, len(poly) - 1
+    for i in range(len(poly)):
+        xi, zi = poly[i]; xj, zj = poly[j]
+        if (zi > z) != (zj > z) and x < (xj - xi) * (z - zi) / (zj - zi) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def poly_overlap(a, b):
+    for poly in (a, b):
+        for i in range(len(poly)):
+            p, q = poly[i], poly[(i + 1) % len(poly)]
+            ax, az = -(q[1] - p[1]), q[0] - p[0]
+            pa = [v[0] * ax + v[1] * az for v in a]; pb = [v[0] * ax + v[1] * az for v in b]
+            if max(pa) <= min(pb) or max(pb) <= min(pa):
+                return False
+    return True
+
+
+def poly_path_dist(poly, pts):
+    best = min(seg_dist(v, pts[i - 1], pts[i]) for v in poly for i in range(1, len(pts)))
+    for i in range(1, len(pts)):
+        for v in (pts[i - 1], pts[i]):
+            if in_poly(poly, *v):
+                return 0
+    # edges of the polygon against path vertices
+    for k in range(len(poly)):
+        a, b = poly[k], poly[(k + 1) % len(poly)]
+        best = min(best, min(seg_dist(v, a, b) for v in pts))
+    return best
+
+
+def smooth(pts, n=6):
+    """Catmull-Rom through the traced points (metres)."""
+    out = []
+    P = [pts[0]] + pts + [pts[-1]]
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for k in range(n):
+            t = k / n; t2, t3 = t * t, t * t * t
+            out.append(tuple(round(0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3), 2) for j in (0, 1)))
+    out.append(pts[-1])
+    return out
+
+
+def facing(x, z, to):
+    return math.degrees(math.atan2(to[0] - x, to[1] - z))
+
+
+def norm(d):
+    d = (d + 180) % 360 - 180
+    return round(d, 1)
+
+
+# ---------- plan ----------
+
+def plan():
+    layout = json.loads((ROOT / 'src' / 'world' / 'config' / 'townBuildings.json').read_text(encoding='utf-8'))
+    by_id = {b['id']: b for b in layout['buildings']}
+    paths = {name: {'kind': k, 'width': w, 'hidden': h, 'points': smooth([m(p) for p in pts])} for name, (k, w, h, pts) in PATHS.items()}
+    street = paths['Artisan street']['points']
+    sq = (0.0, 0.0)
+    corridors = [('arrival → fir', m((282, 830)), m(TREE), 2.5), ('square → stage', sq, m((363, 445)), 5.0),
+                 ('square → mountains (north, over the Harsingar lane)', sq, m((262, 120)), 3.0)]
+    placed, notes = [], {}
+
+    def ext_of(b):
+        return EXTENTS.get(b['model'] or '') or EXTENTS.get(b['id']) or (-b['footprint']['w'] / 2, b['footprint']['w'] / 2, -b['footprint']['d'] / 2, b['footprint']['d'] / 2)
+
+    def nearest_path_point(x, z, names=None):
+        best = (1e9, None)
+        for name, p in paths.items():
+            if names and name not in names:
+                continue
+            pts = p['points']
+            for i in range(1, len(pts)):
+                a, b = pts[i - 1], pts[i]
+                dx, dz = b[0] - a[0], b[1] - a[1]; l2 = dx * dx + dz * dz
+                t = 0 if not l2 else max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2))
+                q = (a[0] + dx * t, a[1] + dz * t); d = math.hypot(x - q[0], z - q[1])
+                if d < best[0]:
+                    best = (d, q)
+        return best[1]
+
+    def legal(bid, x, z, rot, ext, kind):
+        poly = corners(x, z, rot, ext, 0.25)
+        for o in placed:
+            if poly_overlap(poly, o['poly']):
+                return False
+        body = (-7.5, 7.5, -4.7, 4.7) if bid == 'kashmiri_hall' else ext  # its forecourt is open ground: paths may cross it
+        for name, p in paths.items():
+            if poly_path_dist(corners(x, z, rot, body), p['points']) < p['width'] / 2 + 0.2:
+                return False
+        if bid != 'main_stage' and any(math.hypot(v[0], v[1]) < SQUARE_R + 0.5 for v in corners(x, z, rot, ext)):
+            return False
+        for name, a, b, w in corridors:
+            if bid == 'main_stage' and 'stage' in name:
+                continue
+            if any(seg_dist(v, a, b) < w / 2 for v in poly) or poly_path_dist(corners(x, z, rot, ext), [a, b]) < w / 2:
+                return False
+        for name, (c, r) in PLACES.items():
+            if name in ('Christmas square', 'Arrival portal'):
+                continue
+            cm, rx, rz = m(c), r[0] * S * 0.8, r[1] * S * 0.8
+            if any(((v[0] - cm[0]) / rx) ** 2 + ((v[1] - cm[1]) / rz) ** 2 < 1 for v in poly):
+                return False
+        return True
+
+    def put(bid, label, target_px, rule, kind):
+        b = by_id[bid]
+        ext = ext_of(b)
+        tx, tz = m(target_px)
+        def rot_at(x, z):
+            if isinstance(rule, tuple):
+                return rule[1]
+            if rule == 'square':
+                return norm(facing(x, z, sq))
+            if rule == 'street':
+                return norm(facing(x, z, nearest_path_point(x, z, ['Artisan street'])))
+            if rule == 'lane':
+                return norm(facing(x, z, nearest_path_point(x, z)))
+            # valley: south, leaning to the nearest path by at most 15 degrees
+            lane = norm(facing(x, z, nearest_path_point(x, z)))
+            return norm(max(-15, min(15, lane)))
+        best = None
+        for ring in range(0, 40):
+            cands = []
+            for dx in range(-ring, ring + 1):
+                for dz in range(-ring, ring + 1):
+                    if max(abs(dx), abs(dz)) != ring:
+                        continue
+                    x, z = tx + dx * 0.5, tz + dz * 0.5
+                    cands.append((math.hypot(dx, dz) * 0.5, x, z))
+            for d, x, z in sorted(cands):
+                r = rot_at(x, z)
+                if legal(bid, x, z, r, ext, kind):
+                    best = (x, z, r, d); break
+            if best:
+                break
+        x, z, r, d = best if best else (tx, tz, rot_at(tx, tz), None)
+        placed.append({'id': bid, 'label': label, 'x': round(x, 2), 'z': round(z, 2), 'rotationY': r, 'poly': corners(x, z, r, ext), 'kind': kind,
+                       'drawn': (tx, tz), 'off': round(math.hypot(x - tx, z - tz), 1)})
+        return placed[-1]
+
+    # the shops first: on the street's side as drawn, pulled to the street edge (the drawing's spacing is schematic)
+    for sid, theme, p, side in SHOPS:
+        mp = m(p)
+        if sid == 'craft_shop_1':  # drawn on the little side lane where it leaves the street: kept there, facing that lane
+            sh = put(sid, theme, p, 'lane', 'shop')
+        else:
+            q = min(street, key=lambda s: abs(s[1] - mp[1]))
+            sign = -1 if side == 'W' else 1
+            sh = put(sid, theme, px((q[0] + sign * 7.0, mp[1])), 'street', 'shop')
+        sh['drawnShop'] = mp
+    for vid, (label, p, rule) in VENUES.items():
+        v = put(vid, label, p, rule, 'venue')
+        v['drawnVenue'] = m(DRAWN_AT.get(vid, p))
+    for b in placed:
+        if b.get('drawnVenue'):
+            b['off'] = round(math.hypot(b['x'] - b['drawnVenue'][0], b['z'] - b['drawnVenue'][1]), 1)
+    for hid, (label, p) in HOUSES.items():
+        put(hid, label, p, 'valley', 'house')
+    for b in placed:
+        if b.get('drawnShop'):
+            b['off'] = round(math.hypot(b['x'] - b['drawnShop'][0], b['z'] - b['drawnShop'][1]), 1)
+    return paths, placed, corridors
+
+
+def svg_plan(paths, placed, corridors, img64, mode):
+    """mode: 'drawing' | 'plan' | 'overlay' (all in the drawing's own pixel frame)."""
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Segoe UI, Arial, sans-serif">']
+    if mode in ('drawing', 'overlay'):
+        out.append(f'<image href="data:image/png;base64,{img64}" x="0" y="0" width="{W}" height="{H}"/>')
+    if mode == 'drawing':
+        out.append('</svg>'); return '\n'.join(out)
+    op = 0.62 if mode == 'overlay' else 1.0
+    if mode == 'plan':
+        out.append(f'<rect width="{W}" height="{H}" fill="#eef1ea"/>')
+        # mountains and forest frame, as drawn
+        out.append('<path d="M30,40 L95,10 L160,42 L235,6 L330,46 L430,10 L548,42 L548,55 L30,55 Z" fill="#aab6bd"/>')
+        out.append('<text x="290" y="36" font-size="14" font-weight="700" text-anchor="middle" fill="#334">MOUNTAIN VIEWS</text>')
+        for y in range(70, 830, 45):
+            for x in (20, 46, 534, 560):
+                out.append(f'<path d="M{x},{y - 12} L{x - 9},{y + 6} L{x + 9},{y + 6} Z" fill="#8fa98c"/>')
+    g = [f'<g opacity="{op}">']
+    P = lambda pts: ' '.join(f'{px(p)[0]:.1f},{px(p)[1]:.1f}' for p in pts)
+    for name, a, b, w in corridors:
+        g.append(f'<line x1="{px(a)[0]:.1f}" y1="{px(a)[1]:.1f}" x2="{px(b)[0]:.1f}" y2="{px(b)[1]:.1f}" stroke="#ffcf4a" stroke-width="{w / S:.1f}" opacity="0.25"/>')
+    # square (real size) and places
+    g.append(f'<circle cx="{CX}" cy="{CY}" r="{SQUARE_R / S:.1f}" fill="#e6c99a" stroke="#b08a5a" stroke-width="2"/>')
+    for name, (c, r) in PLACES.items():
+        if name in ('Christmas square', 'Arrival portal'):
+            continue
+        col = {'Secret spring': '#7ab8c8', 'Stargazing terrace': '#a9b8d8', 'Small fire': '#e08a2c'}.get(name, '#bccfa6')
+        g.append(f'<ellipse cx="{c[0]}" cy="{c[1]}" rx="{r[0]}" ry="{r[1]}" fill="{col}" opacity="0.85"/>')
+    for name, p in paths.items():
+        dash = ' stroke-dasharray="7 6"' if p['hidden'] else ''
+        g.append(f'<polyline points="{P(p["points"])}" fill="none" stroke="#a8865f" stroke-width="{max(5, p["width"] / S):.1f}" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"{dash}/>')
+    g.append('<path d="M196,292 Q277,262 356,292" fill="none" stroke="#7f9a6a" stroke-width="6" stroke-dasharray="4 7"/>')
+    tx, ty = px(m(TREE))
+    g.append(f'<path d="M{tx},{ty - 28} L{tx - 22},{ty + 16} L{tx + 22},{ty + 16} Z" fill="#2f5d45"/>')
+    g.append(f'<path d="M{CX - 12},{H - 50} q12,-22 24,0" fill="none" stroke="#7a5a3a" stroke-width="7"/>')
+    cols = {'shop': '#c0563b', 'venue': '#5a6f8a', 'house': '#7d6a58'}
+    for b in placed:
+        pts = ' '.join(f'{px(v)[0]:.1f},{px(v)[1]:.1f}' for v in b['poly'])
+        g.append(f'<polygon points="{pts}" fill="{cols[b["kind"]]}" stroke="#222" stroke-width="1.2"/>')
+        r = math.radians(b['rotationY']); fx, fz = b['x'] + math.sin(r) * 3, b['z'] + math.cos(r) * 3
+        g.append(f'<line x1="{px((b["x"], b["z"]))[0]:.1f}" y1="{px((b["x"], b["z"]))[1]:.1f}" x2="{px((fx, fz))[0]:.1f}" y2="{px((fx, fz))[1]:.1f}" stroke="#fff" stroke-width="2.5"/>')
+    g.append('</g>')
+    out += g
+    # labels (on top, full strength), matching the drawing's names
+    for b in placed:
+        x, y = px((b['x'], b['z']))
+        label = b['label'].replace('&', '&amp;')
+        size = 9 if b['kind'] != 'venue' else 10
+        out.append(f'<text x="{x:.1f}" y="{y - 4:.1f}" font-size="{size}" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="3" paint-order="stroke">{label}</text>')
+    if mode == 'plan':
+        for name, (c, r) in PLACES.items():
+            if name == 'Small fire':
+                continue
+            out.append(f'<text x="{c[0]}" y="{c[1] + (r[1] + 12 if name not in ("Christmas square",) else 30)}" font-size="11" font-style="italic" text-anchor="middle" fill="#2c4a3a">{name}</text>')
+        for name, p in paths.items():
+            mid = p['points'][len(p['points']) // 2]
+            x, y = px(mid)
+            if name in ('Artisan street', 'Little side lane', 'Scenic lane', 'Hidden scenic trail'):
+                out.append(f'<text x="{x + 8:.1f}" y="{y:.1f}" font-size="10" fill="#6a4a2a">{name}</text>')
+    out.append('</svg>')
+    return '\n'.join(out)
+
+
+def main():
+    img = Path(sys.argv[1]).read_bytes()
+    img64 = base64.b64encode(img).decode()
+    paths, placed, corridors = plan()
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = {'comment': 'The town traced from the user\'s concept drawing (5 Dec 2026), for approval before any 3D placement. '
+                       'Metres: x east, z south; one drawing pixel = 0.15 m, square centre = origin. Generated by tools/layout/drawing_plan.py.',
+            'scale_m_per_px': S, 'square': {'centre': [0, 0], 'radius': SQUARE_R, 'drawn_radius': round(SQUARE_R_DRAWN * S, 1)},
+            'tree': list(m(TREE)),
+            'paths': [{'name': n, **p} for n, p in paths.items()],
+            'places': [{'name': n, 'centre': list(m(c)), 'radius': [round(r[0] * S, 1), round(r[1] * S, 1)]} for n, (c, r) in PLACES.items()],
+            'buildings': [{k: v for k, v in b.items() if k not in ('poly',)} for b in placed]}
+    (OUT / 'drawing_plan.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
+    panels = [('Your drawing', svg_plan(paths, placed, corridors, img64, 'drawing')), ('Plan traced from it (real sizes)', svg_plan(paths, placed, corridors, img64, 'plan')),
+              ('Plan over the drawing', svg_plan(paths, placed, corridors, img64, 'overlay'))]
+    html = ['<html><head><meta charset="utf-8"></head><body style="margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif"><div style="display:flex;gap:16px;padding:12px">']
+    for title, svg in panels:
+        html.append(f'<div><div style="font-size:18px;font-weight:600;margin:0 0 6px 4px">{title}</div>{svg}</div>')
+    html.append('</div></body></html>')
+    (OUT / 'drawing_vs_plan.html').write_text('\n'.join(html), encoding='utf-8', newline='\n')
+    for b in placed:
+        print(f"{b['id']:24s} ({b['x']:7.2f}, {b['z']:7.2f}) rot {b['rotationY']:7.1f}  off drawing {b['off']} m")
+
+
+if __name__ == '__main__':
+    main()
