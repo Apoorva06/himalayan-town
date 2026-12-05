@@ -3109,6 +3109,39 @@
       "license": "own-work",
       "modifications": "Shops atlas (artisan street): signs, blade signs, opening-soon easels, artisan note, partner plaque, tin labels, papier-mache patterns, pop-up chalkboard and gift card painted on a canvas by src/world/buildings/shops/signs.ts (own design); lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, the shared font files). Five framed prints are public-domain / CC0 museum images from Wikimedia Commons (Kangra and Guler miniatures, Chamba rumals; per-file record in docs/shops/print_sources.json), resized into the mounts. Baked by tools/shops/bake_signs.mjs, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. The file name carries a hash of the sign texts.",
       "source": "own-work"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Tilak Bahadur Karki (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/stitch_color.png",
+      "id": "tex-crochet-stitch-color",
+      "kind": "texture",
+      "license": "CC0-1.0",
+      "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): a seamless 256 px stitch tile (greyscale, contrast-normalised, so the instance colour tints it). Made by tools/shops/make_crochet_textures.mjs.",
+      "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Tilak Bahadur Karki (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/stitch_normal.png",
+      "id": "tex-crochet-stitch-normal",
+      "kind": "texture",
+      "license": "CC0-1.0",
+      "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): a normal map derived from that stitch tile. Made by tools/shops/make_crochet_textures.mjs.",
+      "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Tilak Bahadur Karki (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/rose_card.png",
+      "id": "tex-crochet-rose-card",
+      "kind": "texture",
+      "license": "CC0-1.0",
+      "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): one rose cut out from the white background (alpha, greyscale), used as a crossed-card impostor for garland and jewellery roses. Made by tools/shops/make_crochet_textures.mjs.",
+      "source": "https://wordpress.org/photos/photo/4996a15c6e/"
     }
   ]
 }

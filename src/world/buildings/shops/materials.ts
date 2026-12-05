@@ -9,7 +9,7 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../../materials';
 import { ATLAS_SIZE, atlasFile, drawAtlas, loadShopFonts } from './signs';
 import { laceTexture } from './crochet';
-import { fringeAlphaMap, stitchNormalMap } from './crochetGeo';
+import { fringeAlphaMap } from './crochetGeo';
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
 
@@ -158,11 +158,14 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   goods.saffron = new THREE.MeshStandardMaterial({ name: 'shops_saffron', color: '#a8281a', roughness: 0.85, emissive: '#c83a14', emissiveIntensity: 0.35 });
   // the Everlasting Garden: crochet (own stitch normal map, instance colour x vertex colour), and the same with a snow
   // dusting on upward faces for the outdoor garlands; jewellery boxes and cards; string-light bulbs; the lace curtain
-  const stitch = stitchNormalMap(), fringe = fringeAlphaMap();
+  // the stitch tile from a CC BY 2.0 photo (tools/shops/make_crochet_textures.mjs): greyscale colour + derived normal
+  const tex = (f: string, srgb: boolean) => { const t = new THREE.TextureLoader().load(`${BASE}assets/textures/crochet/${f}`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const stitch = tex('stitch_normal.png', false), stitchColour = tex('stitch_color.png', true), fringe = fringeAlphaMap();
   // matte cotton yarn: the stitch relief, an alpha-tested fibre fringe on the petal edges, a soft fibre rim sheen
-  const crochet = () => fibreSheen(new THREE.MeshStandardMaterial({ name: 'shops_crochet', color: '#ffffff', vertexColors: true, normalMap: stitch, normalScale: new THREE.Vector2(1.1, 1.1), roughness: 0.95, alphaMap: fringe, alphaTest: 0.5, side: THREE.DoubleSide }));
+  const crochet = () => fibreSheen(new THREE.MeshStandardMaterial({ name: 'shops_crochet', color: '#ffffff', vertexColors: true, map: stitchColour, normalMap: stitch, normalScale: new THREE.Vector2(0.8, 0.8), roughness: 0.96, alphaMap: fringe, alphaTest: 0.5, side: THREE.DoubleSide }));
   goods.crochet = bakeLit(crochet(), '#ffc8a0', 0.62, 'inside');
   goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffd2a6', 0.4, 'inside');
+  goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: tex('rose_card.png', true), vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffcaa8', 0.55, 'inside');
   goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffc890', 0.6, 'inside');
   goods.bulb = new THREE.MeshStandardMaterial({ name: 'shops_string_bulb', color: '#fff2d8', emissive: '#ffcf8a', emissiveIntensity: 2.6, roughness: 0.3 });
   inside.lace = new THREE.MeshBasicMaterial({ name: 'shops_lace', map: laceTexture(), color: '#f8e8d2', alphaTest: 0.4, side: THREE.DoubleSide });

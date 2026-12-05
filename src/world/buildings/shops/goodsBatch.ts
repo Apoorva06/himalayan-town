@@ -86,6 +86,7 @@ for (const [k, geo] of Object.entries(FLOWER_GEOMETRY)) KINDS[k] = { mat: FLOWER
 /** Material key of a kind (the ~snow variants use the snow-dusted crochet). */
 export function kindMaterial(kind: string): string {
   const [base, variant] = kind.split('~');
+  if (base === 'fl-rose') return 'roseCard';   // every rose is the photo card (CC0 crochet rose): it reads as real crochet
   return variant === 'snow' ? 'crochetSnow' : KINDS[base].mat;   // '~lite': same material, lighter geometry
 }
 

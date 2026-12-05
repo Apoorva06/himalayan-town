@@ -11,7 +11,7 @@
  */
 import * as THREE from 'three';
 
-const ST = 0.012;   // metres per stitch-map repeat
+const ST = 0.014;   // metres per stitch-tile repeat (the photo tile covers about 22 mm of real crochet)
 type RGB = [number, number, number];
 const WHITE: RGB = [1, 1, 1];
 
@@ -78,18 +78,18 @@ function bobble(r: number, y: number, c: RGB, seg = 7, rows = 2): Mesh {
  * a 5 mm wall and a rounded top edge. `steps` along the strip (the triangle budget).
  */
 export function rolledRose(r: number, turns = 2.1, steps = 30): THREE.BufferGeometry {
-  const m = mesh(), wall = r * 0.11;
+  const m = mesh(), wall = r * 0.2;   // a fat strip, as in the photos (4-6 mm yarn, two rows thick)
   const total = turns * Math.PI * 2;
-  // cross-section rows: 0 inner base, 1 crest (rounded by the smooth normals), 2 outer base
-  grid(m, 2, steps, (i, j) => {
+  // cross-section: 0 inner base, 1 inner top, 2 round crest, 3 outer top, 4 outer base
+  grid(m, 4, steps, (i, j) => {
     const s = i / steps, a = s * total, rad = r * (0.12 + 0.88 * Math.pow(s, 0.8));
     const scallop = 0.75 + 0.25 * Math.abs(Math.sin(a * 2.5));
     const h = r * (0.55 + 0.35 * Math.sin(Math.PI * Math.min(1, s * 1.2))) * scallop;
     const flare = s * s * r * 0.35;   // outer turns open outwards
-    const side = j - 1, top = j === 1 ? 1 : 0;
+    const side = j < 2 ? -1 : j > 2 ? 1 : 0, top = j === 0 || j === 4 ? 0 : 1;
     const rr = rad + side * wall * 0.5 + (top ? flare : 0);
-    const y = top ? h * top : r * 0.02 * s;
-    return { p: [Math.cos(a) * rr, y, Math.sin(a) * rr], uv: [(a * rad) / ST, (j * wall * 1.5 + y) / ST], edge: j === 1 ? 0.97 : 0.4 };
+    const y = top ? h + (j === 2 ? wall * 0.55 : 0) : r * 0.02 * s;
+    return { p: [Math.cos(a) * rr, y, Math.sin(a) * rr], uv: [(a * rad) / ST, (j * wall * 1.5 + y) / ST], edge: j === 2 ? 0.97 : 0.4 };
   });
   return finish([m]);
 }
@@ -134,7 +134,7 @@ const GOLD: RGB = [1.0, 0.85, 0.45], ORANGE: RGB = [1.0, 0.55, 0.22], GREEN: RGB
 export function flowerGeometry(kind: string, lite = false): THREE.BufferGeometry {
   // hero (shelves, window, door) and lite (garlands, jewellery) versions; triangle counts in the unit test budget
   switch (kind) {
-    case 'fl-rose': return rolledRose(0.045, 2.1, lite ? 14 : 24);
+    case 'fl-rose': return roseCard();   // rolledRose() kept for reference; the photo card reads better (user review)
     case 'fl-five': {
       const a = puffyRound(0.036, 5, 0.01, 0.007, 2, lite ? 1 : 2);
       const parts = [a, bobble(0.008, 0.008, GOLD, lite ? 5 : 6, 2)];
@@ -170,6 +170,13 @@ export function flowerGeometry(kind: string, lite = false): THREE.BufferGeometry
     case 'fl-poinsettia': return mergeKeep([0, 1, 2, 3, 4, 5].map((i) => leaf(0.055, 0.014, 3, 2).rotateY((i / 6) * Math.PI * 2)));
     default: throw new Error(`no crochet geometry ${kind}`);
   }
+}
+
+/** The rose card: two crossed quads carrying the photo rose (an impostor for garlands and tiny jewellery roses). */
+export function roseCard(): THREE.BufferGeometry {
+  const a = new THREE.PlaneGeometry(0.09, 0.09).translate(0, 0.035, 0), b = a.clone().rotateY(Math.PI / 2), c = new THREE.PlaneGeometry(0.09, 0.09).rotateX(-Math.PI / 2).translate(0, 0.03, 0);
+  const geos = [a, b, c].map((g) => { g.setAttribute('uv1', new THREE.Float32BufferAttribute(new Array(g.getAttribute('position').count * 2).fill(0), 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(g.getAttribute('position').count * 3).fill(1), 3)); return g; });
+  return mergeKeep(geos);
 }
 
 function mergeKeep(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
