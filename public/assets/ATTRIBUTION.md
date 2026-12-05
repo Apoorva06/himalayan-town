@@ -2,6 +2,30 @@
 
 Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-attribution`. Do not edit by hand.
 
+## font-kalam-bold
+
+- File: `fonts/kalam/Kalam-Bold.ttf`
+- Author: Indian Type Foundry
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/kalam
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt
+
+## font-kalam-regular
+
+- File: `fonts/kalam/Kalam-Regular.ttf`
+- Author: Indian Type Foundry
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/kalam
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt
+
+## font-tiro-devanagari-hindi
+
+- File: `fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf`
+- Author: The Indigo Project Authors (Tiro Typeworks)
+- Licence: OFL-1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi
+- Changes: None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_tiro-devanagari-hindi-OFL.txt
+
 ## model-armchair-sage
 
 - File: `models/props/armchair-sage.glb`
@@ -124,6 +148,38 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/chinese_console_table
 - Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 50% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (6824 triangles). Licence snapshot: assets-src/licences/2026-12-05_console-table.pdf
+
+## model-curtain-linen-tied-short-left
+
+- File: `models/props/curtain-linen-tied-short-left.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.45 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to -x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (7808 triangles).
+
+## model-curtain-linen-tied-short-right
+
+- File: `models/props/curtain-linen-tied-short-right.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.45 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to +x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (7808 triangles).
+
+## model-curtain-linen-tied-tall-left
+
+- File: `models/props/curtain-linen-tied-tall-left.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.9 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to -x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (8760 triangles).
+
+## model-curtain-linen-tied-tall-right
+
+- File: `models/props/curtain-linen-tied-tall-right.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: linen curtain panel, 1.9 m drop, hung from brass rings and gathered into a cord tie-back with a tassel (gathered to +x). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (8760 triangles).
 
 ## model-dresser-glazed
 
@@ -263,6 +319,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/brass_pot_01
 - Changes: Converted from the Poly Haven 1K glTF to GLB; normal map removed; textures resized to 256 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (3760 triangles). Licence snapshot: assets-src/licences/2026-12-02_pot-brass.pdf
+
+## model-shawl-kullu-chair
+
+- File: `models/props/shawl-kullu-chair.glb`
+- Author: Himalayan Town project
+- Licence: own-work
+- Source: own-work
+- Changes: Own work: woollen shawl draped over a chair's top rail (pattern from the app: Kullu border). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (3640 triangles).
 
 ## model-side-table-tall
 

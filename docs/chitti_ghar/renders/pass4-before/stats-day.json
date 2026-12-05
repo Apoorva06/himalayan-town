@@ -1,0 +1,14 @@
+{
+  "4-interior-entrance-day": {
+    "calls": 134,
+    "triangles": 219573,
+    "textures": 42,
+    "geometries": 134
+  },
+  "7-writing-corner-day": {
+    "calls": 90,
+    "triangles": 195828,
+    "textures": 36,
+    "geometries": 92
+  }
+}

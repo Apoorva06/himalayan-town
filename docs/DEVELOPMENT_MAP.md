@@ -62,7 +62,7 @@ Updated 2 December 2026 for the approved C-final layout (`docs/layout/MASTER_LAY
 | 2 | **L2 Visual, first part:** V01 Blender, V02 Kath-Kuni house, V03 materials | ✅ COMPLETED |
 | 3 | **Town plan:** C-final master layout with elevations, trees, Town Life, voice rules | ✅ COMPLETED (approved 1–2 Dec 2026; no milestone ID) |
 | 4 | **W00 · C-final layout in the town (greybox):** every place as simple blocks at the approved positions and heights, behind a switch | **NEXT** (waiting for the go-ahead) |
-| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c Chitti Ghar (proposed), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
+| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c The Letter House — Chitthi Ghar (completed 5 Dec 2026, not yet in town), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
 | 6 | **S01 · Multiplayer foundation, town-wide:** guests see each other walk anywhere; reused by café tables, courtyard and bonfire. Sitting, cards, voice and chess build on it | PENDING (after W00) |
 | 7 | **L2 Visual, second part:** V04 GLB into the town, V05 dusk lighting, V06 café street, V07 approval → **G2** | PENDING |
 | 8 | **L3 Town** W01→W12 on the C-final layout, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)** | PENDING |
@@ -201,8 +201,22 @@ Deps: V02, V03 · Tools: Blender (existing generator), V03 material library, loo
 | V03b.10 | Playground: house-type selector so each type can be reviewed with looks, snow and lighting | Playground checks pass | — | PENDING |
 | V03b.11 | Placement proposal on the C-final layout (doc only): which type goes where and why | User approves the placement | LOC-03 | PENDING |
 
-### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
-Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
+### V03c · The Letter House — Chitthi Ghar — COMPLETED (approved 5 Dec 2026; writer, town mount and cost follow-ups open)
+Deps: V03 · Tools: the procedural kit of The Mountain Table, V03 Heritage materials, Poly Haven CC0 models, Kalam and Tiro Devanagari Hindi (OFL), Blender 5.2 cloth simulation · Site: the final layout's artisan street (8.65, 37.2, −71.6°) · Built as a self-contained module with its own preview (`tools/chitthi-preview/`), not yet mounted in the town. Report: [chitti_ghar/BUILD_REPORT.md](chitti_ghar/BUILD_REPORT.md)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03c.1 | Floor plan on the final-layout site, 8 visitor seats + writer | Plan checks pass | LOC-01 | COMPLETED (16/16) |
+| V03c.2 | Shell: Kath-Kuni walls, carved door and windows, deep front roof over a porch, slate, snow, icicles, chimney | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.3 | Interior: writer's desk, letter wall, writing corners, postcard rack, fireplace and seating, window display | Renders reviewed; walk check | VIS-05, COL-04 | COMPLETED (walk 3/3) |
+| V03c.4 | Signs with real fonts: carved main sign, signature board, invitation board, signpost + pillar postbox at the street mouth | Texts tested exactly | VIS-05 | COMPLETED |
+| V03c.5 | Resident writer: the shared town character at `writerSeat` (placeholder hidden by default) | Shared character system exists | AV-01 | PENDING |
+| V03c.6 | Mount in the town (Town.tsx, rotated colliders, signpost; switches ownSnow, ownFire + fireAnchor, interiorLights, cullDistance) | Town integration | REG-02, COL-04 | PENDING |
+| V03c.7 | Cost follow-up: a lighter curtain for distance, measure on the Dell and a phone | Measured on devices | PERF-02 | PENDING |
+| V03c.8 | Refinement pass (2 Dec): sign hierarchy, fewer signs, flowers, organic stones, softer light | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.9 | Third pass (4 Dec): final-layout site, shared-library materials, writing corners, layered light, integration switches, rendering cost cut | Renders reviewed | VIS-05, PERF-02 | COMPLETED |
+| V03c.10 | Final visual refinement (4 Dec): letter wall with real envelopes, seals, stamps, notes and photos; muted Himalayan rugs; lime plaster vs dark timber; desk glare; contact shadows; clear glass; shared `heritageInterior` materials | Before/after renders | VIS-05 | COMPLETED |
+| V03c.11 | Fabric and chair correction (5 Dec): cloth-simulated tied-back curtains and Kullu shawls (shared library models, `textiles.ts`, `FabricProps.tsx`); chairs rebuilt as jointed walnut furniture with fitted cushions; matching visitor pair | Renders reviewed; unit 9/9 | VIS-05, PERF-02 | COMPLETED |
 
 ### V04 · Integrate GLB model into existing town — PENDING
 Deps: V03, F03 · Tools: drei useGLTF, KTX2Loader, Meshopt decoder
