@@ -28,7 +28,7 @@ export interface FortuneConfig {
   items: Item[];
   rugs: { id: string; material: string; x: number; z: number; w: number; d: number; rot: number }[];
   anchors: {
-    mithu_station: Seat & { visitor: Omit<Seat, 'y'>; mithu: { x: number; y: number; z: number } };
+    mithu_station: Seat & { visitor: Omit<Seat, 'y'>; mithu: { x: number; y: number; z: number }; chest_card_slot: { x: number; y: number; z: number }; perch: Seat; delivery: Seat };
     free_tarot_station: Seat & { visitor: Omit<Seat, 'y'> };
     tarot_room: { x: number; y: number; z: number; reader_seat: Seat; visitor_seat: Seat; door: string };
     astrology_room: { x: number; y: number; z: number; astrologer_seat: Seat; visitor_seat: Seat; door: string };
