@@ -22,7 +22,9 @@ export interface ShopStyle {
   canopy: 'shutter-awning' | 'cloth' | 'cloth-stripe' | 'slate' | 'none';
   canopyColor: string;
   carving: number;
-  loft: 'balcony' | 'window' | 'none';
+  loft: 'balcony' | 'window' | 'lattice' | 'gallery' | 'none';
+  /** 1, 1.5 (a low loft) or 2 (a full upper floor, exterior only). */
+  storeys: 1 | 1.5 | 2;
   seed: number;
 }
 /** [x, y, z] or, for a person, [x, y, z, faceDeg] (0 = facing +z, the street). */
@@ -50,7 +52,7 @@ export interface ShopDef {
 export interface ShopsFile {
   version: number;
   defaults: {
-    state: ShopState; depth: number; groundHeight: number; loftHeight: number; plinth: number; counterHeight: number; counterFront: number;
+    state: ShopState; depth: number; groundHeight: number; loftHeight: number; upperHeight: number; plinth: number; counterHeight: number; counterFront: number;
     farDistance: number; light: { y: number; z: number; color: string; intensity: number; distance: number; decay: number };
   };
   text: { openingSoon: Bilingual; artisan: Bilingual & { line: string }; partner: Bilingual };
@@ -87,6 +89,7 @@ export function shopsErrors(f: ShopsFile): string[] {
     if (s.theme === 'popup' && !s.popup) out.push(`${at}: pop-up needs its event block`);
     if (!s.palette || !/^#[0-9a-f]{6}$/i.test(s.palette.glow) || !/^#[0-9a-f]{6}$/i.test(s.palette.door)) out.push(`${at}: palette`);
     if (s.style.door !== 1 && s.style.door !== -1) out.push(`${at}: door side`);
+    if (![1, 1.5, 2].includes(s.style.storeys) || (s.style.storeys === 1) !== (s.style.loft === 'none')) out.push(`${at}: storeys / loft`);
   }
   return out;
 }

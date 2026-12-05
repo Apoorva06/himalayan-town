@@ -8,7 +8,7 @@ import { block, lathe, setBevel } from './kit';
 import { atlasUV, hangingCloth } from './kit';
 import { regionUV } from './signs';
 import type { Inst } from './goods';
-import { FLOWER_GEOMETRY, FLOWER_MAT } from './crochet';
+import { FLOWER_GEOMETRY, FLOWER_GEOMETRY_LITE, FLOWER_MAT } from './crochet';
 
 interface KindDef { mat: string; geo: () => THREE.BufferGeometry }
 
@@ -86,20 +86,20 @@ for (const [k, geo] of Object.entries(FLOWER_GEOMETRY)) KINDS[k] = { mat: FLOWER
 /** Material key of a kind (the ~snow variants use the snow-dusted crochet). */
 export function kindMaterial(kind: string): string {
   const [base, variant] = kind.split('~');
-  return variant === 'snow' ? 'crochetSnow' : KINDS[base].mat;
+  return variant === 'snow' ? 'crochetSnow' : KINDS[base].mat;   // '~lite': same material, lighter geometry
 }
 
 const geoCache = new Map<string, THREE.BufferGeometry>();
 export function kindGeometry(kind: string): THREE.BufferGeometry {
-  const base = kind.split('~')[0];
-  let g = geoCache.get(base);
+  const [base, variant] = kind.split('~'), lite = !!variant && !!FLOWER_GEOMETRY_LITE[base], key = lite ? `${base}~lite` : base;
+  let g = geoCache.get(key);
   if (!g) {
     const def = KINDS[base];
     if (!def) throw new Error(`unknown goods kind ${kind}`);
-    g = def.geo();
-    for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(a)) g.deleteAttribute(a);
+    g = lite ? FLOWER_GEOMETRY_LITE[base]() : def.geo();
+    for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'uv1', 'color'].includes(a)) g.deleteAttribute(a);
     g.computeBoundingSphere();
-    geoCache.set(base, g);
+    geoCache.set(key, g);
   }
   return g;
 }
@@ -120,7 +120,7 @@ export function instMatrix(i: Inst, out = new THREE.Matrix4()): THREE.Matrix4 {
 
 interface Entry { kind: string; matrix: THREE.Matrix4; color: THREE.Color }
 /** Kinds dropped at mid distance. */
-export const MID_HIDE = new Set(['fl-leaf', 'fl-leaf~snow', 'fl-sprig', 'fl-sprig~snow', 'fl-bud', 'fl-bud~snow', 'jcard', 'cap', 'tinlid', 'saffron']);
+export const MID_HIDE = new Set(['fl-leaf', 'fl-leaf~snow', 'fl-sprig', 'fl-sprig~snow', 'fl-bud', 'fl-bud~snow', 'fl-leaf~lite', 'jcard', 'cap', 'tinlid', 'saffron']);
 
 export class GoodsBatch {
   readonly root = new THREE.Group();

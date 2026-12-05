@@ -77,6 +77,10 @@ Animations: `shop.blade_sway`, `shop.shutter_open`, `shop.bauble_turn`, `shop.sa
   `{ id, x, y, z, color, intensity, distance, decay }` (`#ffbe7a`, 5.5, 8 m; ×0.7 while opening soon). Feed these into
   `LightDirector.setVirtual('shops', ...)` (the preview does exactly this).
 
+## Heights and chimneys
+
+Pashmina, Kashmiri crafts and the Everlasting Garden have 2 storeys; kahwa and Kullu woollens 1½; the pop-up 1 (`style.storeys`). Upper floors are exterior only. Footprints and anchors are unchanged. Each shop has a chimney; its smoke anchor (local, the top of the stack) is `buildShop(id).chimney` and the shop root's `userData.chimney`. Nothing above 2.4 m reaches more than 1.3 m in front of the counter (unit-tested), so the street corridor stays clear.
+
 ## Far version
 
 Beyond `farDistance` (30 m; back below 27.6 m): body block, roof slabs and snow, beam, counter, the lit front (one

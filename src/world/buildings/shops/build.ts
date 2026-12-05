@@ -24,6 +24,10 @@ export interface BuiltShop {
   pools: Glow[];
   /** The Everlasting Garden's string-light bulbs and lace curtain panels (null for other shops). */
   garden: GardenExtras | null;
+  /** Chimney smoke anchor (local, top of the stack) for the animation system. */
+  chimney: [number, number, number];
+  /** Pinjrakari lattice panels over the upper windows (Kashmiri crafts). */
+  lattice: { x: number; y: number; z: number; w: number; h: number }[];
   /** Samovar steam anchor (local), or null. */
   steam: [number, number, number] | null;
   /** Warm-white light colours tinted by the shop's palette: halos and pools. */
@@ -35,6 +39,8 @@ export interface BuiltShop {
 
 export interface Dims {
   roof: { front: number; ridgeY: number; eaveY: number; span: number; tan: number };
+  /** The upper window (centre y, width, height, wall z). */
+  win: { y: number; w: number; h: number; z: number };
   /** The door: its side (+1/-1), width, and the counter's x range beside it. */
   ds: number; doorW: number; cx0: number; cx1: number;
   W: number; hw: number; hd: number; T: number; P: number; CF: number; counterH: number;
@@ -43,7 +49,7 @@ export interface Dims {
 
 export function dims(s: ShopDef): Dims {
   const D = SHOP_DEFAULTS, W = s.footprint.width, G = D.groundHeight, T = 0.36;
-  const loft = s.style.loft === 'none' ? 0 : D.loftHeight;
+  const loft = s.style.storeys === 2 ? D.upperHeight : s.style.storeys === 1.5 ? D.loftHeight : 0;
   const tan = Math.tan((s.style.pitchDeg * Math.PI) / 180), ov = s.style.overhang, E = G + loft;
   const front = D.counterFront + (s.style.loft === 'balcony' ? 0.55 : 0.3) + ov * 0.6;
   const roof = s.style.roof === 'gable-front'
@@ -51,7 +57,9 @@ export function dims(s: ShopDef): Dims {
     : { front, ridgeY: E + ((D.counterFront + s.footprint.depth / 2) / 2) * tan + 0.12, eaveY: E + 0.12 - (front - D.counterFront) * tan, span: W / 2 + ov * 0.7, tan };
   const openX = W / 2 - T, ds = s.style.door, doorW = 0.78;
   const cx0 = ds > 0 ? -openX : -openX + doorW, cx1 = ds > 0 ? openX - doorW : openX;
-  return { ds, doorW, cx0, cx1, roof, W, hw: W / 2, hd: s.footprint.depth / 2, T, P: D.plinth, CF: D.counterFront, counterH: D.counterHeight, lintelY: G - 1.08, beamY: G - 0.14, G, E: G + loft, openX: W / 2 - T };
+  const two = s.style.storeys === 2, wallZ = s.style.loft === 'balcony' ? D.counterFront - 0.12 : D.counterFront;
+  const win = { y: G + (two ? loft * 0.44 : 0.75), w: s.style.loft === 'balcony' ? Math.min(1.5, W - 1.6) : s.style.loft === 'lattice' ? 0.7 : 0.8, h: two ? 0.95 : 0.72, z: wallZ };
+  return { win, ds, doorW, cx0, cx1, roof, W, hw: W / 2, hd: s.footprint.depth / 2, T, P: D.plinth, CF: D.counterFront, counterH: D.counterHeight, lintelY: G - 1.08, beamY: G - 0.14, G, E: G + loft, openX: W / 2 - T };
 }
 
 function rng(seed: number) {
@@ -162,26 +170,45 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   // a small brass sign lamp hood above the board (painted signs are lit from above in the bazaar)
   add(cylinder(0, signY + signH / 2 + 0.1, signY + signH / 2 + 0.13, CF + 0.2, 0.06, 0.09, 10), 'brass');
 
-  /* ---------- loft ---------- */
+  /* ---------- upper floor or loft (exterior only: the family lives above) ---------- */
+  const zc = (CF - hd) / 2, tanR = d.roof.tan;
+  const roofY = (x: number, z: number) => (st.roof === 'gable-front' ? d.roof.ridgeY - Math.abs(x) * tanR : d.roof.ridgeY - Math.abs(z - zc) * tanR) - 0.1;
+  const lattice: { x: number; y: number; z: number; w: number; h: number }[] = [];
+  const extra: Inst[] = [];
   if (st.loft !== 'none') {
-    const wallZ = st.loft === 'balcony' ? CF - 0.12 : CF;
-    // plank front with a window
-    const winW = st.loft === 'balcony' ? Math.min(1.5, W - 1.6) : 0.8, winH = 0.72, winY = G + 0.75;
+    const { y: winY, w: winW, h: winH, z: wallZ } = d.win;
+    const wins = st.loft === 'lattice' ? [-0.62, 0.62] : [0];
+    const inWin = (x0: number, x1: number, y0: number, y1: number) => wins.some((cx) => x1 > cx - winW / 2 && x0 < cx + winW / 2) && y1 > winY - winH / 2 && y0 < winY + winH / 2;
+    // plank front, cut around the windows
     for (let yy = G; yy < E - 0.01; yy += 0.2) {
-      const y1 = Math.min(E, yy + 0.195);
-      if (y1 <= winY - winH / 2 || yy >= winY + winH / 2) add(block(-hw + 0.02, hw - 0.02, yy, y1, wallZ - 0.1, wallZ), 'timber', warmWood[Math.floor(r() * 3)]);
-      else for (const [a, b] of [[-hw + 0.02, -winW / 2], [winW / 2, hw - 0.02]]) add(block(a, b, yy, y1, wallZ - 0.1, wallZ), 'timber', warmWood[Math.floor(r() * 3)]);
+      const y1 = Math.min(E, yy + 0.195), tint = warmWood[Math.floor(r() * 3)];
+      if (!inWin(-hw, hw, yy, y1)) { add(block(-hw + 0.02, hw - 0.02, yy, y1, wallZ - 0.1, wallZ), 'timber', tint); continue; }
+      const edges = [-hw + 0.02, ...wins.flatMap((cx) => [cx - winW / 2, cx + winW / 2]), hw - 0.02];
+      for (let k = 0; k < edges.length; k += 2) add(block(edges[k], edges[k + 1], yy, y1, wallZ - 0.1, wallZ), 'timber', tint);
     }
-    add(quad(winW, winH, 0, winY, wallZ - 0.06), 'glow');
-    setBevel(0.01);
-    add(block(-winW / 2 - 0.08, winW / 2 + 0.08, winY + winH / 2, winY + winH / 2 + 0.1, wallZ - 0.02, wallZ + 0.06), 'carved');
-    add(block(-winW / 2 - 0.06, winW / 2 + 0.06, winY - winH / 2 - 0.07, winY - winH / 2, wallZ - 0.02, wallZ + 0.1), 'carved');
-    for (const x of [-winW / 2 - 0.04, winW / 2 + 0.04]) add(block(x - 0.04, x + 0.04, winY - winH / 2, winY + winH / 2, wallZ - 0.02, wallZ + 0.04), 'carved');
-    // mullions: a simple carved lattice of three bars
-    for (let i = 1; i < 4; i++) add(block(-winW / 2 + (winW * i) / 4 - 0.015, -winW / 2 + (winW * i) / 4 + 0.015, winY - winH / 2, winY + winH / 2, wallZ - 0.04, wallZ - 0.01), 'timberDark');
-    add(block(-winW / 2, winW / 2, winY - 0.015, winY + 0.015, wallZ - 0.04, wallZ - 0.01), 'timberDark');
-    setBevel(0);
-    add(block(-winW / 2 - 0.06, winW / 2 + 0.06, winY - winH / 2 + 0.005, winY - winH / 2 + 0.05, wallZ, wallZ + 0.12), 'snow', '#ffffff', 'snow');
+    for (const cx of wins) {
+      add(quad(winW, winH, cx, winY, wallZ - 0.06), 'glow');
+      setBevel(0.01);
+      add(block(cx - winW / 2 - 0.08, cx + winW / 2 + 0.08, winY + winH / 2, winY + winH / 2 + 0.1, wallZ - 0.02, wallZ + 0.06), 'carved');
+      add(block(cx - winW / 2 - 0.06, cx + winW / 2 + 0.06, winY - winH / 2 - 0.07, winY - winH / 2, wallZ - 0.02, wallZ + 0.1), 'carved');
+      for (const x of [cx - winW / 2 - 0.04, cx + winW / 2 + 0.04]) add(block(x - 0.04, x + 0.04, winY - winH / 2, winY + winH / 2, wallZ - 0.02, wallZ + 0.04), 'carved');
+      if (st.loft === 'lattice') lattice.push({ x: cx, y: winY, z: wallZ - 0.035, w: winW, h: winH });   // pinjrakari (Shop.tsx)
+      else {
+        for (let i = 1; i < 4; i++) add(block(cx - winW / 2 + (winW * i) / 4 - 0.015, cx - winW / 2 + (winW * i) / 4 + 0.015, winY - winH / 2, winY + winH / 2, wallZ - 0.04, wallZ - 0.01), 'timberDark');
+        add(block(cx - winW / 2, cx + winW / 2, winY - 0.015, winY + 0.015, wallZ - 0.04, wallZ - 0.01), 'timberDark');
+      }
+      setBevel(0);
+      add(block(cx - winW / 2 - 0.06, cx + winW / 2 + 0.06, winY - winH / 2 + 0.005, winY - winH / 2 + 0.05, wallZ, wallZ + 0.12), 'snow', '#ffffff', 'snow');
+      // a winter flower box under the upper windows (evergreen sprigs, red berries); the garden has its own
+      if (st.storeys === 2 && s.theme !== 'crochet') {
+        add(block(cx - winW / 2, cx + winW / 2, winY - winH / 2 - 0.2, winY - winH / 2 - 0.08, wallZ + 0.02, wallZ + 0.16), 'crate', '#d8cfc2');
+        for (let x = cx - winW / 2 + 0.07; x < cx + winW / 2 - 0.05; x += 0.1) {
+          extra.push({ kind: 'fl-sprig~snow', p: [x, winY - winH / 2 - 0.07, wallZ + 0.09], r: [0, r() * 6, 0.5], s: 1.2, c: '#3f5a44' });
+          if (r() < 0.6) extra.push({ kind: 'fl-bud~snow', p: [x + 0.03, winY - winH / 2 - 0.05, wallZ + 0.12], r: [0, r() * 6, 0], s: 0.5, c: '#a8323a' });
+        }
+        add(softSnow(cx - winW / 2, cx + winW / 2, wallZ + 0.03, winY - winH / 2 - 0.08, wallZ + 0.15, winY - winH / 2 - 0.08, 0.04), 'snow', '#ffffff', 'snow');
+      }
+    }
     if (st.loft === 'balcony') {
       const bz = CF + 0.42;
       add(block(-hw + 0.05, hw - 0.05, G, G + 0.07, CF - 0.1, bz + 0.04), 'carved', '#dccab4');
@@ -192,9 +219,30 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
         const x = -hw + 0.1 + (i * (W - 0.2)) / n;
         add(lathe([[0.022, 0], [0.032, 0.08], [0.018, 0.2], [0.034, 0.38], [0.018, 0.56], [0.03, 0.66], [0.022, 0.71]], x, G + 0.07, bz, 6), 'carved', '#e4d2bc');
       }
-      for (const x of [-hw + 0.08, hw - 0.08]) add(block(x - 0.05, x + 0.05, G, E + 0.05, bz - 0.05, bz + 0.05), 'carved');
+      // posts up to the roof (never through it)
+      for (const x of [-hw + 0.08, hw - 0.08]) add(block(x - 0.05, x + 0.05, G, Math.min(E + 0.05, roofY(x, bz)), bz - 0.05, bz + 0.05), 'carved');
     }
+    if (st.loft === 'gallery') {
+      // Kullu woollens: a drying rail under the eaves with a Kullu shawl and a few woollens airing
+      const gz = CF + 0.38, gy = G + 0.95;
+      add(cylinder(0, -hw + 0.1, hw - 0.1, 0, 0.022, 0.022, 8).rotateZ(-Math.PI / 2).translate(0, gy, gz), 'carved');
+      for (const x of [-hw + 0.15, hw - 0.15]) add(block(x - 0.03, x + 0.03, G - 0.05, gy + 0.02, gz - 0.42, gz + 0.03).rotateX(0), 'carved');
+      add(softSnow(-hw + 0.1, hw - 0.1, gz - 0.02, gy + 0.02, gz + 0.02, gy + 0.02, 0.025), 'snow', '#ffffff', 'snow');
+      extra.push({ kind: 'hang-kullu', p: [-0.55, gy, gz], s: [1.6, 1.1, 1], c: '#ffffff' });
+      extra.push({ kind: 'hang-wool', p: [0.35, gy, gz], s: [0.9, 0.8, 1], c: '#a33a32' });
+      extra.push({ kind: 'hang-blanket', p: [0.95, gy, gz], s: [0.7, 0.7, 1], c: '#ffffff' });
+    }
+    // a gap between the wall top and the roof (side-gabled shops): close it with a timber wall plate
+    if (st.roof === 'gable-side') add(block(-hw, hw, E - 0.02, roofY(0, wallZ) + 0.08, wallZ - 0.1, wallZ), 'timber', '#e0d8cc');
   }
+  // the chimney: a stone stack behind the ridge, with a slate cap and snow; its smoke anchor is exported (animation system)
+  const chx = (bladeSide > 0 ? -1 : 1) * hw * 0.42, chz = st.roof === 'gable-front' ? -hd * 0.45 : zc - 0.55;
+  const chBase = roofY(chx, chz) - 0.1, chTop = Math.max(d.roof.ridgeY + 0.35, chBase + 0.7);
+  add(block(chx - 0.22, chx + 0.22, chBase, chTop, chz - 0.2, chz + 0.2), 'stone', '#d0c8bc');
+  add(block(chx - 0.27, chx + 0.27, chTop, chTop + 0.06, chz - 0.25, chz + 0.25), 'slate');
+  add(softSnow(chx - 0.26, chx + 0.26, chz - 0.24, chTop + 0.06, chz + 0.24, chTop + 0.06, 0.05), 'snow', '#ffffff', 'snow');
+  add(block(chx - 0.22, chx + 0.22, chBase, chTop, chz - 0.2, chz + 0.2), 'stone', '#a8a090', 'far');
+  const chimney: [number, number, number] = [chx, chTop + 0.12, chz];
 
   /* ---------- roof ---------- */
   const tan = Math.tan((st.pitchDeg * Math.PI) / 180), ov = st.overhang;
@@ -396,7 +444,7 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   add(quad(2 * openX, lintelY - counterH, 0, (lintelY + counterH) / 2, CF - 0.1), 'glowFar', '#ffffff', 'far', false);
   add(atlasUV(quad(signW, signH, 0, signY, CF + 0.045), regionUV(`main:${s.id}`, 2)), 'atlas', '#ffffff', 'far', false);
   for (const flip of [false, true]) add(atlasUV(quad(bs, bs, 0, 0, 0, 0, flip ? -Math.PI / 2 : Math.PI / 2), regionUV(`blade:${s.id}`, 2)).translate(bx + (flip ? -0.025 : 0.025), by, bz), 'atlas', '#ffffff', 'far', false);
-  if (st.loft !== 'none') add(quad(0.9, 0.6, 0, G + 0.75, CF + (st.loft === 'balcony' ? -0.11 : 0.01)), 'glow', '#ffffff', 'far', false);
+  if (st.loft !== 'none') for (const cx of st.loft === 'lattice' ? [-0.62, 0.62] : [0]) add(quad(d.win.w, d.win.h, cx, d.win.y, d.win.z - 0.05), 'glow', '#ffffff', 'far', false);
 
   const halos: Glow[] = [
     { ...lamp, size: 0.9, strength: state === 'opening_soon' ? 0.8 : 1 },
@@ -410,7 +458,8 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   if (garden) for (const [i, b] of garden.bulbs.entries()) if (i % 3 === 0) halos.push({ x: b[0], y: b[1], z: b[2], size: 0.32, strength: 0.55 });
   groundPools.push(...spots);
   const tint = (c: string) => '#' + new THREE.Color(c).multiply(new THREE.Color(pal.glow)).getHexString();
-  return { parts: k.merged(), goods, garden, steam, halos, pools: groundPools, blade, dims: d, haloColour: tint('#ffd8ac'), poolColour: tint(pal.pool) };
+  goods.push(...extra);
+  return { parts: k.merged(), goods, garden, steam, chimney, lattice, halos, pools: groundPools, blade, dims: d, haloColour: tint('#ffd8ac'), poolColour: tint(pal.pool) };
 }
 
 /**

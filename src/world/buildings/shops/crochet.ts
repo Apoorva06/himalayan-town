@@ -14,6 +14,7 @@ import type { Dims } from './build';
 import type { Inst } from './goods';
 import { ShopKit, atlasUV, block, cylinder, lathe, quad, setBevel } from './kit';
 import { regionUV } from './signs';
+import { flowerGeometry } from './crochetGeo';
 
 /* ---------- palette: soft, warm pastels (not candy) ---------- */
 export const GARDEN = {
@@ -71,7 +72,7 @@ function mergeColoured(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
 const ORANGE: [number, number, number] = [1.0, 0.55, 0.22], GOLD: [number, number, number] = [1.0, 0.85, 0.45];
 
 /** Flower kinds, unit size about 5-8 cm across; their material is the crochet stitch (instance colour = petal colour). */
-export const FLOWER_GEOMETRY: Record<string, () => THREE.BufferGeometry> = {
+export const FLOWER_GEOMETRY_OLD: Record<string, () => THREE.BufferGeometry> = {
   // roses and camellias for bouquets and garlands
   'fl-rose': () => rosette(0.04),
   // five petals with a coloured eye: padam (cherry blossom), harsingar (orange tube), anemone-like jewellery flowers
@@ -93,7 +94,7 @@ export const FLOWER_GEOMETRY: Record<string, () => THREE.BufferGeometry> = {
   'fl-leaf': () => withColour(new THREE.CircleGeometry(0.03, 6).scale(0.55, 1, 1).rotateX(-Math.PI / 2 + 0.3).translate(0, 0, 0.028), () => [1, 1, 1]),
   'fl-sprig': () => mergeColoured([0, 1, 2, 3].map((i) => withColour(new THREE.ConeGeometry(0.014, 0.06, 5).rotateZ(-Math.PI / 2 + (i % 2 ? 0.5 : -0.5)).translate(0.02 + i * 0.03, 0, 0), () => [1, 1, 1]))),
   // yarn ball (the wool texture reads as wound yarn)
-  yarn: () => withColour(new THREE.SphereGeometry(0.06, 10, 7), () => [1, 1, 1]),
+  yarn: () => withColour(new THREE.SphereGeometry(0.06, 8, 6), () => [1, 1, 1]),
   // kraft paper cone for a bouquet (open top), and a jewellery box with its cream card
   kraft: () => withColour(new THREE.ConeGeometry(0.11, 0.3, 9, 1, true).rotateX(Math.PI).translate(0, 0.15, 0), () => [1, 1, 1]),
   jbox: () => { setBevel(0.004); const g = block(-0.06, 0.06, 0, 0.025, -0.075, 0.075); setBevel(0); return withColour(g, () => [1, 1, 1]); },
@@ -101,9 +102,17 @@ export const FLOWER_GEOMETRY: Record<string, () => THREE.BufferGeometry> = {
   bulb: () => withColour(new THREE.SphereGeometry(0.022, 7, 5).scale(1, 1.3, 1), () => [1, 1, 1]),
 };
 
+/** Crochet kinds, round 2 (crochetGeo.ts): thick, rolled and pillowed forms; '~snow' and '~lite' use the lighter version. */
+const CROCHET_KINDS = ['fl-rose', 'fl-five', 'fl-harsingar', 'fl-buransh', 'fl-tulip', 'fl-bud', 'fl-leaf', 'fl-sprig', 'fl-poinsettia'];
+export const FLOWER_GEOMETRY: Record<string, () => THREE.BufferGeometry> = {
+  ...Object.fromEntries(CROCHET_KINDS.map((k) => [k, () => flowerGeometry(k)])),
+  yarn: FLOWER_GEOMETRY_OLD.yarn, kraft: FLOWER_GEOMETRY_OLD.kraft, jbox: FLOWER_GEOMETRY_OLD.jbox, jcard: FLOWER_GEOMETRY_OLD.jcard, bulb: FLOWER_GEOMETRY_OLD.bulb,
+};
+export const FLOWER_GEOMETRY_LITE: Record<string, () => THREE.BufferGeometry> = Object.fromEntries(CROCHET_KINDS.map((k) => [k, () => flowerGeometry(k, true)]));
+
 /** Material per goods kind added here (the batch looks these up). */
 export const FLOWER_MAT: Record<string, string> = {
-  'fl-rose': 'crochet', 'fl-bud': 'crochet', 'fl-five': 'crochet', 'fl-harsingar': 'crochet', 'fl-buransh': 'crochet', 'fl-poinsettia': 'crochet', 'fl-leaf': 'crochet', 'fl-sprig': 'crochet',
+  'fl-rose': 'crochet', 'fl-tulip': 'crochet', 'fl-bud': 'crochet', 'fl-five': 'crochet', 'fl-harsingar': 'crochet', 'fl-buransh': 'crochet', 'fl-poinsettia': 'crochet', 'fl-leaf': 'crochet', 'fl-sprig': 'crochet',
   yarn: 'wool', kraft: 'kraft', jbox: 'jbox', jcard: 'jbox', bulb: 'bulb',
 };
 
@@ -164,23 +173,25 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
   const PASTEL = [GARDEN.rose, GARDEN.rose, GARDEN.blush, GARDEN.blush, GARDEN.cream, GARDEN.lilac, GARDEN.lilac, GARDEN.padam, GARDEN.sage];
   const flower = (p: [number, number, number], scale = 1, outside = false, kind?: string, colour?: string) => {
-    const kd = kind ?? pick(['fl-rose', 'fl-rose', 'fl-rose', 'fl-five', 'fl-bud', 'fl-buransh', 'fl-harsingar']);
-    const c = colour ?? (kd === 'fl-buransh' ? GARDEN.buransh : kd === 'fl-harsingar' ? GARDEN.harsingar : kd === 'fl-poinsettia' ? GARDEN.poinsettia : pick(PASTEL));
-    out.push({ kind: outside ? `${kd}~snow` : kd, p, r: [jit(0.5) + (outside ? 0.9 : 0), r() * 6, jit(0.4)], s: scale * (0.85 + r() * 0.35), c });
+    const kd = kind ?? pick(['fl-rose', 'fl-rose', 'fl-rose', 'fl-five', 'fl-five', 'fl-tulip', 'fl-bud', 'fl-buransh', 'fl-harsingar']);
+    const base = colour ?? (kd === 'fl-buransh' ? GARDEN.buransh : kd === 'fl-harsingar' ? GARDEN.harsingar : pick(PASTEL));
+    // thread dye lots: each flower a touch lighter, darker or warmer than its neighbours
+    const c = '#' + new THREE.Color(base).offsetHSL(jit(0.012), jit(0.05), jit(0.04)).getHexString();
+    out.push({ kind: outside ? `${kd}~snow` : kd, p, r: [jit(0.5) + (outside ? 0.9 : 0), r() * 6, jit(0.4)], s: 0.72 * scale * (0.85 + r() * 0.3), c });
   };
   const leaf = (p: [number, number, number], outside = false) => out.push({ kind: outside ? 'fl-leaf~snow' : 'fl-leaf', p, r: [jit(0.6), r() * 6, jit(0.6)], s: 0.9 + r() * 0.4, c: pick([GARDEN.leaf, GARDEN.sage, '#7a9a66']) });
   const bulbs: [number, number, number][] = [];
 
   /** A garland between two points: a soft catenary of flowers, leaves and deodar sprigs. */
-  const garland = (a: [number, number, number], b: [number, number, number], sag: number, step = 0.065) => {
+  const garland = (a: [number, number, number], b: [number, number, number], sag: number, step = 0.095) => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
     for (let i = 0; i <= n; i++) {
       const t = i / n, y = a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag;
       const p: [number, number, number] = [a[0] + (b[0] - a[0]) * t + jit(0.02), y + jit(0.02), a[2] + (b[2] - a[2]) * t + jit(0.02)];
       if (i % 3 === 1) out.push({ kind: 'fl-sprig~snow', p, r: [0, r() * 6, jit(0.5)], s: 1.1, c: GARDEN.deodar });
       else flower(p, 2.6, true);
-      if (i % 2) flower([p[0] + jit(0.03), p[1] - 0.06 + jit(0.02), p[2] + 0.03], 1.9, true);
-      leaf([p[0] + jit(0.04), p[1] - 0.04, p[2] + 0.02], true);
+      if (i % 5 === 0) flower([p[0] + jit(0.03), p[1] - 0.06 + jit(0.02), p[2] + 0.03], 2.0, true, 'fl-bud');
+      if (i % 2 === 0) leaf([p[0] + jit(0.04), p[1] - 0.04, p[2] + 0.02], true);
     }
   };
   /** String lights: bulbs hanging from a wire along a catenary. */
@@ -246,7 +257,7 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
   for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.3; leaf([hb[0] + Math.cos(a) * 0.15, hb[1] + 0.1, hb[2] + Math.sin(a) * 0.15], true); }
 
   // the loft window: a lace curtain (tied to the sides) and bouquets on the sill behind it
-  const winY = G + 0.75, wallZ = CF - 0.12, winW = Math.min(1.5, d.W - 1.6);
+  const { y: winY, z: wallZ, w: winW } = d.win;
   const lace: GardenExtras['lace'] = [
     { x: -winW / 2 + 0.2, y: winY, z: wallZ - 0.05, w: 0.4, h: 0.72, ry: 0 },
     { x: winW / 2 - 0.2, y: winY, z: wallZ - 0.05, w: 0.4, h: 0.72, ry: 0 },
@@ -277,11 +288,11 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
 
   /** A bouquet: kraft cone with 5-9 crochet flowers and leaves. */
   const bouquet = (x: number, y: number, z: number, tilt = 0, big = 1) => {
-    out.push({ kind: 'kraft', p: [x, y, z], r: [tilt, r() * 6, jit(0.1)], s: big, c: pick([GARDEN.kraft, '#d6b48a', '#efe6d6']) });
-    const n = Math.round((11 + Math.floor(r() * 4)) * Math.min(1.6, big)), theme = pick([['fl-rose', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-five', 'fl-sprig', 'fl-rose']]);
+    out.push({ kind: 'kraft', p: [x, y, z], r: [tilt, r() * 6, jit(0.1)], s: big * 0.75, c: pick([GARDEN.kraft, '#d6b48a', '#efe6d6']) });
+    const n = Math.round((5 + Math.floor(r() * 3)) * Math.min(1.3, big)), theme = pick([['fl-rose', 'fl-bud'], ['fl-tulip', 'fl-tulip', 'fl-bud'], ['fl-rose', 'fl-five', 'fl-bud'], ['fl-harsingar', 'fl-rose'], ['fl-tulip', 'fl-rose', 'fl-five'], ['fl-buransh', 'fl-rose', 'fl-bud'], ['fl-five', 'fl-sprig', 'fl-rose']]);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + r();
-      const ring = i === 0 ? 0 : i < n / 2 ? 1 : 1.9, kd = pick(theme), p: [number, number, number] = [x + Math.cos(a) * 0.05 * big * ring * 1.2, y + 0.3 * big + (2 - ring) * 0.03 * big + jit(0.015), z + Math.sin(a) * 0.05 * big * ring * 1.2 + tilt * 0.08];
+      const ring = i === 0 ? 0 : i < n / 2 ? 1 : 1.9, kd = pick(theme), p: [number, number, number] = [x + Math.cos(a) * 0.065 * big * ring * 1.2, y + 0.23 * big + (2 - ring) * 0.035 * big + jit(0.015), z + Math.sin(a) * 0.065 * big * ring * 1.2 + tilt * 0.08];
       if (kd === 'fl-sprig') out.push({ kind: 'fl-sprig', p, r: [0, r() * 6, 0.6], c: GARDEN.deodar });
       else flower(p, 2.6 + big * 1.2, false, kd);
     }
@@ -328,7 +339,7 @@ export function buildGarden(s: ShopDef, state: ShopState, d: Dims, k: ShopKit, o
     const kd = pick(['fl-five', 'fl-rose', 'fl-buransh', 'fl-harsingar', 'fl-five']);
     const col = kd === 'fl-five' ? pick([GARDEN.cream, GARDEN.padam, GARDEN.lilac, GARDEN.sky]) : undefined;
     const pair = r() < 0.6;
-    for (const ex of pair ? [-0.022, 0.022] : [0]) out.push({ kind: kd, p: [x + ex, y + 0.06, z - 0.012], r: [1.0, 0, 0], s: 0.42, c: col ?? (kd === 'fl-buransh' ? GARDEN.buransh : kd === 'fl-harsingar' ? GARDEN.harsingar : pick([GARDEN.rose, GARDEN.blush])) });
+    for (const ex of pair ? [-0.022, 0.022] : [0]) out.push({ kind: `${kd}~lite`, p: [x + ex, y + 0.06, z - 0.012], r: [1.0, 0, 0], s: 0.36, c: col ?? (kd === 'fl-buransh' ? GARDEN.buransh : kd === 'fl-harsingar' ? GARDEN.harsingar : pick([GARDEN.rose, GARDEN.blush])) });
   }
   // a little tiered stand with brooches at one end
   k.add('interior', 'plaster', lathe([[0.0, 0], [0.12, 0], [0.12, 0.02], [0.02, 0.02], [0.02, 0.16], [0.08, 0.16], [0.08, 0.18], [0.0, 0.18]], cx1 - 0.2, counterH, cz, 14), white);

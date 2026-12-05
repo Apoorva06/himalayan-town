@@ -105,6 +105,30 @@ describe('states, lights and budgets', { timeout: 60000 }, () => {
     expect(buildShop('kahwa').steam).not.toBeNull();
     expect(getShop('everlasting-garden').purchase?.enabled).toBe(false);
   });
+  it('heights: the agreed mix, chimneys with smoke anchors above the roof, and varied rooflines side by side', () => {
+    const storeys = Object.fromEntries(SHOPS.map((s) => [s.id, s.style.storeys]));
+    expect(storeys).toEqual({ pashmina: 2, 'kashmiri-crafts': 2, kahwa: 1.5, woollens: 1.5, 'everlasting-garden': 2, popup: 1 });
+    for (const s of SHOPS) { const b = buildShop(s.id); expect(b.chimney[1]).toBeGreaterThan(b.dims.roof.ridgeY); }
+    // the preview's street (the order V04 is expected to keep on each side): neighbours never share a roofline
+    const sides = [['pashmina', 'kahwa', 'everlasting-garden'], ['kashmiri-crafts', 'woollens', 'popup']];
+    const line = (id: string) => { const st = getShop(id).style; return `${st.storeys}|${st.roof}|${st.pitchDeg}`; };
+    for (const side of sides) for (let i = 1; i < side.length; i++) {
+      expect(line(side[i])).not.toBe(line(side[i - 1]));
+      expect(getShop(side[i]).style.storeys).not.toBe(getShop(side[i - 1]).style.storeys);
+    }
+  });
+  it('sightline: nothing above head height reaches more than 1.3 m into the street (the view to the square stays open)', () => {
+    for (const s of SHOPS) for (const st of SHOP_STATES) {
+      const b = buildShop(s.id, st), limit = b.dims.CF + 1.3;
+      for (const [group, byMat] of b.parts) {
+        if (group === 'interior') continue;
+        for (const g of byMat.values()) {
+          const p = g.getAttribute('position');
+          for (let i = 0; i < p.count; i++) if (p.getY(i) > 2.4) expect(p.getZ(i), `${s.id} ${group}`).toBeLessThanOrEqual(limit);
+        }
+      }
+    }
+  });
   it('no real point lights: one declared light source per shop, as data', () => {
     for (const s of SHOPS) {
       const src = shopLightSource(s.id, { x: 3, z: 4, rotY: 1 });

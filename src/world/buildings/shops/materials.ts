@@ -8,7 +8,8 @@ import * as THREE from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../../materials';
 import { ATLAS_SIZE, atlasFile, drawAtlas, loadShopFonts } from './signs';
-import { crochetNormalMap, laceTexture } from './crochet';
+import { laceTexture } from './crochet';
+import { fringeAlphaMap, stitchNormalMap } from './crochetGeo';
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
 
@@ -87,15 +88,26 @@ function bakeLit<T extends THREE.MeshStandardMaterial>(m: T, colour: string, bas
   return m;
 }
 
+/** Yarn sheen: a soft, light rim where the surface turns away from the eye (fibres catching light), matte elsewhere. */
+function fibreSheen<T extends THREE.MeshStandardMaterial>(m: T): T {
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\tfloat shopRim = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.5);\n\ttotalEmissiveRadiance += diffuseColor.rgb * shopRim * 0.18;');
+  };
+  m.customProgramCacheKey = () => 'shopFibre';
+  return m;
+}
+
 /** Snow dusting: upward-facing parts (world normal) mixed towards snow white. */
 function snowDusted<T extends THREE.MeshStandardMaterial>(m: T): T {
-  m.onBeforeCompile = (shader) => {
+  const prev = m.onBeforeCompile, prevKey = m.customProgramCacheKey.bind(m);
+  m.onBeforeCompile = (shader, renderer) => {
+    prev.call(m, shader, renderer);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSnowN;')
       .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n#ifdef USE_INSTANCING\n\tvSnowN = normalize((modelMatrix * instanceMatrix * vec4(objectNormal, 0.0)).xyz);\n#else\n\tvSnowN = normalize((modelMatrix * vec4(objectNormal, 0.0)).xyz);\n#endif');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSnowN;')
       .replace('#include <color_fragment>', '#include <color_fragment>\n\tdiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.99), smoothstep(0.5, 0.92, vSnowN.y) * 0.8);');
   };
-  m.customProgramCacheKey = () => 'shopSnowDust';
+  m.customProgramCacheKey = () => `${prevKey()}|shopSnowDust`;
   return m;
 }
 
@@ -146,8 +158,9 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   goods.saffron = new THREE.MeshStandardMaterial({ name: 'shops_saffron', color: '#a8281a', roughness: 0.85, emissive: '#c83a14', emissiveIntensity: 0.35 });
   // the Everlasting Garden: crochet (own stitch normal map, instance colour x vertex colour), and the same with a snow
   // dusting on upward faces for the outdoor garlands; jewellery boxes and cards; string-light bulbs; the lace curtain
-  const stitch = crochetNormalMap();
-  const crochet = () => new THREE.MeshStandardMaterial({ name: 'shops_crochet', color: '#ffffff', vertexColors: true, normalMap: stitch, normalScale: new THREE.Vector2(0.9, 0.9), roughness: 0.92, side: THREE.DoubleSide });
+  const stitch = stitchNormalMap(), fringe = fringeAlphaMap();
+  // matte cotton yarn: the stitch relief, an alpha-tested fibre fringe on the petal edges, a soft fibre rim sheen
+  const crochet = () => fibreSheen(new THREE.MeshStandardMaterial({ name: 'shops_crochet', color: '#ffffff', vertexColors: true, normalMap: stitch, normalScale: new THREE.Vector2(1.1, 1.1), roughness: 0.95, alphaMap: fringe, alphaTest: 0.5, side: THREE.DoubleSide }));
   goods.crochet = bakeLit(crochet(), '#ffc8a0', 0.62, 'inside');
   goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffd2a6', 0.4, 'inside');
   goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffc890', 0.6, 'inside');

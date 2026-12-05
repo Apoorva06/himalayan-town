@@ -11,6 +11,7 @@ import { bladeBoard, buildShop, type Glow } from './build';
 import { GLB_PROPS, type Inst } from './goods';
 import { goodsBatchFor, instMatrix, releaseGoodsBatch } from './goodsBatch';
 import { shopMaterials } from './materials';
+import { latticeTexture } from '../houseOfFortune/signs';
 
 export interface ShopProps {
   /** Shop id from shops.json. */
@@ -75,6 +76,12 @@ function Glows({ spots, colour, facing }: { spots: Glow[]; colour: string; facin
   return <instancedMesh ref={ref} args={[unitPlane, glowMaterial(!facing), spots.length]} frustumCulled={!facing} renderOrder={facing ? 4 : 2} />;
 }
 
+let latticeMat: THREE.MeshStandardMaterial | null = null;
+function latticeMaterial(): THREE.MeshStandardMaterial {
+  latticeMat ??= new THREE.MeshStandardMaterial({ name: 'shops_pinjrakari', map: latticeTexture(), color: '#d8b89a', roughness: 0.7, alphaTest: 0.5, side: THREE.DoubleSide });
+  return latticeMat;
+}
+
 /** Samovar steam: a few soft sprites rising, swelling and fading (additive; positions updated per frame, no React state). */
 function Steam({ at }: { at: [number, number, number] }) {
   const ref = useRef<THREE.InstancedMesh>(null);
@@ -129,6 +136,11 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
   const blade = useMemo(() => bladeBoard(id), [id]);
   const mats = useMemo(() => shopMaterials(gl), [gl]);
   const glbs = useMemo(() => built.goods.filter((i) => i.kind.startsWith('glb:')), [built]);
+  // Kashmiri pinjrakari lattice over the upper windows (the House of Fortune's own-work lattice texture, alpha-tested)
+  const pinjra = useMemo(() => {
+    if (!built.lattice.length) return null;
+    return mergeGeometries(built.lattice.map((l) => { const g = new THREE.PlaneGeometry(l.w, l.h); const uv = g.getAttribute('uv') as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * l.w) / 0.24, (uv.getY(i) * l.h) / 0.24); return g.translate(l.x, l.y, l.z); }), false);
+  }, [built]);
   // the Everlasting Garden's lace curtain: alpha-tested crochet lace, UVs at 22 cm per repeat
   const lace = useMemo(() => {
     if (!built.garden) return null;
@@ -187,7 +199,7 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
   useEffect(() => () => { for (const byMat of built.parts.values()) for (const g of byMat.values()) g.dispose(); }, [built]);
 
   return (
-    <group ref={root} position={position} rotation={[0, rotationY, 0]} name={`shop:${id}`} userData={{ shop: id, state }}>
+    <group ref={root} position={position} rotation={[0, rotationY, 0]} name={`shop:${id}`} userData={{ shop: id, state, chimney: built.chimney }}>
       <group ref={close} name="close">
         {meshes('shell', mats.outside)}
         {meshes('interior', mats.inside)}
@@ -200,6 +212,7 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
         <Glows spots={built.pools} colour={built.poolColour} facing={false} />
         {built.steam && <Steam at={built.steam} />}
         {lace && <mesh geometry={lace} material={mats.inside.lace} />}
+        {pinjra && <mesh geometry={pinjra} material={latticeMaterial()} />}
         {glbs.length > 0 && <Suspense fallback={null}><GlbProps list={glbs} /></Suspense>}
       </group>
       <group ref={far} name="far" visible={false}>

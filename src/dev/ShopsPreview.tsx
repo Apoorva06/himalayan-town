@@ -91,10 +91,11 @@ const walker = { x: 0, z: 0, heading: 0 };
 
 function shotCamera(name: string): { pos: [number, number, number]; look: [number, number, number]; fov: number } | null {
   const street = (s: number, side: number, h: number) => { const p = streetAt(s); return [p.x - Math.sin(p.dir) * side, h, p.z + Math.cos(p.dir) * side] as [number, number, number]; };
+  if (name === 'arrival') return { pos: street(-16, 0.3, 1.65), look: street(34, 0, 5), fov: 55 };
   if (name === 'street') return { pos: street(-9, 0.6, 1.65), look: street(9, -0.4, 2.3), fov: 50 };
   if (name === 'street-back') return { pos: street(24, -0.5, 1.65), look: street(6, 0.3, 2.3), fov: 50 };
   if (name === 'aerial') return { pos: street(-6, 9, 14), look: street(8, 0, 0), fov: 50 };
-  const m = name.match(/^(front|window|sign|far|side|approach|loft|table|counter|door)-(.+)$/);
+  const m = name.match(/^(front|window|sign|far|side|approach|loft|table|counter|door|flowers)-(.+)$/);
   if (!m) return null;
   const pl = PLACEMENTS.find((p) => p.id === m[2]);
   if (!pl) return null;
@@ -102,6 +103,7 @@ function shotCamera(name: string): { pos: [number, number, number]; look: [numbe
   if (m[1] === 'approach') return { pos: w(-9, 1.65, 11), look: w(0, 2.4, 1.2), fov: 48 };
   if (m[1] === 'loft') return { pos: w(0.3, 3.2, 4.6), look: w(0, 4.2, 1.6), fov: 45 };
   if (m[1] === 'door') { const sh = SHOPS.find((x) => x.id === m[2])!, dx = sh.style.door * (sh.footprint.width / 2 - 0.36 - 0.39); return { pos: w(dx * 0.6, 1.55, 3.6), look: w(dx, 1.35, 1.7), fov: 48 }; }
+  if (m[1] === 'flowers') return { pos: w(0.6, 1.25, 2.3), look: w(-0.2, 1.15, 1.45), fov: 40 };
   if (m[1] === 'counter') return { pos: w(0.15, 1.5, 2.45), look: w(0, 1.1, -1.3), fov: 62 };
   if (m[1] === 'table') return { pos: w(0.2, 1.55, 2.75), look: w(0, 0.95, 1.5), fov: 50 };
   if (m[1] === 'front') return { pos: w(0, 1.65, 8.5), look: w(0, 2.3, 0.8), fov: 45 };
@@ -150,6 +152,18 @@ function ShotCam() {
   return null;
 }
 
+/** Stand-in for the square's Christmas tree (16.6 m with its topper) down the street, for the sightline check. */
+function ChristmasTree() {
+  const p = streetAt(40);
+  return (
+    <group position={[p.x, 0, p.z]}>
+      {[0, 1, 2, 3, 4].map((j) => <mesh key={j} position={[0, 3 + j * 2.6, 0]}><coneGeometry args={[4.2 - j * 0.8, 4.6, 12]} /><meshStandardMaterial color="#2f4a36" emissive="#ffcf8a" emissiveIntensity={0.12} roughness={1} /></mesh>)}
+      <mesh position={[0, 16.2, 0]}><sphereGeometry args={[0.4, 12, 8]} /><meshBasicMaterial color="#ffe6b0" /></mesh>
+      <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[9, 24]} /><meshBasicMaterial color="#ffd8a0" transparent opacity={0.25} /></mesh>
+    </group>
+  );
+}
+
 /** Snowy ground, the cobbled street ribbon along the arc, a few deodar-dark backdrops and falling snow. */
 function Surroundings({ time }: { time: Time }) {
   const gl = useThree((s) => s.gl);
@@ -189,6 +203,7 @@ function Surroundings({ time }: { time: Time }) {
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10, -0.005, 4]} material={ground}><planeGeometry args={[160, 160]} /></mesh>
       <mesh geometry={ribbon} material={street} />
+      <ChristmasTree />
       {backdrops.map((b, i) => <group key={i} position={[b.x, 0, b.z]} scale={0.8 + (i % 3) * 0.15}>{[0, 1, 2, 3].map((j) => <mesh key={j} position={[0, 2 + j * 1.9, 0]}><coneGeometry args={[2.6 - j * 0.55, 3.2, 9]} /><meshStandardMaterial color={j % 2 ? '#3f5c48' : '#36503f'} roughness={1} /></mesh>)}</group>)}
       <points ref={flakes} geometry={flakeGeo}><pointsMaterial color={time === 'dusk' ? '#ffffff' : '#dfe6f4'} size={0.06} map={flakeMap} transparent opacity={0.85} depthWrite={false} /></points>
     </group>
