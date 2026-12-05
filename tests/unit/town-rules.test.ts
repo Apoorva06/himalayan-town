@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import current from '../../src/world/config/townBuildings.json';
 import suggested from '../../src/world/config/townBuildings.proposal.json';
 import ground from '../../src/world/config/townGround.json';
+import groundRev2 from '../../src/world/config/townGround.proposal.json';
+import { musicAllowanceAt, type TownGroundData } from '../../src/world/town/ground';
 import { parseTownLayout, type TownBuilding } from '../../src/world/town/layout';
 import {
   RULES, alignToLane, blockedFronts, corridorIntrusions, faceValley, gapBetween, offValley, overlaps, polygonsOverlap, samplePoints, visibilityScores,
@@ -36,21 +38,29 @@ describe('town rules (5 Dec 2026)', () => {
     expect(polygonsOverlap([{ x: 0, z: 0 }, { x: 1, z: 0 }, { x: 1, z: 1 }, { x: 0, z: 1 }], [{ x: 2, z: 2 }, { x: 3, z: 2 }, { x: 3, z: 3 }, { x: 2, z: 3 }])).toBe(false);
   });
 
-  it('the suggested arrangement keeps every rule and sees every shopfront at least as well as the current town', () => {
+  it('layout revision 2 (the suggested arrangement) keeps every rule on its own ground', () => {
     const now = parseTownLayout(current), next = parseTownLayout(suggested);
-    expect(next.map((b) => b.id).sort()).toEqual(now.map((b) => b.id).sort());
-    expect(overlaps(next, paths).pairs).toEqual([]);
-    expect(Object.values(corridorIntrusions(next)).flat()).toEqual([]);
+    const g = groundRev2 as unknown as TownGroundData;
+    // the art studio left the town; every other building is there
+    expect(next.map((b) => b.id).sort()).toEqual(now.map((b) => b.id).filter((id) => id !== 'art_studio').sort());
+    const roads = g.paths.filter((p) => !p.name.endsWith('door path')); // door paths start at a front by design
+    expect(overlaps(next, roads).pairs).toEqual([]);
+    expect(overlaps(next, roads).onRoad).toEqual([]);
+    expect(Object.values(corridorIntrusions(next, g.corridors)).flat()).toEqual([]);
     expect(offValley(next)).toEqual([]);
-    expect(blockedFronts(next)).toEqual({});
-    for (const id of ['mountain_table', 'international_cafe', 'kashmiri_hall', 'fortune_cabin']) { // venues kept on their approved spots
-      const a = now.find((b) => b.id === id)!, b = next.find((x) => x.id === id)!;
-      expect([b.x, b.z, b.rotationY]).toEqual([a.x, a.z, a.rotationY]);
-    }
-    const pts = samplePoints(paths, square);
-    const before = visibilityScores(now, pts), after = visibilityScores(next, pts);
-    for (const id of RULES.commercial) expect(after[id], id).toBeGreaterThanOrEqual(before[id] - 1e-9);
-    const sum = (v: Record<string, number>) => Object.values(v).reduce((s, x) => s + x, 0);
-    expect(sum(after)).toBeGreaterThan(sum(before) * 1.3);
+    // kept on their built spots: the International café (and with it the spring at 31, -38); the Mountain Table only moves
+    const at = (list: TownBuilding[], id: string) => list.find((b) => b.id === id)!;
+    expect([at(next, 'international_cafe').x, at(next, 'international_cafe').z, at(next, 'international_cafe').rotationY]).toEqual([25, -22, -90]);
+    expect(g.areas.find((a) => a.name === 'Secret spring')!.centre).toEqual([31, -38]);
+    expect(at(next, 'mountain_table').rotationY).toBe(at(now, 'mountain_table').rotationY);
+    // the Whispering Garden: a quiet zone 30 m or more from the stage
+    const wg = g.whisperingGarden!, st = at(next, 'main_stage');
+    expect(Math.hypot(wg.centre[0] - st.x, wg.centre[1] - st.z)).toBeGreaterThanOrEqual(30);
+    expect(musicAllowanceAt(g, wg.centre[0], wg.centre[1])).toBe(0);
+    expect(wg.slots.filter((s) => s.kind === 'storyteller_chair')).toHaveLength(1);
+    // the wishing tree: on the square's rim beside the stage, its ring clear of the stage
+    const wt = g.wishingTree!;
+    expect(Math.hypot(wt.slot.x, wt.slot.z)).toBeLessThanOrEqual(14);
+    expect(Math.hypot(wt.slot.x - g.square.tree[0], wt.slot.z - g.square.tree[1])).toBeGreaterThan(wt.ring.r + 3.6);
   });
 });

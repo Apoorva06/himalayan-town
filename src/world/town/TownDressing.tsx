@@ -14,7 +14,9 @@ import { buildingMatrix } from './HouseBatches';
 import { TEST } from '../../app/testMode';
 import type { LightDirector } from './lightDirector';
 import type { HouseModel } from './layout';
+import { useGround } from './ground';
 
+/** The current town's roads and square (tests, onRoad); the scene follows the ground shown (useGround). */
 export const PATHS = ground.paths as Path[];
 export const SQUARE = ground.square.outline as [number, number][];
 
@@ -33,11 +35,12 @@ function groundMaterial(set: string, metres: number, tint: string, side: THREE.S
 }
 
 export function TownGround() {
-  const { field, roads, square } = useMemo(() => {
+  const g = useGround();
+  const { field, roads, square, bays } = useMemo(() => {
     const field = new THREE.PlaneGeometry(600, 600);
     field.attributes.uv.array.forEach((_, i, a) => { (a as Float32Array)[i] *= 600; });
     const roadsByKind: Record<string, THREE.BufferGeometry[]> = { paved: [], trodden: [] };
-    for (const p of PATHS) {
+    for (const p of g.paths) {
       const r = ribbon(p.points, p.width, p.kind === 'street' ? 0.03 : 0.025);
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(r.positions, 3));
@@ -46,11 +49,14 @@ export function TownGround() {
       g.setIndex(r.index);
       roadsByKind[p.kind === 'street' || p.kind === 'main' ? 'paved' : 'trodden'].push(g);
     }
-    const shape = new THREE.Shape(SQUARE.map(([x, z]) => new THREE.Vector2(x, -z)));
+    const shape = new THREE.Shape(g.square.outline.map(([x, z]) => new THREE.Vector2(x, -z)));
     const square = new THREE.ShapeGeometry(shape, 24);
     square.rotateX(-Math.PI / 2);
-    return { field, roads: roadsByKind, square };
-  }, []);
+    // paved bays of the square (the wishing tree's ribbon ring), a hair lower so the square wins where they overlap
+    const bays = (g.square.bays ?? []).map((b) => new THREE.CircleGeometry(b.r, 48).rotateX(-Math.PI / 2).translate(b.centre[0], 0.033, b.centre[1]));
+    return { field, roads: roadsByKind, square, bays };
+  }, [g]);
+  useEffect(() => () => { for (const geo of [field, ...roads.paved, ...roads.trodden, square, ...bays]) geo.dispose(); }, [field, roads, square, bays]);
   const mats = useMemo(() => {
     // packed snow over stone setts on the street and main paths, trodden snow on the lanes, flagstones in the square
     return {
@@ -66,13 +72,14 @@ export function TownGround() {
       {roads.paved.map((g, i) => <mesh key={`p${i}`} geometry={g} material={mats.paved} />)}
       {roads.trodden.map((g, i) => <mesh key={`t${i}`} geometry={g} material={mats.trodden} />)}
       <mesh geometry={square} material={mats.square} position-y={0.035} name="square" />
+      {bays.map((geo, i) => <mesh key={`b${i}`} geometry={geo} material={mats.square} name="square-bay" />)}
     </>
   );
 }
 
 /* ---------- lanterns ---------- */
 
-const glowTexture = (() => {
+export const glowTexture = (() => {
   let t: THREE.Texture | null = null;
   return () => {
     if (t) return t;
@@ -89,7 +96,8 @@ const glowTexture = (() => {
 
 export function Lanterns({ director }: { director?: LightDirector }) {
   const buildings = useTown((s) => s.buildings);
-  const spots = useMemo<Spot[]>(() => lanternSpots(PATHS, buildings), [buildings]);
+  const g = useGround();
+  const spots = useMemo<Spot[]>(() => lanternSpots(g.paths, buildings), [buildings, g]);
   const parts = useMemo(() => {
     const iron = createTownMaterial('iron-wrought');
     const flame = createEmissiveMaterial('lamp-flame');

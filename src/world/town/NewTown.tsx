@@ -18,13 +18,14 @@ import { Forest } from '../vegetation/Forest';
 import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
-import ground from '../config/townGround.json';
 import rules from '../config/townRules.json';
 import { obbDistance, setCollisionWorld, type Circle, type OrientedBox } from '../../physics/collision';
 import { townCamera } from '../cameraSpaces';
 import { buildTownCollision } from './colliders';
-import { clearTrees, distanceToPath, type Path } from './dressing';
-import { BulbStrings, ChimneySmoke, Lanterns, PATHS, SQUARE, TownGround } from './TownDressing';
+import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
+import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
+import { activeGround, areaOf, useGround, type TownGroundData } from './ground';
+import { WhisperingGardenSlot, WishingTreeSlot } from './slots';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
 import { Venue, venuesMounted, type LoadedVenue } from './venues';
@@ -36,17 +37,36 @@ import { INITIAL_BUILDINGS, useTown } from './store';
 import { DEG, venueDelta, type TownBuilding } from './layout';
 import { PARAMS } from '../../app/testMode';
 
-const area = (name: string) => ground.areas.find((a) => a.name === name)!;
-const TREE_AT = ground.square.tree as [number, number];
-const FIRE = area('Forest bonfire').centre, SPRING_AT = area('Secret spring').centre, SMALL = area('Small fire').centre;
-/** The forest as it is (no new trees), with the trees standing on a building, a road or the square taken out. */
-/** The forest as it is (no new trees), with the trees standing on a building, a road or the square taken out. */
-const keptTrees = (buildings: TownBuilding[]) => clearTrees(TREES, buildings, PATHS, SQUARE);
-const landmarkCircles = (trees: typeof TREES): Circle[] => [
-  { x: TREE_AT[0], z: TREE_AT[1], r: 3.6 }, { x: FIRE[0], z: FIRE[1], r: 1.6 }, { x: SMALL[0], z: SMALL[1], r: 1.0 }, { x: SPRING_AT[0], z: SPRING_AT[1], r: 3.4 },
-  ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
-];
-let currentTrees = keptTrees(INITIAL_BUILDINGS);
+/** The fir, the two fires and the spring of a ground. */
+function landmarks(g: TownGroundData) {
+  const at = (name: string) => areaOf(g, name)!.centre;
+  return { tree: g.square.tree, fire: at('Forest bonfire'), spring: at('Secret spring'), small: at('Small fire') };
+}
+/** Clear ground the forest keeps off: the square, its bays, the Whispering Garden and the wishing tree's ring. */
+function openGround(g: TownGroundData): [number, number][][] {
+  const disc = (c: [number, number], r: number) => Array.from({ length: 24 }, (_, i) => [c[0] + r * Math.cos(i * Math.PI / 12), c[1] + r * Math.sin(i * Math.PI / 12)] as [number, number]);
+  const out = [g.square.outline, ...(g.square.bays ?? []).map((b) => disc(b.centre, b.r + 1))];
+  const wg = g.whisperingGarden;
+  if (wg) out.push(Array.from({ length: 24 }, (_, i) => [wg.centre[0] + (wg.radius[0] + 1) * Math.cos(i * Math.PI / 12), wg.centre[1] + (wg.radius[1] + 1) * Math.sin(i * Math.PI / 12)] as [number, number]));
+  return out;
+}
+/** The forest as it is (no new trees), with the trees standing on a building, a road, the square or a garden taken out. */
+const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
+  const open = openGround(g);
+  return clearTrees(TREES, buildings, g.paths, g.square.outline).filter((t) => open.every((poly) => !inPolygon(poly, t.x, t.z)));
+};
+const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
+  const l = landmarks(g);
+  const wt = g.wishingTree;
+  const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
+  return [
+    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 }, { x: l.small[0], z: l.small[1], r: 1.0 }, { x: l.spring[0], z: l.spring[1], r: 3.4 },
+    ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
+    ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
+    ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
+  ];
+};
+let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
 export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0 };
@@ -72,7 +92,7 @@ function useTownCollision(director: LightDirector) {
   const rebuild = useCallback(() => {
     const buildings = useTown.getState().buildings;
     const colliders = Object.fromEntries(Object.entries(venues.current).map(([id, v]) => [id, v?.colliders]));
-    const built = buildTownCollision(buildings, colliders, landmarkCircles(currentTrees));
+    const built = buildTownCollision(buildings, colliders, landmarkCircles(currentTrees, activeGround()));
     // houses: their camera height by type (the footprint boxes come in building order)
     built.world.boxes.forEach((o) => {
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
@@ -97,30 +117,34 @@ function useTownCollision(director: LightDirector) {
 }
 
 /** Street mouth of the artisan street at a given z (for the string lights across it). */
-function streetAt(z: number): number {
-  const street = PATHS.find((p: Path) => p.kind === 'street')!.points;
+function streetAt(paths: Path[], z: number): number {
+  const street = paths.find((p: Path) => p.kind === 'street')!.points;
   let best = street[0];
   for (const p of street) if (Math.abs(p[1] - z) < Math.abs(best[1] - z)) best = p;
   return best[0];
 }
 
-const STREET_SPANS = [20, 27, 34, 41].map((z) => { const x = streetAt(z); return [[x - 4.4, 4.3, z], [x + 4.4, 4.3, z]] as [[number, number, number], [number, number, number]]; });
+const streetSpans = (paths: Path[]) => [20, 27, 34, 41].map((z) => { const x = streetAt(paths, z); return [[x - 4.4, 4.3, z], [x + 4.4, 4.3, z]] as [[number, number, number], [number, number, number]]; });
 
 function ShopAt({ b, i }: { b: TownBuilding; i: number }) {
   const s = SHOPS[i % SHOPS.length];
-  const live = useTown((st) => st.buildings.find((x) => x.id === b.id)!);
+  const live = useTown((st) => st.buildings.find((x) => x.id === b.id));
+  if (!live) return null;
   // the six entrance shops' themes (their own kit comes from worktree-shops; until then the old shop stands in)
   const theme = (rules.shopThemes as Record<string, string> | undefined)?.[b.id] ?? s.name;
   return <Shop position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
 }
 
 function StageAt({ b }: { b: TownBuilding }) {
-  const live = useTown((st) => st.buildings.find((x) => x.id === b.id)!);
+  const live = useTown((st) => st.buildings.find((x) => x.id === b.id));
+  if (!live) return null;
   return <Stage position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} />;
 }
 
+/** A greybox venue; none when the arrangement shown has left the building out (revision 2 has no art studio). */
 function GreyboxAt({ b }: { b: TownBuilding }) {
-  const live = useTown((st) => st.buildings.find((x) => x.id === b.id)!);
+  const live = useTown((st) => st.buildings.find((x) => x.id === b.id));
+  if (!live) return null;
   return <Greybox building={live} storeys={b.id === 'bookshop' ? 2 : 1} />;
 }
 
@@ -170,11 +194,14 @@ export function NewTown() {
   // the forest clears round the buildings of the arrangement shown (recomputed when switching current / suggested)
   const variant = useTown((s) => s.variant);
   const arrangement = useTown((s) => s.stashed === null && s.variant === 'current' ? s.history.length : -1);
+  const g = useGround();
+  const marks = useMemo(() => landmarks(g), [g]);
+  const spans = useMemo(() => streetSpans(g.paths), [g]);
   const trees = useMemo(() => {
-    currentTrees = keptTrees(useTown.getState().buildings);
+    currentTrees = keptTrees(useTown.getState().buildings, g);
     townStats.trees = currentTrees.length; townStats.treesRemoved = TREES.length - currentTrees.length;
     return currentTrees;
-  }, [variant, arrangement]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [variant, arrangement, g]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { useTown.setState((s) => ({ version: s.version + 1 })); }, [trees]); // colliders follow the new forest
   const buildings = INITIAL_BUILDINGS; // identity and kind never change; positions are read live
   const shops = useMemo(() => buildings.filter((b) => b.kind === 'shop'), [buildings]);
@@ -191,11 +218,13 @@ export function NewTown() {
         : <GreyboxAt key={b.id} b={b} />))}
       {shops.map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
-      <ChristmasTree position={[TREE_AT[0], 0, TREE_AT[1]]} />
-      <BulbStrings spans={STREET_SPANS} />
-      <Bonfire position={[FIRE[0], 0, FIRE[1]]} scale={1} />
-      <Spring position={[SPRING_AT[0], 0, SPRING_AT[1]]} />
-      <Bonfire position={[SMALL[0], 0, SMALL[1]]} scale={0.6} />
+      <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} />
+      <BulbStrings spans={spans} />
+      <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
+      <Spring position={[marks.spring[0], 0, marks.spring[1]]} />
+      <Bonfire position={[marks.small[0], 0, marks.small[1]]} scale={0.6} />
+      {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
+      {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}

@@ -6,37 +6,52 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import extras from '../../config/townProposalExtras.json';
-import ground from '../../config/townGround.json';
-import { useTown } from '../store';
+import extrasData from '../../config/townProposalExtras.json';
+import { useTown, type Variant } from '../store';
 import { RULES, corners, corridorIntrusions, samplePoints, visibilityScores } from '../rules';
-import { ribbon, type Path } from '../dressing';
+import { ribbon } from '../dressing';
+import { GROUNDS, corridorsOf, useGround } from '../ground';
+
+/** The suggested arrangement's companion data (townProposalExtras.json, from tools/layout/rev2_proposal.py). */
+interface ProposalExtras {
+  pockets: { id: string; x: number; z: number; r: number }[];
+  stream: [number, number][];
+  trails: { points: number[][] }[];
+  walls: { line: [[number, number], [number, number]]; height: number }[];
+  terraces: { kind: string; centre?: [number, number]; size?: [number, number] }[];
+  trees: { kind: string; x: number; z: number }[];
+}
+const extras = extrasData as unknown as ProposalExtras;
 
 export interface OverlayFlags { corridors: boolean; visibility: boolean; proposal: boolean }
 
-const SAMPLES = samplePoints(ground.paths as Path[], ground.square.outline as [number, number][]);
+/** Walking points per ground (route points every 2 m and the square), computed once each. */
+const SAMPLES: Partial<Record<Variant, ReturnType<typeof samplePoints>>> = {};
+const samplesOf = (v: Variant) => (SAMPLES[v] ??= samplePoints(GROUNDS[v].paths, GROUNDS[v].square.outline));
 
-/** Corridor intrusions and visibility scores for the buildings shown, recomputed when they move. */
+/** Corridor intrusions and visibility scores for the buildings shown on the ground shown, recomputed when they move. */
 export function useRuleState() {
   const version = useTown((s) => s.version);
+  const ground = useTown((s) => s.ground);
   return useMemo(() => {
     const b = useTown.getState().buildings;
-    return { intrusions: corridorIntrusions(b), scores: visibilityScores(b, SAMPLES) };
-  }, [version]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { intrusions: corridorIntrusions(b, corridorsOf(GROUNDS[ground])), scores: visibilityScores(b, samplesOf(ground)) };
+  }, [version, ground]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 const flat = (geo: THREE.BufferGeometry, y: number) => { geo.rotateX(-Math.PI / 2); geo.translate(0, y, 0); return geo; };
 
 function Corridors() {
   const { intrusions } = useRuleState();
-  const parts = useMemo(() => RULES.corridors.map((c) => {
+  const g = useGround();
+  const parts = useMemo(() => corridorsOf(g).map((c) => {
     if (c.kind === 'disc') return { c, geo: flat(new THREE.CircleGeometry(c.r, 48), 0).translate(c.centre[0], 0.07, c.centre[1]) };
     const r = ribbon([c.from, c.to], c.width, 0.07);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(r.positions, 3));
     g.setIndex(r.index);
     return { c, geo: g };
-  }), []);
+  }), [g]);
   return (
     <group name="overlay-corridors">
       {parts.map(({ c, geo }) => (
@@ -101,7 +116,7 @@ function ProposalData() {
       const [cx, cz] = t.centre, [w, d] = t.size;
       line([[cx - w / 2, cz - d / 2], [cx + w / 2, cz - d / 2], [cx + w / 2, cz + d / 2], [cx - w / 2, cz + d / 2], [cx - w / 2, cz - d / 2]], '#d7d0ff', 0.11);
     }
-    const colours: Record<string, string> = { deodar: '#3f7a5a', chinar: '#c46a2f', harsingar: '#f0b040', apple: '#8fb04a' };
+    const colours: Record<string, string> = { deodar: '#3f7a5a', chinar: '#c46a2f', harsingar: '#f0b040', apple: '#8fb04a', snowy_shrub: '#cfe0d8' };
     const cone = new THREE.ConeGeometry(0.6, 2.2, 6).translate(0, 1.1, 0);
     for (const kind of Object.keys(colours)) {
       const list = extras.trees.filter((t) => t.kind === kind);

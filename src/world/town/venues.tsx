@@ -280,7 +280,8 @@ export function Venue({ building, onColliders }: { building: TownBuilding; onCol
     loadVenue(building.venue!).then((v) => { if (live) { setVenue(v); onColliders(building.venue!, v); } });
     return () => { live = false; };
   }, [building.venue, onColliders]);
-  const live = useTown((s) => s.buildings.find((b) => b.id === building.id)!);
+  const live = useTown((s) => s.buildings.find((b) => b.id === building.id));
+  if (!live) return null; // left out of the arrangement shown
   const fallback = <Greybox building={live} storeys={building.id === 'kashmiri_hall' ? 2 : 1} />;
   if (!venue) return fallback;
   return (

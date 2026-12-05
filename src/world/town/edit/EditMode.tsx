@@ -15,8 +15,7 @@ import { applyPlacements, LOOK_IDS, normaliseDeg, serialiseLayout, snap, type Lo
 import { TOWN_FILE, useTown } from '../store';
 import { Overlays, scoreColour, setOverlay, useOverlayFlags, useRuleState, type OverlayFlags } from './Overlays';
 import { RULES, alignToLane, faceValley } from '../rules';
-import ground from '../../config/townGround.json';
-import type { Path } from '../dressing';
+import { activeGround } from '../ground';
 import { LOOK_NAMES } from '../lookMaterials';
 
 /** Venues whose colliders and camera spaces only support quarter turns for now (Mountain Table session): rotation snaps to 90°. */
@@ -178,9 +177,9 @@ export function EditPanel() {
           <div style={row}>turn° {num('rotationY', sel.rotationY)}</div>
           <div style={row}>
             <button style={button} data-testid="face-valley" title="Turn the front to the valley (south), leaning towards its lane by up to 15°"
-              onClick={() => update(sel.id, { rotationY: faceValley(sel, ground.paths as Path[], RULES, QUARTER_TURN_ONLY.has(sel.id)) }, true)}>Face the valley</button>
+              onClick={() => update(sel.id, { rotationY: faceValley(sel, activeGround().paths, RULES, QUARTER_TURN_ONLY.has(sel.id)) }, true)}>Face the valley</button>
             <button style={button} data-testid="align-lane" title="Turn the front to the nearest lane"
-              onClick={() => update(sel.id, { rotationY: alignToLane(sel, ground.paths as Path[], QUARTER_TURN_ONLY.has(sel.id)) }, true)}>Align to lane</button>
+              onClick={() => update(sel.id, { rotationY: alignToLane(sel, activeGround().paths, QUARTER_TURN_ONLY.has(sel.id)) }, true)}>Align to lane</button>
           </div>
           <div style={row}>
             <button style={button} onClick={() => turnSelected(1)} data-testid="turn-left" title="Turn anticlockwise, seen from above (U): turn° goes up">↺ Turn {QUARTER_TURN_ONLY.has(sel.id) ? '+90°' : '+5°'}</button>
