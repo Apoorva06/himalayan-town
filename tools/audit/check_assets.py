@@ -21,7 +21,9 @@ GENERATED = {MANIFEST, ATTRIBUTION, '.gitkeep'}
 
 KINDS = {'model', 'texture', 'audio', 'font', 'hdri', 'data'}  # data: a venue's venue.json (nav, lights, placements)
 # Anything not listed here is blocked, which covers NC, ND, editorial, personal-use and unknown.
-LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license'}
+LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license', 'public-domain'}
+# public-domain (House of Fortune, 4 Dec 2026): works whose copyright has expired (the 1909 Rider-Waite-Smith tarot); the
+# entry must say why in "modifications" (the per-file record, e.g. docs/fortune/tarot_sources.json)
 REQUIRED = ('id', 'file', 'kind', 'source', 'author', 'license', 'addedOn')
 OPTIONAL = ('attributionText', 'modifications', 'budget')
 TRANSMISSION = 'KHR_materials_transmission'
@@ -48,6 +50,8 @@ def check_entry(entry, index):
         errors.append(f'{name}: Mixamo content is only allowed embedded in a model')
     if entry['license'] == 'OFL-1.1' and entry['kind'] != 'font':
         errors.append(f'{name}: OFL-1.1 is only for fonts')
+    if entry['license'] == 'public-domain' and 'public domain' not in entry.get('modifications', '').lower():
+        errors.append(f'{name}: public-domain entries must record the basis in "modifications"')
     if entry['license'] == 'own-work' and entry['source'] != 'own-work':
         errors.append(f'{name}: own-work entries must have source "own-work"')
     if entry['license'] != 'own-work' and not entry['source'].startswith('https://'):

@@ -1,0 +1,247 @@
+{
+  "status": "draft, to be reviewed by a professional reader",
+  "framing": "For entertainment and personal reflection only. These messages are invitations to think, not predictions, and they give no health, money, legal or remedy advice.",
+  "framingHi": "केवल मनोरंजन और आत्म-चिंतन के लिए। ये संदेश सोचने का निमंत्रण हैं, भविष्यवाणी नहीं; इनमें स्वास्थ्य, धन, क़ानून या उपाय से जुड़ी कोई सलाह नहीं है।",
+  "deck": "Rider-Waite-Smith (1909), art by Pamela Colman Smith; public domain scans from Wikimedia Commons (docs/fortune/tarot_sources.json)",
+  "futureDeck": "The user wants our own Himalayan-style deck later (deodars, peaks, Kullu shawls, lanterns); ids stay the same so texts carry over.",
+  "cards": [
+    { "id": "major-00", "name": { "en": "The Fool", "hi": "द फ़ूल (नवयात्री)" }, "upright": {
+      "en": "Tonight the card of first steps came to you. Think of something you have wanted to begin with an open, curious heart. What would it feel like to take one small, light step towards it?",
+      "hi": "आज शाम पहले क़दमों का पत्ता आपके पास आया है। सोचिए, ऐसा क्या है जिसे आप खुले और जिज्ञासु मन से शुरू करना चाहते हैं। उसकी ओर एक छोटा, हल्का क़दम कैसा लगेगा?" } },
+    { "id": "major-01", "name": { "en": "The Magician", "hi": "द मैजिशियन (जादूगर)" }, "upright": {
+      "en": "The Magician reminds you of the skills already in your hands. Look at what is on your own table tonight, the talents and the people around you. Which of them would you like to use with more intention?",
+      "hi": "जादूगर याद दिलाता है कि कई हुनर पहले से आपके हाथों में हैं। आज अपनी मेज़ पर रखी चीज़ों को देखिए: अपनी क्षमताएँ और अपने आस-पास के लोग। इनमें से किसका उपयोग आप और सोच-समझकर करना चाहेंगे?" } },
+    { "id": "major-02", "name": { "en": "The High Priestess", "hi": "द हाई प्रीस्टेस (महापुजारिन)" }, "upright": {
+      "en": "This is a card of quiet knowing. Perhaps there is a feeling you have not yet put into words. Give it a calm moment this evening and simply listen.",
+      "hi": "यह शांत समझ का पत्ता है। शायद कोई भावना है जिसे आपने अभी शब्द नहीं दिए। आज शाम उसे एक शांत पल दीजिए और बस सुनिए।" } },
+    { "id": "major-03", "name": { "en": "The Empress", "hi": "द एम्प्रेस (महारानी)" }, "upright": {
+      "en": "The Empress is about warmth, care and things that grow slowly. Notice what you are nurturing in your life, a friendship, a craft or a garden. How might you give it a little more gentle attention?",
+      "hi": "महारानी गर्माहट, देखभाल और धीरे-धीरे बढ़ने वाली चीज़ों का पत्ता है। देखिए, आप अपने जीवन में किसे सींच रहे हैं: कोई दोस्ती, कोई हुनर या कोई बगीचा। उसे थोड़ा और कोमल ध्यान कैसे दे सकते हैं?" } },
+    { "id": "major-04", "name": { "en": "The Emperor", "hi": "द एम्परर (सम्राट)" }, "upright": {
+      "en": "The Emperor speaks of steady structure, like stone walls that hold a house through winter. Which routine or promise gives your days their shape? It may be worth honouring it kindly.",
+      "hi": "सम्राट स्थिर ढाँचे की बात करता है, जैसे पत्थर की दीवारें जो सर्दी भर घर को थामे रखती हैं। कौन-सी दिनचर्या या वादा आपके दिनों को आकार देता है? उसका आदर करना अच्छा हो सकता है।" } },
+    { "id": "major-05", "name": { "en": "The Hierophant", "hi": "द हायरोफ़ेंट (गुरु)" }, "upright": {
+      "en": "This card honours teachers, traditions and the wisdom we inherit. Think of someone whose words have stayed with you over the years. What did they teach you that you still carry?",
+      "hi": "यह पत्ता गुरुओं, परंपराओं और विरासत में मिली समझ का सम्मान करता है। किसी ऐसे व्यक्ति को याद कीजिए जिनकी बातें बरसों से आपके साथ हैं। उन्होंने ऐसा क्या सिखाया जो आप आज भी साथ लिए चलते हैं?" } },
+    { "id": "major-06", "name": { "en": "The Lovers", "hi": "द लवर्स (प्रेमी)" }, "upright": {
+      "en": "The Lovers is a card of connection and of choosing what truly matters to you. Reflect on the bonds that make you feel most like yourself. Is there a value you would like your choices to follow more closely?",
+      "hi": "प्रेमी जुड़ाव का पत्ता है, और उस चुनाव का जो आपके लिए सच में मायने रखता है। उन रिश्तों के बारे में सोचिए जिनमें आप सबसे ज़्यादा ख़ुद जैसे महसूस करते हैं। क्या कोई मूल्य है जिसे आप अपने फ़ैसलों में और क़रीब से अपनाना चाहेंगे?" } },
+    { "id": "major-07", "name": { "en": "The Chariot", "hi": "द चैरियट (रथ)" }, "upright": {
+      "en": "The Chariot shows two horses pulling in different directions, held together by a calm rider. Where in your life are you balancing two pulls at once? A gentle, steady hand can be stronger than force.",
+      "hi": "रथ में दो घोड़े अलग-अलग दिशाओं में खिंचते हैं, और एक शांत सारथी उन्हें साथ रखता है। आपके जीवन में कहाँ दो खिंचाव एक साथ संभालने पड़ रहे हैं? कोमल, स्थिर हाथ अक्सर ज़ोर से ज़्यादा मज़बूत होता है।" } },
+    { "id": "major-08", "name": { "en": "Strength", "hi": "स्ट्रेंथ (शक्ति)" }, "upright": {
+      "en": "Here strength is soft: a hand resting gently on a lion. Think of a moment when patience helped you more than pushing did. That quiet courage is still yours.",
+      "hi": "यहाँ शक्ति कोमल है: शेर पर धीरे से रखा एक हाथ। वह पल याद कीजिए जब धैर्य ने आपकी ज़िद से ज़्यादा मदद की। वह शांत साहस आज भी आपके पास है।" } },
+    { "id": "major-09", "name": { "en": "The Hermit", "hi": "द हर्मिट (साधु)" }, "upright": {
+      "en": "The Hermit walks the mountain path with a small lantern. Tonight may be a good evening for a little solitude and an honest question. What would you ask yourself if no one else were listening?",
+      "hi": "साधु एक छोटी लालटेन लेकर पहाड़ी रास्ते पर चलता है। आज की शाम थोड़े एकांत और एक सच्चे सवाल के लिए अच्छी हो सकती है। अगर कोई और न सुन रहा हो, तो आप ख़ुद से क्या पूछेंगे?" } },
+    { "id": "major-10", "name": { "en": "Wheel of Fortune", "hi": "व्हील ऑफ़ फ़ॉर्च्यून (भाग्य चक्र)" }, "upright": {
+      "en": "The wheel turns, as seasons do in the hills. Remember a change that once felt big and later found its place. What helps you stay steady while things move around you?",
+      "hi": "पहिया घूमता है, जैसे पहाड़ों में मौसम बदलते हैं। कोई ऐसा बदलाव याद कीजिए जो कभी बड़ा लगा था और बाद में अपनी जगह पा गया। जब सब कुछ बदल रहा हो, तब आपको क्या स्थिर रखता है?" } },
+    { "id": "major-11", "name": { "en": "Justice", "hi": "जस्टिस (न्याय)" }, "upright": {
+      "en": "Justice asks for honest balance. Is there a situation where you would like to see all sides a little more clearly? Fairness to others can begin with fairness to yourself.",
+      "hi": "न्याय ईमानदार संतुलन माँगता है। क्या कोई स्थिति है जिसके सभी पहलू आप थोड़ा और साफ़ देखना चाहेंगे? दूसरों के प्रति निष्पक्षता अक्सर ख़ुद के प्रति निष्पक्षता से शुरू होती है।" } },
+    { "id": "major-12", "name": { "en": "The Hanged Man", "hi": "द हैंग्ड मैन (उल्टा लटका व्यक्ति)" }, "upright": {
+      "en": "The Hanged Man sees the world upside down and calmly. Sometimes a pause shows us what rushing cannot. What might look different if you turned it around tonight?",
+      "hi": "यह व्यक्ति दुनिया को उल्टा और शांति से देखता है। कभी-कभी ठहराव वह दिखा देता है जो जल्दबाज़ी नहीं दिखा पाती। अगर आज आप किसी बात को उलटकर देखें, तो क्या अलग दिखेगा?" } },
+    { "id": "major-13", "name": { "en": "Death", "hi": "डेथ (परिवर्तन)" }, "upright": {
+      "en": "Despite its name, this card speaks of endings that make room for something new, like autumn before the snow. Is there a habit or a worry you are ready to set down? Letting go can be a quiet kind of beginning.",
+      "hi": "नाम के बावजूद, यह पत्ता उन अंत की बात करता है जो कुछ नए के लिए जगह बनाते हैं, जैसे बर्फ़ से पहले पतझड़। क्या कोई आदत या चिंता है जिसे आप अब रख देना चाहते हैं? छोड़ देना भी एक शांत शुरुआत हो सकती है।" } },
+    { "id": "major-14", "name": { "en": "Temperance", "hi": "टेम्परेंस (संयम)" }, "upright": {
+      "en": "Temperance pours water gently between two cups. Think about the mix of rest and effort in your days. A small adjustment in balance can make an evening feel kinder.",
+      "hi": "संयम दो प्यालों के बीच धीरे से पानी उँडेलता है। अपने दिनों में आराम और मेहनत के मेल के बारे में सोचिए। संतुलन में छोटा-सा बदलाव भी शाम को ज़्यादा सुकून भरा बना सकता है।" } },
+    { "id": "major-15", "name": { "en": "The Devil", "hi": "द डेविल (बंधन)" }, "upright": {
+      "en": "This card looks at the things that hold on to us more tightly than we would like. In the picture the chains are loose. Which small habit might you loosen, simply by noticing it?",
+      "hi": "यह पत्ता उन चीज़ों को देखता है जो हमें ज़रूरत से ज़्यादा कसकर पकड़े रहती हैं। चित्र में ज़ंजीरें ढीली हैं। कौन-सी छोटी आदत है जिसे सिर्फ़ पहचान लेने से आप ढीला कर सकते हैं?" } },
+    { "id": "major-16", "name": { "en": "The Tower", "hi": "द टावर (मीनार)" }, "upright": {
+      "en": "The Tower is about sudden surprises that shake old ideas loose. Think of a time when an unexpected moment showed you something true. What did you rebuild afterwards, and what did you learn?",
+      "hi": "मीनार उन अचानक आश्चर्यों की बात करती है जो पुराने विचारों को हिला देते हैं। वह समय याद कीजिए जब किसी अनपेक्षित पल ने आपको कोई सच दिखाया। उसके बाद आपने क्या फिर से बनाया, और क्या सीखा?" } },
+    { "id": "major-17", "name": { "en": "The Star", "hi": "द स्टार (तारा)" }, "upright": {
+      "en": "The Star is the card of quiet hope after a long night. Look up at the winter sky tonight and let yourself rest for a moment. What gentle wish would you like to keep close?",
+      "hi": "तारा लंबी रात के बाद की शांत उम्मीद का पत्ता है। आज रात सर्दियों के आसमान की ओर देखिए और एक पल के लिए ख़ुद को आराम दीजिए। कौन-सी कोमल इच्छा आप अपने पास रखना चाहेंगे?" } },
+    { "id": "major-18", "name": { "en": "The Moon", "hi": "द मून (चंद्रमा)" }, "upright": {
+      "en": "Under the moon, paths look softer and less certain. It is all right not to see the whole road at once. What helps you feel your way forward when things are unclear?",
+      "hi": "चाँदनी में रास्ते नरम और थोड़े अनिश्चित दिखते हैं। पूरी राह एक साथ न दिखे, तो भी ठीक है। जब बातें धुँधली हों, तब आगे बढ़ने में आपको क्या मदद करता है?" } },
+    { "id": "major-19", "name": { "en": "The Sun", "hi": "द सन (सूर्य)" }, "upright": {
+      "en": "The Sun is warmth, play and simple joy. Remember something that made you laugh freely this year. How might you invite a little more of that light into your week?",
+      "hi": "सूर्य गर्माहट, खेल और सरल ख़ुशी है। इस साल की कोई बात याद कीजिए जिस पर आप खुलकर हँसे थे। उस रोशनी को अपने हफ़्ते में थोड़ा और कैसे बुला सकते हैं?" } },
+    { "id": "major-20", "name": { "en": "Judgement", "hi": "जजमेंट (जागरण)" }, "upright": {
+      "en": "Judgement is a card of awakening and of hearing a call from within. Is there something you have outgrown, or a part of you asking to be heard? Listen with kindness rather than criticism.",
+      "hi": "जागरण का यह पत्ता भीतर से आती पुकार सुनने की बात करता है। क्या कुछ ऐसा है जिससे आप आगे बढ़ चुके हैं, या आपका कोई हिस्सा सुने जाने को कह रहा है? आलोचना के बजाय दया से सुनिए।" } },
+    { "id": "major-21", "name": { "en": "The World", "hi": "द वर्ल्ड (संसार)" }, "upright": {
+      "en": "The World celebrates a circle completed. Take a moment to notice how far you have come since last winter. What would you like to carry into the next turn of the year?",
+      "hi": "संसार एक पूरे हुए चक्र का उत्सव है। एक पल रुककर देखिए कि पिछली सर्दी से अब तक आप कितना आगे आए हैं। साल के अगले मोड़ में आप क्या साथ ले जाना चाहेंगे?" } },
+
+    { "id": "wands-01", "name": { "en": "Ace of Wands", "hi": "छड़ियों का इक्का" }, "upright": {
+      "en": "A single branch bursting into leaf: the spark of a new idea. Is there something you feel excited about lately? Let yourself enjoy that spark before deciding what to do with it.",
+      "hi": "पत्तियों से फूटती एक टहनी: नए विचार की चिंगारी। क्या हाल ही में किसी बात को लेकर आप उत्साहित हैं? उसका क्या करना है, यह तय करने से पहले उस चिंगारी का आनंद लीजिए।" } },
+    { "id": "wands-02", "name": { "en": "Two of Wands", "hi": "छड़ियों की दुक्की" }, "upright": {
+      "en": "A traveller looks out from a high wall at the wide world. This card invites you to imagine possibilities without rushing. Where does your mind wander when you look at the horizon?",
+      "hi": "एक यात्री ऊँची दीवार से विशाल दुनिया को देखता है। यह पत्ता बिना जल्दबाज़ी के संभावनाओं की कल्पना करने का निमंत्रण है। क्षितिज को देखते हुए आपका मन कहाँ घूमने जाता है?" } },
+    { "id": "wands-03", "name": { "en": "Three of Wands", "hi": "छड़ियों की तिक्की" }, "upright": {
+      "en": "Ships set out across the water while someone watches from the hill. Some things we start need time to come back to us. What are you waiting for with patience right now?",
+      "hi": "पानी पर जहाज़ निकल पड़े हैं और कोई पहाड़ी से उन्हें देख रहा है। हमारी कुछ शुरुआतों को लौटकर आने में समय लगता है। आप इस समय धैर्य से किसका इंतज़ार कर रहे हैं?" } },
+    { "id": "wands-04", "name": { "en": "Four of Wands", "hi": "छड़ियों का चौका" }, "upright": {
+      "en": "A garland between four posts, and people celebrating together. This is a card of homecoming and shared happiness. Who would you like to celebrate with this season?",
+      "hi": "चार खंभों के बीच एक तोरण, और साथ मिलकर ख़ुशी मनाते लोग। यह घर लौटने और बाँटी हुई ख़ुशी का पत्ता है। इस मौसम में आप किसके साथ जश्न मनाना चाहेंगे?" } },
+    { "id": "wands-05", "name": { "en": "Five of Wands", "hi": "छड़ियों का पंजा" }, "upright": {
+      "en": "Five young people spar with sticks, more in play than in anger. Differences can be lively without being harmful. Is there a friendly disagreement that might actually teach you something?",
+      "hi": "पाँच युवा छड़ियों से भिड़ रहे हैं, ग़ुस्से से ज़्यादा खेल में। मतभेद बिना नुक़सान के भी जीवंत हो सकते हैं। क्या कोई दोस्ताना असहमति है जो सच में आपको कुछ सिखा सकती है?" } },
+    { "id": "wands-06", "name": { "en": "Six of Wands", "hi": "छड़ियों का छक्का" }, "upright": {
+      "en": "A rider returns with a wreath while friends cheer. Take a moment to acknowledge something you did well recently. Being recognised, even by yourself, is worth a quiet smile.",
+      "hi": "एक घुड़सवार माला पहने लौटता है और दोस्त ख़ुशी मनाते हैं। हाल में आपने जो कुछ अच्छा किया, उसे एक पल के लिए स्वीकारिए। सराहना, चाहे अपनी ही हो, एक शांत मुस्कान की हक़दार है।" } },
+    { "id": "wands-07", "name": { "en": "Seven of Wands", "hi": "छड़ियों का सत्ता" }, "upright": {
+      "en": "Someone stands on high ground and holds their place. This card honours the courage to stand by what you care about. What is worth holding on to, calmly and kindly?",
+      "hi": "कोई ऊँची जगह पर खड़ा होकर अपनी जगह थामे हुए है। यह पत्ता उस साहस का सम्मान करता है जिससे हम अपनी परवाह की चीज़ों के साथ खड़े रहते हैं। ऐसा क्या है जिसे शांति और नरमी से थामे रखना सार्थक है?" } },
+    { "id": "wands-08", "name": { "en": "Eight of Wands", "hi": "छड़ियों का अट्ठा" }, "upright": {
+      "en": "Eight branches fly through the air together: things moving quickly. When life feels fast, it helps to notice what you are moving towards. Which message or idea would you like to send on its way?",
+      "hi": "आठ टहनियाँ एक साथ हवा में उड़ रही हैं: चीज़ें तेज़ी से चल रही हैं। जब जीवन तेज़ लगे, तो यह देखना मदद करता है कि आप किस ओर बढ़ रहे हैं। कौन-सा संदेश या विचार आप आगे भेजना चाहेंगे?" } },
+    { "id": "wands-09", "name": { "en": "Nine of Wands", "hi": "छड़ियों का नहला" }, "upright": {
+      "en": "A tired figure leans on a staff, still standing guard. You may have carried a lot this year. What would help you rest a little while still caring for what matters?",
+      "hi": "एक थका हुआ व्यक्ति लाठी पर टिका है, फिर भी पहरा दे रहा है। हो सकता है इस साल आपने बहुत कुछ उठाया हो। ज़रूरी चीज़ों की परवाह करते हुए भी थोड़ा आराम पाने में आपको क्या मदद करेगा?" } },
+    { "id": "wands-10", "name": { "en": "Ten of Wands", "hi": "छड़ियों का दहला" }, "upright": {
+      "en": "Someone carries a heavy bundle of sticks towards home. Not every load has to be carried alone or all at once. Is there something you might share or set down for tonight?",
+      "hi": "कोई लकड़ियों का भारी गट्ठर घर की ओर ले जा रहा है। हर बोझ अकेले या एक साथ उठाना ज़रूरी नहीं। क्या कुछ ऐसा है जिसे आज रात आप बाँट सकते हैं या कुछ देर के लिए रख सकते हैं?" } },
+    { "id": "wands-11", "name": { "en": "Page of Wands", "hi": "छड़ियों का पेज (किशोर)" }, "upright": {
+      "en": "A young explorer gazes at a sprouting staff, full of curiosity. This card loves questions more than answers. What would you like to learn simply because it delights you?",
+      "hi": "एक युवा खोजी अंकुरित छड़ी को जिज्ञासा से निहारता है। यह पत्ता जवाबों से ज़्यादा सवालों को पसंद करता है। ऐसा क्या है जो आप सिर्फ़ इसलिए सीखना चाहेंगे क्योंकि वह आपको आनंद देता है?" } },
+    { "id": "wands-12", "name": { "en": "Knight of Wands", "hi": "छड़ियों का नाइट (घुड़सवार)" }, "upright": {
+      "en": "A bold rider sets off with energy and warmth. Enthusiasm is a lovely fire to travel with. Where would you like to bring a little more of your own spirit?",
+      "hi": "एक साहसी घुड़सवार ऊर्जा और गर्मजोशी से चल पड़ा है। उत्साह साथ लेकर चलने वाली एक प्यारी आग है। आप अपनी कौन-सी बात में अपना थोड़ा और जोश लाना चाहेंगे?" } },
+    { "id": "wands-13", "name": { "en": "Queen of Wands", "hi": "छड़ियों की रानी" }, "upright": {
+      "en": "The Queen of Wands sits with a sunflower and a black cat, confident and warm. She reminds you of your own bright presence. Where do you feel most at ease being fully yourself?",
+      "hi": "छड़ियों की रानी सूरजमुखी और काली बिल्ली के साथ आत्मविश्वास और गर्मजोशी से बैठी है। वह आपको आपकी अपनी उजली उपस्थिति याद दिलाती है। आप कहाँ पूरी तरह ख़ुद होकर सबसे सहज महसूस करते हैं?" } },
+    { "id": "wands-14", "name": { "en": "King of Wands", "hi": "छड़ियों का राजा" }, "upright": {
+      "en": "The King of Wands holds a vision and the patience to guide it. Think of a long-term dream you care about. What small, steady step would honour it this month?",
+      "hi": "छड़ियों का राजा एक सपना थामे है और उसे राह दिखाने का धैर्य भी। किसी लंबे समय के सपने के बारे में सोचिए जिसकी आपको परवाह है। इस महीने कौन-सा छोटा, स्थिर क़दम उसका सम्मान करेगा?" } },
+
+    { "id": "cups-01", "name": { "en": "Ace of Cups", "hi": "प्यालों का इक्का" }, "upright": {
+      "en": "A cup overflows with clear water: the beginning of a warm feeling. Notice where your heart feels open lately. Let that feeling be enough, just as it is.",
+      "hi": "साफ़ पानी से छलकता प्याला: किसी गर्म भावना की शुरुआत। देखिए, हाल में आपका मन कहाँ खुला-खुला महसूस करता है। उस भावना को जैसी है वैसी ही काफ़ी रहने दीजिए।" } },
+    { "id": "cups-02", "name": { "en": "Two of Cups", "hi": "प्यालों की दुक्की" }, "upright": {
+      "en": "Two people raise their cups to each other in friendship. This card celebrates mutual care and respect. Who is someone you would like to thank for being in your life?",
+      "hi": "दो लोग दोस्ती में एक-दूसरे की ओर प्याले उठाते हैं। यह पत्ता आपसी परवाह और सम्मान का उत्सव है। ऐसा कौन है जिसे आप अपने जीवन में होने के लिए धन्यवाद देना चाहेंगे?" } },
+    { "id": "cups-03", "name": { "en": "Three of Cups", "hi": "प्यालों की तिक्की" }, "upright": {
+      "en": "Three friends dance with cups held high. Shared laughter is one of winter's warmest fires. Who would you like to gather with around a cup of chai?",
+      "hi": "तीन सहेलियाँ प्याले ऊँचे उठाकर नाच रही हैं। साथ की हँसी सर्दी की सबसे गर्म आग है। आप किसके साथ एक प्याली चाय पर मिलना चाहेंगे?" } },
+    { "id": "cups-04", "name": { "en": "Four of Cups", "hi": "प्यालों का चौका" }, "upright": {
+      "en": "Someone sits under a tree, not noticing the cup being offered to them. Sometimes we miss small gifts because our mind is elsewhere. What might you notice if you looked around with fresh eyes?",
+      "hi": "कोई पेड़ के नीचे बैठा है और उसे दिया जा रहा प्याला नहीं देख रहा। कभी-कभी मन कहीं और होने से हम छोटे उपहार चूक जाते हैं। ताज़ी नज़र से चारों ओर देखें, तो आपको क्या दिखेगा?" } },
+    { "id": "cups-05", "name": { "en": "Five of Cups", "hi": "प्यालों का पंजा" }, "upright": {
+      "en": "A cloaked figure mourns three spilled cups, while two still stand behind. It is natural to feel loss. When you are ready, you might also notice what is still here for you.",
+      "hi": "एक व्यक्ति तीन गिरे प्यालों पर उदास है, जबकि दो प्याले पीछे अब भी खड़े हैं। खोने का दुख महसूस करना स्वाभाविक है। जब आप तैयार हों, तो यह भी देख सकते हैं कि आपके लिए अभी क्या बचा है।" } },
+    { "id": "cups-06", "name": { "en": "Six of Cups", "hi": "प्यालों का छक्का" }, "upright": {
+      "en": "Children share flowers in an old courtyard: a card of sweet memories. Which childhood moment comes back to you tonight? Let it bring a little warmth into the present.",
+      "hi": "पुराने आँगन में बच्चे फूल बाँट रहे हैं: मीठी यादों का पत्ता। आज रात बचपन का कौन-सा पल याद आता है? उसे वर्तमान में थोड़ी गर्माहट लाने दीजिए।" } },
+    { "id": "cups-07", "name": { "en": "Seven of Cups", "hi": "प्यालों का सत्ता" }, "upright": {
+      "en": "Seven cups float in the clouds, each holding a different dream. Daydreams are wonderful, and choosing among them is gentle work too. Which dream feels most like you?",
+      "hi": "बादलों में सात प्याले तैर रहे हैं, हर एक में अलग सपना। दिवास्वप्न सुंदर होते हैं, और उनमें से चुनना भी एक कोमल काम है। कौन-सा सपना सबसे ज़्यादा आप जैसा लगता है?" } },
+    { "id": "cups-08", "name": { "en": "Eight of Cups", "hi": "प्यालों का अट्ठा" }, "upright": {
+      "en": "A traveller walks away from eight cups towards the mountains under the moon. Sometimes we leave something good to look for something truer. What are you quietly searching for?",
+      "hi": "चाँदनी में एक यात्री आठ प्यालों को छोड़कर पहाड़ों की ओर चल पड़ा है। कभी-कभी हम कुछ अच्छा छोड़कर कुछ और सच्चा खोजने निकलते हैं। आप चुपचाप किसकी तलाश में हैं?" } },
+    { "id": "cups-09", "name": { "en": "Nine of Cups", "hi": "प्यालों का नहला" }, "upright": {
+      "en": "A contented figure sits before a row of cups, pleased with a simple evening. This card invites you to savour what you already enjoy. What small comfort made you happy today?",
+      "hi": "एक संतुष्ट व्यक्ति प्यालों की क़तार के आगे बैठा है, एक सादी शाम से प्रसन्न। यह पत्ता उन चीज़ों का स्वाद लेने को कहता है जिनका आप पहले से आनंद लेते हैं। आज किस छोटे सुख ने आपको ख़ुश किया?" } },
+    { "id": "cups-10", "name": { "en": "Ten of Cups", "hi": "प्यालों का दहला" }, "upright": {
+      "en": "A family looks up at a rainbow of cups above their home. This card is about belonging and the people who feel like home. Who makes you feel that you belong?",
+      "hi": "एक परिवार अपने घर के ऊपर प्यालों के इंद्रधनुष को देख रहा है। यह पत्ता अपनेपन और उन लोगों के बारे में है जो घर जैसे लगते हैं। कौन आपको यह महसूस कराता है कि आप किसी के अपने हैं?" } },
+    { "id": "cups-11", "name": { "en": "Page of Cups", "hi": "प्यालों का पेज (किशोर)" }, "upright": {
+      "en": "A young dreamer finds a little fish peeping out of a cup and smiles. Let yourself be surprised by small, playful moments. What made you smile unexpectedly this week?",
+      "hi": "एक युवा स्वप्नदर्शी प्याले से झाँकती छोटी मछली देखकर मुस्कुराता है। ख़ुद को छोटे, चंचल पलों से हैरान होने दीजिए। इस हफ़्ते किस बात ने आपको अचानक मुस्कुरा दिया?" } },
+    { "id": "cups-12", "name": { "en": "Knight of Cups", "hi": "प्यालों का नाइट (घुड़सवार)" }, "upright": {
+      "en": "A gentle rider carries a cup as carefully as a gift. This card speaks of kindness offered with grace. Is there a kind word you would like to send someone tonight?",
+      "hi": "एक कोमल घुड़सवार प्याले को उपहार की तरह सँभालकर ले जा रहा है। यह पत्ता शालीनता से दी गई दयालुता की बात करता है। क्या कोई प्यारा शब्द है जो आप आज रात किसी को भेजना चाहेंगे?" } },
+    { "id": "cups-13", "name": { "en": "Queen of Cups", "hi": "प्यालों की रानी" }, "upright": {
+      "en": "The Queen of Cups sits by the water, deeply attentive to her own heart. She reminds you that your feelings deserve care. How might you be a little gentler with yourself this week?",
+      "hi": "प्यालों की रानी पानी के किनारे बैठी अपने मन को ध्यान से सुन रही है। वह याद दिलाती है कि आपकी भावनाएँ भी देखभाल की हक़दार हैं। इस हफ़्ते आप ख़ुद के साथ थोड़ा और नरम कैसे रह सकते हैं?" } },
+    { "id": "cups-14", "name": { "en": "King of Cups", "hi": "प्यालों का राजा" }, "upright": {
+      "en": "The King of Cups stays calm on a moving sea. Steadiness and warmth can live together. Who comes to mind as a calm, kind presence, and what can you learn from them?",
+      "hi": "प्यालों का राजा हिलते समुद्र पर भी शांत रहता है। स्थिरता और गर्मजोशी साथ रह सकती हैं। कोई शांत, दयालु व्यक्ति याद आता है? उनसे आप क्या सीख सकते हैं?" } },
+
+    { "id": "swords-01", "name": { "en": "Ace of Swords", "hi": "तलवारों का इक्का" }, "upright": {
+      "en": "A single sword rises through the clouds: a moment of clear thinking. Is there an idea you would like to see more sharply? Sometimes writing it down is the first clear step.",
+      "hi": "बादलों को चीरती एक तलवार: साफ़ सोच का एक पल। क्या कोई विचार है जिसे आप और स्पष्ट देखना चाहेंगे? कभी-कभी उसे लिख लेना ही पहला साफ़ क़दम होता है।" } },
+    { "id": "swords-02", "name": { "en": "Two of Swords", "hi": "तलवारों की दुक्की" }, "upright": {
+      "en": "A blindfolded figure sits calmly, holding two swords in balance. Not every choice needs to be made tonight. What would help you feel ready, rather than rushed?",
+      "hi": "आँखों पर पट्टी बाँधे एक व्यक्ति शांति से दो तलवारें संतुलन में थामे बैठा है। हर फ़ैसला आज रात ही करना ज़रूरी नहीं। जल्दबाज़ी के बजाय तैयार महसूस करने में आपको क्या मदद करेगा?" } },
+    { "id": "swords-03", "name": { "en": "Three of Swords", "hi": "तलवारों की तिक्की" }, "upright": {
+      "en": "A heart under a grey sky: a card that honours sadness. Feelings of hurt are part of every life and deserve gentleness. Who or what helps you feel comforted when the sky is grey?",
+      "hi": "धूसर आसमान के नीचे एक दिल: यह पत्ता उदासी का सम्मान करता है। चोट की भावनाएँ हर जीवन का हिस्सा हैं और कोमलता की हक़दार हैं। जब आसमान धूसर हो, तब कौन या क्या आपको सुकून देता है?" } },
+    { "id": "swords-04", "name": { "en": "Four of Swords", "hi": "तलवारों का चौका" }, "upright": {
+      "en": "A figure rests peacefully in a quiet chapel. This card is simply an invitation to pause. When did you last allow yourself a truly unhurried evening?",
+      "hi": "एक शांत प्रार्थनागृह में कोई चैन से विश्राम कर रहा है। यह पत्ता बस ठहरने का निमंत्रण है। आख़िरी बार आपने ख़ुद को सचमुच बिना जल्दी वाली शाम कब दी थी?" } },
+    { "id": "swords-05", "name": { "en": "Five of Swords", "hi": "तलवारों का पंजा" }, "upright": {
+      "en": "After a quarrel, one person gathers swords while others walk away. Winning an argument is not always the same as feeling at peace. Is there a disagreement you would like to soften?",
+      "hi": "एक झगड़े के बाद एक व्यक्ति तलवारें बटोर रहा है और बाक़ी चले जा रहे हैं। बहस जीतना हमेशा मन की शांति जैसा नहीं होता। क्या कोई मतभेद है जिसे आप नरम करना चाहेंगे?" } },
+    { "id": "swords-06", "name": { "en": "Six of Swords", "hi": "तलवारों का छक्का" }, "upright": {
+      "en": "A boat crosses calm water towards a quieter shore. This card speaks of moving on gently. What would a calmer shore look like for you?",
+      "hi": "एक नाव शांत पानी पार करके एक शांत किनारे की ओर जा रही है। यह पत्ता धीरे से आगे बढ़ने की बात करता है। आपके लिए वह शांत किनारा कैसा दिखेगा?" } },
+    { "id": "swords-07", "name": { "en": "Seven of Swords", "hi": "तलवारों का सत्ता" }, "upright": {
+      "en": "Someone tiptoes away carrying several swords, trying to manage it all alone. It can be wiser to ask for help than to carry everything quietly. Is there something you would like to be more open about?",
+      "hi": "कोई कई तलवारें उठाए दबे पाँव जा रहा है, सब कुछ अकेले सँभालने की कोशिश में। सब कुछ चुपचाप ढोने से मदद माँगना अक्सर ज़्यादा समझदारी है। क्या कुछ ऐसा है जिसके बारे में आप और खुलकर बात करना चाहेंगे?" } },
+    { "id": "swords-08", "name": { "en": "Eight of Swords", "hi": "तलवारों का अट्ठा" }, "upright": {
+      "en": "A figure stands among swords, yet the path ahead is open. Sometimes the ties we feel are looser than they seem. What small step might show you more room than you expected?",
+      "hi": "एक व्यक्ति तलवारों के बीच खड़ा है, फिर भी आगे का रास्ता खुला है। कभी-कभी जो बंधन हम महसूस करते हैं, वे दिखने से ज़्यादा ढीले होते हैं। कौन-सा छोटा क़दम आपको उम्मीद से ज़्यादा जगह दिखा सकता है?" } },
+    { "id": "swords-09", "name": { "en": "Nine of Swords", "hi": "तलवारों का नहला" }, "upright": {
+      "en": "Someone sits up awake late at night with their thoughts. Worries often feel larger in the dark than in the morning light. What helps your mind settle at the end of a day?",
+      "hi": "कोई देर रात अपने विचारों के साथ जागकर बैठा है। चिंताएँ अक्सर सुबह की रोशनी से ज़्यादा अँधेरे में बड़ी लगती हैं। दिन के अंत में आपके मन को क्या शांत करता है?" } },
+    { "id": "swords-10", "name": { "en": "Ten of Swords", "hi": "तलवारों का दहला" }, "upright": {
+      "en": "This dramatic card shows the end of a hard chapter, with dawn already rising behind it. Difficult stretches do pass. What would you like the next chapter to feel like?",
+      "hi": "यह नाटकीय पत्ता एक कठिन अध्याय का अंत दिखाता है, और पीछे भोर उग रही है। कठिन दौर भी बीत जाते हैं। आप चाहेंगे कि अगला अध्याय कैसा महसूस हो?" } },
+    { "id": "swords-11", "name": { "en": "Page of Swords", "hi": "तलवारों का पेज (किशोर)" }, "upright": {
+      "en": "A watchful young figure stands in the wind, alert and curious. This card loves fresh ideas and honest questions. What are you curious to understand better?",
+      "hi": "हवा में एक सजग युवा खड़ा है, चौकन्ना और जिज्ञासु। यह पत्ता ताज़ा विचारों और सच्चे सवालों को पसंद करता है। आप किस बात को बेहतर समझने के लिए उत्सुक हैं?" } },
+    { "id": "swords-12", "name": { "en": "Knight of Swords", "hi": "तलवारों का नाइट (घुड़सवार)" }, "upright": {
+      "en": "A rider charges forward with great speed and certainty. Determination is a gift, and so is pausing to look around. Where might a slower pace serve you better?",
+      "hi": "एक घुड़सवार पूरी गति और यक़ीन से आगे दौड़ रहा है। दृढ़ता एक उपहार है, और रुककर चारों ओर देखना भी। कहाँ धीमी चाल आपके लिए बेहतर हो सकती है?" } },
+    { "id": "swords-13", "name": { "en": "Queen of Swords", "hi": "तलवारों की रानी" }, "upright": {
+      "en": "The Queen of Swords looks ahead with clear eyes and an open hand. Honesty and kindness can travel together. Is there something you would like to say clearly and gently?",
+      "hi": "तलवारों की रानी साफ़ नज़र और खुले हाथ से आगे देखती है। ईमानदारी और दयालुता साथ चल सकती हैं। क्या कोई बात है जिसे आप साफ़ और नरमी से कहना चाहेंगे?" } },
+    { "id": "swords-14", "name": { "en": "King of Swords", "hi": "तलवारों का राजा" }, "upright": {
+      "en": "The King of Swords values fairness and careful thought. Think of a decision you made with a clear mind. What helped you see things so plainly then?",
+      "hi": "तलवारों का राजा निष्पक्षता और सोच-विचार को महत्व देता है। कोई फ़ैसला याद कीजिए जो आपने साफ़ मन से लिया था। तब किस बात ने आपको चीज़ें इतनी साफ़ देखने में मदद की?" } },
+
+    { "id": "pentacles-01", "name": { "en": "Ace of Pentacles", "hi": "सिक्कों का इक्का" }, "upright": {
+      "en": "A hand offers a single golden coin above a garden gate: a seed of something practical and real. Think of a small, grounded thing you could begin, a habit, a craft or a project. Seeds grow at their own pace.",
+      "hi": "बगीचे के फाटक के ऊपर एक हाथ सुनहरा सिक्का थामे है: किसी व्यावहारिक और ठोस चीज़ का बीज। कोई छोटी, ज़मीनी शुरुआत सोचिए: कोई आदत, कोई हुनर या कोई काम। बीज अपनी गति से बढ़ते हैं।" } },
+    { "id": "pentacles-02", "name": { "en": "Two of Pentacles", "hi": "सिक्कों की दुक्की" }, "upright": {
+      "en": "A juggler keeps two coins dancing in a loop while ships ride the waves. Life often asks us to balance several things with a light touch. Which of your daily tasks could use a little more playfulness?",
+      "hi": "एक बाज़ीगर दो सिक्कों को घेरे में नचाता है, जबकि जहाज़ लहरों पर हैं। जीवन अक्सर हमसे कई चीज़ें हल्के हाथ से सँभालने को कहता है। आपके रोज़ के किस काम में थोड़ा और खिलंदड़ापन आ सकता है?" } },
+    { "id": "pentacles-03", "name": { "en": "Three of Pentacles", "hi": "सिक्कों की तिक्की" }, "upright": {
+      "en": "A craftsman works on a cathedral while others discuss the plan. Good work is often made together. Who do you enjoy building things with?",
+      "hi": "एक कारीगर इमारत पर काम कर रहा है और बाक़ी लोग योजना पर बात कर रहे हैं। अच्छा काम अक्सर मिलकर बनता है। आपको किसके साथ मिलकर कुछ बनाना अच्छा लगता है?" } },
+    { "id": "pentacles-04", "name": { "en": "Four of Pentacles", "hi": "सिक्कों का चौका" }, "upright": {
+      "en": "A figure holds tightly to what they have. It is natural to protect what we value. Is there something you might hold a little more loosely, and feel lighter for it?",
+      "hi": "एक व्यक्ति जो उसके पास है उसे कसकर पकड़े है। जो हमें प्रिय है उसकी रक्षा करना स्वाभाविक है। क्या कुछ ऐसा है जिसे आप थोड़ा ढीला पकड़ें और हल्का महसूस करें?" } },
+    { "id": "pentacles-05", "name": { "en": "Five of Pentacles", "hi": "सिक्कों का पंजा" }, "upright": {
+      "en": "Two travellers walk through the snow past a warmly lit window. Hard times can make us overlook the warmth nearby. Where might you find, or offer, a little shelter tonight?",
+      "hi": "दो यात्री बर्फ़ में एक रोशन खिड़की के पास से गुज़र रहे हैं। मुश्किल समय में हम पास की गर्माहट को अनदेखा कर देते हैं। आज रात आप कहाँ थोड़ा आश्रय पा सकते हैं, या किसी को दे सकते हैं?" } },
+    { "id": "pentacles-06", "name": { "en": "Six of Pentacles", "hi": "सिक्कों का छक्का" }, "upright": {
+      "en": "This card is about giving and receiving in fair measure. Kindness flows best when it goes both ways. Think of a time someone helped you, and a time you helped someone. How did each feel?",
+      "hi": "यह पत्ता उचित मात्रा में देने और लेने के बारे में है। दयालुता तब सबसे अच्छी बहती है जब वह दोनों ओर जाए। कोई समय याद कीजिए जब किसी ने आपकी मदद की, और जब आपने किसी की। दोनों कैसे लगे थे?" } },
+    { "id": "pentacles-07", "name": { "en": "Seven of Pentacles", "hi": "सिक्कों का सत्ता" }, "upright": {
+      "en": "A gardener leans on a hoe and looks at the growing vine. Patience is part of every harvest. What have you been tending that deserves a moment of appreciation?",
+      "hi": "एक माली कुदाल पर टिककर बढ़ती बेल को देख रहा है। हर फ़सल में धैर्य शामिल होता है। आप जिस चीज़ को सींचते आए हैं, क्या वह एक पल की सराहना की हक़दार है?" } },
+    { "id": "pentacles-08", "name": { "en": "Eight of Pentacles", "hi": "सिक्कों का अट्ठा" }, "upright": {
+      "en": "A craftsman carves one coin after another, carefully and with pride. This card honours practice and patience. Which skill do you enjoy getting a little better at, day by day?",
+      "hi": "एक कारीगर एक के बाद एक सिक्का ध्यान और गर्व से तराशता है। यह पत्ता अभ्यास और धैर्य का सम्मान करता है। कौन-सा हुनर है जिसमें रोज़ थोड़ा बेहतर होना आपको अच्छा लगता है?" } },
+    { "id": "pentacles-09", "name": { "en": "Nine of Pentacles", "hi": "सिक्कों का नहला" }, "upright": {
+      "en": "A woman walks in her garden with a bird on her hand, at ease with herself. This card celebrates independence and quiet enjoyment. What helps you feel comfortable in your own company?",
+      "hi": "एक महिला अपने बगीचे में हाथ पर पक्षी लिए सहजता से टहल रही है। यह पत्ता आत्मनिर्भरता और शांत आनंद का उत्सव है। अपनी ही संगत में सहज महसूस करने में आपको क्या मदद करता है?" } },
+    { "id": "pentacles-10", "name": { "en": "Ten of Pentacles", "hi": "सिक्कों का दहला" }, "upright": {
+      "en": "Grandparents, parents, children and dogs gather in one courtyard. This is a card of family stories and things passed down. What tradition or story would you like to keep alive?",
+      "hi": "दादा-दादी, माता-पिता, बच्चे और कुत्ते एक आँगन में इकट्ठा हैं। यह पारिवारिक कहानियों और पीढ़ियों से मिली चीज़ों का पत्ता है। आप कौन-सी परंपरा या कहानी ज़िंदा रखना चाहेंगे?" } },
+    { "id": "pentacles-11", "name": { "en": "Page of Pentacles", "hi": "सिक्कों का पेज (किशोर)" }, "upright": {
+      "en": "A young student studies a coin as if it were a whole world. This card loves learning by doing. What would you like to study slowly and properly?",
+      "hi": "एक युवा विद्यार्थी एक सिक्के को ऐसे देख रहा है जैसे वह पूरी दुनिया हो। यह पत्ता करते-करते सीखने को पसंद करता है। आप किस चीज़ को धीरे और अच्छे से सीखना चाहेंगे?" } },
+    { "id": "pentacles-12", "name": { "en": "Knight of Pentacles", "hi": "सिक्कों का नाइट (घुड़सवार)" }, "upright": {
+      "en": "A patient rider sits on a sturdy horse in a ploughed field. Slow and steady has its own beauty. Where would reliable, unhurried effort feel good to you?",
+      "hi": "एक धैर्यवान घुड़सवार जुते हुए खेत में मज़बूत घोड़े पर बैठा है। धीमी और स्थिर चाल की अपनी सुंदरता है। कहाँ भरोसेमंद, बिना जल्दी की मेहनत आपको अच्छी लगेगी?" } },
+    { "id": "pentacles-13", "name": { "en": "Queen of Pentacles", "hi": "सिक्कों की रानी" }, "upright": {
+      "en": "The Queen of Pentacles sits in a blooming garden, caring for her home and the people in it. She reminds you of the comfort of practical care. What small act of care would make your home feel warmer?",
+      "hi": "सिक्कों की रानी खिले बगीचे में बैठी अपने घर और उसके लोगों का ख़याल रखती है। वह व्यावहारिक देखभाल के सुकून की याद दिलाती है। कौन-सा छोटा-सा ख़याल आपके घर को और गर्माहट देगा?" } },
+    { "id": "pentacles-14", "name": { "en": "King of Pentacles", "hi": "सिक्कों का राजा" }, "upright": {
+      "en": "The King of Pentacles sits among vines, calm and generous. He stands for steadiness built over time. Who in your life is a steady presence, and how might you be one for someone else?",
+      "hi": "सिक्कों का राजा बेलों के बीच शांत और उदार बैठा है। वह समय के साथ बनी स्थिरता का प्रतीक है। आपके जीवन में कौन एक स्थिर सहारा है, और आप किसी और के लिए वैसा कैसे बन सकते हैं?" } }
+  ]
+}

@@ -66,3 +66,6 @@ docs/benchmarks/images/*.png
 
 # Other agents' working copies (git worktrees); each has its own branch
 .claude/worktrees/
+
+# House of Fortune: local mood study copies (Pinterest etc.), never committed
+docs/visual-references/house-of-fortune/study-local/

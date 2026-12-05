@@ -609,6 +609,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/white_planks_clean
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_boards-whitewash.pdf
 
+## tex-books-spines-atlas-ktx2
+
+- File: `textures/books/spines-atlas.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Shared book library (VR.2 start): 63 own-design book spines and a page-edge cell painted by src/world/props/books/spines.ts. Titles are public-domain classics or invented (src/world/props/books/titles.json); no cover art copied. Lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, rendered text). Baked by tools/books/bake_spines.mjs; KTX2 (ETC1S, mipmaps) with toktx 4.4.2.
+
 ## tex-cafe-ceiling-light
 
 - File: `textures/cafe-international/cafe-ceiling_light.jpg`
@@ -1049,6 +1057,22 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/old_wooden_floor_03
 - Changes: Packed from the 2K AO (red) and roughness (green) maps, metalness 0 (blue), resized to 1024x1024; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_floor-walnut.pdf
 
+## tex-fortune-signs-atlas-ktx2
+
+- File: `textures/fortune/signs-atlas.ktx2`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: House of Fortune signs, kundali charts and papers painted on a canvas by src/world/buildings/houseOfFortune/signs.ts (own design); lettering set in Tiro Devanagari Hindi and Kalam (OFL-1.1, the shared font files; OFL allows text rendered with the fonts to be used freely). Baked by tools/fortune/bake_signs.mjs and encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2.
+
+## tex-fortune-tarot-rws-atlas-ktx2
+
+- File: `textures/fortune/tarot-rws-atlas.ktx2`
+- Author: Pamela Colman Smith (art), Arthur Edward Waite; published by William Rider & Son, 1909. Card back: Himalayan Town project (own work)
+- Licence: public-domain
+- Source: https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)
+- Changes: Public domain: the 78 card scans (Wikimedia Commons, each file tagged public domain, checked 2026-12-04; first published 1909, artist died 1951; per-file record in docs/fortune/tarot_sources.json, made by tools/fortune/fetch_tarot.py). Resized to 170 x 292 px and packed with an own-work card back into one 2048 px atlas by tools/fortune/tarot_atlas.py; encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2.
+
 ## tex-glass-old-normal-256
 
 - File: `textures/glass-old/glass-old_normal_256.jpg`
@@ -1444,18 +1468,18 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 ## tex-plaster-lime-color-1k
 
 - File: `textures/plaster-lime/plaster-lime_color_1k.jpg`
-- Author: Rob Tuytel (Poly Haven)
-- Licence: CC0-1.0
-- Source: https://polyhaven.com/a/white_plaster_02
-- Changes: Resized from the 2K JPEG to 1024x1024 (2x2 average), re-encoded as JPEG. Licence snapshot: assets-src/licences/2026-12-02_plaster-lime.pdf
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Lime-wash colour map computed from the CC0 Poly Haven clay_plaster colour map (its detail kept as luminance under a pale lime coat, worn through in small patches) by tools/materials/procedural.py.
 
 ## tex-plaster-lime-color-1k-ktx2
 
 - File: `textures/plaster-lime/plaster-lime_color_1k.ktx2`
-- Author: Rob Tuytel (Poly Haven)
-- Licence: CC0-1.0
-- Source: https://polyhaven.com/a/white_plaster_02
-- Changes: Resized from the 2K JPEG to 1024x1024 (2x2 average), re-encoded as JPEG; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-02_plaster-lime.pdf
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Lime-wash colour map computed from the CC0 Poly Haven clay_plaster colour map (its detail kept as luminance under a pale lime coat, worn through in small patches) by tools/materials/procedural.py; encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
 ## tex-plaster-lime-normal-1k
 

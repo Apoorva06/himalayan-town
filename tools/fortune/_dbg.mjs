@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test'
+const b = await chromium.launch({ channel: 'chrome', headless: false, args: ['--ignore-gpu-blocklist'] })
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } })
+const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() !== 'debug') errs.push(m.type() + ': ' + m.text()) })
+await p.goto('http://localhost:5298/?venue=fortune&shot=' + (process.argv[2] ?? '2-front-elevation'))
+await p.waitForTimeout(15000)
+console.log(await p.evaluate(() => JSON.stringify(window.__hof)))
+console.log(errs.slice(0, 15).join('\n').slice(0, 3000))
+await p.screenshot({ path: process.argv[3] ?? 'C:/Users/dell/AppData/Local/Temp/claude/75566331efbd136c/0cbd5cf8-c830-4d46-a563-9c2d66aac095/scratchpad/dbg.png' })
+await b.close()

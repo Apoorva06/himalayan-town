@@ -513,6 +513,7 @@ Measured on the Dell (Intel Iris Xe), see `docs/benchmarks/house-lod-report.md`.
 | Visible triangles | ≤ 1,000,000 on the Dell (phone limit: to be measured) |
 | Detailed building, nearby (LOD0) | ≤ 25k tris (`house-detailed`); up to 40k for a few landmarks such as the café and community hall (`landmark-detailed`); always with LOD |
 | Medium (LOD1) / distant (LOD2) | ≤ 5,000 / ≤ 600 tris, 1 draw call each; switch at 25 m / 55 m with 8% hysteresis |
+| **Exception (provisional, 4 Dec 2026): House of Fortune** | close ≤ 75k tris (round 4: ~70k outdoors incl. the preview ground, 61k of building geometry + 254 instanced books in 1 draw call; ~100 / ~60 draw calls), far ≤ 15k tris beyond 28 m (measured 1.6k, 28 draw calls with the preview surroundings; 8% hysteresis; shell, roof, signs and lantern glows only; interior hidden beyond 30 m). A hero venue whose detail is the attraction; per CLAUDE.md "budgets are provisional", to be re-checked in the town measurement and on a phone. Numbers: `docs/fortune/README.md` §5 |
 | Graphics memory per building design | ≤ 15 MB (≤ 5 MB once KTX2 textures are adopted); copies share memory |
 | Download per building design | ≤ 400 KB compressed |
 | Initial download before "Enter the town" | ≤ 15 MB (compressed) |
