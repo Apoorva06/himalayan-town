@@ -120,7 +120,7 @@ describe('Christmas tree (hero silver fir): decorative only', () => {
   it('fairy lights stay inside the crown; the glow layer is one object with a fixed size', () => {
     for (const n of [XMAS.lights.high, XMAS.lights.low]) {
       const bulbs = fairyLights(n);
-      expect(bulbs).toHaveLength(n);
+      expect(bulbs).toHaveLength(n + XMAS.lights.underside);
       for (const b of bulbs) { // within the real foliage's reach at that height, measured from the crown's own centre
         const [cx, cz] = crownCentreAt(b.position[1]);
         const local = Math.max(...[...HERO.shell, ...HERO.tips].filter((p) => Math.abs(p[1] - b.position[1]) < 0.6).map((p) => Math.hypot(p[0] - cx, p[2] - cz)));
@@ -128,7 +128,7 @@ describe('Christmas tree (hero silver fir): decorative only', () => {
       }
       for (const b of bulbs) expect(1 / b.speed).toBeGreaterThanOrEqual(XMAS.lights.twinkleSeconds[0] - 1e-9); // slow, never disco
       const glow = createGlowPoints(bulbs, [0, 16, 0], baseLanterns(), '#ffb35c', '#ffd9a0');
-      expect(glow.points.geometry.getAttribute('position').count).toBe(n + 1 + XMAS.base.lanterns);
+      expect(glow.points.geometry.getAttribute('position').count).toBe(n + XMAS.lights.underside + 1 + XMAS.base.lanterns);
       expect(glow.points.frustumCulled).toBe(false);
       glow.dispose();
     }

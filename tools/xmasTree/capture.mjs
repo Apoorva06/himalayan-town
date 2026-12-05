@@ -3,7 +3,7 @@
 //   node tools/xmasTree/capture.mjs [--sign] [--shots] [--measure] [--only name,name]
 // Renders read the WebGL canvas (window.__xmas.capture()), not a compositor screenshot (which hung in headless runs).
 import { chromium } from '@playwright/test'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -27,14 +27,44 @@ const x = (fn, ...a) => page.evaluate(([f, args]) => window.__xmas[f](...args), 
 const wait = (ms) => page.waitForTimeout(ms)
 
 async function open(query = '') {
+  lastQuery = query
   await page.goto(`${BASE}&panel=0${query ? `&${query}` : ''}`, { timeout: 180_000 })
   await page.waitForFunction(() => window.__xmas?.ready(), null, { timeout: 180_000 })
   await wait(2500)
 }
+/** Mean brightness (0-255) of a captured frame, and whether the WebGL context was lost. */
+const frameCheck = (url) => page.evaluate(async (u) => {
+  const img = new Image(); img.src = u; await img.decode()
+  const c = document.createElement('canvas'); c.width = 64; c.height = 36
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0, 64, 36)
+  const d = g.getImageData(0, 0, 64, 36).data
+  let s = 0; for (let i = 0; i < d.length; i += 4) s += (d[i] + d[i + 1] + d[i + 2]) / 3
+  const gl = document.querySelector('canvas')?.getContext('webgl2')
+  return { mean: s / (d.length / 4), lost: !!gl?.isContextLost?.() }
+}, url)
+let lastQuery = ''
+/** Save the canvas; a black or blank frame (context lost under load) is re-shot after a reload, up to 3 times. */
 async function save(name) {
-  const url = await x('capture')
-  writeFileSync(resolve(OUT, `${name}.jpg`), Buffer.from(url.split(',')[1], 'base64'))
-  console.log('saved', name)
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const url = await x('capture')
+    const { mean, lost } = url.length > 100 ? await frameCheck(url) : { mean: 0, lost: true }
+    if (mean > 8 && !lost) {
+      writeFileSync(resolve(OUT, `${name}.jpg`), Buffer.from(url.split(',')[1], 'base64'))
+      console.log('saved', name, `mean ${mean.toFixed(0)}`, attempt > 1 ? `(attempt ${attempt})` : '')
+      return
+    }
+    console.log('bad frame', name, `mean ${mean.toFixed(1)} lost ${lost}, retrying`)
+    await open(lastQuery)
+  }
+  problems.push(`render ${name}: black or blank after 3 attempts`)
+}
+
+if (has('--check')) { // mean brightness of every render on disk (black or blank frames)
+  await page.goto('about:blank')
+  for (const f of readdirSync(OUT).filter((n) => n.endsWith('.jpg'))) {
+    const { mean } = await frameCheck(`data:image/jpeg;base64,${readFileSync(resolve(OUT, f)).toString('base64')}`)
+    console.log(mean < 8 ? 'BAD ' : 'ok  ', mean.toFixed(1).padStart(6), f)
+  }
 }
 
 if (has('--sign')) {

@@ -105,6 +105,12 @@ export function fairyLights(count: number, seed = 21, turns = XMAS.lights.turns)
       phase: r(), speed: 1 / (t0 + (t1 - t0) * r()), size: 0.85 + 0.3 * r(), warm: r() < 0.18 ? 0 : 1,
     });
   }
+  // a few warm bulbs under the lowest boughs, so the tree glows when seen from directly below
+  for (let i = 0; i < (XMAS.lights.underside ?? 0); i++) {
+    const a = (i / XMAS.lights.underside) * Math.PI * 2 + r() * 0.4, y = 1.3 + r() * 1.7;
+    const rad = 1.2 + r() * Math.max(0.5, Math.min(2.4, localRadius(pts, y, 0, 0) * 0.7 - 1.2));
+    out.push({ position: [Math.cos(a) * rad, y, Math.sin(a) * rad], phase: r(), speed: 1 / (t0 + (t1 - t0) * r()), size: 0.9 + 0.2 * r(), warm: 1 });
+  }
   return out;
 }
 
