@@ -67,6 +67,8 @@ export interface CupFind {
   rimY?: [number, number]
   /** largest cup footprint (m, saucer included); a teapot or a jug is bigger and gets no steam */
   maxSize?: number
+  /** smallest footprint (m): a cup on its saucer, not an ink bottle or a candle */
+  minSize?: number
   /** ignore this many metres at the bottom of each instance (a tray under a tea set), so the cups separate */
   skipBottom?: number
 }
@@ -128,6 +130,7 @@ export function findCups(venue: THREE.Object3D, f: CupFind): [number, number, nu
     const xs = comp.map((a) => a.x), zs = comp.map((a) => a.z), top = Math.max(...comp.map((a) => a.top))
     const w = (Math.max(...xs) - Math.min(...xs) + 1) * G, d = (Math.max(...zs) - Math.min(...zs) + 1) * G
     if (w > maxSize || d > maxSize || top < y0 || top > y1) continue
+    if (f.minSize && Math.max(w, d) < f.minSize) continue
     out.push([((Math.max(...xs) + Math.min(...xs) + 1) / 2) * G, top + 0.005, ((Math.max(...zs) + Math.min(...zs) + 1) / 2) * G])
   }
   return out

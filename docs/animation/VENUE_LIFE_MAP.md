@@ -321,7 +321,8 @@ cost is the extra overlay particles and the first shader compiles of the patched
 ### Update (6 Dec 2026, user feedback)
 - **Steam on every cup:** cups are found from each venue's own meshes (cups and saucers as small clusters at table
   height; tea-set cups by skipping the tray; every full kahwa cup by instance): Mountain Table 8 (4 cups + 4 tea-set
-  groups: communal table, counter, fireside), Kashmiri hall 23 kahwa cups. One shared particle system per venue (one draw
+  groups: communal table, counter, fireside), Kashmiri hall 23 kahwa cups, Chitthi Ghar 4 (the writer's and the
+  visitors' cups: all have tea in them), House of Fortune 1 (the visitor's tea; the small ink bottle is excluded by size). One shared particle system per venue (one draw
   call), each cup on its own rhythm, fading out beyond about 22 m, fewer particles on the low tier.
   ![Cups](venue-life/frames-cups.jpg)
 - **Sound now plays** (`worktree-sound` merged): with `?anim=town` the shared engine runs `venueSounds.json` through
