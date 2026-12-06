@@ -20,7 +20,8 @@ import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
 import { boxesNear, setCollisionWorld, type Circle } from '../../physics/collision';
-import { setCameraRooms, townCamera } from '../cameraSpaces';
+import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
+import { player } from '../../player/input';
 import { buildTownCollision, townCameraSolid } from './colliders';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
@@ -188,7 +189,7 @@ export function NewTown() {
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
       director.collect(gate.current);
     }
-    if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1));
+    if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());
   });
   if (TEST) Object.assign((window as unknown as { __town: object }).__town, { director });
   townStats.lightSources = director.sourceCount;
@@ -240,6 +241,24 @@ export function NewTown() {
       </group>
     </>
   );
+}
+
+/**
+ * The light pool follows the visitor (stabilisation D1): their position, and the room they are in or within 8 m of (its
+ * lights are lit first). In the tour, the camera stands in for the visitor.
+ */
+const focus = { x: 0, y: 1.6, z: 0, inRoom: undefined as ((x: number, y: number, z: number) => boolean) | undefined };
+function lightFocus() {
+  focus.x = player.x; focus.z = player.z;
+  let best: CameraRoom | null = null, bestD = 8;
+  for (const r of cameraRooms()) {
+    const l = r.toLocal ? r.toLocal(player.x, player.z) : { x: player.x, z: player.z };
+    const d = Math.hypot(Math.max(r.minX - l.x, 0, l.x - r.maxX), Math.max(r.minZ - l.z, 0, l.z - r.maxZ));
+    if (d < bestD) { bestD = d; best = r; }
+  }
+  const room = best;
+  focus.inRoom = room ? (x, _y, z) => { const l = room.toLocal ? room.toLocal(x, z) : { x, z }; return l.x > room.minX - 0.3 && l.x < room.maxX + 0.3 && l.z > room.minZ - 0.3 && l.z < room.maxZ + 0.3; } : undefined;
+  return focus;
 }
 
 /** Kept for tests: is a point on a road? */
