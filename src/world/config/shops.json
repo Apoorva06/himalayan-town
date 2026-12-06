@@ -1,5 +1,5 @@
 {
-  "comment": "The six entrance shops on the artisan street (approved plan, user 5 Dec 2026). Local frame per shop: metres from the footprint centre, +z = street front, +x = right when facing the shop, y up from the street level at the front. state: open | opening_soon | link_out (the user flips it per shop). Anchors are local. Sound and animation names follow the shared event naming (area.event). Sign texts are baked into public/assets/textures/shops/ (tools/shops/bake_signs.mjs); if a name here changes, the runtime paints the signs on a canvas until the bake is re-run. Shop list updated by the user 5 Dec 2026: Himalayan art folded into the Guest Pop-up; shop 5 is The Everlasting Garden (the user's own brand, open by default). Palettes and personalities: user brief 5 Dec 2026 (each shop its own colours, door, window and interior; warm white light tinted by the palette, 2700-3200 K). Heights (user, 5 Dec 2026): pashmina, Kashmiri crafts and the Everlasting Garden 2 storeys; kahwa and Kullu woollens 1.5 (low loft); the pop-up 1. Upper floors are exterior only (the family lives above).",
+  "comment": "The six entrance shops on the artisan street (approved plan, user 5 Dec 2026). Local frame per shop: metres from the footprint centre, +z = street front, +x = right when facing the shop, y up from the street level at the front. state: open | opening_soon | link_out (the user flips it per shop). Anchors are local. Sound and animation names follow the shared event naming (area.event). Sign texts are baked into public/assets/textures/shops/ (tools/shops/bake_signs.mjs); if a name here changes, the runtime paints the signs on a canvas until the bake is re-run. Shop list updated by the user 5 Dec 2026: Himalayan art folded into the Guest Pop-up; shop 5 is The Everlasting Garden (the user's own brand, open by default). Palettes and personalities: user brief 5 Dec 2026 (each shop its own colours, door, window and interior; warm white light tinted by the palette, 2700-3200 K). Heights (user, 5 Dec 2026): pashmina, Kashmiri crafts and the Everlasting Garden 2 storeys; kahwa and Kullu woollens 1.5 (low loft); the pop-up 1. Upper floors are exterior only (the family lives above). Storefront variety (user review 6 Dec 2026): style.front = { front: bay | counter | doorWindow, hood, signMount: fascia | lintel | hanging | painted, display }.",
   "version": 1,
   "defaults": {
     "state": "opening_soon",
@@ -57,13 +57,19 @@
         "pitchDeg": 30,
         "overhang": 0.55,
         "sign": "painted-ivory",
-        "canopy": "shutter-awning",
+        "canopy": "none",
         "canopyColor": "#6e3038",
         "carving": 3,
         "loft": "balcony",
         "seed": 11,
         "door": -1,
-        "storeys": 2
+        "storeys": 2,
+        "front": {
+          "front": "bay",
+          "hood": "timber",
+          "signMount": "lintel",
+          "display": "tables"
+        }
       },
       "anchors": {
         "counter": [
@@ -164,7 +170,13 @@
         "loft": "lattice",
         "seed": 23,
         "door": 1,
-        "storeys": 2
+        "storeys": 2,
+        "front": {
+          "front": "counter",
+          "hood": "cloth",
+          "signMount": "fascia",
+          "display": "cabinets"
+        }
       },
       "anchors": {
         "counter": [
@@ -265,7 +277,13 @@
         "loft": "window",
         "seed": 37,
         "door": -1,
-        "storeys": 1.5
+        "storeys": 1.5,
+        "front": {
+          "front": "doorWindow",
+          "hood": "slate",
+          "signMount": "hanging",
+          "display": "shelves"
+        }
       },
       "anchors": {
         "counter": [
@@ -360,13 +378,19 @@
         "pitchDeg": 38,
         "overhang": 0.6,
         "sign": "painted-red",
-        "canopy": "cloth-stripe",
+        "canopy": "none",
         "canopyColor": "#c9952e",
         "carving": 2,
         "loft": "gallery",
         "seed": 41,
         "door": 1,
-        "storeys": 1.5
+        "storeys": 1.5,
+        "front": {
+          "front": "counter",
+          "hood": "none",
+          "signMount": "painted",
+          "display": "racks"
+        }
       },
       "anchors": {
         "counter": [
@@ -467,7 +491,13 @@
         "loft": "balcony",
         "seed": 53,
         "door": -1,
-        "storeys": 2
+        "storeys": 2,
+        "front": {
+          "front": "bay",
+          "hood": "none",
+          "signMount": "fascia",
+          "display": "arches"
+        }
       },
       "anchors": {
         "counter": [
@@ -587,7 +617,13 @@
         "loft": "none",
         "seed": 67,
         "door": 1,
-        "storeys": 1
+        "storeys": 1,
+        "front": {
+          "front": "counter",
+          "hood": "cloth",
+          "signMount": "hanging",
+          "display": "panels"
+        }
       },
       "anchors": {
         "counter": [

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   SHOPS, SHOPS_FILE, SHOP_STATES, blockedLocal, blockedWorld, getShop, resolveState, shopColliders, shopLightSource, shopsErrors,
-  signKey, signTexts, stateFeatures, toLocal, toWorld,
+  signKey, signTexts, stateFeatures, toLocal, toWorld, cameraClear, pullCamera,
 } from '../../src/world/config/shops';
 import { buildShop } from '../../src/world/buildings/shops/build';
 import { triangles } from '../../src/world/buildings/shops/kit';
@@ -79,6 +79,19 @@ describe('frames and colliders', () => {
     expect(blockedLocal('kahwa', 0, 3.2, 0.35, 'open')).toBe(false);
     expect(shopColliders('kahwa', 'opening_soon').length).toBe(2);
     expect(shopColliders('kahwa', 'open').length).toBe(1);
+  });
+});
+
+describe('camera clearance', () => {
+  it('a camera under a shop hood or inside a shop is pulled back towards the walker, for any rotation', () => {
+    for (const rotY of [0, 1.2, -2.3]) {
+      const at = { x: 5, z: -3, rotY }, under = toWorld(0, 2.6, at), street = toWorld(0, 6, at), inside = toWorld(0, 0, at);
+      expect(cameraClear('kahwa', under.x, 2.4, under.z, at)).toBe(false);
+      expect(cameraClear('kahwa', inside.x, 1.6, inside.z, at)).toBe(false);
+      expect(cameraClear('kahwa', street.x, 2.3, street.z, at)).toBe(true);
+      const p = pullCamera([street.x, 1.7, street.z], [under.x, 2.4, under.z], [{ id: 'kahwa', at }]);
+      expect(cameraClear('kahwa', p[0], p[1], p[2], at)).toBe(true);
+    }
   });
 });
 

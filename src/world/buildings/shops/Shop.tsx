@@ -65,13 +65,20 @@ function Glows({ spots, colour, facing }: { spots: Glow[]; colour: string; facin
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingSphere();
   }, [spots, colour, m, flat]);
+  const wp = useMemo(() => new THREE.Vector3(), []), cc = useMemo(() => new THREE.Color(), []);
   useFrame(({ camera }) => {
     const mesh = ref.current;
     if (!facing || !mesh?.parent || !mesh.visible) return;
     mesh.parent.getWorldQuaternion(pq);
     q.copy(pq).invert().multiply(camera.quaternion);
-    spots.forEach((s, i) => mesh.setMatrixAt(i, m.compose(new THREE.Vector3(s.x, s.y, s.z), q, new THREE.Vector3(s.size, s.size, 1))));
+    spots.forEach((s, i) => {
+      mesh.setMatrixAt(i, m.compose(new THREE.Vector3(s.x, s.y, s.z), q, new THREE.Vector3(s.size, s.size, 1)));
+      // a halo right in front of the camera would blow out: fade it in from 0.8 m to 2.5 m
+      const d = mesh.parent!.localToWorld(wp.set(s.x, s.y, s.z)).distanceTo(camera.position), k = Math.min(1, Math.max(0, (d - 0.8) / 1.7));
+      mesh.setColorAt(i, cc.set(colour).multiplyScalar(s.strength * k * k));
+    });
     mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   });
   return <instancedMesh ref={ref} args={[unitPlane, glowMaterial(!facing), spots.length]} frustumCulled={!facing} renderOrder={facing ? 4 : 2} />;
 }

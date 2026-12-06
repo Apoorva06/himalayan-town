@@ -23,6 +23,8 @@ export interface ShopStyle {
   canopyColor: string;
   carving: number;
   loft: 'balcony' | 'window' | 'lattice' | 'gallery' | 'none';
+  /** The storefront: glazed bay, open counter or door-and-window; hood; how the sign is mounted; the display furniture. */
+  front: { front: 'bay' | 'counter' | 'doorWindow'; hood: 'timber' | 'cloth' | 'slate' | 'none'; signMount: 'fascia' | 'lintel' | 'hanging' | 'painted'; display: 'tables' | 'cabinets' | 'shelves' | 'racks' | 'arches' | 'panels' };
   /** 1, 1.5 (a low loft) or 2 (a full upper floor, exterior only). */
   storeys: 1 | 1.5 | 2;
   seed: number;
@@ -178,6 +180,26 @@ export function blockedLocal(id: string, x: number, z: number, r = 0.35, state?:
 export function blockedWorld(id: string, wx: number, wz: number, at: Placement, r?: number, state?: ShopState): boolean {
   const l = toLocal(wx, wz, at);
   return blockedLocal(id, l.x, l.z, r, state);
+}
+
+/**
+ * Camera clearance (pure): false when a camera at world (wx, wy, wz) would sit inside a shop's body or inside the
+ * storefront zone under its hood, awning, blade sign and lantern (where it would clip through cloth and timber or sit
+ * against a lamp). The zone is the frontage up to 1.25 m into the street, from 1.8 m up to the roof.
+ */
+export function cameraClear(id: string, wx: number, wy: number, wz: number, at: Placement, groundY = 0): boolean {
+  const s = getShop(id), l = toLocal(wx, wz, at), y = wy - groundY, hw = s.footprint.width / 2;
+  if (blockedLocal(id, l.x, l.z, 0.25)) return false;
+  return !(Math.abs(l.x) < hw + 0.2 && l.z > counterFace() - 0.2 && l.z < counterFace() + 1.25 && y > 1.8 && y < 6.5);
+}
+
+/** Pulls a wanted camera position towards the head until it is clear of every shop (pure; 16 steps along the line). */
+export function pullCamera(head: [number, number, number], want: [number, number, number], shops: { id: string; at: Placement }[]): [number, number, number] {
+  for (let i = 16; i >= 0; i--) {
+    const t = i / 16, p: [number, number, number] = [head[0] + (want[0] - head[0]) * t, head[1] + (want[1] - head[1]) * t, head[2] + (want[2] - head[2]) * t];
+    if (shops.every((s) => cameraClear(s.id, p[0], p[1], p[2], s.at))) return p;
+  }
+  return head;
 }
 
 /** An anchor in world coordinates (y relative to the placement's ground; faceDeg turned with the shop). */

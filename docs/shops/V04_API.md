@@ -49,6 +49,23 @@ scene root (`shops-goods` group) and shared; a shop in its far version removes i
 - `blockedLocal(id, x, z, r = 0.35, state?)`, `blockedWorld(id, wx, wz, at, r?, state?)`: exact for any rotation (the point
   is turned into the local frame). Use from the town's `blocked()` for points near each shop.
 
+## Camera clearance (for the town camera)
+
+- `cameraClear(id, wx, wy, wz, at, groundY?)`: false when a camera point is inside a shop or in the storefront zone under
+  its hood, awning, blade sign and lantern (from 1.8 m up, up to 1.25 m into the street).
+- `pullCamera(head, want, shops)`: pulls a wanted camera position towards the walker's head until it is clear of every
+  shop. The preview's follow camera uses it, and V04's camera should too, near the shops. It is unit-tested for rotated
+  placements.
+- Lamp halos fade out as the camera comes within 2.5 m (they no longer blow out up close). Lamp glass and string bulbs
+  are less emissive.
+
+## Storefront variety (data)
+
+`style.front` per shop: `front` (bay | counter | doorWindow), `hood` (timber | cloth | slate | none), `signMount`
+(fascia | lintel | hanging | painted), `display` (tables | cabinets | shelves | racks | arches | panels). Collision is
+unchanged: the body still ends at the counter face; the pashmina and garden bays project 0.3 m and stay inside the
+collider margin.
+
 ## Anchors (local; `anchorWorld(id, anchor, at)` turns them)
 
 | anchor | what |

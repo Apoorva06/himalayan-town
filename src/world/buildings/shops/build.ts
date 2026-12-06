@@ -165,10 +165,28 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   /* ---------- the main sign ---------- */
   const signW = Math.min(2.6, W - 0.95), signH = signW / 4, signY = (lintelY + 0.24 + beamY) / 2 + 0.02;
   const tilt = jit(0.012);   // hung by hand: never quite level
-  add(block(-signW / 2 - 0.06, signW / 2 + 0.06, signY - signH / 2 - 0.06, signY + signH / 2 + 0.06, CF - 0.02, CF + 0.04).rotateZ(tilt), 'carved', '#d8c4ac');
-  add(atlasUV(quad(signW, signH, 0, signY, CF + 0.045, 0, 0, tilt), regionUV(`main:${s.id}`, 2)), 'atlas', '#ffffff', 'shell', false);
-  // a small brass sign lamp hood above the board (painted signs are lit from above in the bazaar)
-  add(cylinder(0, signY + signH / 2 + 0.1, signY + signH / 2 + 0.13, CF + 0.2, 0.06, 0.09, 10), 'brass');
+  const mount = st.front.signMount;
+  if (mount === 'fascia') {
+    // a framed board on the fascia, with a small brass lamp hood above it
+    add(block(-signW / 2 - 0.06, signW / 2 + 0.06, signY - signH / 2 - 0.06, signY + signH / 2 + 0.06, CF - 0.02, CF + 0.04).rotateZ(tilt), 'carved', '#d8c4ac');
+    add(atlasUV(quad(signW, signH, 0, signY, CF + 0.045, 0, 0, tilt), regionUV(`main:${s.id}`, 2)), 'atlas', '#ffffff', 'shell', false);
+    add(cylinder(0, signY + signH / 2 + 0.1, signY + signH / 2 + 0.13, CF + 0.2, 0.06, 0.09, 10), 'brass');
+  } else if (mount === 'lintel') {
+    // carved into a deep lintel panel: mouldings above and below, the lettering flush with the timber
+    for (const yy of [signY + signH / 2 + 0.02, signY - signH / 2 - 0.06]) add(block(-hw + 0.1, hw - 0.1, yy, yy + 0.05, CF - 0.04, CF + 0.06), 'carved', '#e8d4bc');
+    add(block(-signW / 2 - 0.02, signW / 2 + 0.02, signY - signH / 2, signY + signH / 2 + 0.02, CF - 0.03, CF + 0.01), 'carved', '#c8b098');
+    add(atlasUV(quad(signW, signH, 0, signY, CF + 0.015), regionUV(`main:${s.id}`, 2)), 'atlas', '#ffffff', 'shell', false);
+  } else if (mount === 'hanging') {
+    // a board hanging on two chains from the floor beam, in front of the plank band
+    const hW = signW * 0.82, hH = hW / 4, hz = CF + 0.3, hy = signY - 0.04;
+    add(block(-hW / 2 - 0.05, hW / 2 + 0.05, hy - hH / 2 - 0.05, hy + hH / 2 + 0.05, hz - 0.03, hz + 0.01), 'carved', '#d0b898');
+    add(atlasUV(quad(hW, hH, 0, hy, hz + 0.015), regionUV(`main:${s.id}`, 2)), 'atlas', '#ffffff', 'shell', false);
+    for (const sx of [-1, 1]) add(cylinder(sx * hW * 0.4, hy + hH / 2 + 0.05, beamY, hz - 0.01, 0.006, 0.006, 4), 'iron');
+    add(block(-hW / 2 - 0.05, hW / 2 + 0.05, hy + hH / 2 + 0.05, hy + hH / 2 + 0.08, hz - 0.04, hz + 0.02), 'snow', '#ffffff', 'snow');
+  } else {
+    // painted straight onto the planks (no board), a little larger
+    add(atlasUV(quad(signW * 1.12, signH * 1.12, 0, signY, CF - 0.012), regionUV(`main:${s.id}`, 2)), 'atlas', '#ffffff', 'shell', false);
+  }
 
   /* ---------- upper floor or loft (exterior only: the family lives above) ---------- */
   const zc = (CF - hd) / 2, tanR = d.roof.tan;
@@ -356,12 +374,33 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   for (const z of [-hd + 0.9, 0, CF - 0.6]) add(block(-openX, openX, beamY - 0.16, beamY - 0.06, z - 0.06, z + 0.06), 'timberDark', '#ffffff', 'interior');
   // back shelves and side shelves
   const shelfY = [P + 0.62, P + 1.15, P + 1.68];
-  const ownShelves = s.theme === 'crochet';   // the Everlasting Garden has its white arched shelves instead
-  for (const yy of shelfY) {
-    if (!ownShelves) add(block(-openX + 0.04, openX - 0.04, yy - 0.035, yy, -hd + T, -hd + T + 0.36), 'honey', '#ffffff', 'interior');
+  const disp = st.front.display;
+  // the display furniture differs per shop: open shelves (tea), carved cabinets (crafts), racks (woollens), tables
+  // (pashmina), panels (pop-up), arched shelves (the garden, crochet.ts)
+  if (disp === 'shelves' || disp === 'cabinets') for (const yy of shelfY) {
+    add(block(-openX + 0.04, openX - 0.04, yy - 0.035, yy, -hd + T, -hd + T + 0.36), disp === 'cabinets' ? 'carved' : 'honey', '#ffffff', 'interior');
     for (const sx of [-1, 1]) add(block(sx > 0 ? openX - 0.32 : -openX, sx > 0 ? openX : -openX + 0.32, yy - 0.035, yy, -hd + T + 0.5, CF - 0.55), 'honey', '#ffffff', 'interior');
   }
-  if (!ownShelves) for (const x of [-openX + 0.06, 0, openX - 0.06]) add(block(x - 0.025, x + 0.025, P, shelfY[2], -hd + T + 0.3, -hd + T + 0.36), 'honey', '#e0d0c0', 'interior');
+  if (disp === 'arches') for (const yy of shelfY) for (const sx of [-1, 1]) add(block(sx > 0 ? openX - 0.32 : -openX, sx > 0 ? openX : -openX + 0.32, yy - 0.035, yy, -hd + T + 0.5, CF - 0.55), 'plaster', '#f6f2ea', 'interior');
+  if (disp === 'shelves') for (const x of [-openX + 0.06, 0, openX - 0.06]) add(block(x - 0.025, x + 0.025, P, shelfY[2], -hd + T + 0.3, -hd + T + 0.36), 'honey', '#e0d0c0', 'interior');
+  if (disp === 'cabinets') {
+    // two tall carved walnut cabinets with crowns, fluted stiles and open fronts, painted turquoise inside
+    for (const sx of [-1, 1]) {
+      const x0 = sx > 0 ? 0.02 : -openX + 0.04, x1 = sx > 0 ? openX - 0.04 : -0.02, z0 = -hd + T, z1 = -hd + T + 0.4;
+      add(block(x0, x1, P, P + 0.12, z0, z1 + 0.02), 'carved', '#e8d0b4', 'interior');
+      add(block(x0 - 0.02, x1 + 0.02, shelfY[2] + 0.28, shelfY[2] + 0.38, z0, z1 + 0.05), 'carved', '#f0dcc0', 'interior');
+      for (const x of [x0, x1 - 0.05]) add(block(x, x + 0.05, P, shelfY[2] + 0.28, z1 - 0.02, z1 + 0.03), 'carved', '#e8d0b4', 'interior');
+      add(block(x0 + 0.05, x1 - 0.05, P + 0.12, shelfY[2] + 0.28, z0, z0 + 0.01), 'plaster', pal.accents[0], 'interior');
+      for (let i = 0; i < 6; i++) add(cylinder(0, 0, 0.015, 0, 0.03, 0.022, 8).rotateX(Math.PI / 2).translate(x0 + (x1 - x0) * ((i % 3) + 0.5) / 3, shelfY[2] + 0.33 + 0 * i, z1 + 0.05), 'brass', '#ffffff', 'interior');
+    }
+  }
+  if (disp === 'racks') {
+    // ladder racks against the back wall (woollens airing over the rungs) and peg rails
+    for (const x of [-openX * 0.5, openX * 0.5]) {
+      for (const sx of [-0.28, 0.28]) add(block(x + sx - 0.025, x + sx + 0.025, P, P + 1.9, -hd + T + 0.05, -hd + T + 0.1).rotateX(-0.08), 'carved', '#e8d0b4', 'interior');
+      for (let j = 0; j < 5; j++) add(cylinder(0, -0.28, 0.28, 0, 0.014, 0.014, 6).rotateZ(-Math.PI / 2).translate(x, P + 0.3 + j * 0.34, -hd + T + 0.09 + j * 0.026), 'carved', '#e8d0b4', 'interior');
+    }
+  }
 
   /* ---------- hanging lamp inside (emissive; no real light) ---------- */
   add(cylinder(lamp.x, lamp.y + 0.2, G - 0.2, lamp.z, 0.006, 0.006, 4), 'iron', '#ffffff', 'interior');
@@ -385,6 +424,35 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   // the board hangs from two rings (its own group: it sways)
   const blade = { x: bx, y: by + bs / 2 + 0.13, z: bz };
 
+  /* ---------- glazed fronts: a projecting bay (pashmina, the garden) or a small-paned door-and-window (tea) ---------- */
+  if (st.front.front !== 'counter') {
+    const bay = st.front.front === 'bay' ? 0.32 : 0, y0 = counterH + 0.02, y1 = lintelY - 0.02, gz = CF + (bay ? 0.09 : 0.14);
+    const panes: [number, number, number, number][] = bay
+      ? [[cx0 + 0.25, gz + bay, cx1 - 0.25, gz + bay], [cx0, gz, cx0 + 0.25, gz + bay], [cx1 - 0.25, gz + bay, cx1, gz]]
+      : [[cx0, gz, cx1, gz]];
+    for (const [ax, az, bx, bz] of panes) {
+      const len = Math.hypot(bx - ax, bz - az), ang = Math.atan2(bz - az, bx - ax), mx = (ax + bx) / 2, mz = (az + bz) / 2;
+      add(quad(len, y1 - y0, 0, 0, 0).rotateY(-ang).translate(mx, (y0 + y1) / 2, mz), 'glass', '#ffffff', 'interior', false);
+      const cols = Math.max(1, Math.round(len / (bay ? 0.32 : 0.26))), rows = bay ? 3 : 4;
+      for (let i = 0; i <= cols; i++) add(block(-0.018, 0.018, y0, y1, -0.03, 0.03).rotateY(-ang).translate(ax + ((bx - ax) * i) / cols, 0, az + ((bz - az) * i) / cols), 'carved', doorPaint, 'interior');
+      for (let j = 0; j <= rows; j++) { const yy = y0 + ((y1 - y0) * j) / rows; add(block(-len / 2, len / 2, yy - 0.015, yy + 0.015, -0.03, 0.03).rotateY(-ang).translate(mx, 0, mz), 'carved', doorPaint, 'interior'); }
+    }
+    if (bay) {
+      // the bay's sill and little roof, with snow
+      add(slab([[cx0, counterH + 0.03, gz], [cx1, counterH + 0.03, gz], [cx1 - 0.25, counterH + 0.03, gz + bay + 0.06], [cx0 + 0.25, counterH + 0.03, gz + bay + 0.06]], 0.06), 'carved', '#e0c8a8');
+      add(slab([[cx0 - 0.04, lintelY + 0.06, gz - 0.02], [cx1 + 0.04, lintelY + 0.06, gz - 0.02], [cx1 - 0.24, lintelY - 0.02, gz + bay + 0.1], [cx0 + 0.24, lintelY - 0.02, gz + bay + 0.1]], 0.05), 'slate');
+      add(softSnow(cx0 + 0.1, cx1 - 0.1, gz, lintelY + 0.07, gz + bay + 0.06, lintelY - 0.0, 0.05), 'snow', '#ffffff', 'snow');
+    }
+  }
+  /* ---------- carved timber hood (pashmina): a pent roof of boards on carved brackets, with a pendant fringe ---------- */
+  if (st.front.hood === 'timber') {
+    const hy = lintelY + 0.2, hz = CF + 0.75;
+    add(slab([[-hw - 0.05, hy - 0.3, hz], [hw + 0.05, hy - 0.3, hz], [hw + 0.05, hy, CF + 0.14], [-hw - 0.05, hy, CF + 0.14]], 0.05), 'carved', '#d8c0a0');
+    for (const sx of [-1, 0, 1]) add(block(-0.04, 0.04, -0.5, 0.0, -0.03, 0.03).rotateX(-0.85).translate(sx * (hw - 0.15), hy - 0.06, CF + 0.32), 'carved', '#e0c8a8');
+    for (let x = -hw + 0.08; x < hw - 0.05; x += 0.12) add(block(x - 0.02, x + 0.02, hy - 0.42, hy - 0.3, hz - 0.03, hz + 0.01), 'carved', '#e0c8a8');
+    add(softSnow(-hw, hw, CF + 0.2, hy + 0.02, hz - 0.02, hy - 0.27, 0.07), 'snow', '#ffffff', 'snow');
+  }
+
   /* ---------- shutters ---------- */
   const ccx = (cx0 + cx1) / 2, chw = (cx1 - cx0) / 2;
   const leafW = (cx1 - cx0) / 4, leafY0 = counterH + 0.02, leafY1 = lintelY - 0.02, leafH = leafY1 - leafY0;
@@ -399,7 +467,7 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
     if (st.carving >= 1) for (const yy of [leafH * 0.26, leafH * 0.76]) add(cylinder(0, 0, 0.02, 0, 0.06, 0.045, 8).rotateX(Math.PI / 2).translate(0, yy, 0.03).rotateY(ry).translate(cx, leafY0 + dy, cz), 'carved', '#f4e2c8', 'interior');
     if (snow) add(block(-leafW / 2, leafW / 2, leafH, leafH + 0.02, -0.03, 0.03).rotateY(ry).translate(cx, leafY0 + dy, cz), 'snow', '#ffffff', 'snow');
   };
-  for (const sx of [-1, 1]) {
+  for (const sx of st.front.front === 'counter' ? [-1, 1] : []) {
     if (f.shuttersHalfClosed) {
       // propped open, not yet trading: each bifold pair folded together and swung out about 75 degrees, so the whole
       // window and its lit teaser show; the leaves frame it at the sides
@@ -457,7 +525,10 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   ];
   if (garden) for (const [i, b] of garden.bulbs.entries()) if (i % 3 === 0) halos.push({ x: b[0], y: b[1], z: b[2], size: 0.32, strength: 0.55 });
   groundPools.push(...spots);
-  const tint = (c: string) => '#' + new THREE.Color(c).multiply(new THREE.Color(pal.glow)).getHexString();
+  // halos and pools: a neutral warm white (about 3000 K) with only a hint of the palette, and gentler
+  for (const g of groundPools) g.strength *= 0.65;
+  for (const g of halos) g.strength *= 0.6;
+  const tint = (c: string) => '#' + new THREE.Color(c).lerp(new THREE.Color('#fff0dc'), 0.6).multiply(new THREE.Color(pal.glow)).getHexString();
   goods.push(...extra);
   return { parts: k.merged(), goods, garden, steam, chimney, lattice, halos, pools: groundPools, blade, dims: d, haloColour: tint('#ffd8ac'), poolColour: tint(pal.pool) };
 }

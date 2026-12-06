@@ -12,7 +12,7 @@ import { buildShop } from '../world/buildings/shops/build';
 import { triangles } from '../world/buildings/shops/kit';
 import { instTriangles, peekGoodsBatch } from '../world/buildings/shops/goodsBatch';
 import { bakeAtlasPNG } from '../world/buildings/shops/signs';
-import { SHOPS, SHOP_STATES, blockedWorld, shopLightSource, toWorld, type Placement, type ShopState } from '../world/config/shops';
+import { SHOPS, SHOP_STATES, blockedWorld, pullCamera, shopLightSource, toWorld, type Placement, type ShopState } from '../world/config/shops';
 import { LightDirector } from '../world/town/lightDirector';
 
 /**
@@ -91,6 +91,8 @@ const walker = { x: 0, z: 0, heading: 0 };
 
 function shotCamera(name: string): { pos: [number, number, number]; look: [number, number, number]; fov: number } | null {
   const street = (s: number, side: number, h: number) => { const p = streetAt(s); return [p.x - Math.sin(p.dir) * side, h, p.z + Math.cos(p.dir) * side] as [number, number, number]; };
+  const wm = name.match(/^walk([fb])-(\d+)$/);
+  if (wm) { const k = Number(wm[2]), s = wm[1] === 'f' ? -14 + k * 6.5 : 38 - k * 6.5, d = wm[1] === 'f' ? 6 : -6; return { pos: street(s, 0.3, 1.65), look: street(s + d, 0, 1.9), fov: 60 }; }
   if (name === 'arrival') return { pos: street(-16, 0.3, 1.65), look: street(34, 0, 5), fov: 55 };
   if (name === 'street') return { pos: street(-9, 0.6, 1.65), look: street(9, -0.4, 2.3), fov: 50 };
   if (name === 'street-back') return { pos: street(24, -0.5, 1.65), look: street(6, 0.3, 2.3), fov: 50 };
@@ -134,6 +136,8 @@ function Walker() {
     if (SHOT) return;
     target.set(walker.x - Math.sin(walker.heading) * 4.2, 2.3, walker.z - Math.cos(walker.heading) * 4.2);
     camera.position.lerp(target, 1 - Math.pow(0.004, dt));
+    // never inside a shop or under its hood / awning / lantern: pull in along the line to the walker's head
+    camera.position.set(...pullCamera([walker.x, 1.7, walker.z], [camera.position.x, camera.position.y, camera.position.z], PLACEMENTS));
     camera.lookAt(look.set(walker.x + Math.sin(walker.heading) * 2, 1.6, walker.z + Math.cos(walker.heading) * 2));
   });
   return <group ref={body} scale={1.7 / 2.08}><Avatar legL={legL} legR={legR} /></group>;

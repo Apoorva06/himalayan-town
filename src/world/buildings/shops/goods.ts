@@ -85,10 +85,10 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         foldStack(-0.22, P + 0.47, tz, 3, ['fold-sozni', 'fold-kullu'], IV, 0.05); foldStack(0.2, P + 0.47, tz, 2, ['fold-kullu'], BU, -0.08);
         add(lathe([[0.0, 0], [0.06, 0.0], [0.1, 0.05], [0.11, 0.07], [0.0, 0.02]], 0.0, P + 0.47, tz + 0.18, 14), 'brass');
         spots.push({ x: 0, y: P + 0.48, z: tz, size: 1.4, strength: 0.42, flat: true });
-        // the shelves: only a few folds each, spaced
-        for (const y of shelfY.slice(0, 2)) for (const x of [-openX + 0.45, openX - 0.45]) foldStack(x, y, back, 3, ['fold-kullu', 'fold-sozni', 'fold-wool'], [...IV, ...BU]);
         // the counter: one burgundy shawl thrown over its front, a small stack, a brass tray
-        out.push({ kind: 'hang-kullu', p: [cx(-0.25), counterH + 0.01, CF + 0.06], c: '#b06a70' });
+        // in the bay window: a shawl draped over a low carved stand, a neat stack and a brass tray
+        add(block(cx(-0.35) - 0.25, cx(-0.35) + 0.25, counterH, counterH + 0.04, counterZ - 0.1, counterZ + 0.1), 'carved', '#f0dcc4');
+        out.push({ kind: 'hang-kullu', p: [cx(-0.35), counterH + 0.04, counterZ], r: [0, 0, 0], s: [0.9, 0.12, 1], c: '#b06a70' });
         foldStack(cx(0.45), counterH, counterZ, 3, ['fold-sozni'], IV);
         add(cylinder(cx(-0.6), counterH, counterH + 0.012, counterZ, 0.13, 0.14, 16), 'brass');
       } else {
@@ -160,6 +160,12 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         add(cylinder(cx(0.55), counterH, counterH + 0.015, counterZ, 0.2, 0.21, 16), 'brass');
         for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, x = cx(0.55) + Math.cos(a) * 0.12, z = counterZ + Math.sin(a) * 0.12; out.push({ kind: 'jar', p: [x, counterH + 0.015, z] }); out.push({ kind: 'saffron', p: [x, counterH + 0.02, z] }); }
         for (let i = 0; i < 4; i++) out.push({ kind: 'cup', p: [cx(0.1) + i * 0.1, counterH, counterZ + 0.14] });
+        // the tea merchant's brass balance scale
+        { const bx = cx(-0.35), bz = counterZ - 0.1;
+          add(cylinder(bx, counterH, counterH + 0.02, bz, 0.07, 0.08, 12), 'brass'); add(cylinder(bx, counterH + 0.02, counterH + 0.34, bz, 0.008, 0.008, 6), 'brass');
+          add(cylinder(0, -0.17, 0.17, 0, 0.006, 0.006, 6).rotateZ(-Math.PI / 2 + 0.06).translate(bx, counterH + 0.34, bz), 'brass');
+          for (const sx of [-1, 1]) { add(cylinder(bx + sx * 0.16, counterH + 0.14, counterH + 0.33 - sx * 0.01, bz, 0.002, 0.002, 3), 'brass'); add(lathe([[0.0, 0], [0.06, 0.0], [0.07, 0.02], [0.0, 0.006]], bx + sx * 0.16, counterH + 0.12 - sx * 0.01, bz, 14), 'brass'); }
+          out.push({ kind: 'jarfill', p: [bx - 0.16, counterH + 0.13, bz], s: [0.9, 0.12, 0.9], c: '#4a5a2a' }); }
         out.push({ kind: 'gift', p: [cx(-0.7), counterH, counterZ], r: [0, 0.2, 0], c: '#e8d0a8' });
         out.push({ kind: 'gift', p: [cx(-0.7), counterH + 0.12, counterZ], r: [0, -0.1, 0], c: '#c8d8b8', s: 0.8 });
       } else {
@@ -179,7 +185,12 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
       const yarnBasket = (x: number, y: number, z: number) => basket(x, y, z, 0.2, 0.2, (bx, top, bz) => { for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2, rr = i ? 0.09 : 0; out.push({ kind: 'yarn', p: [bx + Math.cos(a) * rr, top + 0.02 + (i ? 0 : 0.05), bz + Math.sin(a) * rr], r: [r() * 6, r() * 6, 0], s: 1.0 + r() * 0.3, c: pick(WOOL) }); } });
       if (!teaser) {
         // folded woollens with their texture showing, by colour
-        for (const [j, y] of shelfY.entries()) for (let i = 0; i < 5; i++) foldStack(-openX + 0.35 + i * ((2 * openX - 0.7) / 4), y, back, 2 + ((i + j) % 3), ['fold-wool', 'fold-kullu', 'fold-blanket'], [WOOL[(i + j) % WOOL.length], '#efe6d6'], jit(0.1));
+        // folded woollens airing over the rungs of the two ladder racks, their colours and patterns showing
+        for (const x of [-openX * 0.5, openX * 0.5]) for (let j = 0; j < 5; j++) out.push({ kind: pick(['hang-wool', 'hang-blanket', 'hang-kullu']), p: [x, P + 0.3 + j * 0.34 + 0.014, -hd + T + 0.09 + j * 0.026], s: [1.0, 0.28, 0.8], c: j % 2 ? pick(WOOL) : '#ffffff' });
+        // a low bench with folded stacks under the racks
+        add(block(-openX + 0.2, openX - 0.2, P + 0.38, P + 0.42, -hd + T + 0.35, -hd + T + 0.7), 'carved', '#e8d0b4');
+        for (const x of [-openX + 0.3, openX - 0.3]) add(block(x - 0.03, x + 0.03, P, P + 0.38, -hd + T + 0.4, -hd + T + 0.65), 'carved');
+        for (let i = 0; i < 4; i++) foldStack(-openX + 0.45 + i * ((2 * openX - 0.9) / 3), P + 0.42, -hd + T + 0.52, 2 + (i % 2), ['fold-wool', 'fold-kullu'], [WOOL[i], '#efe6d6'], jit(0.1));
         // the knitting chair with an unfinished scarf, a ball of yarn and needles
         const [kx, , kz] = s.anchors.shopkeeper, ky = P;
         setBevel(0.008);
@@ -195,7 +206,7 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
         // topis on the counter: a little pyramid
         for (let i = 0; i < 4; i++) topi(cx(-0.6) + i * 0.22, counterH, counterZ, r());
         for (let i = 0; i < 3; i++) topi(cx(-0.6) + 0.11 + i * 0.22, counterH + 0.1, counterZ, r());
-        for (const sx of [-1, 1]) for (const y of shelfY.slice(0, 2)) for (let i = 0; i < 3; i++) out.push({ kind: 'muffler', p: [sx * (openX - 0.16), y + 0.05, -0.7 + i * 0.13], c: pick(['#ffffff', '#f0e0d0']) });
+        for (let i = 0; i < 5; i++) out.push({ kind: 'muffler', p: [cx(0.45) + (i % 3) * 0.1, counterH + 0.05 + Math.floor(i / 3) * 0.1, counterZ], r: [0, 0.2, 0], c: pick(['#ffffff', '#f0e0d0']) });
       } else {
         // a full little window: mittens on a low line across the opening, topis, a yarn basket, a folded stack
         add(cylinder(0, cx0 + 0.1, cx1 - 0.1, 0, 0.004, 0.004, 4).rotateZ(-Math.PI / 2).translate(0, counterH + 0.95, CF - 0.25), 'linen', '#d8c8a8', false);
@@ -282,6 +293,16 @@ export function buildGoods(s: ShopDef, state: ShopState, d: Dims, k: ShopKit): G
     add(lathe([[0.17, 0], [0.18, 0.04], [0.14, 0.08], [0.11, 0.3], [0.17, 0.4], [0.17, 0.44], [0.0, 0.45]], sx, P, sz, 12), 'carved');
     out.push({ kind: 'fold-blanket', p: [sx, P + 0.45, sz], r: [0, 0.3, 0], s: [0.8, 0.8, 1.05], c: A[A.length - 1] });
   }
+  // hand-finished details: a knotted fringe on every shawl and muffler fold, a ribbon and bow on every gift box
+  const extra: Inst[] = [];
+  for (const i of out) {
+    const ry = i.r?.[1] ?? 0, sc: [number, number, number] = typeof i.s === 'number' ? [i.s, i.s, i.s] : i.s ?? [1, 1, 1];
+    const at = (dx: number, dy: number, dz: number): [number, number, number] => [i.p[0] + Math.cos(ry) * dx + Math.sin(ry) * dz, i.p[1] + dy, i.p[2] - Math.sin(ry) * dx + Math.cos(ry) * dz];
+    if (i.kind.startsWith('fold-')) extra.push({ kind: 'fringe', p: at(0, 0.004, 0.165 * sc[2]), r: [0, ry, 0], s: [sc[0], 1, 1], c: i.c });
+    if (i.kind.startsWith('hang-') && sc[1] > 0.3) extra.push({ kind: 'fringe', p: at(0, -0.92 * sc[1] - 0.03, 0.03), r: [-Math.PI / 2, ry, 0], s: [sc[0] * 1.05, 1, 1], c: i.c });
+    if (i.kind === 'gift' || (i.kind === 'jbox' && i.c && i.c !== '#26221f')) extra.push({ kind: 'ribbon', p: at(0, i.kind === 'gift' ? 0.12 * sc[1] : 0.026, 0), r: [0, ry, 0], s: i.kind === 'gift' ? sc : [0.55, 0.3, 0.55], c: pick(['#c8707e', '#b8433e', '#d8b060', '#8aa07a', '#f4ece0']) });
+  }
+  out.push(...extra);
   return { inst: out, garden, spots, steam };
 }
 

@@ -9,6 +9,7 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../../materials';
 import { ATLAS_SIZE, atlasFile, drawAtlas, loadShopFonts } from './signs';
 import { laceTexture } from './crochet';
+import { fringeTexture } from '../houseOfFortune/signs';
 import { fringeAlphaMap } from './crochetGeo';
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
@@ -51,8 +52,9 @@ const OUTSIDE_WOOD: Record<string, { id: string; tint: string }> = {
 
 /** Light levels by time of day: the inside "lamp" self-light and the sign lighting (multipliers). */
 export const SHOP_LIGHT = {
-  dusk: { inside: 0.55, sign: 0.22, outside: 0.5 }, twilight: { inside: 0.8, sign: 0.32, outside: 1 },
-  night: { inside: 1.0, sign: 0.4, outside: 0.75 }, evening: { inside: 0.9, sign: 0.36, outside: 0.9 },
+  // lowered (user review 6 Dec): the products' own colours show; the inside is lit, not glowing
+  dusk: { inside: 0.36, sign: 0.16, outside: 0.5 }, twilight: { inside: 0.5, sign: 0.22, outside: 0.9 },
+  night: { inside: 0.62, sign: 0.28, outside: 0.7 }, evening: { inside: 0.56, sign: 0.25, outside: 0.8 },
 } as const;
 export type ShopLight = keyof typeof SHOP_LIGHT;
 
@@ -62,7 +64,7 @@ let level: ShopLight = 'twilight';
 
 /** Strength of the baked warm pools on the outside (lantern, sign lamp, the spill from the open front), by time of day. */
 const WARM = { value: 0.62 };
-const WARM_BY_LIGHT = { dusk: 0.5, twilight: 0.62, evening: 0.7, night: 0.75 } as const;
+const WARM_BY_LIGHT = { dusk: 0.32, twilight: 0.42, evening: 0.48, night: 0.52 } as const;
 
 /**
  * Emissive = albedo x emissive colour (the baked-lamp look); one shader variant shared by every patched material.
@@ -77,7 +79,7 @@ function bakeLit<T extends THREE.MeshStandardMaterial>(m: T, colour: string, bas
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float warm;\nvarying float vShopWarm;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvShopWarm = warm;');
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vShopWarm;\nuniform float uShopWarm;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance = diffuseColor.rgb * (totalEmissiveRadiance + vec3(1.0, 0.8, 0.6) * vShopWarm * uShopWarm);');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance = diffuseColor.rgb * (totalEmissiveRadiance + vec3(1.0, 0.9, 0.78) * vShopWarm * uShopWarm);');
     } else shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= diffuseColor.rgb;');
   };
   m.customProgramCacheKey = () => `${prevKey()}|shopBakeLit${kind === 'outside' ? 'W' : ''}`;
@@ -153,25 +155,29 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
     if (OUTSIDE_WOOD[key]) out.color.multiply(new THREE.Color(OUTSIDE_WOOD[key].tint));
     outside[key] = out;
     // inside: separate instances (own venue key) with the warm baked-lamp self-light
-    inside[key] = bakeLit(lib(key, 'shops-interior', true) as THREE.MeshStandardMaterial, '#ffbf80', 0.62, 'inside');
+    inside[key] = bakeLit(lib(key, 'shops-interior', true) as THREE.MeshStandardMaterial, '#ffe6cc', 0.62, 'inside');
   }
-  for (const key of ['kullu', 'sozni', 'wool', 'blanket', 'giftCloth', 'ceramic', 'brass', 'carved', 'copper', 'kraft']) goods[key] = bakeLit(lib(key, 'shops-goods', false) as THREE.MeshStandardMaterial, '#ffc48a', 0.6, 'inside');
+  for (const key of ['kullu', 'sozni', 'wool', 'blanket', 'giftCloth', 'ceramic', 'brass', 'carved', 'copper', 'kraft']) goods[key] = bakeLit(lib(key, 'shops-goods', false) as THREE.MeshStandardMaterial, '#ffe6cc', 0.6, 'inside');
   outside.snow = new THREE.MeshStandardMaterial({ name: 'shops_snow', color: '#eef2f8', roughness: 0.88, emissive: '#1a2230', emissiveIntensity: 0.12, vertexColors: true });
   inside.snow = outside.snow;
   const glow = createEmissiveMaterial('window-glow');
   outside.glow = glow; inside.glow = glow;
   // the far version's open front: lamp-lit inside, a warm gradient (no texture)
+  // shop-window glass: plain transparency, a faint cool sheen (no transmission: no extra render pass)
+  goods.fringe = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_fringe', map: fringeTexture(), roughness: 0.95, alphaTest: 0.45, side: THREE.DoubleSide }), '#ffe6cc', 0.5, 'inside');
+  goods.ribbon = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_ribbon', color: '#ffffff', roughness: 0.45, metalness: 0.05 }), '#ffe6cc', 0.5, 'inside');
+  inside.glass = new THREE.MeshStandardMaterial({ name: 'shops_window_glass', color: '#dfe8ee', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide, vertexColors: true });
   outside.glowFar = new THREE.MeshBasicMaterial({ name: 'shops_front_far', color: '#d89a5a', vertexColors: true, toneMapped: true });
   // lantern and lamp glass: warm emissive, no transmission (no extra render pass)
-  const lamp = new THREE.MeshStandardMaterial({ name: 'shops_lamp_glass', color: '#fff0d8', emissive: '#ffcf8a', emissiveIntensity: 2.2, roughness: 0.3, vertexColors: true });
+  const lamp = new THREE.MeshStandardMaterial({ name: 'shops_lamp_glass', color: '#fff0d8', emissive: '#ffdcb0', emissiveIntensity: 1.3, roughness: 0.3, vertexColors: true });
   outside.lamp = lamp; inside.lamp = lamp;
   // the atlas (signs, prints, labels, papier-mâché lacquer): one texture for all
   const atlas = atlasTexture(gl);
   const signs = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_signs', map: atlas, roughness: 0.72, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1 }), '#fff0dc', 1, 'sign');
   outside.atlas = signs;
-  inside.atlas = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_signs_in', map: atlas, roughness: 0.7, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1 }), '#ffc890', 0.7, 'inside');
-  goods.lacquer = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_lacquer', map: atlas, roughness: 0.32, metalness: 0.05 }), '#ffc890', 0.65, 'inside');
-  goods.label = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_tin_label', map: atlas, roughness: 0.4, metalness: 0.3 }), '#ffc890', 0.6, 'inside');
+  inside.atlas = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_signs_in', map: atlas, roughness: 0.7, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1 }), '#ffe6cc', 0.7, 'inside');
+  goods.lacquer = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_lacquer', map: atlas, roughness: 0.32, metalness: 0.05 }), '#ffe6cc', 0.65, 'inside');
+  goods.label = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_tin_label', map: atlas, roughness: 0.4, metalness: 0.3 }), '#ffe6cc', 0.6, 'inside');
   goods.glass = new THREE.MeshStandardMaterial({ name: 'shops_jar_glass', color: '#e8f0ec', roughness: 0.08, transparent: true, opacity: 0.35, depthWrite: false, emissive: '#ffd8a0', emissiveIntensity: 0.15 });
   goods.saffron = new THREE.MeshStandardMaterial({ name: 'shops_saffron', color: '#a8281a', roughness: 0.85, emissive: '#c83a14', emissiveIntensity: 0.35 });
   // the Everlasting Garden: crochet (own stitch normal map, instance colour x vertex colour), and the same with a snow
@@ -181,13 +187,13 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   const stitch = tex('stitch_normal.png', false), stitchColour = tex('stitch_color.png', true), fringe = fringeAlphaMap();
   // matte cotton yarn: the stitch relief, an alpha-tested fibre fringe on the petal edges, a soft fibre rim sheen
   const crochet = () => fibreSheen(new THREE.MeshStandardMaterial({ name: 'shops_crochet', color: '#ffffff', vertexColors: true, map: stitchColour, normalMap: stitch, normalScale: new THREE.Vector2(0.8, 0.8), roughness: 0.96, alphaMap: fringe, alphaTest: 0.5, side: THREE.DoubleSide }));
-  goods.crochet = bakeLit(crochet(), '#ffd0b4', 0.8, 'inside');
-  goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffd2a6', 0.4, 'inside');
+  goods.crochet = bakeLit(crochet(), '#ffe6cc', 0.8, 'inside');
+  goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffe6cc', 0.4, 'inside');
   const roseMap = tex('rose_card.png', true);
-  goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffd8c4', 0.85, 'inside');
-  goods.roseFace = bakeLit(cameraFacing(new THREE.MeshStandardMaterial({ name: 'shops_rose_face', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffd8c4', 0.85, 'inside');
-  goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffc890', 0.6, 'inside');
-  goods.bulb = new THREE.MeshStandardMaterial({ name: 'shops_string_bulb', color: '#fff2d8', emissive: '#ffcf8a', emissiveIntensity: 2.6, roughness: 0.3 });
+  goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffe6cc', 0.85, 'inside');
+  goods.roseFace = bakeLit(cameraFacing(new THREE.MeshStandardMaterial({ name: 'shops_rose_face', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffe6cc', 0.85, 'inside');
+  goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffe6cc', 0.6, 'inside');
+  goods.bulb = new THREE.MeshStandardMaterial({ name: 'shops_string_bulb', color: '#fff2d8', emissive: '#ffdcb0', emissiveIntensity: 1.5, roughness: 0.3 });
   inside.lace = new THREE.MeshBasicMaterial({ name: 'shops_lace', map: laceTexture(), color: '#f8e8d2', alphaTest: 0.4, side: THREE.DoubleSide });
   cache = { outside, inside, goods };
   return cache;

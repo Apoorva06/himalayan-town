@@ -61,6 +61,10 @@ for (let k = 0; k < 3; k++) {
   KINDS[`pmbox-${k}`] = { mat: 'lacquer', geo: () => pmUV(new THREE.CylinderGeometry(0.07, 0.07, 0.085, 18).translate(0, 0.0425, 0), k) };
   KINDS[`pmbowl-${k}`] = { mat: 'lacquer', geo: () => pmUV(new THREE.LatheGeometry([[0.0, 0], [0.04, 0.0], [0.08, 0.03], [0.1, 0.07], [0.095, 0.072], [0.075, 0.035], [0.0, 0.012]].map(([a, b]) => new THREE.Vector2(a, b)), 18), k) };
 }
+// a knotted fringe: a strip of ivory threads (the House of Fortune's own-work fringe texture), alpha-tested
+KINDS.fringe = { mat: 'fringe', geo: () => new THREE.PlaneGeometry(0.42, 0.05).rotateX(-Math.PI / 2 + 1.35).translate(0, -0.02, 0) };
+// ribbon: two crossing bands over a gift box and a little bow (unit box 0.22 x 0.16)
+KINDS.ribbon = { mat: 'ribbon', geo: () => merge([new THREE.BoxGeometry(0.235, 0.004, 0.02), new THREE.BoxGeometry(0.02, 0.004, 0.175), new THREE.SphereGeometry(0.018, 6, 4).scale(1.6, 0.6, 0.8).translate(-0.016, 0.008, 0), new THREE.SphereGeometry(0.018, 6, 4).scale(1.6, 0.6, 0.8).translate(0.016, 0.008, 0)]) };
 KINDS.bigjar = { mat: 'glass', geo: () => new THREE.CylinderGeometry(0.055, 0.058, 0.16, 14).translate(0, 0.08, 0) };
 KINDS.jarfill = { mat: 'kraft', geo: () => new THREE.CylinderGeometry(0.048, 0.05, 0.15, 12).translate(0, 0.075, 0) };
 // a bunch of dried herbs hung upside down: stems tied at the top, drooping and splaying, with leaf tufts along them

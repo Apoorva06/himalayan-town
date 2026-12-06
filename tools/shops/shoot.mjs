@@ -11,12 +11,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'docs', 'renders', 'shops')
 const URL = process.env.SHOPS_URL ?? 'http://localhost:5204/'
 const IDS = ['pashmina', 'kashmiri-crafts', 'kahwa', 'woollens', 'everlasting-garden', 'popup']
+const walk = [...Array(9).keys()].flatMap((k) => [`walkf-${k}@evening`]).concat([...Array(9).keys()].map((k) => `walkb-${k}@evening`))
 const standard = [
   'street@dusk', 'street@night', 'street#open@dusk', 'street#open@evening', 'aerial@dusk',
   ...IDS.flatMap((id) => [`approach-${id}#open@evening`, `front-${id}#open@dusk`, `front-${id}#open@evening`, `window-${id}#open@evening`, `counter-${id}#open@evening`, `front-${id}#opening_soon@evening`, `sign-${id}@evening`]),
   'loft-everlasting-garden@evening', 'table-everlasting-garden@evening', 'window-kahwa#opening_soon@evening', 'side-pashmina@evening', 'far-kahwa@evening', 'front-woollens#link_out@evening', 'street@dusk~low',
 ]
-const shots = process.argv.length > 2 ? process.argv.slice(2) : standard
+const shots = process.argv[2] === 'walk' ? walk : process.argv[2] === 'r9' ? [...IDS.flatMap((id) => [`front-${id}@dusk`, `front-${id}@evening`, `window-${id}@evening`])] : process.argv.length > 2 ? process.argv.slice(2) : standard
 mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })
