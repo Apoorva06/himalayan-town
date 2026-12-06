@@ -34,6 +34,8 @@ export function Player() {
     if (TEST) (window as unknown as { __heading?: () => number }).__heading = () => player.heading;
     // test mode only: lets the walkthrough script steer to places instead of holding keys for a guessed time
     if (TEST) (window as unknown as { __player?: () => { x: number; z: number; heading: number } }).__player = () => ({ x: player.x, z: player.z, heading: player.heading });
+    // test mode only (stabilisation diagnostics): place the visitor, drive the inputs, record every frame
+    if (TEST) Object.assign(window, { __nav: { player, input, blocked, rec: null as number[][] | null } });
   }, [camera]);
 
   useFrame((_, rawDt) => {
@@ -68,6 +70,10 @@ export function Player() {
     camera.position.set(r.frame.pos.x, r.frame.pos.y, r.frame.pos.z);
     look.set(r.frame.look.x, r.frame.look.y, r.frame.look.z);
     camera.lookAt(look);
+    if (TEST) {
+      const rec = (window as unknown as { __nav?: { rec: number[][] | null } }).__nav?.rec;
+      if (rec) rec.push([performance.now(), rawDt * 1000, player.x, player.z, player.heading, r.frame.pos.x, r.frame.pos.y, r.frame.pos.z, r.frame.hideAvatar ? 1 : 0]);
+    }
     // priority -1: runs before the buildings' frame code, so a roof hidden for this camera is hidden in this same frame
     // (with the default order the overhead view showed one frame from inside the roof). Negative keeps automatic rendering.
   }, -1);

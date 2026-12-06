@@ -37,7 +37,7 @@ import type { HouseModel } from './layout';
 import { TownSky, SKIES } from './TownSky';
 import { INITIAL_BUILDINGS, useTown } from './store';
 import { DEG, venueDelta, type TownBuilding } from './layout';
-import { PARAMS } from '../../app/testMode';
+import { PARAMS, TEST } from '../../app/testMode';
 
 /** The fir, the two fires and the spring of a ground. */
 function landmarks(g: TownGroundData) {
@@ -105,7 +105,7 @@ function useTownCollision(director: LightDirector) {
     });
     if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
     setCollisionWorld(built.world);
-    (window as unknown as { __town?: { collision?: unknown } }).__town!.collision = built.world; // for the placement checks
+    Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
     townCamera.solid = (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
     for (const [id, v] of Object.entries(venues.current)) {
       const b = buildings.find((x) => x.venue === id);
@@ -193,8 +193,9 @@ export function NewTown() {
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
       director.collect(gate.current);
     }
-    director.update(camera, Math.min(dt, 0.1));
+    if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1));
   });
+  if (TEST) Object.assign((window as unknown as { __town: object }).__town, { director });
   townStats.lightSources = director.sourceCount;
   const onColliders = useTownCollision(director);
   // the forest clears round the buildings of the arrangement shown (recomputed when switching current / suggested)
