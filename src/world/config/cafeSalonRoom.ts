@@ -63,9 +63,9 @@ export const SALON_SEATS: RoomSeat[] = [
   { id: 'SEAT_IC_SOFA_2', area: 'lounge', kind: 'sofa', x: 6.5, z: 3.4, facing: PI },
   { id: 'SEAT_IC_BAY_1', area: 'bay', kind: 'armchair', x: 9.85, z: 0.9, facing: PI / 2 - 0.3 },
   { id: 'SEAT_IC_BAY_2', area: 'bay', kind: 'armchair', x: 9.85, z: 2.1, facing: PI / 2 + 0.3 },
-  { id: 'SEAT_IC_GLASS_1', area: 'glass', kind: 'armchair', x: 9.75, z: 3.75, facing: PI / 2 + 0.6 },
-  { id: 'SEAT_IC_GLASS_2', area: 'glass', kind: 'armchair', x: 9.75, z: 5.05, facing: PI / 2 - 0.6 },
-  { id: 'SEAT_IC_PIANO_1', area: 'piano', kind: 'armchair', x: 9.95, z: 6.65, facing: -PI / 2 - 0.9 },
+  { id: 'SEAT_IC_GLASS_1', area: 'glass', kind: 'armchair', x: 9.75, z: 3.75, facing: 0.42 },
+  { id: 'SEAT_IC_GLASS_2', area: 'glass', kind: 'armchair', x: 9.75, z: 5.05, facing: PI - 0.42 },
+  { id: 'SEAT_IC_PIANO_1', area: 'piano', kind: 'armchair', x: 10.6, z: 7.6, facing: -3 * PI / 4 },
   ...[1.15, 1.75, 2.35].map((u, i): RoomSeat => ({ id: `SEAT_IC_COUNTER_${i + 1}`, area: 'counter', kind: 'stool', x: u, z: 2.5, facing: PI })),
 ];
 

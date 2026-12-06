@@ -205,7 +205,7 @@ export function InternationalCafe({ onReady }: { onReady?: (h: CafeHandles) => v
         <group ref={(g) => { if (g) register('signs', g); }} name="signs">
           <mesh position={[sign.x, sign.y, sign.z + 0.012]}>
             <planeGeometry args={[2.75, 0.47]} />
-            <meshStandardMaterial map={tex.sign} transparent alphaTest={0.05} roughness={0.5} metalness={0.3} emissive="#3a2610" emissiveIntensity={0.5} emissiveMap={tex.sign} />
+            <meshStandardMaterial map={tex.sign} transparent alphaTest={0.05} roughness={0.55} metalness={0.15} emissive="#ffffff" emissiveIntensity={0.22} emissiveMap={tex.sign} />
           </mesh>
         </group>
       )}

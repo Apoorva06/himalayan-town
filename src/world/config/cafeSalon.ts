@@ -95,9 +95,9 @@ export const SALON_PROPS: Placement[] = [
   { model: 'chandelier-brass', u: 3.3, v: 4.95, y: 2.02, facing: 0, fit: { h: 0.88 }, lit: true },
 
   /* ---- 2. the fireplace lounge (north centre): sofa facing the fire, two armchairs, low table ---- */
-  { model: 'sofa-linen', u: 6.1, v: 3.45, facing: PI, fit: { w: 1.9 }, tint: '#e9e1d2' },
+  { model: 'sofa-linen', u: 6.1, v: 3.45, facing: PI, fit: { w: 1.9 }, tint: '#e8dfd0' }, // soft off-white (user, 5 Dec 2026)
   { model: 'armchair-sage', u: 4.7, v: 2.35, facing: PI / 2 + 0.55, fit: { h: 1.0 } },
-  { model: 'armchair-upholstered', u: 7.45, v: 2.45, facing: -PI / 2 - 0.55, fit: { h: 1.0 }, tint: '#efe6d4' },
+  { model: 'armchair-sage', u: 7.45, v: 2.45, facing: -PI / 2 - 0.55, fit: { h: 1.0 } }, // both fireside armchairs sage (user, 5 Dec 2026)
   { model: 'table-tea', u: 6.1, v: 2.45, facing: 0, fit: { w: 0.95, h: 0.42 } },
   { model: 'stove-iron', u: 6.1, v: 0.8, y: 0.06, facing: 0, fit: { h: 1.25 }, lit: true }, // flue meets the mantel's underside // on the slate hearth (Sketchfab, CC-BY)
   { model: 'side-table-tall', u: 4.2, v: 1.65, facing: 0, fit: { h: 0.62 } },
@@ -117,8 +117,9 @@ export const SALON_PROPS: Placement[] = [
   { model: 'lantern-brass', u: 9.75, v: 1.5, y: 0.62, facing: 0, fit: { h: 0.24 }, lit: true },
   { model: 'pillows-throw', u: 10.95, v: 0.7, y: 0.5, facing: -PI / 2, fit: { w: 0.5 }, tint: '#a7ae98' },
   { model: 'pillows-throw', u: 10.95, v: 2.3, y: 0.5, facing: -PI / 2, fit: { w: 0.5 }, tint: '#8f9a80' },
-  { model: 'armchair-upholstered', u: 9.75, v: 3.75, facing: PI / 2 + 0.6, fit: { h: 1.0 }, tint: '#efe6d4' },
-  { model: 'armchair-upholstered', u: 9.75, v: 5.05, facing: PI / 2 - 0.6, fit: { h: 1.0 }, tint: '#efe6d4' },
+  // a conversation pair (user, 5 Dec 2026): facing each other across the lantern table, each turned a little to the glass
+  { model: 'armchair-upholstered', u: 9.75, v: 3.75, facing: 0.42, fit: { h: 1.0 }, tint: '#e8dfd0' }, // the sofa's off-white
+  { model: 'armchair-upholstered', u: 9.75, v: 5.05, facing: PI - 0.42, fit: { h: 1.0 }, tint: '#e8dfd0' },
   { model: 'side-table-tall', u: 10.35, v: 4.4, facing: 0, fit: { h: 0.62 } },
   { model: 'lantern-brass', u: 10.35, v: 4.4, y: 0.62, facing: 0, fit: { h: 0.24 }, lit: true },
 
@@ -128,7 +129,9 @@ export const SALON_PROPS: Placement[] = [
   { model: 'picture-landscape', u: 8.45, v: 8.12, y: 1.62, facing: PI, fit: { w: 0.85 } },
   { model: 'candleholders-brass', u: 7.95, v: 7.85, y: 1.25, facing: PI, fit: { w: 0.28 }, lit: true },
   { model: 'plant-potted', u: 7.25, v: 7.75, facing: 0.4, fit: { h: 1.05 } },
-  { model: 'armchair-sage', u: 9.95, v: 6.65, facing: -PI / 2 - 0.9, fit: { h: 1.0 } },
+  // the listening chair, in the south-east corner beside the floor lamp, turned to the piano and the room (moved 5 Dec 2026:
+  // where it stood it narrowed the way to the balcony door)
+  { model: 'armchair-sage', u: 10.6, v: 7.6, facing: -3 * PI / 4, fit: { h: 1.0 } },
 
   /* ---- 5. the café counter (north-west): dresser behind, stools in front ---- */
   { model: 'dresser-glazed', u: 2.0, v: 0.3, facing: 0, fit: { w: 1.9, h: 2.15 } },
