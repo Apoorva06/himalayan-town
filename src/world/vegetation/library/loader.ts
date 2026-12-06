@@ -50,10 +50,11 @@ function attrBytes(g: THREE.BufferGeometry): number {
   return n;
 }
 
-export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: string[]): Promise<VegLibrary> {
+/** options.transcoderPath: the KTX2 transcoder folder (the town serves its own copy: `decoders/basis/`; the default path does not load there). */
+export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: string[], options: { transcoderPath?: string } = {}): Promise<VegLibrary> {
   const t0 = performance.now();
   const base = import.meta.env.BASE_URL;
-  const ktx2 = new KTX2Loader().setTranscoderPath(TRANSCODER).detectSupport(renderer);
+  const ktx2 = new KTX2Loader().setTranscoderPath(options.transcoderPath ?? TRANSCODER).detectSupport(renderer);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   let downloadBytes = 0;
   const fetchSize = async (url: string) => {

@@ -391,7 +391,7 @@ class PathProfile:
             best = None
             for k, p in enumerate(pads):
                 b = p.bbox
-                if p.kind in ('field', 'step') or x < b[0] - within or x > b[2] + within or z < b[1] - within or z > b[3] + within:
+                if p.kind in ('field', 'step', 'shop') or x < b[0] - within or x > b[2] + within or z < b[1] - within or z > b[3] + within:
                     continue
                 d = p.sdf(x, z)
                 if d < within and (best is None or (round(d, 1), -k) < best[0]):
@@ -521,6 +521,20 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
     for p in paths:
         profiles.append(PathProfile(p, inp, base_with_pads, pads_sorted, [q for q in profiles if q.kind in ('street', 'main', 'secondary')]))
     profiles.reverse()  # applied least important first
+    # shops sit at the street's level at their front (step-free entrances), and their apron is paved to the street
+    street = next((q for q in profiles if q.kind == 'street'), None)
+    aprons = []
+    for p in pads:
+        b = next((x for x in inp.buildings if x['id'] == p.id and x['kind'] == 'shop'), None)
+        if b is None or street is None:
+            continue
+        a = math.radians(b['rotationY'])
+        fx, fz = math.sin(a), math.cos(a)
+        reach = b['footprint']['d'] / 2
+        tx, tz = b['x'] + fx * (reach + 1.0), b['z'] + fz * (reach + 1.0)
+        d, lv, _ = street.nearest(tx, tz)
+        p.level = round(lv, 2)
+        aprons.append((b, fx, fz, reach))
     log(f'profiles: {len(profiles)} paths')
 
     # 1. natural ground
@@ -535,6 +549,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
             H[j * n + i] = hill(x, z) + detail_noise(x, z) * k
     log('natural ground done')
     wall = bytearray(n * n)
+    trail = bytearray(n * n)
     paved = bytearray(n * n); trodden = bytearray(n * n); flag = bytearray(n * n)
 
     def cells(b, extra):
@@ -572,8 +587,20 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
         v = int(255 * (1 - smoothstep(-0.35, 0.25, d)))
         if pr.kind in ('street', 'main'):
             paved[k] = max(paved[k], v)
+        elif pr.kind == 'trail':
+            trail[k] = max(trail[k], v)       # forest and bonfire trails: compacted earth, needles, no paving
         else:
-            trodden[k] = max(trodden[k], v)
+            trodden[k] = max(trodden[k], v)   # secondary lanes: narrower irregular stone
+    for b, fx, fz, reach in aprons:  # from the shop's counter face to the street, a little wider than the shop
+        hw = b['footprint']['w'] / 2 + 0.4
+        cx, cz = b['x'] + fx * (reach + 1.6), b['z'] + fz * (reach + 1.6)
+        sh = {'type': 'rect', 'cx': cx, 'cz': cz, 'hw': hw, 'hd': 1.8, 'c': math.cos(math.radians(b['rotationY'])), 's': math.sin(math.radians(b['rotationY'])), 'round': 0.8}
+        ap = Pad('apron', 'apron', 0, sh)
+        for i, j, x, z in cells(ap.bbox, 0.5):
+            d = ap.sdf(x, z) + 0.6 * (value_noise(x * 1.7, z * 1.7, 61))  # an irregular edge into the snow
+            v = int(255 * (1 - smoothstep(-0.3, 0.3, d)))
+            if v:
+                paved[j * n + i] = max(paved[j * n + i], v)
     log('paths done')
     # 3. pads (a pad's bank never spills onto another pad's flat)
     locked = bytearray(n * n)
@@ -789,7 +816,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
     # 6. stone steps on steep secondary paths and trails
     steps = []
     for pr in profiles:
-        if pr.kind in ('street', 'main'):
+        if pr.kind in ('street', 'main') or 'door path' in pr.path['name']:  # door paths are short: a ramp, not a lone tread
             continue
         q = 0
         while q < len(pr.pts) - 4:
@@ -824,8 +851,14 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
                     f = max(f, 1 - smoothstep(1.0, 3.0, math.hypot(x - tx, z - tz)))
             if wall[k]:
                 f = max(f, 0.55)
-            sa[o] = int(255 * max(0.0, min(1.0, f)) * (1 - paved[k] / 255) * (1 - flag[k] / 255))
+            sa[o] = max(int(255 * max(0.0, min(1.0, f)) * (1 - paved[k] / 255) * (1 - flag[k] / 255)), trail[k])
     log('splat done')
+    # masks for the natural snow and footpath material (usage, drift, canopy, exposed; garden, courtyard, trail)
+    from ground_masks import build_masks
+    sample_path = os.path.join(CONFIG, 'landscape', 'streetSample.json')
+    sample = json.load(open(sample_path, encoding='utf-8')) if os.path.exists(sample_path) else None
+    ground_masks, class_masks = build_masks(S, x0, z0, inp.size, height_at, profiles, pads, inp.buildings, walls, rocks, sample, inp.extras)
+    log('ground masks done')
 
     # 8. far map
     far = inp.levels['far']
@@ -903,6 +936,7 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
         'near': {'file': f'assets/terrain/{terrain}/height.png', 'x0': x0, 'z0': z0, 'size': inp.size, 'n': n, 'min': hmin, 'max': hmax},
         'far': {'file': f'assets/terrain/{terrain}/far.png', 'x0': -far['half'], 'z0': -far['half'], 'size': far['half'] * 2, 'n': fn, 'min': fmin, 'max': fmax},
         'splat': {'file': f'assets/terrain/{terrain}/splat.png', 'size': S},
+        'ground': {'file': f'assets/terrain/{terrain}/ground.png', 'classes': f'assets/terrain/{terrain}/classes.png', 'size': S},
         'rules': rules,
         'pads': [{'id': p.id, 'kind': p.kind, 'level': p.level, 'label': p.label} for p in pads],
         'walls': walls,
@@ -920,6 +954,8 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
         'height': hashlib.sha256(write_gray16(target('height.png'), n, n, q16)).hexdigest(),
         'far': hashlib.sha256(write_gray16(target('far.png'), fn, fn, f16)).hexdigest(),
         'splat': hashlib.sha256(write_rgba8(target('splat.png'), S, S, [sr, sg, sb, sa])).hexdigest(),
+        'ground': hashlib.sha256(write_rgba8(target('ground.png'), S, S, ground_masks)).hexdigest(),
+        'classes': hashlib.sha256(write_rgba8(target('classes.png'), S, S, class_masks)).hexdigest(),
     }
     if write:
         os.makedirs(os.path.join(CONFIG, 'terrain'), exist_ok=True)

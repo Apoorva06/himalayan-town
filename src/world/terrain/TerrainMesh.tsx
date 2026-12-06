@@ -14,8 +14,13 @@ import { townMap } from '../town/houseAssets';
 import { useSettings } from '../../app/settings/store';
 import { TERRAIN_META, terrainField } from './terrain';
 import { heightAt, normalAt, type Heightfield } from './heightfield';
+import { streetSample, streetSampleOn } from '../landscape/sample';
+import { NATURAL_GROUND_GLSL, naturalGroundUniforms } from './naturalGround';
 
 interface Rect { x0: number; z0: number; x1: number; z1: number }
+const SAMPLE_BOX = [streetSample.section.x0, streetSample.section.z0, streetSample.section.x1, streetSample.section.z1];
+const SAMPLE_ON = streetSampleOn;
+
 const CORE: Rect = { x0: -64, z0: -88, x1: 64, z1: 64 };
 
 /** A height grid as a mesh, skipping quads inside `hole`, with an optional skirt hanging from its outer edge (pure). */
@@ -62,20 +67,27 @@ export function gridGeometry(t: Heightfield, r: Rect, step: number, hole: Rect |
 const wrap = (t: THREE.Texture) => { const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
 
 /** The town ground: snow, paths, square, forest floor and rock blended by the splat, the slope and the macro map. */
-function groundMaterial(splat: THREE.Texture): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, metalness: 0 });
+function groundMaterial(splat: THREE.Texture, low: boolean): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, metalness: 0 });
+  if (low) m.defines = { NG_LOW: '' };
+  const meta = TERRAIN_META as unknown as { ground?: { file: string; classes: string }; splat: { file: string } };
+  const ng = naturalGroundUniforms(maskTexture(meta.ground?.file ?? meta.splat.file), maskTexture(meta.ground?.classes ?? meta.splat.file),
+    new THREE.Vector4(TERRAIN_META.near.x0, TERRAIN_META.near.z0, TERRAIN_META.near.size, TERRAIN_META.near.size));
+  townMap('straw', 'color').then((t) => { ng.uStraw.value = wrap(t); }).catch(() => {});
   const blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
   const u = {
     uSplat: { value: splat }, uSnow: { value: blank as THREE.Texture }, uPaved: { value: blank as THREE.Texture }, uFlag: { value: blank as THREE.Texture },
     uForest: { value: blank as THREE.Texture }, uRock: { value: blank as THREE.Texture }, uMacro: { value: blank as THREE.Texture },
     uSplatBox: { value: new THREE.Vector4(TERRAIN_META.near.x0, TERRAIN_META.near.z0, TERRAIN_META.near.size, TERRAIN_META.near.size) },
+    // the representative street section (landscape sample): the final road language is drawn inside this box only
+    uSample: { value: new THREE.Vector4(SAMPLE_BOX[0], SAMPLE_BOX[1], SAMPLE_BOX[2], SAMPLE_BOX[3]) }, uSampleOn: { value: SAMPLE_ON ? 1 : 0 },
   };
   const maps: [keyof typeof u, string, 'color' | 'orm'][] = [['uSnow', 'snow', 'color'], ['uPaved', 'rock-surface', 'color'], ['uFlag', 'stone-grey', 'color'],
     ['uForest', 'ground-forest', 'color'], ['uRock', 'stone-rustic', 'color'], ['uMacro', 'macro-variation', 'orm']];
   for (const [k, set, role] of maps) townMap(set, role).then((t) => { u[k].value = wrap(t); }).catch(() => {});
   townMap('snow', 'normal').then((t) => { const c = wrap(t); c.repeat.setScalar(1); m.normalMap = c; m.normalScale.setScalar(0.45); m.needsUpdate = true; }).catch(() => {});
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u);
+    Object.assign(s.uniforms, u, ng);
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vTerrainPos;\nvarying vec3 vTerrainNormal;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTerrainPos = (modelMatrix * vec4(position, 1.0)).xyz;\nvTerrainNormal = normal;')
@@ -83,7 +95,8 @@ function groundMaterial(splat: THREE.Texture): THREE.MeshStandardMaterial {
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
 varying vec3 vTerrainPos; varying vec3 vTerrainNormal;
-uniform sampler2D uSplat, uSnow, uPaved, uFlag, uForest, uRock, uMacro; uniform vec4 uSplatBox;`)
+uniform sampler2D uSplat, uSnow, uPaved, uFlag, uForest, uRock, uMacro; uniform vec4 uSplatBox; uniform vec4 uSample; uniform float uSampleOn;
+${NATURAL_GROUND_GLSL}`)
       .replace('#include <map_fragment>', `
 vec2 wp = vTerrainPos.xz;
 vec2 suv = (wp - uSplatBox.xy) / uSplatBox.zw;
@@ -111,9 +124,12 @@ float packed = 0.12 + 0.18 * smoothstep(0.6, 0.95, macro) + 0.25 * (1.0 - smooth
 col = mix(col, mix(setts, snow * 0.88, packed), smoothstep(0.08, 0.6, sp.r));
 vec3 flags = texture2D(uFlag, wp / 3.6).rgb * vec3(0.72, 0.7, 0.69);
 col = mix(col, mix(flags, snow * 0.95, 0.22), sp.b);
+// the final road language (landscape sample): irregular natural stone, laid not painted
+float inSample = uSampleOn * smoothstep(0.0, 3.0, min(min(wp.x - uSample.x, uSample.z - wp.x), min(wp.y - uSample.y, uSample.w - wp.y)));
+if (inSample > 0.001) col = mix(col, naturalGround(wp, sp, macro, rock), inSample);
 diffuseColor.rgb *= col;`);
   };
-  m.customProgramCacheKey = () => 'terrain-ground-v2';
+  m.customProgramCacheKey = () => `terrain-ground-v4-${SAMPLE_ON ? 1 : 0}-${low ? 'low' : 'high'}`;
   return m;
 }
 
@@ -142,6 +158,17 @@ diffuseColor.rgb *= col;`)
   return m;
 }
 
+const masks = new Map<string, THREE.Texture>();
+/** A data mask (no colour space, no flip), loaded once. */
+function maskTexture(file: string): THREE.Texture {
+  let t = masks.get(file);
+  if (!t) {
+    t = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}${file}`);
+    t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4;
+    masks.set(file, t);
+  }
+  return t;
+}
 let splatTexture: THREE.Texture | null = null;
 function splat(): THREE.Texture {
   if (splatTexture) return splatTexture;
@@ -167,7 +194,7 @@ export function TerrainMesh() {
     const nearRect = { x0: n.x0, z0: n.z0, x1: n.x0 + n.size, z1: n.z0 + n.size };
     const ring = gridGeometry(field, nearRect, 2, CORE, 2.5);
     const far = gridGeometry(field, { x0: f.x0, z0: f.z0, x1: f.x0 + f.size, z1: f.z0 + f.size }, 8, nearRect, 0);
-    return { tiles, ring, far, ground: groundMaterial(splat()), farMat: farMaterial() };
+    return { tiles, ring, far, ground: groundMaterial(splat(), low), farMat: farMaterial() };
   }, [field, low]);
   useEffect(() => () => { if (parts) for (const g of [...parts.tiles, parts.ring, parts.far]) g.dispose(); }, [parts]);
   if (!parts) return null;

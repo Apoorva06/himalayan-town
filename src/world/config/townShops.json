@@ -1,0 +1,11 @@
+{
+  "comment": "Adapter data (outdoor landscape integration, 6 Dec 2026): which real shop (src/world/config/shops.json, worktree-shops) stands in which artisan-street slot of the layout (townBuildings*.json), matching townRules.json shopThemes. Positions and turns come from the layout; the shop's front (local +z) faces the street.",
+  "slots": {
+    "craft_shop_1": "pashmina",
+    "craft_shop_2": "kashmiri-crafts",
+    "craft_shop_3": "kahwa",
+    "craft_shop_4": "woollens",
+    "craft_shop_5": "everlasting-garden",
+    "craft_shop_6": "popup"
+  }
+}

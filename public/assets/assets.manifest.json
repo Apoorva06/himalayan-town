@@ -4077,6 +4077,50 @@
       "license": "CC0-1.0",
       "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): one rose cut out from the white background (alpha, greyscale), used as a crossed-card impostor for garland and jewellery roses. Made by tools/shops/make_crochet_textures.mjs.",
       "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "id": "terrain-a-ground",
+      "file": "terrain/A/ground.png",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py + tools/terrain/ground_masks.py from the layout, terrain, walls and placements (terrain variant A). RGBA masks for the natural snow and footpath material: usage (trodden), drift, canopy, exposed patches.",
+      "budget": "texture"
+    },
+    {
+      "id": "terrain-a-classes",
+      "file": "terrain/A/classes.png",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py + tools/terrain/ground_masks.py from the layout, terrain, walls and placements (terrain variant A). RGBA ground classes for the natural snow and footpath material: garden, courtyard, trail.",
+      "budget": "texture"
+    },
+    {
+      "id": "terrain-b-ground",
+      "file": "terrain/B/ground.png",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py + tools/terrain/ground_masks.py from the layout, terrain, walls and placements (terrain variant B). RGBA masks for the natural snow and footpath material: usage (trodden), drift, canopy, exposed patches.",
+      "budget": "texture"
+    },
+    {
+      "id": "terrain-b-classes",
+      "file": "terrain/B/classes.png",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Own work, generated deterministically by tools/terrain/build_terrain.py + tools/terrain/ground_masks.py from the layout, terrain, walls and placements (terrain variant B). RGBA ground classes for the natural snow and footpath material: garden, courtyard, trail.",
+      "budget": "texture"
     }
   ]
 }

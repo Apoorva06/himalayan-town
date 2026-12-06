@@ -24,6 +24,11 @@
   "file": "assets/terrain/B/splat.png",
   "size": 512
  },
+ "ground": {
+  "file": "assets/terrain/B/ground.png",
+  "classes": "assets/terrain/B/classes.png",
+  "size": 512
+ },
  "rules": {
   "mainTargetGrade": 0.0667,
   "mainMaxGrade": 0.0833,
@@ -101,37 +106,37 @@
   {
    "id": "craft_shop_1",
    "kind": "shop",
-   "level": 1.1,
+   "level": 0.89,
    "label": "Craft shop 1 (west)"
   },
   {
    "id": "craft_shop_2",
    "kind": "shop",
-   "level": 1.54,
+   "level": 2.3,
    "label": "Craft shop 2 (west)"
   },
   {
    "id": "craft_shop_3",
    "kind": "shop",
-   "level": 2.04,
+   "level": 2.84,
    "label": "Craft shop 3 (west)"
   },
   {
    "id": "craft_shop_4",
    "kind": "shop",
-   "level": 1.08,
+   "level": 1.59,
    "label": "Craft shop 4 (east)"
   },
   {
    "id": "craft_shop_5",
    "kind": "shop",
-   "level": 1.5,
+   "level": 1.95,
    "label": "Craft shop 5 (east)"
   },
   {
    "id": "craft_shop_6",
    "kind": "shop",
-   "level": 2.01,
+   "level": 2.43,
    "label": "Craft shop 6 (east)"
   },
   {
@@ -4372,14 +4377,6 @@
  ],
  "steps": [
   [
-   -6.36,
-   -63.63,
-   9.197,
-   1.2,
-   1.4,
-   0.323
-  ],
-  [
    28.97,
    -40.97,
    4.297,
@@ -4572,110 +4569,6 @@
    0.213
   ],
   [
-   28.86,
-   34.61,
-   0.314,
-   -34.2,
-   1.4,
-   0.105
-  ],
-  [
-   20.46,
-   20.25,
-   2.239,
-   168.9,
-   1.4,
-   0.119
-  ],
-  [
-   24.97,
-   -64.92,
-   9.186,
-   2.2,
-   1.4,
-   0.233
-  ],
-  [
-   25.02,
-   -63.47,
-   8.68,
-   2.2,
-   1.4,
-   0.706
-  ],
-  [
-   25.04,
-   -62.99,
-   8.481,
-   2.2,
-   1.4,
-   0.499
-  ],
-  [
-   25.06,
-   -62.51,
-   8.235,
-   2.2,
-   1.4,
-   0.244
-  ],
-  [
-   -30.9,
-   -30.37,
-   3.962,
-   129.5,
-   1.4,
-   0.11
-  ],
-  [
-   -29.06,
-   -31.89,
-   4.278,
-   129.5,
-   1.4,
-   0.11
-  ],
-  [
-   7.75,
-   28.41,
-   1.691,
-   -91.5,
-   1.8,
-   0.205
-  ],
-  [
-   6.35,
-   28.37,
-   1.832,
-   -91.5,
-   1.8,
-   0.129
-  ],
-  [
-   -2.85,
-   18.31,
-   2.437,
-   108.7,
-   1.8,
-   0.421
-  ],
-  [
-   -2.41,
-   18.16,
-   2.488,
-   108.7,
-   1.8,
-   0.372
-  ],
-  [
-   -1.13,
-   25.83,
-   1.637,
-   114.6,
-   1.8,
-   0.101
-  ],
-  [
    35.95,
    -6.65,
    3.918,
@@ -4804,6 +4697,22 @@
    0.104
   ],
   [
+   6.2,
+   24.28,
+   2.296,
+   120.1,
+   1.8,
+   0.137
+  ],
+  [
+   12.67,
+   21.46,
+   2.288,
+   105.9,
+   1.8,
+   0.104
+  ],
+  [
    24.63,
    12.48,
    2.759,
@@ -4812,20 +4721,20 @@
    0.127
   ],
   [
-   -22.8,
-   32.17,
-   1.221,
-   -125.4,
+   -22.17,
+   32.6,
+   0.974,
+   -120.9,
    1.8,
-   0.133
+   0.108
   ],
   [
-   -24.21,
-   30.95,
-   1.486,
-   -137.3,
+   -23.95,
+   31.22,
+   1.401,
+   -134.0,
    1.8,
-   0.123
+   0.194
   ],
   [
    -27.41,
@@ -6173,39 +6082,39 @@
     "name": "Craft shop 5 (east) door path",
     "kind": "secondary",
     "length": 4.2,
-    "maxGrade": 0.2258,
-    "avgGrade": 0.1078,
+    "maxGrade": 0.0113,
+    "avgGrade": 0.0104,
     "at": [
-     8.2,
+     7.4,
      28.4
     ],
-    "from": 1.5,
+    "from": 1.58,
     "to": 1.95
    },
    {
     "name": "Craft shop 3 (west) door path",
     "kind": "secondary",
     "length": 3.8,
-    "maxGrade": 0.3991,
-    "avgGrade": 0.2121,
+    "maxGrade": 0.0019,
+    "avgGrade": 0.0036,
     "at": [
-     -3.5,
-     18.5
+     -3.8,
+     18.6
     ],
-    "from": 2.04,
+    "from": 2.53,
     "to": 2.84
    },
    {
     "name": "Craft shop 2 (west) door path",
     "kind": "secondary",
     "length": 6.3,
-    "maxGrade": 0.3338,
-    "avgGrade": 0.1209,
+    "maxGrade": 0.1133,
+    "avgGrade": 0.0723,
     "at": [
-     -0.9,
-     25.7
+     -0.2,
+     25.4
     ],
-    "from": 1.54,
+    "from": 1.61,
     "to": 2.3
    },
    {
@@ -6246,7 +6155,7 @@
     "kind": "secondary",
     "length": 46.0,
     "maxGrade": 0.1755,
-    "avgGrade": 0.0348,
+    "avgGrade": 0.0403,
     "at": [
      24.7,
      12.6
@@ -6258,11 +6167,11 @@
     "name": "Little side lane",
     "kind": "secondary",
     "length": 57.1,
-    "maxGrade": 0.2173,
-    "avgGrade": 0.0479,
+    "maxGrade": 0.248,
+    "avgGrade": 0.0547,
     "at": [
-     -27.1,
-     20.0
+     -22.5,
+     32.4
     ],
     "from": 0.94,
     "to": 3.1
@@ -6377,42 +6286,42 @@
    {
     "id": "craft_shop_1",
     "kind": "shop",
-    "pad": 1.1,
+    "pad": 0.89,
     "layoutElevation": 0.49,
     "maxDeviation": 0.0
    },
    {
     "id": "craft_shop_2",
     "kind": "shop",
-    "pad": 1.54,
+    "pad": 2.3,
     "layoutElevation": 0.97,
     "maxDeviation": 0.0
    },
    {
     "id": "craft_shop_3",
     "kind": "shop",
-    "pad": 2.04,
+    "pad": 2.84,
     "layoutElevation": 1.38,
     "maxDeviation": 0.0
    },
    {
     "id": "craft_shop_4",
     "kind": "shop",
-    "pad": 1.08,
+    "pad": 1.59,
     "layoutElevation": 0.74,
     "maxDeviation": 0.0
    },
    {
     "id": "craft_shop_5",
     "kind": "shop",
-    "pad": 1.5,
+    "pad": 1.95,
     "layoutElevation": 1.17,
     "maxDeviation": 0.0
    },
    {
     "id": "craft_shop_6",
     "kind": "shop",
-    "pad": 2.01,
+    "pad": 2.43,
     "layoutElevation": 1.4,
     "maxDeviation": 0.0
    },
@@ -6541,7 +6450,7 @@
     "from": "arrival (gate)",
     "to": "square (fir)",
     "clear": true,
-    "margin": 1.58
+    "margin": 1.25
    },
    {
     "from": "arrival (gate)",
@@ -6553,13 +6462,13 @@
     "from": "street, shops",
     "to": "square (fir)",
     "clear": true,
-    "margin": 1.5
+    "margin": 1.22
    },
    {
     "from": "street, shops",
     "to": "stage",
     "clear": true,
-    "margin": 1.12
+    "margin": 1.19
    },
    {
     "from": "street top",
@@ -6733,7 +6642,7 @@
    "totalLength": 225.7,
    "maxHeight": 3.48
   },
-  "steps": 61,
+  "steps": 49,
   "slots": [
    {
     "kind": "deodar",
@@ -6996,8 +6905,10 @@
   ]
  },
  "sha256": {
-  "height": "0fc5d38cd017057c0c29174480e53fd6f1d8e467a70113fede5bb8d76644f4cd",
-  "far": "d9d4226c582a4c8d4b48c7819b98c1e4525d3eda3655d7ca1e6499a8c3aaeb18",
-  "splat": "84971be90e82fc6c573a9ab2e7ed9819c3f59cdfe239b0b2a0d375087ec741aa"
+  "height": "7251cea9f75816baa7c7274c8c658c77642ef6342f7faec16cf4ba6a4fff6ca6",
+  "far": "3fb5a60e6661473e287b5f56649e789900d3b0172a362b230722ee4c5d1a5cc0",
+  "splat": "8d11828f4b903f2de56caaefebffff0ef1ebe15dca65d033ab49162fda918825",
+  "ground": "872662c5238613ce0e8918b9c93b0d9bba8182b9243115497253abfd3d59fe2c",
+  "classes": "e6aca6309d688c5744a661b0be402f787dc245534951d79337fd9b41f9f65c0b"
  }
 }

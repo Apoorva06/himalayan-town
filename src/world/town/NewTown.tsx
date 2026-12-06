@@ -26,6 +26,7 @@ import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
 import { WhisperingGardenSlot, WishingTreeSlot } from './slots';
+import { TownShops, shopBlocker, shopCameraSolid, shopIdOf, shopLights, townShops } from './townShops';
 import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
@@ -42,6 +43,10 @@ import { PARAMS } from '../../app/testMode';
 import { groundY, terrainFrame, terrainOn, tooSteep } from '../terrain/terrain';
 import { TerrainMesh } from '../terrain/TerrainMesh';
 import { TerrainWalls } from '../terrain/TerrainWalls';
+// landscape integration (6 Dec 2026): the representative street section, behind &street=1
+import { streetSample, streetSampleOn } from '../landscape/sample';
+import { StreetSample, sampleWalls } from '../landscape/StreetSample';
+import { sampleCircles } from '../landscape/sample';
 
 /** The fir, the two fires and the spring of a ground. */
 function landmarks(g: TownGroundData) {
@@ -60,6 +65,8 @@ function openGround(g: TownGroundData): [number, number][][] {
 /** The forest as it is (no new trees), with the trees standing on a building, a road, the square or a garden taken out. */
 const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
   const open = openGround(g);
+  // the street sample's library trees replace the old cone trees in its section (landscape integration)
+  if (streetSampleOn) open.push([[SS.x0, SS.z0], [SS.x1, SS.z0], [SS.x1, SS.z1], [SS.x0, SS.z1]]);
   return clearTrees(TREES, buildings, g.paths, g.square.outline).filter((t) => open.every((poly) => !inPolygon(poly, t.x, t.z))
     && !(g.stream && streamBlocks(t.x, t.z, 0.6 * t.s)));
 };
@@ -73,8 +80,10 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
     ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
+    ...(streetSampleOn ? sampleCircles() : []), // the street sample's trunks, benches, planters and signposts block walkers
   ];
 };
+const SS = streetSample.section;
 let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
@@ -111,19 +120,25 @@ function useTownCollision(director: LightDirector) {
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
       if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
     });
+    // the real shops (townShops.tsx): their own colliders instead of the slot's footprint box
+    const shops = townShops(buildings);
+    const shopSpots = new Set(buildings.filter((b) => shopIdOf(b)).map((b) => `${b.x.toFixed(4)},${b.z.toFixed(4)}`));
+    built.world.boxes = built.world.boxes.filter((o) => !shopSpots.has(`${o.x.toFixed(4)},${o.z.toFixed(4)}`));
+    built.world.extra.push(shopBlocker(shops));
+    director.setVirtual('shops', shopLights(shops));
     if (terrainOn) built.world.extra.push(tooSteep); // W01: wall faces and steep banks block walkers
     if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
     setCollisionWorld(built.world);
     (window as unknown as { __town?: { collision?: unknown } }).__town!.collision = built.world; // for the placement checks
     // W01: the rig works relative to the player's ground; the camera also stays out of the hillside
     townCamera.solid = terrainOn
-      ? (x, y, z) => { const wy = y + terrainFrame.playerGround; return wy < groundY(x, z) + 0.35 || townCameraSolid(built.world.boxes, x, wy, z, 0.3, groundY); }
-      : (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
+      ? (x, y, z) => { const wy = y + terrainFrame.playerGround; return wy < groundY(x, z) + 0.35 || townCameraSolid(built.world.boxes, x, wy, z, 0.3, groundY) || shopCameraSolid(shops, x, wy, z); }
+      : (x, y, z) => townCameraSolid(built.world.boxes, x, y, z) || shopCameraSolid(shops, x, y, z);
     for (const [id, v] of Object.entries(venues.current)) {
       const b = buildings.find((x) => x.venue === id);
       if (!b || !v?.lights) continue;
       const d = venueDelta(v.colliders.native, b);
-      director.setVirtual(`venue:${id}`, v.lights.map((l) => ({ ...l, ...d.apply(l.x, l.z), y: l.y })));
+      director.setVirtual(`venue:${id}`, v.lights.map((l) => ({ ...l, ...d.apply(l.x, l.z), y: l.y + groundY(b.x, b.z) }))); // W01: on its pad
     }
   }, [director]);
   useEffect(() => {
@@ -222,19 +237,22 @@ export function NewTown() {
   }, [variant, arrangement, g]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { useTown.setState((s) => ({ version: s.version + 1 })); }, [trees]); // colliders follow the new forest
   const buildings = INITIAL_BUILDINGS; // identity and kind never change; positions are read live
+  const sampleWallList = useMemo(() => (streetSampleOn ? sampleWalls() : []), []);
   const shops = useMemo(() => buildings.filter((b) => b.kind === 'shop'), [buildings]);
   return (
     <>
       <TownSky light={light} />
       <group ref={gate} visible={false} name="town">
       {director.pool.map((l) => <primitive key={l.name} object={l} />)}
-      {terrainOn ? <><TerrainMesh /><TerrainWalls /></> : <TownGround />}
+      {terrainOn ? <><TerrainMesh /><TerrainWalls extra={sampleWallList} /></> : <TownGround />}
+      {streetSampleOn && <StreetSample />}
       <Entrance />
       {!OFF.has('houses') && <HouseBatches />}
       {buildings.filter((b) => b.kind === 'venue').map((b) => (b.venue && !OFF.has('venues')
         ? <Venue key={b.id} building={b} onColliders={onColliders} />
         : <GreyboxAt key={b.id} b={b} />))}
-      {shops.map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
+      <TownShops buildings={shops} />
+      {shops.filter((b) => !shopIdOf(b)).map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
       <ChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} />
       <BulbStrings spans={spans} />

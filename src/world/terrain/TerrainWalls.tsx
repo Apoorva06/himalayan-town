@@ -10,9 +10,11 @@ import { townMap } from '../town/houseAssets';
 import { TERRAIN_META } from './terrain';
 import { snowLumps, taperedTops, wallStones } from './walls';
 
-export function TerrainWalls() {
+/** extra: more walls in the same form (the street sample's low boundary walls), drawn in the same draw calls. */
+export function TerrainWalls({ extra = [] }: { extra?: { points: number[][] }[] } = {}) {
   const parts = useMemo(() => {
-    const stones = TERRAIN_META.walls.flatMap((w, i) => wallStones(w.points, 7 + i * 31));
+    const walls = [...TERRAIN_META.walls, ...extra];
+    const stones = walls.flatMap((w, i) => wallStones(w.points, 7 + i * 31));
     const geo = new THREE.IcosahedronGeometry(0.5, 0); // 20 triangles a stone (about 2,000 stones)
     // flatten the stone's faces a little so the wall reads as dressed rubble, not pebbles
     const p = geo.attributes.position as THREE.BufferAttribute;
@@ -33,7 +35,7 @@ export function TerrainWalls() {
     mesh.computeBoundingSphere();
     mesh.name = 'terrain-wall-stones';
     // snow lying in lumps on the top stones (no continuous cap), one instanced mesh
-    const lumps = TERRAIN_META.walls.flatMap((w, i) => snowLumps(wallStones(w.points, 7 + i * 31), 11 + i * 17));
+    const lumps = walls.flatMap((w, i) => snowLumps(wallStones(w.points, 7 + i * 31), 11 + i * 17));
     const lumpGeo = new THREE.IcosahedronGeometry(0.5, 1);
     const lumpMat = new THREE.MeshStandardMaterial({ color: '#e9edf5', roughness: 0.95 });
     const lumpMesh = new THREE.InstancedMesh(lumpGeo, lumpMat, Math.max(1, lumps.length));
@@ -43,7 +45,7 @@ export function TerrainWalls() {
     lumpMesh.name = 'terrain-wall-snow';
     // a dark backing behind the stones (following the wall's tapered top), so no light shows between them
     const back: number[] = [];
-    for (const w of TERRAIN_META.walls) {
+    for (const w of walls) {
       const pts = w.points, tops = taperedTops(pts);
       for (let i = 0; i < pts.length - 1; i++) {
         const [ax, az, ab, , anx, anz] = pts[i], [bx, bz, bb, , bnx, bnz] = pts[i + 1];
@@ -86,7 +88,7 @@ export function TerrainWalls() {
     stepMesh.computeBoundingSphere();
     stepMesh.name = 'terrain-steps';
     return { mesh, backGeo, backMat, lumpMesh, rockMesh, stepMesh, stones: stones.length };
-  }, []);
+  }, [extra]);
   useEffect(() => () => { for (const g of [parts.mesh.geometry, parts.backGeo, parts.lumpMesh.geometry, parts.rockMesh.geometry, parts.stepMesh.geometry]) g.dispose(); }, [parts]);
   return (
     <group name="terrain-walls">

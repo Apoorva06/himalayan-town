@@ -1,0 +1,112 @@
+{
+ "1_eye_down_the_street": {
+  "before1": {
+   "fps": 24,
+   "calls": 724,
+   "triangles": 1054514
+  },
+  "after1": {
+   "fps": 10,
+   "calls": 923,
+   "triangles": 1384667
+  },
+  "before2": {
+   "fps": 12,
+   "calls": 724,
+   "triangles": 1054514
+  },
+  "after2": {
+   "fps": 10,
+   "calls": 923,
+   "triangles": 1384667
+  }
+ },
+ "2_eye_up_the_street": {
+  "before1": {
+   "fps": 38,
+   "calls": 101,
+   "triangles": 277608
+  },
+  "after1": {
+   "fps": 14,
+   "calls": 289,
+   "triangles": 606431
+  },
+  "before2": {
+   "fps": 26,
+   "calls": 101,
+   "triangles": 277608
+  },
+  "after2": {
+   "fps": 14,
+   "calls": 289,
+   "triangles": 606431
+  }
+ },
+ "3_shopfronts_west": {
+  "before1": {
+   "fps": 26,
+   "calls": 267,
+   "triangles": 709316
+  },
+  "after1": {
+   "fps": 14,
+   "calls": 366,
+   "triangles": 937230
+  },
+  "before2": {
+   "fps": 16,
+   "calls": 267,
+   "triangles": 709316
+  },
+  "after2": {
+   "fps": 16,
+   "calls": 366,
+   "triangles": 937230
+  }
+ },
+ "4_shopfronts_east": {
+  "before1": {
+   "fps": 33,
+   "calls": 86,
+   "triangles": 474540
+  },
+  "after1": {
+   "fps": 10,
+   "calls": 222,
+   "triangles": 790615
+  },
+  "before2": {
+   "fps": 23,
+   "calls": 86,
+   "triangles": 474540
+  },
+  "after2": {
+   "fps": 17,
+   "calls": 222,
+   "triangles": 790615
+  }
+ },
+ "5_elevated": {
+  "before1": {
+   "fps": 16,
+   "calls": 716,
+   "triangles": 1052973
+  },
+  "after1": {
+   "fps": 7,
+   "calls": 904,
+   "triangles": 1341958
+  },
+  "before2": {
+   "fps": 11,
+   "calls": 716,
+   "triangles": 1052973
+  },
+  "after2": {
+   "fps": 13,
+   "calls": 904,
+   "triangles": 1341958
+  }
+ }
+}
