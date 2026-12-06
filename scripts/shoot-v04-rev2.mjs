@@ -36,7 +36,7 @@ const REVIEW = {
   '13_bonfire_hamlet': [-29.5, 3.2, -24, -32, 1.5, -46],
   '14_stargazing_and_temple': [sk[0] - 9, 2.4, sk[1] + 4, temple.x, 4, temple.z],
   '16_stream_panorama': [70, 45, 30, 30, 0, -30],
-  '17_cafe_balcony_and_bridge': [41, 2.6, -32, 33, 1.2, -21],
+  '17_cafe_balcony_and_bridge': [38.6, 2.4, -34, 33, 1.2, -21],
   '18_spring_pool': [28, 2.5, -36, 35, 0, -41],
   '18b_spring_ritual_side': [39.5, 1.7, -37.2, 33.5, 0, -39.5],
   '19_village_stretch': [42.3, 1.7, -3.8, 53, 0, -1],

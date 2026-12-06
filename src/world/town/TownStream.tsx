@@ -66,11 +66,23 @@ function deviceInfo(gl: THREE.WebGLRenderer, fps: number) {
  * One StreamWorld per renderer, kept for the page's life: its surface layer patches the shared library materials once, so
  * building it twice (React StrictMode, switching arrangements) would patch them twice and break their shaders.
  */
+const BROADLEAF = new Set(['poplar', 'willow', 'wild_cherry']);
 let built: { gl: THREE.WebGLRenderer; world: StreamWorld } | null = null;
 function streamWorldFor(gl: THREE.WebGLRenderer): StreamWorld {
   if (built?.gl === gl) return built.world;
   const w = new StreamWorld(gl, { config: STREAM_TOWN });
   for (const name of ['terrain', 'mountain_backdrop', 'sky']) w.root.getObjectByName(name)?.removeFromParent();
+  // the stream's vegetation stand-ins are deliberately see-through placeholders; in the town they read as stray translucent
+  // blocks (a beige "poplar" column by the balcony). Keep the conifers, solid; leave out the broadleaf placeholders (poplar,
+  // willow, wild cherry: bare or not in blossom in December) until the vegetation library's trees fill their slots.
+  w.root.getObjectByName('vegetation_slots')?.children.forEach((tree) => {
+    const species = (tree.userData.vegetation_slot as { species?: string } | undefined)?.species ?? '';
+    if (BROADLEAF.has(species)) { tree.visible = false; return; }
+    tree.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+      if (m?.transparent) { m.transparent = false; m.opacity = 1; m.depthWrite = true; m.needsUpdate = true; }
+    });
+  });
   built = { gl, world: w };
   return w;
 }
