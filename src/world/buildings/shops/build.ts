@@ -79,7 +79,7 @@ function paint(c: string): string {
  * Options for the stone study (stoneTest.ts): courseUV gives each stone course its own part of the texture (the shipped
  * walls repeat the same band on every course); neutralStone uses grey course tints instead of the warm beige ones.
  */
-export interface BuildOptions { courseUV?: boolean; neutralStone?: boolean }
+export interface BuildOptions { courseUV?: boolean; neutralStone?: boolean }   // both on by default (the chosen stones); the study's A turns them off
 
 export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = {}): BuiltShop {
   const s = getShop(id), state = resolveState(id, stateIn), f = stateFeatures(state);
@@ -112,6 +112,7 @@ export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = 
     return low * deep * corner;
   };
   const add = (g: THREE.BufferGeometry, mat: string, tint = '#ffffff', group: Group = 'shell', bake = true) => k.add(group, mat, g, tint, bake);
+  const stoneJitter = { h: (r() - 0.5) * 0.02, s: (r() - 0.5) * 0.04, l: (r() - 0.5) * 0.04 };
   const jit = (a: number) => (r() - 0.5) * 2 * a;
   const warmWood = ['#ffffff', '#f2e6d8', '#e8dccb'];
 
@@ -129,9 +130,11 @@ export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = 
   }
   for (const [y0, y1, kind] of courses) {
     if (kind === 'stone') {
-      const tint = (opts.neutralStone ? ['#d6d6d4', '#cbc9c5', '#dedcd8'] : ['#e6e0d6', '#d9d2c6', '#ece4d8'])[Math.floor(r() * 3)];
+      // neutral grey course tints with a per-building jitter (two shops with the same stone never look copied)
+      const base = new THREE.Color((opts.neutralStone === false ? ['#e6e0d6', '#d9d2c6', '#ece4d8'] : ['#d6d6d4', '#cbc9c5', '#dedcd8'])[Math.floor(r() * 3)]);
+      const tint = '#' + base.offsetHSL(stoneJitter.h, stoneJitter.s, stoneJitter.l + jit(0.02)).getHexString();
       const course = (g: THREE.BufferGeometry) => {
-        if (opts.courseUV) { const uv = g.getAttribute('uv') as THREE.BufferAttribute, du = r() * 5, dv = r() * 5; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv); }
+        if (opts.courseUV !== false) { const uv = g.getAttribute('uv') as THREE.BufferAttribute, du = r() * 5, dv = r() * 5; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv); }
         return g;
       };
       for (const sx of [-1, 1]) add(course(block(sx > 0 ? hw - T : -hw, sx > 0 ? hw : -hw + T, y0, y1, -hd, CF - 0.12)), 'stone', tint);

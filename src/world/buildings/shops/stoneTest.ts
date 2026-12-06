@@ -27,9 +27,17 @@ const cache = new Map<StoneVariant, THREE.Material>();
 export function stoneVariantMaterial(v: StoneVariant): THREE.Material {
   let m = cache.get(v);
   if (m) return m;
+  m = makeStoneMaterial(v);
+  cache.set(v, m);
+  return m;
+}
+
+/** A new stone material for a variant (the shops wrap it with their outside light, materials.ts). */
+export function makeStoneMaterial(v: StoneVariant): THREE.MeshStandardMaterial {
+  let m: THREE.MeshStandardMaterial;
   if (v === 'A') {
     // the shipped settings (venue mapping: stone-wall at 1.1 m), plain: no shop self-light
-    m = createTownMaterial('stone-wall', { venue: 'shops-stone-study', local: 'stone', override: { tileMetres: 1.1 }, vertexColors: true });
+    m = createTownMaterial('stone-wall', { venue: 'shops-stone-study', local: 'stone', override: { tileMetres: 1.1 }, vertexColors: true }) as THREE.MeshStandardMaterial;
   } else {
     const d = STONE_VARIANTS[v];
     const s = new THREE.MeshStandardMaterial({ name: `shops_stone_${v}`, color: d.tint, roughness: 1, vertexColors: true, normalScale: new THREE.Vector2(d.normal, d.normal), aoMapIntensity: 0.5 });
@@ -44,6 +52,5 @@ export function stoneVariantMaterial(v: StoneVariant): THREE.Material {
     s.customProgramCacheKey = () => `shopsStone${v}`;
     m = s;
   }
-  cache.set(v, m);
   return m;
 }

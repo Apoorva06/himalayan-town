@@ -11,6 +11,7 @@ import { ATLAS_SIZE, atlasFile, drawAtlas, loadShopFonts } from './signs';
 import { laceTexture } from './crochet';
 import { fringeTexture } from '../houseOfFortune/signs';
 import { fringeAlphaMap } from './crochetGeo';
+import { makeStoneMaterial } from './stoneTest';
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
 
@@ -158,6 +159,8 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
     inside[key] = bakeLit(lib(key, 'shops-interior', true) as THREE.MeshStandardMaterial, '#ffe6cc', 0.62, 'inside');
   }
   for (const key of ['kullu', 'sozni', 'wool', 'blanket', 'giftCloth', 'ceramic', 'brass', 'carved', 'copper', 'kraft']) goods[key] = bakeLit(lib(key, 'shops-goods', false) as THREE.MeshStandardMaterial, '#ffe6cc', 0.6, 'inside');
+  // the wall stones chosen by the user (stone study B, C, D), with the shops' outside light like every exterior material
+  for (const v of ['B', 'C', 'D'] as const) outside[`stone-${v}`] = bakeLit(makeStoneMaterial(v), '#9aa8c8', 0.24, 'outside');
   outside.snow = new THREE.MeshStandardMaterial({ name: 'shops_snow', color: '#eef2f8', roughness: 0.88, emissive: '#1a2230', emissiveIntensity: 0.12, vertexColors: true });
   inside.snow = outside.snow;
   const glow = createEmissiveMaterial('window-glow');

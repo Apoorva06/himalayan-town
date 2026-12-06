@@ -142,9 +142,10 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
   const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene);
   useMemo(() => initLibraryTextures(gl), [gl]);
   const state = resolveState(id, stateProp);
-  const built = useMemo(() => buildShop(id, state, stoneVariant && stoneVariant !== 'A' ? { courseUV: true, neutralStone: true } : {}), [id, state, stoneVariant]);
+  const built = useMemo(() => buildShop(id, state, stoneVariant === 'A' ? { courseUV: false, neutralStone: false } : {}), [id, state, stoneVariant]);
   const blade = useMemo(() => bladeBoard(id), [id]);
   const mats = useMemo(() => shopMaterials(gl), [gl]);
+  const stoneMat = mats.outside[`stone-${getShop(id).style.stone}`];
   const glbs = useMemo(() => built.goods.filter((i) => i.kind.startsWith('glb:')), [built]);
   // Kashmiri pinjrakari lattice over the upper windows (the House of Fortune's own-work lattice texture, alpha-tested)
   const pinjra = useMemo(() => {
@@ -203,7 +204,7 @@ export function Shop({ id, position, rotationY = 0, state: stateProp, ownSnow = 
 
   const meshes = (group: 'shell' | 'interior' | 'snow' | 'far' | 'farSnow', set: Record<string, THREE.Material>) =>
     [...(built.parts.get(group) ?? new Map<string, THREE.BufferGeometry>())].map(([mat, geometry]) => (
-      <mesh key={`${group}:${mat}`} geometry={geometry} material={stoneVariant && mat === 'stone' && group !== 'interior' ? stoneVariantMaterial(stoneVariant) : set[mat] ?? mats.outside[mat]} />
+      <mesh key={`${group}:${mat}`} geometry={geometry} material={mat === 'stone' && group !== 'interior' ? (stoneVariant ? stoneVariantMaterial(stoneVariant) : stoneMat) : set[mat] ?? mats.outside[mat]} />
     ));
 
   useEffect(() => () => { for (const byMat of built.parts.values()) for (const g of byMat.values()) g.dispose(); }, [built]);
