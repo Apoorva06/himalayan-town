@@ -601,17 +601,19 @@ AV tests pass; T16 review; FPS with 30 avatars; user sign-off.
 
 # Layer 5: Audio and Soundscape
 
+> **4 Dec 2026, worktree `sound`:** library- and engine-level pass (shared sound library, `src/audio/` engine, pure mixer and chai scheduler, gallery at `/?sound=1`, `docs/audio/SOUND_DESIGN_SPEC.md`, `docs/assets/SOUNDS.md`). Venue integration, final zones and the A03 recording session wait for building placement, terrain and the user's review.
+
 ### A01 · Environmental sound engine — PENDING
 Deps: F03 · Tools: Web Audio API; numpy, scipy, soundfile, pyloudnorm; ffmpeg (may need install)
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A01.1 | AudioContext + buses (master, music, ambient, voice, ui) | Graph correct | — | PENDING |
-| A01.2 | Gesture unlock + visible "Sound on" control | Silent before the gesture; no errors | AUD-05 | PENDING |
-| A01.3 | Loop and one-shot players; Opus/MP3 format selection | Plays in Chrome, Edge, Firefox | AUD-08 | PENDING |
-| A01.4 | Pure, seeded scheduler framework | Unit tested | — | PENDING |
-| A01.5 | **+** Pause scheduling when the tab is hidden; no burst on return | e2e passes | ADK-F5 | PENDING |
-| A01.6 | Python tools: `analyse.py` (LUFS, true peak, spectrum, spectrograms), `normalise.py`, ffmpeg transcode | Fixtures pass | ADK-S5 | PENDING |
+| A01.1 | AudioContext + buses (master, music, ambient, voice, ui) | Graph correct | — | READY_FOR_REVIEW (engine) |
+| A01.2 | Gesture unlock + visible "Sound on" control | Silent before the gesture; no errors | AUD-05 | READY_FOR_REVIEW (engine + gallery button; town button at integration) |
+| A01.3 | Loop and one-shot players; Opus/MP3 format selection | Plays in Chrome, Edge, Firefox | AUD-08 | READY_FOR_REVIEW |
+| A01.4 | Pure, seeded scheduler framework | Unit tested | — | READY_FOR_REVIEW |
+| A01.5 | **+** Pause scheduling when the tab is hidden; no burst on return | e2e passes | ADK-F5 | IMPLEMENTED (context suspends when hidden; e2e pending) |
+| A01.6 | Python tools: `analyse.py` (LUFS, true peak, spectrum, spectrograms), `normalise.py`, ffmpeg transcode | Fixtures pass | ADK-S5 | READY_FOR_REVIEW |
 | A01.7 | Audio CPU budget measured | ≤ 32 voices; ≤ 2 ms per frame | AUD-09 | PENDING |
 
 ### A02 · Bonfire, wind and spring sounds — PENDING
@@ -619,12 +621,12 @@ Deps: A01 · Tools: own recordings, Freesound CC0/CC-BY, Sonniss, Pixabay
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A02.1 | Fire crackle in two sizes (main and small bonfire) | Seamless loops | AUD-07 | PENDING |
-| A02.2 | Wind through deodars (gusting, layered) | Seamless loops | AUD-07 | PENDING |
-| A02.3 | Spring water and trickle | Seamless loops | AUD-07 | PENDING |
-| A02.4 | **+** Market chatter, distant town chatter, occasional night owl | Seamless loops | AUD-07 | PENDING |
-| A02.5 | Licences and manifest entries | Audit passes | ASSET-02 | PENDING |
-| A02.6 | Safari playback | Plays | AUD-08 | PENDING |
+| A02.1 | Fire crackle in two sizes (main and small bonfire) | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.2 | Wind through deodars (gusting, layered) | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.3 | Spring water and trickle | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.4 | **+** Market chatter, distant town chatter, occasional night owl | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.5 | Licences and manifest entries | Audit passes | ASSET-02 | READY_FOR_REVIEW |
+| A02.6 | Safari playback | Plays | AUD-08 | PARTIAL (Playwright WebKit only; real Safari untested) |
 
 ### A03 · Ginger crushing (adrak kutne ki awaaz), kettle and chai sounds — PENDING
 Deps: A01, W05 · Tools: phone, Audacity, pyloudnorm, PannerNode · Known issues: needs the user for recording (~1 hour) and a listening panel of 6–8 people.
@@ -632,12 +634,12 @@ Deps: A01, W05 · Tools: phone, Audacity, pyloudnorm, PannerNode · Known issues
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | A03.1 | **Recording session:** steel, brass and stone mortars; fresh ginger; 40+ strikes + scrapes each; 48 kHz WAV | Raw files in `assets-src/` | ADK-P1 | PENDING |
-| A03.2 | Edit (trim, 5 ms fades, gentle noise reduction) → ≥ 8 strikes + 3 scrapes per mortar | Pool built | — | PENDING |
-| A03.3 | **Spectral checks:** rumble < 70 Hz, thud 150–400 Hz, crunch 2–6 kHz, ≥ 40% energy above 300 Hz, no harsh 3–4 kHz peak | All files pass | ADK-S1…S5 | PENDING |
-| A03.4 | **Level checks:** true peak ≤ −1 dBTP; strikes within ±1.5 LU of each other | All files pass | ADK-V1 | PENDING |
-| A03.5 | **Chai-cycle scheduler:** bouts of 6–14 strikes, 0.45–0.75 s apart, gap 60–300 s, never the same sample twice in a row, jitter on gain/rate/timing, kettle/pour 10–30 s after | Unit tests pass | ADK-N1, ADK-N2, ADK-N6, ADK-F1…F3 | PENDING |
-| A03.6 | Kettle boil, bubbling, pour, cups, spoon stir, café room tone, soft café music | Assets licensed | ASSET-02 | PENDING |
-| A03.7 | Counter panner + wall occlusion (−12 dB, low-pass) | Mixer maths pass | ADK-V2 | PENDING |
+| A03.2 | Edit (trim, 5 ms fades, gentle noise reduction) → ≥ 8 strikes + 3 scrapes per mortar | Pool built | — | PARTIAL (Freesound stand-in pool; own recording pending) |
+| A03.3 | **Spectral checks:** rumble < 70 Hz, thud 150–400 Hz, crunch 2–6 kHz, ≥ 40% energy above 300 Hz, no harsh 3–4 kHz peak | All files pass | ADK-S1…S5 | PARTIAL (bands measured; see §13) |
+| A03.4 | **Level checks:** true peak ≤ −1 dBTP; strikes within ±1.5 LU of each other | All files pass | ADK-V1 | READY_FOR_REVIEW |
+| A03.5 | **Chai-cycle scheduler:** bouts of 6–14 strikes, 0.45–0.75 s apart, gap 60–300 s, never the same sample twice in a row, jitter on gain/rate/timing, kettle/pour 10–30 s after | Unit tests pass | ADK-N1, ADK-N2, ADK-N6, ADK-F1…F3 | READY_FOR_REVIEW |
+| A03.6 | Kettle boil, bubbling, pour, cups, spoon stir, café room tone, soft café music | Assets licensed | ASSET-02 | READY_FOR_REVIEW (café music slot empty) |
+| A03.7 | Counter panner + wall occlusion (−12 dB, low-pass) | Mixer maths pass | ADK-V2 | READY_FOR_REVIEW (mixer maths) |
 | A03.8 | **Volume in-browser:** meter at counter, table, door, lane and spring; < 1 LU impact; inaudible at the spring | Recorded | ADK-V3, ADK-V4 | PENDING |
 | A03.9 | Playback on laptop speakers, phone speaker and headphones | Recognisable everywhere | ADK-S6 | PENDING |
 | A03.10 | **Listening panel (blind):** naturalness, unprompted recognition, frequency, volume | Realism ≥ 3.5; ≥ 60% recognise; ≥ 70% "about right" | ADK-N3, ADK-N4, ADK-F4, ADK-V6 | PENDING |
@@ -649,21 +651,21 @@ Deps: A01, P02
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A04.1 | Footsteps by surface (snow, stone, wood), synced to the walk cycle | Correct surface | AUD-06 | PENDING |
-| A04.2 | Wind chimes at selected houses | Not fatiguing | — | PENDING |
+| A04.1 | Footsteps by surface (snow, stone, wood), synced to the walk cycle | Correct surface | AUD-06 | PARTIAL (`onFootstep` hook + pools; walk-cycle sync at integration) |
+| A04.2 | Wind chimes at selected houses | Not fatiguing | — | READY_FOR_REVIEW (library) |
 | A04.3 | Clock-tower chime marking key moments | Triggers on schedule | — | PENDING |
-| A04.4 | **+** Wooden-bridge creak at the spring footbridge | Plays | — | PENDING |
+| A04.4 | **+** Wooden-bridge creak at the spring footbridge | Plays | — | READY_FOR_REVIEW (library) |
 
 ### A05 · Spatial audio zones — PENDING
 Deps: A02, W09
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A05.1 | Sound-zone config (beds, music allowance, priority, quiet flag) | Typecheck passes | — | PENDING |
-| A05.2 | Pure mixer: listener position → gains | Unit tested | AUD-01 | PENDING |
-| A05.3 | Stage-music bleed limits; quiet zones at 0 | Numbers pass | AUD-01, T01 | PENDING |
-| A05.4 | Community stage and main stage isolated from each other | ≤ −24 dB | AUD-02 | PENDING |
-| A05.5 | Zone crossfades (1.5 s) with no clicks or jumps | Behaves correctly | AUD-06 | PENDING |
+| A05.1 | Sound-zone config (beds, music allowance, priority, quiet flag) | Typecheck passes | — | READY_FOR_REVIEW (format + example; real zones after placement) |
+| A05.2 | Pure mixer: listener position → gains | Unit tested | AUD-01 | READY_FOR_REVIEW |
+| A05.3 | Stage-music bleed limits; quiet zones at 0 | Numbers pass | AUD-01, T01 | READY_FOR_REVIEW (example layout) |
+| A05.4 | Community stage and main stage isolated from each other | ≤ −24 dB | AUD-02 | READY_FOR_REVIEW (example layout) |
+| A05.5 | Zone crossfades (1.5 s) with no clicks or jumps | Behaves correctly | AUD-06 | PARTIAL (unit-tested; listening review pending) |
 | A05.6 | **Community hall soundscape:** room tone, warm wooden-room reverb (ConvolverNode with our own generated impulse response), applause, muffled sound outside the doors; final ambience tuned to the reference images | Isolation ≤ −24 dB from the main stage; listening review | AUD-02, AUD-06, HALL-01 | PENDING |
 
 ### A06 · Volume controls and audio transitions — PENDING
@@ -671,10 +673,10 @@ Deps: A05
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A06.1 | Music / Ambient / Voice sliders + Mute all, persisted | Independent | AUD-03, T02 | PENDING |
-| A06.2 | Ginger-crushing follows the Ambient slider only | Behaves correctly | ADK-V5 | PENDING |
-| A06.3 | Sound captions (e.g. "[ginger being crushed]") | Zone-aware | AUD-10, ADK-P2, A11Y-04 | PENDING |
-| A06.4 | Ducking hook (−6 dB on voice activity), ready for S04 | Envelope unit test passes | AUD-04 | PENDING |
+| A06.1 | Music / Ambient / Voice sliders + Mute all, persisted | Independent | AUD-03, T02 | PARTIAL (engine + gallery; town settings UI at integration) |
+| A06.2 | Ginger-crushing follows the Ambient slider only | Behaves correctly | ADK-V5 | READY_FOR_REVIEW (by design: ambient bus) |
+| A06.3 | Sound captions (e.g. "[ginger being crushed]") | Zone-aware | AUD-10, ADK-P2, A11Y-04 | READY_FOR_REVIEW (engine; town UI at integration) |
+| A06.4 | Ducking hook (−6 dB on voice activity), ready for S04 | Envelope unit test passes | AUD-04 | READY_FOR_REVIEW (envelope) |
 | A06.5 | Audio settings fully keyboard accessible | Passes | A11Y-01 | PENDING |
 
 ### G5 · Audio gate — PENDING

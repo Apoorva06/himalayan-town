@@ -23,7 +23,7 @@ import {
 
 const WALLS = ['wallN', 'wallS', 'wallW', 'wallE'] as const;
 /** Kit groups that are inside the house: hidden together when the camera is far away and outside. */
-const INTERIOR = new Set(['static', 'writer', 'ceil', 'fire']);
+const INTERIOR = new Set(['static', 'writer', 'ceil', 'fire', 'cat-cushion', 'cat-body', 'cat-head', 'cat-ear-l', 'cat-ear-r', 'cat-tail']); // the cat's parts: own groups so it can breathe
 const HIDE_CUTAWAY = ['roof', 'ceil'];
 /** Local lights only (the town's sun, sky and weather are global). Four of the town's eight. */
 const LIGHT = { fire: 6, desk: 1.5, fill: 2.6, window: 1.9 };

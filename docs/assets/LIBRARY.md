@@ -134,10 +134,384 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 
 | Asset | Kind | Licence / credit | Triangles | Textures | Download MB | KTX2 MB | GPU MB (est.) | Used by | Source |
 |---|---|---|---|---|---|---|---|---|---|
+| `animations/cc0-base-a.glb` | model | CC0-1.0: none (CC0) | — | — | 0.35 | — | — | town (shared code) | https://poly.pizza/m/9kF7eTDbhO |
+| `animations/cc0-base-b.glb` | model | CC0-1.0: none (CC0) | — | — | 0.24 | — | — | town (shared code) | https://poly.pizza/m/c3Ibh9I3udk |
+| `audio/ambient/cafe-murmur.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.49 | — | — | not used yet | https://freesound.org/people/rozhkovkirill/sounds/616359/ |
+| `audio/ambient/cafe-murmur.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.22 | — | — | not used yet | https://freesound.org/people/rozhkovkirill/sounds/616359/ |
+| `audio/ambient/chatter-distant.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.44 | — | — | not used yet | https://freesound.org/people/kayaker25/sounds/849935/ |
+| `audio/ambient/chatter-distant.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.19 | — | — | not used yet | https://freesound.org/people/kayaker25/sounds/849935/ |
+| `audio/ambient/forest-winter_night.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.44 | — | — | not used yet | https://freesound.org/people/bajko/sounds/378048/ |
+| `audio/ambient/forest-winter_night.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.19 | — | — | not used yet | https://freesound.org/people/bajko/sounds/378048/ |
+| `audio/ambient/hearth-room.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.44 | — | — | not used yet | https://freesound.org/people/alienistcog/sounds/219272/ |
+| `audio/ambient/hearth-room.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | not used yet | https://freesound.org/people/alienistcog/sounds/219272/ |
+| `audio/ambient/leaves-rustle.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.44 | — | — | not used yet | https://freesound.org/people/Borgory/sounds/751473/ |
+| `audio/ambient/leaves-rustle.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | not used yet | https://freesound.org/people/Borgory/sounds/751473/ |
+| `audio/ambient/lodge-interior.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.37 | — | — | not used yet | https://freesound.org/people/wielkimi/sounds/456913/ |
+| `audio/ambient/lodge-interior.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.17 | — | — | not used yet | https://freesound.org/people/wielkimi/sounds/456913/ |
+| `audio/ambient/night-snow_air.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.49 | — | — | not used yet | https://freesound.org/people/TSP-Talk/sounds/845502/ |
+| `audio/ambient/night-snow_air.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.22 | — | — | not used yet | https://freesound.org/people/TSP-Talk/sounds/845502/ |
+| `audio/ambient/room-tone.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.29 | — | — | not used yet | https://freesound.org/people/callmethefoo/sounds/744447/ |
+| `audio/ambient/room-tone.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.13 | — | — | not used yet | https://freesound.org/people/callmethefoo/sounds/744447/ |
+| `audio/ambient/valley-distant.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.49 | — | — | not used yet | https://freesound.org/people/fran_marenco/sounds/796621/ |
+| `audio/ambient/valley-distant.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.23 | — | — | not used yet | https://freesound.org/people/fran_marenco/sounds/796621/ |
+| `audio/ambient/wind-deodar_gusty.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.49 | — | — | not used yet | https://freesound.org/people/nicotep/sounds/843928/ |
+| `audio/ambient/wind-deodar_gusty.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.22 | — | — | not used yet | https://freesound.org/people/nicotep/sounds/843928/ |
+| `audio/ambient/wind-deodar_soft.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.49 | — | — | not used yet | https://freesound.org/people/bruno.auzet/sounds/670307/ |
+| `audio/ambient/wind-deodar_soft.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.23 | — | — | not used yet | https://freesound.org/people/bruno.auzet/sounds/670307/ |
+| `audio/bells/brass-small.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/nicola_ariutti/sounds/331675/ |
+| `audio/bells/brass-small.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/nicola_ariutti/sounds/331675/ |
+| `audio/bells/chimes-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/chimes-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/giddster/sounds/437337/ |
+| `audio/bells/entrance.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | town (shared code) | https://freesound.org/people/ryuuzan/sounds/192761/ |
+| `audio/bells/entrance.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | town (shared code) | https://freesound.org/people/ryuuzan/sounds/192761/ |
+| `audio/bells/singing_bowl.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.11 | — | — | not used yet | https://freesound.org/people/ryancacophony/sounds/202004/ |
+| `audio/bells/singing_bowl.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.07 | — | — | not used yet | https://freesound.org/people/ryancacophony/sounds/202004/ |
+| `audio/bells/temple-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-ringing.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.16 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/bells/temple-ringing.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.08 | — | — | not used yet | https://freesound.org/people/ganiket/sounds/466652/ |
+| `audio/cafe/adrak-scrape-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Alex_hears_things/sounds/316688/ |
+| `audio/cafe/adrak-scrape-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Alex_hears_things/sounds/316688/ |
+| `audio/cafe/adrak-scrape-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Alex_hears_things/sounds/316688/ |
+| `audio/cafe/adrak-scrape-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Alex_hears_things/sounds/316688/ |
+| `audio/cafe/adrak-scrape-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Alex_hears_things/sounds/316688/ |
+| `audio/cafe/adrak-scrape-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Alex_hears_things/sounds/316688/ |
+| `audio/cafe/adrak-steel-01.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-01.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-02.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-02.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-03.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-03.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-04.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-04.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-05.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-05.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-06.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-06.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-07.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-07.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-08.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-08.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-09.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-09.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-10.mp3` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-steel-10.webm` | audio | CC-BY-4.0: credit required: "Sound of a cylindrical metal mortar and pestle" by psubhashish (https://freesound.org/people/psubhashish/sounds/518720/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/psubhashish/sounds/518720/ |
+| `audio/cafe/adrak-stone-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/adrak-stone-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
+| `audio/cafe/chai-bubbling.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.10 | — | — | not used yet | https://freesound.org/people/monsterthing/sounds/456382/ |
+| `audio/cafe/chai-bubbling.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.05 | — | — | not used yet | https://freesound.org/people/monsterthing/sounds/456382/ |
+| `audio/cafe/chair-wood.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Joao_Janz/sounds/485145/ |
+| `audio/cafe/chair-wood.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Joao_Janz/sounds/485145/ |
+| `audio/cafe/coffee-brew.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.16 | — | — | not used yet | https://freesound.org/people/wichogarcia/sounds/819968/ |
+| `audio/cafe/coffee-brew.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.08 | — | — | not used yet | https://freesound.org/people/wichogarcia/sounds/819968/ |
+| `audio/cafe/cup-saucer.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/bowlingballout/sounds/568758/ |
+| `audio/cafe/cup-saucer.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/bowlingballout/sounds/568758/ |
+| `audio/cafe/cup-setdown-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/TheHiraHira/sounds/460242/ |
+| `audio/cafe/cup-setdown-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/TheHiraHira/sounds/460242/ |
+| `audio/cafe/cup-setdown-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/TheHiraHira/sounds/460242/ |
+| `audio/cafe/cup-setdown-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/TheHiraHira/sounds/460242/ |
+| `audio/cafe/cup-setdown-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/TheHiraHira/sounds/460242/ |
+| `audio/cafe/cup-setdown-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/TheHiraHira/sounds/460242/ |
+| `audio/cafe/door-wood-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/MorenaLuz/sounds/814857/ |
+| `audio/cafe/door-wood-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/MorenaLuz/sounds/814857/ |
+| `audio/cafe/door-wood-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/MorenaLuz/sounds/814857/ |
+| `audio/cafe/door-wood-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/MorenaLuz/sounds/814857/ |
+| `audio/cafe/kettle-boil.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.10 | — | — | not used yet | https://freesound.org/people/wlabarron/sounds/507937/ |
+| `audio/cafe/kettle-boil.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.05 | — | — | not used yet | https://freesound.org/people/wlabarron/sounds/507937/ |
+| `audio/cafe/kettle-whistle.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.06 | — | — | not used yet | https://freesound.org/people/sethlind/sounds/265017/ |
+| `audio/cafe/kettle-whistle.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/sethlind/sounds/265017/ |
+| `audio/cafe/laugh-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/craigsmith/sounds/486174/ |
+| `audio/cafe/laugh-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/craigsmith/sounds/486174/ |
+| `audio/cafe/laugh-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/craigsmith/sounds/486174/ |
+| `audio/cafe/laugh-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/craigsmith/sounds/486174/ |
+| `audio/cafe/pour-chai.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.05 | — | — | not used yet | https://freesound.org/people/mdayalan/sounds/240125/ |
+| `audio/cafe/pour-chai.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/mdayalan/sounds/240125/ |
+| `audio/cafe/pour-kahwa.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.06 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/469701/ |
+| `audio/cafe/pour-kahwa.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/469701/ |
+| `audio/cafe/samovar.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.16 | — | — | town (shared code) | https://freesound.org/people/bolkmar/sounds/451287/ |
+| `audio/cafe/samovar.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.08 | — | — | town (shared code) | https://freesound.org/people/bolkmar/sounds/451287/ |
+| `audio/cafe/spoon-stir-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/cafe/spoon-stir-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/cafe/spoon-stir-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/cafe/spoon-stir-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/cafe/spoon-stir-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/cafe/spoon-stir-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/fire/bonfire-large.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.29 | — | — | not used yet | https://freesound.org/people/HECKFRICKER/sounds/729396/ |
+| `audio/fire/bonfire-large.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.14 | — | — | not used yet | https://freesound.org/people/HECKFRICKER/sounds/729396/ |
+| `audio/fire/bonfire-small.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | not used yet | https://freesound.org/people/ahriik/sounds/508110/ |
+| `audio/fire/bonfire-small.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.09 | — | — | not used yet | https://freesound.org/people/ahriik/sounds/508110/ |
+| `audio/fire/lantern-hiss.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.16 | — | — | not used yet | https://freesound.org/people/clairinski/sounds/159386/ |
+| `audio/fire/lantern-hiss.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.08 | — | — | not used yet | https://freesound.org/people/clairinski/sounds/159386/ |
+| `audio/fire/match-strike.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/HunteR4708/sounds/256799/ |
+| `audio/fire/match-strike.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HunteR4708/sounds/256799/ |
+| `audio/footsteps/bridge-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
+| `audio/footsteps/bridge_creak.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/ |
+| `audio/footsteps/bridge_creak.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/ |
+| `audio/footsteps/snow-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/snow-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nox_Sound/sounds/613849/ |
+| `audio/footsteps/stone-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/stone-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Fission9/sounds/521590/ |
+| `audio/footsteps/wood-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/footsteps/wood-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/doctorphil/sounds/536770/ |
+| `audio/fortune/page.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/SpaceJoe/sounds/484968/ |
+| `audio/fortune/page.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/SpaceJoe/sounds/484968/ |
+| `audio/fortune/parakeet-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/parakeet-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/jan.bockelson/sounds/327095/ |
+| `audio/fortune/wings.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/TurboFool/sounds/561009/ |
+| `audio/fortune/wings.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/TurboFool/sounds/561009/ |
+| `audio/games/applause-audience.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.07 | — | — | not used yet | https://freesound.org/people/miuziqa/sounds/858309/ |
+| `audio/games/applause-audience.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/miuziqa/sounds/858309/ |
+| `audio/games/applause-small.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.05 | — | — | not used yet | https://freesound.org/people/Breviceps/sounds/462362/ |
+| `audio/games/applause-small.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/Breviceps/sounds/462362/ |
+| `audio/games/cards-deal.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/el_boss/sounds/571577/ |
+| `audio/games/cards-deal.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/el_boss/sounds/571577/ |
+| `audio/games/cards-shuffle.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/VKProduktion/sounds/217503/ |
+| `audio/games/cards-shuffle.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/VKProduktion/sounds/217503/ |
+| `audio/games/carrom-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/5ro4/sounds/701280/ |
+| `audio/games/carrom-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/5ro4/sounds/701280/ |
+| `audio/games/carrom-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/5ro4/sounds/701280/ |
+| `audio/games/carrom-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/5ro4/sounds/701280/ |
+| `audio/games/carrom-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/5ro4/sounds/701280/ |
+| `audio/games/carrom-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/5ro4/sounds/701280/ |
+| `audio/games/dice-single.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/aunrea/sounds/485950/ |
+| `audio/games/dice-single.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/aunrea/sounds/485950/ |
+| `audio/games/dice-wood.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Zaxtor99/sounds/147531/ |
+| `audio/games/dice-wood.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Zaxtor99/sounds/147531/ |
+| `audio/games/pieces-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/games/pieces-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/755250/ |
+| `audio/letters/clock-tick.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.07 | — | — | not used yet | https://freesound.org/people/giddster/sounds/414469/ |
+| `audio/letters/clock-tick.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/giddster/sounds/414469/ |
+| `audio/letters/envelope.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | town (shared code) | https://freesound.org/people/21100375/sounds/593146/ |
+| `audio/letters/envelope.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | town (shared code) | https://freesound.org/people/21100375/sounds/593146/ |
+| `audio/letters/paper-rustle-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/keweldog/sounds/181774/ |
+| `audio/letters/paper-rustle-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/keweldog/sounds/181774/ |
+| `audio/letters/paper-rustle-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/keweldog/sounds/181774/ |
+| `audio/letters/paper-rustle-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/keweldog/sounds/181774/ |
+| `audio/letters/paper-rustle-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/keweldog/sounds/181774/ |
+| `audio/letters/paper-rustle-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/keweldog/sounds/181774/ |
+| `audio/letters/paper-unfold-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/puppetmaster685719/sounds/627059/ |
+| `audio/letters/paper-unfold-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/puppetmaster685719/sounds/627059/ |
+| `audio/letters/paper-unfold-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/puppetmaster685719/sounds/627059/ |
+| `audio/letters/paper-unfold-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/puppetmaster685719/sounds/627059/ |
+| `audio/letters/pen-scratch.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/Anthousai/sounds/337087/ |
+| `audio/letters/pen-scratch.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Anthousai/sounds/337087/ |
+| `audio/letters/stamp.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/I.fekry/sounds/470710/ |
+| `audio/letters/stamp.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/I.fekry/sounds/470710/ |
+| `audio/letters/wax-seal.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Cerise_Virtuelle/sounds/759526/ |
+| `audio/letters/wax-seal.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Cerise_Virtuelle/sounds/759526/ |
+| `audio/nature/bird-bulbul-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-bulbul-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/4Cairnz/sounds/689634/ |
+| `audio/nature/bird-coal_tit-01.mp3` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-01.webm` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-02.mp3` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-02.webm` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-03.mp3` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-03.webm` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-04.mp3` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-coal_tit-04.webm` | audio | CC-BY-4.0: credit required: "110422-001_coal_tit.wav" by reinsamba (https://freesound.org/people/reinsamba/sounds/120830/), licensed CC BY 4.0. Trimmed, filtered, loudness-normalised and re-encoded for the Himalayan Virtual Town. | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/reinsamba/sounds/120830/ |
+| `audio/nature/bird-crow-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-crow-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Calcuttan/sounds/136259/ |
+| `audio/nature/bird-himachal-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-himachal-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/roguentropy/sounds/833625/ |
+| `audio/nature/bird-raven-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nivatius/sounds/519591/ |
+| `audio/nature/bird-raven-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nivatius/sounds/519591/ |
+| `audio/nature/bird-raven-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nivatius/sounds/519591/ |
+| `audio/nature/bird-raven-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Nivatius/sounds/519591/ |
+| `audio/nature/bird-raven-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Nivatius/sounds/519591/ |
+| `audio/nature/bird-raven-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Nivatius/sounds/519591/ |
+| `audio/nature/branch-creak-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/branch-creak-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HMTSCCSound/sounds/554651/ |
+| `audio/nature/dog-distant-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/820267/ |
+| `audio/nature/dog-distant-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/820267/ |
+| `audio/nature/dog-distant-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/820267/ |
+| `audio/nature/dog-distant-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/820267/ |
+| `audio/nature/dog-distant-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/820267/ |
+| `audio/nature/dog-distant-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/IENBA/sounds/820267/ |
+| `audio/nature/owl-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/745208/ |
+| `audio/nature/owl-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/745208/ |
+| `audio/nature/owl-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/745208/ |
+| `audio/nature/owl-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/745208/ |
+| `audio/nature/owl-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/745208/ |
+| `audio/nature/owl-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/745208/ |
+| `audio/nature/snow-slide-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Elements-Library/sounds/683786/ |
+| `audio/nature/snow-slide-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Elements-Library/sounds/683786/ |
+| `audio/nature/snow-slide-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Elements-Library/sounds/683786/ |
+| `audio/nature/snow-slide-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Elements-Library/sounds/683786/ |
+| `audio/nature/valley-herders.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.11 | — | — | not used yet | https://freesound.org/people/Anzbot/sounds/562181/ |
+| `audio/nature/valley-herders.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.06 | — | — | not used yet | https://freesound.org/people/Anzbot/sounds/562181/ |
+| `audio/ritual/blessing.mp3` | audio | own-work: own-work | — | — | 0.06 | — | — | not used yet | own-work |
+| `audio/ritual/blessing.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
+| `audio/ritual/closing-bells.mp3` | audio | own-work: own-work | — | — | 0.10 | — | — | not used yet | own-work |
+| `audio/ritual/closing-bells.webm` | audio | own-work: own-work | — | — | 0.07 | — | — | not used yet | own-work |
+| `audio/ritual/closing-glow.mp3` | audio | own-work: own-work | — | — | 0.08 | — | — | not used yet | own-work |
+| `audio/ritual/closing-glow.webm` | audio | own-work: own-work | — | — | 0.04 | — | — | not used yet | own-work |
+| `audio/ritual/cloth-tie.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/o_ciz/sounds/475440/ |
+| `audio/ritual/cloth-tie.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/o_ciz/sounds/475440/ |
+| `audio/ritual/discovery.mp3` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
+| `audio/ritual/discovery.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
+| `audio/ritual/fairy-appear.mp3` | audio | own-work: own-work | — | — | 0.04 | — | — | not used yet | own-work |
+| `audio/ritual/fairy-appear.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
+| `audio/ritual/fairy-vanish.mp3` | audio | own-work: own-work | — | — | 0.04 | — | — | not used yet | own-work |
+| `audio/ritual/fairy-vanish.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
+| `audio/ritual/lantern-glow.mp3` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
+| `audio/ritual/lantern-glow.webm` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
+| `audio/ritual/wish-bloom.mp3` | audio | own-work: own-work | — | — | 0.04 | — | — | not used yet | own-work |
+| `audio/ritual/wish-bloom.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
+| `audio/ritual/wish-write.mp3` | audio | own-work: own-work | — | — | 0.02 | — | — | not used yet | own-work |
+| `audio/ritual/wish-write.webm` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
 | `audio/stream/cascade-fall.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.45 | — | — | town (shared code) | https://freesound.org/people/willstepp/sounds/188295/ |
 | `audio/stream/rocky-rush.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.45 | — | — | town (shared code) | https://freesound.org/people/frnk_cnt/sounds/572463/ |
 | `audio/stream/spring-trickle.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.44 | — | — | town (shared code) | https://freesound.org/people/KEPPLER1332/sounds/691616/ |
 | `audio/stream/village-murmur.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.50 | — | — | town (shared code) | https://freesound.org/people/andrew1280/sounds/728092/ |
+| `audio/ui/click-01.mp3` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
+| `audio/ui/click-01.webm` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
+| `audio/ui/click-02.mp3` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
+| `audio/ui/click-02.webm` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
+| `audio/ui/click-03.mp3` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
+| `audio/ui/click-03.webm` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
+| `audio/ui/confirm.mp3` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
+| `audio/ui/confirm.webm` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
+| `audio/ui/toggle.mp3` | audio | own-work: own-work | — | — | 0.00 | — | — | town (shared code) | own-work |
+| `audio/ui/toggle.webm` | audio | own-work: own-work | — | — | 0.00 | — | — | town (shared code) | own-work |
+| `audio/water/cascade-small.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | not used yet | https://freesound.org/people/willstepp/sounds/188295/ |
+| `audio/water/cascade-small.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.10 | — | — | not used yet | https://freesound.org/people/willstepp/sounds/188295/ |
+| `audio/water/drops-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/drops-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Patrick_Corra/sounds/696438/ |
+| `audio/water/spring-trickle.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | town (shared code) | https://freesound.org/people/Yoyodaman234/sounds/349076/ |
+| `audio/water/spring-trickle.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.10 | — | — | town (shared code) | https://freesound.org/people/Yoyodaman234/sounds/349076/ |
+| `audio/water/stream-calm.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.24 | — | — | not used yet | https://freesound.org/people/kyles/sounds/637960/ |
+| `audio/water/stream-calm.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.12 | — | — | not used yet | https://freesound.org/people/kyles/sounds/637960/ |
+| `audio/water/stream-rocky.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.24 | — | — | not used yet | https://freesound.org/people/laymiko/sounds/857693/ |
+| `audio/water/stream-rocky.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.12 | — | — | not used yet | https://freesound.org/people/laymiko/sounds/857693/ |
 | `fonts/kalam/Kalam-Bold.ttf` | font | OFL-1.1: OFL-1.1 | — | — | 0.46 | — | — | chitthiGhar, houseOfFortune, shops | https://github.com/google/fonts/tree/main/ofl/kalam |
 | `fonts/kalam/Kalam-Regular.ttf` | font | OFL-1.1: OFL-1.1 | — | — | 0.43 | — | — | chitthiGhar, houseOfFortune, shops, town (shared code) | https://github.com/google/fonts/tree/main/ofl/kalam |
 | `fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf` | font | OFL-1.1: OFL-1.1 | — | — | 0.42 | — | — | chitthiGhar, houseOfFortune, shops, town (shared code) | https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi |

@@ -23,9 +23,21 @@ const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('
 // Developer-only artisan-street shops preview (/?venue=shops on the dev server); dropped from the production build.
 const ShopsPreview = import.meta.env.DEV && params.get('venue') === 'shops' ? lazy(() => import('./dev/ShopsPreview.tsx')) : null
 
+// Developer-only Animation Playground (/?anim=1) and Animation Preview Gallery (/?anim=gallery), dropped from production
+// builds the same way. (?anim=town is not a page: it switches on the town's venue animations inside ?town=new.)
+const animParam = params.get('anim')
+const AnimPlayground = import.meta.env.DEV && animParam !== null && animParam !== 'town'
+  ? lazy(() => (animParam === 'gallery' ? import('./anim/gallery/Gallery.tsx') : import('./anim/playground/AnimPlayground.tsx')))
+  : null
+
+// Developer-only sound library gallery (/?sound=1): listen, mix venues, walk the example zones, mark Approved/Replace/Reject.
+const SoundGallery = import.meta.env.DEV && params.has('sound') ? lazy(() => import('./playground/sound/SoundGallery.tsx')) : null
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
+    {SoundGallery ? <Suspense fallback={null}><SoundGallery /></Suspense>
+      : AnimPlayground ? <Suspense fallback={null}><AnimPlayground /></Suspense>
+      : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense>
       : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
       : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense> : <App />}

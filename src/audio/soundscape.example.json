@@ -1,0 +1,104 @@
+{
+  "_doc": "EXAMPLE soundscape (not the town): zone positions are made up for the ?sound=1 walk demo and the T01 tests. The real config is written after building placement and terrain (A05.1). Metres; x east, z south. Gains are linear.",
+  "outdoor": {
+    "id": "lanes",
+    "musicAllowance": 0.5,
+    "beds": [
+      { "sound": "amb.wind.deodar_soft", "gain": 0.8 },
+      { "sound": "amb.night.snow_air", "gain": 0.7 },
+      { "sound": "amb.valley.distant", "gain": 0.5 }
+    ],
+    "collections": ["town", "ui"]
+  },
+  "zones": [
+    {
+      "id": "square", "shape": { "type": "circle", "x": 0, "z": 0, "r": 16 }, "feather": 8, "priority": 1,
+      "musicAllowance": 1.0, "collections": ["square"],
+      "beds": [
+        { "sound": "amb.chatter.distant", "gain": 0.7 },
+        { "sound": "amb.wind.deodar_soft", "gain": 0.5 },
+        { "sound": "amb.night.snow_air", "gain": 0.5 }
+      ]
+    },
+    {
+      "id": "cafe", "shape": { "type": "rect", "x": 40, "z": 0, "w": 14, "d": 10 }, "feather": 4, "priority": 3,
+      "musicAllowance": 0.2, "indoor": true, "leak": 0.25, "isolation": 0.25, "occlusionLowpassHz": 1500,
+      "collections": ["cafe"],
+      "beds": [
+        { "sound": "amb.cafe.murmur", "gain": 0.9 },
+        { "sound": "amb.room.tone", "gain": 1.0 },
+        { "sound": "amb.hearth.room", "gain": 0.4 }
+      ]
+    },
+    {
+      "id": "spring", "shape": { "type": "circle", "x": 40, "z": 19, "r": 6 }, "feather": 5, "priority": 5,
+      "musicAllowance": 0, "quiet": true, "collections": ["spring", "stream"],
+      "beds": [
+        { "sound": "amb.forest.winter_night", "gain": 0.7 },
+        { "sound": "amb.wind.deodar_soft", "gain": 0.5 }
+      ]
+    },
+    {
+      "id": "bonfire", "shape": { "type": "circle", "x": -55, "z": -30, "r": 12 }, "feather": 8, "priority": 2,
+      "musicAllowance": 0.15, "collections": ["bonfire"],
+      "beds": [
+        { "sound": "amb.wind.deodar_gusty", "gain": 0.6 },
+        { "sound": "amb.night.snow_air", "gain": 0.6 }
+      ]
+    },
+    {
+      "id": "fortune", "shape": { "type": "rect", "x": 18, "z": -24, "w": 8, "d": 8 }, "feather": 3, "priority": 3,
+      "musicAllowance": 0.1, "indoor": true, "leak": 0.25, "isolation": 0.2, "occlusionLowpassHz": 1200,
+      "collections": ["fortune"],
+      "beds": [
+        { "sound": "amb.room.tone", "gain": 1.0 },
+        { "sound": "amb.hearth.room", "gain": 0.5 },
+        { "sound": "amb.wind.deodar_soft", "gain": 0.25 }
+      ]
+    },
+    {
+      "id": "hall", "shape": { "type": "rect", "x": -20, "z": 48, "w": 16, "d": 12 }, "feather": 4, "priority": 3,
+      "musicAllowance": 0.1, "indoor": true, "leak": 0.25, "isolation": 0.25, "occlusionLowpassHz": 1500,
+      "collections": ["kashmiri"],
+      "beds": [{ "sound": "amb.room.tone", "gain": 1.0 }, { "sound": "amb.cafe.murmur", "gain": 0.4 }]
+    },
+    {
+      "id": "trail", "shape": { "type": "rect", "x": -40, "z": 22, "w": 40, "d": 8 }, "feather": 6, "priority": 2,
+      "musicAllowance": 0.3, "collections": ["harsingar"],
+      "beds": [
+        { "sound": "amb.wind.deodar_gusty", "gain": 0.5 },
+        { "sound": "amb.leaves.rustle", "gain": 0.5 },
+        { "sound": "amb.forest.winter_night", "gain": 0.4 }
+      ]
+    },
+    {
+      "id": "stars", "shape": { "type": "circle", "x": -70, "z": 40, "r": 7 }, "feather": 6, "priority": 5,
+      "musicAllowance": 0, "quiet": true,
+      "beds": [{ "sound": "amb.night.snow_air", "gain": 1.0 }, { "sound": "amb.wind.deodar_soft", "gain": 0.4 }]
+    }
+  ],
+  "sources": [
+    { "id": "stage-music", "sound": "music.slot.arrival_flute", "bus": "music", "pos": { "x": 0, "z": -10 }, "stage": true, "refDistance": 8, "rolloffFactor": 1 },
+    { "id": "community-stage", "sound": "music.slot.santoor", "bus": "music", "pos": { "x": -20, "z": 50 }, "zone": "hall", "refDistance": 4, "rolloffFactor": 1 },
+    { "id": "bonfire-fire", "sound": "fire.bonfire.large", "bus": "ambient", "pos": { "x": -55, "z": -30 }, "zone": "bonfire", "refDistance": 3, "rolloffFactor": 1.2, "loop": true },
+    { "id": "spring-trickle", "sound": "water.spring.trickle", "bus": "ambient", "pos": { "x": 41, "z": 21 }, "zone": "spring", "refDistance": 2, "rolloffFactor": 1.5, "loop": true },
+    { "id": "stream", "sound": "water.stream.calm", "bus": "ambient", "pos": { "x": 52, "z": 26 }, "refDistance": 4, "rolloffFactor": 1.5, "loop": true },
+    { "id": "cafe-bubbling", "sound": "cafe.chai.bubbling", "bus": "ambient", "pos": { "x": 44, "z": -3 }, "zone": "cafe", "refDistance": 2, "rolloffFactor": 1.5, "gain": 0.5, "loop": true },
+    { "id": "fortune-lantern", "sound": "fire.lantern.hiss", "bus": "ambient", "pos": { "x": 18, "z": -22 }, "zone": "fortune", "refDistance": 1, "rolloffFactor": 2, "loop": true },
+    { "id": "hall-tick", "sound": "letters.clock.tick", "bus": "ambient", "pos": { "x": -26, "z": 44 }, "zone": "hall", "refDistance": 1, "rolloffFactor": 2, "loop": true, "gain": 0.6 }
+  ],
+  "emitters": [
+    { "id": "birds", "sound": "nature.bird.himachal", "bus": "ambient", "minGap": 25, "maxGap": 90, "pos": "around" },
+    { "id": "crow", "sound": "nature.bird.crow", "bus": "ambient", "minGap": 60, "maxGap": 200, "pos": "around" },
+    { "id": "dog", "sound": "nature.dog.distant", "bus": "ambient", "minGap": 90, "maxGap": 300, "pos": "around", "gainDb": -4 },
+    { "id": "creak", "sound": "nature.branch.creak", "bus": "ambient", "minGap": 40, "maxGap": 140, "pos": "around" },
+    { "id": "chimes", "sound": "bell.chimes", "bus": "ambient", "minGap": 30, "maxGap": 120, "pos": { "x": 12, "z": -12 } },
+    { "id": "owl", "sound": "nature.owl", "bus": "ambient", "minGap": 60, "maxGap": 180, "zone": "trail", "pos": "around" },
+    { "id": "cups", "sound": "cafe.cup.saucer", "bus": "ambient", "minGap": 4, "maxGap": 15, "zone": "cafe", "pos": { "x": 38, "z": 1 } },
+    { "id": "spoon", "sound": "cafe.spoon.stir", "bus": "ambient", "minGap": 10, "maxGap": 30, "zone": "cafe", "pos": { "x": 36, "z": -1 } },
+    { "id": "laugh", "sound": "cafe.laugh", "bus": "ambient", "minGap": 40, "maxGap": 120, "zone": "cafe", "pos": { "x": 37, "z": 2 }, "gainDb": -4 },
+    { "id": "parakeet", "sound": "fortune.parakeet", "bus": "ambient", "minGap": 12, "maxGap": 45, "zone": "fortune", "pos": { "x": 20, "z": -26 } },
+    { "id": "drops", "sound": "water.drops", "bus": "ambient", "minGap": 2, "maxGap": 8, "zone": "spring", "pos": { "x": 39, "z": 18 } }
+  ],
+  "chai": [{ "id": "cafe-counter", "zone": "cafe", "pos": { "x": 44, "z": -2 } }]
+}
