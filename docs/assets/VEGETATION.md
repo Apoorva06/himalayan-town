@@ -7,6 +7,8 @@ Landour and Kashmir.
 **Palette for the whole town:** deodar, pine, blossom, berries, snow, lantern. Mostly green, white and warm amber, with
 only occasional pink and red. That restraint is what makes the cherry blossom special.
 
+**Status (5 Dec 2026): the whole library, all round 1, 2 and 3 items, is approved (the user's library-wide approval).** Final landscaping, density, fog, ground cover and lighting are reviewed after integration in each location.
+
 **Nothing is placed in the town until it is approved here.** After approval, integration follows the terrain, paths,
 architecture, sightlines and activity spots (separate task). Keep the central square and the main-stage sightlines
 unobstructed. No apple orchards and no farm terraces.
@@ -44,22 +46,22 @@ unobstructed. No apple orchards and no farm terraces.
 
 | Item | Species | Age / form | Height m | Triangles close / medium / far | Draw calls (close) | Status |
 |---|---|---|---|---|---|---|
-| [`deodar_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_young) | Deodar | young | 6.35 | 7,958 / 2,336 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`deodar_mature_a`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_a) | Deodar | mature | 18.63 | 20,294 / 5,612 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`deodar_mature_b`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_b) | Deodar | mature | 15.8 | 16,178 / 3,848 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`deodar_giant`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_giant) | Deodar | old temple-grove giant | 28.9 | 22,804 / 7,528 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`bluepine_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_young) | Himalayan blue pine (kail) | young | 6.04 | 6,261 / 1,098 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`bluepine_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_mature) | Himalayan blue pine (kail) | mature | 17.06 | 16,795 / 3,010 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`bluepine_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_old) | Himalayan blue pine (kail) | old, leaning | 22.07 | 15,493 / 3,722 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`silverfir_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_young) | Himalayan silver fir (tosh) | young | 5.5 | 7,437 / 1,784 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`silverfir_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_mature) | Himalayan silver fir (tosh) | mature | 22.0 | 23,781 / 6,740 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`silverfir_tall`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_tall) | Himalayan silver fir (tosh) | old, tall | 30.0 | 29,619 / 7,106 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_young) | Himalayan wild cherry (padam) | young | 4.86 | 1,439 / 325 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_mature) | Himalayan wild cherry (padam) | mature, spreading | 7.74 | 3,821 / 777 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_old) | Himalayan wild cherry (padam) | old, gnarled | 5.4 | 4,591 / 907 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`cherry_leaning`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_leaning) | Himalayan wild cherry (padam) | mature, leaning (Chitthi Ghar entrance proposal) | 7.52 | 3,655 / 779 / 2 (billboard) | 2 | READY_FOR_REVIEW |
+| [`deodar_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_young) | Deodar | young | 6.47 | 7,912 / 2,336 / 2 (billboard) | 2 | approved |
+| [`deodar_mature_a`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_a) | Deodar | mature | 18.66 | 22,068 / 5,298 / 2 (billboard) | 2 | approved |
+| [`deodar_mature_b`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_mature_b) | Deodar | mature | 15.63 | 17,036 / 3,620 / 2 (billboard) | 2 | approved |
+| [`deodar_giant`](http://localhost:5192/?vegetation=1&round=1&view=single&item=deodar_giant) | Deodar | old temple-grove giant | 28.9 | 25,384 / 5,132 / 2 (billboard) | 2 | approved |
+| [`bluepine_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_young) | Himalayan blue pine (kail) | young | 6.04 | 6,466 / 1,098 / 2 (billboard) | 2 | approved |
+| [`bluepine_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_mature) | Himalayan blue pine (kail) | mature | 17.06 | 17,126 / 3,010 / 2 (billboard) | 3 | approved |
+| [`bluepine_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=bluepine_old) | Himalayan blue pine (kail) | old, leaning | 22.07 | 15,880 / 3,722 / 2 (billboard) | 3 | approved |
+| [`silverfir_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_young) | Himalayan silver fir (tosh) | young | 5.5 | 7,340 / 1,784 / 2 (billboard) | 2 | approved |
+| [`silverfir_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_mature) | Himalayan silver fir (tosh) | mature | 22.0 | 25,964 / 6,740 / 2 (billboard) | 2 | approved |
+| [`silverfir_tall`](http://localhost:5192/?vegetation=1&round=1&view=single&item=silverfir_tall) | Himalayan silver fir (tosh) | old, tall | 30.0 | 31,408 / 7,106 / 2 (billboard) | 2 | approved |
+| [`cherry_young`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_young) | Himalayan wild cherry (padam) | young | 4.86 | 1,439 / 325 / 2 (billboard) | 2 | approved |
+| [`cherry_mature`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_mature) | Himalayan wild cherry (padam) | mature, spreading | 7.74 | 3,821 / 777 / 2 (billboard) | 2 | approved |
+| [`cherry_old`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_old) | Himalayan wild cherry (padam) | old, gnarled | 5.4 | 4,591 / 907 / 2 (billboard) | 2 | approved |
+| [`cherry_leaning`](http://localhost:5192/?vegetation=1&round=1&view=single&item=cherry_leaning) | Himalayan wild cherry (padam) | mature, leaning (Chitthi Ghar entrance proposal) | 7.52 | 3,655 / 779 / 2 (billboard) | 2 | approved |
 
-Files: `models/vegetation/deodar.glb` 1511 KB, `models/vegetation/bluepine.glb` 806 KB, `models/vegetation/silverfir.glb` 1094 KB, `models/vegetation/cherry.glb` 303 KB.
+Files: `models/vegetation/deodar.glb` 1530 KB, `models/vegetation/bluepine.glb` 812 KB, `models/vegetation/silverfir.glb` 1148 KB, `models/vegetation/cherry.glb` 303 KB.
 
 Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
 
@@ -80,27 +82,27 @@ Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
 
 | Item | Species | Age / form | Height m | Triangles close / medium / far | Draw calls (close) | Status |
 |---|---|---|---|---|---|---|
-| [`chinar_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_young) | Chinar (bare in winter) | young | 11.45 | 3,309 / 324 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`chinar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_mature) | Chinar (bare in winter) | mature | 17.82 | 9,287 / 1,150 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`chinar_old`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_old) | Chinar (bare in winter) | old giant (Kashmiri courtyard) | 18.29 | 7,253 / 982 / 2 (billboard) | 3 | READY_FOR_REVIEW |
-| [`poplar_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_young) | Lombardy poplar (bare in winter) | young | 7.54 | 4,560 / 1,033 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`poplar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_mature) | Lombardy poplar (bare in winter) | mature | 11.62 | 5,344 / 957 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`poplar_old`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_old) | Lombardy poplar (bare in winter) | old, ragged | 15.05 | 2,874 / 869 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`willow_weeping`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_weeping) | Willow (bare in winter) | mature, weeping | 7.33 | 2,371 / 473 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`willow_pollard`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_pollard) | Willow (bare in winter) | old, pollarded (stream) | 5.41 | 897 / 389 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`willow_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_young) | Willow (bare in winter) | young, weeping | 4.81 | 1,093 / 373 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`viburnum_buds`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_buds) | Himalayan viburnum | December: bare, fat pink buds | 3.02 | 352 / 66 / not drawn | 2 | READY_FOR_REVIEW |
-| [`viburnum_blossom`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_blossom) | Himalayan viburnum | late-winter blossom (only if verified) | 2.95 | 438 / 98 / not drawn | 2 | READY_FOR_REVIEW |
-| [`viburnum_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_small) | Himalayan viburnum | young, bare | 1.88 | 290 / 66 / not drawn | 2 | READY_FOR_REVIEW |
-| [`cotoneaster_mound`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_mound) | Cotoneaster with red berries | mature mound | 0.77 | 588 / 136 / not drawn | 2 | READY_FOR_REVIEW |
-| [`cotoneaster_spreading`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_spreading) | Cotoneaster with red berries | spreading over stone | 0.73 | 762 / 168 / not drawn | 2 | READY_FOR_REVIEW |
-| [`cotoneaster_upright`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_upright) | Cotoneaster with red berries | upright (C. bacillaris form) | 1.76 | 402 / 78 / not drawn | 2 | READY_FOR_REVIEW |
-| [`rose_arching`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_arching) | Wild rose with hips | arching | 1.75 | 348 / 64 / not drawn | 2 | READY_FOR_REVIEW |
-| [`rose_thicket`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_thicket) | Wild rose with hips | thicket | 1.47 | 606 / 140 / not drawn | 2 | READY_FOR_REVIEW |
-| [`rose_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_small) | Wild rose with hips | small | 1.07 | 248 / 46 / not drawn | 2 | READY_FOR_REVIEW |
-| [`harsingar_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_small) | Harsingar / parijat (storytelling garden, poetic exception) | young | 2.37 | 657 / 292 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`harsingar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_mature) | Harsingar / parijat (storytelling garden, poetic exception) | mature | 3.51 | 1,167 / 212 / 2 (billboard) | 2 | READY_FOR_REVIEW |
-| [`harsingar_fallen`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_fallen) | Harsingar / parijat (storytelling garden, poetic exception) | fallen flowers beneath (ground) | 0.03 | 12 / 12 / not drawn | 1 | READY_FOR_REVIEW |
+| [`chinar_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_young) | Chinar (bare in winter) | young | 11.45 | 3,309 / 324 / 2 (billboard) | 3 | approved |
+| [`chinar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_mature) | Chinar (bare in winter) | mature | 17.82 | 9,287 / 1,150 / 2 (billboard) | 3 | approved |
+| [`chinar_old`](http://localhost:5192/?vegetation=1&round=2&view=single&item=chinar_old) | Chinar (bare in winter) | old giant (Kashmiri courtyard) | 18.29 | 7,253 / 982 / 2 (billboard) | 3 | approved |
+| [`poplar_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_young) | Lombardy poplar (bare in winter) | young | 7.54 | 4,560 / 1,033 / 2 (billboard) | 2 | approved |
+| [`poplar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_mature) | Lombardy poplar (bare in winter) | mature | 11.62 | 5,344 / 957 / 2 (billboard) | 2 | approved |
+| [`poplar_old`](http://localhost:5192/?vegetation=1&round=2&view=single&item=poplar_old) | Lombardy poplar (bare in winter) | old, ragged | 15.05 | 2,874 / 869 / 2 (billboard) | 2 | approved |
+| [`willow_weeping`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_weeping) | Willow (bare in winter) | mature, weeping | 7.33 | 2,371 / 473 / 2 (billboard) | 2 | approved |
+| [`willow_pollard`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_pollard) | Willow (bare in winter) | old, pollarded (stream) | 5.41 | 897 / 389 / 2 (billboard) | 2 | approved |
+| [`willow_young`](http://localhost:5192/?vegetation=1&round=2&view=single&item=willow_young) | Willow (bare in winter) | young, weeping | 4.81 | 1,093 / 373 / 2 (billboard) | 2 | approved |
+| [`viburnum_buds`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_buds) | Himalayan viburnum | December: bare, fat pink buds | 3.02 | 352 / 66 / not drawn | 2 | approved |
+| [`viburnum_blossom`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_blossom) | Himalayan viburnum | late-winter blossom (only if verified) | 2.95 | 438 / 98 / not drawn | 2 | approved |
+| [`viburnum_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=viburnum_small) | Himalayan viburnum | young, bare | 1.88 | 290 / 66 / not drawn | 2 | approved |
+| [`cotoneaster_mound`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_mound) | Cotoneaster with red berries | mature mound | 0.77 | 588 / 136 / not drawn | 2 | approved |
+| [`cotoneaster_spreading`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_spreading) | Cotoneaster with red berries | spreading over stone | 0.73 | 762 / 168 / not drawn | 2 | approved |
+| [`cotoneaster_upright`](http://localhost:5192/?vegetation=1&round=2&view=single&item=cotoneaster_upright) | Cotoneaster with red berries | upright (C. bacillaris form) | 1.76 | 402 / 78 / not drawn | 2 | approved |
+| [`rose_arching`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_arching) | Wild rose with hips | arching | 1.75 | 348 / 64 / not drawn | 2 | approved |
+| [`rose_thicket`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_thicket) | Wild rose with hips | thicket | 1.47 | 606 / 140 / not drawn | 2 | approved |
+| [`rose_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=rose_small) | Wild rose with hips | small | 1.07 | 248 / 46 / not drawn | 2 | approved |
+| [`harsingar_small`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_small) | Harsingar / parijat (storytelling garden, poetic exception) | young | 2.37 | 657 / 292 / 2 (billboard) | 2 | approved |
+| [`harsingar_mature`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_mature) | Harsingar / parijat (storytelling garden, poetic exception) | mature | 3.51 | 1,167 / 212 / 2 (billboard) | 2 | approved |
+| [`harsingar_fallen`](http://localhost:5192/?vegetation=1&round=2&view=single&item=harsingar_fallen) | Harsingar / parijat (storytelling garden, poetic exception) | fallen flowers beneath (ground) | 0.03 | 12 / 12 / not drawn | 1 | approved |
 
 Files: `models/vegetation/chinar.glb` 330 KB, `models/vegetation/poplar.glb` 261 KB, `models/vegetation/willow.glb` 110 KB, `models/vegetation/viburnum.glb` 43 KB, `models/vegetation/cotoneaster.glb` 59 KB, `models/vegetation/rose.glb` 45 KB, `models/vegetation/harsingar.glb` 55 KB.
 
@@ -126,24 +128,24 @@ Measured 2026-12-03 on ANGLE (1600x900, headless Chrome, frame cap off):
 
 | Item | Species | Age / form | Height m | Triangles close / medium / far | Draw calls (close) | Status |
 |---|---|---|---|---|---|---|
-| [`sarcococca_clump`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_clump) | Sweet box | clump | 1.09 | 426 / 94 / not drawn | 2 | READY_FOR_REVIEW |
-| [`sarcococca_tall`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_tall) | Sweet box | tall | 1.73 | 478 / 96 / not drawn | 2 | READY_FOR_REVIEW |
-| [`sarcococca_low`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_low) | Sweet box | low | 0.95 | 362 / 70 / not drawn | 2 | READY_FOR_REVIEW |
-| [`fern_clump`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_clump) | Frosted fern | clump | 0.46 | 44 / 20 / not drawn | 1 | READY_FOR_REVIEW |
-| [`fern_large`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_large) | Frosted fern | large | 0.65 | 36 / 16 / not drawn | 1 | READY_FOR_REVIEW |
-| [`fern_small`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_small) | Frosted fern | small | 0.23 | 20 / 8 / not drawn | 1 | READY_FOR_REVIEW |
-| [`grass_tussock`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_tussock) | Dry golden mountain grass | tussock | 0.42 | 32 / 16 / not drawn | 1 | READY_FOR_REVIEW |
-| [`grass_tall`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_tall) | Dry golden mountain grass | tall | 0.65 | 28 / 12 / not drawn | 1 | READY_FOR_REVIEW |
-| [`grass_short`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_short) | Dry golden mountain grass | short | 0.2 | 20 / 8 / not drawn | 1 | READY_FOR_REVIEW |
-| [`moss_stone`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_stone) | Moss on stone and ground | stone | 0.47 | 102 / 34 / not drawn | 2 | READY_FOR_REVIEW |
-| [`moss_boulder`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_boulder) | Moss on stone and ground | boulder | 0.86 | 106 / 38 / not drawn | 2 | READY_FOR_REVIEW |
-| [`moss_mat`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_mat) | Moss on stone and ground | mat | 0.02 | 8 / 8 / not drawn | 1 | READY_FOR_REVIEW |
-| [`litter_pinecones`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_pinecones) | Fallen cones, leaves and petals | pinecones | 0.08 | 180 / 120 / not drawn | 1 | READY_FOR_REVIEW |
-| [`litter_leaves`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_leaves) | Fallen cones, leaves and petals | leaves | 0.02 | 8 / 8 / not drawn | 1 | READY_FOR_REVIEW |
-| [`litter_petals`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_petals) | Fallen cones, leaves and petals | petals | 0.03 | 12 / 12 / not drawn | 1 | READY_FOR_REVIEW |
-| [`shrub_round`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_round) | Small mountain shrub (bare) | round | 1.14 | 428 / 88 / not drawn | 2 | READY_FOR_REVIEW |
-| [`shrub_low`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_low) | Small mountain shrub (bare) | low | 0.94 | 470 / 110 / not drawn | 2 | READY_FOR_REVIEW |
-| [`shrub_wide`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_wide) | Small mountain shrub (bare) | wide | 1.33 | 566 / 128 / not drawn | 2 | READY_FOR_REVIEW |
+| [`sarcococca_clump`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_clump) | Sweet box | clump | 1.09 | 426 / 94 / not drawn | 2 | approved |
+| [`sarcococca_tall`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_tall) | Sweet box | tall | 1.73 | 478 / 96 / not drawn | 2 | approved |
+| [`sarcococca_low`](http://localhost:5192/?vegetation=1&round=3&view=single&item=sarcococca_low) | Sweet box | low | 0.95 | 362 / 70 / not drawn | 2 | approved |
+| [`fern_clump`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_clump) | Frosted fern | clump | 0.46 | 44 / 20 / not drawn | 1 | approved |
+| [`fern_large`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_large) | Frosted fern | large | 0.65 | 36 / 16 / not drawn | 1 | approved |
+| [`fern_small`](http://localhost:5192/?vegetation=1&round=3&view=single&item=fern_small) | Frosted fern | small | 0.23 | 20 / 8 / not drawn | 1 | approved |
+| [`grass_tussock`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_tussock) | Dry golden mountain grass | tussock | 0.42 | 32 / 16 / not drawn | 1 | approved |
+| [`grass_tall`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_tall) | Dry golden mountain grass | tall | 0.65 | 28 / 12 / not drawn | 1 | approved |
+| [`grass_short`](http://localhost:5192/?vegetation=1&round=3&view=single&item=grass_short) | Dry golden mountain grass | short | 0.2 | 20 / 8 / not drawn | 1 | approved |
+| [`moss_stone`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_stone) | Moss on stone and ground | stone | 0.47 | 102 / 34 / not drawn | 2 | approved |
+| [`moss_boulder`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_boulder) | Moss on stone and ground | boulder | 0.86 | 106 / 38 / not drawn | 2 | approved |
+| [`moss_mat`](http://localhost:5192/?vegetation=1&round=3&view=single&item=moss_mat) | Moss on stone and ground | mat | 0.02 | 8 / 8 / not drawn | 1 | approved |
+| [`litter_pinecones`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_pinecones) | Fallen cones, leaves and petals | pinecones | 0.08 | 180 / 120 / not drawn | 1 | approved |
+| [`litter_leaves`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_leaves) | Fallen cones, leaves and petals | leaves | 0.02 | 8 / 8 / not drawn | 1 | approved |
+| [`litter_petals`](http://localhost:5192/?vegetation=1&round=3&view=single&item=litter_petals) | Fallen cones, leaves and petals | petals | 0.03 | 12 / 12 / not drawn | 1 | approved |
+| [`shrub_round`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_round) | Small mountain shrub (bare) | round | 1.14 | 428 / 88 / not drawn | 2 | approved |
+| [`shrub_low`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_low) | Small mountain shrub (bare) | low | 0.94 | 470 / 110 / not drawn | 2 | approved |
+| [`shrub_wide`](http://localhost:5192/?vegetation=1&round=3&view=single&item=shrub_wide) | Small mountain shrub (bare) | wide | 1.33 | 566 / 128 / not drawn | 2 | approved |
 
 Files: `models/vegetation/sarcococca.glb` 47 KB, `models/vegetation/fern.glb` 15 KB, `models/vegetation/grass.glb` 15 KB, `models/vegetation/moss.glb` 19 KB, `models/vegetation/litter.glb` 13 KB, `models/vegetation/shrub.glb` 50 KB.
 
