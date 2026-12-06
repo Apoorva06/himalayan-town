@@ -1,7 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { useLoader } from '@react-three/fiber';
+import { prepareLibraryProp } from './prepareLibraryProp';
 import { HOF, ROT_Y, atlasUV, cutawayFor, roomAt, underRoof } from '../../config/houseOfFortune';
 import { initLibraryTextures } from '../../../materials';
 import { buildFar, buildHouse, FAR_SIGNS, type Glow } from './build';
@@ -63,6 +67,21 @@ function Glows({ spots, texture, facing, colour, scale = 1 }: { spots: Glow[]; t
       <meshBasicMaterial map={texture} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} polygonOffset polygonOffsetFactor={-2} />
     </instancedMesh>
   );
+}
+
+/** A shared glTF prop (KTX2 + meshopt) at a config placement; transmission stripped by prepareLibraryProp. */
+function PropModel({ file, x, y, z, ryDeg }: { file: string; x: number; y: number; z: number; ryDeg: number }) {
+  const gl = useThree((s) => s.gl);
+  const gltf = useLoader(GLTFLoader, `${BASE}assets/${file}`, (l) => {
+    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    (l as GLTFLoader).setKTX2Loader(atlasLoader).setMeshoptDecoder(MeshoptDecoder);
+  });
+  const scene = useMemo(() => {
+    const sc = prepareLibraryProp(gltf).scene.clone(true);
+    sc.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.isMeshStandardMaterial) { m.roughness = Math.max(m.roughness, 0.35); m.envMapIntensity = 0.6; } });
+    return sc;
+  }, [gltf]);
+  return <primitive object={scene} position={[x, y, z]} rotation={[0, (ryDeg * Math.PI) / 180, 0]} />;
 }
 
 /**
@@ -212,6 +231,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
         {partGroup('interior')}
         {partGroup('ceiling')}
         <Books books={built.books} name="hof-books" />
+        <Suspense fallback={null}>{Object.entries(HOF.props).map(([id, p]) => <PropModel key={id} {...p} />)}</Suspense>
         <mesh name="snow-windows" geometry={built.panes.cool} material={panes.cool} />
         <Glows spots={built.pools.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffe4c4" scale={0.6} />
         <Glows spots={built.flames.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#fff0dc" scale={0.7} />

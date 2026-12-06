@@ -28,13 +28,15 @@ export interface FortuneConfig {
   items: Item[];
   rugs: { id: string; material: string; x: number; z: number; w: number; d: number; rot: number }[];
   anchors: {
-    mithu_station: Seat & { visitor: Omit<Seat, 'y'>; mithu: { x: number; y: number; z: number } };
+    mithu_station: Seat & { visitor: Omit<Seat, 'y'>; mithu: { x: number; y: number; z: number }; chest_card_slot: { x: number; y: number; z: number }; perch: Seat; delivery: Seat };
     free_tarot_station: Seat & { visitor: Omit<Seat, 'y'> };
     tarot_room: { x: number; y: number; z: number; reader_seat: Seat; visitor_seat: Seat; door: string };
     astrology_room: { x: number; y: number; z: number; astrologer_seat: Seat; visitor_seat: Seat; door: string };
     booking_point: Seat & { board: { x: number; y: number; z: number } };
     waiting_seats: Seat[];
     queue_start: Seat;
+    tarot_door: Seat;
+    astrology_door: Seat;
     sounds: { id: string; x: number; y: number; z: number; radius: number; private?: boolean; note?: string }[];
   };
   lights: { max: number; veranda: { x: number; y: number; z: number; color: string; intensity: number; distance: number };
@@ -43,6 +45,9 @@ export interface FortuneConfig {
   clearance: { doorway: number; walkway: number; secondary: number; playerRadius: number };
   routes: Route[];
   signAtlas: string;
+  /** Interaction prompts for the shared prompt system: local point, radius, bilingual label. */
+  prompts: { id: string; at: [number, number]; radius: number; en: string; hi: string }[];
+  props: Record<string, { file: string; x: number; y: number; z: number; ryDeg: number; note?: string }>;
   tarotAtlas: { file: string; size: number; cols: number; rows: number; cell: [number, number]; back: number };
   palette: Record<string, string>;
   signs: Record<string, unknown> & {
@@ -51,6 +56,7 @@ export interface FortuneConfig {
     card: { title: string; line: string; hi: string };
     rooms: Record<'tarot_room' | 'astrology_room', { en: string; hi: string }>;
     booking: { en: string; hi: string };
+    mithuTag: { en: string; hi: string }; freeCard: { en: string; hi: string }; bookingArea: { en: string; hi: string }; mainTitle: { en: string; hi: string };
   };
 }
 

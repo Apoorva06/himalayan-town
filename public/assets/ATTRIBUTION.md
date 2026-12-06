@@ -463,6 +463,15 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://polyhaven.com/a/Ottoman_01
 - Changes: Converted from the Poly Haven 1K glTF to GLB; reduced to about 50% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; parts sharing a material joined; geometry meshopt-compressed with @gltf-transform 4.5.1 (2120 triangles). Licence snapshot: assets-src/licences/2026-12-05_ottoman-leather.pdf
 
+## model-parakeet-figurine
+
+- File: `models/props/parakeet-figurine.glb`
+- Author: w4dek (https://sketchfab.com/w4dek)
+- Licence: CC-BY-4.0
+- Source: https://sketchfab.com/3d-models/parakeet-9f2d2ae712774c02a9c84e0b72dba664
+- Credit: This work is based on "Parakeet" (https://sketchfab.com/3d-models/parakeet-9f2d2ae712774c02a9c84e0b72dba664) by w4dek (https://sketchfab.com/w4dek) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- Changes: Used as a porcelain parakeet figurine on the House of Fortune astrologer's bookshelf (not as Mithu). Decimated from 38,261 to 3,000 triangles and scaled to 18 cm tall with the origin at the base in Blender 5.2; texture resized to 512 px and encoded to KTX2 (ETC1S) and geometry compressed with meshopt by gltf-transform. Source and licence text in assets-src/mithu (git-ignored).
+
 ## model-pastry-croissant
 
 - File: `models/props/pastry-croissant.glb`

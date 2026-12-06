@@ -30,3 +30,30 @@ cartoonish next to the venue.
    512 px texture; export GLB (meshopt), run it through `prepareLibraryProp()`.
 3. Add a manifest entry (CC-BY-4.0 with `attributionText`) and swap `<Mithu />` for the GLB at the same anchor
    (`anchors.mithu_station.mithu`). Idle animations (blinking, head tilts, preening, hopping) come later.
+
+## Animatable parts (stand-in, 5 Dec 2026)
+
+`<Mithu onParts={(p) => ...} />` hands over named groups (also on the root's `userData.parts`). Each group sits at its
+pivot (`PIVOTS` in `Mithu.tsx`), so rotating it moves the part naturally. Mithu's local frame: feet at the origin on the
+perch bar, facing +z; the venue turns him 0.5 rad towards the entrance.
+
+| Part | Group name | Pivot (m) | Bone name for the real model |
+|---|---|---|---|
+| `root` | `mithu` | feet (0, 0, 0) | `root` |
+| `body` | `mithu-body` | feet (0, 0, 0) | `spine` / `body` |
+| `head` | `mithu-head` | neck (0, 0.155, 0.035) | `neck` (rotate here), `head` (child) |
+| `beak` | `mithu-beak` | beak base, in the head (0, 0.004, 0.026) from the head centre | `beak` / `jaw` |
+| `wingL` | `mithu-wing-L` | left shoulder (-0.03, 0.15, 0) | `wing_L` |
+| `wingR` | `mithu-wing-R` | right shoulder (0.03, 0.15, 0) | `wing_R` |
+| `tail` | `mithu-tail` | tail base (0, 0.02, -0.07) | `tail` |
+| `feet` | `mithu-feet` | feet (0, 0, 0) | `foot_L`, `foot_R` |
+
+A downloaded model should be rigged (or re-parented) to the same names and pivots, so the idle and fortune animations
+written against these groups carry over. The current idle (head tilt and blink) rotates `head` about the neck.
+
+## Fortune sequence anchors (`HOF.anchors.mithu_station`, venue local frame)
+
+- `perch`: Mithu's feet on the crossbar (= `.mithu`), facing 29 degrees.
+- `chest_card_slot`: the top of the open fortune chest, where the beak picks a card.
+- `delivery`: the table's front edge, where the chosen card is laid for the visitor (faces the visitor).
+- `visitor`: where the visitor stands, facing the table.

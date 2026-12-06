@@ -57,8 +57,8 @@
       "id": "tarot_door",
       "room": "tarot_room",
       "wall": "front",
-      "x0": -2.85,
-      "x1": -1.75,
+      "x0": -2.9,
+      "x1": -1.7,
       "height": 2.05,
       "leaf": "inward, folded back against the side"
     },
@@ -66,8 +66,8 @@
       "id": "astrology_door",
       "room": "astrology_room",
       "wall": "front",
-      "x0": 1.75,
-      "x1": 2.85,
+      "x0": 1.7,
+      "x1": 2.9,
       "height": 2.05,
       "leaf": "inward, folded back against the side"
     }
@@ -88,7 +88,7 @@
     {
       "id": "tarot_front",
       "wall": "front",
-      "x0": -1.45,
+      "x0": -1.4,
       "x1": -0.45,
       "sill": 0.85,
       "top": 2.0,
@@ -98,7 +98,7 @@
       "id": "astrology_front",
       "wall": "front",
       "x0": 0.45,
-      "x1": 1.45,
+      "x1": 1.4,
       "sill": 0.85,
       "top": 2.0,
       "lattice": "pinjrakari"
@@ -254,7 +254,7 @@
     {
       "id": "tarot_door_leaf",
       "zone": "tarot_room",
-      "box": [-2.92, -2.87, -0.15, 0.95],
+      "box": [-2.97, -2.92, -0.25, 0.95],
       "h": 2.0,
       "kind": "door leaf, open"
     },
@@ -282,7 +282,7 @@
     {
       "id": "astrology_door_leaf",
       "zone": "astrology_room",
-      "box": [2.87, 2.92, -0.15, 0.95],
+      "box": [2.92, 2.97, -0.25, 0.95],
       "h": 2.0,
       "kind": "door leaf, open"
     },
@@ -352,6 +352,26 @@
         "x": -1.73,
         "y": 1.5,
         "z": 3.2
+      },
+      "chest_card_slot": {
+        "x": -2.93,
+        "y": 1.035,
+        "z": 3.08,
+        "note": "top of the open fortune chest, where Mithu's beak picks a card"
+      },
+      "perch": {
+        "x": -1.73,
+        "y": 1.5,
+        "z": 3.2,
+        "faceDeg": 29,
+        "note": "Mithu's feet on the crossbar (same point as .mithu; the bird faces 0.5 rad)"
+      },
+      "delivery": {
+        "x": -2.4,
+        "y": 0.86,
+        "z": 3.36,
+        "faceDeg": 180,
+        "note": "front edge of the table, where the chosen card is laid for the visitor"
       }
     },
     "free_tarot_station": {
@@ -493,7 +513,21 @@
         "radius": 6,
         "note": "subtle, under the eaves"
       }
-    ]
+    ],
+    "tarot_door": {
+      "x": -2.3,
+      "y": 0,
+      "z": 1.75,
+      "faceDeg": 180,
+      "note": "stand here to enter the private tarot room (interaction prompt)"
+    },
+    "astrology_door": {
+      "x": 2.3,
+      "y": 0,
+      "z": 1.75,
+      "faceDeg": 180,
+      "note": "stand here to enter the astrology consultation room (interaction prompt)"
+    }
   },
   "lights": {
     "max": 2,
@@ -638,17 +672,80 @@
     },
     "rooms": {
       "tarot_room": {
-        "en": "Tarot",
-        "hi": "टैरो"
+        "en": "Private Tarot Reading",
+        "hi": "निजी टैरो रीडिंग"
       },
       "astrology_room": {
-        "en": "Astrology",
-        "hi": "ज्योतिष"
+        "en": "Astrology Consultation",
+        "hi": "ज्योतिष परामर्श"
       }
     },
     "booking": {
       "en": "Now serving",
       "hi": "अब बारी"
+    },
+    "mithuTag": {
+      "en": "Mithu — The Little Oracle",
+      "hi": "मिट्ठू — नन्हा भविष्यवक्ता"
+    },
+    "freeCard": {
+      "en": "Complimentary Tarot Card",
+      "hi": "निःशुल्क टैरो कार्ड"
+    },
+    "bookingArea": {
+      "en": "Booking and Waiting Area",
+      "hi": "बुकिंग और प्रतीक्षा स्थान"
+    },
+    "mainTitle": {
+      "en": "The House of Fortune — Kismat Ka Pitara",
+      "hi": "किस्मत का पिटारा"
     }
-  }
+  },
+  "props": {
+    "parakeet_figurine": {
+      "file": "models/props/parakeet-figurine.glb",
+      "x": 3.01,
+      "y": 0.98,
+      "z": -2.53,
+      "ryDeg": -90,
+      "note": "porcelain parakeet figurine on the astrologer's bookshelf (third shelf), a nod to Mithu outside; CC BY 4.0, w4dek"
+    }
+  },
+  "prompts": [
+    {
+      "id": "mithu_station",
+      "at": [-2.55, 4.15],
+      "radius": 1.1,
+      "en": "Mithu — The Little Oracle",
+      "hi": "मिट्ठू — नन्हा भविष्यवक्ता"
+    },
+    {
+      "id": "free_tarot_station",
+      "at": [2.45, 4.15],
+      "radius": 1.1,
+      "en": "Complimentary Tarot Card",
+      "hi": "निःशुल्क टैरो कार्ड"
+    },
+    {
+      "id": "booking_point",
+      "at": [0, 2.15],
+      "radius": 1.0,
+      "en": "Booking and Waiting Area",
+      "hi": "बुकिंग और प्रतीक्षा स्थान"
+    },
+    {
+      "id": "tarot_room",
+      "at": [-2.3, 1.75],
+      "radius": 0.9,
+      "en": "Private Tarot Reading",
+      "hi": "निजी टैरो रीडिंग"
+    },
+    {
+      "id": "astrology_room",
+      "at": [2.3, 1.75],
+      "radius": 0.9,
+      "en": "Astrology Consultation",
+      "hi": "ज्योतिष परामर्श"
+    }
+  ]
 }
