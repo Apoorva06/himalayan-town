@@ -117,7 +117,7 @@ function analyse(tr) {
 }
 
 async function stillFlicker(name) {
-  await page.waitForTimeout(1200)
+  await page.waitForTimeout(3000) // after a teleport: let the light pool and the camera settle
   const shots = []
   for (let i = 0; i < 5; i++) { shots.push(await page.screenshot()); await page.waitForTimeout(150) }
   const raws = await Promise.all(shots.map((s) => sharp(s).resize(320, 180).raw().toBuffer()))

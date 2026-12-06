@@ -319,7 +319,7 @@ function useDetailCulling(ref: React.RefObject<THREE.Group | null>, id: string, 
     if (!b) return;
     const d = Math.hypot(camera.position.x - b.x, camera.position.z - b.z);
     for (const e of list.current) {
-      const draw = drawDetail(e.radius, d);
+      const draw = drawDetail(e.radius, d, !e.hidden);
       if (draw && e.hidden) { e.mesh.visible = true; e.hidden = false; }
       else if (!draw && !e.hidden && e.mesh.visible) { e.mesh.visible = false; e.hidden = true; }
     }
