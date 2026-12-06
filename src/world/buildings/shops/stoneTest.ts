@@ -44,7 +44,8 @@ export function makeStoneMaterial(v: StoneVariant): THREE.MeshStandardMaterial {
     const rep = 1 / d.metres;
     tiledMap(d.set, 'color', rep).then((t) => { s.map = t; s.needsUpdate = true; });
     tiledMap(d.set, 'normal', rep).then((t) => { s.normalMap = t; s.needsUpdate = true; });
-    tiledMap(d.set, 'orm', rep).then((t) => { s.roughnessMap = t; s.aoMap = t; s.needsUpdate = true; });
+    // the stone-grey set's roughness channel reads wet on some stones once its normals are clean: B stays fully matte
+    tiledMap(d.set, 'orm', rep).then((t) => { if (d.set !== 'stone-grey') s.roughnessMap = t; s.aoMap = t; s.needsUpdate = true; });
     // grey-earth balance: pull the albedo towards its luminance (removes the yellow-brown cast, keeps the stone pattern)
     s.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\n\tdiffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11))), diffuseColor.rgb, ${d.sat.toFixed(2)});`);

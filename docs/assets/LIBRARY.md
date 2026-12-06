@@ -12,59 +12,125 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 
 | Asset | Kind | Licence / credit | Triangles | Textures | Download MB | KTX2 MB | GPU MB (est.) | Used by | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| `models/props/armchair-upholstered.glb` | model | CC0-1.0: none (CC0) | 5626 | 512x512 | 0.17 | — | 4.38 | chitthiGhar, mountainTable | https://polyhaven.com/a/ArmChair_01 |
-| `models/props/basket-wicker.glb` | model | CC0-1.0: none (CC0) | 2862 | 256x256 | 0.08 | — | 0.83 | chitthiGhar, mountainTable | https://polyhaven.com/a/wicker_basket_01 |
+| `models/props/armchair-sage.glb` | model | CC0-1.0: none (CC0) | 4213 | 512x512 | 0.14 | — | 4.34 | town (shared code) | https://polyhaven.com/a/GreenChair_01 |
+| `models/props/armchair-upholstered.glb` | model | CC0-1.0: none (CC0) | 5626 | 512x512 | 0.17 | — | 4.38 | mountainTable, town (shared code) | https://polyhaven.com/a/ArmChair_01 |
+| `models/props/basket-wicker.glb` | model | CC0-1.0: none (CC0) | 2862 | 256x256 | 0.08 | — | 0.83 | mountainTable, shops | https://polyhaven.com/a/wicker_basket_01 |
 | `models/props/bolster-crewel-ivory.glb` | model | own-work: own-work | 200 | 512x256 | 0.01 | — | 0.71 | not used yet | own-work |
+| `models/props/cake-carrot.glb` | model | CC0-1.0: none (CC0) | 6894 | 256x256 | 0.12 | — | 0.95 | town (shared code) | https://polyhaven.com/a/carrot_cake |
+| `models/props/candleholders-brass.glb` | model | CC0-1.0: none (CC0) | 10514 | 256x256 | 0.29 | — | 4.96 | town (shared code) | https://polyhaven.com/a/brass_candleholders |
+| `models/props/cezve-copper.glb` | model | CC-BY-4.0: credit required: This work is based on "Cezve" (https://sketchfab.com/3d-models/cezve-3b5bb5d4a48c425eb66bfb757390b5f9) by wwwlas (https://sketchfab.com/avlasova11) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 2536 | 512x512 | 0.16 | — | 12.66 | town (shared code) | https://sketchfab.com/3d-models/cezve-3b5bb5d4a48c425eb66bfb757390b5f9 |
+| `models/props/chair-bentwood.glb` | model | CC-BY-4.0: credit required: This work is based on "Thonet nº14" (https://sketchfab.com/3d-models/thonet-no14-8fadb3165a874c36993a39d4704c897d) by Alba Gonzalez (https://sketchfab.com/albgonval) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 1680 | 512x512 | 0.08 | — | 4.26 | town (shared code) | https://sketchfab.com/3d-models/thonet-no14-8fadb3165a874c36993a39d4704c897d |
 | `models/props/chair-leather.glb` | model | CC0-1.0: none (CC0) | 5503 | 512x512 | 0.12 | — | 4.38 | mountainTable | https://polyhaven.com/a/dining_chair_02 |
-| `models/props/chair-painted.glb` | model | CC0-1.0: none (CC0) | 724 | 512x512 | 0.09 | — | 4.24 | mountainTable | https://polyhaven.com/a/painted_wooden_chair_01 |
-| `models/props/compass.glb` | model | CC0-1.0: none (CC0) | 4657 | 256x256 | 0.10 | — | 0.90 | mountainTable | https://polyhaven.com/a/seadogs_compass |
+| `models/props/chair-painted.glb` | model | CC0-1.0: none (CC0) | 724 | 512x512 | 0.09 | — | 4.24 | mountainTable, town (shared code) | https://polyhaven.com/a/painted_wooden_chair_01 |
+| `models/props/chandelier-brass.glb` | model | CC0-1.0: none (CC0) | 10967 | 512x512 | 0.23 | — | 4.60 | town (shared code) | https://polyhaven.com/a/Chandelier_02 |
+| `models/props/clock-mantel.glb` | model | CC0-1.0: none (CC0) | 7715 | 256x256 | 0.10 | — | 0.96 | town (shared code) | https://polyhaven.com/a/mantel_clock_01 |
+| `models/props/coffee-grinder.glb` | model | CC-BY-4.0: credit required: This work is based on "Coffee Grinder" (https://sketchfab.com/3d-models/coffee-grinder-bcdd3c1ba9a04ec1b18b334fabe03190) by Mateusz Woliński (https://sketchfab.com/jeandiz) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 3107 | 512x512 | 0.15 | — | 4.32 | town (shared code) | https://sketchfab.com/3d-models/coffee-grinder-bcdd3c1ba9a04ec1b18b334fabe03190 |
+| `models/props/compass.glb` | model | CC0-1.0: none (CC0) | 4657 | 256x256 | 0.10 | — | 0.90 | mountainTable, town (shared code) | https://polyhaven.com/a/seadogs_compass |
+| `models/props/console-table.glb` | model | CC0-1.0: none (CC0) | 6824 | 512x512 | 0.24 | — | 4.50 | town (shared code) | https://polyhaven.com/a/chinese_console_table |
 | `models/props/cushion-aari-blue.glb` | model | own-work: own-work | 392 | 512x512 | 0.03 | — | 1.41 | not used yet | own-work |
 | `models/props/cushion-aari-crimson.glb` | model | own-work: own-work | 392 | 512x512 | 0.02 | — | 1.41 | not used yet | own-work |
 | `models/props/cushion-aari-wine.glb` | model | own-work: own-work | 392 | 512x512 | 0.02 | — | 1.41 | not used yet | own-work |
 | `models/props/cushion-crewel-ivory.glb` | model | own-work: own-work | 392 | 512x512 | 0.05 | — | 1.41 | not used yet | own-work |
-| `models/props/jug-floral.glb` | model | CC0-1.0: none (CC0) | 3540 | 256x256 | 0.05 | — | 0.81 | mountainTable | https://polyhaven.com/a/jug_01 |
+| `models/props/dresser-glazed.glb` | model | CC0-1.0: none (CC0) | 10397 | 512x512 | 0.27 | — | 10.23 | town (shared code) | https://polyhaven.com/a/vintage_cabinet_01 |
+| `models/props/espresso-lever.glb` | model | CC-BY-4.0: credit required: This work is based on "Willoughsby Coffee Maker 1" (https://sketchfab.com/3d-models/willoughsby-coffee-maker-1-f6d95cb77fe74da494e440d7a523e7da) by Kuba Wójcik (https://sketchfab.com/KWojcik) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 10668 | 1024x1024 | 0.55 | — | 17.16 | town (shared code) | https://sketchfab.com/3d-models/willoughsby-coffee-maker-1-f6d95cb77fe74da494e440d7a523e7da |
+| `models/props/jug-floral.glb` | model | CC0-1.0: none (CC0) | 3540 | 256x256 | 0.05 | — | 0.81 | mountainTable, town (shared code) | https://polyhaven.com/a/jug_01 |
 | `models/props/kahwa-cup.glb` | model | own-work: own-work | 302 | 256x256, 512x256 | 0.02 | — | 1.06 | not used yet | own-work |
 | `models/props/kahwa-service.glb` | model | own-work: own-work | 2014 | 1024x1024, 256x256, 512x256 | 0.10 | — | 6.68 | not used yet | own-work |
-| `models/props/lantern-brass.glb` | model | CC0-1.0: none (CC0) | 6445 | 512x512 | 0.16 | — | 4.46 | chitthiGhar, mountainTable, temple | https://polyhaven.com/a/brass_diya_lantern |
+| `models/props/lantern-brass.glb` | model | CC0-1.0: none (CC0) | 6445 | 512x512 | 0.16 | — | 4.46 | mountainTable, temple, town (shared code) | https://polyhaven.com/a/brass_diya_lantern |
 | `models/props/lantern-kerosene.glb` | model | CC0-1.0: none (CC0) | 8575 | 512x512 | 0.19 | — | 4.49 | mountainTable | https://polyhaven.com/a/Lantern_01 |
 | `models/props/milk-can.glb` | model | CC0-1.0: none (CC0) | 3624 | 256x256 | 0.05 | — | 0.81 | mountainTable | https://polyhaven.com/a/metal_jug |
+| `models/props/moka-pot.glb` | model | CC-BY-4.0: credit required: This work is based on "Moka Pot" (https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143) by Kuba Wójcik (https://sketchfab.com/KWojcik) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 1774 | 512x512 | 0.09 | — | 4.26 | town (shared code) | https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143 |
 | `models/props/oil-lamp.glb` | model | CC0-1.0: none (CC0) | 4326 | 256x256 | 0.08 | — | 1.89 | mountainTable | https://polyhaven.com/a/vintage_oil_lamp |
-| `models/props/plate-carved.glb` | model | CC0-1.0: none (CC0) | 2112 | 256x256 | 0.03 | — | 0.76 | mountainTable | https://polyhaven.com/a/carved_wooden_plate |
-| `models/props/postcards.glb` | model | CC0-1.0: none (CC0) | 2720 | 512x512 | 0.08 | — | 2.90 | mountainTable | https://polyhaven.com/a/postcard_set_01 |
-| `models/props/pot-brass.glb` | model | CC0-1.0: none (CC0) | 3760 | 256x256 | 0.05 | — | 0.82 | mountainTable | https://polyhaven.com/a/brass_pot_01 |
+| `models/props/ottoman-leather.glb` | model | CC0-1.0: none (CC0) | 2120 | 512x512 | 0.10 | — | 4.27 | town (shared code) | https://polyhaven.com/a/Ottoman_01 |
+| `models/props/pastry-croissant.glb` | model | CC0-1.0: none (CC0) | 1990 | 256x256 | 0.04 | — | 0.76 | town (shared code) | https://polyhaven.com/a/croissant |
+| `models/props/piano-upright.glb` | model | CC-BY-4.0: credit required: This work is based on "Brown Cherry Wood Upright Piano" (https://sketchfab.com/3d-models/brown-cherry-wood-upright-piano-ae0529d9da834820b8a9c30ec0b6228f) by Glowbox 3D (https://sketchfab.com/ra3id) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 3604 | 1024x1024 | 0.25 | — | 17.00 | town (shared code) | https://sketchfab.com/3d-models/brown-cherry-wood-upright-piano-ae0529d9da834820b8a9c30ec0b6228f |
+| `models/props/picture-landscape.glb` | model | CC0-1.0: none (CC0) | 938 | 512x512 | 0.08 | — | 5.62 | town (shared code) | https://polyhaven.com/a/fancy_picture_frame_01 |
+| `models/props/pillows-throw.glb` | model | CC0-1.0: none (CC0) | 6362 | 512x512 | 0.24 | — | 4.38 | town (shared code) | https://polyhaven.com/a/throw_pillows_01 |
+| `models/props/plant-potted.glb` | model | CC0-1.0: none (CC0) | 10426 | 512x512 | 0.24 | — | 6.02 | town (shared code) | https://polyhaven.com/a/potted_plant_02 |
+| `models/props/plate-carved.glb` | model | CC0-1.0: none (CC0) | 2112 | 256x256 | 0.03 | — | 0.76 | mountainTable, shops | https://polyhaven.com/a/carved_wooden_plate |
+| `models/props/postcards.glb` | model | CC0-1.0: none (CC0) | 2720 | 512x512 | 0.08 | — | 2.90 | mountainTable, town (shared code) | https://polyhaven.com/a/postcard_set_01 |
+| `models/props/pot-brass.glb` | model | CC0-1.0: none (CC0) | 3760 | 256x256 | 0.05 | — | 0.82 | mountainTable, town (shared code) | https://polyhaven.com/a/brass_pot_01 |
 | `models/props/samovar-kashmiri.glb` | model | own-work: own-work | 3848 | 1024x1024, 128x128, 2048x1024, 512x256 | 0.21 | — | 17.68 | not used yet | own-work |
 | `models/props/santoor.glb` | model | own-work: own-work | 554 | 1024x512, 2048x1024 | 0.05 | — | 14.02 | not used yet | own-work |
+| `models/props/side-table-tall.glb` | model | CC0-1.0: none (CC0) | 6408 | 512x512 | 0.11 | — | 4.42 | town (shared code) | https://polyhaven.com/a/side_table_tall_01 |
+| `models/props/sofa-linen.glb` | model | CC0-1.0: none (CC0) | 2079 | 512x512 | 0.09 | — | 4.27 | town (shared code) | https://polyhaven.com/a/Sofa_01 |
 | `models/props/stool-block.glb` | model | CC0-1.0: none (CC0) | 3342 | 512x512 | 0.16 | — | 4.31 | mountainTable | https://polyhaven.com/a/wooden_stool_02 |
-| `models/props/stool-turned.glb` | model | CC0-1.0: none (CC0) | 5088 | 512x512 | 0.18 | — | 4.37 | mountainTable | https://polyhaven.com/a/wooden_stool_01 |
-| `models/props/table-round.glb` | model | CC0-1.0: none (CC0) | 5184 | 512x512 | 0.10 | — | 4.38 | mountainTable | https://polyhaven.com/a/round_wooden_table_01 |
-| `models/props/table-tea.glb` | model | CC0-1.0: none (CC0) | 2508 | 512x512 | 0.08 | — | 4.29 | mountainTable | https://polyhaven.com/a/chinese_tea_table |
+| `models/props/stool-turned.glb` | model | CC0-1.0: none (CC0) | 5088 | 512x512 | 0.18 | — | 4.37 | mountainTable, town (shared code) | https://polyhaven.com/a/wooden_stool_01 |
+| `models/props/stove-iron.glb` | model | CC-BY-4.0: credit required: This work is based on "Iron Woodstove" (https://sketchfab.com/3d-models/iron-woodstove-060914f6c2f84a2094ddd20fb12efc96) by Jace B. (https://sketchfab.com/snomss) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 3020 | 1024x1024 | 0.39 | — | 16.89 | internationalCafe, town (shared code) | https://sketchfab.com/3d-models/iron-woodstove-060914f6c2f84a2094ddd20fb12efc96 |
+| `models/props/table-round.glb` | model | CC0-1.0: none (CC0) | 5184 | 512x512 | 0.10 | — | 4.38 | mountainTable, town (shared code) | https://polyhaven.com/a/round_wooden_table_01 |
+| `models/props/table-tea.glb` | model | CC0-1.0: none (CC0) | 2508 | 512x512 | 0.08 | — | 4.29 | mountainTable, town (shared code) | https://polyhaven.com/a/chinese_tea_table |
 | `models/props/table-walnut-carved.glb` | model | own-work: own-work | 128 | 1024x1024, 512x512 | 0.05 | — | 7.00 | not used yet | own-work |
 | `models/props/tea-set.glb` | model | CC0-1.0: none (CC0) | 8058 | 512x512 | 0.13 | — | 3.05 | mountainTable | https://polyhaven.com/a/tea_set_01 |
 | `models/props/tree-chinar.glb` | model | own-work: own-work | 6764 | 1024x1024, 256x512, 512x512 | 0.82 | — | 7.97 | not used yet | own-work |
+| `models/props/vase-brass.glb` | model | CC0-1.0: none (CC0) | 2616 | 256x256 | 0.05 | — | 1.13 | town (shared code) | https://polyhaven.com/a/brass_vase_03 |
+| `models/props/vase-ceramic-blue.glb` | model | CC0-1.0: none (CC0) | 3762 | 256x256 | 0.05 | — | 0.81 | town (shared code) | https://polyhaven.com/a/antique_ceramic_vase_01 |
+| `models/props/vase-ceramic-white.glb` | model | CC0-1.0: none (CC0) | 4544 | 256x256 | 0.07 | — | 0.87 | town (shared code) | https://polyhaven.com/a/ceramic_vase_02 |
 | `textures/boards-whitewash` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.38 | 0.34 | 4.19 | internationalCafe | https://polyhaven.com/a/white_planks_clean |
-| `textures/carved-wood` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.33 | 0.36 | 4.19 | chitthiGhar, internationalCafe, material playground (tool), mountainTable, temple, town (shared code) | https://polyhaven.com/a/smoked_walnut_veneer |
+| `textures/books` | texture set | own-work: own-work | — | 2048x1024 | — | 0.34 | 2.80 | houseOfFortune, internationalCafe, town (shared code) | own-work |
+| `textures/candle-wax` | texture set | own-work: own-work | — | 256x256 | 0.02 | 0.03 | 0.26 | houseOfFortune, material playground (tool), town (shared code) | own-work |
+| `textures/carved-wood` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.33 | 0.36 | 4.19 | internationalCafe, material playground (tool), mountainTable, temple, town (shared code) | https://polyhaven.com/a/smoked_walnut_veneer |
+| `textures/ceramic-glaze` | texture set | own-work: own-work | — | 512x512 | 0.10 | 0.10 | 1.05 | town (shared code) | own-work |
+| `textures/copper-aged` | texture set | own-work: own-work | — | 512x512 | 0.03 | 0.04 | 0.70 | material playground (tool), shops, town (shared code) | own-work |
+| `textures/crochet` | texture set | CC0-1.0: none (CC0) | — | 256x256 | 0.36 | — | 1.40 | shops, town (shared code) | https://wordpress.org/photos/photo/4996a15c6e/ |
+| `textures/deodar-weathered` | texture set | own-work: own-work | — | 1024x1024 | 0.84 | 0.65 | 4.19 | town (shared code) | own-work |
+| `textures/floor-boards` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.67 | 0.59 | 4.19 | town (shared code) | https://polyhaven.com/a/old_wood_floor |
+| `textures/floor-oak-quiet` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.52 | 0.53 | 4.19 | internationalCafe | https://polyhaven.com/a/laminate_floor_02 |
+| `textures/floor-planks-matte` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.47 | 0.45 | 4.19 | internationalCafe | https://polyhaven.com/a/wood_planks |
 | `textures/floor-walnut` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.48 | 0.45 | 4.19 | internationalCafe | https://polyhaven.com/a/old_wooden_floor_03 |
+| `textures/fortune` | texture set | own-work: own-work | — | 2048x2048 | — | 1.24 | 11.18 | houseOfFortune, town (shared code) | own-work |
+| `textures/glass-old` | texture set | own-work: own-work | — | 256x256 | 0.01 | 0.02 | 0.17 | town (shared code) | own-work |
 | `textures/ground-forest` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.69 | 0.92 | 4.19 | internationalCafe, town (shared code) | https://polyhaven.com/a/forest_leaves_04 |
-| `textures/maps` | texture set | own-work: own-work | — | 1024x512 | 0.08 | — | 2.80 | mountainTable | own-work |
-| `textures/plaster-clay` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.40 | 0.39 | 4.19 | chitthiGhar, internationalCafe, town (shared code) | https://polyhaven.com/a/clay_plaster |
-| `textures/plaster-lime` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.95 | 0.70 | 4.19 | internationalCafe, temple | https://polyhaven.com/a/white_plaster_02 |
+| `textures/leather-brown` | texture set | CC0-1.0: none (CC0) | — | 512x512 | 0.27 | 0.27 | 1.05 | town (shared code) | https://polyhaven.com/a/brown_leather |
+| `textures/macro-variation` | texture set | own-work: own-work | — | 256x256 | 0.01 | 0.02 | 0.09 | town (shared code) | own-work |
+| `textures/maps` | texture set | own-work: own-work | — | 1024x512 | 0.08 | — | 2.80 | internationalCafe, mountainTable, town (shared code) | own-work |
+| `textures/metal-worn` | texture set | own-work: own-work | — | 512x512 | 0.10 | 0.13 | 1.05 | town (shared code) | own-work |
+| `textures/parchment` | texture set | own-work: own-work | — | 512x512 | 0.07 | 0.08 | 1.05 | houseOfFortune, material playground (tool), shops, town (shared code) | own-work |
+| `textures/pattern-blanket` | texture set | own-work: own-work | — | 1024x1024 | 0.15 | 0.13 | 1.40 | town (shared code) | own-work |
+| `textures/pattern-kullu` | texture set | own-work: own-work | — | 1024x1024 | 0.12 | 0.09 | 1.40 | town (shared code) | own-work |
+| `textures/pattern-lattice` | texture set | own-work: own-work | — | 512x512 | 0.03 | 0.02 | 0.35 | town (shared code) | own-work |
+| `textures/pattern-sozni` | texture set | own-work: own-work | — | 1024x1024 | 0.57 | 0.38 | 4.19 | town (shared code) | own-work |
+| `textures/plaster-clay` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.40 | 0.39 | 4.19 | internationalCafe, town (shared code) | https://polyhaven.com/a/clay_plaster |
+| `textures/plaster-lime` | texture set | own-work: own-work | — | 1024x1024 | 0.95 | 0.70 | 4.19 | houseOfFortune, internationalCafe, material playground (tool), shops, temple, town (shared code) | own-work |
+| `textures/plaster-limewash` | texture set | own-work: own-work | — | 1024x1024 | 0.08 | 0.13 | 1.40 | town (shared code) | own-work |
 | `textures/rock-surface` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.02 | 0.73 | 4.19 | internationalCafe, material playground (tool), temple, town (shared code) | https://polyhaven.com/a/rock_surface |
-| `textures/slate-tiles` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.03 | 0.79 | 4.19 | material playground (tool), town (shared code) | https://polyhaven.com/a/roof_slates_02 |
-| `textures/snow` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.76 | 0.65 | 4.19 | chitthiGhar, internationalCafe, material playground (tool), mountainTable, town (shared code) | https://polyhaven.com/a/snow_02 |
-| `textures/stone-grey` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.35 | 0.89 | 4.19 | material playground (tool), town (shared code) | https://polyhaven.com/a/castle_wall_slates |
-| `textures/stone-rustic` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.02 | 0.79 | 4.19 | material playground (tool), temple | https://polyhaven.com/a/rustic_stone_wall_02 |
+| `textures/rug-dhurrie` | texture set | own-work: own-work | — | 1024x1024 | 0.14 | 0.09 | 1.40 | houseOfFortune, material playground (tool), shops, town (shared code) | own-work |
+| `textures/rug-kashmiri` | texture set | own-work: own-work | — | 1024x1024 | 0.16 | 0.11 | 1.40 | town (shared code) | own-work |
+| `textures/shops` | texture set | own-work: own-work | — | 2048x2048 | — | 0.57 | 5.59 | shops, town (shared code) | own-work |
+| `textures/slate-tiles` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.03 | 0.79 | 4.19 | internationalCafe, material playground (tool), town (shared code) | https://polyhaven.com/a/roof_slates_02 |
+| `textures/snow` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.76 | 0.65 | 4.19 | houseOfFortune, internationalCafe, material playground (tool), mountainTable, shops, town (shared code) | https://polyhaven.com/a/snow_02 |
+| `textures/stone-grey` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.35 | 1.71 | 4.19 | material playground (tool), shops, town (shared code) | https://polyhaven.com/a/castle_wall_slates |
+| `textures/stone-rustic` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.02 | 0.79 | 4.19 | material playground (tool), shops, temple, town (shared code) | https://polyhaven.com/a/rustic_stone_wall_02 |
+| `textures/straw` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.50 | 0.86 | 4.19 | town (shared code) | https://polyhaven.com/a/reed_roof_04 |
 | `textures/timber-dark` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.48 | 0.45 | 4.19 | material playground (tool), temple, town (shared code) | https://polyhaven.com/a/dark_wood |
-| `textures/timber-honey` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.67 | 0.56 | 4.19 | chitthiGhar, internationalCafe, material playground (tool), mountainTable, town (shared code) | https://polyhaven.com/a/oak_veneer_01 |
-| `textures/timber-weathered` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.82 | 0.72 | 4.19 | chitthiGhar, internationalCafe, material playground (tool), mountainTable, temple, town (shared code) | https://polyhaven.com/a/rough_wood |
-| `textures/wool-herringbone` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.04 | 0.71 | 4.19 | not used yet | https://polyhaven.com/a/poly_wool_herringbone |
-| `textures/wool-knit` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.20 | 0.71 | 4.19 | chitthiGhar, internationalCafe | https://polyhaven.com/a/knitted_fleece |
+| `textures/timber-honey` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.67 | 0.56 | 4.19 | internationalCafe, material playground (tool), mountainTable, town (shared code) | https://polyhaven.com/a/oak_veneer_01 |
+| `textures/timber-weathered` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 0.82 | 0.72 | 4.19 | internationalCafe, material playground (tool), mountainTable, temple, town (shared code) | https://polyhaven.com/a/rough_wood |
+| `textures/weave-pile` | texture set | own-work: own-work | — | 512x512 | 0.22 | 0.25 | 1.05 | town (shared code) | own-work |
+| `textures/weave-plain` | texture set | own-work: own-work | — | 512x512 | 0.22 | 0.13 | 1.05 | town (shared code) | own-work |
+| `textures/weave-twill` | texture set | own-work: own-work | — | 512x512 | 0.20 | 0.18 | 1.05 | town (shared code) | own-work |
+| `textures/wool-herringbone` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.04 | 0.71 | 4.19 | internationalCafe | https://polyhaven.com/a/poly_wool_herringbone |
+| `textures/wool-knit` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.20 | 0.71 | 4.19 | internationalCafe | https://polyhaven.com/a/knitted_fleece |
 
 ## Venue-only
 
 | Asset | Kind | Licence / credit | Triangles | Textures | Download MB | KTX2 MB | GPU MB (est.) | Used by | Source |
 |---|---|---|---|---|---|---|---|---|---|
-| `fonts/kalam/Kalam-Bold.ttf` | font | OFL-1.1: OFL-1.1 | — | — | 0.46 | — | — | chitthiGhar | https://github.com/google/fonts/tree/main/ofl/kalam |
-| `fonts/kalam/Kalam-Regular.ttf` | font | OFL-1.1: OFL-1.1 | — | — | 0.43 | — | — | chitthiGhar | https://github.com/google/fonts/tree/main/ofl/kalam |
-| `fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf` | font | OFL-1.1: OFL-1.1 | — | — | 0.42 | — | — | chitthiGhar | https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi |
 | `models/buildings/cafe_international.glb` | model | own-work: own-work | 23866 | — | 0.61 | — | 1.82 | internationalCafe | own-work |
+| `models/houses/cottage_a_far.glb` | model | own-work: own-work | 2106 | 1024x1024 | 0.64 | — | 2.96 | not used yet | own-work |
+| `models/houses/cottage_a_far_weights.ktx2` | texture | own-work: own-work | — | 1024x1024 | — | 0.19 | 1.40 | not used yet | own-work |
+| `models/houses/cottage_a_lod0.glb` | model | own-work: own-work | 11625 | — | 0.28 | — | 0.87 | not used yet | own-work |
+| `models/houses/farmhouse_garden_far.glb` | model | own-work: own-work | 5574 | 1024x1024 | 0.73 | — | 3.22 | not used yet | own-work |
+| `models/houses/farmhouse_garden_far_weights.ktx2` | texture | own-work: own-work | — | 1024x1024 | — | 0.22 | 1.40 | not used yet | own-work |
+| `models/houses/farmhouse_garden_lod0.glb` | model | own-work: own-work | 23967 | 1024x1024 | 0.71 | — | 3.16 | not used yet | own-work |
+| `models/houses/granary_a_far.glb` | model | own-work: own-work | 1442 | 512x512 | 0.22 | — | 0.81 | not used yet | own-work |
+| `models/houses/granary_a_far_weights.ktx2` | texture | own-work: own-work | — | 512x512 | — | 0.07 | 0.35 | not used yet | own-work |
+| `models/houses/granary_a_lod0.glb` | model | own-work: own-work | 6191 | — | 0.16 | — | 0.46 | not used yet | own-work |
+| `models/houses/house_2f_a_far.glb` | model | own-work: own-work | 5011 | 1024x1024 | 0.74 | — | 3.18 | material playground (tool) | own-work |
+| `models/houses/house_2f_a_far_weights.ktx2` | texture | own-work: own-work | — | 1024x1024 | — | 0.22 | 1.40 | material playground (tool) | own-work |
+| `models/houses/house_2f_a_lod0.glb` | model | own-work: own-work | 24417 | — | 0.56 | — | 1.82 | material playground (tool) | own-work |
+| `models/houses/tower_a_far.glb` | model | own-work: own-work | 7730 | 1024x1024 | 0.89 | — | 3.36 | not used yet | own-work |
+| `models/houses/tower_a_far_weights.ktx2` | texture | own-work: own-work | — | 1024x1024 | — | 0.26 | 1.40 | not used yet | own-work |
+| `models/houses/tower_a_lod0.glb` | model | own-work: own-work | 31989 | — | 0.73 | — | 2.35 | not used yet | own-work |
 | `textures/cafe-international` | texture set | own-work: own-work | — | 1024x1024, 2048x256, 512x512 | 0.15 | — | 9.79 | internationalCafe | own-work |
+| `venues/kashmiri/lightmap.webp` | texture | own-work: own-work | — | 2048x2048 | 0.66 | — | 22.37 | town (shared code) | own-work |
+| `venues/kashmiri/venue.glb` | model | own-work: own-work | 113681 | 1024x1024, 1024x512, 128x128, 128x222, 2048x1024, 220x1144, 252x2048, 256x256, 256x512, 32x16, 400x260, 512x256, 512x512, 528x737, 580x550, 935x281 | 3.88 | — | 76.51 | town (shared code) | own-work |
+| `venues/kashmiri/venue.json` | data | own-work: own-work | — | — | 0.05 | — | — | town (shared code) | own-work |
