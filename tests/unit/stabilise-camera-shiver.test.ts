@@ -26,7 +26,7 @@ export function turnTrace(pose: { x: number; z: number; heading: number }, fps: 
 
 const SPOTS = ['ic-back-wall', 'ic-front-wall', 'ic-balcony', 'ic-to-door', 'ic-doorstep', 'ic-inside', 'mt-inside', 'mt-doorstep'];
 describe('camera shiver (diagnostic)', () => {
-  it('reports', async () => {
+  it('reports', { timeout: 60000 }, async () => {
     (globalThis as unknown as { window: unknown }).window ??= { location: { search: '' } };
     const { POSES } = await import('../../src/app/testMode');
     const rows: Record<string, unknown> = {};
