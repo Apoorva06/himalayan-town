@@ -16,14 +16,13 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { createEmissiveMaterial, createTownMaterial, initLibraryTextures } from '../../../materials';
 import { DEG, GARDEN, resolveGarden, type GardenConfig, type LayoutSlot, type ResolvedGarden } from '../../config/whisperingGarden';
-import { Falling } from '../../weather/Falling';
 import { seeded } from '../../seeded';
 import { VegetationField } from '../../vegetation/library/field';
 import { loadVegetation, type VegLibrary } from '../../vegetation/library/loader';
 import { prepareLibraryProp } from '../../town/prepareLibraryProp';
 import {
   angithiParts, angithiSeatParts, bakeInstances, bakeUniform, bakeVertices, bookParts, boulder, buildElements, chimeParts, firewoodParts, transformBuckets, conePlacements, driftGeometry, driftMatrices, edgeStones, footprintMatrices, lanternGeometry,
-  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, withBake, type BakeLight, type MatKey, type Merged,
+  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, turnedBowl, withBake, type BakeLight, type MatKey, type Merged,
 } from './build';
 import { GROUND, footprintTexture, groundTexture, radialTexture, drawSign } from './textures';
 
@@ -208,6 +207,7 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     return els;
   }, [g, cfg, lights, lantern.mounts]);
   const fallbackRocks = useMemo(() => [boulder(3), boulder(8)], []);
+  const bowl = useMemo(() => bakeVertices(turnedBowl(), lights), [lights]);
   const details = useMemo(() => {
     const fw = cfg.firewood;
     const firewood = mergeBuckets([transformBuckets(firewoodParts(), fw.x, fw.z, fw.rot * DEG)]);
@@ -247,7 +247,7 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
   }, [g]);
   const steps = useMemo(() => footprintMatrices(cfg), [cfg]);
   const planes = useMemo(() => ({ pool: new THREE.PlaneGeometry(1, 1), foot: new THREE.PlaneGeometry(0.115, 0.29) }), []);
-  const tex = useMemo(() => ({ radial: radialTexture(2.2), pool: radialTexture(1.4), foot: footprintTexture(), ground: groundTexture(g, cfg) }), [g, cfg]);
+  const tex = useMemo(() => ({ flake: radialTexture(1.2), radial: radialTexture(2.2), pool: radialTexture(1.4), foot: footprintTexture(), ground: groundTexture(g, cfg) }), [g, cfg]);
   const glowMat = useMemo(() => new THREE.PointsMaterial({ size: 1.1, map: tex.radial, vertexColors: true, transparent: true, depthWrite: false,
     blending: THREE.AdditiveBlending, sizeAttenuation: true, opacity: 0.8, fog: false }), [tex]);
   const poolMat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex.pool, color: '#ff9447', transparent: true, depthWrite: false,
@@ -282,13 +282,13 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
   useEffect(() => {
     const loader = propLoader(gl), url = (n: string) => `${BASE}assets/models/props/${n}.glb`;
     const load = (n: string) => loader.loadAsync(url(n)).catch(() => null);
-    Promise.all(['kahwa-cup', 'basket-wicker', 'pot-terracotta', 'rock-scan-07', 'rock-scan-09', 'stool-turned'].map(load)).then(([cup, basket, pot, r7, r9, stool]) => {
+    Promise.all(['kahwa-cup', 'pot-terracotta', 'rock-scan-07', 'rock-scan-09', 'stool-turned'].map(load)).then(([cup, pot, r7, r9, stool]) => {
       const st = stool ? fitProp(stool.scene, 0.34) : null;
       setProps({
       stool: st, stoolTop: st ? new THREE.Box3().setFromObject(st).max.y : 0.45,
       cups: cup ? [fitProp(cup.scene, 0.085), fitProp(cup.scene.clone(), 0.085)] : [],
-      basket: basket ? fitProp(basket.scene, 0.36) : new THREE.Group(),
-      pots: pot ? cfg.pots.map((p, i) => fitProp(i ? pot.scene.clone() : pot.scene, p.width)) : [],
+      basket: new THREE.Group(), // replaced by the turned bowl (the wicker basket read as a wire grid)
+      pots: pot && cfg.pots.length ? cfg.pots.map((p, i) => fitProp(i ? pot.scene.clone() : pot.scene, p.width)) : [],
       rocks: [r7 ? unitScan(r7.scene) : null, r9 ? unitScan(r9.scene) : null],
       });
     });
@@ -398,7 +398,7 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
         {props && !hide.has('stones') && props.cups.map((c, i) => (
           <primitive key={i} object={c} position={[t.x + Math.sin(t.rot * DEG) * 0.02 + (i ? -0.11 : -0.02), t.size[1] - 0.025, t.z + (i ? 0.07 : -0.08)]} rotation={[0, i * 1.9, 0]} />
         ))}
-        {props && <primitive object={props.basket} position={[b.x, 0, b.z]} rotation={[0, b.rot * DEG, 0]} />}
+        <mesh name="cone-bowl" geometry={bowl} material={mats.walnut} position={[b.x - 0.08, 0, b.z]} castShadow receiveShadow />
         {props?.stool && (
           <group position={[cfg.stool.x, 0, cfg.stool.z]} rotation={[0, cfg.stool.rot * DEG, 0]}>
             <primitive object={props.stool} />
@@ -407,11 +407,11 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
           </group>
         )}
         <Chimes cfg={cfg} g={g} mats={mats} merged={details.chimes} />
-        {vegetation === 'own' && !hide.has('plants') && <BranchSnow g={g} quality={quality} />}
+        {vegetation === 'own' && !hide.has('plants') && <BranchSnow g={g} quality={quality} flake={tex.flake} />}
         {cfg.ground.footprints && <Instances name="footprints" geo={planes.foot} mat={footMat} list={steps} shadow={false} order={1} />}
         {snowfall && (
-          <Falling count={quality === 'low' ? Math.round(cfg.snowfall.count / 2) : cfg.snowfall.count} color="#f4f7ff" size={cfg.snowfall.size}
-            speed={cfg.snowfall.speed} height={7} area={GARDEN_SNOW_AREA} />
+          <SoftSnow count={quality === 'low' ? Math.round(cfg.snowfall.count / 2) : cfg.snowfall.count} size={cfg.snowfall.size * 2.2}
+            speed={cfg.snowfall.speed} height={7} area={GARDEN_SNOW_AREA} map={tex.flake} />
         )}
       </group>
     </group>
@@ -499,7 +499,7 @@ function Chimes({ cfg, g, mats, merged }: { cfg: GardenConfig; g: ResolvedGarden
 }
 
 /** Now and then a little snow slides off a branch of the bare trees and falls (60 points, one draw call). */
-function BranchSnow({ g, quality }: { g: ResolvedGarden; quality: 'high' | 'low' }) {
+function BranchSnow({ g, quality, flake }: { g: ResolvedGarden; quality: 'high' | 'low'; flake: THREE.Texture }) {
   const trees = useMemo(() => g.plants.filter((p) => /^(chinar|willow|cherry)/.test(p.item)), [g]);
   const N = quality === 'low' ? 30 : 60;
   const st = useMemo(() => {
@@ -507,7 +507,7 @@ function BranchSnow({ g, quality }: { g: ResolvedGarden; quality: 'high' | 'low'
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     return { geo, vel, next: 2, cursor: 0, r: seeded(5) };
   }, [N]);
-  const mat = useMemo(() => new THREE.PointsMaterial({ size: 0.035, color: '#f4f7ff', transparent: true, opacity: 0.9, depthWrite: false }), []);
+  const mat = useMemo(() => new THREE.PointsMaterial({ size: 0.06, color: '#f4f7ff', map: flake, transparent: true, opacity: 0.9, depthWrite: false }), [flake]);
   useFrame(({ clock }, raw) => {
     const dt = Math.min(raw, 0.05), p = st.geo.getAttribute('position') as THREE.BufferAttribute;
     if (clock.elapsedTime > st.next && trees.length) {
@@ -554,4 +554,27 @@ function ConeLod({ root, near, far, mat, list, lights }: { root: React.RefObject
       <group ref={b} visible={false}><Instances geo={far} mat={mat} list={list} lights={lights} shadow={false} /></group>
     </>
   );
+}
+
+/** Gentle snowfall as soft round flakes (the shared Falling draws square points); positions recycled, no allocation. */
+function SoftSnow({ count, size, speed, height, area, map }: { count: number; size: number; speed: number; height: number;
+  area: [number, number, number, number]; map: THREE.Texture }) {
+  const st = useMemo(() => {
+    const r = seeded(count + 3), pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) pos.set([area[0] + r() * (area[1] - area[0]), r() * height, area[2] + r() * (area[3] - area[2])], i * 3);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    return geo;
+  }, [count, area, height]);
+  const mat = useMemo(() => new THREE.PointsMaterial({ size, map, color: '#f4f7ff', transparent: true, opacity: 0.85, depthWrite: false, alphaTest: 0.02 }), [size, map]);
+  useFrame((_, raw) => {
+    const dt = Math.min(raw, 0.05), p = st.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < count; i++) {
+      let y = p.getY(i) - dt * speed;
+      if (y < 0) y = height;
+      p.setY(i, y);
+      p.setX(i, p.getX(i) + Math.sin(y * 0.7 + i) * dt * 0.2);
+    }
+    p.needsUpdate = true;
+  });
+  return <points name="snowfall" geometry={st} material={mat} frustumCulled={false} />;
 }

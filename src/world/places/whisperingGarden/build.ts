@@ -321,16 +321,25 @@ export function chairParts(seed: number, shawl: boolean): Buckets {
 /** The storytelling corner's low platform: irregular cleft-slate flags, 8 cm high, and a dhurrie rug under the chair. */
 export function platformParts(seed: number): Buckets {
   const b: Buckets = {}, r = seeded(seed);
-  const flags: [number, number, number, number][] = [[-0.34, -0.2, 0.78, 0.66], [0.42, -0.25, 0.7, 0.6], [-0.3, 0.45, 0.72, 0.62], [0.4, 0.42, 0.74, 0.58]];
-  for (const [x, z, w, d] of flags) {
-    const s = new THREE.Shape(), n = 11;
+  // one flat, irregular flagstone (a single cleft slab, worn round at the edges), 10 cm high
+  {
+    const s = new THREE.Shape(), n = 18, w = 1.55, d = 1.3;
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + r() * 0.25, k = 0.74 + r() * 0.3;
+      const a = (i / n) * Math.PI * 2, k = 0.9 + r() * 0.1 + 0.04 * Math.sin(a * 3 + 1);
       const px = Math.cos(a) * w / 2 * k, pz = Math.sin(a) * d / 2 * k;
       if (i) s.lineTo(px, pz); else s.moveTo(px, pz);
     }
-    const g = new THREE.ExtrudeGeometry(s, { depth: 0.07 + r() * 0.02, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.012, bevelSegments: 1 });
-    add(b, 'flag', place(g, [x, 0.085, z], [Math.PI / 2 + (r() - 0.5) * 0.02, 0, r() * 0.4]));
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 1 });
+    g.computeVertexNormals();
+    // UVs from above only (a flagstone shows its top), so the texture is never stretched down the sides
+    const pp = g.getAttribute('position'), nn = g.getAttribute('normal'), uvs = new Float32Array(pp.count * 2);
+    for (let i = 0; i < pp.count; i++) {
+      if (Math.abs(nn.getZ(i)) > 0.5) { uvs[i * 2] = pp.getX(i) * 0.9 + 0.3; uvs[i * 2 + 1] = pp.getY(i) * 0.9 + 0.7; }
+      else { uvs[i * 2] = Math.atan2(pp.getY(i), pp.getX(i)) * 0.65; uvs[i * 2 + 1] = pp.getZ(i) * 0.9; }   // the edge: around and down
+    }
+    g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    g.userData.keepUV = true;
+    add(b, 'flag', place(g, [0.03, 0.08, 0.1], [Math.PI / 2, 0, 0.12]));
   }
   const rug = new THREE.PlaneGeometry(1.15, 0.8, 6, 4);
   const p = rug.getAttribute('position'), uv = rug.getAttribute('uv');
@@ -526,45 +535,48 @@ export function signFace(cfg: GardenConfig): { w: number; h: number; y: number; 
 /* ---------- pine cones (own work): Himalayan blue pine, long, slender, slightly curved ---------- */
 
 export type ConeDetail = 'hero' | 'mid' | 'low';
-const CONE_LEVELS: Record<ConeDetail, { rings: number; per: number; segU: number; segW: number }> = {
-  hero: { rings: 13, per: 7, segU: 3, segW: 1 },   // ~2.6k triangles: close-ups (basket, table, bench)
-  mid: { rings: 11, per: 6, segU: 2, segW: 1 },    // ~1k: on the ground nearby
-  low: { rings: 7, per: 5, segU: 1, segW: 1 },     // ~0.4k: beyond 9 m
-};
 
 /**
  * One cone lying along +x (stalk at x 0, tip at x = length): a thin core and spiralled woody scales that lie along the
  * cone and curl open at their ends (the blue pine's long, open, slightly curved cone). Vertex colours run from dark
  * at each scale's base through warm brown to a lighter tip; `dusted` puts a light snow dusting on the upper scale tips.
  */
-export function pineCone(dusted: boolean, detail: ConeDetail = 'mid', length = 0.21, seed = 3): THREE.BufferGeometry {
-  const r = seeded(seed), parts: THREE.BufferGeometry[] = [], L = CONE_LEVELS[detail];
-  const axisY = (t: number) => 0.014 * Math.sin(Math.PI * t) * (1 + t);         // a gentle curve
-  const rad = (t: number) => 0.025 * Math.pow(Math.sin(Math.PI * (0.1 + 0.88 * t)), 0.7) * (1 - 0.3 * t);
-  const dark = new THREE.Color('#33210f'), warm = new THREE.Color('#8c5f37'), tip = new THREE.Color('#cfa678'), snow = new THREE.Color('#f4f6fa');
-  const c = new THREE.Color();
-  const core = clean(new THREE.CylinderGeometry(0.008, 0.005, length * 1.02, 6, 1).rotateZ(-Math.PI / 2).translate(length / 2, 0, 0));
+export function pineCone(dusted: boolean, detail: ConeDetail = 'mid', length = 0.2, seed = 3): THREE.BufferGeometry {
+  const r = seeded(seed), parts: THREE.BufferGeometry[] = [];
+  const N = detail === 'hero' ? 96 : detail === 'mid' ? 64 : 34, segU = detail === 'hero' ? 3 : detail === 'mid' ? 2 : 1;
+  const axisY = (t: number) => 0.012 * Math.sin(Math.PI * t) * (1 + t);           // a gentle curve
+  // the open blue-pine cone: narrow at the stalk, widest a third of the way, tapering to a rounded tip (about 6-7 cm across)
+  const rad = (t: number) => 0.012 + 0.024 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.08 + t * 1.02)), 0.8) * (1 - 0.35 * t);
+  const dark = new THREE.Color('#2e1d0e'), warm = new THREE.Color('#8a5a32'), tip = new THREE.Color('#d2ab7c'), snow = new THREE.Color('#f4f6fa');
+  const c = new THREE.Color(), tmp = new THREE.Vector3();
+  const core = clean(new THREE.CylinderGeometry(0.01, 0.006, length, 7, 1).rotateZ(-Math.PI / 2).translate(length / 2, 0, 0));
   core.setAttribute('color', new THREE.BufferAttribute(new Float32Array(core.getAttribute('position').count * 3).map((_, k) => [dark.r, dark.g, dark.b][k % 3]), 3));
   parts.push(core);
-  const tmp = new THREE.Vector3(), up = new THREE.Vector3();
-  for (let i = 0; i < L.rings; i++) for (let j = 0; j < L.per; j++) {
-    const t = 0.03 + (i / (L.rings - 1)) * 0.9, a = j * (Math.PI * 2 / L.per) + i * (Math.PI / L.per) * 1.1 + r() * 0.12, rr = rad(t);
-    const len = (0.034 - 0.011 * t) * (0.92 + r() * 0.16), wid = 0.019 * (1 - 0.3 * t) + rr * 0.3, open = 0.16 + r() * 0.1 + (t > 0.85 ? -0.08 : 0);
-    const sc = new THREE.BoxGeometry(len, 0.004, wid, L.segU, 1, L.segW);
+  const stalk = clean(new THREE.CylinderGeometry(0.004, 0.005, 0.03, 5, 1).rotateZ(-Math.PI / 2).translate(-0.012, 0, 0));
+  stalk.setAttribute('color', new THREE.BufferAttribute(new Float32Array(stalk.getAttribute('position').count * 3).map((_, k) => [dark.r, dark.g, dark.b][k % 3]), 3));
+  parts.push(stalk);
+  for (let k = 0; k < N; k++) {
+    // one scale per step of the golden angle: the visible spiral (parastichies) of a real cone
+    const t = 0.02 + (k / (N - 1)) * 0.94, a = k * 2.39996, rr = rad(t);
+    const len = 0.026 + 0.012 * Math.sin(Math.PI * Math.min(1, t * 1.15)), wid = 0.02 + 0.008 * Math.sin(Math.PI * t);
+    // open: the scales stand out most in the middle, closed near the stalk and the tip
+    const open = 0.35 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 1.05)) + (r() - 0.5) * 0.12;
+    // a scale: a flattened, rounded petal (half an ellipsoid), thicker and cupped at its woody tip
+    const sc = new THREE.SphereGeometry(1, segU === 3 ? 7 : segU === 2 ? 5 : 4, segU === 3 ? 4 : 3);
+    sc.scale(len / 2, 0.0035, wid / 2).translate(0, 0, 0);
     const sp = sc.getAttribute('position'), cols = new Float32Array(sp.count * 3);
-    for (let k = 0; k < sp.count; k++) {
-      const u = sp.getX(k) / len + 0.5;
-      sp.setZ(k, sp.getZ(k) * (1 - 0.5 * u * u));                          // narrows to a rounded tip
-      sp.setY(k, sp.getY(k) * (1 + 1.3 * u) + 0.12 * len * u * u * u);      // thickens and turns out a little at the end
-      c.copy(dark).lerp(warm, Math.min(1, u * 1.6)).lerp(tip, Math.max(0, u - 0.6) * 2.2);
-      cols.set([c.r, c.g, c.b], k * 3);
+    for (let q = 0; q < sp.count; q++) {
+      const u = sp.getX(q) / len + 0.5, v = sp.getZ(q) / (wid / 2);
+      sp.setY(q, sp.getY(q) * (1 + 1.4 * u) + 0.004 * u * u - 0.003 * v * v * u);
+      c.copy(dark).lerp(warm, Math.min(1, u * 1.5)).lerp(tip, Math.max(0, u - 0.62) * 2.4);
+      cols.set([c.r, c.g, c.b], q * 3);
     }
     sc.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-    sc.translate(len / 2, 0, 0);
-    sc.rotateZ(open);
-    sc.translate(0, rr * 0.72, 0);
+    sc.translate(len / 2, 0, 0);          // hinge at the scale's base
+    sc.rotateZ(open);                     // tilt outwards, the free end pointing towards the tip
+    sc.translate(-len * 0.25, rr * 0.55, 0);
     sc.rotateX(a);
-    sc.translate(t * length - len * 0.4, axisY(t), 0);
+    sc.translate(t * length, axisY(t), 0);
     sc.computeVertexNormals();
     parts.push(clean(sc));
   }
@@ -574,16 +586,23 @@ export function pineCone(dusted: boolean, detail: ConeDetail = 'mid', length = 0
     const p = g.getAttribute('position'), n = g.getAttribute('normal'), col = g.getAttribute('color');
     for (let i = 0; i < p.count; i++) {
       tmp.set(p.getX(i), p.getY(i) - axisY(p.getX(i) / length), p.getZ(i));
-      const outward = Math.hypot(tmp.y, tmp.z) / 0.03;
-      if (n.getY(i) > 0.35 && tmp.y > 0.004 && outward > 0.55) {
+      if (n.getY(i) > 0.35 && tmp.y > 0.01) {
         c.setRGB(col.getX(i), col.getY(i), col.getZ(i)).lerp(snow, Math.min(0.85, (n.getY(i) - 0.35) * 1.6));
         col.setXYZ(i, c.r, c.g, c.b);
       }
     }
-    void up;
   }
   g.deleteAttribute('uv');
   g.computeBoundingSphere();
+  return g;
+}
+
+/** A turned wooden bowl for the cone heap (own frame, base at y 0): 42 cm across, 12 cm high. */
+export function turnedBowl(): THREE.BufferGeometry {
+  const prof = [[0, 0.0], [0.12, 0.0], [0.15, 0.012], [0.19, 0.05], [0.21, 0.1], [0.212, 0.12], [0.2, 0.122], [0.19, 0.1], [0.17, 0.055], [0.12, 0.025], [0, 0.022]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const g = new THREE.LatheGeometry(prof, 28);
+  g.computeVertexNormals();
   return g;
 }
 
@@ -622,8 +641,8 @@ export function conePlacements(g: ResolvedGarden, cfg: GardenConfig): ConeSpot[]
   // a heap in the basket (not dusted: they were gathered and kept dry)
   const b = cfg.basket;
   for (let i = 0; i < b.cones; i++) {
-    const a = i * 2.4, d = i < 5 ? 0.07 : 0.03;
-    out.push({ x: b.x + Math.sin(a) * d - 0.08, y: 0.1 + (i < 5 ? 0 : 0.045) + r() * 0.015, z: b.z + Math.cos(a) * d * 0.6, yaw: 0.3 + (r() - 0.5) * 0.7 + (i % 2) * Math.PI, roll: (r() - 0.5) * 0.3, scale: 0.9 + r() * 0.15, dusted: false });
+    const a = i * 2.4, d = i < 4 ? 0.075 : 0.03;
+    out.push({ x: b.x + Math.sin(a) * d - 0.08, y: 0.06 + (i < 4 ? 0 : 0.055) + r() * 0.015, z: b.z + Math.cos(a) * d * 0.6, yaw: 0.3 + (r() - 0.5) * 0.7 + (i % 2) * Math.PI, roll: (r() - 0.5) * 0.3, scale: 0.85 + r() * 0.12, dusted: false });
   }
   return out;
 }

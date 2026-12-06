@@ -43,7 +43,7 @@ if (args[0] === 'perf') {
   writeFileSync(path.join(OUT, 'perf.json'), JSON.stringify({ date: new Date().toISOString(), note: 'preview scene incl. surroundings and 6 figures; vsync off', rows }, null, 1))
 } else {
   // corner-noangithi: the same view with the proposed angithi switched off (&angithi=0)
-  const list = args[0] === 'one' ? [[args[1], args[2] ?? 'evening']] : ['entrance', 'corner', 'corner-noangithi', 'seated', 'cones', 'overview'].flatMap((s) => [[s, 'dusk'], [s, 'evening']])
+  const list = args[0] === 'one' ? [[args[1], args[2] ?? 'evening']] : ['entrance', 'corner', 'corner-noangithi', 'seated', 'cones', 'cones-eye', 'cones-1m', 'overview'].flatMap((s) => [[s, 'dusk'], [s, 'evening']])
   for (const [shot, time] of list) {
     const off = shot.endsWith('-noangithi')
     await open(`&shot=${off ? shot.replace('-noangithi', '') : shot}&time=${time}${off ? '&angithi=0' : ''}`)

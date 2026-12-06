@@ -194,7 +194,7 @@ describe('whispering garden: lights and data', () => {
     const els = buildElements(resolveGarden(), GARDEN);
     const tris = (m: Record<string, THREE.BufferGeometry | undefined>) => Object.values(m).reduce((n, g) => n + (g ? g.getAttribute('position').count / 3 : 0), 0);
     const tri = (d: 'hero' | 'mid' | 'low') => pineCone(true, d).getAttribute('position').count / 3;
-    expect(tri('hero')).toBeLessThan(4000); expect(tri('mid')).toBeLessThan(1500); expect(tri('low')).toBeLessThan(600);
+    expect(tri('hero')).toBeLessThan(4500); expect(tri('mid')).toBeLessThan(1500); expect(tri('low')).toBeLessThan(600);
     const counts = { coneHero: tri('hero'), coneMid: tri('mid'), coneLow: tri('low'), benches: tris(els.benches), chair: tris(els.chair), stones: tris(els.stones), sign: tris(els.sign), lantern: lanternGeometry().frame.getAttribute('position').count / 3, edgeStones: edgeStones(GARDEN).stones.length };
     console.log('whispering garden triangles', counts);
     expect(counts.benches).toBeGreaterThan(500);

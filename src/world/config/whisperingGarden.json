@@ -604,20 +604,10 @@
     "x": -0.5,
     "z": -1.3,
     "rot": 15,
-    "cones": 9
+    "cones": 6,
+    "note": "a turned wooden bowl heaped with pine cones (the wicker basket read as a wire grid)"
   },
-  "pots": [
-    {
-      "x": -0.82,
-      "z": -0.82,
-      "width": 0.36
-    },
-    {
-      "x": 1.42,
-      "z": -0.98,
-      "width": 0.3
-    }
-  ],
+  "pots": [],
   "platform": {
     "height": 0.1,
     "rug": true
@@ -752,7 +742,7 @@
         "x": -1.05,
         "z": -2.95,
         "rot": -110,
-        "blanket": "draped"
+        "blanket": "folded"
       }
     ],
     "light": {

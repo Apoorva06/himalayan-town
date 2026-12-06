@@ -28,7 +28,9 @@ const ANGITHI = params.get('angithi') !== '0';
 
 /** Review cameras (garden local frame). */
 export const SHOTS: Record<string, { pos: [number, number, number]; look: [number, number, number]; fov: number }> = {
-  entrance: { pos: [-2.25, 1.6, 2.4], look: [0.2, 0.9, -4.5], fov: 55 },
+  entrance: { pos: [-1.55, 1.6, 3.7], look: [-1.0, 0.85, -3.6], fov: 58 },
+  'cones-eye': { pos: [-1.55, 1.6, -2.75], look: [-0.55, 0.12, -1.35], fov: 40 },
+  'cones-1m': { pos: [-1.2, 0.55, -2.1], look: [-0.55, 0.1, -1.35], fov: 45 },
   corner: { pos: [-0.2, 1.5, -4.75], look: [-0.55, 0.62, -1.75], fov: 60 },
   pergola: { pos: [0.55, 1.55, -3.55], look: [-1.25, 1.05, -6.1], fov: 52 },
   seated: { pos: [-1.05, 1.18, -5.75], look: [0.3, 0.85, -1.5], fov: 58 },
@@ -260,7 +262,7 @@ export default function GardenPreview() {
         <WhisperingGarden glow={TIMES[time].glow} hidden={hidden} signVariant={signVariant} quality={QUALITY} onReady={onReady} angithi={angithi} />
         <VegClock />
         {/* 1.7 m figures: the storyteller seated, three listeners seated, two standing at the edge */}
-        {shot !== 'chair' && shot !== 'corner' && shot !== 'cones' && <Figure x={anchors.storyteller_seat.x} y={anchors.storyteller_seat.y} z={anchors.storyteller_seat.z} facing={anchors.storyteller_seat.facing} seated />}
+        {shot !== 'chair' && shot !== 'corner' && !shot?.startsWith('cones') && <Figure x={anchors.storyteller_seat.x} y={anchors.storyteller_seat.y} z={anchors.storyteller_seat.z} facing={anchors.storyteller_seat.facing} seated />}
         {shot !== 'pergola' && shot !== 'cones' && [l[1], l[5], l[9]].filter(Boolean).map((a, i) => <Figure key={i} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
         {anchors.angithi_seats.map((a, i) => i === 0 && shot !== 'corner' && <Figure key={`ag${i}`} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
         <Figure x={-4.9} z={-1.2} facing={2.1} />
