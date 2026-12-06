@@ -41,7 +41,7 @@ const zone = HOF.zones;
 /** Lantern positions (also the baked warm pools). */
 const LANTERNS: { x: number; y: number; z: number; hang: boolean; scale: number }[] = [
   { x: -3.0, y: 2.05, z: 3.2, hang: true, scale: 1.0 },    // over Mithu's table, off the tarot door's axis (a camera on that axis must never pass through it)
-  { x: 0, y: 2.15, z: 2.95, hang: true, scale: 1.25 },     // over the entrance
+  { x: -0.75, y: 2.15, z: 2.95, hang: true, scale: 1.2 },  // over the left bench (off the centre line, so the booking sign reads from the entrance)
   { x: 3.0, y: 2.05, z: 3.2, hang: true, scale: 1.0 },     // over the free card, off the astrology door's axis
   { x: -1.85, y: F + 0.74, z: -1.75, hang: false, scale: 0.8 },   // tarot table
   { x: -2.95, y: F + 0.6, z: -3.2, hang: false, scale: 1.0 },     // tarot lantern stand
@@ -481,7 +481,7 @@ export function buildHouse(): Built {
     kit.add(group, 'brass', torus(x, y0 + h * 0.72 + 0.23 * s, z, 0.025 * s, 0.005 * s, 0, 0));
     kit.add(group, 'flame', sphere(x, y0 + 0.1 * s, z, 0.018 * s, 1, 1.8, 1, 6, 5), '#ffffff', false);
     if (hang) {
-      kit.add(group, 'iron', cylinder(x, y0 + h * 0.72 + 0.25 * s, Math.max(y0 + h * 0.72 + 0.26 * s, group === 'interior' ? CEIL - 0.13 : y > 2.12 && y < 2.14 ? 2.16 : 2.6), z, 0.005, 0.005, 4));
+      kit.add(group, 'iron', cylinder(x, y0 + h * 0.72 + 0.25 * s, Math.max(y0 + h * 0.72 + 0.26 * s, group === 'interior' ? CEIL - 0.13 : y > 2.12 && y < 2.14 ? 2.16 : y > 1.99 && y < 2.01 ? 2.03 : 2.6), z, 0.005, 0.005, 4));
     }
     flames.push({ x, y: y0 + 0.11 * s, z, size: 0.55 * s, strength: 1 });
     glowPools.push({ x, y: hang ? F + 0.018 : y + 0.002, z, size: hang ? 2.6 * s : 1.3 * s, strength: hang ? 0.5 : 0.65 });
@@ -541,11 +541,11 @@ export function buildHouse(): Built {
     glowPools.push({ x: -2.5, y: t.h + 0.016, z: 3.12, size: 1.35, strength: 0.85 }, { x: -2.2, y: F + 0.02, z: 3.6, size: 2.6, strength: 0.55 });
     flames.push({ x: m.x, y: m.y + 0.15, z: m.z - 0.08, size: 0.9, strength: 0.45 }, { x: m.x, y: m.y + 0.62, z: m.z - 0.05, size: 0.3, strength: 0.6 });
     // a small two-sided hanging board under the beam: "Mithu" with a painted parrot
-    kit.add('veranda', 'iron', cylinder(m.x - 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
-    kit.add('veranda', 'iron', cylinder(m.x + 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
-    kit.add('veranda', 'carved', block(m.x - 0.22, m.x + 0.22, 2.08, 2.31, HOF.pillars[0].z - 0.018, HOF.pillars[0].z + 0.018));
-    signs.push({ region: 'mithuTag', w: 0.4, h: 0.19, x: m.x, y: 2.195, z: HOF.pillars[0].z + 0.02, ry: 0 });
-    signs.push({ region: 'mithuTag', w: 0.4, h: 0.19, x: m.x, y: 2.195, z: HOF.pillars[0].z - 0.02, ry: Math.PI });
+    kit.add('veranda', 'iron', cylinder(m.x - 0.15, 2.48, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
+    kit.add('veranda', 'iron', cylinder(m.x + 0.15, 2.48, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
+    kit.add('veranda', 'carved', block(m.x - 0.27, m.x + 0.27, 2.22, 2.49, HOF.pillars[0].z - 0.018, HOF.pillars[0].z + 0.018));
+    signs.push({ region: 'mithuTag', w: 0.5, h: 0.235, x: m.x, y: 2.355, z: HOF.pillars[0].z + 0.02, ry: 0 });
+    signs.push({ region: 'mithuTag', w: 0.5, h: 0.235, x: m.x, y: 2.355, z: HOF.pillars[0].z - 0.02, ry: Math.PI });
     // a fan of fortune slips in front of the chest for Mithu to pick from
     for (let i = 0; i < 9; i++) signs.push({ region: 'fortune', w: 0.06, h: 0.09, x: -2.5 + Math.sin((i - 4) * 0.16) * 0.2, y: t.h + 0.014 + i * 0.0006, z: 3.28 - Math.cos((i - 4) * 0.16) * 0.2, ry: -(i - 4) * 0.16, rx: -Math.PI / 2 });
     signs.push({ region: 'mithu', w: 0.44, h: 0.58, x: -2.36, y: t.h + 0.43, z: 2.93, ry: 0, rx: -0.12 });
@@ -850,12 +850,49 @@ export function buildHouse(): Built {
     kit.add('shell', 'brass', relief(starShape(), 0.07, 0.012).translate(0.45, 0.72, 0.0).rotateX(lean).translate(0, sy, sz));
     kit.add('shell', 'brass', relief(starShape(8, 0.4), 0.09, 0.012).translate(0, 1.3, -0.01).rotateX(lean).translate(0, sy, sz));
   }
-  // room plaques: a two-row carved board centred over each door, above the overdoor carving (clear of the door frames,
-  // the windows and the lattice, which covered part of the old side plaques)
+  // room plaques: a two-row carved board centred over each door ("Private Tarot Reading", "Astrology Consultation"),
+  // with a small brass lantern above each door so the doors read as lit entrances
   for (const d of HOF.doors) {
-    const x = (d.x0 + d.x1) / 2, y = d.height + 0.6, zf = BODY_FRONT + 0.06;
-    kit.add('veranda', 'carved', block(x - 0.3, x + 0.3, y - 0.165, y + 0.165, BODY_FRONT + 0.02, zf - 0.003));
-    signs.push({ region: d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro', w: 0.56, h: 0.28, x, y, z: zf, ry: 0 });
+    // directly over the lintel, in front of the overdoor carving: the line of sight from the entrance passes under the beam
+    const x = (d.x0 + d.x1) / 2, y = d.height + 0.31, zf = BODY_FRONT + 0.11;
+    kit.add('veranda', 'carved', block(x - 0.45, x + 0.45, y - 0.15, y + 0.15, BODY_FRONT + 0.08, zf - 0.003));
+    signs.push({ region: d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro', w: 0.84, h: 0.24, x, y, z: zf, ry: 0 });
+    for (const sx of [-1, 1]) {
+      const lx = x + sx * 0.62;
+      kit.add('veranda', 'iron', block(lx - 0.01, lx + 0.01, 2.02, 2.04, BODY_FRONT, BODY_FRONT + 0.16));
+      lantern(lx, 2.0, BODY_FRONT + 0.16, true, 0.55, 'veranda');
+    }
+    glowPools.push({ x, y: F + 0.02, z: BODY_FRONT + 0.45, size: 1.4, strength: 0.4 });
+    // and a small two-sided board on an iron wall bracket out over the door's approach: seen from the entrance between
+    // the middle pillars (the plaque over the door hides behind them from the centre line)
+    const bz = 2.3, region = d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro';
+    kit.add('veranda', 'iron', block(x - 0.012, x + 0.012, 2.6, 2.63, BODY_FRONT, bz + 0.05));
+    for (const dx of [-0.24, 0.24]) kit.add('veranda', 'iron', cylinder(x + dx, 2.49, 2.6, bz, 0.003, 0.003, 4));
+    kit.add('veranda', 'carved', block(x - 0.32, x + 0.32, 2.3, 2.5, bz - 0.016, bz + 0.016));
+    signs.push({ region, w: 0.6, h: 0.171, x, y: 2.4, z: bz + 0.018, ry: 0 });
+    signs.push({ region, w: 0.6, h: 0.171, x, y: 2.4, z: bz - 0.018, ry: Math.PI });
+  }
+  // "Booking and Waiting Area": a carved board on the wall above the "Now serving" board
+  kit.add('veranda', 'carved', block(-0.31, 0.31, 2.0, 2.72, BODY_FRONT + 0.005, BODY_FRONT + 0.035));
+  signs.push({ region: 'bookingSign', w: 0.56, h: 0.66, x: 0, y: 2.36, z: BODY_FRONT + 0.04, ry: 0 });
+  // "Complimentary Tarot Card": a hanging two-sided board over the free-card station, like Mithu's
+  {
+    const cx = HOF.anchors.free_tarot_station.x, pz = HOF.pillars[0].z;
+    for (const dx of [-0.17, 0.17]) kit.add('veranda', 'iron', cylinder(cx + dx, 2.48, 2.6, pz, 0.003, 0.003, 4));
+    kit.add('veranda', 'carved', block(cx - 0.25, cx + 0.25, 2.23, 2.48, pz - 0.018, pz + 0.018));
+    signs.push({ region: 'cardTag', w: 0.47, h: 0.235, x: cx, y: 2.355, z: pz + 0.02, ry: 0 });
+    signs.push({ region: 'cardTag', w: 0.47, h: 0.235, x: cx, y: 2.355, z: pz - 0.02, ry: Math.PI });
+  }
+  // wayfinding on the floor: dhurrie runners from the entrance rug to each room door, and flagstones from the street
+  for (const sx of [-1, 1]) {
+    const dx = sx * 2.3;
+    const along = block(Math.min(sx * 1.0, dx), Math.max(sx * 1.0, dx), F, F + 0.008, 2.0, 2.6);
+    kit.add('veranda', 'rugDhurrie', along);
+    kit.add('veranda', 'rugDhurrie', block(dx - 0.3, dx + 0.3, F, F + 0.009, BODY_FRONT + 0.02, 2.0));
+  }
+  for (let k = 0; k < 6; k++) {
+    const z = HZ + 0.35 + k * 0.48, w = 0.55 + rnd() * 0.25, d2 = 0.32 + rnd() * 0.1, x = (rnd() - 0.5) * 0.15;
+    kit.add('shell', 'stone', block(x - w / 2, x + w / 2, -0.01, 0.025, z - d2 / 2, z + d2 / 2), new THREE.Color(1, 1, 1).multiplyScalar(0.9 + rnd() * 0.2));
   }
   // a projecting blade sign on the right corner, readable from both directions along the street
   {
