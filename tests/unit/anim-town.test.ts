@@ -20,7 +20,7 @@ import { chatterGainDb, occupancyFromCount, occupancyOf } from '../../src/anim/t
 
 type Item = { id: string; kind: string; preset?: string; select?: { mesh?: string; material?: string }; at?: number[]; atXZ?: number[]; anchor?: string; object?: string; event?: string }
 const V = (venues as unknown as { venues: Record<string, { title: string; items: Item[] }> }).venues
-const KINDS = ['sway', 'flicker', 'twinkle', 'drift', 'roofSmoke', 'flame', 'bell', 'cat', 'mithu']
+const KINDS = ['sway', 'flicker', 'twinkle', 'drift', 'roofSmoke', 'flame', 'bell', 'cat', 'mithu', 'cupSteam']
 
 describe('venue animation map (ANIM-22)', () => {
   const townVenues = new Set((town as unknown as { id: string; venue?: string }[] | { buildings: { venue?: string }[] }) instanceof Array
@@ -146,5 +146,22 @@ describe('venue sounds config (ANIM-27)', () => {
     expect(occupancyOf('mountain_table')).toBe('light')
     expect(chatterGainDb('empty')).toBeLessThan(-40); expect(chatterGainDb('busy')).toBe(0)
     expect(occupancyFromCount(0)).toBe('empty'); expect(occupancyFromCount(3)).toBe('light'); expect(occupancyFromCount(12)).toBe('busy')
+  })
+})
+
+describe('venue sound bridge (ANIM-29)', async () => {
+  const { buildSoundscape } = await import('../../src/anim/town/TownSound')
+  it('builds zones, murmur and loops for the venues present, and protected quiet zones', () => {
+    const g = new THREE.Group(); g.updateMatrixWorld(true)
+    const sc = buildSoundscape({ mountain_table: { group: g, centre: { x: 10, z: 5 }, size: { w: 10, d: 8 } }, temple: { group: g, centre: { x: -20, z: 0 }, size: { w: 12, d: 12 } } })
+    const ids = sc.zones.map((z) => z.id)
+    expect(ids).toEqual(expect.arrayContaining(['mountain_table', 'temple', 'whispering_garden', 'spring', 'stargazing']))
+    for (const z of sc.zones.filter((x) => ['whispering_garden', 'spring', 'stargazing'].includes(x.id))) { expect(z.quiet).toBe(true); expect(z.isolation).toBe(0); expect(z.musicAllowance).toBe(0) }
+    expect(sc.zones.find((z) => z.id === 'mountain_table')!.indoor).toBe(true)
+    expect(sc.zones.find((z) => z.id === 'temple')!.indoor).toBe(false)
+    expect(sc.sources.some((s) => s.id === 'mountain_table:murmur' && s.loop)).toBe(true)
+    // nothing random for actions that need a visible character
+    const random = (sc.emitters ?? []).map((e) => e.sound)
+    for (const s of random) expect(s).not.toMatch(/cards|dice|pieces|pen|stamp|pour|adrak/)
   })
 })

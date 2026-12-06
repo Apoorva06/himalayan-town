@@ -317,3 +317,17 @@ cost is the extra overlay particles and the first shader compiles of the patched
 - **Sound:** nothing plays on this branch (the engine is on `worktree-sound`); every sound is a candidate and every
   distance / volume provisional (`venueSounds.json`).
 - **Phase 2 (people):** `docs/animation/PHASE2_CHARACTER_BACKLOG.md`.
+
+### Update (6 Dec 2026, user feedback)
+- **Steam on every cup:** cups are found from each venue's own meshes (cups and saucers as small clusters at table
+  height; tea-set cups by skipping the tray; every full kahwa cup by instance): Mountain Table 8 (4 cups + 4 tea-set
+  groups: communal table, counter, fireside), Kashmiri hall 23 kahwa cups. One shared particle system per venue (one draw
+  call), each cup on its own rhythm, fading out beyond about 22 m, fewer particles on the low tier.
+  ![Cups](venue-life/frames-cups.jpg)
+- **Sound now plays** (`worktree-sound` merged): with `?anim=town` the shared engine runs `venueSounds.json` through
+  `townBus` (`src/anim/town/TownSound.ts`). A "Turn sound on" button sits in the Venue life panel; any first click or key
+  also unlocks (`&mute=1` turns it off). Checked in the browser (`node tools/anim/town_sound_check.mjs`): beds per venue
+  (hearth room, room tone, murmur), wind and snow air outdoors, fires, the samovar, the clock, lantern hiss, the stream;
+  the bell strike and its ringing tail on `temple.bell` with the swing; Mithu's call, wings, card and slip sounds inside his
+  sequence; the Whispering Garden hears only its own wind, leaves and owl (no café bed or murmur). The café murmur is a
+  positional loop (≈ −32 dB at the square's edge, provisional). All sounds remain candidates.

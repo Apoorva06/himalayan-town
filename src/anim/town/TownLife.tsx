@@ -10,11 +10,20 @@ import { useSettings } from '../../app/settings/store'
 import config from '../../world/config/anim/venues.json'
 import { AnimHub } from '../AnimHub'
 import { Drift } from '../life/Drift'
-import { flameMaterial } from '../shaders'
+import { preset } from '../ambient'
+import { QUALITY_ANIM } from '../scheduler'
+import { driftMaterial, flameMaterial, steamGeometry } from '../shaders'
+import { findCups, type CupFind } from './select'
+import { useTown } from '../../world/town/store'
+import { useOccupancy } from './occupancy'
+import { useAnimTask } from '../ambient'
+import type { AnimTask } from '../scheduler'
+import { activeVoices, mixInfo, applyStoredAudioSettings, bridgeEvents, buildSoundscape, preloadVenueSounds, townAudio, unlockOnGesture, type VenuePlace } from './TownSound'
 import { bindBell, bindCat, bindMithu, bindPatch, type BindResult, type PatchItem } from './binders'
 
 export interface VenueItem extends Partial<PatchItem> {
-  id: string; label: string; kind: 'sway' | 'flicker' | 'twinkle' | 'drift' | 'roofSmoke' | 'flame' | 'bell' | 'cat' | 'mithu'
+  id: string; label: string; kind: 'sway' | 'flicker' | 'twinkle' | 'drift' | 'roofSmoke' | 'flame' | 'bell' | 'cat' | 'mithu' | 'cupSteam'
+  find?: CupFind
   preset?: string; at?: [number, number, number]; atXZ?: [number, number]; anchor?: string; offset?: [number, number, number]
   size?: [number, number]; object?: string; event?: string
 }
@@ -113,16 +122,88 @@ function Overlay({ venue, venueId, item }: { venue: THREE.Group; venueId: string
   return <Drift presetName={item.preset!} quality={quality} position={p} seed={item.id.length * 7 + venueId.length} />
 }
 
+/** Steam over every cup the venue draws (found from its own meshes): one shared particle system, one draw call,
+ *  each cup on its own rhythm, fading out with distance (LOD); fewer particles per cup on the low tier. */
+function CupSteam({ venue, venueId, item }: { venue: THREE.Group; venueId: string; item: VenueItem }) {
+  const quality = useSettings((s) => s.quality)
+  const report = useTownLife((s) => s.report)
+  const key = `${venueId}/${item.id}`
+  const [cups, setCups] = useState<[number, number, number][] | null>(null)
+  useEffect(() => {
+    let tries = 0
+    const find = () => {
+      tries++
+      const c = findCups(venue, item.find!)
+      if (c.length) { setCups(c); report(key, 'bound', c.length); return true }
+      if (tries > 40) { report(key, 'missing', 0, 'no cups found'); return true }
+      return false
+    }
+    report(key, 'waiting')
+    if (find()) return () => report(key, 'off')
+    const id = window.setInterval(() => { if (find()) window.clearInterval(id) }, 1500)
+    return () => { window.clearInterval(id); report(key, 'off') }
+  }, [venue, item, key, report])
+  const per = Math.max(2, Math.round(6 * QUALITY_ANIM[quality].counts))
+  const def = preset(item.preset ?? 'steam.chai', 'drift')
+  const geo = useMemo(() => (cups ? steamGeometry(cups, per, def.spread, item.id.length) : null), [cups, per, def, item.id])
+  const mat = useMemo(() => driftMaterial(def, true, 22), [def])
+  const height = useThree((s) => s.size.height), dpr = useThree((s) => s.viewport.dpr), camera = useThree((s) => s.camera)
+  useEffect(() => { mat.uniforms.uScale.value = (height * dpr) / (2 * Math.tan((((camera as THREE.PerspectiveCamera).fov ?? 50) * Math.PI) / 360)) }, [height, dpr, camera, mat])
+  useEffect(() => () => { geo?.dispose() }, [geo])
+  useEffect(() => () => mat.dispose(), [mat])
+  return geo ? <points geometry={geo} material={mat} /> : null
+}
+
 function VenueLife({ venueId, group }: { venueId: string; group: THREE.Group }) {
   const off = useTownLife((s) => s.off)
   return (
     <>
       {VENUES[venueId].items.filter((i) => !off[`${venueId}/${i.id}`]).map((i) =>
-        ['drift', 'roofSmoke', 'flame'].includes(i.kind)
+        i.kind === 'cupSteam' ? <CupSteam key={i.id} venue={group} venueId={venueId} item={i} />
+          : ['drift', 'roofSmoke', 'flame'].includes(i.kind)
           ? <Overlay key={i.id} venue={group} venueId={venueId} item={i} />
           : <Binder key={i.id} venue={group} venueId={venueId} item={i} />)}
     </>
   )
+}
+
+const SOUND = !new URLSearchParams(location.search).has('mute')
+
+/** Sound for the venues present: soundscape in world coordinates, the event bridge, the listener at the camera. */
+function TownSoundHost({ groups }: { groups: Record<string, THREE.Group> }) {
+  const buildings = useTown((s) => s.buildings)
+  const occupancy = useOccupancy((s) => s.level)
+  const camera = useThree((s) => s.camera)
+  const places = useMemo(() => {
+    const out: Record<string, VenuePlace> = {}
+    for (const [vid, g] of Object.entries(groups)) {
+      const b = buildings.find((x) => x.venue === vid || x.id === vid)
+      if (!b) continue
+      const turned = Math.abs(Math.round(((b.rotationY ?? 0) / 90))) % 2 === 1
+      const fw = b.footprint?.w ?? 10, fd = b.footprint?.d ?? 10
+      out[vid] = { group: g, centre: { x: b.x, z: b.z }, size: { w: turned ? fd : fw, d: turned ? fw : fd } }
+    }
+    return out
+  }, [groups, buildings])
+  const ref = useMemo(() => ({ places }), [])
+  ref.places = places
+  useEffect(() => {
+    applyStoredAudioSettings()
+    const offU = unlockOnGesture(() => { preloadVenueSounds() })
+    const offB = bridgeEvents(() => ref.places)
+    ;(window as unknown as { __townSound: unknown }).__townSound = { stats: () => townAudio.stats(), voices: activeVoices, mix: mixInfo, unlock: () => townAudio.unlock().then(() => preloadVenueSounds()) }
+    return () => { offU(); offB(); townAudio.setSoundscape(null) }
+  }, [ref])
+  useEffect(() => { townAudio.setSoundscape(buildSoundscape(places)) }, [places, occupancy])
+  const task = useMemo<AnimTask>(() => {
+    const dir = new THREE.Vector3()
+    return { id: 'town-sound', tier: 'frame', priority: 40, update: (dt) => {
+      camera.getWorldDirection(dir)
+      townAudio.update({ x: camera.position.x, z: camera.position.z }, Math.atan2(dir.x, -dir.z), dt)
+    } }
+  }, [camera])
+  useAnimTask(task)
+  return null
 }
 
 export default function TownLife() {
@@ -130,6 +211,8 @@ export default function TownLife() {
   const quality = useSettings((s) => s.quality)
   const reducedMotion = useSettings((s) => s.reducedMotion)
   const [groups, setGroups] = useState<Record<string, THREE.Group>>({})
+  // debug: try a cup search against the live venue (tools and tuning)
+  ;(window as unknown as { __findCups: unknown }).__findCups = (vid: string, f: CupFind) => { const g = scene.getObjectByName(`venue-${vid}`); return g ? findCups(g, f) : [] }
   useEffect(() => {
     const scan = () => {
       const found: Record<string, THREE.Group> = {}
@@ -143,6 +226,7 @@ export default function TownLife() {
   return (
     <>
       <AnimHub quality={quality} reducedMotion={reducedMotion} />
+      {SOUND && <TownSoundHost groups={groups} />}
       {Object.entries(groups).map(([id, g]) => <Fragment key={id}>{createPortal(<VenueLife venueId={id} group={g} />, g)}</Fragment>)}
     </>
   )

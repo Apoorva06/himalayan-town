@@ -143,6 +143,10 @@ const DRIFT_VS = /* glsl */ `
 uniform float uTime, uWind, uLife, uRise, uSpread, uGrow, uSize, uCurl, uWindResp, uScale, uOpacity, uBoost;
 uniform vec2 uWindDir;
 attribute float aSeed;
+#ifdef BASED
+attribute vec3 aBase;
+uniform float uFar;
+#endif
 varying float vA;
 varying float vU;
 #include <fog_pars_vertex>
@@ -156,10 +160,16 @@ void main() {
   p.x += sin(uTime * 0.9 + c + u * 3.0) * uCurl * u;
   p.z += cos(uTime * 0.7 + c * 1.3 + u * 2.5) * uCurl * u;
   p.xz += uWindDir * uWind * uWindResp * age * 0.5;
+#ifdef BASED
+  p += aBase;
+#endif
   vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mvPosition;
   gl_PointSize = uSize * max(0.08, 1.0 + uGrow * u) * uScale / max(0.1, -mvPosition.z);
   vA = uOpacity * smoothstep(0.0, 0.12, u) * (1.0 - smoothstep(0.5, 1.0, u)) * (1.0 + uBoost);
+#ifdef BASED
+  vA *= 1.0 - smoothstep(uFar * 0.6, uFar, distance((modelMatrix * vec4(p, 1.0)).xyz, cameraPosition)); // distance LOD
+#endif
   vU = u;
   #include <fog_vertex>
 }`
@@ -180,15 +190,16 @@ void main() {
   #include <fog_fragment>
 }`
 
-export function driftMaterial(def: DriftDef): THREE.ShaderMaterial {
+export function driftMaterial(def: DriftDef, based = false, far = 25): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
+    defines: based ? { BASED: '' } : {},
     uniforms: {
       ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
       uTime: animUniforms.uTime, uWind: animUniforms.uWind, uWindDir: animUniforms.uWindDir,
       uLife: { value: def.life }, uRise: { value: def.rise }, uSpread: { value: def.spread }, uGrow: { value: def.grow },
       uSize: { value: def.size }, uCurl: { value: def.curl }, uWindResp: { value: def.windResponse },
       uScale: { value: 800 }, uOpacity: { value: def.opacity }, uBoost: { value: 0 },
-      uColor: { value: new THREE.Color(def.color) }, uHot: { value: def.blending === 'add' ? 1 : 0 },
+      uColor: { value: new THREE.Color(def.color) }, uHot: { value: def.blending === 'add' ? 1 : 0 }, uFar: { value: far },
     },
     vertexShader: DRIFT_VS, fragmentShader: DRIFT_FS, fog: true,
     transparent: true, depthWrite: false,
@@ -262,4 +273,26 @@ export function flameMaterial(seed: number): THREE.ShaderMaterial {
     vertexShader: FLAME_VS, fragmentShader: FLAME_FS, fog: true,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   })
+}
+
+/** Steam over many cups in one draw call: `per` particles per cup, each with the cup's rim as its base. */
+export function steamGeometry(cups: [number, number, number][], per: number, radius: number, seed = 1): THREE.BufferGeometry {
+  const n = cups.length * per
+  const pos = new Float32Array(n * 3), base = new Float32Array(n * 3), s = new Float32Array(n)
+  let h = seed * 9301 + 49297
+  const rnd = () => ((h = (h * 9301 + 49297) % 233280) / 233280)
+  for (let c = 0; c < cups.length; c++) for (let k = 0; k < per; k++) {
+    const i = c * per + k, a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * radius
+    pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = 0; pos[i * 3 + 2] = Math.sin(a) * r
+    base.set(cups[c], i * 3)
+    s[i] = rnd()
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  g.setAttribute('aBase', new THREE.BufferAttribute(base, 3))
+  g.setAttribute('aSeed', new THREE.BufferAttribute(s, 1))
+  g.computeBoundingSphere()
+  const b = new THREE.Box3().setFromBufferAttribute(new THREE.BufferAttribute(base, 3))
+  g.boundingSphere = b.getBoundingSphere(new THREE.Sphere()); g.boundingSphere.radius += 0.6
+  return g
 }

@@ -1,3 +1,9 @@
 {
-  "animations": {}
+  "animations": {
+    "venue.mountain_table": {
+      "status": "pending",
+      "note": "cannot see porch lanterns waying ,",
+      "at": "2026-12-06T12:52:34.987Z"
+    }
+  }
 }

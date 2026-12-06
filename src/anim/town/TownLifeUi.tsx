@@ -45,6 +45,7 @@ export default function TownLifeUi() {
     <div style={box} data-testid="town-life">
       <div style={{ display: 'flex', justifyContent: 'space-between' }}><b>Venue life (?anim=town)</b><button style={btn} onClick={() => setOpen(false)}>hide</button></div>
       <div style={{ opacity: 0.85, margin: '3px 0' }}>{stats.fps} fps · anim CPU {townScheduler.stats.cpuMsAvg.toFixed(3)} ms · {townScheduler.stats.tasks} tasks · lights {stats.lights} (never changes)</div>
+      <SoundControl btn={btn} />
       <div>
         <button style={btn} onClick={() => send('temple.bell')}>ring the temple bell</button>
         <button style={btn} onClick={() => send('mithu.pick.start')}>ask Mithu for a card</button>
@@ -77,6 +78,22 @@ export default function TownLifeUi() {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+/** "Sound on": the browser allows sound only after a click or key; this is the explicit switch (any click also works). */
+function SoundControl({ btn }: { btn: CSSProperties }) {
+  const [, tick] = useState(0)
+  useEffect(() => { const id = window.setInterval(() => tick((x) => x + 1), 1000); return () => window.clearInterval(id) }, [])
+  const ts = (window as unknown as { __townSound?: { stats: () => { voices: number; state: string; loaded: number }; unlock: () => Promise<unknown> } }).__townSound
+  if (!ts) return <div style={{ opacity: 0.7 }}>Sound: off (?mute=1)</div>
+  const st = ts.stats()
+  const on = st.state === 'running'
+  return (
+    <div style={{ margin: '3px 0' }}>
+      <button style={{ ...btn, background: on ? '#2f6b3f' : '#f28c28', color: on ? '#eef' : '#3b1406', fontWeight: 600 }} onClick={() => { void ts.unlock() }}>{on ? 'Sound on' : 'Turn sound on'}</button>
+      <span style={{ opacity: 0.8 }}> {on ? `${st.voices} voices · ${st.loaded} sounds loaded · all sounds are candidates` : 'click anywhere or press a key to hear the town'}</span>
     </div>
   )
 }
