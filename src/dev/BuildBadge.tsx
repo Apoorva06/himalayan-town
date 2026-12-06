@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSettings } from '../app/settings/store';
 import { CAFE_LOOK } from '../world/buildings/internationalCafe/look';
+import { CAFE_INTERIOR } from '../world/config/internationalCafe';
 
 /**
  * Development-only build identifier (4 Dec 2026): which code you are looking at, so reviews never mix up builds.
@@ -10,7 +11,9 @@ import { CAFE_LOOK } from '../world/buildings/internationalCafe/look';
  */
 const BUILD = import.meta.env.VITE_BUILD_ID as string | undefined;
 export const SHOW_BUILD_BADGE = import.meta.env.DEV || !!BUILD;
-const VENUES = `International café ${CAFE_LOOK} (current interior; new interior in the isolated prototype)`;
+const VENUES = CAFE_INTERIOR === 'salon'
+  ? 'International café: the sitting room (new interior; ?cafe=classic shows the earlier one)'
+  : `International café ${CAFE_LOOK} (earlier interior, the fallback)`;
 
 function rememberedView(): string | null {
   try {
