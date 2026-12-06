@@ -31,7 +31,7 @@ import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
-import { loadShopKit, shopCollision, shopLight, ShopSlot, Venue, venuesMounted, type LoadedVenue, type ShopKit } from './venues';
+import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venuesMounted, type LoadedVenue, type ShopKit } from './venues';
 import { loadHouse } from './houseAssets';
 import { preloadLooks } from './lookMaterials';
 import type { HouseModel } from './layout';
@@ -204,7 +204,14 @@ export function NewTown() {
     }
     if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());
   });
-  if (TEST) Object.assign((window as unknown as { __town: object }).__town, { director });
+  if (TEST) Object.assign((window as unknown as { __town: object }).__town, {
+    director,
+    // test only: a venue's native world point (where it was built) at its spot in the town shown
+    toTown: async (id: string, x: number, z: number) => {
+      const v = await loadVenue(id), b = useTown.getState().buildings.find((q) => q.venue === id);
+      return v && b ? venueDelta(v.colliders.native, b).apply(x, z) : null;
+    },
+  });
   townStats.lightSources = director.sourceCount;
   const onColliders = useTownCollision(director);
   // the forest clears round the buildings of the arrangement shown (recomputed when switching current / suggested)
