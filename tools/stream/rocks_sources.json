@@ -1,0 +1,51 @@
+{
+  "rock_moss_set_01": {
+    "name": "Rock Moss Set 01",
+    "authors": [
+      "Kless Gyzen"
+    ],
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "licence": "CC0-1.0"
+  },
+  "rock_moss_set_02": {
+    "name": "Rock Moss Set 02",
+    "authors": [
+      "Kless Gyzen"
+    ],
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "licence": "CC0-1.0"
+  },
+  "boulder_01": {
+    "name": "Boulder 01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "https://polyhaven.com/a/boulder_01",
+    "licence": "CC0-1.0"
+  },
+  "rock_07": {
+    "name": "Rock 07",
+    "authors": [
+      "Jenelle van Heerden"
+    ],
+    "source": "https://polyhaven.com/a/rock_07",
+    "licence": "CC0-1.0"
+  },
+  "rock_09": {
+    "name": "Rock 09",
+    "authors": [
+      "Jenelle van Heerden"
+    ],
+    "source": "https://polyhaven.com/a/rock_09",
+    "licence": "CC0-1.0"
+  },
+  "stone_01": {
+    "name": "Stone 01",
+    "authors": [
+      "Dario Barresi",
+      "Rico Cilliers"
+    ],
+    "source": "https://polyhaven.com/a/stone_01",
+    "licence": "CC0-1.0"
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "role": "spring-trickle",
+    "file": "audio/stream/spring-trickle.mp3",
+    "title": "Babbling Brook",
+    "author": "KEPPLER1332",
+    "licence": "CC0-1.0",
+    "source": "https://freesound.org/people/KEPPLER1332/sounds/691616/",
+    "preview": "https://cdn.freesound.org/previews/691/691616_14883720-hq.mp3",
+    "seconds": 20.01,
+    "bytes": 442710,
+    "why": "gentle babbling brook: the trickle where the spring pool spills out",
+    "accessed": "2026-12-04"
+  },
+  {
+    "role": "rocky-rush",
+    "file": "audio/stream/rocky-rush.mp3",
+    "title": "Strong mountain stream",
+    "author": "frnk_cnt",
+    "licence": "CC0-1.0",
+    "source": "https://freesound.org/people/frnk_cnt/sounds/572463/",
+    "preview": "https://cdn.freesound.org/previews/572/572463_12926372-hq.mp3",
+    "seconds": 20.02,
+    "bytes": 454944,
+    "why": "strong mountain stream over boulders: the rocky upstream",
+    "accessed": "2026-12-04"
+  },
+  {
+    "role": "village-murmur",
+    "file": "audio/stream/village-murmur.mp3",
+    "title": "Creek_loop_02",
+    "author": "andrew1280",
+    "licence": "CC0-1.0",
+    "source": "https://freesound.org/people/andrew1280/sounds/728092/",
+    "preview": "https://cdn.freesound.org/previews/728/728092_430632-hq.mp3",
+    "seconds": 22.02,
+    "bytes": 502880,
+    "why": "small creek loop: the calm village stretch and the cafe reach",
+    "accessed": "2026-12-04"
+  },
+  {
+    "role": "cascade-fall",
+    "file": "audio/stream/cascade-fall.mp3",
+    "title": "Small Waterfall at the Mill",
+    "author": "willstepp",
+    "licence": "CC0-1.0",
+    "source": "https://freesound.org/people/willstepp/sounds/188295/",
+    "preview": "https://cdn.freesound.org/previews/188/188295_2831691-hq.mp3",
+    "seconds": 20.02,
+    "bytes": 453600,
+    "why": "small waterfall at a mill: the 1.3 m cascade",
+    "accessed": "2026-12-04"
+  }
+]

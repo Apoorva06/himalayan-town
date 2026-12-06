@@ -52,6 +52,8 @@ coverage/
 
 # Third-party reference photos (kept local)
 docs/visual-references/**/*.jpg
+# Pinterest mood studies: never committed (W08.1 stream)
+docs/visual-references/**/_mood/
 docs/references/**/*.pdf
 
 .venv/

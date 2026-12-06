@@ -8,8 +8,11 @@ import App from './app/App.tsx'
 // ML1: &gallery=1 opens the shared material library's gallery instead of the house playground.
 const params = new URLSearchParams(window.location.search)
 // Vegetation library: /?vegetation=1 opens the separate vegetation playground (dev-only, lazy-loaded).
+// W08.1: /?stream=1 opens the shared stream playground (dev only, lazy, absent from production builds like the others).
 const Playground = import.meta.env.DEV && params.has('vegetation')
   ? lazy(() => import('./playground/vegetation/VegetationPlayground.tsx'))
+  : import.meta.env.DEV && params.has('stream')
+    ? lazy(() => import('./playground/stream/StreamPlayground.tsx'))
   : import.meta.env.DEV && params.has('playground')
     ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
     : null
