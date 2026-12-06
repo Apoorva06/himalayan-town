@@ -53,15 +53,17 @@ export function groundTexture(gd: ResolvedGarden, cfg: GardenConfig): THREE.Canv
     g.beginPath(); g.ellipse(X(x), Z(z), rx * ppm, rz * ppm, rot, 0, Math.PI * 2); g.fill(); g.restore();
   };
   const r = seeded(17);
+  if (cfg.ground.trodden) {
   // trodden snow: a loose ring where people walk to their seats, not a clean disc
-  for (let i = 0; i < 40; i++) {
-    const a = r() * Math.PI * 2, rr = 1.5 + r() * 2.6;
-    blob(0.1 + Math.sin(a) * rr, -3.6 + Math.cos(a) * rr * 0.75, 0.5 + r() * 0.7, 0.4 + r() * 0.5, 'rgba(96,92,100,0.07)', r() * 3, 14);
+    for (let i = 0; i < 40; i++) {
+      const a = r() * Math.PI * 2, rr = 1.5 + r() * 2.6;
+      blob(0.1 + Math.sin(a) * rr, -3.6 + Math.cos(a) * rr * 0.75, 0.5 + r() * 0.7, 0.4 + r() * 0.5, 'rgba(96,92,100,0.07)', r() * 3, 14);
+    }
+    // the entrance path, trodden from the upper path to the circle
+    const e = cfg.entrance;
+    g.save(); g.filter = 'blur(12px)'; g.strokeStyle = 'rgba(98,92,96,0.2)'; g.lineWidth = e.width * ppm; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(X(e.from[0]), Z(e.from[1])); g.quadraticCurveTo(X(e.via[0]), Z(e.via[1]), X(e.to[0]), Z(e.to[1])); g.stroke(); g.restore();
   }
-  // the entrance path, trodden from the upper path to the circle
-  const e = cfg.entrance;
-  g.save(); g.filter = 'blur(12px)'; g.strokeStyle = 'rgba(98,92,96,0.2)'; g.lineWidth = e.width * ppm; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(X(e.from[0]), Z(e.from[1])); g.quadraticCurveTo(X(e.via[0]), Z(e.via[1]), X(e.to[0]), Z(e.to[1])); g.stroke(); g.restore();
   // contact shadows: tight and dark under each seat, wider and soft under the trees
   for (const s of gd.seats) {
     const rot = -s.rot * Math.PI / 180;
@@ -71,7 +73,8 @@ export function groundTexture(gd: ResolvedGarden, cfg: GardenConfig): THREE.Canv
   blob(gd.storyteller.x, gd.storyteller.z, 0.4, 0.36, 'rgba(40,48,70,0.45)', 0, 7);
   blob(cfg.teaStone.x, cfg.teaStone.z, 0.32, 0.28, 'rgba(40,48,70,0.5)', 0, 6);
   for (const p of gd.plants) {
-    if (/^(deodar|bluepine)_/.test(p.item)) {
+    if (/^(chinar|willow|cherry)_/.test(p.item)) blob(p.x, p.z, 1.3 * (p.scale ?? 1), 1.3 * (p.scale ?? 1), 'rgba(60,58,66,0.16)', 0, 18);
+    else if (/^(deodar|bluepine)_/.test(p.item)) {
       // thinner snow under the canopy: needle litter and dark earth showing through in patches
       const k = p.scale ?? 1;
       blob(p.x, p.z, 2.2 * k, 2.2 * k, 'rgba(70,72,85,0.18)', 0, 26);

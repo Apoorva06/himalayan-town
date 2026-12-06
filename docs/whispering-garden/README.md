@@ -85,3 +85,32 @@ const at = { x: -1.65, z: -34.5, rotY: 0 };
 - **For the vegetation library (not fixable in the garden):** blue-pine and deodar needle cards still read flat and
   feathery up close; alpha-to-coverage is switched on in the high tier here (softer edges). Snow on the tiers is raised to
   0.7 in the preview only (library default 0.55).
+
+## Round 3 (6 Dec 2026): botanical identity, ground, details, the proposed angithi
+
+- **Vegetation (user decision 6 Dec):** padam (`cherry_mature`) is the heart beside the storyteller's chair, with fallen
+  petals; one bare young chinar shelters the back benches; buransh (foliage only, glossy dark green, drooping winter
+  leaves) for winter green; cotoneaster berries and wild rose hips by the benches and the wall; dry golden grass,
+  frosted ferns, moss and fallen leaves; four blue pines frame the edges and the valley view (none inside the circle).
+  **No harsingar, no sweet box, no deodar** (that is the Misty Grove). Library items are instanced and LODed by the
+  library field. **Buransh is not in the vegetation library yet:** a garden-built stand-in (`buranshGeometry`, one
+  instanced draw call for leaves, one for stems, ~3k triangles) until the library adds `buransh_*`.
+- **Ground:** the garden no longer makes its own snow ground. `ground.drifts / trodden / footprints` are off; the town's
+  snow and footpath material system (worktree-terrain) will provide them. The garden only places data: fallen leaves,
+  petals, moss, exposed stones (`stonesExposed`), contact shadows.
+- **Pine cones (hero):** three levels: hero (~2.6k triangles, 91 curled open scales, dark base to warm brown to light
+  tips, a slight resin sheen) for the basket heap, the log bench and the poetry stool; mid (~1.3k) on the ground; low
+  (~0.4k) beyond 9 m. Dusted with snow on the upper scale tips when lying outside; some half-sunk under the pines.
+- **Details:** carved Himachali apron boards (scallops, drops, pierced rosettes) under the plank and carved benches; a
+  small stack of split firewood; wind chimes (brass tubes, carved disc, sail) hanging in the padam with a slow sway; a
+  small leather book of poems and two cones on a turned stool (`stool-turned`, library) beside the chair.
+- **Animation:** the library's shared wind sway (`vegUniforms.uWind`, `uTime`; the preview drives it, the town should own
+  it), now and then a little snow sliding off the bare branches (60 points, one draw call), the chimes' sway, the
+  angithi's ember flicker and smoke.
+- **The angithi (PROPOSED, `garden.angithi`):** a low hand-forged iron brazier with a glowing ember bed, glowing and
+  ash-grey charcoal, a soft glow, a warm pool on the snow, thin smoke; a deodar stump with a folded Gaddi blanket and a
+  low stool with a twill blanket around it (plus stone seat 0). Its warmth is baked into nearby wood, blankets, stones and
+  snow. Prop `angithi` (default **off**; the preview has it **on**, `&angithi=0` or the panel button to compare). When
+  on: `colliders(g, cfg, { angithi: true })` / `COLLIDERS_ANGITHI`, `gardenAnchors(at, g, cfg, { angithi: true })` adds
+  `angithi_seats[]` and `fire_point`, and `gardenLightSource(..., { angithi: true })` makes the fire the garden's one
+  light source (data, `#ff8a3d`, 1.3, 5 m). No real light. Faces are lit by the town's light pool from that source.

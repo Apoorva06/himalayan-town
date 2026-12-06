@@ -4,74 +4,765 @@
   "name": "The Whispering Garden",
   "nameHi": "किस्सों का बाग़",
   "nameHiAlternative": "फुसफुसाता बाग़",
-  "layoutCentre": [-1.65, -34.5],
-  "zone": { "zoneTags": ["quiet"], "quietZone": true, "musicAllowance": 0, "soundAllowance": 0, "centre": [0, -2.6], "radius": [10, 7.5],
-    "note": "Adopted 5 Dec 2026 (user): centre (0, -2.6) local, radii 10 x 7.5, so the back benches and the stone edge are inside. drawing_plan.json still has centre = the layout centre and 9.4 x 6.0: V04 should update it.", "layoutCentre": [0, 0], "layoutRadius": [9.4, 6.0] },
-  "storyteller": { "x": 0.3, "z": -1.7, "rot": 180, "style": "carved", "shawl": true, "platform": true, "lantern": { "dx": 0.62, "dz": 0.18 } },
+  "layoutCentre": [
+    -1.65,
+    -34.5
+  ],
+  "zone": {
+    "zoneTags": [
+      "quiet"
+    ],
+    "quietZone": true,
+    "musicAllowance": 0,
+    "soundAllowance": 0,
+    "centre": [
+      0,
+      -2.6
+    ],
+    "radius": [
+      10,
+      7.5
+    ],
+    "note": "Adopted 5 Dec 2026 (user): centre (0, -2.6) local, radii 10 x 7.5, so the back benches and the stone edge are inside. drawing_plan.json still has centre = the layout centre and 9.4 x 6.0: V04 should update it.",
+    "layoutCentre": [
+      0,
+      0
+    ],
+    "layoutRadius": [
+      9.4,
+      6.0
+    ]
+  },
+  "storyteller": {
+    "x": 0.3,
+    "z": -1.7,
+    "rot": 180,
+    "style": "carved",
+    "shawl": true,
+    "platform": true,
+    "lantern": {
+      "dx": 0.62,
+      "dz": 0.18
+    }
+  },
   "seats": [
-    { "kind": "stone_seat", "x": -3.79, "z": -3.03, "rot": 72, "shape": 0, "size": [0.62, 0.42, 0.5], "blanket": "folded" },
-    { "kind": "sheltered_bench", "x": -3.76, "z": -4.44, "rot": 56, "style": "log", "length": 1.5 },
-    { "kind": "stone_seat", "x": -2.25, "z": -4.95, "rot": 38, "shape": 1, "size": [0.7, 0.38, 0.55] },
-    { "kind": "sheltered_bench", "x": -1.2, "z": -6.05, "rot": 21, "style": "slate_roof", "length": 1.6, "blanket": "draped" },
-    { "kind": "stone_seat", "x": 0.1, "z": -5.55, "rot": 2, "shape": 0, "size": [0.58, 0.45, 0.52], "blanket": "folded" },
-    { "kind": "sheltered_bench", "x": 1.2, "z": -6.55, "rot": -11, "style": "carved_back", "length": 1.55 },
-    { "kind": "stone_seat", "x": 2.45, "z": -5.3, "rot": -31, "shape": 1, "size": [0.66, 0.4, 0.5] },
-    { "kind": "sheltered_bench", "x": 3.68, "z": -4.96, "rot": -46, "style": "plank_back", "length": 1.45 },
-    { "kind": "stone_seat", "x": 4.05, "z": -3.25, "rot": -66, "shape": 0, "size": [0.6, 0.43, 0.56] }
+    {
+      "kind": "stone_seat",
+      "x": -3.79,
+      "z": -3.03,
+      "rot": 72,
+      "shape": 0,
+      "size": [
+        0.62,
+        0.42,
+        0.5
+      ],
+      "blanket": "folded"
+    },
+    {
+      "kind": "sheltered_bench",
+      "x": -3.76,
+      "z": -4.44,
+      "rot": 56,
+      "style": "log",
+      "length": 1.5
+    },
+    {
+      "kind": "stone_seat",
+      "x": -2.25,
+      "z": -4.95,
+      "rot": 38,
+      "shape": 1,
+      "size": [
+        0.7,
+        0.38,
+        0.55
+      ]
+    },
+    {
+      "kind": "sheltered_bench",
+      "x": -1.2,
+      "z": -6.05,
+      "rot": 21,
+      "style": "slate_roof",
+      "length": 1.6,
+      "blanket": "draped"
+    },
+    {
+      "kind": "stone_seat",
+      "x": 0.1,
+      "z": -5.55,
+      "rot": 2,
+      "shape": 0,
+      "size": [
+        0.58,
+        0.45,
+        0.52
+      ],
+      "blanket": "folded"
+    },
+    {
+      "kind": "sheltered_bench",
+      "x": 1.2,
+      "z": -6.55,
+      "rot": -11,
+      "style": "carved_back",
+      "length": 1.55
+    },
+    {
+      "kind": "stone_seat",
+      "x": 2.45,
+      "z": -5.3,
+      "rot": -31,
+      "shape": 1,
+      "size": [
+        0.66,
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "kind": "sheltered_bench",
+      "x": 3.68,
+      "z": -4.96,
+      "rot": -46,
+      "style": "plank_back",
+      "length": 1.45
+    },
+    {
+      "kind": "stone_seat",
+      "x": 4.05,
+      "z": -3.25,
+      "rot": -66,
+      "shape": 0,
+      "size": [
+        0.6,
+        0.43,
+        0.56
+      ]
+    }
   ],
   "lanterns": [
-    { "id": "crook-west", "x": -5.61, "z": -2.74, "mount": "crook", "height": 2.05, "rot": 70, "glow": 0.9 },
-    { "id": "post-back", "x": -0.59, "z": -8.04, "mount": "post", "height": 1.75, "rot": 0, "glow": 0.75 },
-    { "id": "stone-east", "x": 5.9, "z": -3.2, "mount": "stone", "height": 0.62, "rot": -60, "glow": 0.8 },
-    { "id": "storyteller", "x": 0.92, "z": -1.52, "mount": "ground", "height": 0, "rot": 20, "glow": 1.0 },
-    { "id": "entrance", "x": -0.95, "z": 0.45, "mount": "ground", "height": 0, "rot": -15, "glow": 0.85 }
+    {
+      "id": "crook-west",
+      "x": -5.61,
+      "z": -2.74,
+      "mount": "crook",
+      "height": 2.05,
+      "rot": 70,
+      "glow": 0.9
+    },
+    {
+      "id": "post-back",
+      "x": -0.59,
+      "z": -8.04,
+      "mount": "post",
+      "height": 1.75,
+      "rot": 0,
+      "glow": 0.75
+    },
+    {
+      "id": "stone-east",
+      "x": 5.9,
+      "z": -3.2,
+      "mount": "stone",
+      "height": 0.62,
+      "rot": -60,
+      "glow": 0.8
+    },
+    {
+      "id": "storyteller",
+      "x": 0.92,
+      "z": -1.52,
+      "mount": "ground",
+      "height": 0,
+      "rot": 20,
+      "glow": 1.0
+    },
+    {
+      "id": "entrance",
+      "x": -0.95,
+      "z": 0.45,
+      "mount": "ground",
+      "height": 0,
+      "rot": -15,
+      "glow": 0.85
+    }
   ],
-  "lightSource": { "lantern": "storyteller", "y": 0.35, "color": "#ffb066", "intensity": 1.1, "distance": 6, "decay": 2, "note": "data only, for the town's 5-light pool; the garden itself never creates a light" },
+  "lightSource": {
+    "lantern": "storyteller",
+    "y": 0.35,
+    "color": "#ffb066",
+    "intensity": 1.1,
+    "distance": 6,
+    "decay": 2,
+    "note": "data only, for the town's 5-light pool; the garden itself never creates a light"
+  },
   "plants": [
-    { "item": "deodar_mature_a", "x": -8.16, "z": -4.78, "rot": 20, "scale": 0.9, "slot": "deodar" },
-    { "item": "sarcococca_clump", "x": -5.98, "z": -6.97, "rot": 40, "slot": "snowy_shrub" },
-    { "item": "deodar_mature_b", "x": -5.24, "z": -8.79, "rot": 140, "scale": 1.0, "slot": "deodar" },
-    { "item": "sarcococca_tall", "x": -1.4, "z": -9.72, "rot": 210, "slot": "snowy_shrub" },
-    { "item": "deodar_mature_b", "x": 2.37, "z": -10.66, "rot": 300, "scale": 0.85, "slot": "deodar" },
-    { "item": "shrub_round", "x": 5.06, "z": -8.25, "rot": 80, "slot": "snowy_shrub" },
-    { "item": "deodar_young", "x": 7.92, "z": -6.1, "rot": 10, "scale": 1.15, "slot": "deodar" },
-    { "item": "sarcococca_low", "x": 8.18, "z": -3.09, "rot": 260, "slot": "snowy_shrub" },
-    { "item": "bluepine_mature", "x": -9.6, "z": -0.9, "rot": 75, "scale": 0.8 },
-    { "item": "bluepine_young", "x": -4.95, "z": -0.15, "rot": 140, "scale": 0.72, "note": "frames the storytelling corner" },
-    { "item": "bluepine_young", "x": 4.75, "z": -0.45, "rot": 20, "scale": 0.84, "note": "frames the storytelling corner" },
-    { "item": "bluepine_young", "x": -2.8, "z": -12.9, "rot": 190, "scale": 1.1 },
-    { "item": "bluepine_mature", "x": 9.9, "z": -9.4, "rot": 330, "scale": 0.7 },
-    { "item": "moss_boulder", "x": -6.9, "z": -5.3, "rot": 30 },
-    { "item": "moss_stone", "x": 6.6, "z": -5.0, "rot": 200 },
-    { "item": "moss_stone", "x": -3.2, "z": -8.3, "rot": 120, "scale": 0.8 },
-    { "item": "fern_small", "x": -6.4, "z": -4.6, "rot": 10 },
-    { "item": "fern_clump", "x": 6.2, "z": -6.6, "rot": 70 },
-    { "item": "grass_tussock", "x": -5.3, "z": -1.5, "rot": 0 },
-    { "item": "grass_tall", "x": -6.8, "z": -2.3, "rot": 50 },
-    { "item": "grass_short", "x": -4.7, "z": -6.3, "rot": 90 },
-    { "item": "grass_tussock", "x": -2.9, "z": -7.4, "rot": 130 },
-    { "item": "grass_tall", "x": 0.6, "z": -8.3, "rot": 170 },
-    { "item": "grass_short", "x": 2.9, "z": -7.6, "rot": 210 },
-    { "item": "grass_tussock", "x": 5.3, "z": -6.9, "rot": 250 },
-    { "item": "grass_tall", "x": 6.9, "z": -2.1, "rot": 290 },
-    { "item": "grass_short", "x": 4.9, "z": -1.2, "rot": 330 },
-    { "item": "grass_tussock", "x": -4.3, "z": 0.5, "rot": 20 },
-    { "item": "grass_short", "x": 1.9, "z": 0.3, "rot": 60 },
-    { "item": "grass_tall", "x": 3.3, "z": -0.2, "rot": 110 }
+    {
+      "item": "bluepine_young",
+      "x": -8.16,
+      "z": -4.78,
+      "rot": 20,
+      "scale": 0.85,
+      "slot": "deodar",
+      "note": "blue pine framing the west edge (the layout tree slots hold the frame pines and the one bare tree)"
+    },
+    {
+      "item": "bluepine_mature",
+      "x": -5.24,
+      "z": -8.79,
+      "rot": 140,
+      "scale": 0.6,
+      "slot": "deodar",
+      "note": "blue pine, back-left, beyond the wall"
+    },
+    {
+      "item": "chinar_young",
+      "x": 2.37,
+      "z": -10.66,
+      "rot": 300,
+      "scale": 0.8,
+      "slot": "deodar",
+      "note": "THE bare deciduous tree: a young chinar sheltering the back benches, snow on its branches"
+    },
+    {
+      "item": "bluepine_young",
+      "x": 7.92,
+      "z": -6.1,
+      "rot": 10,
+      "scale": 0.9,
+      "slot": "deodar",
+      "note": "blue pine framing the east edge"
+    },
+    {
+      "item": "bluepine_young",
+      "x": -6.95,
+      "z": -0.35,
+      "rot": 200,
+      "scale": 0.7,
+      "note": "frames the valley view (west side of the open front)"
+    },
+    {
+      "item": "cherry_mature",
+      "x": 2.05,
+      "z": -0.3,
+      "rot": 25,
+      "scale": 0.72,
+      "note": "PADAM, the heart: beside the storyteller chair, pink blossom catching the lantern and angithi glow; the wind chimes hang in it"
+    },
+    {
+      "item": "buransh",
+      "x": -5.98,
+      "z": -6.97,
+      "rot": 40,
+      "scale": 1.0,
+      "slot": "snowy_shrub",
+      "note": "buransh foliage only (no flowers in December)"
+    },
+    {
+      "item": "buransh",
+      "x": -1.4,
+      "z": -9.72,
+      "rot": 210,
+      "scale": 1.15,
+      "slot": "snowy_shrub"
+    },
+    {
+      "item": "buransh",
+      "x": 5.06,
+      "z": -8.25,
+      "rot": 80,
+      "scale": 0.95,
+      "slot": "snowy_shrub"
+    },
+    {
+      "item": "cotoneaster_upright",
+      "x": 8.18,
+      "z": -3.09,
+      "rot": 260,
+      "scale": 0.9,
+      "slot": "snowy_shrub",
+      "note": "red berries"
+    },
+    {
+      "item": "cotoneaster_mound",
+      "x": 4.35,
+      "z": -5.75,
+      "rot": 30,
+      "scale": 0.8,
+      "note": "red berries behind the plank bench"
+    },
+    {
+      "item": "cotoneaster_spreading",
+      "x": -4.3,
+      "z": -6.35,
+      "rot": 110,
+      "scale": 0.75,
+      "note": "red berries along the inside of the wall"
+    },
+    {
+      "item": "rose_small",
+      "x": -5.9,
+      "z": -1.85,
+      "rot": 60,
+      "scale": 0.8,
+      "note": "wild rose hips by the crook lantern"
+    },
+    {
+      "item": "rose_arching",
+      "x": 1.2,
+      "z": -9.3,
+      "rot": 150,
+      "scale": 0.9,
+      "note": "wild rose hips over the wall"
+    },
+    {
+      "item": "litter_leaves",
+      "x": 1.6,
+      "z": -9.3,
+      "rot": 200
+    },
+    {
+      "item": "litter_leaves",
+      "x": 3.2,
+      "z": -9.9,
+      "rot": 280
+    },
+    {
+      "item": "litter_leaves",
+      "x": -2.6,
+      "z": -6.9,
+      "rot": 60,
+      "scale": 0.8
+    },
+    {
+      "item": "litter_leaves",
+      "x": 4.6,
+      "z": -7.2,
+      "rot": 10,
+      "scale": 0.8
+    },
+    {
+      "item": "litter_leaves",
+      "x": -7.0,
+      "z": -3.4,
+      "rot": 30,
+      "scale": 0.7
+    },
+    {
+      "item": "litter_petals",
+      "x": 1.5,
+      "z": -0.9,
+      "rot": 0,
+      "scale": 0.8
+    },
+    {
+      "item": "litter_petals",
+      "x": 2.8,
+      "z": 0.2,
+      "rot": 90,
+      "scale": 0.9
+    },
+    {
+      "item": "litter_petals",
+      "x": 0.9,
+      "z": -0.1,
+      "rot": 200,
+      "scale": 0.6
+    },
+    {
+      "item": "moss_mat",
+      "x": -6.3,
+      "z": -6.3,
+      "rot": 0
+    },
+    {
+      "item": "moss_mat",
+      "x": 5.6,
+      "z": -7.2,
+      "rot": 70
+    },
+    {
+      "item": "fern_small",
+      "x": -6.4,
+      "z": -4.6,
+      "rot": 10
+    },
+    {
+      "item": "fern_clump",
+      "x": 6.2,
+      "z": -6.6,
+      "rot": 70
+    },
+    {
+      "item": "fern_large",
+      "x": -3.2,
+      "z": -9.0,
+      "rot": 40
+    },
+    {
+      "item": "fern_small",
+      "x": 6.9,
+      "z": -1.9,
+      "rot": 300
+    },
+    {
+      "item": "moss_boulder",
+      "x": -6.9,
+      "z": -5.3,
+      "rot": 30
+    },
+    {
+      "item": "moss_stone",
+      "x": 6.6,
+      "z": -5.0,
+      "rot": 200
+    },
+    {
+      "item": "moss_stone",
+      "x": -3.2,
+      "z": -8.3,
+      "rot": 120,
+      "scale": 0.8
+    },
+    {
+      "item": "grass_tussock",
+      "x": -5.3,
+      "z": -1.5,
+      "rot": 0
+    },
+    {
+      "item": "grass_tall",
+      "x": -6.8,
+      "z": -2.3,
+      "rot": 50
+    },
+    {
+      "item": "grass_short",
+      "x": -4.7,
+      "z": -6.3,
+      "rot": 90
+    },
+    {
+      "item": "grass_tussock",
+      "x": -2.9,
+      "z": -7.4,
+      "rot": 130
+    },
+    {
+      "item": "grass_tall",
+      "x": 0.6,
+      "z": -8.3,
+      "rot": 170
+    },
+    {
+      "item": "grass_short",
+      "x": 2.9,
+      "z": -7.6,
+      "rot": 210
+    },
+    {
+      "item": "grass_tussock",
+      "x": 5.3,
+      "z": -6.9,
+      "rot": 250
+    },
+    {
+      "item": "grass_tall",
+      "x": 6.9,
+      "z": -2.1,
+      "rot": 290
+    },
+    {
+      "item": "grass_short",
+      "x": 4.9,
+      "z": -1.2,
+      "rot": 330
+    },
+    {
+      "item": "grass_tussock",
+      "x": -4.3,
+      "z": 0.5,
+      "rot": 20
+    },
+    {
+      "item": "grass_short",
+      "x": 1.9,
+      "z": 0.3,
+      "rot": 60
+    },
+    {
+      "item": "grass_tall",
+      "x": 3.3,
+      "z": -0.2,
+      "rot": 110
+    }
   ],
-  "edge": { "kind": "dry_stone", "centre": [0.1, -2.0], "radius": 6.8, "fromDeg": 112, "toDeg": 248, "height": 0.46, "width": 0.42, "seed": 11 },
-  "entrance": { "from": [-2.3, 2.2], "via": [-2.0, 0.6], "to": [-1.2, -1.9], "width": 1.1 },
-  "footprints": { "seed": 7, "trails": [
-    { "points": [[-2.35, 1.7], [-2.05, 0.7], [-1.25, -1.7], [-0.3, -3.6], [-1.0, -5.2]] },
-    { "points": [[-2.15, 1.5], [-1.7, 0.2], [0.1, -1.2]] },
-    { "points": [[-1.6, -2.2], [1.5, -3.9], [3.3, -4.5]] }
-  ] },
-  "teaStone": { "x": -2.62, "z": -5.95, "rot": 30, "size": [0.46, 0.3, 0.38], "thermos": true, "cups": 2 },
-  "basket": { "x": -0.5, "z": -1.3, "rot": 15, "cones": 9 },
-  "pots": [ { "x": -0.82, "z": -0.82, "width": 0.36, "plant": "sarcococca_low" }, { "x": 1.42, "z": -0.98, "width": 0.3, "plant": "sarcococca_clump" } ],
-  "platform": { "height": 0.1, "rug": true },
-  "sign": { "x": -3.35, "z": 0.3, "rot": 15, "width": 1.15, "height": 0.46, "postHeight": 1.15, "variant": "kisson",
-    "textures": { "phusphusata": "textures/whispering-garden/sign-phusphusata.ktx2", "kisson": "textures/whispering-garden/sign-kisson.ktx2" } },
-  "snowfall": { "count": 450, "size": 0.03, "speed": 0.55, "radius": 13 },
-  "lod": { "farDistance": 42, "hysteresis": 4 }
+  "edge": {
+    "kind": "dry_stone",
+    "centre": [
+      0.1,
+      -2.0
+    ],
+    "radius": 6.8,
+    "fromDeg": 112,
+    "toDeg": 248,
+    "height": 0.46,
+    "width": 0.42,
+    "seed": 11
+  },
+  "entrance": {
+    "from": [
+      -2.3,
+      2.2
+    ],
+    "via": [
+      -2.0,
+      0.6
+    ],
+    "to": [
+      -1.2,
+      -1.9
+    ],
+    "width": 1.1
+  },
+  "footprints": {
+    "seed": 7,
+    "trails": [
+      {
+        "points": [
+          [
+            -2.35,
+            1.7
+          ],
+          [
+            -2.05,
+            0.7
+          ],
+          [
+            -1.25,
+            -1.7
+          ],
+          [
+            -0.3,
+            -3.6
+          ],
+          [
+            -1.0,
+            -5.2
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -2.15,
+            1.5
+          ],
+          [
+            -1.7,
+            0.2
+          ],
+          [
+            0.1,
+            -1.2
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            -1.6,
+            -2.2
+          ],
+          [
+            1.5,
+            -3.9
+          ],
+          [
+            3.3,
+            -4.5
+          ]
+        ]
+      }
+    ]
+  },
+  "teaStone": {
+    "x": -2.62,
+    "z": -5.95,
+    "rot": 30,
+    "size": [
+      0.46,
+      0.3,
+      0.38
+    ],
+    "thermos": true,
+    "cups": 2
+  },
+  "basket": {
+    "x": -0.5,
+    "z": -1.3,
+    "rot": 15,
+    "cones": 9
+  },
+  "pots": [
+    {
+      "x": -0.82,
+      "z": -0.82,
+      "width": 0.36
+    },
+    {
+      "x": 1.42,
+      "z": -0.98,
+      "width": 0.3
+    }
+  ],
+  "platform": {
+    "height": 0.1,
+    "rug": true
+  },
+  "sign": {
+    "x": -3.35,
+    "z": 0.3,
+    "rot": 15,
+    "width": 1.15,
+    "height": 0.46,
+    "postHeight": 1.15,
+    "variant": "kisson",
+    "textures": {
+      "phusphusata": "textures/whispering-garden/sign-phusphusata.ktx2",
+      "kisson": "textures/whispering-garden/sign-kisson.ktx2"
+    }
+  },
+  "snowfall": {
+    "count": 450,
+    "size": 0.03,
+    "speed": 0.55,
+    "radius": 13
+  },
+  "lod": {
+    "farDistance": 42,
+    "hysteresis": 4
+  },
+  "stonesExposed": [
+    {
+      "x": -7.0,
+      "z": -2.4,
+      "s": 0.22,
+      "rot": 10
+    },
+    {
+      "x": -6.2,
+      "z": -7.6,
+      "s": 0.3,
+      "rot": 70
+    },
+    {
+      "x": -4.1,
+      "z": -9.6,
+      "s": 0.18,
+      "rot": 140
+    },
+    {
+      "x": 0.9,
+      "z": -9.9,
+      "s": 0.26,
+      "rot": 30
+    },
+    {
+      "x": 4.3,
+      "z": -9.2,
+      "s": 0.2,
+      "rot": 200
+    },
+    {
+      "x": 6.9,
+      "z": -4.4,
+      "s": 0.24,
+      "rot": 300
+    },
+    {
+      "x": 7.4,
+      "z": -1.0,
+      "s": 0.17,
+      "rot": 90
+    },
+    {
+      "x": -5.6,
+      "z": 0.6,
+      "s": 0.15,
+      "rot": 20
+    },
+    {
+      "x": 3.8,
+      "z": 1.0,
+      "s": 0.13,
+      "rot": 240
+    },
+    {
+      "x": -8.6,
+      "z": -6.6,
+      "s": 0.28,
+      "rot": 160
+    }
+  ],
+  "ground": {
+    "note": "Snow and footpaths come from the town-wide snow and footpath material system (worktree-terrain). The garden only places its own ground details (fallen leaves, petals, moss, exposed stones) as data. The old garden-made snow (drifts, trodden path, footprints) is kept off here for comparison.",
+    "drifts": false,
+    "trodden": false,
+    "footprints": false
+  },
+  "firewood": {
+    "x": -3.05,
+    "z": -1.55,
+    "rot": 35,
+    "note": "a small stack of split deodar by the angithi"
+  },
+  "stool": {
+    "x": -0.45,
+    "z": -2.2,
+    "rot": 20,
+    "book": true,
+    "note": "a turned stool with a small book of poems"
+  },
+  "chimes": {
+    "tree": "cherry_mature",
+    "dx": -0.7,
+    "dz": -0.2,
+    "y": 2.1,
+    "stringTop": 3.0
+  },
+  "angithi": {
+    "proposed": true,
+    "defaultOn": false,
+    "x": -2.05,
+    "z": -2.55,
+    "rot": 15,
+    "seats": [
+      {
+        "kind": "stump",
+        "x": -2.55,
+        "z": -1.5,
+        "rot": 160,
+        "blanket": "folded"
+      },
+      {
+        "kind": "stool",
+        "x": -1.05,
+        "z": -2.95,
+        "rot": -110,
+        "blanket": "draped"
+      }
+    ],
+    "light": {
+      "y": 0.3,
+      "color": "#ff8a3d",
+      "intensity": 1.3,
+      "distance": 5,
+      "decay": 2
+    },
+    "note": "PROPOSED, not an approved placement: a low iron brazier with embers in the open air, two low seats with blankets (plus stone seat 0). Toggle: garden.angithi (prop angithi), default off in the town, on in the preview."
+  },
+  "plantsNote": "User decision 6 Dec 2026: padam (wild cherry) is the heart beside the chair; one bare deciduous tree (young chinar) shelters the seating; buransh (foliage only) for winter green; cotoneaster berries and wild rose hips as red accents by the benches and wall; dry golden grass and frosted ferns at the edges; moss and fallen leaves; a few blue pines frame the edges and the valley view. No harsingar, no sweet box, no deodar (that is the Misty Grove)."
 }

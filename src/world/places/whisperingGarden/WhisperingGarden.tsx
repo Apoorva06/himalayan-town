@@ -15,15 +15,15 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { createEmissiveMaterial, createTownMaterial, initLibraryTextures } from '../../../materials';
-import { DEG, GARDEN, resolveGarden, type GardenConfig, type LayoutSlot } from '../../config/whisperingGarden';
+import { DEG, GARDEN, resolveGarden, type GardenConfig, type LayoutSlot, type ResolvedGarden } from '../../config/whisperingGarden';
 import { Falling } from '../../weather/Falling';
 import { seeded } from '../../seeded';
 import { VegetationField } from '../../vegetation/library/field';
 import { loadVegetation, type VegLibrary } from '../../vegetation/library/loader';
 import { prepareLibraryProp } from '../../town/prepareLibraryProp';
 import {
-  bakeInstances, bakeUniform, bakeVertices, boulder, buildElements, conePlacements, driftGeometry, driftMatrices, edgeStones, footprintMatrices, lanternGeometry,
-  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, withBake, type BakeLight, type MatKey, type Merged,
+  angithiParts, angithiSeatParts, bakeInstances, bakeUniform, bakeVertices, bookParts, boulder, buildElements, chimeParts, firewoodParts, transformBuckets, conePlacements, driftGeometry, driftMatrices, edgeStones, footprintMatrices, lanternGeometry,
+  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, withBake, type BakeLight, type MatKey, type Merged,
 } from './build';
 import { GROUND, footprintTexture, groundTexture, radialTexture, drawSign } from './textures';
 
@@ -41,13 +41,15 @@ export interface WhisperingGardenProps {
   hidden?: GardenElement[];
   /** Sign lettering variant (config sign.textures). */
   signVariant?: string;
+  /** The PROPOSED angithi (garden.angithi): a low iron brazier with embers, smoke and two low seats. Default off. */
+  angithi?: boolean;
   quality?: 'high' | 'low';
   /** Called once the vegetation and props have loaded. */
   onReady?: () => void;
 }
 
 const BASE = import.meta.env.BASE_URL;
-const SPECIES = ['deodar', 'bluepine', 'sarcococca', 'shrub', 'grass', 'moss', 'fern'];
+const SPECIES = ['chinar', 'willow', 'cherry', 'grass', 'moss', 'fern', 'litter', 'deodar', 'bluepine'];
 
 /** Shared materials (library where it has one), each with the baked lantern light. Built once per renderer. */
 function useMaterials() {
@@ -71,13 +73,18 @@ function useMaterials() {
       enamel: createTownMaterial('ceramic-glazed', { override: { tint: '#7c3328' } }),
       flag: createTownMaterial('stone-wall', { override: { brightness: 1.4 } }),
       rug: createTownMaterial('rug-dhurrie', { override: own }),
+      leather: createTownMaterial('leather-aged', { override: own }),
+      paper: createTownMaterial('parchment', { override: own }),
+      brass: createTownMaterial('brass-antique', { override: own }),
     };
     for (const m of Object.values(mats)) withBake(m);
     const stone = withBake(createTownMaterial('stone-rock', { vertexColors: true, override: { brightness: 1.4 } }));
     const edge = withBake(createTownMaterial('stone-wall', { override: own }));
     const pane = createEmissiveMaterial('lamp-flame', { scale: 0.55 });
-    const cone = withBake(new THREE.MeshStandardMaterial({ name: 'garden_pinecone', vertexColors: true, roughness: 0.85, metalness: 0 }));
-    return { mats, stone, edge, pane, cone };
+    // a slight resin sheen on the scales
+    const cone = withBake(new THREE.MeshStandardMaterial({ name: 'garden_pinecone', vertexColors: true, roughness: 0.58, metalness: 0, envMapIntensity: 1.2 }));
+    const leaf = withBake(new THREE.MeshStandardMaterial({ name: 'garden_buransh_leaf', vertexColors: true, roughness: 0.36, metalness: 0, side: THREE.DoubleSide }));
+    return { mats, stone, edge, pane, cone, leaf };
   }, [gl]);
 }
 
@@ -155,10 +162,10 @@ const compose = (x: number, y: number, z: number, ry: number, s: [number, number
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(...s));
 
 export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, glow = 1, vegetation = 'own', snowfall = true, hidden = [],
-  signVariant, quality = 'high', onReady }: WhisperingGardenProps) {
+  signVariant, quality = 'high', onReady, angithi = false }: WhisperingGardenProps) {
   const cfg: GardenConfig = GARDEN;
   const gl = useThree((s) => s.gl);
-  const { mats, stone, edge, pane, cone } = useMaterials();
+  const { mats, stone, edge, pane, cone, leaf } = useMaterials();
   const g = useMemo(() => resolveGarden(slots), [slots]);
   const hide = new Set(hidden);
   const root = useRef<THREE.Group>(null!), close = useRef<THREE.Group>(null!);
@@ -186,9 +193,12 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     const lights: BakeLight[] = poses.map((p) => ({ x: p.x, y: p.y + 0.14 * p.scale, z: p.z, k: p.k * (p.scale < 1 ? 0.8 : 1.15) }));
     return { geo, matrices, mounts: mergeBuckets([mounts.buckets]), pillars, glowPos, glowCol, pools, lights };
   }, [g]);
-  const lights = lantern.lights;
+  // with the angithi on, its embers add their warmth to everything near (baked, like the lanterns)
+  const fire = cfg.angithi;
+  const lights = useMemo(() => (angithi ? [...lantern.lights, { x: fire.x, y: 0.4, z: fire.z, k: 1.5 }] : lantern.lights), [angithi, lantern.lights, fire]);
   // snow takes the warm light more softly (white albedo would turn peach)
   const snowLights = useMemo(() => lights.map((l) => ({ ...l, k: l.k * 0.35 })), [lights]);
+  const coneLights = useMemo(() => lights.map((l) => ({ ...l, k: l.k * 0.15 })), [lights]);
 
   /* ---------- geometry (built once per layout), with the lantern light baked in ---------- */
   const elements = useMemo(() => {
@@ -198,6 +208,12 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     return els;
   }, [g, cfg, lights, lantern.mounts]);
   const fallbackRocks = useMemo(() => [boulder(3), boulder(8)], []);
+  const details = useMemo(() => {
+    const fw = cfg.firewood;
+    const firewood = mergeBuckets([transformBuckets(firewoodParts(), fw.x, fw.z, fw.rot * DEG)]);
+    for (const geo of Object.values(firewood)) if (geo) bakeVertices(geo, lights);
+    return { firewood, book: mergeBuckets([bookParts()]), chimes: mergeBuckets([chimeParts(cfg.chimes.stringTop - cfg.chimes.y)]) };
+  }, [cfg, lights]);
   const edgeStone = useMemo(() => boulder(21, 1, 0.9), []);
   const exposedGeo = useMemo(() => boulder(44, 2, 0.7), []);
   const rocks = useMemo(() => {
@@ -209,13 +225,9 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     }
     const t = cfg.teaStone;
     byShape[1].push(compose(t.x, 0, t.z, t.rot * DEG, [t.size[0] / 2, t.size[1], t.size[2] / 2]));
-    const r = seeded(57), exposed: THREE.Matrix4[] = [];
-    for (const p of g.plants.filter((q) => /^(deodar|bluepine)_/.test(q.item))) {
-      for (let i = 0; i < 2; i++) {
-        const a = r() * Math.PI * 2, d = 1.1 + r() * 1.3, s = 0.12 + r() * 0.2;
-        exposed.push(compose(p.x + Math.sin(a) * d, -s * 0.35, p.z + Math.cos(a) * d, r() * 6, [s * (1 + r()), s * (0.8 + r() * 0.5), s], (r() - 0.5) * 0.3, (r() - 0.5) * 0.3));
-      }
-    }
+    // exposed stones, half-sunk: data (config stonesExposed)
+    const r = seeded(57);
+    const exposed = cfg.stonesExposed.map((e) => compose(e.x, -e.s * 0.35, e.z, e.rot * DEG, [e.s * (1.2 + r() * 0.6), e.s * (0.8 + r() * 0.4), e.s], (r() - 0.5) * 0.3, (r() - 0.5) * 0.3));
     return { byShape, exposed };
   }, [g, cfg]);
   const edgeData = useMemo(() => edgeStones(cfg), [cfg]);
@@ -224,8 +236,15 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
   const cones = useMemo(() => {
     const spots = conePlacements(g, cfg);
     const m = (d: boolean) => spots.filter((c) => c.dusted === d).map((c) => compose(c.x, c.y, c.z, c.yaw, [c.scale, c.scale, c.scale], 0, c.roll));
-    return { dusted: { geo: pineCone(true), list: m(true) }, dry: { geo: pineCone(false), list: m(false) } };
+    // hero cones close up (the basket, the bench, the table), mid ones on the ground, a cheap version beyond 9 m
+    return { dusted: { near: pineCone(true, 'mid'), far: pineCone(true, 'low'), list: m(true) }, dry: { near: pineCone(false, 'hero'), far: pineCone(false, 'low'), list: m(false) },
+      table: [compose(-0.09, 0.012, -0.07, 0.25, [0.8, 0.8, 0.8], 0, 0.04), compose(-0.06, 0.012, 0.08, -0.2, [0.72, 0.72, 0.72], 0, -0.05)] };
   }, [g, cfg]);
+  const buransh = useMemo(() => {
+    const geo = buranshGeometry(7);
+    const list = g.plants.filter((p) => p.item === 'buransh').map((p) => compose(p.x, 0, p.z, (p.rot ?? 0) * DEG, [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1]));
+    return { ...geo, list };
+  }, [g]);
   const steps = useMemo(() => footprintMatrices(cfg), [cfg]);
   const planes = useMemo(() => ({ pool: new THREE.PlaneGeometry(1, 1), foot: new THREE.PlaneGeometry(0.115, 0.29) }), []);
   const tex = useMemo(() => ({ radial: radialTexture(2.2), pool: radialTexture(1.4), foot: footprintTexture(), ground: groundTexture(g, cfg) }), [g, cfg]);
@@ -258,17 +277,21 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
   const face = signFace(cfg);
 
   /* ---------- library props: kahwa cups, the wicker basket, terracotta pots, scanned rocks (all CC0 or own work) ---------- */
-  const [props, setProps] = useState<{ cups: THREE.Object3D[]; basket: THREE.Object3D; pots: THREE.Object3D[];
+  const [props, setProps] = useState<{ cups: THREE.Object3D[]; basket: THREE.Object3D; pots: THREE.Object3D[]; stool: THREE.Object3D | null; stoolTop: number;
     rocks: ({ geo: THREE.BufferGeometry; mat: THREE.Material } | null)[] } | null>(null);
   useEffect(() => {
     const loader = propLoader(gl), url = (n: string) => `${BASE}assets/models/props/${n}.glb`;
     const load = (n: string) => loader.loadAsync(url(n)).catch(() => null);
-    Promise.all(['kahwa-cup', 'basket-wicker', 'pot-terracotta', 'rock-scan-07', 'rock-scan-09'].map(load)).then(([cup, basket, pot, r7, r9]) => setProps({
+    Promise.all(['kahwa-cup', 'basket-wicker', 'pot-terracotta', 'rock-scan-07', 'rock-scan-09', 'stool-turned'].map(load)).then(([cup, basket, pot, r7, r9, stool]) => {
+      const st = stool ? fitProp(stool.scene, 0.34) : null;
+      setProps({
+      stool: st, stoolTop: st ? new THREE.Box3().setFromObject(st).max.y : 0.45,
       cups: cup ? [fitProp(cup.scene, 0.085), fitProp(cup.scene.clone(), 0.085)] : [],
       basket: basket ? fitProp(basket.scene, 0.36) : new THREE.Group(),
       pots: pot ? cfg.pots.map((p, i) => fitProp(i ? pot.scene.clone() : pot.scene, p.width)) : [],
       rocks: [r7 ? unitScan(r7.scene) : null, r9 ? unitScan(r9.scene) : null],
-    }));
+      });
+    });
   }, [gl, cfg]);
 
   /* ---------- vegetation from the shared library (instanced, its own close/medium/far) ---------- */
@@ -281,7 +304,7 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
       const placements: { item: string; x: number; y?: number; z: number; rot: number; scale: number }[] =
         g.plants.map((p) => ({ item: p.item, x: p.x, z: p.z, rot: (p.rot ?? 0) * DEG, scale: p.scale ?? 1 }));
       // sweet box in the terracotta pots (the pot's soil is about 0.6 of its width up)
-      for (const p of cfg.pots) placements.push({ item: p.plant, x: p.x, y: p.width * 0.62, z: p.z, rot: p.x * 3, scale: p.width * 1.3 });
+      for (const p of cfg.pots) if (p.plant) placements.push({ item: p.plant, x: p.x, y: p.width * 0.62, z: p.z, rot: p.x * 3, scale: p.width * 1.3 });
       const field = new VegetationField(lib, placements, { shadows: quality === 'high', blobShadows: quality === 'low', onFar: (id) => lib.ensureBaked(gl, id) });
       // softer card edges close up (alpha to coverage needs MSAA, so the high tier only)
       if (quality === 'high') lib.setAlphaToCoverage(true);
@@ -311,10 +334,11 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
   return (
     <group ref={root} name="whispering-garden" position={position} rotation={[0, rotationY, 0]}>
       {/* ground tone: trodden snow, entrance path, contact shadows, thin snow under the trees */}
+      {/* ground: contact shadows only; snow and paths come from the town's snow and footpath system (cfg.ground) */}
       <mesh name="garden-ground" rotation={[-Math.PI / 2, 0, 0]} position={[GROUND.cx, 0.008, GROUND.cz]} material={groundMat} renderOrder={1}>
         <planeGeometry args={[GROUND.w, GROUND.d]} />
       </mesh>
-      <Instances name="snow-drifts" geo={drifts.geo} mat={snowBaked} list={drifts.list} lights={snowLights} shadow={false} />
+      {cfg.ground.drifts && <Instances name="snow-drifts" geo={drifts.geo} mat={snowBaked} list={drifts.list} lights={snowLights} shadow={false} />}
       {!hide.has('benches') && <MergedMeshes merged={elements.benches} mats={mats} name="benches" />}
       {!hide.has('chair') && <MergedMeshes merged={elements.chair} mats={mats} name="storyteller-chair" />}
       {!hide.has('sign') && (
@@ -354,9 +378,17 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
       )}
       {!hide.has('plants') && veg && <primitive object={veg.field.root} />}
       {!hide.has('plants') && (
+        <group name="buransh">
+          <Instances geo={buransh.wood} mat={mats.bark} list={buransh.list} />
+          <Instances geo={buransh.leaves} mat={leaf} list={buransh.list} lights={lights} />
+        </group>
+      )}
+      <MergedMeshes merged={details.firewood} mats={mats} name="firewood" />
+      {angithi && <Angithi cfg={cfg} mats={mats} lights={lights} glow={glow} tex={tex.radial} pool={planes.pool} poolTex={tex.pool} />}
+      {!hide.has('plants') && (
         <group name="pine-cones">
-          <Instances geo={cones.dusted.geo} mat={cone} list={cones.dusted.list} lights={snowLights} shadow={false} />
-          <Instances geo={cones.dry.geo} mat={cone} list={cones.dry.list} lights={snowLights} shadow={false} />
+          <ConeLod root={root} near={cones.dusted.near} far={cones.dusted.far} mat={cone} list={cones.dusted.list} lights={coneLights} />
+          <ConeLod root={root} near={cones.dry.near} far={cones.dry.far} mat={cone} list={cones.dry.list} lights={coneLights} />
         </group>
       )}
       {props && !hide.has('chair') && props.pots.map((p, i) => <primitive key={i} object={p} position={[cfg.pots[i].x, 0, cfg.pots[i].z]} rotation={[0, i * 2.1, 0]} />)}
@@ -367,7 +399,16 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
           <primitive key={i} object={c} position={[t.x + Math.sin(t.rot * DEG) * 0.02 + (i ? -0.11 : -0.02), t.size[1] - 0.025, t.z + (i ? 0.07 : -0.08)]} rotation={[0, i * 1.9, 0]} />
         ))}
         {props && <primitive object={props.basket} position={[b.x, 0, b.z]} rotation={[0, b.rot * DEG, 0]} />}
-        <Instances name="footprints" geo={planes.foot} mat={footMat} list={steps} shadow={false} order={1} />
+        {props?.stool && (
+          <group position={[cfg.stool.x, 0, cfg.stool.z]} rotation={[0, cfg.stool.rot * DEG, 0]}>
+            <primitive object={props.stool} />
+            {cfg.stool.book && <group position={[0.01, props.stoolTop, 0]} rotation={[0, 0.5, 0]}><MergedMeshes merged={details.book} mats={mats} name="poems" /></group>}
+            <group position={[0, props.stoolTop, 0]}><Instances geo={cones.dry.near} mat={cone} list={cones.table} shadow={false} /></group>
+          </group>
+        )}
+        <Chimes cfg={cfg} g={g} mats={mats} merged={details.chimes} />
+        {vegetation === 'own' && !hide.has('plants') && <BranchSnow g={g} quality={quality} />}
+        {cfg.ground.footprints && <Instances name="footprints" geo={planes.foot} mat={footMat} list={steps} shadow={false} order={1} />}
         {snowfall && (
           <Falling count={quality === 'low' ? Math.round(cfg.snowfall.count / 2) : cfg.snowfall.count} color="#f4f7ff" size={cfg.snowfall.size}
             speed={cfg.snowfall.speed} height={7} area={GARDEN_SNOW_AREA} />
@@ -379,3 +420,138 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
 
 const R = GARDEN.snowfall.radius;
 const GARDEN_SNOW_AREA: [number, number, number, number] = [-R, R, -R - 3, R - 3];
+
+/* ---------- the proposed angithi: iron brazier, embers, smoke, glow, two low seats ---------- */
+function Angithi({ cfg, mats, lights, glow, tex, pool, poolTex }: { cfg: GardenConfig; mats: Record<MatKey, THREE.Material>; lights: BakeLight[];
+  glow: number; tex: THREE.Texture; pool: THREE.BufferGeometry; poolTex: THREE.Texture }) {
+  const a = cfg.angithi;
+  const parts = useMemo(() => {
+    const p = angithiParts();
+    const body = mergeBuckets([transformBuckets(p.buckets, a.x, a.z, a.rot * DEG)]);
+    const seats = mergeBuckets(a.seats.map((s, i) => transformBuckets(angithiSeatParts(s.kind, s.blanket, 70 + i), s.x, s.z, s.rot * DEG)));
+    for (const m of [body, seats]) for (const geo of Object.values(m)) if (geo) bakeVertices(geo, lights);
+    const put = (m: THREE.Matrix4) => new THREE.Matrix4().makeTranslation(a.x, 0, a.z).multiply(new THREE.Matrix4().makeRotationY(a.rot * DEG)).multiply(m);
+    return { body, seats, embers: p.embers, coals: p.coals.map(put), ash: p.ash.map(put) };
+  }, [a, lights]);
+  // ember materials: a deep red bed and brighter coals (emissive; flicker set per frame)
+  const mat = useMemo(() => ({
+    bed: new THREE.MeshStandardMaterial({ color: '#1a0d08', emissive: '#c22a08', emissiveIntensity: 0.9, roughness: 1 }),
+    coal: new THREE.MeshStandardMaterial({ color: '#1c0c06', emissive: '#ff5a14', emissiveIntensity: 1.1, roughness: 1, flatShading: true }),
+    ash: new THREE.MeshStandardMaterial({ color: '#4a4540', emissive: '#5a1606', emissiveIntensity: 0.35, roughness: 1, flatShading: true }),
+    glow: new THREE.PointsMaterial({ size: 1.6, map: tex, color: '#ff7a30', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.6, fog: false }),
+    pool: new THREE.MeshBasicMaterial({ map: poolTex, color: '#ff7a36', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.35, polygonOffset: true, polygonOffsetFactor: -3, fog: false }),
+    smoke: new THREE.PointsMaterial({ size: 0.55, map: tex, color: '#c9c3bb', transparent: true, depthWrite: false, opacity: 0.1, fog: true }),
+  }), [tex, poolTex]);
+  const coalGeo = useMemo(() => new THREE.DodecahedronGeometry(1, 0), []);
+  // smoke: a few soft puffs rising, drifting and thinning; recycled (no allocation per frame)
+  const N = 16;
+  const smoke = useMemo(() => {
+    const pos = new Float32Array(N * 3), age = new Float32Array(N);
+    for (let i = 0; i < N; i++) { age[i] = i / N * 4; pos.set([a.x, 0.4 + age[i] * 0.3, a.z], i * 3); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    return { geo, age };
+  }, [a]);
+  const glowGeo = useMemo(() => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([a.x, 0.42, a.z], 3)), [a]);
+  const poolM = useMemo(() => new THREE.Matrix4().compose(new THREE.Vector3(a.x, 0.021, a.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), new THREE.Vector3(3.2, 3.2, 1)), [a]);
+  useFrame(({ clock }, dt) => {
+    const t = clock.elapsedTime, f = 0.85 + 0.1 * Math.sin(t * 7.3) + 0.06 * Math.sin(t * 13.1 + 1) + 0.04 * Math.sin(t * 2.1);
+    mat.bed.emissiveIntensity = 0.85 * f; mat.coal.emissiveIntensity = 1.1 * f; mat.ash.emissiveIntensity = 0.3 * f;
+    mat.glow.opacity = Math.min(1, 0.55 * f * Math.max(0.6, glow)); mat.pool.opacity = 0.3 * f * Math.max(0.5, glow);
+    const p = smoke.geo.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < N; i++) {
+      smoke.age[i] += Math.min(dt, 0.05);
+      if (smoke.age[i] > 4) smoke.age[i] -= 4;
+      const k = smoke.age[i];
+      p.setXYZ(i, a.x + Math.sin(k * 1.3 + i) * 0.05 * k + k * 0.06, 0.4 + k * 0.32, a.z + Math.cos(k * 0.9 + i * 2) * 0.04 * k);
+    }
+    p.needsUpdate = true;
+  });
+  return (
+    <group name="angithi">
+      <MergedMeshes merged={parts.body} mats={mats} name="angithi-body" />
+      <MergedMeshes merged={parts.seats} mats={mats} name="angithi-seats" />
+      <mesh geometry={parts.embers} material={mat.bed} position={[a.x, 0, a.z]} />
+      <Instances geo={coalGeo} mat={mat.coal} list={parts.coals} shadow={false} />
+      <Instances geo={coalGeo} mat={mat.ash} list={parts.ash} shadow={false} />
+      <points geometry={glowGeo} material={mat.glow} renderOrder={3} />
+      <points geometry={smoke.geo} material={mat.smoke} renderOrder={4} />
+      <Instances geo={pool} mat={mat.pool} list={[poolM]} shadow={false} order={2} />
+    </group>
+  );
+}
+
+/** Wind chimes hanging in the little cherry by the corner: a slow, small sway (no sound here; the sound system owns that). */
+function Chimes({ cfg, g, mats, merged }: { cfg: GardenConfig; g: ResolvedGarden; mats: Record<MatKey, THREE.Material>; merged: Merged }) {
+  const ref = useRef<THREE.Group>(null!);
+  const tree = g.plants.find((p) => p.item === cfg.chimes.tree);
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    const t = clock.elapsedTime;
+    ref.current.rotation.z = 0.05 * Math.sin(t * 0.8) + 0.02 * Math.sin(t * 2.3);
+    ref.current.rotation.x = 0.04 * Math.sin(t * 0.63 + 1);
+  });
+  if (!tree) return null;
+  return (
+    <group ref={ref} name="wind-chimes" position={[tree.x + cfg.chimes.dx, cfg.chimes.stringTop, tree.z + cfg.chimes.dz]}>
+      <group position={[0, -(cfg.chimes.stringTop - cfg.chimes.y), 0]}><MergedMeshes merged={merged} mats={mats} name="chimes" /></group>
+    </group>
+  );
+}
+
+/** Now and then a little snow slides off a branch of the bare trees and falls (60 points, one draw call). */
+function BranchSnow({ g, quality }: { g: ResolvedGarden; quality: 'high' | 'low' }) {
+  const trees = useMemo(() => g.plants.filter((p) => /^(chinar|willow|cherry)/.test(p.item)), [g]);
+  const N = quality === 'low' ? 30 : 60;
+  const st = useMemo(() => {
+    const pos = new Float32Array(N * 3).fill(-50), vel = new Float32Array(N * 3);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    return { geo, vel, next: 2, cursor: 0, r: seeded(5) };
+  }, [N]);
+  const mat = useMemo(() => new THREE.PointsMaterial({ size: 0.035, color: '#f4f7ff', transparent: true, opacity: 0.9, depthWrite: false }), []);
+  useFrame(({ clock }, raw) => {
+    const dt = Math.min(raw, 0.05), p = st.geo.getAttribute('position') as THREE.BufferAttribute;
+    if (clock.elapsedTime > st.next && trees.length) {
+      // a puff of 15 flakes from one branch, 2-4.5 m up
+      const tr = trees[Math.floor(st.r() * trees.length)], a = st.r() * Math.PI * 2, d = 0.6 + st.r() * 1.6, h = 2 + st.r() * 2.5;
+      for (let k = 0; k < 15; k++) {
+        const i = st.cursor; st.cursor = (st.cursor + 1) % N;
+        p.setXYZ(i, tr.x + Math.sin(a) * d + (st.r() - 0.5) * 0.4, h + st.r() * 0.2, tr.z + Math.cos(a) * d + (st.r() - 0.5) * 0.4);
+        st.vel.set([(st.r() - 0.5) * 0.2, -0.3 - st.r() * 0.6, (st.r() - 0.5) * 0.2], i * 3);
+      }
+      st.next = clock.elapsedTime + 3 + st.r() * 6;
+    }
+    for (let i = 0; i < N; i++) {
+      const y = p.getY(i);
+      if (y < -10) continue;
+      st.vel[i * 3 + 1] = Math.max(-1.6, st.vel[i * 3 + 1] - 1.8 * dt);
+      const ny = y + st.vel[i * 3 + 1] * dt;
+      p.setXYZ(i, p.getX(i) + st.vel[i * 3] * dt, ny < 0 ? -50 : ny, p.getZ(i) + st.vel[i * 3 + 2] * dt);
+    }
+    p.needsUpdate = true;
+  });
+  return <points name="branch-snow" geometry={st.geo} material={mat} frustumCulled={false} />;
+}
+
+/** Cones with a close version and a cheap one beyond 9 m from the cluster (swapped per frame, no React state). */
+function ConeLod({ root, near, far, mat, list, lights }: { root: React.RefObject<THREE.Group>; near: THREE.BufferGeometry; far: THREE.BufferGeometry;
+  mat: THREE.Material; list: THREE.Matrix4[]; lights: BakeLight[] }) {
+  const a = useRef<THREE.Group>(null!), b = useRef<THREE.Group>(null!);
+  const centre = useMemo(() => {
+    const c = new THREE.Vector3(), v = new THREE.Vector3();
+    for (const m of list) c.add(v.setFromMatrixPosition(m));
+    return c.multiplyScalar(1 / Math.max(1, list.length));
+  }, [list]);
+  const cam = useMemo(() => new THREE.Vector3(), []), isFar = useRef(false);
+  useFrame(({ camera }) => {
+    if (!root.current || !a.current) return;
+    cam.copy(camera.position); root.current.worldToLocal(cam);
+    const d = cam.distanceTo(centre), next = isFar.current ? d > 8 : d > 10;
+    if (next !== isFar.current) { isFar.current = next; a.current.visible = !next; b.current.visible = next; }
+  });
+  return (
+    <>
+      <group ref={a}><Instances geo={near} mat={mat} list={list} lights={lights} shadow={false} /></group>
+      <group ref={b} visible={false}><Instances geo={far} mat={mat} list={list} lights={lights} shadow={false} /></group>
+    </>
+  );
+}

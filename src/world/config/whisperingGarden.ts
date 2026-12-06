@@ -28,11 +28,24 @@ export interface GardenConfig {
   footprints: { seed: number; trails: { points: [number, number][] }[] };
   teaStone: { x: number; z: number; rot: number; size: [number, number, number]; thermos: boolean; cups: number };
   basket: { x: number; z: number; rot: number; cones: number };
-  pots: { x: number; z: number; width: number; plant: string }[];
+  pots: { x: number; z: number; width: number; plant?: string }[];
   platform: { height: number; rug: boolean };
+  stonesExposed: { x: number; z: number; s: number; rot: number }[];
+  ground: { drifts: boolean; trodden: boolean; footprints: boolean };
+  firewood: { x: number; z: number; rot: number };
+  stool: { x: number; z: number; rot: number; book: boolean };
+  chimes: { tree: string; dx: number; dz: number; y: number; stringTop: number };
+  angithi: AngithiConfig;
   sign: { x: number; z: number; rot: number; width: number; height: number; postHeight: number; variant: string; textures: Record<string, string> };
   snowfall: { count: number; size: number; speed: number; radius: number };
   lod: { farDistance: number; hysteresis: number };
+}
+
+/** The PROPOSED angithi (low iron brazier) and its two low seats; switchable (garden.angithi), not an approved placement. */
+export interface AngithiConfig {
+  proposed: boolean; defaultOn: boolean; x: number; z: number; rot: number;
+  seats: { kind: 'stump' | 'stool'; x: number; z: number; rot: number; blanket: 'folded' | 'draped' }[];
+  light: { y: number; color: string; intensity: number; distance: number; decay: number };
 }
 
 /** A slot as drawn in docs/layout/proposal/drawing_plan.json (`whisperingGarden.slots`, world metres, rot in degrees). */
@@ -114,7 +127,9 @@ export function resolveGarden(slots?: LayoutSlot[], cfg: GardenConfig = GARDEN):
     const own = bySlot.get(kind) ?? [];
     const given = of(kind);
     if (!given.length) { plants.push(...own); continue; }
-    given.forEach((s, i) => { const base = own[i % Math.max(1, own.length)] ?? { item: kind === 'deodar' ? 'deodar_mature_a' : 'sarcococca_clump', x: 0, z: 0 }; plants.push({ ...base, x: s.x, z: s.z }); });
+    // a slot kind with no configured plants stays empty (the user's choice, 6 Dec: shrub slots wait for a decision)
+    if (!own.length) continue;
+    given.forEach((s, i) => { const base = own[i % own.length]; plants.push({ ...base, x: s.x, z: s.z }); });
   }
   return { storyteller, seats, lanterns, plants };
 }
@@ -139,11 +154,13 @@ export function sitSpots(s: Seat): { x: number; y: number; z: number; facing: nu
 export interface Anchor { id: string; x: number; y: number; z: number; facing: number }
 export interface GardenAnchors {
   storyteller_seat: Anchor; listener_seats: Anchor[]; seats: Anchor[];
+  /** Only with the angithi on: its brazier (fire_point) and the two low seats around it. */
+  angithi_seats: Anchor[]; fire_point: Anchor | null;
   sound_quiet_zone: { kind: 'ellipse'; x: number; z: number; rx: number; rz: number; rotY: number; zoneTags: string[]; musicAllowance: number; soundAllowance: number };
 }
 
 /** Anchors in the local frame, or in the world when `at` is given. `facing` is a heading like rotation.y. */
-export function gardenAnchors(at?: Placement, g: ResolvedGarden = resolveGarden(), cfg: GardenConfig = GARDEN): GardenAnchors {
+export function gardenAnchors(at?: Placement, g: ResolvedGarden = resolveGarden(), cfg: GardenConfig = GARDEN, opts: { angithi?: boolean } = {}): GardenAnchors {
   const put = (id: string, x: number, y: number, z: number, facing: number): Anchor => {
     if (!at) return { id, x, y, z, facing };
     const [wx, wz] = localToWorld(x, z, at);
@@ -153,8 +170,12 @@ export function gardenAnchors(at?: Placement, g: ResolvedGarden = resolveGarden(
   const storyteller_seat = put('storyteller_seat', st.x, SEAT_HEIGHT.chair, st.z, st.rot * DEG);
   const listener_seats = g.seats.flatMap((s, i) => sitSpots(s).map((p, j) => put(`listener_${i}_${j}`, p.x, p.y, p.z, p.facing)));
   const [zx, zz] = at ? localToWorld(cfg.zone.centre[0], cfg.zone.centre[1], at) : cfg.zone.centre;
+  const a = cfg.angithi, on = !!opts.angithi;
+  const angithi_seats = on ? a.seats.map((s, i) => put(`angithi_seat_${i}`, s.x, s.kind === 'stump' ? 0.4 : 0.42, s.z,
+    Math.atan2(a.x - s.x, a.z - s.z))) : [];
   return {
-    storyteller_seat, listener_seats, seats: [storyteller_seat, ...listener_seats],
+    storyteller_seat, listener_seats, seats: [storyteller_seat, ...listener_seats, ...angithi_seats], angithi_seats,
+    fire_point: on ? put('fire_point', a.x, 0.3, a.z, 0) : null,
     sound_quiet_zone: { kind: 'ellipse', x: zx, z: zz, rx: cfg.zone.radius[0], rz: cfg.zone.radius[1], rotY: at?.rotY ?? 0,
       zoneTags: cfg.zone.zoneTags, musicAllowance: cfg.zone.musicAllowance, soundAllowance: cfg.zone.soundAllowance },
   };
@@ -168,7 +189,12 @@ export function inQuietZone(wx: number, wz: number, at: Placement, cfg: GardenCo
 }
 
 /** The one light source the garden declares (data only, for the town's light pool). World when `at` is given. */
-export function gardenLightSource(at?: Placement, g: ResolvedGarden = resolveGarden(), cfg: GardenConfig = GARDEN) {
+export function gardenLightSource(at?: Placement, g: ResolvedGarden = resolveGarden(), cfg: GardenConfig = GARDEN, opts: { angithi?: boolean } = {}) {
+  if (opts.angithi) {
+    // with the angithi on, its fire is the garden's one light source (still data only)
+    const a = cfg.angithi, [x, z] = at ? localToWorld(a.x, a.z, at) : [a.x, a.z];
+    return { id: 'whispering-garden', x, y: a.light.y, z, color: a.light.color, intensity: a.light.intensity, distance: a.light.distance, decay: a.light.decay };
+  }
   const l = g.lanterns.find((x) => x.id === cfg.lightSource.lantern) ?? g.lanterns[0];
   const [x, z] = at ? localToWorld(l.x, l.z, at) : [l.x, l.z];
   const { color, intensity, distance, decay, y } = cfg.lightSource;
@@ -213,7 +239,7 @@ export function edgeSegments(cfg: GardenConfig = GARDEN): { x: number; z: number
 }
 
 /** Everything solid, in the local frame. Rotations (radians) as three.js rotation.y. */
-export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig = GARDEN): Collider[] {
+export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig = GARDEN, opts: { angithi?: boolean } = {}): Collider[] {
   const out: Collider[] = [];
   const st = g.storyteller;
   out.push({ kind: 'box', id: 'storyteller_chair', x: st.x, z: st.z, hx: 0.36, hz: 0.33, rot: st.rot * DEG });
@@ -225,6 +251,12 @@ export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig
   const t = cfg.teaStone;
   for (const [i, p] of cfg.pots.entries()) out.push({ kind: 'circle', id: `pot_${i}`, x: p.x, z: p.z, r: p.width / 2 + 0.02 });
   out.push({ kind: 'circle', id: 'basket', x: cfg.basket.x, z: cfg.basket.z, r: 0.19 });
+  out.push({ kind: 'box', id: 'firewood', x: cfg.firewood.x, z: cfg.firewood.z, hx: 0.36, hz: 0.24, rot: cfg.firewood.rot * DEG });
+  out.push({ kind: 'circle', id: 'stool', x: cfg.stool.x, z: cfg.stool.z, r: 0.2 });
+  if (opts.angithi) {
+    out.push({ kind: 'circle', id: 'angithi', x: cfg.angithi.x, z: cfg.angithi.z, r: 0.36 });
+    for (const [i, s] of cfg.angithi.seats.entries()) out.push({ kind: 'circle', id: `angithi_seat_${i}`, x: s.x, z: s.z, r: 0.22 });
+  }
   out.push({ kind: 'box', id: 'tea_stone', x: t.x, z: t.z, hx: t.size[0] / 2, hz: t.size[2] / 2, rot: t.rot * DEG });
   const sg = cfg.sign, sr = sg.rot * DEG;
   for (const side of [-1, 1]) {
@@ -233,9 +265,9 @@ export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig
   }
   edgeSegments(cfg).forEach((s, i) => out.push({ kind: 'box', id: `edge_${i}`, x: s.x, z: s.z, hx: s.len / 2, hz: cfg.edge.width / 2, rot: s.rot }));
   for (const p of g.plants) {
-    const big = /^(deodar|bluepine)_/.test(p.item);
-    if (big) out.push({ kind: 'circle', id: `trunk_${p.item}`, x: p.x, z: p.z, r: 0.45 * (p.scale ?? 1) });
-    else if (/^(sarcococca|shrub)_/.test(p.item)) out.push({ kind: 'circle', id: `shrub_${p.item}`, x: p.x, z: p.z, r: 0.45 });
+    const big = /^(deodar|bluepine|chinar|willow|cherry|harsingar_(small|mature)|poplar)/.test(p.item);
+    if (big) out.push({ kind: 'circle', id: `trunk_${p.item}`, x: p.x, z: p.z, r: (/^(deodar|bluepine|chinar)/.test(p.item) ? 0.45 : 0.25) * (p.scale ?? 1) });
+    else if (/^(sarcococca|shrub|cotoneaster|viburnum|rose)_|^buransh/.test(p.item)) out.push({ kind: 'circle', id: `shrub_${p.item}`, x: p.x, z: p.z, r: 0.45 });
   }
   return out;
 }
@@ -260,6 +292,8 @@ export function blockedWorld(wx: number, wz: number, at: Placement, r = 0.3, lis
 }
 
 export const COLLIDERS = colliders();
+/** The colliders with the proposed angithi and its seats (when the toggle is on). */
+export const COLLIDERS_ANGITHI = colliders(resolveGarden(), GARDEN, { angithi: true });
 
 /** The garden's plants as vegetation-library placements (local frame, rot in radians) for the town's own field. */
 export function gardenPlants(slots?: LayoutSlot[]) {

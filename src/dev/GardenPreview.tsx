@@ -6,7 +6,7 @@ import { WhisperingGarden, type GardenElement } from '../world/places/whispering
 import { lanternPose } from '../world/places/whisperingGarden/build';
 import { REVIEW_ELEMENTS, type ReviewFile, type Verdict } from '../world/places/whisperingGarden/review';
 import reviewFile from '../world/config/whisperingGardenReview.json';
-import { GARDEN, blockedLocal, gardenAnchors, resolveGarden } from '../world/config/whisperingGarden';
+import { COLLIDERS, COLLIDERS_ANGITHI, GARDEN, blockedLocal, gardenAnchors, resolveGarden } from '../world/config/whisperingGarden';
 import { setLanterns, vegUniforms } from '../world/vegetation/library/material';
 import { Avatar } from '../player/Avatar';
 import { AVATAR_HEIGHT } from '../player/avatarSize';
@@ -23,14 +23,16 @@ type Time = 'dusk' | 'twilight' | 'night' | 'evening';
 const QUALITY = params.get('q') === 'low' ? 'low' : 'high';
 const SHOT = params.get('shot');
 const EYE = params.get('eye') === '1';
+// garden.angithi: the PROPOSED brazier, on by default here so it can be compared (&angithi=0 or the button)
+const ANGITHI = params.get('angithi') !== '0';
 
 /** Review cameras (garden local frame). */
 export const SHOTS: Record<string, { pos: [number, number, number]; look: [number, number, number]; fov: number }> = {
   entrance: { pos: [-2.25, 1.6, 2.4], look: [0.2, 0.9, -4.5], fov: 55 },
-  corner: { pos: [-0.35, 1.45, -4.45], look: [0.35, 0.72, -1.45], fov: 52 },
+  corner: { pos: [-0.2, 1.5, -4.75], look: [-0.55, 0.62, -1.75], fov: 60 },
   pergola: { pos: [0.55, 1.55, -3.55], look: [-1.25, 1.05, -6.1], fov: 52 },
   seated: { pos: [-1.05, 1.18, -5.75], look: [0.3, 0.85, -1.5], fov: 58 },
-  cones: { pos: [-1.2, 0.72, -2.25], look: [-0.5, 0.16, -1.3], fov: 42 },
+  cones: { pos: [-1.3, 0.95, -2.95], look: [-0.48, 0.28, -1.7], fov: 44 },
   chair: { pos: [1.15, 1.25, -2.95], look: [0.3, 0.85, -1.62], fov: 44 },
   overview: { pos: [3.5, 5.2, 9.5], look: [-0.2, 0.4, -4.2], fov: 50 },
   far: { pos: [4, 4, 46], look: [0, 1, -3], fov: 35 },
@@ -74,7 +76,7 @@ function Walker({ shot }: { shot: string | null }) {
     walker.heading += Math.max(-1, Math.min(1, input.turn + input.joyTurn)) * 2.0 * dt;
     const fwd = Math.max(-1, Math.min(1, input.forward + input.joyForward)), speed = (input.run ? 3.8 : 1.6) * fwd;
     const nx = walker.x + Math.sin(walker.heading) * speed * dt, nz = walker.z + Math.cos(walker.heading) * speed * dt;
-    const free = (x: number, z: number) => !blockedLocal(x, z, 0.3) && Math.abs(x) < 30 && Math.abs(z + 3) < 30;
+    const free = (x: number, z: number) => !blockedLocal(x, z, 0.3, ANGITHI ? COLLIDERS_ANGITHI : COLLIDERS) && Math.abs(x) < 30 && Math.abs(z + 3) < 30;
     if (free(nx, nz)) { walker.x = nx; walker.z = nz; } else if (free(nx, walker.z)) walker.x = nx; else if (free(walker.x, nz)) walker.z = nz;
     body.current.position.set(walker.x, 0, walker.z);
     body.current.rotation.y = walker.heading;
@@ -101,6 +103,12 @@ function ShotCamera({ shot }: { shot: string | null }) {
     (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
     camera.lookAt(...s.look);
   }, [camera, shot]);
+  return null;
+}
+
+/** Advances the vegetation library's shared clock (its wind sway), as the town's clock will. */
+function VegClock() {
+  useFrame((_, dt) => { vegUniforms.uTime.value += Math.min(dt, 0.1); });
   return null;
 }
 
@@ -159,6 +167,7 @@ function Lighting({ time }: { time: Time }) {
     scene.background = t.sky ? null : new THREE.Color(t.bg);
     vegUniforms.uSunColor.value.set(t.dir.color);
     vegUniforms.uSnow.value = 0.7; // a little more snow resting on the tiers than the library default (0.55)
+    vegUniforms.uWind.value = 0.35; // gentle branch sway (the library's shared wind; the town will own this)
     // lanterns tint nearby foliage (the vegetation shader's fake lantern term, no real light)
     const g = resolveGarden();
     setLanterns(g.lanterns.slice(0, 4).map((l) => { const p = lanternPose(l); return { x: p.x, y: p.y + 0.15, z: p.z, intensity: 0.6 * t.glow * l.glow }; }));
@@ -181,7 +190,8 @@ function loadReview(): ReviewFile {
   return reviewFile as ReviewFile;
 }
 
-function ReviewPanel({ review, setReview, signVariant, setSignVariant }: { review: ReviewFile; setReview: (r: ReviewFile) => void; signVariant: string; setSignVariant: (v: string) => void }) {
+function ReviewPanel({ review, setReview, signVariant, setSignVariant, angithi, setAngithi }: { review: ReviewFile; setReview: (r: ReviewFile) => void; signVariant: string;
+  setSignVariant: (v: string) => void; angithi: boolean; setAngithi: (v: boolean) => void }) {
   const [status, setStatus] = useState('');
   const set = (k: GardenElement, verdict: Verdict) => setReview({ ...review, items: { ...review.items, [k]: { ...review.items[k], verdict } } });
   const note = (k: GardenElement, text: string) => setReview({ ...review, items: { ...review.items, [k]: { ...review.items[k], note: text } } });
@@ -211,6 +221,7 @@ function ReviewPanel({ review, setReview, signVariant, setSignVariant }: { revie
           <input value={review.items[k].note} onChange={(e) => note(k, e.target.value)} placeholder="note" style={{ width: '100%', marginTop: 2, fontSize: 11, background: '#222', color: '#eee', border: '1px solid #444' }} />
         </div>
       ))}
+      <div style={{ margin: '6px 0' }}>Angithi (proposed): <button onClick={() => setAngithi(!angithi)} style={{ fontSize: 11, background: angithi ? '#f0c060' : '#333', color: angithi ? '#111' : '#ddd', border: 0, borderRadius: 3 }}>{angithi ? 'on' : 'off'}</button></div>
       <div style={{ margin: '6px 0' }}>Sign: {['kisson', 'phusphusata'].map((v) => (
         <button key={v} onClick={() => setSignVariant(v)} style={{ fontSize: 11, marginLeft: 4, background: signVariant === v ? '#f0c060' : '#333', color: signVariant === v ? '#111' : '#ddd', border: 0, borderRadius: 3 }}>
           {v === 'phusphusata' ? 'फुसफुसाता बाग़' : 'किस्सों का बाग़'}
@@ -228,9 +239,10 @@ export default function GardenPreview() {
   const [shot, setShot] = useState<string | null>(SHOT);
   const [review, setReview] = useState<ReviewFile>(loadReview);
   const [signVariant, setSignVariant] = useState(GARDEN.sign.variant);
+  const [angithi, setAngithi] = useState(ANGITHI);
   const [hud, setHud] = useState('');
   const hidden = REVIEW_ELEMENTS.filter((k) => review.items[k].verdict === 'rejected');
-  const anchors = useMemo(() => gardenAnchors(), []);
+  const anchors = useMemo(() => gardenAnchors(undefined, undefined, undefined, { angithi }), [angithi]);
   const onReady = useCallback(() => { setTimeout(() => { stats.ready = true; }, 1200); }, []);
   (window as unknown as { __gardenSet: (t: Time, s: string | null) => void }).__gardenSet = (t, s) => { setTime(t); setShot(s); };
   useEffect(() => {
@@ -245,10 +257,12 @@ export default function GardenPreview() {
         camera={{ position: [-2.2, 1.85, 4.8], fov: 55, far: 400, near: 0.05 }}>
         <Lighting time={time} />
         <Surroundings time={time} />
-        <WhisperingGarden glow={TIMES[time].glow} hidden={hidden} signVariant={signVariant} quality={QUALITY} onReady={onReady} />
+        <WhisperingGarden glow={TIMES[time].glow} hidden={hidden} signVariant={signVariant} quality={QUALITY} onReady={onReady} angithi={angithi} />
+        <VegClock />
         {/* 1.7 m figures: the storyteller seated, three listeners seated, two standing at the edge */}
         {shot !== 'chair' && shot !== 'corner' && shot !== 'cones' && <Figure x={anchors.storyteller_seat.x} y={anchors.storyteller_seat.y} z={anchors.storyteller_seat.z} facing={anchors.storyteller_seat.facing} seated />}
         {shot !== 'pergola' && shot !== 'cones' && [l[1], l[5], l[9]].filter(Boolean).map((a, i) => <Figure key={i} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
+        {anchors.angithi_seats.map((a, i) => i === 0 && shot !== 'corner' && <Figure key={`ag${i}`} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
         <Figure x={-4.9} z={-1.2} facing={2.1} />
         <Figure x={4.6} z={-1.9} facing={-2.0} />
         <Walker shot={shot} />
@@ -269,7 +283,7 @@ export default function GardenPreview() {
             ))}</div>
             <div style={{ fontSize: 12, marginTop: 4, fontFamily: 'monospace' }}>{hud}</div>
           </div>
-          <ReviewPanel review={review} setReview={setReview} signVariant={signVariant} setSignVariant={setSignVariant} />
+          <ReviewPanel review={review} setReview={setReview} signVariant={signVariant} setSignVariant={setSignVariant} angithi={angithi} setAngithi={setAngithi} />
         </>
       )}
     </div>

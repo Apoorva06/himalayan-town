@@ -52,7 +52,7 @@ describe('whispering garden: config', () => {
     expect(filled.lanterns.slice(0, 3).map((l) => [l.x, l.z])).toEqual(own.lanterns.slice(0, 3).map((l) => [l.x, l.z]));
     // bench styles stay different when slots move; pines, grass and cones are kept
     expect(new Set(filled.seats.filter((s) => s.style).map((s) => s.style)).size).toBe(4);
-    expect(filled.plants.filter((p) => p.item.startsWith('bluepine')).length).toBe(5);
+    expect(filled.plants.filter((p) => p.item.startsWith('bluepine')).length).toBe(4);
     // modelled pine cones: clusters under every blue pine, on the wall, on the log bench and a heap in the basket
     const cones = conePlacements(filled, GARDEN);
     expect(cones.length).toBeGreaterThanOrEqual(30);
@@ -140,6 +140,39 @@ describe('whispering garden: colliders', () => {
   });
 });
 
+describe('whispering garden: vegetation identity and the proposed angithi', () => {
+  it('follows the user decision of 6 Dec: padam heart, one bare tree, buransh, red accents, pines only as a frame', () => {
+    const items = GARDEN.plants.map((p) => p.item);
+    expect(items.some((i) => /^(harsingar|sarcococca|deodar|silverfir)/.test(i))).toBe(false);
+    const padam = GARDEN.plants.filter((p) => p.item.startsWith('cherry_'));
+    expect(padam.length).toBe(1);
+    expect(Math.hypot(padam[0].x - GARDEN.storyteller.x, padam[0].z - GARDEN.storyteller.z)).toBeLessThan(2.5);
+    expect(GARDEN.plants.filter((p) => /^(chinar|willow|poplar)_/.test(p.item)).length).toBe(1);
+    expect(items.filter((i) => i === 'buransh').length).toBeGreaterThanOrEqual(2);
+    expect(items.filter((i) => /^(cotoneaster|rose)_/.test(i)).length).toBeGreaterThanOrEqual(3);
+    // pines frame the garden: none inside the circle of seats (more than 5.5 m from the seats' centre)
+    for (const p of GARDEN.plants.filter((q) => q.item.startsWith('bluepine'))) expect(Math.hypot(p.x - 0.1, p.z + 3.6)).toBeGreaterThan(5.5);
+  });
+
+  it('the angithi is switchable: colliders, anchors and the light source only change when it is on', () => {
+    const off = colliders(), on = colliders(resolveGarden(), GARDEN, { angithi: true });
+    expect(off.some((c) => c.id === 'angithi')).toBe(false);
+    expect(on.filter((c) => c.id.startsWith('angithi')).length).toBe(1 + GARDEN.angithi.seats.length);
+    expect(gardenAnchors().angithi_seats.length).toBe(0);
+    const a = gardenAnchors(undefined, undefined, undefined, { angithi: true });
+    expect(a.angithi_seats.length).toBe(2);
+    expect(a.fire_point).not.toBeNull();
+    for (const s of a.angithi_seats) expect(blockedLocal(s.x + Math.sin(s.facing) * -0.55, s.z + Math.cos(s.facing) * -0.55, 0.2, on)).toBe(false);
+    expect(gardenLightSource(undefined, undefined, undefined, { angithi: true }).y).toBeCloseTo(GARDEN.angithi.light.y);
+    expect(GARDEN.angithi.proposed).toBe(true);
+    expect(GARDEN.angithi.defaultOn).toBe(false);
+  });
+
+  it('leaves snow and paths to the town system (no garden-made snow ground)', () => {
+    expect(GARDEN.ground).toEqual(expect.objectContaining({ drifts: false, trodden: false, footprints: false }));
+  });
+});
+
 describe('whispering garden: lights and data', () => {
   it('creates no real lights (fake glow only) and declares exactly one light source as data', () => {
     const dir = path.join(ROOT, 'src/world/places/whisperingGarden');
@@ -160,8 +193,9 @@ describe('whispering garden: lights and data', () => {
   it('builds: triangle counts per element (numbers for the report)', () => {
     const els = buildElements(resolveGarden(), GARDEN);
     const tris = (m: Record<string, THREE.BufferGeometry | undefined>) => Object.values(m).reduce((n, g) => n + (g ? g.getAttribute('position').count / 3 : 0), 0);
-    expect(pineCone(true).getAttribute('position').count / 3).toBeLessThan(900);
-    const counts = { cone: pineCone(true).getAttribute('position').count / 3, benches: tris(els.benches), chair: tris(els.chair), stones: tris(els.stones), sign: tris(els.sign), lantern: lanternGeometry().frame.getAttribute('position').count / 3, edgeStones: edgeStones(GARDEN).stones.length };
+    const tri = (d: 'hero' | 'mid' | 'low') => pineCone(true, d).getAttribute('position').count / 3;
+    expect(tri('hero')).toBeLessThan(4000); expect(tri('mid')).toBeLessThan(1500); expect(tri('low')).toBeLessThan(600);
+    const counts = { coneHero: tri('hero'), coneMid: tri('mid'), coneLow: tri('low'), benches: tris(els.benches), chair: tris(els.chair), stones: tris(els.stones), sign: tris(els.sign), lantern: lanternGeometry().frame.getAttribute('position').count / 3, edgeStones: edgeStones(GARDEN).stones.length };
     console.log('whispering garden triangles', counts);
     expect(counts.benches).toBeGreaterThan(500);
     expect(counts.benches + counts.chair + counts.stones + counts.sign).toBeLessThan(60000);

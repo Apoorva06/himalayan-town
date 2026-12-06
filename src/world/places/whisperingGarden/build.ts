@@ -9,7 +9,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { seeded } from '../../seeded';
 import { DEG, type GardenConfig, type Lantern, type ResolvedGarden, type Seat } from '../../config/whisperingGarden';
 
-export type MatKey = 'weathered' | 'bark' | 'walnut' | 'slate' | 'snow' | 'wool' | 'twill' | 'shawl' | 'iron' | 'enamel' | 'deodar' | 'flag' | 'rug';
+export type MatKey = 'weathered' | 'bark' | 'walnut' | 'slate' | 'snow' | 'wool' | 'twill' | 'shawl' | 'iron' | 'enamel' | 'deodar' | 'flag' | 'rug' | 'leather' | 'paper' | 'brass';
 export type Buckets = Partial<Record<MatKey, THREE.BufferGeometry[]>>;
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3();
@@ -260,6 +260,7 @@ export function benchParts(seat: Seat, seed: number): Buckets {
     // a Kullu-border throw folded over the left arm, falling to both sides
     add(b, 'shawl', place(drape([[0.42, -0.16], [0.6, -0.1], [0.73, -0.05], [0.75, 0.0], [0.73, 0.05], [0.58, 0.1], [0.44, 0.14]], 0.5, seed + 7), [-(L / 2 - 0.02), 0, -0.04], [0, Math.PI / 2, 0]));
     add(b, 'twill', place(cushion(0.44, 0.34, seed + 8), [0.25, H + 0.012, 0.02], [0, 0.12, 0]));
+    add(b, 'deodar', place(carvedApron(L - 0.36, seed + 1), [0, H - 0.2, 0.205]));
     return b;
   }
   // plank_back: two back rails on short posts, arms with snow, a cushion
@@ -274,6 +275,7 @@ export function benchParts(seat: Seat, seed: number): Buckets {
   for (const y of [0.64, 0.8]) add(b, 'weathered', piece(L - 0.04, 0.035, 0.11, 'x', [0, y, -0.22], r, [0.1, 0, 0]));
   add(b, 'snow', place(pillow(L - 0.25, 0.03, 0.05, seed + 9, 0.6), [0.05, 0.875, -0.225]));
   add(b, 'wool', place(cushion(0.42, 0.34, seed + 6), [-0.3, H + 0.012, 0.02], [0, -0.15, 0]));
+  add(b, 'deodar', place(carvedApron(L - 0.36, seed), [0, H - 0.2, 0.205]));
   return b;
 }
 
@@ -523,44 +525,63 @@ export function signFace(cfg: GardenConfig): { w: number; h: number; y: number; 
 
 /* ---------- pine cones (own work): Himalayan blue pine, long, slender, slightly curved ---------- */
 
+export type ConeDetail = 'hero' | 'mid' | 'low';
+const CONE_LEVELS: Record<ConeDetail, { rings: number; per: number; segU: number; segW: number }> = {
+  hero: { rings: 13, per: 7, segU: 3, segW: 1 },   // ~2.6k triangles: close-ups (basket, table, bench)
+  mid: { rings: 11, per: 6, segU: 2, segW: 1 },    // ~1k: on the ground nearby
+  low: { rings: 7, per: 5, segU: 1, segW: 1 },     // ~0.4k: beyond 9 m
+};
+
 /**
- * One cone lying along +x (stalk at x 0, tip at x = length), about 600 triangles: a thin core and rings of woody scales
- * set on a spiral, each tilted open towards the stalk. Vertex colours: dark at the scale base, warm and lighter at the
- * tips; `dusted` adds a light snow dusting on the upper side.
+ * One cone lying along +x (stalk at x 0, tip at x = length): a thin core and spiralled woody scales that lie along the
+ * cone and curl open at their ends (the blue pine's long, open, slightly curved cone). Vertex colours run from dark
+ * at each scale's base through warm brown to a lighter tip; `dusted` puts a light snow dusting on the upper scale tips.
  */
-export function pineCone(dusted: boolean, length = 0.2, seed = 3): THREE.BufferGeometry {
-  const r = seeded(seed), parts: THREE.BufferGeometry[] = [];
-  const axisY = (t: number) => 0.012 * Math.sin(Math.PI * t) * (1 + t);         // a gentle curve
-  const rad = (t: number) => 0.024 * Math.pow(Math.sin(Math.PI * (0.12 + 0.86 * t)), 0.75) * (1 - 0.25 * t);
-  const core = new THREE.CylinderGeometry(0.009, 0.006, length, 6, 1).rotateZ(-Math.PI / 2).translate(length / 2, 0, 0);
-  parts.push(clean(core));
-  // scales: thin plates lying along the cone's surface, their free ends towards the tip, lifted a little open
-  const rings = 11, per = 6;
-  for (let i = 0; i < rings; i++) for (let j = 0; j < per; j++) {
-    const t = 0.04 + (i / (rings - 1)) * 0.88, a = j * (Math.PI * 2 / per) + i * 0.52 + r() * 0.15, rr = rad(t);
-    const len = 0.034 * (1 - 0.3 * t), wid = 0.017 * (1 - 0.35 * t) + rr * 0.2;
-    const sc = new THREE.BoxGeometry(len, 0.0045, wid, 1, 1, 1);
-    // round the plate's outer end (narrower towards its tip) and thicken it a little: the scale's woody apophysis
-    const sp = sc.getAttribute('position');
-    for (let k = 0; k < sp.count; k++) { const u = sp.getX(k) / len + 0.5; sp.setZ(k, sp.getZ(k) * (1 - 0.45 * u * u)); sp.setY(k, sp.getY(k) * (1 + 0.8 * u)); }
+export function pineCone(dusted: boolean, detail: ConeDetail = 'mid', length = 0.21, seed = 3): THREE.BufferGeometry {
+  const r = seeded(seed), parts: THREE.BufferGeometry[] = [], L = CONE_LEVELS[detail];
+  const axisY = (t: number) => 0.014 * Math.sin(Math.PI * t) * (1 + t);         // a gentle curve
+  const rad = (t: number) => 0.025 * Math.pow(Math.sin(Math.PI * (0.1 + 0.88 * t)), 0.7) * (1 - 0.3 * t);
+  const dark = new THREE.Color('#33210f'), warm = new THREE.Color('#8c5f37'), tip = new THREE.Color('#cfa678'), snow = new THREE.Color('#f4f6fa');
+  const c = new THREE.Color();
+  const core = clean(new THREE.CylinderGeometry(0.008, 0.005, length * 1.02, 6, 1).rotateZ(-Math.PI / 2).translate(length / 2, 0, 0));
+  core.setAttribute('color', new THREE.BufferAttribute(new Float32Array(core.getAttribute('position').count * 3).map((_, k) => [dark.r, dark.g, dark.b][k % 3]), 3));
+  parts.push(core);
+  const tmp = new THREE.Vector3(), up = new THREE.Vector3();
+  for (let i = 0; i < L.rings; i++) for (let j = 0; j < L.per; j++) {
+    const t = 0.03 + (i / (L.rings - 1)) * 0.9, a = j * (Math.PI * 2 / L.per) + i * (Math.PI / L.per) * 1.1 + r() * 0.12, rr = rad(t);
+    const len = (0.034 - 0.011 * t) * (0.92 + r() * 0.16), wid = 0.019 * (1 - 0.3 * t) + rr * 0.3, open = 0.16 + r() * 0.1 + (t > 0.85 ? -0.08 : 0);
+    const sc = new THREE.BoxGeometry(len, 0.004, wid, L.segU, 1, L.segW);
+    const sp = sc.getAttribute('position'), cols = new Float32Array(sp.count * 3);
+    for (let k = 0; k < sp.count; k++) {
+      const u = sp.getX(k) / len + 0.5;
+      sp.setZ(k, sp.getZ(k) * (1 - 0.5 * u * u));                          // narrows to a rounded tip
+      sp.setY(k, sp.getY(k) * (1 + 1.3 * u) + 0.12 * len * u * u * u);      // thickens and turns out a little at the end
+      c.copy(dark).lerp(warm, Math.min(1, u * 1.6)).lerp(tip, Math.max(0, u - 0.6) * 2.2);
+      cols.set([c.r, c.g, c.b], k * 3);
+    }
+    sc.setAttribute('color', new THREE.BufferAttribute(cols, 3));
     sc.translate(len / 2, 0, 0);
-    sc.rotateZ(0.32 + r() * 0.18 + (t > 0.85 ? -0.15 : 0));
-    sc.translate(0, rr * 0.82, 0);
+    sc.rotateZ(open);
+    sc.translate(0, rr * 0.72, 0);
     sc.rotateX(a);
-    sc.translate(t * length - len * 0.45, axisY(t), 0);
+    sc.translate(t * length - len * 0.4, axisY(t), 0);
     sc.computeVertexNormals();
     parts.push(clean(sc));
   }
   const g = mergeGeometries(parts)!;
-  const p = g.getAttribute('position'), n = g.getAttribute('normal'), col = new Float32Array(p.count * 3);
-  const dark = new THREE.Color('#3e2a1c'), warm = new THREE.Color('#8a6446'), tip = new THREE.Color('#bf9a76'), snow = new THREE.Color('#f2f5fa'), c = new THREE.Color();
-  for (let i = 0; i < p.count; i++) {
-    const out = Math.hypot(p.getY(i) - axisY(p.getX(i) / length), p.getZ(i)) / 0.032;
-    c.copy(dark).lerp(warm, Math.min(1, out * 1.1)).lerp(tip, Math.max(0, out - 0.8) * 1.5);
-    if (dusted && n.getY(i) > 0.45 && p.getY(i) > 0.004) c.lerp(snow, 0.75);
-    col.set([c.r, c.g, c.b], i * 3);
+  if (dusted) {
+    // snow on the upper-facing scale tips only (as it settles after a light fall)
+    const p = g.getAttribute('position'), n = g.getAttribute('normal'), col = g.getAttribute('color');
+    for (let i = 0; i < p.count; i++) {
+      tmp.set(p.getX(i), p.getY(i) - axisY(p.getX(i) / length), p.getZ(i));
+      const outward = Math.hypot(tmp.y, tmp.z) / 0.03;
+      if (n.getY(i) > 0.35 && tmp.y > 0.004 && outward > 0.55) {
+        c.setRGB(col.getX(i), col.getY(i), col.getZ(i)).lerp(snow, Math.min(0.85, (n.getY(i) - 0.35) * 1.6));
+        col.setXYZ(i, c.r, c.g, c.b);
+      }
+    }
+    void up;
   }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.deleteAttribute('uv');
   g.computeBoundingSphere();
   return g;
@@ -570,13 +591,14 @@ export interface ConeSpot { x: number; y: number; z: number; yaw: number; roll: 
 
 /** Where the cones lie (local): clusters under the blue pines, by bench legs, on the wall, on a bench, a heap in the basket. */
 export function conePlacements(g: ResolvedGarden, cfg: GardenConfig): ConeSpot[] {
+  // (spots: x, y, z, yaw, roll, scale, dusted; the component picks the hero/mid/low geometry by group and distance)
   const r = seeded(91), out: ConeSpot[] = [];
   const lying = (x: number, z: number, sunk = 0) => out.push({ x, y: 0.02 - sunk, z, yaw: r() * Math.PI * 2, roll: (r() - 0.5) * 0.6, scale: 0.85 + r() * 0.35, dusted: true });
   for (const p of g.plants.filter((q) => q.item.startsWith('bluepine_'))) {
     const n = 4 + Math.floor(r() * 3), base = r() * Math.PI * 2;
     for (let i = 0; i < n; i++) {
       const a = base + (r() - 0.5) * 1.6, d = 0.9 + r() * 1.6;   // in a loose cluster on one side, as they fall and roll
-      lying(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d, r() < 0.4 ? 0.012 : 0);
+      lying(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d, r() < 0.5 ? 0.02 + r() * 0.012 : 0); // some half-sunk in the snow
     }
   }
   g.seats.forEach((s, i) => {
@@ -698,4 +720,176 @@ export function withBake<T extends THREE.Material>(m: T): T {
   m.customProgramCacheKey = () => `${prevKey()}-wgbake`;
   m.needsUpdate = true;
   return m;
+}
+
+
+/* ---------- traditional details (own work) ---------- */
+
+/**
+ * A Himachali carved apron board under a bench seat: a scalloped lower edge with a row of pierced rosettes and small
+ * drops, as on old Kullu verandah benches and balcony rails. Width w, 0.14 high, 2.2 cm thick (front face +z).
+ */
+export function carvedApron(w: number, seed = 1): THREE.BufferGeometry {
+  const r = seeded(seed), h = 0.14, s = new THREE.Shape(), n = Math.max(4, Math.round(w / 0.16));
+  s.moveTo(-w / 2, h); s.lineTo(w / 2, h); s.lineTo(w / 2, 0.05);
+  for (let i = n - 1; i >= 0; i--) {
+    const x0 = -w / 2 + ((i + 1) / n) * w, x1 = -w / 2 + (i / n) * w, xm = (x0 + x1) / 2;
+    s.quadraticCurveTo(xm, 0.01 + r() * 0.004, x1, 0.05);   // one scallop
+    if (i) s.lineTo(x1, 0.035);                                 // a little drop between scallops
+    if (i) s.lineTo(x1, 0.05);
+  }
+  s.lineTo(-w / 2, h);
+  for (let i = 0; i < n; i++) {
+    const cx = -w / 2 + ((i + 0.5) / n) * w, hole = new THREE.Path();
+    for (let k = 0; k <= 12; k++) { const a = (k / 12) * Math.PI * 2, rr = k % 2 ? 0.012 : 0.022; const px = cx + Math.cos(a) * rr, py = 0.095 + Math.sin(a) * rr; if (k) hole.lineTo(px, py); else hole.moveTo(px, py); }
+    s.holes.push(hole);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.022, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 1, curveSegments: 5 });
+  g.translate(0, 0, -0.011);
+  return g;
+}
+
+/** A small stack of split firewood (own frame, base on the ground, about 0.7 x 0.45 m): two bearers, three rows. */
+export function firewoodParts(seed = 3): Buckets {
+  const b: Buckets = {}, r = seeded(seed);
+  for (const z of [-0.14, 0.14]) add(b, 'bark', place(new THREE.CylinderGeometry(0.045, 0.05, 0.72, 7), [0, 0.045, z], [0, 0, Math.PI / 2]));
+  const rows = [5, 4, 3];
+  rows.forEach((count, row) => {
+    for (let i = 0; i < count; i++) {
+      const rad = 0.05 + r() * 0.025, x = (i - (count - 1) / 2) * 0.125 + (r() - 0.5) * 0.02;
+      // split logs: 3 to 5 sided pieces with the bark outside, laid across the bearers
+      const geo = new THREE.CylinderGeometry(rad, rad * (0.92 + r() * 0.1), 0.42 + r() * 0.08, 3 + Math.floor(r() * 3), 1);
+      add(b, i % 3 === 1 ? 'weathered' : 'bark', place(geo, [x, 0.13 + row * 0.105, (r() - 0.5) * 0.04], [Math.PI / 2, r() * 6, (r() - 0.5) * 0.08]));
+    }
+  });
+  add(b, 'snow', place(pillow(0.32, 0.05, 0.36, seed, 0.5), [0.02, 0.42, 0]));
+  return b;
+}
+
+/** A small book of poems (closed, a ribbon marker), lying on its back; base at y 0. */
+export function bookParts(): Buckets {
+  const b: Buckets = {};
+  add(b, 'leather', place(timber(0.21, 0.15, 0.006, 'z', 0.002), [0, 0.003, 0]));
+  add(b, 'leather', place(timber(0.21, 0.15, 0.006, 'z', 0.002), [0, 0.025, 0]));
+  add(b, 'leather', place(new THREE.CylinderGeometry(0.0125, 0.0125, 0.21, 8, 1, false, Math.PI, Math.PI), [-0.075, 0.0145, 0], [Math.PI / 2, 0, 0]));
+  add(b, 'paper', place(B(0.142, 0.017, 0.2), [0.003, 0.0145, 0]));
+  add(b, 'shawl', place(B(0.008, 0.001, 0.07), [0.03, 0.002, 0.13], [0, 0.2, 0]));
+  return b;
+}
+
+/** Wind chimes (own frame: the hanging point at y 0, everything below): a carved disc, five brass tubes, a clapper and sail. */
+export function chimeParts(stringLen: number): Buckets {
+  const b: Buckets = {};
+  add(b, 'iron', place(B(0.003, stringLen, 0.003), [0, stringLen / 2, 0]));
+  add(b, 'deodar', place(new THREE.CylinderGeometry(0.055, 0.055, 0.016, 12), [0, -0.01, 0]));
+  const lens = [0.26, 0.22, 0.19, 0.16, 0.13];
+  lens.forEach((len, i) => {
+    const a = (i / lens.length) * Math.PI * 2;
+    add(b, 'iron', place(B(0.0015, 0.05, 0.0015), [Math.cos(a) * 0.042, -0.045, Math.sin(a) * 0.042]));
+    add(b, 'brass', place(new THREE.CylinderGeometry(0.0065, 0.0065, len, 8, 1, true), [Math.cos(a) * 0.042, -0.07 - len / 2, Math.sin(a) * 0.042]));
+  });
+  add(b, 'iron', place(B(0.0015, 0.2, 0.0015), [0, -0.11, 0]));
+  add(b, 'deodar', place(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 10), [0, -0.16, 0]));       // clapper
+  add(b, 'deodar', place(timber(0.09, 0.05, 0.005, 'y', 0.002), [0, -0.26, 0]));                     // wind sail
+  return b;
+}
+
+/** The angithi: a low hand-forged iron brazier (own frame, base on the ground): bowl, rim, three legs, ring handles. */
+export function angithiParts(): { buckets: Buckets; embers: THREE.BufferGeometry; coals: THREE.Matrix4[]; ash: THREE.Matrix4[] } {
+  const b: Buckets = {};
+  const prof = [[0.05, 0.14], [0.16, 0.15], [0.24, 0.19], [0.29, 0.26], [0.31, 0.3], [0.33, 0.31]].map(([x, y]) => new THREE.Vector2(x, y));
+  add(b, 'iron', place(new THREE.LatheGeometry(prof, 18), [0, 0, 0]));
+  add(b, 'iron', place(new THREE.TorusGeometry(0.33, 0.012, 5, 24), [0, 0.31, 0], [Math.PI / 2, 0, 0]));
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + 0.3;
+    add(b, 'iron', place(timber(0.2, 0.025, 0.025, 'y', 0.004), [Math.cos(a) * 0.2, 0.08, Math.sin(a) * 0.2], [Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25]));
+    add(b, 'iron', place(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 8), [Math.cos(a) * 0.23, 0.005, Math.sin(a) * 0.23]));   // feet
+  }
+  for (const s of [-1, 1]) add(b, 'iron', place(new THREE.TorusGeometry(0.045, 0.006, 4, 12), [s * 0.35, 0.28, 0], [0, Math.PI / 2, 0]));
+  // the ember bed: a low mound inside the bowl, and coal lumps on it
+  const embers = new THREE.CircleGeometry(0.26, 18);
+  const p = embers.getAttribute('position');
+  for (let i = 0; i < p.count; i++) { const d = Math.hypot(p.getX(i), p.getY(i)); p.setZ(i, 0.04 * (1 - d / 0.26) + 0.008 * Math.sin(p.getX(i) * 40)); }
+  embers.rotateX(-Math.PI / 2).translate(0, 0.235, 0);
+  embers.computeVertexNormals();
+  // charcoal lumps: most grey with ash, a few glowing through (two instanced sets)
+  const r = seeded(13), coals: THREE.Matrix4[] = [], ash: THREE.Matrix4[] = [];
+  for (let i = 0; i < 34; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 0.21, s = 0.014 + r() * 0.016;
+    const m = new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a) * d, 0.24 + 0.032 * (1 - d / 0.21) + r() * 0.008, Math.sin(a) * d),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3)), new THREE.Vector3(s * 1.3, s * 0.8, s));
+    (i % 3 === 0 ? coals : ash).push(m);
+  }
+  return { buckets: b, embers, coals, ash };
+}
+
+/** The angithi's two low seats: a deodar stump and a three-legged low stool, each with a blanket (own frame each). */
+export function angithiSeatParts(kind: 'stump' | 'stool', blanket: 'folded' | 'draped', seed: number): Buckets {
+  const b: Buckets = {}, r = seeded(seed);
+  if (kind === 'stump') {
+    add(b, 'bark', place(new THREE.CylinderGeometry(0.19, 0.23, 0.38, 12), [0, 0.19, 0]));
+    add(b, 'weathered', place(new THREE.CircleGeometry(0.19, 12), [0, 0.381, 0], [-Math.PI / 2, 0, 0]));
+  } else {
+    add(b, 'weathered', place(new THREE.CylinderGeometry(0.17, 0.17, 0.04, 14), [0, 0.38, 0]));
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2;
+      add(b, 'weathered', place(timber(0.38, 0.035, 0.035, 'y', 0.006), [Math.cos(a) * 0.11, 0.18, Math.sin(a) * 0.11], [Math.sin(a) * 0.18, 0, -Math.cos(a) * 0.18]));
+    }
+  }
+  if (blanket === 'folded') add(b, 'wool', place(pillow(0.36, 0.07, 0.3, seed, 0.15), [0, 0.415, 0], [0, r(), 0]));
+  else add(b, 'twill', place(drape([[0.12, -0.2], [0.33, -0.19], [0.42, -0.1], [0.43, 0.05], [0.4, 0.17], [0.2, 0.2]], 0.42, seed), [0, 0, 0]));
+  return b;
+}
+
+/* ---------- buransh (Rhododendron arboreum), foliage only: a garden-built stand-in for the vegetation library ---------- */
+
+/**
+ * A winter buransh shrub (about 1.3 m): a few crooked woody stems, each ending in rosettes of long, glossy, dark green
+ * leaves that droop and curl in the cold (as buransh leaves do in December); light snow on the uppermost leaves.
+ * No flowers (they open in March). Returns { wood, leaves } (one instanced draw call each).
+ */
+export function buranshGeometry(seed = 7): { wood: THREE.BufferGeometry; leaves: THREE.BufferGeometry } {
+  const r = seeded(seed), wood: THREE.BufferGeometry[] = [], leaves: THREE.BufferGeometry[] = [];
+  const dark = new THREE.Color('#1d3320'), mid = new THREE.Color('#2f4d2c'), rust = new THREE.Color('#6b4a2c'), snow = new THREE.Color('#eef2f6'), c = new THREE.Color();
+  const stems = 7, tips: THREE.Vector3[] = [];
+  for (let i = 0; i < stems; i++) {
+    const a = (i / stems) * Math.PI * 2 + r() * 0.5, lean = 0.25 + r() * 0.35, h = 0.85 + r() * 0.5;
+    const pts = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(Math.cos(a) * lean * 0.3, h * 0.45, Math.sin(a) * lean * 0.3),
+      new THREE.Vector3(Math.cos(a + 0.3) * lean * 0.75, h * 0.8, Math.sin(a + 0.3) * lean * 0.75), new THREE.Vector3(Math.cos(a + 0.2) * lean, h, Math.sin(a + 0.2) * lean)];
+    wood.push(clean(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 6, 0.016, 5, false)));
+    tips.push(pts[3]);
+    if (r() > 0.4) tips.push(pts[2].clone().add(new THREE.Vector3((r() - 0.5) * 0.25, 0.05, (r() - 0.5) * 0.25)));
+  }
+  const top = Math.max(...tips.map((t) => t.y));
+  for (const t of tips) {
+    const n = 8 + Math.floor(r() * 3);
+    for (let k = 0; k < n; k++) {
+      // a leaf: 15 cm, narrow, pointed, folded along the midrib, drooping 35-60 degrees
+      const len = 0.12 + r() * 0.05, w = 0.035 + r() * 0.012;
+      const leaf = new THREE.PlaneGeometry(len, w, 3, 2);
+      const p = leaf.getAttribute('position');
+      for (let i = 0; i < p.count; i++) {
+        const u = p.getX(i) / len + 0.5, v = p.getY(i) / (w / 2);
+        p.setY(i, p.getY(i) * Math.sin(Math.PI * Math.min(1, u * 1.1)) * 1.1);          // pointed both ends, widest near the middle
+        p.setZ(i, Math.abs(v) * 0.008 - u * u * 0.03);                                 // folded midrib, tip curling down
+      }
+      leaf.translate(len / 2, 0, 0).rotateX(-Math.PI / 2);
+      leaf.rotateZ(-(0.6 + r() * 0.45));                                                // droop
+      leaf.rotateY((k / n) * Math.PI * 2 + r() * 0.3);
+      leaf.translate(t.x, t.y, t.z);
+      leaf.computeVertexNormals();
+      const lp = leaf.getAttribute('position'), ln = leaf.getAttribute('normal'), col = new Float32Array(lp.count * 3);
+      const base = r() < 0.12 ? rust : r() < 0.5 ? mid : dark;                        // an old leaf turned rusty here and there
+      for (let i = 0; i < lp.count; i++) {
+        c.copy(base);
+        if (lp.getY(i) > top - 0.18 && Math.abs(ln.getY(i)) > 0.6) c.lerp(snow, 0.55);
+        col.set([c.r, c.g, c.b], i * 3);
+      }
+      leaf.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      leaves.push(clean(leaf));
+    }
+  }
+  const lg = mergeGeometries(leaves)!;
+  lg.deleteAttribute('uv');
+  return { wood: mergeGeometries(wood)!, leaves: lg };
 }
