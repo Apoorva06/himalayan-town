@@ -8,7 +8,7 @@ import venuesFile from '../world/config/materials/catalogue/venues.json';
 import statsFile from '../world/config/materials/catalogue/texture-stats.json';
 import textilesFile from '../world/config/materials/catalogue/textiles.json';
 import { applyOverride, mapFile, validateCatalogue, type Catalogue } from './rules';
-import type { EmissiveDef, MapRole, MaterialDef, Override, TextureSetDef, TextureStats, VenueDef } from './types';
+import type { BandException, EmissiveDef, MapRole, MaterialDef, Override, TextureSetDef, TextureStats, VenueDef } from './types';
 
 export const CATALOGUE: Catalogue = {
   sets: texturesFile.sets as Record<string, TextureSetDef>,
@@ -17,6 +17,7 @@ export const CATALOGUE: Catalogue = {
   emissive: emissiveFile.emissive as EmissiveDef[],
   venues: venuesFile.venues as Record<string, VenueDef>,
   stats: statsFile.sets as unknown as Record<string, TextureStats>,
+  exceptions: (textilesFile as { bandExceptions?: BandException[] }).bandExceptions ?? [],
 };
 export const TEXTURE_ROOT = texturesFile.root;
 export const GLOW_BY_LIGHT = emissiveFile.byLight as Record<'day' | 'dusk' | 'twilight' | 'night', number>;
