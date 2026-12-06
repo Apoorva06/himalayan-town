@@ -19,9 +19,9 @@ import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
-import { obbDistance, setCollisionWorld, type Circle, type OrientedBox } from '../../physics/collision';
-import { townCamera } from '../cameraSpaces';
-import { buildTownCollision } from './colliders';
+import { boxesNear, setCollisionWorld, type Circle } from '../../physics/collision';
+import { setCameraRooms, townCamera } from '../cameraSpaces';
+import { buildTownCollision, townCameraSolid } from './colliders';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
@@ -79,14 +79,7 @@ export const townStats = { trees: currentTrees.length, treesRemoved: TREES.lengt
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
 
-/** The camera may not be inside any building box (below its top), nor inside a camera-only blocker (pure). */
-export function townCameraSolid(boxes: OrientedBox[], x: number, y: number, z: number, margin = 0.3): boolean {
-  for (const o of boxes) {
-    if (y < (o.bottom ?? 0) - 0.1 || y > (o.top ?? 9) + 0.1) continue;
-    if (obbDistance(o, x, z) < margin) return true;
-  }
-  return false;
-}
+export { townCameraSolid } from './colliders';
 
 /**
  * Keeps the collision world, the town camera's solids and the venues' data-only lights in step with the buildings
@@ -106,7 +99,9 @@ function useTownCollision(director: LightDirector) {
     if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
     setCollisionWorld(built.world);
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
-    townCamera.solid = (x, y, z) => townCameraSolid(built.world.boxes, x, y, z);
+    townCamera.solid = (x, y, z) => townCameraSolid(boxesNear(x, z), x, y, z); // grid: only the boxes near the point (A2)
+    // the shared camera's rooms and doors, from every venue present (B1): one camera system, no venue camera code
+    setCameraRooms({ rooms: built.cameraRooms.map((c) => c.room), doors: built.cameraRooms.flatMap((c) => c.doors) });
     for (const [id, v] of Object.entries(venues.current)) {
       const b = buildings.find((x) => x.venue === id);
       if (!b || !v?.lights) continue;
@@ -117,7 +112,7 @@ function useTownCollision(director: LightDirector) {
   useEffect(() => {
     rebuild();
     const off = useTown.subscribe((s, p) => { if (s.version !== p.version) rebuild(); });
-    return () => { off(); setCollisionWorld(null); townCamera.solid = null; };
+    return () => { off(); setCollisionWorld(null); townCamera.solid = null; setCameraRooms(null); };
   }, [rebuild]);
   return useCallback((id: string, v: LoadedVenue | null) => { venues.current[id] = v; rebuild(); }, [rebuild]);
 }

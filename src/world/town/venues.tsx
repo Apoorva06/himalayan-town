@@ -21,6 +21,43 @@ import { KASHMIRI_NATIVE, lampSources, loadKashmiri, navToColliders } from './ka
 import type { Source } from './lightDirector';
 import { lightenSurfaceMaterials } from './lighten';
 import { PARAMS } from '../../app/testMode';
+import { DOORS, ROOMS, type Door, type Room as CameraRoom } from '../cameraSpaces';
+import type { CameraRoomSpec } from './colliders';
+
+/** The two built-in camera rooms (the Mountain Table, the International café), as their venues bring them to the town. */
+const builtInRoom = (id: string): CameraRoomSpec => ({ room: ROOMS.find((r) => r.id === id)!, doors: DOORS.filter((d) => d.room === id) });
+
+/**
+ * The House of Fortune's two rooms for the shared camera (replaces the venue's own cameraPose/collideCamera in the town).
+ * Its local frame: front (veranda) towards +z, the rooms behind the front wall at z = BODY_FRONT. Small rooms (3.1 x 4.4 m):
+ * the camera sits closer (1.7 m) and a little lower. In the camera's way: anything taller than 1.3 m (the bookshelf, the door
+ * leaves). The veranda is open-fronted and stays outdoors for the camera.
+ */
+export function fortuneCameraRooms(c: Mod): CameraRoomSpec[] {
+  const H = c.HOF, front = c.BODY_FRONT as number, T = c.T as number;
+  return (['tarot_room', 'astrology_room'] as const).map((zone) => {
+    const [x0, x1, z0, z1] = H.zones[zone].box as [number, number, number, number];
+    const id = `fortune:${zone}`;
+    const room: CameraRoom = {
+      id, minX: x0, maxX: x1, minZ: z0, maxZ: z1, ceiling: H.heights.ceiling, distance: 1.7, height: 1.95,
+      toLocal: (x, z) => c.toLocal(x, z), toWorld: (x, z) => c.toWorld(x, z),
+      solids: (H.items as { zone: string; box: [number, number, number, number]; h: number }[])
+        .filter((i) => i.zone === zone && i.h >= 1.3).map((i) => ({ minX: i.box[0], maxX: i.box[1], minZ: i.box[2], maxZ: i.box[3], y0: 0, y1: i.h })),
+    };
+    const doors: Door[] = (H.doors as { id: string; room: string; x0: number; x1: number; height: number }[]).filter((d) => d.room === zone)
+      .map((d) => ({ room: id, name: d.id, normal: 'z', outer: front, inward: -1, wall: T, span: [d.x0, d.x1], top: d.height }));
+    return { room, doors };
+  });
+}
+
+/** Chitthi Ghar's room for the shared camera: its local frame (entrance wall at x = -HX, facing -x), the door gap from its
+ * own colliders (entries 3 and 4 are the entrance wall either side of the door), door height 2.3 m (build.ts DOOR_H). */
+export function chitthiCameraRooms(c: Mod): CameraRoomSpec[] {
+  const HX = c.HX as number, HZ = c.HZ as number, T = c.T as number, C = c.COLLIDERS as [number, number, number, number][];
+  const room: CameraRoom = { id: 'chitthiGhar', minX: -HX + T, maxX: HX - T, minZ: -HZ + T, maxZ: HZ - T, ceiling: (c.WH as number) - 0.05,
+    toLocal: (x, z) => c.toLocal(x, z), toWorld: (x, z) => c.toWorld(x, z) };
+  return [{ room, doors: [{ room: 'chitthiGhar', name: 'front', normal: 'x', outer: -HX, inward: 1, wall: T, span: [C[3][3], C[4][2]], top: 2.3 }] }];
+}
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Mod = Record<string, any>;
@@ -65,6 +102,7 @@ const LOADERS: Record<string, Loader> = {
         native: { x: c.MT.centre.x, z: c.MT.centre.z, rotationY: -90 },
         boxes: c.MT_WALLS, rounded: c.MT_ROUNDED, circles: c.MT_CIRCLES as Circle[],
         rooms: [roomOf(inset(c.MT_OUTER, c.MT.wall), c.MT.wallHeight - 0.26)],
+        cameraRooms: [builtInRoom('mountainTable')],
       },
     };
   },
@@ -83,6 +121,7 @@ const LOADERS: Record<string, Loader> = {
           (x, z, r) => stream.inTrench(x, z, r) && !c.onWalkway(x, z),
         ],
         rooms: [roomOf(inset(c.IC_OUTER, c.IC.wall), 2.7)],
+        cameraRooms: [builtInRoom('internationalCafe')],
       },
     };
   },
@@ -111,6 +150,7 @@ const LOADERS: Record<string, Loader> = {
         native: { x: cx, z: cz, rotationY: (c.ROT_Y as number) / (Math.PI / 180) - 90 },
         oriented: (c.COLLIDERS as [number, number, number, number][]).map(local),
         rooms: [{ box: { ...toW(0, 0), hw: c.HX - c.T, hd: c.HZ - c.T, rot: c.ROT_Y }, ceiling: c.WH }],
+        cameraRooms: chitthiCameraRooms(c),
       },
     };
   },
@@ -126,6 +166,8 @@ const LOADERS: Record<string, Loader> = {
         oriented: boxes, circles,
         // the hall's ceiling (camera stays under it; for later room work)
         rooms: [{ box: { x: 0, z: -10.4, hw: 7, hd: 4.4, rot: 0 }, ceiling: 4.1 }],
+        // the hall for the shared camera: its nav boxes carry real heights (columns, lanterns), so they count inside too
+        cameraRooms: [{ room: { id: 'kashmiriHall', minX: -7, maxX: 7, minZ: -14.8, maxZ: -6, ceiling: 4.1, townSolids: true, distance: 3.0, height: 2.2 }, doors: [] }],
       },
       lights: lampSources(loaded.info.lights),
       data: { targets: loaded.info.nav.targets, surfaces: loaded.info.nav.surfaces, soft: loaded.info.nav.soft, spawn: loaded.info.nav.spawn, doorY: loaded.info.nav.doorY },
@@ -147,7 +189,14 @@ const LOADERS: Record<string, Loader> = {
       ownDetail: true,
       colliders: {
         native: { x: cx, z: cz, rotationY: c.HOF.site.rotationYDeg as number },
-        oriented: (c.colliders() as LBox[]).map((b) => { const p = toW((b[0] + b[1]) / 2, (b[2] + b[3]) / 2); return { ...p, hw: (b[1] - b[0]) / 2, hd: (b[3] - b[2]) / 2, rot: rotY, top: 6 }; }),
+        // walls (rounded ends: a visitor aiming a little off a door slides round the jamb into the opening), pillars, and the
+        // furniture at its real height (the camera passes over a bench or a table; it used to treat them as 6 m tall)
+        oriented: (c.colliders() as LBox[]).map((b, i) => {
+          const p = toW((b[0] + b[1]) / 2, (b[2] + b[3]) / 2), walls = (c.wallBoxes() as LBox[]).length, pillars = c.HOF.pillars.length;
+          const top = i < walls + pillars ? 6 : (c.HOF.items[i - walls - pillars]?.h ?? 6);
+          return { ...p, hw: (b[1] - b[0]) / 2, hd: (b[3] - b[2]) / 2, rot: rotY, top, rounded: i < walls };
+        }),
+        cameraRooms: fortuneCameraRooms(c),
       },
       data: { anchors: c.HOF.anchors, blockedWorld: c.blockedWorld, cameraPose: c.cameraPose, collideCamera: c.collideCamera },
     };
