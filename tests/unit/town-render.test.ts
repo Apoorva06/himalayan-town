@@ -61,7 +61,7 @@ describe('venue detail culling', () => {
   });
 });
 
-describe('prepareLibraryProp (local stand-in)', () => {
+describe('prepareLibraryProp (town wrapper over the shared library helper)', () => {
   it('replaces transmission glass with transparent standard glass', () => {
     const glass = new THREE.MeshPhysicalMaterial({ transmission: 1, color: '#ddeeff' });
     const plain = new THREE.MeshStandardMaterial();

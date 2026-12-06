@@ -84,9 +84,14 @@ export interface TextileBlock {
   /** none = plain cloth; own = the library's own design in the colour map; venue = the venue supplies the colour map. */
   pattern: 'none' | 'own' | 'venue';
   fringe: boolean;
-  /** Named colourways a venue may pick as tints (each must stay in the textile band). */
+  /** Named colourways a venue may pick as tints (each must stay in the textile band, or be a named band exception). */
   palette?: Record<string, string>;
+  /** Silk thread: MeshPhysicalMaterial sheen (used only for silk embroidery; everything else stays MeshStandard). */
+  silk?: { sheenColor: string; sheenRoughness: number };
 }
+
+/** A colour approved outside, or at the edge of, its kind's chroma band: its own limit and the reason (textiles.json). */
+export interface BandException { name: string; material: string; tint: string; limit: { c: number; s: number }; approved: string; reason: string }
 
 /** A library material with its textile block (phase 2). */
 export interface TextileDef extends MaterialDef { textile: TextileBlock }
