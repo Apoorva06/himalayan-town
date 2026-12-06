@@ -134,7 +134,8 @@ const GOLD: RGB = [1.0, 0.85, 0.45], ORANGE: RGB = [1.0, 0.55, 0.22], GREEN: RGB
 export function flowerGeometry(kind: string, lite = false): THREE.BufferGeometry {
   // hero (shelves, window, door) and lite (garlands, jewellery) versions; triangle counts in the unit test budget
   switch (kind) {
-    case 'fl-rose': return lite ? roseCard() : roseFace();   // photo rose: crossed cards far, a camera-facing card close
+    case 'fl-rose': case 'fl-bud': case 'fl-five': case 'fl-harsingar':
+      return lite ? roseCard() : roseFace();   // photo cards: crossed far, camera-facing close (rose, five-petal)
     case 'fl-five': {
       const a = puffyRound(0.036, 5, 0.01, 0.007, 2, lite ? 1 : 2);
       const parts = [a, bobble(0.008, 0.008, GOLD, lite ? 5 : 6, 2)];

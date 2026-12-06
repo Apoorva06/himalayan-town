@@ -59,9 +59,32 @@ const res = await page.evaluate(async (src) => {
     kd.data.set([v, v, v, a], i * 4)
   }
   kg.putImageData(kd, 0, 0)
-  return { colour: colour.toDataURL('image/png'), normal: normal.toDataURL('image/png'), card: card.toDataURL('image/png') }
+  // 3. the five-petal card from a CC BY 2.0 photo ("Buttercup I") by Siona Karen (Flickr; approved by the user 6 Dec 2026):
+  // the flower cut from its pale cloth by saturation, the centre filled,
+  // greyscale normalised to a light neutral with the stitch shading kept
+  const cut = async (src, crop, maskFn, cx, cy, rFill) => {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src })
+    const c = cv(N, N), cgx = c.getContext('2d'); cgx.drawImage(im, crop[0], crop[1], crop[2], crop[3], 0, 0, N, N)
+    const dd = cgx.getImageData(0, 0, N, N), on = new Uint8Array(N * N); let s1 = 0, s2 = 0, n = 0
+    for (let i = 0; i < N * N; i++) {
+      const r = dd.data[i * 4], g2 = dd.data[i * 4 + 1], b = dd.data[i * 4 + 2], x = i % N, y = Math.floor(i / N)
+      const inFill = Math.hypot(x - cx * N, y - cy * N) < rFill * N
+      on[i] = inFill || maskFn(r, g2, b) ? 1 : 0
+      if (on[i]) { const l = 0.3 * r + 0.59 * g2 + 0.11 * b; s1 += l; s2 += l * l; n++ }
+    }
+    const m = s1 / n, sd = Math.sqrt(Math.max(1, s2 / n - m * m))
+    for (let i = 0; i < N * N; i++) {
+      const l = 0.3 * dd.data[i * 4] + 0.59 * dd.data[i * 4 + 1] + 0.11 * dd.data[i * 4 + 2], v = Math.max(0, Math.min(255, 255 * (0.76 + ((l - m) / sd) * 0.1)))
+      dd.data.set([v, v, v, on[i] ? 255 : 0], i * 4)
+    }
+    cgx.putImageData(dd, 0, 0)
+    return c.toDataURL('image/png')
+  }
+  const sat = (r, g2, b) => { const mx = Math.max(r, g2, b); return mx ? (mx - Math.min(r, g2, b)) / mx : 0 }
+  const five = await cut('/docs/visual-references/crochet/13-buttercup-i.jpg', [80, 180, 880, 640], (r, g2, b) => sat(r, g2, b) > 0.3, 0.48, 0.5, 0.18)
+  return { colour: colour.toDataURL('image/png'), normal: normal.toDataURL('image/png'), card: card.toDataURL('image/png'), five }
 }, PHOTO)
 await browser.close()
 mkdirSync(OUT, { recursive: true })
-for (const [k, f] of [['colour', 'stitch_color.png'], ['normal', 'stitch_normal.png'], ['card', 'rose_card.png']]) writeFileSync(path.join(OUT, f), Buffer.from(res[k].split(',')[1], 'base64'))
+for (const [k, f] of [['colour', 'stitch_color.png'], ['normal', 'stitch_normal.png'], ['card', 'rose_card.png'], ['five', 'five_card.png']]) writeFileSync(path.join(OUT, f), Buffer.from(res[k].split(',')[1], 'base64'))
 console.log('wrote', OUT)

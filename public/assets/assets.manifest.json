@@ -3142,6 +3142,18 @@
       "license": "CC0-1.0",
       "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): one rose cut out from the white background (alpha, greyscale), used as a crossed-card impostor for garland and jewellery roses. Made by tools/shops/make_crochet_textures.mjs.",
       "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "addedOn": "2026-12-06",
+      "author": "Siona Karen (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/five_card.png",
+      "id": "tex-crochet-five-card",
+      "kind": "texture",
+      "license": "CC-BY-2.0",
+      "attributionText": "\"Buttercup I\" by Siona Karen (https://www.flickr.com/photos/26149290@N02/4544632955), licensed under CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "modifications": "The crocheted flower cut from its cloth (alpha by saturation, the centre filled), greyscale normalised to a light neutral so the shop tints it pastel; used as a card for the five-petal and night-jasmine flowers. Made by tools/shops/make_crochet_textures.mjs. CC BY 2.0 approved by the user on 6 Dec 2026.",
+      "source": "https://www.flickr.com/photos/26149290@N02/4544632955"
     }
   ]
 }

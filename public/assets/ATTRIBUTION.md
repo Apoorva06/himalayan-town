@@ -817,6 +817,15 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: own-work
 - Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
+## tex-crochet-five-card
+
+- File: `textures/crochet/five_card.png`
+- Author: Siona Karen (photo); processing by the Himalayan Town project
+- Licence: CC-BY-2.0
+- Source: https://www.flickr.com/photos/26149290@N02/4544632955
+- Credit: "Buttercup I" by Siona Karen (https://www.flickr.com/photos/26149290@N02/4544632955), licensed under CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- Changes: The crocheted flower cut from its cloth (alpha by saturation, the centre filled), greyscale normalised to a light neutral so the shop tints it pastel; used as a card for the five-petal and night-jasmine flowers. Made by tools/shops/make_crochet_textures.mjs. CC BY 2.0 approved by the user on 6 Dec 2026.
+
 ## tex-crochet-rose-card
 
 - File: `textures/crochet/rose_card.png`
