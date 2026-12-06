@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { useLoader } from '@react-three/fiber';
@@ -73,7 +74,7 @@ function Glows({ spots, texture, facing, colour, scale = 1 }: { spots: Glow[]; t
 function PropModel({ file, x, y, z, ryDeg }: { file: string; x: number; y: number; z: number; ryDeg: number }) {
   const gl = useThree((s) => s.gl);
   const gltf = useLoader(GLTFLoader, `${BASE}assets/${file}`, (l) => {
-    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    atlasLoader ??= sharedKtx2Loader(gl);
     (l as GLTFLoader).setKTX2Loader(atlasLoader).setMeshoptDecoder(MeshoptDecoder);
   });
   const scene = useMemo(() => {
@@ -108,7 +109,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   const signMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_signs', color: '#5a4030', roughness: 0.78, emissive: '#ffffff', emissiveIntensity: 0.06, polygonOffset: true, polygonOffsetFactor: -1 }), []);
   useEffect(() => {
     const use = (t: THREE.Texture) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; signMat.map = t; signMat.emissiveMap = t; signMat.color.set('#ffffff'); signMat.needsUpdate = true; };
-    atlasLoader ??= new KTX2Loader().setTranscoderPath(`${BASE}decoders/basis/`).detectSupport(gl);
+    atlasLoader ??= sharedKtx2Loader(gl);
     atlasLoader.load(`${BASE}assets/${HOF.signAtlas}`, use, undefined, () => {
       const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c);
       const t = new THREE.CanvasTexture(c); use(t);
@@ -129,7 +130,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   // tarot cards: one KTX2 atlas (78 public-domain Rider-Waite-Smith cards + our card back), one merged mesh
   const cardMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_tarot_cards', color: '#e6d7bd', roughness: 0.72, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }), []);
   useEffect(() => {
-    atlasLoader ??= new KTX2Loader().setTranscoderPath(`${BASE}decoders/basis/`).detectSupport(gl);
+    atlasLoader ??= sharedKtx2Loader(gl);
     atlasLoader.load(`${BASE}assets/${HOF.tarotAtlas.file}`, (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       cardMat.map = t; cardMat.color.set('#ffffff'); cardMat.needsUpdate = true;
@@ -138,7 +139,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   // the shared snow set (public/assets/textures/snow, CC0: colour + normal; fine grain and sparkle) on the roof snow
   useEffect(() => {
     const snow = mats.snow as THREE.MeshStandardMaterial;
-    atlasLoader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    atlasLoader ??= sharedKtx2Loader(gl);
     // normal map only: the set's colour map has grey crevices that read as dirt at roof scale; the colour stays bluish white
     for (const [role, slot] of [['normal', 'normalMap']] as const) {
       atlasLoader.load(`${BASE}assets/textures/snow/snow_${role}_1k.ktx2`, (t) => {

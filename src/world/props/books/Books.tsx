@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { ATLAS, cellUV, drawSpineAtlas, loadBookFonts } from './spines';
 import type { BookInstance } from './layout';
 
@@ -65,7 +66,7 @@ function useAtlas(material: THREE.MeshStandardMaterial) {
     if (shared) { shared.waiting.push(use); return; }
     shared = { texture: null, waiting: [use] };
     const done = (t: THREE.Texture) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; shared!.texture = t; shared!.waiting.forEach((f) => f(t)); shared!.waiting = []; };
-    loader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+    loader ??= sharedKtx2Loader(gl);
     loader.load(`${BASE}assets/${ATLAS.file}`, done, undefined, () => {
       const c = document.createElement('canvas'); c.width = ATLAS.width; c.height = ATLAS.height;
       drawSpineAtlas(c); const t = new THREE.CanvasTexture(c); done(t);

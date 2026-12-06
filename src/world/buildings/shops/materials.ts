@@ -5,7 +5,8 @@
  * pools; nothing here is a real light. Signs are lit the same way, a little, so they read at dusk from 20 m.
  */
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../../materials';
 import { ATLAS_SIZE, atlasFile, drawAtlas, loadShopFonts } from './signs';
 import { laceTexture } from './crochet';
@@ -219,7 +220,7 @@ function atlasTexture(gl: THREE.WebGLRenderer): THREE.Texture {
     loadShopFonts().then(() => { drawAtlas(c); t.needsUpdate = true; });
     shopAtlasInfo.source = 'canvas';
   };
-  loader ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
+  loader ??= sharedKtx2Loader(gl);
   loader.load(`${BASE}assets/${atlasFile()}`, (t) => { swap(t); shopAtlasInfo.source = 'ktx2'; }, undefined, useCanvas);
   return holder;
 }

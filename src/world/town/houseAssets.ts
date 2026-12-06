@@ -4,8 +4,9 @@
  * which the house batches draw with instancing. Results are cached; a failed model resolves to null (greybox fallback).
  */
 import * as THREE from 'three';
+import { sharedKtx2Loader } from '../../materials/ktx2';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { HouseModel } from './layout';
 import { CATALOGUE } from '../../materials/catalogue';
@@ -38,7 +39,7 @@ export const loadTimes: Record<string, number> = {};
 /** Must be called once with the renderer (KTX2 picks the GPU's compressed format). */
 export function initHouseLoaders(renderer: THREE.WebGLRenderer): void {
   if (loader) return;
-  ktx2 = new KTX2Loader().setTranscoderPath(DECODER_PATH).detectSupport(renderer);
+  ktx2 = sharedKtx2Loader(renderer);
   loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
 }
 

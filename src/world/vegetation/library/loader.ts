@@ -4,8 +4,8 @@
  * baked here, in the browser, from the close version with the current snow (re-baked when the snow amount changes).
  */
 import * as THREE from 'three';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { libraryMap } from '../../../materials/textureCache';
 import { VEG_CATALOGUE, VEG_SETTINGS, type VegItem } from './catalogue';
@@ -28,7 +28,6 @@ export interface VegLibrary {
   dispose(): void;
 }
 
-const TRANSCODER = '/node_modules/three/examples/jsm/libs/basis/';
 
 /** Quantised positions (meshopt/KHR_mesh_quantization) with their node transform baked into plain floats. */
 function bakeGeometry(mesh: THREE.Mesh, root: THREE.Object3D): THREE.BufferGeometry {
@@ -53,7 +52,7 @@ function attrBytes(g: THREE.BufferGeometry): number {
 export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: string[]): Promise<VegLibrary> {
   const t0 = performance.now();
   const base = import.meta.env.BASE_URL;
-  const ktx2 = new KTX2Loader().setTranscoderPath(TRANSCODER).detectSupport(renderer);
+  const ktx2 = sharedKtx2Loader(renderer);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   let downloadBytes = 0;
   const fetchSize = async (url: string) => {
