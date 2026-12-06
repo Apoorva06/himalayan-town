@@ -25,6 +25,8 @@ export interface ShopStyle {
   loft: 'balcony' | 'window' | 'lattice' | 'gallery' | 'none';
   /** The storefront: glazed bay, open counter or door-and-window; hood; how the sign is mounted; the display furniture. */
   front: { front: 'bay' | 'counter' | 'doorWindow'; hood: 'timber' | 'cloth' | 'slate' | 'none'; signMount: 'fascia' | 'lintel' | 'hanging' | 'painted'; display: 'tables' | 'cabinets' | 'shelves' | 'racks' | 'arches' | 'panels' };
+  /** The wall stone, from the stone study (B grey masonry, C dry-stacked, D dry-stacked greyer). */
+  stone: 'B' | 'C' | 'D';
   /** 1, 1.5 (a low loft) or 2 (a full upper floor, exterior only). */
   storeys: 1 | 1.5 | 2;
   seed: number;
@@ -91,6 +93,7 @@ export function shopsErrors(f: ShopsFile): string[] {
     if (s.theme === 'popup' && !s.popup) out.push(`${at}: pop-up needs its event block`);
     if (!s.palette || !/^#[0-9a-f]{6}$/i.test(s.palette.glow) || !/^#[0-9a-f]{6}$/i.test(s.palette.door)) out.push(`${at}: palette`);
     if (s.style.door !== 1 && s.style.door !== -1) out.push(`${at}: door side`);
+    if (!['B', 'C', 'D'].includes(s.style.stone)) out.push(`${at}: stone`);
     if (![1, 1.5, 2].includes(s.style.storeys) || (s.style.storeys === 1) !== (s.style.loft === 'none')) out.push(`${at}: storeys / loft`);
   }
   return out;

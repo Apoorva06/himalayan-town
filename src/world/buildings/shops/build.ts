@@ -75,7 +75,13 @@ function paint(c: string): string {
 }
 
 /** Builds one shop (close and far versions) in its local frame. */
-export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
+/**
+ * Options for the stone study (stoneTest.ts): courseUV gives each stone course its own part of the texture (the shipped
+ * walls repeat the same band on every course); neutralStone uses grey course tints instead of the warm beige ones.
+ */
+export interface BuildOptions { courseUV?: boolean; neutralStone?: boolean }   // both on by default (the chosen stones); the study's A turns them off
+
+export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = {}): BuiltShop {
   const s = getShop(id), state = resolveState(id, stateIn), f = stateFeatures(state);
   const d = dims(s), { W, hw, hd, T, P, CF, counterH, lintelY, beamY, G, E, openX } = d;
   const st = s.style, r = rng(st.seed);
@@ -106,6 +112,7 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
     return low * deep * corner;
   };
   const add = (g: THREE.BufferGeometry, mat: string, tint = '#ffffff', group: Group = 'shell', bake = true) => k.add(group, mat, g, tint, bake);
+  const stoneJitter = { h: (r() - 0.5) * 0.02, s: (r() - 0.5) * 0.04, l: (r() - 0.5) * 0.04 };
   const jit = (a: number) => (r() - 0.5) * 2 * a;
   const warmWood = ['#ffffff', '#f2e6d8', '#e8dccb'];
 
@@ -123,9 +130,15 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   }
   for (const [y0, y1, kind] of courses) {
     if (kind === 'stone') {
-      const tint = ['#e6e0d6', '#d9d2c6', '#ece4d8'][Math.floor(r() * 3)];
-      for (const sx of [-1, 1]) add(block(sx > 0 ? hw - T : -hw, sx > 0 ? hw : -hw + T, y0, y1, -hd, CF - 0.12), 'stone', tint);
-      add(block(-hw + T, hw - T, y0, y1, -hd, -hd + T), 'stone', tint);
+      // neutral grey course tints with a per-building jitter (two shops with the same stone never look copied)
+      const base = new THREE.Color((opts.neutralStone === false ? ['#e6e0d6', '#d9d2c6', '#ece4d8'] : ['#d6d6d4', '#cbc9c5', '#dedcd8'])[Math.floor(r() * 3)]);
+      const tint = '#' + base.offsetHSL(stoneJitter.h, stoneJitter.s, stoneJitter.l + jit(0.02)).getHexString();
+      const course = (g: THREE.BufferGeometry) => {
+        if (opts.courseUV !== false) { const uv = g.getAttribute('uv') as THREE.BufferAttribute, du = r() * 5, dv = r() * 5; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv); }
+        return g;
+      };
+      for (const sx of [-1, 1]) add(course(block(sx > 0 ? hw - T : -hw, sx > 0 ? hw : -hw + T, y0, y1, -hd, CF - 0.12)), 'stone', tint);
+      add(course(block(-hw + T, hw - T, y0, y1, -hd, -hd + T)), 'stone', tint);
     } else {
       // beams proud of the stone by 3 cm; their ends cross out at the corners by about 10 cm
       const over = 0.1 + jit(0.03), tint = warmWood[Math.floor(r() * 3)];

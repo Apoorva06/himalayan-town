@@ -2381,7 +2381,7 @@
       "author": "Rob Tuytel (Poly Haven)",
       "license": "CC0-1.0",
       "addedOn": "2026-12-01",
-      "modifications": "Resized from the 2K OpenGL normal map to 1024x1024, vectors renormalised, re-encoded as JPEG; then encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. Licence snapshot: assets-src/licences/2026-12-01_stone-grey.pdf",
+      "modifications": "Resized from the 2K OpenGL normal map to 1024x1024, vectors renormalised, re-encoded as JPEG; then encoded to KTX2 with toktx 4.4.2: UASTC quality 2, RDO 4.0, zstd 18, Lanczos-4 mipmaps (1,132,611 bytes; re-encoded 6 Dec 2026 through tools/textures/compress.py with the per-set override in compression.json, because its ETC1S version (315,769 bytes) showed block artefacts as white specular flecks). Licence snapshot: assets-src/licences/2026-12-01_stone-grey.pdf",
       "budget": "texture"
     },
     {
@@ -4023,6 +4023,18 @@
       "addedOn": "2026-12-06",
       "modifications": "Used as a porcelain parakeet figurine on the House of Fortune astrologer's bookshelf (not as Mithu). Decimated from 38,261 to 3,000 triangles and scaled to 18 cm tall with the origin at the base in Blender 5.2; texture resized to 512 px and encoded to KTX2 (ETC1S) and geometry compressed with meshopt by gltf-transform. Source and licence text in assets-src/mithu (git-ignored).",
       "budget": "building"
+    },
+    {
+      "addedOn": "2026-12-06",
+      "author": "Siona Karen (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/five_card.png",
+      "id": "tex-crochet-five-card",
+      "kind": "texture",
+      "license": "CC-BY-2.0",
+      "attributionText": "\"Buttercup I\" by Siona Karen (https://www.flickr.com/photos/26149290@N02/4544632955), licensed under CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "modifications": "The crocheted flower cut from its cloth (alpha by saturation, the centre filled), greyscale normalised to a light neutral so the shop tints it pastel; used as a card for the five-petal and night-jasmine flowers. Made by tools/shops/make_crochet_textures.mjs. CC BY 2.0 approved by the user on 6 Dec 2026.",
+      "source": "https://www.flickr.com/photos/26149290@N02/4544632955"
     }
   ]
 }

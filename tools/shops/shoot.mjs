@@ -26,17 +26,19 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
 page.on('pageerror', (e) => errors.push(String(e)))
 const log = []
 for (const spec of shots) {
-  const m = spec.match(/^([^@#~]+)(?:#([a-z_]+))?(?:@([a-z]+))?(~low)?$/)
-  const [, shot, state, time = 'evening', low] = m
-  const q = new URLSearchParams({ venue: 'shops', shot, time, ...(state ? { state } : {}), ...(low ? { q: 'low' } : {}) })
+  const m = spec.match(/^([^@#~+]+)(?:#([a-z_]+))?(?:@([a-z]+))?(~low)?(\+[a-z=&]+)?$/)
+  const [, shot, state, time = 'evening', low, extra] = m
+  const q = new URLSearchParams({ venue: 'shops', shot, time, ...(state ? { state } : {}), ...(low ? { q: 'low' } : {}), ...(shot.startsWith('stone') ? { stonetest: '1' } : {}) })
+  if (extra) for (const kv of extra.slice(1).split('&')) { const [k, v = '1'] = kv.split('='); q.set(k, v) }
   await page.goto(`${URL}?${q}`)
   await page.waitForFunction(() => window.__shops?.ready, null, { timeout: 120000 })
   await page.waitForTimeout(1500)
   const stats = await page.evaluate(() => JSON.parse(JSON.stringify(window.__shops)))
-  const name = spec.replace(/[@#~]/g, '_')
+  if (shot.startsWith('stone')) stats.wallRGB = await page.evaluate(() => window.__stoneMeasure())
+  const name = spec.replace(/[@#~+=&]/g, '_')
   await page.screenshot({ path: path.join(OUT, `${name}.png`) })
   log.push({ shot: spec, ...stats })
-  console.log(`${name}: ${stats.fps} fps, ${stats.calls} calls, ${(stats.triangles / 1000).toFixed(1)}k tris, ${stats.pointLights} point lights, atlas ${stats.atlas}`)
+  console.log(`${name}: ${stats.wallRGB ? 'wall RGB ' + stats.wallRGB + ', ' : ''}${stats.fps} fps, ${stats.calls} calls, ${(stats.triangles / 1000).toFixed(1)}k tris, ${stats.pointLights} point lights, atlas ${stats.atlas}`)
 }
 const budget = await page.evaluate(() => window.__shopsBudget())
 writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify({ shots: log, budget, errors }, null, 1))

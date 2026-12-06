@@ -12,6 +12,7 @@ import { ATLAS_SIZE, atlasFile, drawAtlas, loadShopFonts } from './signs';
 import { laceTexture } from './crochet';
 import { fringeTexture } from '../houseOfFortune/signs';
 import { fringeAlphaMap } from './crochetGeo';
+import { makeStoneMaterial } from './stoneTest';
 
 const BASE = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
 
@@ -159,6 +160,8 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
     inside[key] = bakeLit(lib(key, 'shops-interior', true) as THREE.MeshStandardMaterial, '#ffe6cc', 0.62, 'inside');
   }
   for (const key of ['kullu', 'sozni', 'wool', 'blanket', 'giftCloth', 'ceramic', 'brass', 'carved', 'copper', 'kraft']) goods[key] = bakeLit(lib(key, 'shops-goods', false) as THREE.MeshStandardMaterial, '#ffe6cc', 0.6, 'inside');
+  // the wall stones chosen by the user (stone study B, C, D), with the shops' outside light like every exterior material
+  for (const v of ['B', 'C', 'D'] as const) outside[`stone-${v}`] = bakeLit(makeStoneMaterial(v), '#9aa8c8', 0.24, 'outside');
   outside.snow = new THREE.MeshStandardMaterial({ name: 'shops_snow', color: '#eef2f8', roughness: 0.88, emissive: '#1a2230', emissiveIntensity: 0.12, vertexColors: true });
   inside.snow = outside.snow;
   const glow = createEmissiveMaterial('window-glow');
@@ -192,6 +195,9 @@ export function shopMaterials(gl: THREE.WebGLRenderer) {
   goods.crochetSnow = bakeLit(snowDusted(crochet()), '#ffe6cc', 0.4, 'inside');
   const roseMap = tex('rose_card.png', true);
   goods.roseCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_rose_card', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffe6cc', 0.85, 'inside');
+  const fiveMap = tex('five_card.png', true);
+  goods.fiveCard = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_five_card', map: fiveMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide }), '#ffe6cc', 0.85, 'inside');
+  goods.fiveFace = bakeLit(cameraFacing(new THREE.MeshStandardMaterial({ name: 'shops_five_face', map: fiveMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffe6cc', 0.85, 'inside');
   goods.roseFace = bakeLit(cameraFacing(new THREE.MeshStandardMaterial({ name: 'shops_rose_face', map: roseMap, vertexColors: true, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide })), '#ffe6cc', 0.85, 'inside');
   goods.jbox = bakeLit(new THREE.MeshStandardMaterial({ name: 'shops_jewellery_box', color: '#ffffff', roughness: 0.75 }), '#ffe6cc', 0.6, 'inside');
   goods.bulb = new THREE.MeshStandardMaterial({ name: 'shops_string_bulb', color: '#fff2d8', emissive: '#ffdcb0', emissiveIntensity: 1.5, roughness: 0.3 });

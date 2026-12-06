@@ -128,6 +128,7 @@ describe('states, lights and budgets', { timeout: 60000 }, () => {
     for (const side of sides) for (let i = 1; i < side.length; i++) {
       expect(line(side[i])).not.toBe(line(side[i - 1]));
       expect(getShop(side[i]).style.storeys).not.toBe(getShop(side[i - 1]).style.storeys);
+      expect(getShop(side[i]).style.stone, 'neighbours share a stone').not.toBe(getShop(side[i - 1]).style.stone);
     }
   });
   it('sightline: nothing above head height reaches more than 1.3 m into the street (the view to the square stays open)', () => {
