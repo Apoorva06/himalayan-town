@@ -2,7 +2,7 @@
  * The V04 town (?town=new): the approved master layout with the V03b houses (instanced, LOD, look materials), the venues
  * through their adapters, shops and greybox venues, and the evening dressing. The original town stays the default.
  */
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { LightDirector } from './lightDirector';
 import { prepareLibraryProp } from './prepareLibraryProp';
@@ -31,7 +31,7 @@ import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
-import { Venue, venuesMounted, type LoadedVenue } from './venues';
+import { loadShopKit, shopCollision, shopLight, ShopSlot, Venue, venuesMounted, type LoadedVenue, type ShopKit } from './venues';
 import { loadHouse } from './houseAssets';
 import { preloadLooks } from './lookMaterials';
 import type { HouseModel } from './layout';
@@ -91,7 +91,10 @@ function useTownCollision(director: LightDirector) {
   const rebuild = useCallback(() => {
     const buildings = useTown.getState().buildings;
     const colliders = Object.fromEntries(Object.entries(venues.current).map(([id, v]) => [id, v?.colliders]));
-    const built = buildTownCollision(buildings, colliders, landmarkCircles(currentTrees, activeGround()));
+    const kit = shopKitNow.kit;
+    const built = buildTownCollision(buildings, colliders, landmarkCircles(currentTrees, activeGround()),
+      (b) => (b.kind === 'shop' && kit ? shopCollision(kit, b.id, b) : null));
+    if (kit) director.setVirtual('shops', buildings.filter((b) => b.kind === 'shop').flatMap((b) => { const l = shopLight(kit, b.id, b); return l ? [l] : []; }));
     // houses: their camera height by type (the footprint boxes come in building order)
     built.world.boxes.forEach((o) => {
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
@@ -112,6 +115,7 @@ function useTownCollision(director: LightDirector) {
   }, [director]);
   useEffect(() => {
     rebuild();
+    loadShopKit().then((k) => { shopKitNow.kit = k; if (k) rebuild(); });
     const off = useTown.subscribe((s, p) => { if (s.version !== p.version) rebuild(); });
     return () => { off(); setCollisionWorld(null); townCamera.solid = null; setCameraRooms(null); };
   }, [rebuild]);
@@ -128,11 +132,20 @@ function streetAt(paths: Path[], z: number): number {
 
 const streetSpans = (paths: Path[]) => [20, 27, 34, 41].map((z) => { const x = streetAt(paths, z); return [[x - 4.4, 4.3, z], [x + 4.4, 4.3, z]] as [[number, number, number], [number, number, number]]; });
 
+/** The shops kit once loaded (null: absent; the placeholder shop stands in). */
+const shopKitNow: { kit: ShopKit | null } = { kit: null };
 function ShopAt({ b, i }: { b: TownBuilding; i: number }) {
+  const [kit, setKit] = useState<ShopKit | null | undefined>(shopKitNow.kit ?? undefined);
+  useEffect(() => { let live = true; loadShopKit().then((k) => { if (live) setKit(k); }); return () => { live = false; }; }, []);
+  if (kit) return <ShopSlot kit={kit} building={b} />;
+  if (kit === undefined) return null; // loading
+  return <PlaceholderShop b={b} i={i} />;
+}
+function PlaceholderShop({ b, i }: { b: TownBuilding; i: number }) {
   const s = SHOPS[i % SHOPS.length];
   const live = useTown((st) => st.buildings.find((x) => x.id === b.id));
   if (!live) return null;
-  // the six entrance shops' themes (their own kit comes from worktree-shops; until then the old shop stands in)
+  // the old placeholder shop, only if the shops kit is absent
   const theme = (rules.shopThemes as Record<string, string> | undefined)?.[b.id] ?? s.name;
   return <Shop position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
 }
@@ -161,7 +174,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
     let live = true;
     const models = [...new Set(INITIAL_BUILDINGS.filter((b) => b.kind === 'house').map((b) => b.model as HouseModel))];
     const started = performance.now();
-    Promise.all([...models.map(loadHouse), preloadLooks(), venuesMounted(25000)])
+    Promise.all([...models.map(loadHouse), preloadLooks(), venuesMounted(25000), loadShopKit()])
       .then(() => new Promise((r) => setTimeout(r, 300))) // two frames for the batches and venue boundaries to commit
       .then(async () => {
         if (!live || !group.current) return;

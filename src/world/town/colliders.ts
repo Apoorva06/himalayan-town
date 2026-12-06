@@ -66,13 +66,15 @@ export function placeVenue(v: VenueColliders, spot: Pose, venue: string): { boxe
 }
 
 /** The whole town's collision world and camera rooms. */
-export function buildTownCollision(buildings: TownBuilding[], venues: Record<string, VenueColliders | undefined>, circles: Circle[]): { world: CollisionWorld; rooms: Room[]; cameraRooms: CameraRoomSpec[] } {
+export function buildTownCollision(buildings: TownBuilding[], venues: Record<string, VenueColliders | undefined>, circles: Circle[],
+  /** a building's own boxes in world coordinates (the shops kit), instead of its footprint; null = footprint */
+  own: (b: TownBuilding) => OrientedBox[] | null = () => null): { world: CollisionWorld; rooms: Room[]; cameraRooms: CameraRoomSpec[] } {
   const world: CollisionWorld = { bounds: NEW_TOWN_BOUNDS, boxes: [], circles: [...circles], extra: [] };
   const rooms: Room[] = [];
   const cameraRooms: CameraRoomSpec[] = [];
   for (const b of buildings) {
     const v = b.venue ? venues[b.venue] : undefined;
-    if (!v) { world.boxes.push(footprintBox(b)); continue; }
+    if (!v) { world.boxes.push(...(own(b) ?? [footprintBox(b)])); continue; }
     const placed = placeVenue(v, { x: b.x, z: b.z, rotationY: b.rotationY }, b.venue!);
     world.boxes.push(...placed.boxes);
     world.circles.push(...placed.circles);

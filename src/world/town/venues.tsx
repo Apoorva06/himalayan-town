@@ -355,3 +355,76 @@ export function useVenueStatus(): Record<string, 'venue' | 'greybox' | 'loading'
   }, []);
   return status;
 }
+
+/* ---------- the six entrance shops (one shared adapter; stabilisation sprint, 6 Dec 2026) ---------- */
+
+/**
+ * The artisan-street shops in the town. The town's layout has six shop slots (craft_shop_1..6, townBuildings.json); each
+ * slot shows one shop of the shops kit (src/world/buildings/shops, config/shops.json), in the kit's own order, which matches
+ * townRules.json shopThemes (pashmina, papier-mâché, kahwa, woollens, crochet, pop-up).
+ *
+ * Other branches placing the shops (e.g. a street sample) should use this adapter rather than their own:
+ *   - `loadShopKit()`: the kit's modules (null when the kit is absent; the town then keeps the placeholder shop);
+ *   - `shopForSlot(slotId)`: which shop stands in a slot;
+ *   - `shopPlacement(building)`: the kit's Placement for a town building (front, local +z, faces the street);
+ *   - `shopCollision(kit, slotId, building)`: walker boxes (body to the counter face, the easel) and the camera-only
+ *     storefront zone under the hood, awning and blade sign (replaces the kit's pullCamera/cameraClear in the town);
+ *   - `shopLight(kit, slotId, building)`: the shop's lamp as a light-director source;
+ *   - `<ShopSlot kit building />`: draws it.
+ */
+const SHOP_KIT = import.meta.glob<Mod>(['../buildings/shops/Shop.tsx', '../config/shops.ts']);
+export interface ShopKit { Shop: ComponentType<Record<string, unknown>>; cfg: Mod }
+let shopKit: Promise<ShopKit | null> | null = null;
+export function loadShopKit(): Promise<ShopKit | null> {
+  shopKit ??= (async () => {
+    const a = SHOP_KIT['../buildings/shops/Shop.tsx'], b = SHOP_KIT['../config/shops.ts'];
+    if (!a || !b) return null;
+    const [m, cfg] = await Promise.all([a(), b()]);
+    return { Shop: m.Shop, cfg };
+  })().catch((e) => { console.warn('shops kit could not be loaded; placeholder shops instead', e); return null; });
+  return shopKit;
+}
+const SLOT_ORDER = ['craft_shop_1', 'craft_shop_2', 'craft_shop_3', 'craft_shop_4', 'craft_shop_5', 'craft_shop_6'];
+/** The kit's shop id for a town slot (by the kit's order). */
+export function shopForSlot(kit: ShopKit, slotId: string): string | null {
+  const i = SLOT_ORDER.indexOf(slotId);
+  const shops = kit.cfg.SHOPS as { id: string }[];
+  return i >= 0 && i < shops.length ? shops[i].id : null;
+}
+export const shopPlacement = (b: Pick<TownBuilding, 'x' | 'z' | 'rotationY'>) => ({ x: b.x, z: b.z, rotY: THREE.MathUtils.degToRad(b.rotationY) });
+
+/** Walker and camera boxes of a shop at its town spot (oriented boxes in world coordinates). */
+export function shopCollision(kit: ShopKit, slotId: string, b: Pick<TownBuilding, 'x' | 'z' | 'rotationY'>): import('../../physics/collision').OrientedBox[] {
+  const id = shopForSlot(kit, slotId);
+  if (!id) return [];
+  const at = shopPlacement(b), c = kit.cfg;
+  const toBox = (l: [number, number, number, number], extra: Record<string, unknown> = {}) => {
+    const p = c.toWorld((l[0] + l[1]) / 2, (l[2] + l[3]) / 2, at) as { x: number; z: number };
+    return { x: p.x, z: p.z, hw: (l[1] - l[0]) / 2, hd: (l[3] - l[2]) / 2, rot: at.rotY, ...extra };
+  };
+  const shop = c.getShop(id) as { footprint: { width: number } };
+  const face = c.counterFace() as number, hw = shop.footprint.width / 2;
+  const D = c.SHOP_DEFAULTS as { groundHeight: number; upperHeight: number };
+  const roof = D.groundHeight + D.upperHeight + 1;
+  return [
+    ...(c.shopColliders(id) as [number, number, number, number][]).map((l, i) => toBox(l, i === 0 ? { top: roof } : { top: 1.4 })),
+    // the storefront zone (hood, awning, blade sign, lantern): the camera keeps out, walkers browse under it
+    toBox([-hw - 0.2, hw + 0.2, face, face + 1.25], { bottom: 1.8, top: 6.5, cameraOnly: true }),
+  ];
+}
+
+/** The shop's lamp as a light-director source (world coordinates). */
+export function shopLight(kit: ShopKit, slotId: string, b: Pick<TownBuilding, 'x' | 'z' | 'rotationY'>): Source | null {
+  const id = shopForSlot(kit, slotId);
+  if (!id) return null;
+  const s = kit.cfg.shopLightSource(id, shopPlacement(b), 0) as { x: number; y: number; z: number; color: string; intensity: number; distance: number; decay: number };
+  return { x: s.x, y: s.y, z: s.z, color: new THREE.Color(s.color), intensity: s.intensity, distance: s.distance, decay: s.decay };
+}
+
+/** One shop slot drawn with the kit (follows the placement tool). */
+export function ShopSlot({ kit, building }: { kit: ShopKit; building: TownBuilding }) {
+  const live = useTown((s) => s.buildings.find((b) => b.id === building.id));
+  const id = shopForSlot(kit, building.id);
+  if (!live || !id) return null;
+  return <kit.Shop id={id} position={[live.x, 0, live.z]} rotationY={THREE.MathUtils.degToRad(live.rotationY)} />;
+}
