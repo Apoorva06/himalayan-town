@@ -5,6 +5,8 @@ import { Avatar } from './Avatar';
 import { input, player } from './input';
 import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
+import { stepMotion, unstick, type Motion } from './movement';
+import { MOVEMENT } from '../world/config/movement';
 import { POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
 import { cafeView } from '../world/buildings/mountainTable/view';
@@ -20,6 +22,8 @@ export function Player() {
   const legL = useRef<THREE.Group>(null!);
   const legR = useRef<THREE.Group>(null!);
   const walkTime = useRef(0);
+  const motion = useRef<Motion>({ speed: 0, turn: 0 });
+  const frameNo = useRef(0);
   const { camera } = useThree();
   const look = useMemo(() => new THREE.Vector3(), []);
 
@@ -42,8 +46,12 @@ export function Player() {
     const dt = Math.min(rawDt, 0.05);
     const forward = Math.max(-1, Math.min(1, input.forward + input.joyForward));
     const turn = Math.max(-1, Math.min(1, input.turn + input.joyTurn));
-    player.heading += turn * 2.2 * dt;
-    const speed = (input.run ? 8 : 4.5) * forward;
+    // speeds, easing and turning from src/world/config/movement.ts (stabilisation C1)
+    motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
+    player.heading += motion.current.turn * dt;
+    const speed = motion.current.speed;
+    // stuck inside something (a venue loaded round the visitor, a moved building): step out to the nearest free spot (C2)
+    if (frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
     const nx = player.x + Math.sin(player.heading) * speed * dt;
     const nz = player.z + Math.cos(player.heading) * speed * dt;
     // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
@@ -52,9 +60,9 @@ export function Player() {
     body.current.position.set(player.x, 0, player.z);
     body.current.rotation.y = player.heading;
 
-    const moving = Math.abs(forward) > 0.05;
-    walkTime.current += moving ? dt * (input.run ? 12 : 8) : 0;
-    const swing = moving ? Math.sin(walkTime.current) * 0.6 : 0;
+    const moving = Math.abs(speed) > 0.05;
+    walkTime.current += Math.abs(speed) * MOVEMENT.stride * dt; // the legs keep pace with the ground
+    const swing = moving ? Math.sin(walkTime.current) * 0.6 * Math.min(1, Math.abs(speed) / MOVEMENT.walk) : 0;
     legL.current.rotation.x = swing;
     legR.current.rotation.x = -swing;
 
