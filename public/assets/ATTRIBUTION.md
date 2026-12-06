@@ -1345,6 +1345,30 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: own-work
 - Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
 
+## tex-crochet-rose-card
+
+- File: `textures/crochet/rose_card.png`
+- Author: Tilak Bahadur Karki (photo); processing by the Himalayan Town project
+- Licence: CC0-1.0
+- Source: https://wordpress.org/photos/photo/4996a15c6e/
+- Changes: From the CC0 photo "A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface." by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): one rose cut out from the white background (alpha, greyscale), used as a crossed-card impostor for garland and jewellery roses. Made by tools/shops/make_crochet_textures.mjs.
+
+## tex-crochet-stitch-color
+
+- File: `textures/crochet/stitch_color.png`
+- Author: Tilak Bahadur Karki (photo); processing by the Himalayan Town project
+- Licence: CC0-1.0
+- Source: https://wordpress.org/photos/photo/4996a15c6e/
+- Changes: From the CC0 photo "A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface." by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): a seamless 256 px stitch tile (greyscale, contrast-normalised, so the instance colour tints it). Made by tools/shops/make_crochet_textures.mjs.
+
+## tex-crochet-stitch-normal
+
+- File: `textures/crochet/stitch_normal.png`
+- Author: Tilak Bahadur Karki (photo); processing by the Himalayan Town project
+- Licence: CC0-1.0
+- Source: https://wordpress.org/photos/photo/4996a15c6e/
+- Changes: From the CC0 photo "A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface." by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): a normal map derived from that stitch tile. Made by tools/shops/make_crochet_textures.mjs.
+
 ## tex-deodar-weathered-color-1k
 
 - File: `textures/deodar-weathered/deodar-weathered_color_1k.jpg`
@@ -2232,6 +2256,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: own-work
 - Source: own-work
 - Changes: Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-shops-signs-atlas-ktx2
+
+- File: `textures/shops/signs-atlas-cbe378.ktx2`
+- Author: Himalayan Town project (own work); prints: Ragini Telangi - Kangra Miniature Painting.jpg (Public domain, Unknown authorUnknown author); Miniature painting of Raja Sansar Chand of Kangra State as a young boy during his childhood.jpg (Public domain, possibly Purkhu of Kangra); Painting of Raja Govardhan Chand of Guler, Kangra. He ruled Guler state from 1730–1741.jpg (Public domain, Unknown authorUnknown author); MET DP227597.jpg (CC0, ?); Chamba Rumal with Scenes of Gopis Adoring Krishna LACMA M.71.1.40.jpg (Public domain, ?); Shawl MET 1992.295.2 d1.jpg (CC0, ?)
+- Licence: own-work
+- Source: own-work
+- Changes: Shops atlas (artisan street): signs, blade signs, opening-soon easels, artisan note, partner plaque, tin labels, papier-mache patterns, pop-up chalkboard and gift card painted on a canvas by src/world/buildings/shops/signs.ts (own design); lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, the shared font files). Five framed prints are public-domain / CC0 museum images from Wikimedia Commons (Kangra and Guler miniatures, Chamba rumals; per-file record in docs/shops/print_sources.json), resized into the mounts. Baked by tools/shops/bake_signs.mjs, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. The file name carries a hash of the sign texts.
 
 ## tex-slate-tiles-color-1k
 

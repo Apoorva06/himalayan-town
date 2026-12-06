@@ -1,0 +1,16 @@
+front-pashmina_open_evening: 19 fps, 123 calls, 74.0k tris, 5 point lights, atlas ktx2
+front-kashmiri-crafts_open_evening: 59 fps, 95 calls, 48.1k tris, 5 point lights, atlas ktx2
+front-kahwa_open_evening: 21 fps, 146 calls, 88.1k tris, 5 point lights, atlas ktx2
+front-woollens_open_evening: 36 fps, 123 calls, 56.2k tris, 5 point lights, atlas ktx2
+front-everlasting-garden_open_evening: 44 fps, 130 calls, 83.3k tris, 5 point lights, atlas ktx2
+front-popup_open_evening: 23 fps, 91 calls, 30.3k tris, 5 point lights, atlas ktx2
+front-pashmina_opening_soon_evening: 27 fps, 101 calls, 28.1k tris, 5 point lights, atlas ktx2
+front-kashmiri-crafts_opening_soon_evening: 17 fps, 88 calls, 22.3k tris, 5 point lights, atlas ktx2
+front-kahwa_opening_soon_evening: 38 fps, 125 calls, 45.6k tris, 5 point lights, atlas ktx2
+front-woollens_opening_soon_evening: 20 fps, 110 calls, 27.2k tris, 5 point lights, atlas ktx2
+front-everlasting-garden_opening_soon_evening: 43 fps, 109 calls, 42.3k tris, 5 point lights, atlas ktx2
+front-popup_opening_soon_evening: 29 fps, 84 calls, 16.7k tris, 5 point lights, atlas ktx2
+front-everlasting-garden_open_dusk: 28 fps, 130 calls, 83.3k tris, 5 point lights, atlas ktx2
+street_dusk: 15 fps, 235 calls, 105.3k tris, 5 point lights, atlas ktx2
+street_night: 39 fps, 235 calls, 105.3k tris, 5 point lights, atlas ktx2
+budget [{"id":"pashmina","state":"open","close":14090,"far":106},{"id":"pashmina","state":"opening_soon","close":11794,"far":106},{"id":"pashmina","state":"link_out","close":14104,"far":106},{"id":"kashmiri-crafts","state":"open","close":28018,"far":106},{"id":"kashmiri-crafts","state":"opening_soon","close":10920,"far":106},{"id":"kashmiri-crafts","state":"link_out","close":28032,"far":106},{"id":"kahwa","state":"open","close":15737,"far":106},{"id":"kahwa","state":"opening_soon","close":7557,"far":106},{"id":"kahwa","state":"link_out","close":15751,"far":106},{"id":"woollens","state":"open","close":18126,"far":106},{"id":"woollens","state":"opening_soon","close":12450,"far":106},{"id":"woollens","state":"link_out","close":18140,"far":106},{"id":"everlasting-garden","state":"open","close":53948,"far":106},{"id":"everlasting-garden","state":"opening_soon","close":25584,"far":106},{"id":"everlasting-garden","state":"link_out","close":53962,"far":106},{"id":"popup","state":"open","close":7068,"far":104},{"id":"popup","state":"opening_soon","close":6376,"far":104},{"id":"popup","state":"link_out","close":7082,"far":104}]

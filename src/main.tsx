@@ -20,11 +20,14 @@ const Playground = import.meta.env.DEV && params.has('stream')
 const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
 // Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
 const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
+// Developer-only artisan-street shops preview (/?venue=shops on the dev server); dropped from the production build.
+const ShopsPreview = import.meta.env.DEV && params.get('venue') === 'shops' ? lazy(() => import('./dev/ShopsPreview.tsx')) : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense>
-      : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense> : <App />}
+      : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
+      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense> : <App />}
   </StrictMode>,
 )
