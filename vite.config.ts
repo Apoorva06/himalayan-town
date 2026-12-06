@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { execFile } from 'node:child_process'
 import os from 'node:os'
 import { defineConfig, type Plugin } from 'vite'
@@ -43,6 +43,34 @@ function townSave(): Plugin {
   }
 }
 
+const SHOPS_REVIEW = path.join(root, 'docs', 'shops', 'review.json')
+
+/** Dev server only: the shops preview's Approve / Replace / Reject (?venue=shops) is written to docs/shops/review.json. */
+function shopsReview(): Plugin {
+  return {
+    name: 'shops-review',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__shops/review', (req, res) => {
+        const reply = (status: number, body: object) => { res.statusCode = status; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(body)) }
+        if (req.method !== 'POST') return reply(405, { ok: false, error: 'POST only' })
+        let text = ''
+        req.on('data', (c) => { text += c })
+        req.on('end', () => {
+          try {
+            const data = JSON.parse(text)
+            if (typeof data !== 'object' || !data.shops) return reply(400, { ok: false, error: 'no shops' })
+            mkdirSync(path.dirname(SHOPS_REVIEW), { recursive: true })
+            writeFileSync(SHOPS_REVIEW, `${JSON.stringify(data, null, 2)}
+`, 'utf-8')
+            reply(200, { ok: true, file: 'docs/shops/review.json' })
+          } catch (e) { reply(400, { ok: false, error: (e as Error).message }) }
+        })
+      })
+    },
+  }
+}
+
 /**
  * Dev server only (W01 terrain): the placement tool's "Rebuild terrain" posts the buildings shown and the terrain generator
  * (tools/terrain/build_terrain.py) runs on them, so moved buildings get their pads, banks and walls; the page then reloads
@@ -78,7 +106,7 @@ function terrainRebuild(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), townSave(), terrainRebuild()],
+  plugins: [react(), townSave(), shopsReview(), terrainRebuild()],
   // other agents' working copies (git worktrees) live under .claude/worktrees. Ignore them relative to this project's
   // root: a plain '**/.claude/**' also matched every file of a server started inside a worktree, so it never saw edits.
   // assets-src (git-ignored models and textures, rewritten by the Blender and compression tools) is only served, never
