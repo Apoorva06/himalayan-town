@@ -9,7 +9,7 @@ import type { TownGroundData } from '../town/ground';
  */
 export interface Place { id: string; en: string; hi: string; purpose: string; x: number; z: number; r: number }
 type Entry = { en: string; hi: string; purpose: string };
-export const SIGNAGE = data as unknown as { places: Record<string, Entry>; junctions: Record<string, { id: string; at: [number, number]; to: string[] }[]> };
+export const SIGNAGE = data as unknown as { places: Record<string, Entry>; junctions: Record<string, { id: string; at: [number, number]; to: string[] }[]>; boards: { venue: string; place: string; at: [number, number]; faceDeg: number }[] };
 
 export function townPlaces(buildings: TownBuilding[], ground: TownGroundData): Place[] {
   const out: Place[] = [];

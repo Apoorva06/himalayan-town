@@ -7,6 +7,7 @@ import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
 import { bakeStep, helpAxes } from '../nav/walkHelp';
+import { followGround, groundHeight } from '../physics/ground';
 import { MOVEMENT } from '../world/config/movement';
 import { POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
@@ -25,6 +26,7 @@ export function Player() {
   const walkTime = useRef(0);
   const motion = useRef<Motion>({ speed: 0, turn: 0 });
   const frameNo = useRef(0);
+  const groundY = useRef(0);
   const { camera } = useThree();
   const look = useMemo(() => new THREE.Vector3(), []);
 
@@ -61,7 +63,10 @@ export function Player() {
     // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
     [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
 
-    body.current.position.set(player.x, 0, player.z);
+    // the ground under the visitor (fix 9: temple steps and platform, later terrain), followed smoothly
+    groundY.current = followGround(groundY.current, groundHeight(player.x, player.z), dt);
+    const gy = groundY.current;
+    body.current.position.set(player.x, gy, player.z);
     body.current.rotation.y = player.heading;
 
     const moving = Math.abs(speed) > 0.05;
@@ -79,12 +84,13 @@ export function Player() {
     cafeView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'mountainTable';
     icView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'internationalCafe';
     body.current.visible = !r.frame.hideAvatar;
-    camera.position.set(r.frame.pos.x, r.frame.pos.y, r.frame.pos.z);
-    look.set(r.frame.look.x, r.frame.look.y, r.frame.look.z);
+    // the rig works above the ground the visitor stands on; lift it to that ground
+    camera.position.set(r.frame.pos.x, r.frame.pos.y + gy, r.frame.pos.z);
+    look.set(r.frame.look.x, r.frame.look.y + gy, r.frame.look.z);
     camera.lookAt(look);
     if (TEST) {
       const rec = (window as unknown as { __nav?: { rec: number[][] | null } }).__nav?.rec;
-      if (rec) rec.push([performance.now(), rawDt * 1000, player.x, player.z, player.heading, r.frame.pos.x, r.frame.pos.y, r.frame.pos.z, r.frame.hideAvatar ? 1 : 0]);
+      if (rec) rec.push([performance.now(), rawDt * 1000, player.x, player.z, player.heading, r.frame.pos.x, r.frame.pos.y, r.frame.pos.z, r.frame.hideAvatar ? 1 : 0, gy]);
     }
     // priority -1: runs before the buildings' frame code, so a roof hidden for this camera is hidden in this same frame
     // (with the default order the overhead view showed one frame from inside the roof). Negative keeps automatic rendering.

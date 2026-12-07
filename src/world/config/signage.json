@@ -1,29 +1,205 @@
 {
-  "note": "Town signage standard (stabilisation fix 10, 7 Dec 2026): docs/stabilisation/SIGNAGE_STANDARD.md. English first, Hindi second (from each venue's approved signs; empty = English only until the Hindi is approved). Junction fingerposts point at the live building positions, so they follow the layout shown.",
+  "note": "Town signage standard (stabilisation fix 10, 7 Dec 2026): docs/stabilisation/SIGNAGE_STANDARD.md. English first, Hindi second (from each venue's approved signs; empty = English only until the Hindi is approved). Junction fingerposts point at the live building positions, so they follow the layout shown. Hindi lines only where a venue's approved signs have one (The Mountain Table's second line is its approved transliteration 'Khel Khilona'). boards: name boards with a purpose line at venue entrances that lack one (venue-native coordinates, carried to the venue's spot).",
   "places": {
-    "fortune_cabin": { "en": "The House of Fortune", "hi": "किस्मत का पिटारा", "purpose": "Tarot · Astrology · Parrot fortunes" },
-    "chitthi_ghar": { "en": "The Letter House — Chitthi Ghar", "hi": "चिट्ठी घर", "purpose": "Letters, poetry and keepsakes" },
-    "mountain_table": { "en": "The Mountain Table", "hi": "खेल खिलौना", "purpose": "Chai, games and good company" },
-    "international_cafe": { "en": "International Café", "hi": "", "purpose": "Coffee, books and music" },
-    "kashmiri_hall": { "en": "Kashmiri Courtyard", "hi": "", "purpose": "The community hall and courtyard" },
-    "temple": { "en": "Temple", "hi": "मंदिर", "purpose": "Ring the bell, light a diya" },
-    "square": { "en": "Town square", "hi": "चौक", "purpose": "The Christmas tree and the main stage" },
-    "shops": { "en": "Artisan street", "hi": "कारीगर गली", "purpose": "Six craft shops" }
+    "fortune_cabin": {
+      "en": "The House of Fortune",
+      "hi": "किस्मत का पिटारा",
+      "purpose": "Tarot · Astrology · Parrot fortunes"
+    },
+    "chitthi_ghar": {
+      "en": "The Letter House — Chitthi Ghar",
+      "hi": "चिट्ठी घर",
+      "purpose": "Letters, poetry and keepsakes"
+    },
+    "mountain_table": {
+      "en": "The Mountain Table",
+      "hi": "Khel Khilona",
+      "purpose": "Chai, games and good company"
+    },
+    "international_cafe": {
+      "en": "International Café",
+      "hi": "",
+      "purpose": "Coffee, books and music"
+    },
+    "kashmiri_hall": {
+      "en": "Kashmiri Courtyard",
+      "hi": "",
+      "purpose": "The community hall and courtyard"
+    },
+    "temple": {
+      "en": "Temple",
+      "hi": "",
+      "purpose": "Ring the bell, light a diya"
+    },
+    "square": {
+      "en": "Town square",
+      "hi": "",
+      "purpose": "The Christmas tree and the main stage"
+    },
+    "shops": {
+      "en": "Artisan street",
+      "hi": "",
+      "purpose": "Six craft shops"
+    }
   },
   "junctions": {
     "suggested": [
-      { "id": "arrival", "at": [-0.9, 49.5], "to": ["shops", "square", "fortune_cabin", "chitthi_ghar", "mountain_table"] },
-      { "id": "street-mouth", "at": [-0.3, 13.6], "to": ["square", "fortune_cabin", "chitthi_ghar", "mountain_table", "shops"] },
-      { "id": "square-south", "at": [1.2, -13.5], "to": ["international_cafe", "kashmiri_hall", "Whispering Garden", "temple", "square"] },
-      { "id": "upper-west", "at": [-18.0, -32.7], "to": ["kashmiri_hall", "Forest bonfire", "Whispering Garden", "square"] },
-      { "id": "cafe-fork", "at": [13.8, -33.3], "to": ["international_cafe", "temple", "Stargazing terrace", "square"] }
+      {
+        "id": "arrival",
+        "at": [
+          -0.9,
+          49.5
+        ],
+        "to": [
+          "shops",
+          "square",
+          "fortune_cabin",
+          "chitthi_ghar",
+          "mountain_table"
+        ]
+      },
+      {
+        "id": "street-mouth",
+        "at": [
+          -0.3,
+          13.6
+        ],
+        "to": [
+          "square",
+          "fortune_cabin",
+          "chitthi_ghar",
+          "mountain_table",
+          "shops"
+        ]
+      },
+      {
+        "id": "square-south",
+        "at": [
+          1.2,
+          -13.5
+        ],
+        "to": [
+          "international_cafe",
+          "kashmiri_hall",
+          "Whispering Garden",
+          "temple",
+          "square"
+        ]
+      },
+      {
+        "id": "upper-west",
+        "at": [
+          -18.0,
+          -32.7
+        ],
+        "to": [
+          "kashmiri_hall",
+          "Forest bonfire",
+          "Whispering Garden",
+          "square"
+        ]
+      },
+      {
+        "id": "cafe-fork",
+        "at": [
+          13.8,
+          -33.3
+        ],
+        "to": [
+          "international_cafe",
+          "temple",
+          "Stargazing terrace",
+          "square"
+        ]
+      }
     ],
     "current": [
-      { "id": "arrival", "at": [0.0, 49.5], "to": ["shops", "square", "fortune_cabin", "chitthi_ghar", "mountain_table"] },
-      { "id": "street-mouth", "at": [-0.35, 11.0], "to": ["square", "mountain_table", "fortune_cabin", "chitthi_ghar", "shops"] },
-      { "id": "cafe-path", "at": [6.5, -9.3], "to": ["international_cafe", "temple", "square"] },
-      { "id": "poets-walk", "at": [-8.7, -7.8], "to": ["kashmiri_hall", "Forest bonfire", "square"] },
-      { "id": "hall-lane", "at": [-21.4, -22.0], "to": ["kashmiri_hall", "Forest bonfire", "square"] }
+      {
+        "id": "arrival",
+        "at": [
+          0.0,
+          49.5
+        ],
+        "to": [
+          "shops",
+          "square",
+          "fortune_cabin",
+          "chitthi_ghar",
+          "mountain_table"
+        ]
+      },
+      {
+        "id": "street-mouth",
+        "at": [
+          -0.35,
+          11.0
+        ],
+        "to": [
+          "square",
+          "mountain_table",
+          "fortune_cabin",
+          "chitthi_ghar",
+          "shops"
+        ]
+      },
+      {
+        "id": "cafe-path",
+        "at": [
+          6.5,
+          -9.3
+        ],
+        "to": [
+          "international_cafe",
+          "temple",
+          "square"
+        ]
+      },
+      {
+        "id": "poets-walk",
+        "at": [
+          -8.7,
+          -7.8
+        ],
+        "to": [
+          "kashmiri_hall",
+          "Forest bonfire",
+          "square"
+        ]
+      },
+      {
+        "id": "hall-lane",
+        "at": [
+          -21.4,
+          -22.0
+        ],
+        "to": [
+          "kashmiri_hall",
+          "Forest bonfire",
+          "square"
+        ]
+      }
     ]
-  }
+  },
+  "boards": [
+    {
+      "venue": "kashmiri_hall",
+      "place": "kashmiri_hall",
+      "at": [
+        3.1,
+        6.4
+      ],
+      "faceDeg": 0,
+      "note": "beside the courtyard entrance columns (nav x ±1.78, Blender y -5.55 = three.js z +5.55), facing the approach"
+    },
+    {
+      "venue": "temple",
+      "place": "temple",
+      "at": [
+        3.7,
+        13.3
+      ],
+      "faceDeg": 0,
+      "note": "beside the foot of the steps (PLATFORM.maxZ 11 + 4 treads of 0.36 m), facing the approach"
+    }
+  ]
 }

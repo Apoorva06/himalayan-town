@@ -24,8 +24,10 @@ import { blocked, boxesNear, setCollisionWorld, type Circle } from '../../physic
 import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { setWalkWorld } from '../../nav/walkHelp';
-import { placesNow, townPlaces } from '../signage/places';
+import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
+import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
+import { setGroundProvider } from '../../physics/ground';
 import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
 import { buildTownCollision, townCameraSolid } from './colliders';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
@@ -91,7 +93,7 @@ export { townCameraSolid } from './colliders';
  * Keeps the collision world, the town camera's solids and the venues' data-only lights in step with the buildings
  * (placement tool moves) and with the venues as they load.
  */
-function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void) {
+function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void, setBoards: (b: Board[]) => void) {
   const venues = useRef<Record<string, LoadedVenue | null>>({});
   const rebuild = useCallback(() => {
     const buildings = useTown.getState().buildings;
@@ -114,8 +116,24 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     const onAnyRoad = (x: number, z: number) => g.paths.some((p) => distanceToPath(p.points, x, z) < p.width / 2 + 0.4);
     const posts = junctionPosts(useTown.getState().ground, places, onAnyRoad, blocked);
     built.world.circles.push(...posts.map((p) => ({ x: p.x, z: p.z, r: 0.15 })));
+    // name boards at venue entrances that have none (signage.json boards; venue-native coordinates carried to the spot)
+    const boards: Board[] = SIGNAGE.boards.flatMap((bd) => {
+      const v = venues.current[bd.venue], b = buildings.find((x) => x.venue === bd.venue), p = SIGNAGE.places[bd.place];
+      if (!v || !b || !p) return [];
+      const d = venueDelta(v.colliders.native, b), at = d.apply(bd.at[0], bd.at[1]);
+      return [{ id: bd.venue, ...at, rot: (bd.faceDeg + d.yawDeg) * DEG, en: p.en, hi: p.hi, purpose: p.purpose }];
+    });
+    for (const b of boards) for (const s of [-0.85, 0.85]) built.world.circles.push({ x: b.x + Math.cos(b.rot) * s, z: b.z - Math.sin(b.rot) * s, r: 0.12 });
+    setBoards(boards);
     setCollisionWorld(built.world);
     setPosts(posts);
+    // walkable heights the venues bring (fix 9: the temple's platform, steps and ramp), carried to their spots
+    for (const [id, v] of Object.entries(venues.current)) {
+      const b = buildings.find((x) => x.venue === id), h = v?.data?.heightAt as ((x: number, z: number) => number) | undefined;
+      if (!b || !v || !h) { setGroundProvider(`venue:${id}`, null); continue; }
+      const d = venueDelta(v.colliders.native, b);
+      setGroundProvider(`venue:${id}`, (x, z) => { const n = d.invert(x, z); const y = h(n.x, n.z); return y > 0 ? y : null; });
+    }
     promptsNow.list = Object.entries(venues.current).flatMap(([id, v]) => {
       const b = buildings.find((x) => x.venue === id), list = v?.data?.prompts as { id: string; x: number; z: number; radius: number; en: string; hi: string }[] | undefined;
       if (!b || !v || !list) return [];
@@ -236,7 +254,8 @@ export function NewTown() {
   });
   townStats.lightSources = director.sourceCount;
   const [posts, setPosts] = useState<Post[]>([]);
-  const onColliders = useTownCollision(director, setPosts);
+  const [boards, setBoards] = useState<Board[]>([]);
+  const onColliders = useTownCollision(director, setPosts, setBoards);
   // the forest clears round the buildings of the arrangement shown (recomputed when switching current / suggested)
   const variant = useTown((s) => s.variant);
   const arrangement = useTown((s) => s.stashed === null && s.variant === 'current' ? s.history.length : -1);
@@ -278,6 +297,7 @@ export function NewTown() {
       {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}
       <Fingerposts posts={posts} />
+      <NameBoards boards={boards} />
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
