@@ -20,7 +20,7 @@ import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
-import { blocked, boxesNear, setCollisionWorld, type Circle } from '../../physics/collision';
+import { blocked, boxesNear, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
 import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { setWalkWorld } from '../../nav/walkHelp';
@@ -29,7 +29,8 @@ import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
 import { setGroundProvider } from '../../physics/ground';
 import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
-import { buildTownCollision, townCameraSolid } from './colliders';
+import { buildTownCollision, footprintBox, townCameraSolid } from './colliders';
+import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
@@ -301,7 +302,7 @@ export function NewTown() {
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
-      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} />}
+      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} covered={underRoof} />}
       </group>
     </>
   );
@@ -323,6 +324,22 @@ function lightFocus() {
   const room = best;
   focus.inRoom = room ? (x, _y, z) => { const l = room.toLocal ? room.toLocal(x, z) : { x, z }; return l.x > room.minX - 0.3 && l.x < room.maxX + 0.3 && l.z > room.minZ - 0.3 && l.z < room.maxZ + 0.3; } : undefined;
   return focus;
+}
+
+/**
+ * Under a roof (stabilisation, 7 Dec 2026): inside any building's footprint, below its roof. The falling snow is not drawn
+ * there, so no snow falls inside rooms, shops or the venues. Footprints come from the live building list (a grid, rebuilt
+ * when buildings move).
+ */
+let roofGrid: { grid: Grid<OrientedBox & { top: number }>; version: number } | null = null;
+function underRoof(x: number, y: number, z: number): boolean {
+  const v = useTown.getState().version;
+  if (!roofGrid || roofGrid.version !== v) {
+    const boxes = useTown.getState().buildings.map((b) => ({ ...footprintBox(b, 0.3), top: b.kind === 'house' ? (CAMERA_TOP[b.model ?? ''] ?? 9) : b.kind === 'shop' ? 7 : 12 }));
+    roofGrid = { grid: buildGrid(boxes, obbExtent, 0), version: v };
+  }
+  for (const o of nearby(roofGrid.grid, x, z)) if (y < o.top && obbDistance(o, x, z) === 0) return true;
+  return false;
 }
 
 /** Kept for tests: is a point on a road? */
