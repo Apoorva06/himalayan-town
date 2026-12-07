@@ -24,7 +24,12 @@
       "bundle": 0.08
     },
     "bundleMaxY": 7.0,
-    "scale": 1.3
+    "scale": 1.3,
+    "featured": {
+      "bauble": 1.25,
+      "crochetFlower": 1.3,
+      "star": 1.25
+    }
   },
   "lights": {
     "high": 900,
@@ -85,16 +90,13 @@
     ]
   },
   "base": {
-    "wallRadius": 2.7,
-    "wallHeight": 0.42,
-    "wallThickness": 0.42,
-    "stones": 84,
     "gifts": 9,
     "lanterns": 6,
     "giftRing": [
-      3.0,
-      4.3
-    ]
+      2.4,
+      3.6
+    ],
+    "comment": "7 Dec 2026: the dry-stone and timber ring is replaced by natural ground (see ground)."
   },
   "sign": {
     "position": [
@@ -139,13 +141,29 @@
     1.75
   ],
   "squareFit": {
-    "comment": "Sizes for the V04 adapter (rev 2: round square, radius 11 m, fir at the centre). Checked 5 Dec 2026.",
-    "collisionRadius": 2.95,
+    "comment": "Sizes for the V04 adapter (rev 2: round square, radius 11 m, fir at the centre). Checked 5 Dec 2026. 7 Dec: collision radius covers the trunk, the set stones, gifts and lanterns under the lowest boughs.",
+    "collisionRadius": 3.4,
     "dripLineRadius": 5.3,
     "gatheringRing": 6.0,
     "keepClearRadius": 6.6,
     "height": 16.6,
     "circulation": "ring of people 6.0-6.6 m, then a 4.4 m walking band to the square's edge at 11 m",
     "wishingTreeNote": "the wishing cherry (crown radius about 5 m, tie ring 3.6 m) does not fit in that 4.4 m band: centre it about 12-13 m from the fir, at the square's edge beside the main stage, its crown overhanging the edge"
+  },
+  "ground": {
+    "comment": "Natural ground under the fir (shared natural snow and path material, src/world/terrain/naturalGround.ts): patch radius, under-crown radius, the visitors' trodden ring, where the square's flagstones start to show, the shaded side (radians, drifts pile there), set stones.",
+    "patchRadius": 7.2,
+    "crown": 5.0,
+    "ring": [
+      5.6,
+      6.8
+    ],
+    "paveFrom": 5.0,
+    "shade": -1.57,
+    "stones": 16,
+    "stoneRing": [
+      1.4,
+      3.4
+    ]
   }
 }

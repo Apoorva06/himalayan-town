@@ -156,8 +156,11 @@ const HALO_VERT = /* glsl */ `
     vGlow = (b.z * uGlow + cer) * uCrowd;
     vSparkle = (b.w + twinkle + cer * 0.25) * mix(0.5, 1.0, uCrowd);
     vUv = position.xy;
-    float size = (0.35 * b.x + 0.45 * smoothstep(0.0, 1.0, bloomQ(age)) + 0.25 * cer + 0.3 * b.w) * mix(0.5, 1.0, uCrowd); // the light swells as it opens
     vec4 mv = viewMatrix * (modelMatrix * centre + vec4(driftOffset(age), 0.0));
+    // a soft halo a little larger than the blossom up close; it grows with distance so the light still reads from the
+    // square (about the same size on screen beyond 5 m), never filling the frame near the tree
+    float near = clamp(-mv.z / 5.0, 1.0, 4.0);
+    float size = (0.12 * b.x + 0.14 * smoothstep(0.0, 1.0, bloomQ(age)) + 0.08 * cer + 0.1 * b.w) * mix(0.5, 1.0, uCrowd) * near; // the light swells as it opens
     mv.xy += position.xy * size;
     gl_Position = projectionMatrix * mv;
   }
@@ -218,32 +221,41 @@ export const wishSeed = (i: number) => (i * 0.618034) % 1;
 
 // ---------------------------------------------------------------- ribbon geometry
 
-/** A knot and two hanging tails of narrow cloth (local: hangs along -Y from the bough, faces +Z). */
+/**
+ * A real knot and two hanging tails of thin, light cloth (local: hangs along -Y from the bough, faces +Z; refined 7 Dec
+ * 2026): the cloth wraps once round the bough, a small two-loop knot sits on the front, and two narrow tails of unequal
+ * length fall from it with soft folds, a slight twist and a frayed taper. The sway is in the material's shader.
+ */
 function ribbonGeometry(): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
-  const knot = new THREE.BoxGeometry(0.05, 0.035, 0.03);
-  parts.push(knot);
-  const tail = (len: number, x: number, twist: number) => {
-    const g = new THREE.PlaneGeometry(0.032, len, 1, 6);
+  // the wrap round the bough (a flattened ring) and the knot: two small loops and a pinched middle
+  parts.push(new THREE.TorusGeometry(0.026, 0.008, 5, 14).rotateY(Math.PI / 2).scale(1, 1, 0.8));
+  parts.push(new THREE.TorusGeometry(0.017, 0.006, 5, 12).scale(1, 0.75, 0.5).rotateZ(0.55).translate(0.016, -0.008, 0.028));
+  parts.push(new THREE.TorusGeometry(0.016, 0.006, 5, 12).scale(1, 0.75, 0.5).rotateZ(-0.6).translate(-0.015, -0.009, 0.028));
+  parts.push(new THREE.SphereGeometry(0.011, 8, 6).scale(1, 1.2, 0.8).translate(0, -0.01, 0.03));
+  const tail = (len: number, x: number, twist: number, phase: number) => {
+    const g = new THREE.PlaneGeometry(0.022, len, 2, 14);
     g.translate(0, -len / 2, 0);
     const p = g.getAttribute('position');
     for (let i = 0; i < p.count; i++) {
-      const y = p.getY(i);
-      p.setZ(i, Math.sin(y * 9) * 0.012 + y * y * 0.12);
-      p.setX(i, p.getX(i) * Math.cos(twist * y) + x + y * x * 0.6);
+      const y = p.getY(i), across = p.getX(i), k = -y / len; // 0 at the knot, 1 at the end
+      const w = 1 - 0.35 * k * k; // a frayed, slightly narrowing end
+      const fold = Math.sin(k * 8 + phase) * 0.016 * (0.3 + k) + Math.sin(across * 140 + k * 6) * 0.003; // soft folds and a ripple across
+      const tw = twist * k;
+      const xx = across * w * Math.cos(tw) + x + k * x * 0.8;
+      p.setXYZ(i, xx + Math.sin(k * 5 + phase) * 0.012 * k, y * (1 - 0.06 * k), 0.026 + across * w * Math.sin(tw) + fold + k * k * 0.04);
     }
     g.computeVertexNormals();
     return g;
   };
-  parts.push(tail(0.36, 0.01, 2.5), tail(0.28, -0.012, -3));
-  // merge by hand (no extra addon import needed)
+  parts.push(tail(0.28, 0.006, 1.6, 0.3), tail(0.22, -0.007, -2.1, 1.7));
+  // merge by hand (no extra addon import needed); every part as plain indexed triangles
   const pos: number[] = [], nor: number[] = [], idx: number[] = [];
   for (const g of parts) {
     const o = pos.length / 3;
-    const ng = g;
-    const gp = ng.getAttribute('position'), gn = ng.getAttribute('normal');
+    const gp = g.getAttribute('position'), gn = g.getAttribute('normal');
     for (let i = 0; i < gp.count; i++) { pos.push(gp.getX(i), gp.getY(i), gp.getZ(i)); nor.push(gn.getX(i), gn.getY(i), gn.getZ(i)); }
-    const gi = ng.getIndex()!;
+    const gi = g.getIndex()!;
     for (let i = 0; i < gi.count; i++) idx.push(gi.getX(i) + o);
     g.dispose();
   }
@@ -254,18 +266,26 @@ function ribbonGeometry(): THREE.BufferGeometry {
   return g;
 }
 
-/** Handspun cloth colours: mostly mannat red and off-white, some saffron, an occasional soft pink. */
-export const RIBBON_COLOURS = ['#b3242a', '#b3242a', '#9e1f2a', '#efe6d6', '#efe6d6', '#e2953a', '#d9a3a8', '#c9483a'];
+/**
+ * Handspun cloth colours (refined 7 Dec 2026, user: less yellow, a bit pinkish but not fully pink): warm blush and
+ * ivory-rose, a few deeper rose and one old mannat red, each ribbon a little different.
+ */
+export const RIBBON_COLOURS = ['#f2dfd2', '#ecd0c3', '#f5e7dc', '#e8c3b6', '#f0d9cc', '#e2b8ab', '#f3e0d6', '#e9cbbd'];
 
 function ribbonMaterial(): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ roughness: 0.92, side: THREE.DoubleSide });
+  // thin cloth: matte, both sides, a little light comes through (a faint warm self-glow, not a light)
+  // thin, slightly translucent cloth: a little see-through and a faint warm glow where the light passes (no light added)
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.95, side: THREE.DoubleSide, emissive: '#4a2a22', emissiveIntensity: 0.3, transparent: true, opacity: 0.88 });
   m.onBeforeCompile = (s) => {
     s.uniforms.uTime = wishUniforms.uTime;
     s.vertexShader = 'uniform float uTime;\n' + s.vertexShader.replace(
       '#include <begin_vertex>',
       `#include <begin_vertex>
        float seed = instanceMatrix[3].x * 3.1 + instanceMatrix[3].z * 1.7;
-       transformed.x += sin(uTime * 1.3 + seed) * 0.03 * transformed.y * transformed.y * 8.0;`,
+       float k = clamp(-transformed.y / 0.34, 0.0, 1.0); // 0 at the knot, 1 at the tail's end: only the cloth below sways
+       float breeze = sin(uTime * 1.1 + seed) * 0.6 + sin(uTime * 2.7 + seed * 1.9) * 0.25;
+       transformed.x += breeze * 0.05 * k * k;
+       transformed.z += sin(uTime * 1.7 + seed + k * 4.0) * 0.018 * k;`,
     );
   };
   return m;
@@ -322,7 +342,8 @@ export function createWishLayer(): WishLayer {
   const group = new THREE.Group();
   group.add(ribbons, flowers, halos, sparks);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), qy = new THREE.Quaternion(), v = new THREE.Vector3(), n = new THREE.Vector3();
-  const s0 = new THREE.Vector3(0, 0, 0), s1 = new THREE.Vector3(1, 1, 1), s2 = new THREE.Vector3(0.13, 0.13, 0.13);
+  // flower scale: petals about 4 cm, a blossom 6-10 cm across when open (refined 7 Dec 2026: small and soft up close)
+  const s0 = new THREE.Vector3(0, 0, 0), s1 = new THREE.Vector3(1, 1, 1), s2 = new THREE.Vector3(0.045, 0.045, 0.045);
   const colour = new THREE.Color();
 
   return {

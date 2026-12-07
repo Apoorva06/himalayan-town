@@ -36,7 +36,8 @@ const VERT = /* glsl */ `
     vBright = uIntensity * twinkle * (1.0 + 0.6 * cer);
     vColor = aColor;
     vKind = aKind;
-    gl_PointSize = clamp(aSize * uPx / -mv.z, 1.5, 256.0);
+    // capped: a bulb right in front of the camera stays a soft dot, not a screen-filling additive sprite (fill rate)
+    gl_PointSize = clamp(aSize * uPx / -mv.z, 1.5, aKind > 0.5 ? 160.0 : 48.0);
     gl_Position = projectionMatrix * mv;
   }
 `;

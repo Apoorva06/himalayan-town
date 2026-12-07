@@ -12,6 +12,7 @@ import { Mountains } from '../terrain/Mountains';
 import { Entrance } from '../landmarks/Entrance';
 import { Shop } from '../buildings/Shop';
 import { ChristmasTree } from '../landmarks/ChristmasTree';
+import { squareTreeCircles, TownChristmasTree } from '../landmarks/squareTrees';
 import { Stage } from '../landmarks/Stage';
 import { Bonfire } from '../landmarks/Bonfire';
 import { Spring } from '../landmarks/Spring';
@@ -73,9 +74,9 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   const wt = g.wishingTree;
   const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
   return [
-    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 },
+    // the square's two trees (their own module: the fir's trunk, set stones and gifts; the cherry's trunk, stones, board)
+    ...squareTreeCircles(l.tree, wt ? wt.slot : null, g.square.tree), { x: l.fire[0], z: l.fire[1], r: 1.6 },
     ...(l.small ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
-    ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
   ];
@@ -284,7 +285,8 @@ export function NewTown() {
         : <GreyboxAt key={b.id} b={b} />))}
       {shops.map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
-      <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} />
+      {/* ?off=squaretrees: the earlier placeholder tree (before/after measurements of the square's two trees) */}
+      {OFF.has('squaretrees') ? <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} /> : <TownChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} director={director} />}
       <BulbStrings spans={spans} />
       <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
       {g.stream && !OFF.has('stream') && <TownStream light={light} />}
@@ -295,7 +297,7 @@ export function NewTown() {
           stream's ritual space is there) */}
       <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], 0, (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
       {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
-      {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
+      {g.wishingTree && !OFF.has('squaretrees') && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}
       <Fingerposts posts={posts} />
       <NameBoards boards={boards} />

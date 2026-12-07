@@ -11,24 +11,28 @@ export interface TreeEvents {
   'closing.glow': { at: number; active: boolean };
   'ritual.tieHere': { visitor: [number, number, number]; text?: string };
 }
+import { EventBus, townBus } from '../../events/bus';
+
 export type TreeEventName = keyof TreeEvents;
 export const EVENT_ALIASES: Record<string, TreeEventName> = { 'ceremony.glow': 'closing.glow' };
 
 type Handler<K extends TreeEventName> = (payload: TreeEvents[K]) => void;
 
-export function createTreeBus() {
-  const handlers = new Map<TreeEventName, Set<Handler<TreeEventName>>>();
-  const resolve = (name: string): TreeEventName => EVENT_ALIASES[name] ?? (name as TreeEventName);
+/**
+ * A typed view of an EventBus (the town's shared `townBus` by default, src/events/bus.ts): wish.tie, wish.bloom and
+ * closing.glow go out as town events (sound and animation react to them; the position goes in `pos`, the details in
+ * `data`), so the trees and the rest of the town share one bus. The alias ceremony.glow → closing.glow is the town's own.
+ */
+export function createTreeBus(bus: EventBus = new EventBus()) {
   return {
     on<K extends TreeEventName>(name: K | 'ceremony.glow', fn: Handler<K>): () => void {
-      const key = resolve(name);
-      if (!handlers.has(key)) handlers.set(key, new Set());
-      handlers.get(key)!.add(fn as Handler<TreeEventName>);
-      return () => handlers.get(key)!.delete(fn as Handler<TreeEventName>);
+      return bus.on(EVENT_ALIASES[name] ?? name, (e) => fn(e.data as TreeEvents[K]));
     },
     emit<K extends TreeEventName>(name: K | 'ceremony.glow', payload: TreeEvents[K]) {
-      handlers.get(resolve(name))?.forEach((fn) => fn(payload));
+      const p = (payload as { position?: [number, number, number]; visitor?: [number, number, number] }).position
+        ?? (payload as { visitor?: [number, number, number] }).visitor;
+      bus.emit(EVENT_ALIASES[name] ?? name, { pos: p ? { x: p[0], y: p[1], z: p[2] } : undefined, origin: 'local', data: payload });
     },
   };
 }
-export const treeBus = createTreeBus();
+export const treeBus = createTreeBus(townBus);

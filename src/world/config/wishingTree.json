@@ -17,11 +17,6 @@
   "visitorRing": 3.6,
   "reachInset": 1.8,
   "maxWishes": 600,
-  "base": {
-    "kerbRadius": 0.75,
-    "kerbHeight": 0.32,
-    "stones": 22
-  },
   "sign": {
     "position": [
       0.0,
@@ -65,12 +60,12 @@
     },
     "wishes_board": {
       "position": [
-        -3.6,
+        3.4,
         0,
-        3.2
+        3.0
       ],
-      "facing": 0.75,
-      "comment": "The ritual's own 'Wishes from the town' board (src/ritual/Board.tsx) is not rebuilt here: this is its intended spot."
+      "facing": 0.4,
+      "comment": "The ritual's own 'Wishes from the town' board (src/ritual/Board.tsx) is not rebuilt here: this is its intended spot. 7 Dec 2026: on the tree's side away from the main stage, so the walk between the tree and the stage stays at least 1.8 m clear (shared walker)."
     }
   },
   "elements": [
@@ -83,12 +78,28 @@
   "scale": 1.22,
   "flowerSpacing": 0.5,
   "squareFit": {
-    "comment": "Sizes for the V04 adapter (checked 5 Dec 2026).",
-    "collisionRadius": 0.85,
+    "comment": "Sizes for the V04 adapter (checked 5 Dec 2026). 7 Dec: the trunk (0.6 m) plus each set stone as its own small collider; the ribbon ring stays walkable.",
+    "collisionRadius": 0.6,
     "crownRadius": 5.0,
     "tieRingRadius": 3.6,
     "keepClearRadius": 4.4,
     "height": 7.0,
     "slot": "centre about 12-13 m from the fir (outside the fir's 6.6 m keep-clear ring plus the cherry's own 4.4 m), at the square's edge beside the main stage"
+  },
+  "ground": {
+    "comment": "Natural ground round the cherry (shared natural snow and path material): patch radius (covers the square's paved ring bay), under-crown radius, the visitors' trodden ring, where the flagstones start to show, the shaded side, set stones among the roots.",
+    "patchRadius": 9.0,
+    "crown": 4.8,
+    "ring": [
+      2.6,
+      4.2
+    ],
+    "paveFrom": 5.2,
+    "shade": -1.57,
+    "stones": 9,
+    "stoneRing": [
+      0.9,
+      2.2
+    ]
   }
 }

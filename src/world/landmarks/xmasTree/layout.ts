@@ -27,27 +27,36 @@ export interface Ornament { kind: OrnamentKind; variant: number; position: Vec3;
  * Sparse, hand-hung ornaments on the outer boughs: weighted mix by kind, no two closer than `minSpacing`, hung a little
  * below and outside their bough point. Kraft and cloth bundles only on the lower boughs. Deterministic for a seed.
  */
+/** Size factor of the featured handmade ornaments (user, 7 Dec 2026: slightly more visible, not more of them). */
+const FEATURED: Partial<Record<OrnamentKind, number>> = XMAS.ornaments.featured as Partial<Record<OrnamentKind, number>>;
+
 export function placeOrnaments(count: number, seed = 5, minSpacing = XMAS.ornaments.minSpacing): Ornament[] {
   const r = rng(seed);
   const pts = [...HERO.tips.map((t) => [t[0], t[1], t[2]]), ...HERO.shell]
     .filter((p) => p[1] > HERO.crownBase + 0.2 && p[1] < HERO.height - 1.4);
+  // the outermost bough tips: at least 92 % of the crown's edge at that height
+  const outer = HERO.tips.map((t) => [t[0], t[1], t[2]])
+    .filter((p) => p[1] > HERO.crownBase + 0.2 && p[1] < HERO.height - 1.4 && Math.hypot(p[0], p[2]) > 0.92 * crownRadiusAt(p[1]) - 0.3);
   const mix = Object.entries(XMAS.ornaments.mix) as [OrnamentKind, number][];
   const total = mix.reduce((s, [, w]) => s + w, 0);
   const out: Ornament[] = [];
   let spacing = minSpacing;
   for (let guard = 0; out.length < count && guard < count * 80; guard++) {
     if (guard && guard % (count * 20) === 0) spacing *= 0.85;
-    const p = pts[Math.floor(r() * pts.length)];
+    let p = pts[Math.floor(r() * pts.length)];
     let pick = r() * total, k = 0;
     while (k < mix.length - 1 && pick > mix[k][1]) pick -= mix[k++][1];
     const kind = mix[k][0];
+    // the featured crafts (papier-mache, crochet flowers, carved stars) hang on the outer bough tips, where they are seen
+    const featured = FEATURED[kind] ?? 1;
+    if (featured > 1) p = outer[Math.floor(r() * outer.length)];
     if (kind === 'bundle' && p[1] > XMAS.ornaments.bundleMaxY) continue;
     const rad = Math.hypot(p[0], p[2]) || 1;
     const hang = kind === 'bundle' ? 0.06 : 0.14;
     const pos: Vec3 = [p[0] + (p[0] / rad) * 0.08, p[1] - hang, p[2] + (p[2] / rad) * 0.08];
     if (out.some((o) => Math.hypot(o.position[0] - pos[0], o.position[1] - pos[1], o.position[2] - pos[2]) < spacing)) continue;
     // ornaments shrink a little towards the top, so the tree keeps its scale
-    const s = XMAS.ornaments.scale * (1.05 - 0.3 * (p[1] / HERO.height)) * (0.85 + 0.3 * r());
+    const s = XMAS.ornaments.scale * featured * (1.05 - 0.3 * (p[1] / HERO.height)) * (0.85 + 0.3 * r());
     out.push({ kind, variant: Math.floor(r() * 3), position: pos, yaw: Math.atan2(p[0], p[2]) + (r() - 0.5) * 0.8, scale: s, tilt: (r() - 0.5) * 0.25 });
   }
   return out;
@@ -116,25 +125,6 @@ export function fairyLights(count: number, seed = 21, turns = XMAS.lights.turns)
 
 // ---------------------------------------------------------------- base
 
-export interface Stone { position: Vec3; size: Vec3; yaw: number; seed: number }
-/** A low dry-stone ring around the trunk: two uneven courses of hand-laid stones. */
-export function baseStones(seed = 3): Stone[] {
-  const r = rng(seed);
-  const { wallRadius: R, wallHeight: H, stones } = XMAS.base;
-  const out: Stone[] = [];
-  const perCourse = Math.round(stones / 2);
-  for (let c = 0; c < 2; c++) {
-    const h = H / 2;
-    for (let i = 0; i < perCourse; i++) {
-      const a = ((i + (c ? 0.5 : 0) + (r() - 0.5) * 0.2) / perCourse) * Math.PI * 2;
-      const len = ((2 * Math.PI * R) / perCourse) * (1.02 + 0.12 * r());
-      out.push({ position: [Math.cos(a) * R, h * (c + 0.5) + (r() - 0.5) * 0.02, Math.sin(a) * R],
-        size: [len, h * (0.9 + 0.2 * r()), XMAS.base.wallThickness * (0.85 + 0.25 * r())], yaw: -a + Math.PI / 2 + (r() - 0.5) * 0.08, seed: r() });
-    }
-  }
-  return out;
-}
-
 export interface Gift { position: Vec3; size: Vec3; yaw: number; wrap: 'kraft' | 'cloth'; variant: number }
 /** A few wrapped gifts in kraft paper and cloth, gathered in small groups outside the stone ring. */
 export function baseGifts(seed = 8): Gift[] {
@@ -156,16 +146,15 @@ export function baseGifts(seed = 8): Gift[] {
   return out;
 }
 
-/** Ground lanterns: on the stone ring's cap and on the snow between the gifts. */
+/** Ground lanterns on the snow among the set stones and the gifts. */
 export function baseLanterns(seed = 9): Vec3[] {
   const r = rng(seed);
   const out: Vec3[] = [];
   const n = XMAS.base.lanterns;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + 0.2 + (r() - 0.5) * 0.3;
-    const onWall = i % 2 === 0;
-    const rad = onWall ? XMAS.base.wallRadius : XMAS.base.giftRing[0] + 0.5 + r() * 0.6;
-    out.push([Math.cos(a) * rad, onWall ? XMAS.base.wallHeight + 0.06 : 0, Math.sin(a) * rad]);
+    const rad = XMAS.base.giftRing[0] - 0.4 + r() * 1.3; // on the snow among the stones and gifts, under the lowest boughs
+    out.push([Math.cos(a) * rad, 0, Math.sin(a) * rad]);
   }
   return out;
 }

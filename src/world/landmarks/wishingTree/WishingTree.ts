@@ -16,8 +16,11 @@ import { createWishLayer, MAX_WISHES, type WishLayer, wishUniforms } from '../..
 import type { VegLibrary } from '../../vegetation/library/loader';
 import type { Lod } from '../../vegetation/library/lod';
 import { loadSignTexture } from '../carvedSign';
+import { refineCherry } from '../heroFoliage';
+import { createDrifts, createGroundPatch, createStones, setStones, type SetStone } from '../treeGround';
+import { createVegMaterial } from '../../vegetation/library/material';
 import { treeBus } from '../treeEvents';
-import { CHERRY_TOP, crowdGlow, kerbStones, namedAnchors, WISH, wishingLod, wishingShape, type NamedAnchor } from './layout';
+import { CHERRY_TOP, crowdGlow, namedAnchors, WISH, wishingLod, wishingShape, type NamedAnchor } from './layout';
 
 export type WishElement = 'tree' | 'ribbons' | 'flowers' | 'board' | 'base';
 
@@ -36,6 +39,9 @@ export class WishingTree {
   private hidden = new Set<WishElement>();
   private disposables: { dispose(): void }[] = [];
   private offBus: () => void;
+  private blossom: THREE.MeshStandardMaterial;
+  /** the set stones round the trunk (local metres): colliders for the town */
+  stones: SetStone[] = [];
 
   private lib: VegLibrary;
 
@@ -45,9 +51,15 @@ export class WishingTree {
     if (!item) throw new Error(`vegetation item ${WISH.item} not loaded`);
     const scaled = new THREE.Group();
     scaled.scale.setScalar(WISH.scale);
+    // the hero cherry's own blossom variety and thinner twigs (geometry refined once; the library's cherry is untouched)
+    this.blossom = createVegMaterial('foliage', { map: lib.atlas, alphaTest: lib.foliage.alphaTest });
+    this.blossom.vertexColors = true;
     item.lods.forEach((parts, k) => parts.forEach((p) => {
-      const m = new THREE.Mesh(p.geometry, p.material);
-      m.castShadow = k === 0; m.receiveShadow = true; m.name = `wishcherry_lod${k}_${p.name}`;
+      const foliage = p.name === 'foliage';
+      const geometry = foliage ? refineCherry(p.geometry, 31 + k) : p.geometry;
+      if (foliage) this.disposables.push(geometry);
+      const m = new THREE.Mesh(geometry, foliage ? this.blossom : p.material);
+      m.castShadow = k === 0 && !foliage; m.receiveShadow = true; m.name = `wishcherry_lod${k}_${p.name}`;
       this.lods[k].add(m);
     }));
     if (item.billboard) this.lods[2].add(new THREE.Mesh(item.billboard.geometry, item.billboard.material));
@@ -65,12 +77,14 @@ export class WishingTree {
   }
 
   private buildBase() {
-    const stones = kerbStones();
-    const geo = new THREE.IcosahedronGeometry(0.5, 1);
-    const ring = new THREE.InstancedMesh(geo, createTownMaterial('stone-rock'), stones.length);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), s = new THREE.Vector3();
-    stones.forEach((st, i) => ring.setMatrixAt(i, m.compose(v.set(...st.position), q.setFromAxisAngle(up, st.yaw + st.seed), s.set(...st.size))));
-    ring.castShadow = ring.receiveShadow = true; ring.name = 'wishing-kerb';
+    // natural ground (user, 7 Dec 2026: no kerb or platform): the shared natural snow and path material round the trunk,
+    // local stones set irregularly among the exposed roots, soft drifts on the shaded side
+    const G = WISH.ground;
+    const patch = createGroundPatch({ radius: G.patchRadius, crown: G.crown, ring: G.ring as [number, number], paveFrom: G.paveFrom, shade: G.shade, seed: 11 });
+    this.stones = setStones(G.stones, G.stoneRing[0], G.stoneRing[1], 9);
+    const rocks = createStones(this.stones, 9);
+    const drifts = createDrifts(0.42, this.stones, G.shade, 13);
+    const ring = rocks.mesh;
     // the carved board on two posts with a little snow roof (timber: one mesh; face: the baked sign)
     const [sx, , sz] = WISH.sign.position as Vec3, [bw, bh] = WISH.sign.size, y0 = 0.7, postH = y0 + bh;
     const parts = [
@@ -90,10 +104,11 @@ export class WishingTree {
     });
     const board = new THREE.Group(); board.add(wood, snow, face);
     board.rotation.y = WISH.sign.facing;
-    this.group.add(ring, board);
-    this.elements.base.push(ring);
+    this.group.add(patch.mesh, ring, drifts.mesh, board);
+    this.elements.base.push(patch.mesh, ring, drifts.mesh);
+    this.disposables.push(patch, rocks, drifts);
     this.elements.board.push(board);
-    this.disposables.push(geo, wood.geometry, snow.geometry, snow.material as THREE.Material, face.geometry, face.material as THREE.Material);
+    this.disposables.push(wood.geometry, snow.geometry, snow.material as THREE.Material, face.geometry, face.material as THREE.Material);
   }
 
   /** Named anchors in world space (quick travel and the town's ritual flow). */
@@ -162,6 +177,7 @@ export class WishingTree {
   dispose() {
     this.offBus();
     this.wishes.dispose();
+    this.blossom.dispose();
     this.disposables.forEach((d) => d.dispose());
   }
 }

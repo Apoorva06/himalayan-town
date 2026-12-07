@@ -17,10 +17,12 @@ import type { Lod } from '../../vegetation/library/lod';
 import { createCraftAtlas, type CellName, type CraftAtlas } from './craftAtlas';
 import * as P from './craftPieces';
 import {
-  baseGifts, baseLanterns, baseStones, crownCentreAt, fairyLights, HERO, placeOrnaments, treeLod, XMAS, type Density, type Ornament,
+  baseGifts, baseLanterns, crownCentreAt, fairyLights, HERO, placeOrnaments, treeLod, XMAS, type Density, type Ornament,
 } from './layout';
 import { createGlowPoints, type GlowPoints, lightUniforms } from './lights';
 import { loadSignTexture } from '../carvedSign';
+import { keepForestGreen } from '../heroFoliage';
+import { createDrifts, createGroundPatch, createStones, setStones, type SetStone } from '../treeGround';
 
 export type Element = 'tree' | 'ornaments' | 'lights' | 'topper' | 'base' | 'sign';
 export interface XmasTreeOptions { density?: Density; tier?: 'high' | 'low'; lodScale?: number }
@@ -90,9 +92,11 @@ export class XmasTree {
     // (the shared library's silver fir is untouched)
     this.foliage = createVegMaterial('foliage', { map: lib.atlas, alphaTest: lib.foliage.alphaTest });
     this.foliage.color.setRGB(...(XMAS.foliageLift as [number, number, number]));
+    keepForestGreen(this.foliage, 'hero-fir');
     item.lods.forEach((parts, k) => parts.forEach((p) => {
       const mesh = new THREE.Mesh(p.geometry, p.name === 'foliage' ? this.foliage : p.material);
-      mesh.castShadow = k === 0; mesh.receiveShadow = true; mesh.name = `xmasfir_lod${k}_${p.name}`;
+      // only the trunk and boughs cast shadows: the needle cards in the shadow pass cost more than they add in the evening light
+      mesh.castShadow = k === 0 && p.name !== 'foliage'; mesh.receiveShadow = true; mesh.name = `xmasfir_lod${k}_${p.name}`;
       this.lodGroups[k].add(mesh);
     }));
     this.mark('tree', this.lodGroups[0], this.lodGroups[1], this.lodGroups[2]);
@@ -164,64 +168,33 @@ export class XmasTree {
     this.counts = { ornaments: ornaments.length, gifts: gifts.length, lanterns: lanterns.length };
   }
   counts = { ornaments: 0, gifts: 0, lanterns: 0 };
+  /** the set stones round the trunk (local metres): colliders for the town */
+  stones: SetStone[] = [];
   private ornamentIds: number[] = [];
   private ornamentsShown = true;
 
   /** Dry-stone ring (instanced stones), deodar cap, posts and sign frame (one mesh), snow on the cap, the sign face. */
   private buildBase() {
-    const stones = baseStones();
-    const stoneGeo = new THREE.BoxGeometry(1, 1, 1, 2, 1, 1);
-    { // round the stone corners a little and make each face uneven
-      const p = stoneGeo.getAttribute('position');
-      for (let i = 0; i < p.count; i++) {
-        const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-        const k = 1 - 0.12 * (Math.abs(x) > 0.49 && Math.abs(y) > 0.49 ? 1 : 0);
-        p.setXYZ(i, x * k + Math.sin(y * 9 + z * 7) * 0.02, y * k, z * k + Math.sin(x * 11) * 0.03);
-      }
-      stoneGeo.computeVertexNormals();
-    }
-    const stoneMat = createTownMaterial('stone-wall');
-    const ring = new THREE.InstancedMesh(stoneGeo, stoneMat, stones.length);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), s = new THREE.Vector3();
-    stones.forEach((st, i) => {
-      q.setFromAxisAngle(up, st.yaw);
-      ring.setMatrixAt(i, m.compose(v.set(...st.position), q, s.set(...st.size)));
-      ring.setColorAt(i, new THREE.Color().setScalar(0.85 + 0.3 * st.seed));
-    });
-    ring.castShadow = true; ring.receiveShadow = true; ring.name = 'xmas-stone-ring';
+    // natural ground (user, 7 Dec 2026: no circular wall or platform): the shared natural snow and path material under the
+    // crown, local stones set irregularly into the ground, and soft drifts on the shaded side
+    const G = XMAS.ground;
+    const patch = createGroundPatch({ radius: G.patchRadius, crown: G.crown, ring: G.ring as [number, number], paveFrom: G.paveFrom, shade: G.shade, seed: 7 });
+    const stones = setStones(G.stones, G.stoneRing[0], G.stoneRing[1], 3);
+    const rocks = createStones(stones, 3);
+    const drifts = createDrifts(HERO.trunkRadius + 0.2, stones, G.shade, 5);
+    this.stones = stones;
 
-    // deodar cap planks around the ring, the sign's posts and back frame: one mesh
-    const { wallRadius: R, wallHeight: H, wallThickness: T } = XMAS.base;
-    const wood: THREE.BufferGeometry[] = [];
-    const planks = 22;
-    for (let i = 0; i < planks; i++) {
-      const a = ((i + 0.5) / planks) * Math.PI * 2, len = ((2 * Math.PI * R) / planks) * 1.02;
-      wood.push(new THREE.BoxGeometry(len, 0.06, T + 0.08).rotateY(-a + Math.PI / 2).translate(Math.cos(a) * R, H + 0.03 + (i % 3) * 0.004, Math.sin(a) * R));
-    }
+    // the sign's posts, back frame and little roof: one timber mesh
     const [sx, , sz] = XMAS.sign.position as Vec3, [bw, bh] = XMAS.sign.size;
     const postH = 0.62 + bh;
+    const wood: THREE.BufferGeometry[] = [];
     for (const dx of [-bw / 2 - 0.04, bw / 2 + 0.04]) wood.push(new THREE.BoxGeometry(0.08, postH, 0.08).translate(sx + dx, postH / 2, sz));
     wood.push(new THREE.BoxGeometry(bw + 0.08, bh + 0.08, 0.05).translate(sx, 0.62 + bh / 2, sz - 0.03));
     wood.push(new THREE.BoxGeometry(bw + 0.3, 0.05, 0.16).translate(sx, postH + 0.03, sz - 0.02)); // little roof against snow
+    wood.push(new THREE.BoxGeometry(bw + 0.26, 0.035, 0.14).translate(sx, postH + 0.07, sz - 0.02)); // its snow (same mesh: one call)
     const woodGeo = mergeAll(wood);
     const woodMesh = new THREE.Mesh(woodGeo, createTownMaterial('deodar-aged'));
     woodMesh.castShadow = true; woodMesh.receiveShadow = true; woodMesh.name = 'xmas-timber';
-
-    // snow resting on the cap and the sign roof: a soft, lumpy band (same look as the venues' snow banks)
-    const snow: THREE.BufferGeometry[] = [];
-    const band = new THREE.TorusGeometry(R, (T + 0.06) / 2, 6, 96);
-    band.rotateX(Math.PI / 2).scale(1, 0.18, 1).translate(0, H + 0.075, 0);
-    const p = band.getAttribute('position');
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x);
-      p.setY(i, p.getY(i) + Math.max(0, Math.sin(a * 7) * 0.012 + Math.sin(a * 23) * 0.008));
-    }
-    snow.push(band);
-    snow.push(new THREE.BoxGeometry(bw + 0.26, 0.035, 0.14).translate(sx, postH + 0.07, sz - 0.02));
-    const snowGeo = mergeAll(snow);
-    snowGeo.computeVertexNormals();
-    const snowMesh = new THREE.Mesh(snowGeo, new THREE.MeshStandardMaterial({ color: '#eef3f8', roughness: 0.85, name: 'xmas-snow' }));
-    snowMesh.receiveShadow = true; snowMesh.name = 'xmas-snow';
 
     // the carved sign's face (baked texture)
     const face = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.85 }));
@@ -232,10 +205,10 @@ export class XmasTree {
       const mat = face.material as THREE.MeshStandardMaterial;
       mat.map = t; mat.needsUpdate = true; this.disposables.push(t);
     });
-    this.dressing.add(ring, woodMesh, snowMesh, face);
-    this.mark('base', ring, snowMesh, woodMesh);
-    this.mark('sign', face);
-    this.disposables.push(stoneGeo, woodGeo, snowGeo, face.geometry, face.material as THREE.Material);
+    this.dressing.add(patch.mesh, rocks.mesh, drifts.mesh, woodMesh, face);
+    this.mark('base', patch.mesh, rocks.mesh, drifts.mesh);
+    this.mark('sign', face, woodMesh);
+    this.disposables.push(patch, rocks, drifts, woodGeo, face.geometry, face.material as THREE.Material);
   }
 
   /** Bake the far impostor: the dressed tree from the front, plain albedo, alpha cut-out (vegetation billboard look). */
@@ -246,7 +219,9 @@ export class XmasTree {
       geometry.setAttribute('_veg', new THREE.BufferAttribute(new Uint8Array(geometry.getAttribute('position').count * 4).fill(255), 4, true));
       const target = new THREE.WebGLRenderTarget(4, 4, { colorSpace: THREE.SRGBColorSpace, generateMipmaps: true,
         minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
-      const mesh = new THREE.Mesh(geometry, createVegMaterial('billboard', { map: target.texture, alphaTest: 0.4 }));
+      const bb = createVegMaterial('billboard', { map: target.texture, alphaTest: 0.4 });
+      keepForestGreen(bb, 'hero-fir-far');
+      const mesh = new THREE.Mesh(geometry, bb);
       mesh.name = 'xmas-impostor';
       this.lodGroups[2].add(mesh);
       this.impostor = { mesh, target };

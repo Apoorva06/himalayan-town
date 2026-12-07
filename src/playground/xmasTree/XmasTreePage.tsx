@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { create } from 'zustand';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createTownMaterial, initLibraryTextures } from '../../materials';
+import { initHouseLoaders } from '../../world/town/houseAssets';
 import { cleanWish, makeWish, privacyTag, rng, visitorSpots, WISH_MAX } from '../../ritual/logic';
 import { stats, StatsProbe } from '../../ritual/scene';
 import { VEG_CATALOGUE } from '../../world/vegetation/library/catalogue';
@@ -154,7 +155,7 @@ function Lighting() {
 /** The shared material library needs the renderer before any material is made: set it up before the scene renders. */
 function Setup({ children }: { children: React.ReactNode }) {
   const gl = useThree((s) => s.gl);
-  useMemo(() => initLibraryTextures(gl), [gl]);
+  useMemo(() => { initLibraryTextures(gl); initHouseLoaders(gl); }, [gl]); // the town's ground maps come through the house loaders
   return <>{children}</>;
 }
 

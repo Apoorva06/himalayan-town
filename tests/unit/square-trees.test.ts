@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { dist, minPairDistance, placeRibbons, placeWishes, REACH } from '../../src/ritual/logic';
 import { createWishLayer } from '../../src/ritual/wishes';
 import { createTreeBus } from '../../src/world/landmarks/treeEvents';
-import { CHERRY, CHERRY_TOP, kerbStones, namedAnchors, tieRing, WISH, wishingLod, wishingShape } from '../../src/world/landmarks/wishingTree/layout';
+import { CHERRY, CHERRY_TOP, namedAnchors, tieRing, WISH, wishingLod, wishingShape } from '../../src/world/landmarks/wishingTree/layout';
 import { baseLanterns, crownCentreAt, crownRadiusAt, fairyLights, HERO, placeOrnaments, RING, treeLod, XMAS } from '../../src/world/landmarks/xmasTree/layout';
 import { createGlowPoints } from '../../src/world/landmarks/xmasTree/lights';
 
@@ -67,7 +67,6 @@ describe('wishing tree (wild cherry): wish placement on the real tree', () => {
     expect(arrival.lookAt![0]).toBeCloseTo(10); expect(arrival.lookAt![2]).toBeCloseTo(5);
     const turned = namedAnchors([0, 0, 0], Math.PI / 2)[0].position; // facing +x: the arrival spot turns with the tree
     expect(turned[0]).toBeCloseTo(WISH.anchors['wishing_tree.arrival'].position[2]);
-    expect(kerbStones()).toHaveLength(WISH.base.stones);
   });
 
   it('wish layer: constant objects (draw calls) for 0, 200 and 500 wishes', () => {
@@ -162,5 +161,79 @@ describe('both trees: lights and events', () => {
     bus.emit('ritual.tieHere', { visitor: [1, 0, 2] });
     bus.emit('wish.tie', { index: 0, position: [0, 1, 0], at: 0 });
     expect(seen).toEqual(['glow true', 'glow false', 'tie 1,0,2', 'tie']);
+  });
+});
+
+// ---------------------------------------------------------------- integration round (7 Dec 2026)
+import * as THREE from 'three';
+import { cardIds, refineCherry, cardStats } from '../../src/world/landmarks/heroFoliage';
+import { patchMasks, setStones } from '../../src/world/landmarks/treeGround';
+import { EventBus } from '../../src/events/bus';
+import { createTreeBus as treeBusOn } from '../../src/world/landmarks/treeEvents';
+
+/** n cards (two triangles each) in a given atlas cell, spread along x. */
+function cards(n: number, cell: number, spacing = 0.2): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const u0 = (cell % 4) / 4 + 0.01, v0 = Math.floor(cell / 4) / 4 + 0.01, du = 0.23;
+  for (let i = 0; i < n; i++) {
+    const o = i * 4, x = i * spacing;
+    pos.push(x, 2, 0, x + 0.3, 2, 0, x, 1.6, 0, x + 0.3, 1.6, 0);
+    uv.push(u0, v0, u0 + du, v0, u0, v0 + du, u0 + du, v0 + du);
+    idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+describe('hero foliage refinements (geometry approved: cards only)', () => {
+  it('finds cards by connectivity', () => {
+    const g = cards(5, 3);
+    expect(cardIds(g.index!.array, g.getAttribute('position').count).count).toBe(5);
+  });
+  it('cherry: buds, half-open and small flowers with blush colours; dense twigs thinned, sparse ones kept', () => {
+    const blossom = refineCherry(cards(200, 3), 1);
+    const col = blossom.getAttribute('color');
+    const greens = new Set<number>();
+    for (let i = 0; i < col.count; i += 4) greens.add(Math.round(col.getY(i) * 100));
+    expect(greens.size).toBeGreaterThan(3); // near-white to soft pink, never one colour
+    for (let i = 0; i < col.count; i++) expect(col.getX(i)).toBeGreaterThan(col.getY(i) - 0.01); // blush, never green or yellow
+    const dense = cardStats(refineCherry(cards(120, 4, 0.02), 1)), sparse = cardStats(refineCherry(cards(20, 4, 2), 1));
+    expect(dense.twig).toBeLessThan(120);
+    expect(dense.twig).toBeGreaterThan(40);
+    expect(sparse.twig).toBe(20);
+  });
+});
+
+describe('natural ground under the trees (no rings, no kerbs)', () => {
+  it('stones are set irregularly (clusters and gaps, uneven distances), not a ring', () => {
+    const s = setStones(16, 1.4, 3.4, 3);
+    const d = s.map((x) => Math.hypot(x.position[0], x.position[2]));
+    expect(Math.max(...d) - Math.min(...d)).toBeGreaterThan(1);
+    const a = s.map((x) => Math.atan2(x.position[2], x.position[0])).sort((p, q) => p - q);
+    const gaps = a.map((v, i) => (i ? v - a[i - 1] : v + Math.PI * 2 - a[a.length - 1]));
+    expect(Math.max(...gaps) / Math.min(...gaps)).toBeGreaterThan(3);
+    for (const x of s) expect(x.position[1]).toBeLessThan(0); // sunk into the ground
+  });
+  it('the masks: packed snow on the visitors ring, thinner snow under the crown, drifts on the shaded side', () => {
+    const m = patchMasks({ radius: 8, crown: 5, ring: [5.6, 6.8], paveFrom: 5, shade: -1.57, seed: 7 });
+    const at = (x: number, z: number) => { const i = Math.floor((x / 16 + 0.5) * 96), j = Math.floor((z / 16 + 0.5) * 96); return Array.from(m.ground.slice((j * 96 + i) * 4, (j * 96 + i) * 4 + 4)); };
+    expect(at(6.2, 0)[0]).toBeGreaterThan(at(2, 0)[0]); // usage on the ring
+    expect(at(1.5, 0)[2]).toBeGreaterThan(at(7.5, 0)[2]); // canopy under the crown
+    expect(at(0, -1.0)[1]).toBeGreaterThan(at(0, 1.0)[1]); // drift on the shaded (north) side of the trunk
+  });
+});
+
+describe('events on the shared town bus', () => {
+  it('wish.tie, wish.bloom, closing.glow (and ceremony.glow) arrive as town events with a position', () => {
+    const bus = new EventBus();
+    const tb = treeBusOn(bus);
+    const seen: string[] = [];
+    bus.on('*', (e) => seen.push(`${e.name}${e.pos ? '@' + e.pos.x : ''}`));
+    tb.emit('wish.tie', { index: 0, position: [1, 1, 2], at: 0 });
+    tb.emit('ceremony.glow', { at: 1, active: true });
+    expect(seen).toEqual(['wish.tie@1', 'closing.glow']);
   });
 });

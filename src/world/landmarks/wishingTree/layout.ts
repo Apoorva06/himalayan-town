@@ -6,7 +6,7 @@
  */
 import anchorsFile from '../../config/vegetation/anchors/wishcherry_hero.json';
 import configFile from '../../config/wishingTree.json';
-import { REACH, rng, type TreeShape, type Vec3, type WishSlot } from '../../../ritual/logic';
+import { REACH, type TreeShape, type Vec3, type WishSlot } from '../../../ritual/logic';
 import { findItem } from '../../vegetation/library/catalogue';
 import { pickLod, type Lod } from '../../vegetation/library/lod';
 import { anchorSet, reachSamples, treeShape, type HeroAnchors } from '../treeAnchors';
@@ -52,17 +52,6 @@ export function namedAnchors(origin: Vec3 = WISH.worldSlot.position as Vec3, fac
     { id: 'wishing_tree.tie_ring', position: w(a['wishing_tree.tie_ring'].position), radius: a['wishing_tree.tie_ring'].radius },
     { id: 'wishes_board', position: w(a.wishes_board.position), facing: facing + a.wishes_board.facing },
   ];
-}
-
-export interface Stone { position: Vec3; size: Vec3; yaw: number; seed: number }
-/** A low ring of rounded river stones round the trunk (the tree's own small surround). */
-export function kerbStones(seed = 4): Stone[] {
-  const r = rng(seed), { kerbRadius: R, kerbHeight: H, stones: n } = WISH.base, out: Stone[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = ((i + (r() - 0.5) * 0.25) / n) * Math.PI * 2, len = ((2 * Math.PI * R) / n) * (1.05 + 0.2 * r());
-    out.push({ position: [Math.cos(a) * R, H * 0.45, Math.sin(a) * R], size: [len, H * (0.8 + 0.35 * r()), 0.3 * (0.85 + 0.3 * r())], yaw: -a + Math.PI / 2, seed: r() });
-  }
-  return out;
 }
 
 /** Glow per flower for `count` wishes on this small tree: 1 up to 40, then 1/sqrt(count/40), never below 0.3. */
