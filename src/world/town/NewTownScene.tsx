@@ -21,6 +21,9 @@ import { TownMap } from '../../ui/TownMap';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
+// ?crowd=N (dev, performance budget): N synthetic animated avatars in the square and the street; ?crowdlod=0 without skinning LOD
+const CROWD = import.meta.env.DEV ? Math.min(80, Number(PARAMS.get('crowd') ?? 0) || 0) : 0;
+const Crowd = CROWD ? lazy(() => import('../../dev/Crowd').then((m) => { (window as unknown as { __crowdStats?: unknown }).__crowdStats = m.crowdStats; return { default: m.Crowd }; })) : null;
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
 // ?anim=town: venue life (ambient and object animation, src/anim/town), loaded on demand: without the flag nothing of it
@@ -99,6 +102,7 @@ export function NewTownScene() {
       <Probe />
       {CAM && <FixedCamera />}
       {WALK_HELP.bake && <ClickToWalk />}
+      {Crowd && <Suspense fallback={null}><Crowd count={CROWD} lod={PARAMS.get('crowdlod') !== '0'} /></Suspense>}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
       {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>
