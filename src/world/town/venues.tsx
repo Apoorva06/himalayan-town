@@ -168,7 +168,10 @@ const LOADERS: Record<string, Loader> = {
         // the hall's ceiling (camera stays under it; for later room work)
         rooms: [{ box: { x: 0, z: -10.4, hw: 7, hd: 4.4, rot: 0 }, ceiling: 4.1 }],
         // the hall for the shared camera: its nav boxes carry real heights (columns, lanterns), so they count inside too
-        cameraRooms: [{ room: { id: 'kashmiriHall', minX: -7, maxX: 7, minZ: -14.8, maxZ: -6, ceiling: 4.1, townSolids: true, distance: 3.0, height: 2.2 }, doors: [] }],
+        // its doorway (venue.json nav: 'hall doorway' x -3.3..3.3, the lintel from Blender y 5.33..5.8 = three.js z -5.8..-5.33,
+        // underside 3.04 m): without it a visitor standing in the doorway pinned the camera to the room's edge (the snap to the eyes)
+        cameraRooms: [{ room: { id: 'kashmiriHall', minX: -7, maxX: 7, minZ: -14.8, maxZ: -6, ceiling: 4.1, townSolids: true, distance: 3.0, height: 2.2 },
+          doors: [{ room: 'kashmiriHall', name: 'hall', normal: 'z', outer: -5.33, inward: -1, wall: 0.67, span: [-3.3, 3.3], top: 3.0 }] }],
       },
       lights: lampSources(loaded.info.lights),
       data: { targets: loaded.info.nav.targets, surfaces: loaded.info.nav.surfaces, soft: loaded.info.nav.soft, spawn: loaded.info.nav.spawn, doorY: loaded.info.nav.doorY },

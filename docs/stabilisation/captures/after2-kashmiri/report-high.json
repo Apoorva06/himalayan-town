@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "high",
+  "light": "twilight",
+  "date": "2026-12-07T10:15:47.341Z",
+  "doors": [
+   {
+    "venue": "chitthi_ghar",
+    "centre": [
+     8.65,
+     37.2
+    ],
+    "heading": 5.061454830783555,
+    "outside": [
+     -1.5763198196425527,
+     40.92207602043641
+    ],
+    "reach": 8.882622246293481
+   },
+   {
+    "venue": "mountain_table",
+    "centre": [
+     14,
+     10
+    ],
+    "heading": 4.729842272904633,
+    "outside": [
+     2.861657771525479,
+     10.194420486790726
+    ],
+    "reach": 9.140038910358559
+   },
+   {
+    "venue": "kashmiri_hall",
+    "centre": [
+     -31,
+     -37.449999999999996
+    ],
+    "heading": 6.300638599699529,
+    "outside": [
+     -30.750988879199245,
+     -23.184162443691896
+    ],
+    "reach": 12.268010643437755
+   },
+   {
+    "venue": "international_cafe",
+    "centre": [
+     25,
+     -22
+    ],
+    "heading": 5.934119456780721,
+    "outside": [
+     20.574101646791952,
+     -9.839944213759486
+    ],
+    "reach": 10.940461079784257
+   }
+  ],
+  "errors": []
+ },
+ "venue-kashmiri_hall": {
+  "frames": 1693,
+  "seconds": 34.5,
+  "fps": 49,
+  "p50": 17.1,
+  "p95": 38,
+  "p99": 49.2,
+  "max": 77,
+  "spikes": 161,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0.04,
+   "dist": [
+    2.82,
+    3.42
+   ],
+   "y": [
+    2.15,
+    2.2
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": [],
+   "jumpExamples": []
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 1
+  },
+  "flickerOutside": 0,
+  "flickerInside": 0
+ }
+}

@@ -143,7 +143,7 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     // walking help (prototype): the nav grid is baked from this same collision world; the roads from the ground shown
     setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })));
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
-    townCamera.solid = (x, y, z) => townCameraSolid(boxesNear(x, z), x, y, z); // grid: only the boxes near the point (A2)
+    townCamera.solid = (x, y, z, sight) => townCameraSolid(boxesNear(x, z), x, y, z, 0.3, sight); // grid: only the boxes near the point (A2)
     // the shared camera's rooms and doors, from every venue present (B1): one camera system, no venue camera code
     setCameraRooms({ rooms: built.cameraRooms.map((c) => c.room), doors: built.cameraRooms.flatMap((c) => c.doors) });
     for (const [id, v] of Object.entries(venues.current)) {
