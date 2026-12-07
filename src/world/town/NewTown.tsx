@@ -21,7 +21,7 @@ import { Stage } from '../landmarks/Stage';
 import { Bonfire } from '../landmarks/Bonfire';
 import { Spring } from '../landmarks/Spring';
 import { Forest } from '../vegetation/Forest';
-import { Falling } from '../weather/Falling';
+import { Snowfall, type RoofBox } from '../weather/Snowfall';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
@@ -358,7 +358,10 @@ export function NewTown() {
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
-      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} covered={underRoof} />}
+      {/* the shared falling snow (real-snow pass, 7 Dec 2026): a near layer round the camera and a wider one, counts by
+          picture quality; no snow under roofs; flakes near the pool lights catch their warmth */}
+      {!OFF.has('snow') && <Snowfall count={Math.round(QUALITY_AT_START.snow * 0.4)} half={7} height={9} size={0.03} color={SKIES[light].snowfall} roofs={roofsNear} lights={director.pool} />}
+      {!OFF.has('snow') && <Snowfall count={Math.round(QUALITY_AT_START.snow * 0.6)} half={32} height={22} size={0.045} color={SKIES[light].snowfall} roofs={roofsNear} lights={director.pool} />}
       </group>
     </>
   );
@@ -396,6 +399,15 @@ function underRoof(x: number, y: number, z: number): boolean {
   }
   for (const o of nearby(roofGrid.grid, x, z)) if (y < o.top && obbDistance(o, x, z) === 0) return true;
   return false;
+}
+
+/** The roof boxes nearest a point (for the falling snow's no-snow-indoors rule; the shader takes up to out.length). */
+function roofsNear(x: number, z: number, out: RoofBox[]): number {
+  underRoof(x, 0, z); // builds the grid if the buildings changed
+  const all = roofGrid!.grid.all as (OrientedBox & { top: number })[];
+  const near = all.map((o) => ({ o, d: Math.hypot(o.x - x, o.z - z) - Math.max(o.hw, o.hd) })).filter((e) => e.d < 40).sort((a, b) => a.d - b.d).slice(0, out.length);
+  near.forEach(({ o }, i) => { Object.assign(out[i], { x: o.x, z: o.z, hw: o.hw, hd: o.hd, rot: o.rot, top: o.top }); });
+  return near.length;
 }
 
 /** Kept for tests: is a point on a road? */
