@@ -25,7 +25,7 @@ import { MOVEMENT } from '../world/config/movement';
  */
 const params = new URLSearchParams(window.location.search);
 type Time = 'dusk' | 'twilight' | 'night' | 'evening';
-const QUALITY = params.get('q') === 'low' ? 'low' : 'high';
+const QUALITY = params.get('q') === 'low' ? 'low' : params.get('q') === 'medium' ? 'medium' : 'high';
 const SHOT = params.get('shot');
 const EYE = params.get('eye') === '1';
 // garden.angithi: the PROPOSED brazier, on by default here so it can be compared (&angithi=0 or the button)
@@ -45,15 +45,15 @@ export const SHOTS: Record<string, { pos: [number, number, number]; look: [numbe
   overview: { pos: [3.5, 5.2, 9.5], look: [-0.2, 0.4, -4.2], fov: 50 },
   far: { pos: [4, 4, 46], look: [0, 1, -3], fov: 35 },
   top: { pos: [0, 24, -3.4], look: [0, 0, -3.5], fov: 55 },
-  harsingar: { pos: [-2.75, 0.95, -9.0], look: [-3.55, 0.0, -10.25], fov: 48 },
-  floor: { pos: [-6.5, 1.25, -6.35], look: [-7.85, 0.0, -7.6], fov: 55 },
+  harsingar: { pos: [-1.75, 1.5, -7.75], look: [-2.75, 0.25, -8.65], fov: 52 },
+  floor: { pos: [-5.75, 1.45, -7.55], look: [-6.75, 0.0, -8.5], fov: 50 },
   perimeter: { pos: [5.6, 1.6, -8.4], look: [-1.5, 1.0, -11.0], fov: 62 },
 };
 
 const TIMES: Record<Time, { sun: [number, number, number]; sky: boolean; dir: { color: string; intensity: number }; hemi: [string, string, number]; fog: string; fogNear: number; glow: number; light: 'dusk' | 'twilight' | 'night'; bg: string; stars: boolean }> = {
   dusk: { sun: [-60, 7, 80], sky: true, dir: { color: '#ffb877', intensity: 2.3 }, hemi: ['#c2c6d4', '#8f8780', 0.95], fog: '#cdb6aa', fogNear: 25, glow: 0.45, light: 'dusk', bg: '#caa7a6', stars: false },
   twilight: { sun: [-60, -2, 80], sky: true, dir: { color: '#b0b4c8', intensity: 0.6 }, hemi: ['#a2a6b8', '#706a66', 1.15], fog: '#6c6e7e', fogNear: 20, glow: 0.85, light: 'twilight', bg: '#4a5276', stars: false },
-  evening: { sun: [-60, -6, 80], sky: true, dir: { color: '#a0a6bc', intensity: 0.42 }, hemi: ['#8e92a4', '#635d58', 1.0], fog: '#53556a', fogNear: 16, glow: 1.0, light: 'twilight', bg: '#363d5c', stars: false },
+  evening: { sun: [-60, -6, 80], sky: true, dir: { color: '#a0a6bc', intensity: 0.42 }, hemi: ['#8e92a4', '#6a635d', 1.12], fog: '#53556a', fogNear: 16, glow: 1.0, light: 'twilight', bg: '#363d5c', stars: false },
   night: { sun: [0, -30, 0], sky: false, dir: { color: '#a8b0cc', intensity: 0.32 }, hemi: ['#565c74', '#3c3a3c', 0.8], fog: '#1a1c26', fogNear: 14, glow: 1.25, light: 'night', bg: '#0b1020', stars: true },
 };
 
@@ -213,6 +213,8 @@ function VegClock() {
 
 function Stats() {
   const { gl, scene } = useThree();
+  const camera = useThree((st) => st.camera);
+  Object.assign(window, { __gardenScene: scene, __gardenGL: gl, __gardenCamera: camera, __gardenTHREE: THREE });
   const acc = useRef({ t: 0, n: 0 });
   useFrame((_, dt) => {
     acc.current.t += dt; acc.current.n += 1;

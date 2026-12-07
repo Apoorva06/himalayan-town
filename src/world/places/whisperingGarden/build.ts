@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { seeded } from '../../seeded';
-import { DEG, type GardenConfig, type Lantern, type ResolvedGarden, type Seat } from '../../config/whisperingGarden';
+import { DEG, routeDistance, type GardenConfig, type Lantern, type ResolvedGarden, type Seat } from '../../config/whisperingGarden';
 
 export type MatKey = 'weathered' | 'bark' | 'walnut' | 'slate' | 'snow' | 'wool' | 'twill' | 'shawl' | 'iron' | 'enamel' | 'deodar' | 'flag' | 'rug' | 'leather' | 'paper' | 'brass';
 export type Buckets = Partial<Record<MatKey, THREE.BufferGeometry[]>>;
@@ -994,20 +994,21 @@ export function harsingarFlower(variant: 0 | 1 | 2 | 3): THREE.BufferGeometry {
   const n = variant === 3 ? 6 : 7, curl = variant === 2 ? 0.9 : variant === 3 ? 0.2 : 0.12;
   for (let k = 0; k < n; k++) {
     const a = (k / n) * Math.PI * 2 + 0.2;
-    const pg = new THREE.PlaneGeometry(0.0105, 0.0042, 3, 1);
+    const pg = new THREE.PlaneGeometry(0.0125, 0.0052, 3, 1); // about 2.5 cm across
     const p = pg.getAttribute('position');
     for (let i = 0; i < p.count; i++) {
       const u = p.getX(i) / 0.0105 + 0.5;
       p.setY(i, p.getY(i) * (0.6 + 0.6 * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.1))));   // rounded, notched tip
-      p.setZ(i, curl * 0.008 * u * u);                                                    // the petal lifts or curls
+      p.setZ(i, curl * 0.0095 * u * u);                                                    // the petal lifts or curls
     }
-    pg.translate(0.0105 / 2 + 0.0015, 0, 0).rotateX(-Math.PI / 2);
+    pg.translate(0.0125 / 2 + 0.0015, 0, 0).rotateX(-Math.PI / 2);
     if (variant === 3 && k < 3) pg.rotateX(Math.PI * 0.85).translate(0, 0.0012, 0);       // folded over
     pg.rotateY(a);
     parts.push(clean(pg));
   }
-  const tube = new THREE.CylinderGeometry(0.0013, 0.0017, 0.011, 6).translate(0, -0.0055, 0);
-  if (variant === 1) tube.rotateX(Math.PI).translate(0, 0.004, 0); else tube.rotateZ(Math.PI / 2 - 0.25).translate(0.003, 0.0015, 0);
+  // the orange tube: lying on the snow beside the corolla (as fallen flowers rest), above the petals so it always shows
+  const tube = new THREE.CylinderGeometry(0.0018, 0.0022, 0.013, 6).translate(0, -0.0065, 0);
+  if (variant === 1) tube.rotateX(Math.PI).translate(0, 0.004, 0); else tube.rotateZ(Math.PI / 2 - 0.12).translate(0.0005, 0.0032, 0);
   const tubeG = clean(tube);
   tint(tubeG, () => C1.set('#ff7a1a'));
   const petals = mergeGeometries(parts)!;
@@ -1020,6 +1021,21 @@ export function harsingarFlower(variant: 0 | 1 | 2 | 3): THREE.BufferGeometry {
   });
   const g = mergeGeometries([petals, tubeG])!;
   if (variant === 1) g.rotateX(Math.PI).translate(0, 0.003, 0);
+  return g;
+}
+
+/** The harsingar flower beyond 4 m: a flat seven-pointed white star with an orange centre (10 triangles; same size and colours). */
+export function harsingarFlowerFar(): THREE.BufferGeometry {
+  const pos: number[] = [], col: number[] = [], w = [0.984, 0.98, 0.96], o = [1, 0.48, 0.1];
+  for (let k = 0; k < 7; k++) {
+    const a0 = (k / 7) * Math.PI * 2, a1 = ((k + 0.5) / 7) * Math.PI * 2, a2 = ((k + 1) / 7) * Math.PI * 2;
+    pos.push(0, 0.0012, 0, Math.cos(a1) * 0.0135, 0.001, Math.sin(a1) * 0.0135, Math.cos(a0) * 0.004, 0.001, Math.sin(a0) * 0.004);
+    col.push(...o, ...w, ...w);
+    void a2;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
   return g;
 }
 
@@ -1062,14 +1078,37 @@ export function debrisPlacements(g: ResolvedGarden, cfg: GardenConfig, onRoute: 
     } else if (sp === 'chinar' || sp === 'poplar') {
       scatter(p.x, p.z, 2.5 * s, 3, 2, (x, z) => out.twigs.push(m(x, 0.004, z, r() * 6, 0.15, 0.7 + r() * 0.6)));
     } else if (sp === 'harsingar' && !p.item.endsWith('fallen')) {
-      // fallen night-jasmine flowers: many, densest under the crown on its open (garden) side
+      // fallen night-jasmine: a soft carpet under the crown, gathered in drifts (where the night wind left them), thinning
+      // outwards, most towards the garden; a few blown onto the stone edge and the nearest bench
       const toward = Math.atan2(cfg.edge.centre[0] - p.x, cfg.edge.centre[1] - p.z);
-      for (let i = 0; i < 170; i++) {
-        const a = toward + (r() - 0.5) * (r() < 0.75 ? 2.2 : 6.28), d = 1.9 * s * Math.pow(r(), 0.65);
-        const x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d;
-        if (onRoute(x, z)) continue;
-        const q = r(), v = q < 0.5 ? 0 : q < 0.68 ? 1 : q < 0.86 ? 2 : 3, buried = r() < 0.3;
-        out.flowers[v].push(m(x, buried ? -0.004 : 0.001, z, r() * 6, buried ? 0.7 : 0.25, 0.9 + r() * 0.25));
+      const put = (x: number, z: number, y = 0) => {
+        const q = r(), v = q < 0.5 ? 0 : q < 0.68 ? 1 : q < 0.86 ? 2 : 3, buried = y === 0 && r() < 0.28;
+        out.flowers[v].push(m(x, y + (buried ? -0.004 : 0.001), z, r() * 6, buried ? 0.7 : 0.25, 0.95 + r() * 0.25));
+      };
+      const flowerFree = (x: number, z: number) => routeDistance(x, z) > 0.45; // the walked line itself stays clear
+      for (let c = 0; c < 22; c++) {
+        const a = toward + (r() - 0.5) * (r() < 0.7 ? 2.0 : 6.28), d = 2.3 * s * Math.pow(r(), 0.6), cr = 0.12 + r() * 0.45;
+        const cx = p.x + Math.sin(a) * d, cz = p.z + Math.cos(a) * d, k = Math.round(10 + r() * 34 * (1 - d / (2.3 * s)));
+        for (let i = 0; i < k; i++) {
+          const b = r() * 6.283, e = cr * Math.sqrt(r()), x = cx + Math.sin(b) * e, z = cz + Math.cos(b) * e;
+          if (flowerFree(x, z) && !onRoute(x, z)) put(x, z);
+        }
+      }
+      // a scatter between the drifts
+      for (let i = 0; i < 160; i++) {
+        const a = toward + (r() - 0.5) * 3.2, d = 3.4 * s * Math.pow(r(), 0.8), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d;
+        if (flowerFree(x, z)) put(x, z);
+      }
+      // blown onto the stone edge's snowy top nearest the tree, and onto the slate-roofed bench's seat
+      const e = cfg.edge;
+      for (let i = 0; i < 14; i++) {
+        const a = toward + Math.PI + (r() - 0.5) * 0.35, rad = e.radius + (r() - 0.5) * e.width * 0.6;
+        put(e.centre[0] + rad * Math.sin(a), e.centre[1] + rad * Math.cos(a), e.height + 0.04);
+      }
+      const bench = g.seats.find((q) => q.style === 'slate_roof');
+      if (bench) for (let i = 0; i < 6; i++) {
+        const t = (r() - 0.5) * 1.2, dz = (r() - 0.5) * 0.3, rot = bench.rot * DEG;
+        put(bench.x + Math.cos(rot) * t + Math.sin(rot) * dz, bench.z - Math.sin(rot) * t + Math.cos(rot) * dz, 0.47);
       }
     }
   }

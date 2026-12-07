@@ -52,7 +52,10 @@ def main():
     pr = route['perimeter']
     arc = [(pr['centre'][0] + pr['radius'] * math.sin(math.radians(pr['fromDeg'] + i * (pr['toDeg'] - pr['fromDeg']) / 40)),
             pr['centre'][1] + pr['radius'] * math.cos(math.radians(pr['fromDeg'] + i * (pr['toDeg'] - pr['fromDeg']) / 40))) for i in range(41)]
-    profiles = [Profile(l) for l in lines] + [Profile(arc, 'trail', 0.9)]
+    # the route as walked paths: usage only (packed, trodden snow, earth showing, footprints), kind 'secondary', so no
+    # 'trail' class. The shared trail preset lays scattered stones whose dark tint and hard cell edges read as black
+    # shards on the snow in the garden's evening light (reported to the landscape session; not forked here).
+    profiles = [Profile(l, 'secondary') for l in lines] + [Profile(arc, 'secondary', 0.9)]
     e = cfg['edge']
     wall = [(e['centre'][0] + e['radius'] * math.sin(math.radians(e['fromDeg'] + i * (e['toDeg'] - e['fromDeg']) / 30)),
              e['centre'][1] + e['radius'] * math.cos(math.radians(e['fromDeg'] + i * (e['toDeg'] - e['fromDeg']) / 30))) for i in range(31)]

@@ -17,13 +17,15 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { createEmissiveMaterial, createTownMaterial, initLibraryTextures } from '../../../materials';
 import { DEG, GARDEN, resolveGarden, routeDistance, type GardenConfig, type LayoutSlot, type ResolvedGarden } from '../../config/whisperingGarden';
 import { GardenGround } from './GardenGround';
+import { Snowfall } from '../../weather/Snowfall';
+import { QUALITY } from '../../../app/settings/quality';
 import { seeded } from '../../seeded';
 import { VegetationField } from '../../vegetation/library/field';
 import { loadVegetation, type VegLibrary } from '../../vegetation/library/loader';
 import { prepareLibraryProp } from '../../town/prepareLibraryProp';
 import {
   angithiParts, angithiSeatParts, bakeInstances, bakeUniform, bakeVertices, bookParts, boulder, buildElements, chimeParts, firewoodParts, transformBuckets, conePlacements, driftGeometry, driftMatrices, edgeStones, footprintMatrices, lanternGeometry,
-  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, turnedBowl, cedarCone, cedarRosette, cedarScale, needleTuft, twig, harsingarFlower, debrisPlacements, withBake, type BakeLight, type MatKey, type Merged,
+  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, turnedBowl, cedarCone, cedarRosette, cedarScale, needleTuft, twig, harsingarFlower, harsingarFlowerFar, debrisPlacements, withBake, type BakeLight, type MatKey, type Merged,
 } from './build';
 import { GROUND, footprintTexture, groundTexture, radialTexture, drawSign } from './textures';
 
@@ -43,7 +45,7 @@ export interface WhisperingGardenProps {
   signVariant?: string;
   /** The PROPOSED angithi (garden.angithi): a low iron brazier with embers, smoke and two low seats. Default off. */
   angithi?: boolean;
-  quality?: 'high' | 'low';
+  quality?: 'high' | 'medium' | 'low';
   /** 'natural': draw the garden's ground with the shared natural snow and footpath material (preview); 'none': the town's terrain does. */
   ground?: 'natural' | 'none';
   /** Layered mist between the tree clusters: strength (0 off) and its colour (the sky's haze at this time of day). */
@@ -138,11 +140,11 @@ function unitScan(scene: THREE.Object3D): { geo: THREE.BufferGeometry; mat: THRE
   return { geo, mat };
 }
 
-function MergedMeshes({ merged, mats, name }: { merged: Merged; mats: Record<MatKey, THREE.Material>; name: string }) {
+function MergedMeshes({ merged, mats, name, shadow = true }: { merged: Merged; mats: Record<MatKey, THREE.Material>; name: string; shadow?: boolean }) {
   return (
     <group name={name}>
       {(Object.entries(merged) as [MatKey, THREE.BufferGeometry][]).map(([k, g]) => (
-        <mesh key={k} name={`${name}-${k}`} geometry={g} material={mats[k]} castShadow receiveShadow matrixAutoUpdate={false} />
+        <mesh key={k} name={`${name}-${k}`} geometry={g} material={mats[k]} castShadow={NOOPT || (shadow && k !== 'snow')} receiveShadow matrixAutoUpdate={false} />
       ))}
     </group>
   );
@@ -244,14 +246,14 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     const spots = conePlacements(g, cfg);
     const m = (d: boolean) => spots.filter((c) => c.dusted === d).map((c) => compose(c.x, c.y, c.z, c.yaw, [c.scale, c.scale, c.scale], 0, c.roll));
     // hero cones close up (the basket, the bench, the table), mid ones on the ground, a cheap version beyond 9 m
-    return { dusted: { near: pineCone(true, 'mid'), far: pineCone(true, 'low'), list: m(true) }, dry: { near: pineCone(false, 'hero'), far: pineCone(false, 'low'), list: m(false) },
+    return { dusted: { near: pineCone(true, 'mid'), far: pineCone(true, 'low'), list: m(true) }, dry: { near: pineCone(false, 'hero'), mid: pineCone(false, 'mid'), far: pineCone(false, 'low'), list: m(false) },
       table: [compose(-0.09, 0.012, -0.07, 0.25, [0.8, 0.8, 0.8], 0, 0.04), compose(-0.06, 0.012, 0.08, -0.2, [0.72, 0.72, 0.72], 0, -0.05)] };
   }, [g, cfg]);
   // forest floor debris under its parent trees and the harsingar's fallen flowers (instanced, not on the route)
   const debris = useMemo(() => {
     const set = debrisPlacements(g, cfg, (x, z) => routeDistance(x, z, cfg) < 0.75);
     return { set, geo: { cone: cedarCone(), rosette: cedarRosette(), scale: cedarScale(), needles: needleTuft(), twig: twig(),
-      flowers: ([0, 1, 2, 3] as const).map((v) => harsingarFlower(v)) } };
+      flowers: ([0, 1, 2, 3] as const).map((v) => harsingarFlower(v)), flowerFar: harsingarFlowerFar() } };
   }, [g, cfg]);
   const buransh = useMemo(() => {
     const geo = buranshGeometry(7);
@@ -320,8 +322,10 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
       for (const p of cfg.pots) if (p.plant) placements.push({ item: p.plant, x: p.x, y: p.width * 0.62, z: p.z, rot: p.x * 3, scale: p.width * 1.3 });
       // pass 2 (more trees): the library's medium version a little sooner for the trees round the edge, and real shadows
       // only from the trees nearest the seats; the close trees keep the full version
-      const field = new VegetationField(lib, placements, { shadows: quality === 'high', blobShadows: quality === 'low', onFar: (id) => lib.ensureBaked(gl, id),
-        lodScale: quality === 'high' ? 0.62 : 0.42, shadowDistance: quality === 'high' ? 14 : 0 });
+      // the town's quality profile drives the library's LOD distances (High keeps the full versions furthest); real tree shadows
+      // only from trees near the camera (profiled 7 Dec: the shadow pass was the largest single cost, 11-21 ms)
+      const field = new VegetationField(lib, placements, { shadows: quality !== 'low', blobShadows: quality === 'low', onFar: (id) => lib.ensureBaked(gl, id),
+        lodScale: NOOPT ? (quality === 'low' ? 0.42 : 0.62) : QUALITY[quality].lodScale, shadowDistance: TIER[quality].treeShadows });
       // softer card edges close up (alpha to coverage needs MSAA, so the high tier only)
       if (quality === 'high') lib.setAlphaToCoverage(true);
       made = { lib, field };
@@ -361,7 +365,7 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
       {!hide.has('chair') && <MergedMeshes merged={elements.chair} mats={mats} name="storyteller-chair" />}
       {!hide.has('sign') && (
         <group name="sign">
-          <MergedMeshes merged={elements.sign} mats={mats} name="sign-board" />
+          <MergedMeshes merged={elements.sign} mats={mats} name="sign-board" shadow={quality === 'high'} />
           {signTex && (
             <mesh position={[sg.x + Math.sin(sg.rot * DEG) * face.z, face.y, sg.z + Math.cos(sg.rot * DEG) * face.z]} rotation={[0, sg.rot * DEG, 0]}>
               <planeGeometry args={[face.w, face.h]} />
@@ -375,15 +379,16 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
           {rocks.byShape.map((list, i) => <Instances key={`${i}-${props ? 1 : 0}`} geo={rockGeo(i)} mat={rockMat(i)} list={list} lights={lights} />)}
         </group>
       )}
-      <Instances name="exposed-stones" geo={exposedGeo} mat={stone} list={rocks.exposed} shadow={false} />
+      {/* exposed stones: the scanned rock (textured, weathered grey), half-sunk; the procedural boulder only until it loads */}
+      <Instances key={`exposed-${props ? 1 : 0}`} name="exposed-stones" geo={props?.rocks[0]?.geo ?? exposedGeo} mat={props?.rocks[0]?.mat ?? stone} list={rocks.exposed} lights={snowLights} shadow={false} />
       {/* dry-stone edge (always: it is the garden's outline from afar) */}
       <Instances name="stone-edge" geo={edgeStone} mat={edge} list={edgeData.stones} lights={lights} />
       <mesh name="stone-edge-snow" geometry={capBaked} material={snowBaked} receiveShadow />
       {!hide.has('lanterns') && (
         <group name="lanterns">
-          <MergedMeshes merged={lantern.mounts} mats={mats} name="lantern-mounts" />
+          <MergedMeshes merged={lantern.mounts} mats={mats} name="lantern-mounts" shadow={quality === 'high'} />
           <Instances key={`pillars-${props ? 1 : 0}`} geo={rockGeo(0)} mat={rockMat(0)} list={lantern.pillars} lights={lights} />
-          <Instances geo={lantern.geo.frame} mat={mats.iron} list={lantern.matrices} />
+          <Instances geo={lantern.geo.frame} mat={mats.iron} list={lantern.matrices} shadow={false} />
           <Instances geo={lantern.geo.pane} mat={pane} list={lantern.matrices} shadow={false} />
           <points name="lantern-glow" material={glowMat} renderOrder={3}>
             <bufferGeometry>
@@ -405,14 +410,14 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
       {angithi && <Angithi cfg={cfg} mats={mats} lights={lights} glow={glow} tex={tex.radial} pool={planes.pool} poolTex={tex.pool} />}
       {!hide.has('plants') && (
         <group name="pine-cones">
-          <ConeLod root={root} near={cones.dusted.near} far={cones.dusted.far} mat={cone} list={cones.dusted.list} lights={coneLights} />
-          <ConeLod root={root} near={cones.dry.near} far={cones.dry.far} mat={cone} list={cones.dry.list} lights={coneLights} />
+          <Clustered root={root} near={cones.dusted.near} far={cones.dusted.far} nearDist={9} mat={cone} list={cones.dusted.list} lights={coneLights} cull={TIER[quality].debris + 10} density={1} />
+          <Clustered root={root} hero={cones.dry.near} near={cones.dry.mid} far={cones.dry.far} nearDist={9} mat={cone} list={cones.dry.list} lights={coneLights} cull={TIER[quality].debris + 10} density={1} />
         </group>
       )}
       {props && !hide.has('chair') && props.pots.map((p, i) => <primitive key={i} object={p} position={[cfg.pots[i].x, 0, cfg.pots[i].z]} rotation={[0, i * 2.1, 0]} />)}
       {/* close version only: small lived-in details */}
       <group ref={close} name="close">
-        {!hide.has('stones') && <MergedMeshes merged={elements.stones} mats={mats} name="stone-details" />}
+        {!hide.has('stones') && <MergedMeshes merged={elements.stones} mats={mats} name="stone-details" shadow={false} />}
         {props && !hide.has('stones') && props.cups.map((c, i) => (
           <primitive key={i} object={c} position={[t.x + Math.sin(t.rot * DEG) * 0.02 + (i ? -0.11 : -0.02), t.size[1] - 0.025, t.z + (i ? 0.07 : -0.08)]} rotation={[0, i * 1.9, 0]} />
         ))}
@@ -420,34 +425,94 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
         {props?.stool && (
           <group position={[cfg.stool.x, 0, cfg.stool.z]} rotation={[0, cfg.stool.rot * DEG, 0]}>
             <primitive object={props.stool} />
-            {cfg.stool.book && <group position={[0.01, props.stoolTop, 0]} rotation={[0, 0.5, 0]}><MergedMeshes merged={details.book} mats={mats} name="poems" /></group>}
+            {cfg.stool.book && <group position={[0.01, props.stoolTop, 0]} rotation={[0, 0.5, 0]}><MergedMeshes merged={details.book} mats={mats} name="poems" shadow={false} /></group>}
             <group position={[0, props.stoolTop, 0]}><Instances geo={cones.dry.near} mat={cone} list={cones.table} shadow={false} /></group>
           </group>
         )}
         <Chimes cfg={cfg} g={g} mats={mats} merged={details.chimes} />
         {!hide.has('plants') && (
           <group name="forest-floor">
-            <Instances geo={debris.geo.cone} mat={debrisMat} list={debris.set.cones} shadow={false} />
-            <Instances geo={debris.geo.rosette} mat={debrisMat} list={debris.set.rosettes} shadow={false} />
-            <Instances geo={debris.geo.scale} mat={debrisMat} list={debris.set.scales} shadow={false} />
-            <Instances geo={debris.geo.needles} mat={debrisMat} list={debris.set.needles} shadow={false} />
-            <Instances geo={debris.geo.twig} mat={debrisMat} list={debris.set.twigs} shadow={false} />
-            {debris.geo.flowers.map((geo, v) => <Instances key={v} geo={geo} mat={flowerMat} list={debris.set.flowers[v]} lights={coneLights} shadow={false} />)}
+            <Clustered root={root} near={debris.geo.cone} mat={debrisMat} list={debris.set.cones} lights={coneLights} cull={TIER[quality].debris} density={TIER[quality].density} />
+            <Clustered root={root} near={debris.geo.rosette} mat={debrisMat} list={debris.set.rosettes} lights={coneLights} cull={TIER[quality].debris} density={TIER[quality].density} />
+            <Clustered root={root} near={debris.geo.scale} mat={debrisMat} list={debris.set.scales} lights={coneLights} cull={TIER[quality].debris} density={TIER[quality].density} />
+            <Clustered root={root} near={debris.geo.needles} mat={debrisMat} list={debris.set.needles} lights={coneLights} cull={TIER[quality].debris} density={TIER[quality].density} />
+            <Clustered root={root} near={debris.geo.twig} mat={debrisMat} list={debris.set.twigs} lights={coneLights} cull={TIER[quality].debris + 6} density={TIER[quality].density} />
+            {debris.geo.flowers.map((geo, v) => <Clustered key={v} root={root} near={geo} far={debris.geo.flowerFar} nearDist={4} mat={flowerMat} list={debris.set.flowers[v]} lights={snowLights} cull={TIER[quality].debris} density={TIER[quality].density} />)}
           </group>
         )}
         {vegetation === 'own' && !hide.has('plants') && <BranchSnow g={g} quality={quality} flake={tex.flake} />}
         {cfg.ground.footprints && <Instances name="footprints" geo={planes.foot} mat={footMat} list={steps} shadow={false} order={1} />}
-        {snowfall && (
-          <SoftSnow count={quality === 'low' ? Math.round(cfg.snowfall.count / 2) : cfg.snowfall.count} size={cfg.snowfall.size * 2.2}
-            speed={cfg.snowfall.speed} height={7} area={GARDEN_SNOW_AREA} map={tex.flake} />
-        )}
+        {/* the town's ONE shared snowfall (src/world/weather/Snowfall.tsx); in the town it is already drawn, so the adapter turns this off */}
+        {snowfall && <Snowfall count={quality === 'low' ? 900 : quality === 'medium' ? 1500 : 2200} color="#f4f7ff" />}
       </group>
     </group>
   );
 }
 
-const R = GARDEN.snowfall.radius;
-const GARDEN_SNOW_AREA: [number, number, number, number] = [-R, R, -R - 3, R - 3];
+/**
+ * Per-tier rendering of the garden's small things (profiled 7 Dec 2026). High keeps every instance (full density); the
+ * distances are where 2-9 cm items fall under a few pixels. Medium and Low thin the far debris and drop tree shadows sooner.
+ * treeShadows: metres from the camera within which library trees cast real shadows (0 = none).
+ */
+/** Dev A/B switch (&gardenNoOpt): the pass-2 rendering before the 7 Dec optimisation, for before/after measurements. */
+const NOOPT = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('gardenNoOpt');
+const TIER_OPT = {
+  high: { debris: 18, density: 1, treeShadows: 12 },
+  medium: { debris: 14, density: 0.65, treeShadows: 8 },
+  low: { debris: 10, density: 0.4, treeShadows: 0 },
+} as const;
+const TIER = NOOPT ? { high: { debris: 999, density: 1, treeShadows: 14 }, medium: { debris: 999, density: 1, treeShadows: 14 }, low: { debris: 999, density: 1, treeShadows: 0 } } : TIER_OPT;
+
+/**
+ * Instanced small things, split into 12 m cells: each cell is drawn only while the camera is within `cull` metres (with
+ * hysteresis), with up to three versions by distance (hero within 3.5 m, near within `nearDist`, far beyond), and a share
+ * `density` of the instances (a fixed hash, so the same ones stay). One draw per cell and version in view.
+ */
+function Clustered({ root, list, near, far, hero, mat, lights, cull, density, nearDist = 7 }: { root: React.RefObject<THREE.Group>; list: THREE.Matrix4[];
+  near: THREE.BufferGeometry; far?: THREE.BufferGeometry; hero?: THREE.BufferGeometry; mat: THREE.Material; lights?: BakeLight[]; cull: number; density: number; nearDist?: number }) {
+  const cells = useMemo(() => {
+    const map = new Map<string, THREE.Matrix4[]>(), v = new THREE.Vector3();
+    list.forEach((m, i) => {
+      if (density < 1 && ((i * 2654435761) % 1000) / 1000 >= density) return;
+      v.setFromMatrixPosition(m);
+      const k = `${Math.floor(v.x / 12)},${Math.floor(v.z / 12)}`;
+      map.set(k, [...(map.get(k) ?? []), m]);
+    });
+    return [...map.values()].map((ms) => {
+      const c = new THREE.Vector3();
+      for (const m of ms) c.add(v.setFromMatrixPosition(m));
+      return { list: ms, centre: c.multiplyScalar(1 / ms.length) };
+    });
+  }, [list, density]);
+  const refs = useRef<{ hero?: THREE.Group | null; near?: THREE.Group | null; far?: THREE.Group | null; state: number }[]>([]);
+  const cam = useMemo(() => new THREE.Vector3(), []);
+  useFrame(({ camera }) => {
+    if (!root.current) return;
+    cam.copy(camera.position); root.current.worldToLocal(cam);
+    cells.forEach((c, i) => {
+      const r = (refs.current[i] ??= { state: -1 }), d = cam.distanceTo(c.centre) - 8; // to the cell's nearest edge, about
+      // 0 hidden, 1 far, 2 near, 3 hero; 0.6 m hysteresis on every threshold
+      const h = r.state, want = d > cull + (h === 0 ? -0.6 : 0.6) ? 0 : (far && d > nearDist + (h <= 1 ? -0.6 : 0.6)) ? 1 : (hero && d < 3.5 + (h === 3 ? 0.6 : -0.6)) ? 3 : 2;
+      if (want === h) return;
+      r.state = want;
+      if (r.hero) r.hero.visible = want === 3;
+      if (r.near) r.near.visible = want === 2 || (want === 3 && !hero);
+      if (r.far) r.far.visible = want === 1;
+    });
+  });
+  return (
+    <>
+      {cells.map((c, i) => (
+        <group key={i}>
+          {hero && <group ref={(g) => { (refs.current[i] ??= { state: -1 }).hero = g; }} visible={false}><Instances geo={hero} mat={mat} list={c.list} lights={lights} shadow={false} /></group>}
+          <group ref={(g) => { (refs.current[i] ??= { state: -1 }).near = g; }} visible={false}><Instances geo={near} mat={mat} list={c.list} lights={lights} shadow={false} /></group>
+          {far && <group ref={(g) => { (refs.current[i] ??= { state: -1 }).far = g; }} visible={false}><Instances geo={far} mat={mat} list={c.list} lights={lights} shadow={false} /></group>}
+        </group>
+      ))}
+    </>
+  );
+}
+
 
 /* ---------- the proposed angithi: iron brazier, embers, smoke, glow, two low seats ---------- */
 function Angithi({ cfg, mats, lights, glow, tex, pool, poolTex }: { cfg: GardenConfig; mats: Record<MatKey, THREE.Material>; lights: BakeLight[];
@@ -527,7 +592,7 @@ function Chimes({ cfg, g, mats, merged }: { cfg: GardenConfig; g: ResolvedGarden
 }
 
 /** Now and then a little snow slides off a branch of the bare trees and falls (60 points, one draw call). */
-function BranchSnow({ g, quality, flake }: { g: ResolvedGarden; quality: 'high' | 'low'; flake: THREE.Texture }) {
+function BranchSnow({ g, quality, flake }: { g: ResolvedGarden; quality: 'high' | 'medium' | 'low'; flake: THREE.Texture }) {
   const trees = useMemo(() => g.plants.filter((p) => /^(chinar|willow|cherry)/.test(p.item)), [g]);
   const N = quality === 'low' ? 30 : 60;
   const st = useMemo(() => {
@@ -560,52 +625,7 @@ function BranchSnow({ g, quality, flake }: { g: ResolvedGarden; quality: 'high' 
   return <points name="branch-snow" geometry={st.geo} material={mat} frustumCulled={false} />;
 }
 
-/** Cones with a close version and a cheap one beyond 9 m from the cluster (swapped per frame, no React state). */
-function ConeLod({ root, near, far, mat, list, lights }: { root: React.RefObject<THREE.Group>; near: THREE.BufferGeometry; far: THREE.BufferGeometry;
-  mat: THREE.Material; list: THREE.Matrix4[]; lights: BakeLight[] }) {
-  const a = useRef<THREE.Group>(null!), b = useRef<THREE.Group>(null!);
-  const centre = useMemo(() => {
-    const c = new THREE.Vector3(), v = new THREE.Vector3();
-    for (const m of list) c.add(v.setFromMatrixPosition(m));
-    return c.multiplyScalar(1 / Math.max(1, list.length));
-  }, [list]);
-  const cam = useMemo(() => new THREE.Vector3(), []), isFar = useRef(false);
-  useFrame(({ camera }) => {
-    if (!root.current || !a.current) return;
-    cam.copy(camera.position); root.current.worldToLocal(cam);
-    const d = cam.distanceTo(centre), next = isFar.current ? d > 8 : d > 10;
-    if (next !== isFar.current) { isFar.current = next; a.current.visible = !next; b.current.visible = next; }
-  });
-  return (
-    <>
-      <group ref={a}><Instances geo={near} mat={mat} list={list} lights={lights} shadow={false} /></group>
-      <group ref={b} visible={false}><Instances geo={far} mat={mat} list={list} lights={lights} shadow={false} /></group>
-    </>
-  );
-}
 
-/** Gentle snowfall as soft round flakes (the shared Falling draws square points); positions recycled, no allocation. */
-function SoftSnow({ count, size, speed, height, area, map }: { count: number; size: number; speed: number; height: number;
-  area: [number, number, number, number]; map: THREE.Texture }) {
-  const st = useMemo(() => {
-    const r = seeded(count + 3), pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) pos.set([area[0] + r() * (area[1] - area[0]), r() * height, area[2] + r() * (area[3] - area[2])], i * 3);
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return geo;
-  }, [count, area, height]);
-  const mat = useMemo(() => new THREE.PointsMaterial({ size, map, color: '#f4f7ff', transparent: true, opacity: 0.85, depthWrite: false, alphaTest: 0.02 }), [size, map]);
-  useFrame((_, raw) => {
-    const dt = Math.min(raw, 0.05), p = st.getAttribute('position') as THREE.BufferAttribute;
-    for (let i = 0; i < count; i++) {
-      let y = p.getY(i) - dt * speed;
-      if (y < 0) y = height;
-      p.setY(i, y);
-      p.setX(i, p.getX(i) + Math.sin(y * 0.7 + i) * dt * 0.2);
-    }
-    p.needsUpdate = true;
-  });
-  return <points name="snowfall" geometry={st} material={mat} frustumCulled={false} />;
-}
 
 /**
  * Layered woodland mist: soft vertical veils standing between and behind the tree clusters (outside the perimeter walk),

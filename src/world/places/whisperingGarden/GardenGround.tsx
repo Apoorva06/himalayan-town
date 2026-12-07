@@ -38,6 +38,7 @@ export function groundMaterial(gl: THREE.WebGLRenderer, low = false): THREE.Mesh
   // the town's shared maps (library cache when catalogued, else the kit's KTX2), as the terrain loads them
   for (const [k, set, role] of maps) townMap(set, role).then((t) => { (k === 'uStraw' ? ng.uStraw : u[k]).value = wrap(t); m.needsUpdate = true; }).catch(() => {});
   townMap('snow', 'normal').then((t) => { const c = wrap(t); m.normalMap = c; m.normalScale.setScalar(0.45); m.needsUpdate = true; }).catch(() => {});
+  m.userData.groundUniforms = { ...u, ...ng }; // for diagnostics (which maps have loaded)
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, ng);
     s.vertexShader = s.vertexShader

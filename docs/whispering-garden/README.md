@@ -160,3 +160,32 @@ vegetation loader), so it was not forced here.
   - Proof: `node tools/garden/walk.mjs` (autopilot on the real inputs, shortest path over the shared `blocked()`).
 - **Lighting:** a less blue hemisphere and fog and a slightly higher exposure after sunset (preview; the town owns its
   own); warmer pools and baked light unchanged; layered mist veils between the clusters (one instanced draw call).
+
+## Pass 2 fixes and rendering optimisation (7 Dec 2026)
+
+- **Black stone shards (cause found):** all ground maps load (snow, forest floor, stone, macro, straw, masks), so it is
+  not a texture failure. The route was drawn with the shared 'trail' class, whose scattered stones use a dark linear
+  tint (about 0.22), hard Voronoi edges and no relief. On evening snow they read as flat black shards. That look belongs
+  to the shared naturalGround / groundPresets (reported to the landscape session; not forked). The garden now draws its
+  route as walked paths (usage only): packed snow, earth and footprints, with no stones. The exposed stones are the
+  textured rock scan, half-sunk, and cast no shadows.
+- **Harsingar:** flowers 2.5 cm with a thicker orange tube lying above the petals. The carpet is denser and
+  gathers in 22 drifts. Fourteen flowers lie on the stone edge's snow and six on the slate bench. They take the
+  lanterns' baked warmth. New camera at eye level, about 1.4 m away, with the back lantern nearby.
+- **Blue pines:** the two by the entrance corners are now young deodars (same count; the library's pine cards read
+  flat up close). One blue pine stays, far behind the east wall.
+- **Deodar bark:** the bark texture, normal map and tint load (checked in the page). The trunks were dark because of the
+  evening light, so the evening hemisphere is slightly lifted.
+- **Optimisation:** measured with `node tools/garden/profile.mjs <label> [--town] [--noopt] --q=high,low`. It reports
+  per-category draws and triangles, shadow casters, the shadow-pass cost (shadow map frozen vs live) and GPU memory.
+  `--noopt` / `&gardenNoOpt` gives the before state. Changes:
+  - tree shadows only within 12 m of the camera (High), 8 m (Medium), none (Low);
+  - small props (exposed stones, lantern frames, details, book) cast no shadows;
+  - debris, cones and flowers are drawn in 8 m cells, culled beyond 18 m (High), with hero/near/far versions and
+    hysteresis (far flowers are a 10-triangle star);
+  - Medium and Low thin far debris (65% and 40%);
+  - the library LOD follows the town's quality profile (`src/app/settings/quality.ts`).
+
+  High keeps full density.
+- **The town:** `src/world/gardens/whisperingGarden/index.tsx` is the entry point the town's slot finder mounts. It
+  places the garden at the layout centre, on the town's ground height, with the town's quality setting.

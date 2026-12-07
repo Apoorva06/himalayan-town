@@ -298,12 +298,13 @@
       "cluster": "east"
     },
     {
-      "item": "bluepine_mature",
+      "item": "deodar_young",
       "x": -9.7,
       "z": -3.38,
-      "rot": 200,
-      "scale": 0.62,
-      "cluster": "front-west"
+      "rot": 215,
+      "scale": 0.7,
+      "cluster": "front-west",
+      "note": "was a blue pine: the library pine cards read flat by the entrance"
     },
     {
       "item": "deodar_young",
@@ -330,12 +331,13 @@
       "cluster": "front-east"
     },
     {
-      "item": "bluepine_young",
+      "item": "deodar_young",
       "x": 9.55,
       "z": -0.33,
-      "rot": 40,
-      "scale": 1.05,
-      "cluster": "front-east"
+      "rot": 75,
+      "scale": 0.95,
+      "cluster": "front-east",
+      "note": "was a blue pine: the library pine cards read flat by the entrance"
     },
     {
       "item": "harsingar_mature",
