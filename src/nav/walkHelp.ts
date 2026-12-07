@@ -1,4 +1,4 @@
-import { bakeSome, cellOf, clearance, createNavGrid, walkable, type NavGrid } from './navGrid';
+import { bakeSome, cellOf, centreOf, clearance, createNavGrid, walkable, type NavGrid } from './navGrid';
 import { connectedAreas, nearestMain, pockets, type Areas } from './pockets';
 import { SPAWN } from '../world/config/landmarks';
 import { findPath } from './astar';
@@ -32,6 +32,8 @@ const state = {
   cruising: false, areas: null as Areas | null, areasFor: -1,
   /** pocket cells sealed after the last full bake (walker-solid), and what was found then (the stuck sweep's report) */
   side: 1,
+  /** inside a venue's footprint (set by the town with its walking world) */
+  inVenue: null as ((x: number, z: number) => boolean) | null,
   sealed: null as Uint8Array | null, found: [] as { cells: number; at: [number, number] }[],
 };
 /** Road help stays off this long after the visitor turns by hand (seconds). */
@@ -39,8 +41,9 @@ const AFTER_TURN = 1.5;
 export const walkHelpStats = () => ({ baked: state.grid ? state.grid.next / (state.grid.nx * state.grid.nz) : 0, bakeMs: state.bakeMs, lastPathMs: state.lastPathMs, route: state.route?.length ?? 0, cells: state.grid ? state.grid.nx * state.grid.nz : 0 });
 
 /** (Re)start the bake for a collision world (called when the town's colliders change). */
-export function setWalkWorld(bounds: { minX: number; maxX: number; minZ: number; maxZ: number }, blocked: (x: number, z: number) => boolean, roads: Road[]): void {
+export function setWalkWorld(bounds: { minX: number; maxX: number; minZ: number; maxZ: number }, blocked: (x: number, z: number) => boolean, roads: Road[], inVenue: ((x: number, z: number) => boolean) | null = null): void {
   if (!WALK_HELP.bake) return;
+  state.inVenue = inVenue;
   const old = state.grid;
   if (old && old.x0 === bounds.minX && old.z0 === bounds.minZ && old.nx === Math.ceil((bounds.maxX - bounds.minX) / old.cell) && old.nz === Math.ceil((bounds.maxZ - bounds.minZ) / old.cell)) {
     // the town changed (a venue arrived, a building moved): bake again over the same map, nearest tiles first, while the
@@ -77,7 +80,14 @@ function sealPockets(g: NavGrid): void {
   // a long sliver between two walls (nowhere more than 0.4 m from a wall, e.g. behind the temple's parapet) is a gap too
   const widest = new Map<number, number>();
   if (g.clear) for (let k = 0; k < a.label.length; k++) { const l = a.label[k]; if (l >= 0 && l !== a.main) widest.set(l, Math.max(widest.get(l) ?? 0, g.clear[k])); }
-  const found = pockets(g, a).filter((q) => q.cells <= SEAL_MAX || (widest.get(q.id) ?? 0) <= 2);
+  // and a pocket wholly inside a venue's footprint is part of that venue's own structure (a stepped base's tier, a space
+  // its colliders close): the venue decides, as it does for walking there (e.g. the temple's lower plinth tier)
+  const outside = new Set<number>();
+  if (state.inVenue) for (let k = 0; k < a.label.length; k++) {
+    const l = a.label[k];
+    if (l >= 0 && l !== a.main && !outside.has(l)) { const [x, z] = centreOf(g, k % g.nx, (k / g.nx) | 0); if (!state.inVenue(x, z)) outside.add(l); }
+  }
+  const found = pockets(g, a).filter((q) => q.cells <= SEAL_MAX || (widest.get(q.id) ?? 0) <= 2 || (state.inVenue && !outside.has(q.id)));
   if (!found.length) return;
   const small = new Set(found.map((q) => q.id));
   const mask = state.sealed ?? new Uint8Array(g.nx * g.nz);

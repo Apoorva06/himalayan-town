@@ -33,7 +33,7 @@ export function Player() {
   const walkTime = useRef(0);
   const motion = useRef<Motion>({ speed: 0, turn: 0 });
   const frameNo = useRef(0);
-  const stuckT = useRef(0), lastPos = useRef({ x: 0, z: 0 });
+  const stuckT = useRef(0), lastPos = useRef({ x: 0, z: 0 }), lastCheck = useRef(0); // pocket check twice a second, whatever the frame rate
   const nudge = useRef<{ from: [number, number]; to: [number, number]; t: number } | null>(null);
   const groundY = useRef(0);
   const { camera } = useThree();
@@ -78,7 +78,7 @@ export function Player() {
     const trying = !seated && Math.abs(axes.forward) > 0.05;
     stuckT.current = trying && Math.hypot(player.x - lastPos.current.x, player.z - lastPos.current.z) < 0.02 * Math.max(1, dt * 60) ? stuckT.current + dt : 0;
     lastPos.current = { x: player.x, z: player.z };
-    if (!seated && !nudge.current && (stuckT.current > 1.5 || (frameNo.current % 30 === 0 && (inPocket(player.x, player.z) || blocked(player.x, player.z))))) {
+    if (!seated && !nudge.current && (stuckT.current > 1.5 || (performance.now() - lastCheck.current > 500 && ((lastCheck.current = performance.now()), inPocket(player.x, player.z) || blocked(player.x, player.z))))) {
       const to = escapeFrom(player.x, player.z);
       if (to && Math.hypot(to[0] - player.x, to[1] - player.z) > 0.05) nudge.current = { from: [player.x, player.z], to, t: 0 };
       stuckT.current = 0;

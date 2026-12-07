@@ -30,14 +30,14 @@ const map = await page.evaluate(() => {
 })
 if (map) writeFileSync(out.replace(/\.json$/, '') + '-map.json', JSON.stringify(map))
 // live recovery: put the visitor in every pocket that was found (and sealed) and expect them walked out to the town's
-// main area within 4 s (checked every 0.5 s, eased out over 0.35 s), and the sealed cells to be solid to the walker
+// main area within 10 s (checked every 0.5 s, eased out over 0.35 s; generous for 1-2 fps under load), and the sealed cells to be solid to the walker
 const recovery = []
 for (const q of r.found ?? []) {
   const res = await page.evaluate(async ([x, z]) => {
     const P = window.__nav.player, solid = window.__sealedAt(x, z)
     P.x = x; P.z = z
     const t0 = performance.now()
-    while (performance.now() - t0 < 4000) {
+    while (performance.now() - t0 < 10000) {
       await new Promise((ok) => setTimeout(ok, 100))
       const w = window.__walkAreas(), g = w.grid, i = Math.floor((P.x - g.x0) / g.cell), j = Math.floor((P.z - g.z0) / g.cell)
       if (w.areas.label[j * g.nx + i] === w.areas.main || (!window.__inPocket(P.x, P.z) && !window.__nav.blocked(P.x, P.z))) return { solid, out: true, s: +((performance.now() - t0) / 1000).toFixed(2), to: [+P.x.toFixed(2), +P.z.toFixed(2)] }

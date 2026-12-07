@@ -166,6 +166,8 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     // base: its ring walk was cut off by the slope test, stuck sweep 8 Dec 2026)
     const venueFloors = buildings.filter((b) => b.kind === 'venue' && b.venue && venues.current[b.venue]).map((b) => footprintBox(b, 0));
     const onVenueFloor = (x: number, z: number) => venueFloors.some((o) => hitsObb(o, x, z, 0));
+    // for sealing: a venue's structure can reach a little past its footprint (a stepped base, a plinth's edge)
+    const nearVenue = (x: number, z: number) => venueFloors.some((o) => hitsObb(o, x, z, 1.5));
     if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && !onCafeBridge(x, z) && !onVenueFloor(x, z) && tooSteep(x, z, r));
     if (activeGround().stream) built.world.extra.push((x, z, r) => !(terrainOn && inStructure(x, z)) && streamBlocks(x, z, r));
     if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
@@ -208,7 +210,7 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
       return list.map((q) => ({ id: `${id}:${q.id}`, ...d.apply(q.x, q.z), r: q.radius, en: q.en, hi: q.hi }));
     });
     // walking help (prototype): the nav grid is baked from this same collision world; the roads from the ground shown
-    setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })));
+    setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })), nearVenue);
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
     // W01: the rig works above the player's ground; on the terrain each box counts from the ground under the camera, the
     // camera also stays out of the hillside, and out of the shops' storefronts (townShops.tsx)
