@@ -34,15 +34,20 @@ let libOnce: Promise<VegLibrary> | null = null;
 const OFF_VEG = typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('off') ?? '').split(',').includes('sampleveg');
 /** For checks and the report (window.__street). */
 export const sampleStats = { status: 'idle', loadMs: 0, placements: 0 };
+let resolveVeg: () => void = () => {};
+const vegReadyP = new Promise<void>((r) => { resolveVeg = r; });
+/** Resolves when the plants are in the scene (the town waits for it before it shows; never later than `ms`). */
+export const vegetationReady = (ms = 90000) => Promise.race([vegReadyP, new Promise<void>((r) => setTimeout(r, ms))]);
 if (typeof window !== 'undefined') (window as unknown as { __street?: unknown }).__street = sampleStats;
 
-function Vegetation() {
+/** The library's plants as one instanced field (placements: the town's or the sample's). */
+export function Vegetation({ placements, name = 'street-sample-vegetation' }: { placements: () => Placement[]; name?: string }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const [lib, setLib] = useState<VegLibrary | null>(null);
   useEffect(() => {
     let live = true;
-    const species = [...new Set(samplePlacements(() => 0).map((p) => p.item.split('_')[0]))];
+    const species = [...new Set(placements().map((p) => p.item.split('_')[0]))];
     libOnce ??= loadVegetation(gl, species);
     sampleStats.status = 'loading';
     libOnce.then((l) => { sampleStats.status = 'loaded'; sampleStats.loadMs = Math.round(l.loadMs); if (live) setLib(l); })
@@ -53,15 +58,19 @@ function Vegetation() {
     if (!lib) return null;
     vegUniforms.uSnow.value = 0.3; // December: snow caught on the upper branches, the needles still dark beneath
     const prof = VEG_SETTINGS.profiles[useSettings.getState().quality === 'low' ? 'low' : 'high'];
-    sampleStats.placements = samplePlacements().length;
-    return new VegetationField(lib, samplePlacements(), { shadows: false, lodScale: prof.lodScale, blobShadows: false, onFar: (id) => lib.ensureBaked(gl, id) });
-  }, [lib, gl]);
+    const list = placements();
+    sampleStats.placements = list.length;
+    // the town-wide field draws close and medium versions only near the camera, billboards beyond (budget, 8 Dec 2026)
+    const lodScale = prof.lodScale * (name === 'town-vegetation' ? 0.25 : 1);
+    return new VegetationField(lib, list, { shadows: false, lodScale, blobShadows: false, onFar: (id) => lib.ensureBaked(gl, id) });
+  }, [lib, gl]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!field) return;
-    field.root.name = 'street-sample-vegetation';
+    field.root.name = name;
     scene.add(field.root);
+    resolveVeg();
     return () => { scene.remove(field.root); field.dispose(); };
-  }, [field, scene]);
+  }, [field, scene, name]);
   useFrame(({ camera }) => { field?.update(camera.position); });
   return null;
 }
@@ -121,10 +130,11 @@ function mergeGeometries(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   return out;
 }
 
-export function StreetSample() {
+/** withPlants: false when the town-wide vegetation is on (it covers the street too). */
+export function StreetSample({ withPlants = true }: { withPlants?: boolean } = {}) {
   return (
     <group name="street-sample">
-      {!OFF_VEG && <Vegetation />}
+      {!OFF_VEG && withPlants && <Vegetation placements={samplePlacements} />}
       <Benches />
       <Planters />
     </group>

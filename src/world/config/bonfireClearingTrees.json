@@ -1,0 +1,419 @@
+{
+  "comment": "The tree layout chosen for the two bonfire clearings (7-8 Dec 2026), handed to the shared vegetation pass: the landscape agent plants these (library items, full LOD/impostor path, counted under the vegetation allowance). The bonfire layer no longer draws its own trees. Town metres (x east, z south); rot in radians; per arrangement (suggested = layout revision 2). 'crown' = the crown radius the bonfire's ground masks assume (thin snow and needles under it). The approach gap (no trees within about 25 degrees of the approach bearing out to 15 m) keeps the fire visible from the path. Updated by the landscape pass (8 Dec 2026, terrain B): trees standing on a road, in a building footprint (the Kashmiri hall, the west path) or in the square's sightline to a venue front were left out, and deodar_mature_a became the lighter deodar_mature_b (vegetation budget); 'removedByLandscape' lists them.",
+  "fires": [
+    {
+      "fire": "main",
+      "name": "Forest bonfire",
+      "arrangements": {
+        "suggested": {
+          "fireCentre": [
+            -24.0,
+            -51.75
+          ],
+          "approachYaw": -25,
+          "trees": [
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -14.47,
+              "z": -50.58,
+              "rot": 5.058,
+              "scale": 1.05,
+              "crown": 4.0,
+              "polar": {
+                "a": 108,
+                "r": 9.6
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -12.14,
+              "z": -55.38,
+              "rot": 2.754,
+              "scale": 1.1,
+              "crown": 4.0,
+              "polar": {
+                "a": 132,
+                "r": 12.4
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -25.69,
+              "z": -62.42,
+              "rot": 5.75,
+              "scale": 0.9,
+              "crown": 4.0,
+              "polar": {
+                "a": 214,
+                "r": 10.8
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -30.64,
+              "z": -62.81,
+              "rot": 6.134,
+              "scale": 1.0,
+              "crown": 4.0,
+              "polar": {
+                "a": 236,
+                "r": 12.9
+              },
+              "note": "back row behind the fire"
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -32.47,
+              "z": -57.25,
+              "rot": 6.074,
+              "scale": 0.95,
+              "crown": 4.0,
+              "polar": {
+                "a": 262,
+                "r": 10.1
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -35.56,
+              "z": -52.76,
+              "rot": 1.234,
+              "scale": 1.0,
+              "crown": 4.0,
+              "polar": {
+                "a": 290,
+                "r": 11.6
+              }
+            },
+            {
+              "item": "deodar_young",
+              "species": "deodar",
+              "x": -30.68,
+              "z": -46.34,
+              "rot": 3.999,
+              "scale": 1.0,
+              "crown": 2.0,
+              "polar": {
+                "a": 334,
+                "r": 8.6
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -19.18,
+              "z": -65.74,
+              "rot": 3.964,
+              "scale": 1.05,
+              "crown": 4.0,
+              "polar": {
+                "a": 186,
+                "r": 14.8
+              },
+              "note": "back row behind the fire"
+            }
+          ]
+        },
+        "current": {
+          "fireCentre": [
+            -22.0,
+            -53.0
+          ],
+          "approachYaw": -10,
+          "trees": [
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -14.97,
+              "z": -45.2,
+              "rot": 0.11,
+              "scale": 1.05,
+              "crown": 4.0,
+              "polar": {
+                "a": 52,
+                "r": 10.5
+              }
+            },
+            {
+              "item": "deodar_mature_a",
+              "species": "deodar",
+              "x": -10.66,
+              "z": -49.75,
+              "rot": 5.144,
+              "scale": 0.95,
+              "crown": 4.0,
+              "polar": {
+                "a": 84,
+                "r": 11.8
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -12.49,
+              "z": -54.34,
+              "rot": 5.058,
+              "scale": 1.05,
+              "crown": 4.0,
+              "polar": {
+                "a": 108,
+                "r": 9.6
+              }
+            },
+            {
+              "item": "deodar_mature_a",
+              "species": "deodar",
+              "x": -11.48,
+              "z": -59.57,
+              "rot": 2.754,
+              "scale": 1.1,
+              "crown": 4.0,
+              "polar": {
+                "a": 132,
+                "r": 12.4
+              }
+            },
+            {
+              "item": "deodar_giant",
+              "species": "deodar",
+              "x": -14.85,
+              "z": -64.45,
+              "rot": 5.095,
+              "scale": 0.85,
+              "crown": 5.5,
+              "polar": {
+                "a": 158,
+                "r": 13.5
+              },
+              "note": "back row behind the fire"
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -26.39,
+              "z": -62.87,
+              "rot": 5.75,
+              "scale": 0.9,
+              "crown": 4.0,
+              "polar": {
+                "a": 214,
+                "r": 10.8
+              }
+            },
+            {
+              "item": "deodar_mature_a",
+              "species": "deodar",
+              "x": -31.28,
+              "z": -61.96,
+              "rot": 6.134,
+              "scale": 1.0,
+              "crown": 4.0,
+              "polar": {
+                "a": 236,
+                "r": 12.9
+              },
+              "note": "back row behind the fire"
+            },
+            {
+              "item": "deodar_mature_a",
+              "species": "deodar",
+              "x": -31.61,
+              "z": -56.12,
+              "rot": 6.074,
+              "scale": 0.95,
+              "crown": 4.0,
+              "polar": {
+                "a": 262,
+                "r": 10.1
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -33.42,
+              "z": -50.99,
+              "rot": 1.234,
+              "scale": 1.0,
+              "crown": 4.0,
+              "polar": {
+                "a": 290,
+                "r": 11.6
+              }
+            },
+            {
+              "item": "deodar_mature_a",
+              "species": "deodar",
+              "x": -30.09,
+              "z": -47.12,
+              "rot": 4.732,
+              "scale": 0.9,
+              "crown": 4.0,
+              "polar": {
+                "a": 316,
+                "r": 10.0
+              }
+            },
+            {
+              "item": "deodar_young",
+              "species": "deodar",
+              "x": -27.05,
+              "z": -46.04,
+              "rot": 3.999,
+              "scale": 1.0,
+              "crown": 2.0,
+              "polar": {
+                "a": 334,
+                "r": 8.6
+              }
+            },
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": -14.75,
+              "z": -40.44,
+              "rot": 4.427,
+              "scale": 1.0,
+              "crown": 4.0,
+              "polar": {
+                "a": 40,
+                "r": 14.5
+              }
+            },
+            {
+              "item": "deodar_young",
+              "species": "deodar",
+              "x": -14.29,
+              "z": -48.55,
+              "rot": 5.514,
+              "scale": 0.9,
+              "crown": 2.0,
+              "polar": {
+                "a": 70,
+                "r": 8.9
+              }
+            },
+            {
+              "item": "deodar_mature_a",
+              "species": "deodar",
+              "x": -20.97,
+              "z": -67.76,
+              "rot": 3.964,
+              "scale": 1.05,
+              "crown": 4.0,
+              "polar": {
+                "a": 186,
+                "r": 14.8
+              },
+              "note": "back row behind the fire"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fire": "spring",
+      "name": "Spring fire",
+      "arrangements": {
+        "suggested": {
+          "fireCentre": [
+            27.5,
+            -40.7
+          ],
+          "approachYaw": -38,
+          "trees": []
+        },
+        "current": {
+          "fireCentre": [
+            37.0,
+            -42.0
+          ],
+          "approachYaw": 0,
+          "trees": [
+            {
+              "item": "deodar_mature_b",
+              "species": "deodar",
+              "x": 31.94,
+              "z": -46.24,
+              "rot": 0.553,
+              "scale": 0.85,
+              "crown": 4.0,
+              "polar": {
+                "a": 230,
+                "r": 6.6
+              }
+            },
+            {
+              "item": "deodar_young",
+              "species": "deodar",
+              "x": 37.0,
+              "z": -47.2,
+              "rot": 5.823,
+              "scale": 0.9,
+              "crown": 2.0,
+              "polar": {
+                "a": 180,
+                "r": 5.2
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "removedByLandscape": [
+    {
+      "fire": "main",
+      "item": "deodar_mature_b",
+      "x": -19.23,
+      "z": -42.39
+    },
+    {
+      "fire": "main",
+      "item": "deodar_mature_a",
+      "x": -13.89,
+      "z": -45.67
+    },
+    {
+      "fire": "main",
+      "item": "deodar_giant",
+      "x": -14.13,
+      "z": -60.96
+    },
+    {
+      "fire": "main",
+      "item": "deodar_mature_a",
+      "x": -33.34,
+      "z": -48.17
+    },
+    {
+      "fire": "main",
+      "item": "deodar_mature_b",
+      "x": -20.25,
+      "z": -37.74
+    },
+    {
+      "fire": "main",
+      "item": "deodar_young",
+      "x": -17.71,
+      "z": -45.46
+    },
+    {
+      "fire": "spring",
+      "item": "deodar_mature_b",
+      "x": 26.13,
+      "z": -47.16
+    },
+    {
+      "fire": "spring",
+      "item": "deodar_young",
+      "x": 30.7,
+      "z": -44.8
+    }
+  ]
+}
