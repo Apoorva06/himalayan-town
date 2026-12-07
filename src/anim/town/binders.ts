@@ -28,6 +28,17 @@ export interface PatchItem {
   pivot?: 'top'; groupBy?: 'parent' | 'instance'; minY?: number; phase?: 'origin' | 'pivot' | 'vertex'
   /** with sway: flicker only the meshes whose material name contains this (the glass or flame of a lantern) */
   flickerMaterial?: string
+  /** with flicker: the flame meshes also breathe and lean (fraction of their height, e.g. 0.12) */
+  wobble?: number
+  /** with flicker: dim the whole surface with the flame (see AmbientPatch.flickerWhole) */
+  whole?: boolean
+}
+
+/** A flame mesh's root and height in its own (instance) space: the bottom centre of its geometry's bounds. */
+function flameRoot(m: THREE.Mesh, wobble: number) {
+  m.geometry.computeBoundingBox()
+  const b = m.geometry.boundingBox!
+  return { base: [(b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2] as [number, number, number], height: Math.max(1e-3, b.max.y - b.min.y), wobble }
 }
 
 export function bindPatch(venue: THREE.Object3D, item: PatchItem): BindResult {
@@ -50,6 +61,8 @@ export function bindPatch(venue: THREE.Object3D, item: PatchItem): BindResult {
       twinkle: item.twinkle,
       pivot: pivots?.get(m), minY: minYWorld,
       phase: item.phase ?? (pivots ? 'pivot' : 'origin'),
+      flame: flick && item.wobble ? flameRoot(m, item.wobble) : undefined,
+      flickerWhole: item.whole,
     })
     m.material = clone
     undo.push(() => { m.material = orig; clone.dispose() })

@@ -2,7 +2,7 @@
 // frame to its town spot), binds the approved animations to what the venue already draws (src/world/config/anim/
 // venues.json), and adds overlays (steam, smoke, embers, incense, the diya flame) as children of that group, in the
 // venue's own coordinates. No lights are added or changed. Reversible: toggle an item off and its binding is undone.
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { create } from 'zustand'
@@ -14,6 +14,8 @@ import { preset } from '../ambient'
 import { QUALITY_ANIM } from '../scheduler'
 import { driftMaterial, flameMaterial, steamGeometry } from '../shaders'
 import { findCups, type CupFind } from './select'
+import { Swags } from './Swags'
+import type { SwagPath } from './swag'
 import { useTown } from '../../world/town/store'
 import { useOccupancy } from './occupancy'
 import { useAnimTask } from '../ambient'
@@ -22,10 +24,11 @@ import { activeVoices, mixInfo, applyStoredAudioSettings, bridgeEvents, buildSou
 import { bindBell, bindCat, bindMithu, bindPatch, type BindResult, type PatchItem } from './binders'
 
 export interface VenueItem extends Partial<PatchItem> {
-  id: string; label: string; kind: 'sway' | 'flicker' | 'twinkle' | 'drift' | 'roofSmoke' | 'flame' | 'bell' | 'cat' | 'mithu' | 'cupSteam'
+  id: string; label: string; kind: 'sway' | 'flicker' | 'twinkle' | 'drift' | 'roofSmoke' | 'flame' | 'bell' | 'cat' | 'mithu' | 'cupSteam' | 'swag'
   find?: CupFind
   preset?: string; at?: [number, number, number]; atXZ?: [number, number]; anchor?: string; offset?: [number, number, number]
   size?: [number, number]; object?: string; event?: string
+  paths?: SwagPath[]; ampDeg?: number; glow?: number[][]
 }
 export const VENUES = (config as unknown as { venues: Record<string, { title: string; items: VenueItem[] }> }).venues
 
@@ -154,12 +157,21 @@ function CupSteam({ venue, venueId, item }: { venue: THREE.Group; venueId: strin
   return geo ? <points geometry={geo} material={mat} /> : null
 }
 
+function SwagItem({ venueId, item }: { venueId: string; item: VenueItem }) {
+  const report = useTownLife((s) => s.report)
+  const key = `${venueId}/${item.id}`
+  const onReady = useCallback((cards: number) => report(key, 'bound', cards), [report, key])
+  useEffect(() => { report(key, 'waiting'); return () => report(key, 'off') }, [report, key])
+  return <Swags paths={item.paths!} ampDeg={item.ampDeg} glow={item.glow} onReady={onReady} />
+}
+
 function VenueLife({ venueId, group }: { venueId: string; group: THREE.Group }) {
   const off = useTownLife((s) => s.off)
   return (
     <>
       {VENUES[venueId].items.filter((i) => !off[`${venueId}/${i.id}`]).map((i) =>
         i.kind === 'cupSteam' ? <CupSteam key={i.id} venue={group} venueId={venueId} item={i} />
+          : i.kind === 'swag' ? <SwagItem key={i.id} venueId={venueId} item={i} />
           : ['drift', 'roofSmoke', 'flame'].includes(i.kind)
           ? <Overlay key={i.id} venue={group} venueId={venueId} item={i} />
           : <Binder key={i.id} venue={group} venueId={venueId} item={i} />)}
@@ -191,7 +203,7 @@ function TownSoundHost({ groups }: { groups: Record<string, THREE.Group> }) {
     applyStoredAudioSettings()
     const offU = unlockOnGesture(() => { preloadVenueSounds() })
     const offB = bridgeEvents(() => ref.places)
-    ;(window as unknown as { __townSound: unknown }).__townSound = { stats: () => townAudio.stats(), voices: activeVoices, mix: mixInfo, unlock: () => townAudio.unlock().then(() => preloadVenueSounds()) }
+    ;(window as unknown as { __townSound: unknown }).__townSound = { stats: () => townAudio.stats(), voices: activeVoices, mix: mixInfo, crowd: () => townAudio.crowdLog, unlock: () => townAudio.unlock().then(() => preloadVenueSounds()) }
     return () => { offU(); offB(); townAudio.setSoundscape(null) }
   }, [ref])
   useEffect(() => { townAudio.setSoundscape(buildSoundscape(places)) }, [places, occupancy])

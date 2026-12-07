@@ -21,16 +21,17 @@
           "minY": 1.5,
           "groupBy": "instance",
           "sway": {
-            "amplitudeDeg": 1.6,
-            "period": 3.6,
+            "amplitudeDeg": 4.8,
+            "period": 3.4,
             "windResponse": 1.0
           },
           "flicker": {
-            "depth": 0.08,
-            "speed": 2.6,
+            "depth": 0.28,
+            "speed": 2.8,
             "base": 1.0
           },
-          "flickerMaterial": "glass"
+          "flickerMaterial": "glass",
+          "note": "User review 7 Dec 2026: 1.6 deg was too subtle to see. About 4-6 deg now, uneven (each lantern has its own slow gusts on top of the town's), glass glow flickering with the flame."
         },
         {
           "id": "fairy-lights",
@@ -45,6 +46,121 @@
           }
         },
         {
+          "id": "porch-swags",
+          "label": "Pine swags on the porch beam and railings",
+          "kind": "swag",
+          "ampDeg": 2.5,
+          "note": "User review 7 Dec 2026: the venue's thin cone garland did not read as pine. Real swags from the vegetation library's needle pictures (fir, deodar, blue pine) along the beam (over the existing garland, same line and sag, so the bells still hang at the dips) and draped on both railings, fairy bulbs on the front; each swings gently about its ends, needles flutter in the wind.",
+          "paths": [
+            {
+              "from": [
+                8.45,
+                2.6,
+                7.42
+              ],
+              "to": [
+                8.45,
+                2.6,
+                10.0
+              ],
+              "sag": 0.22,
+              "width": 0.18,
+              "out": [
+                -1,
+                0.15,
+                0
+              ],
+              "bulbs": 0.15
+            },
+            {
+              "from": [
+                8.45,
+                2.6,
+                10.0
+              ],
+              "to": [
+                8.45,
+                2.6,
+                12.58
+              ],
+              "sag": 0.22,
+              "width": 0.18,
+              "out": [
+                -1,
+                0.15,
+                0
+              ],
+              "bulbs": 0.15
+            },
+            {
+              "from": [
+                9.42,
+                0.97,
+                7.35
+              ],
+              "to": [
+                8.64,
+                0.97,
+                7.35
+              ],
+              "sag": 0.1,
+              "width": 0.21,
+              "out": [
+                -0.3,
+                0.2,
+                -1
+              ],
+              "bulbs": 0.13
+            },
+            {
+              "from": [
+                9.42,
+                0.97,
+                12.65
+              ],
+              "to": [
+                8.64,
+                0.97,
+                12.65
+              ],
+              "sag": 0.1,
+              "width": 0.21,
+              "out": [
+                -0.3,
+                0.2,
+                1
+              ],
+              "bulbs": 0.13
+            }
+          ],
+          "glow": [
+            [
+              8.62,
+              2.2,
+              8.8,
+              2.5
+            ],
+            [
+              8.62,
+              2.2,
+              11.2,
+              2.5
+            ],
+            [
+              8.95,
+              1.05,
+              7.42,
+              1.2
+            ],
+            [
+              8.95,
+              1.05,
+              12.58,
+              1.2
+            ]
+          ]
+        },
+        {
           "id": "indoor-flames",
           "label": "Oil lamp and brass lanterns indoors: flame flicker only",
           "kind": "flicker",
@@ -52,11 +168,30 @@
             "material": "^(vintage_oil_lamp_flame|brass_diya_lantern_flame)$"
           },
           "flicker": {
-            "depth": 0.1,
-            "speed": 2.2,
+            "depth": 0.32,
+            "speed": 2.6,
             "base": 1.0
           },
-          "phase": "vertex"
+          "phase": "origin",
+          "wobble": 0.12,
+          "note": "User review 7 Dec 2026: flicker raised until noticed (depth 0.32, three layered noises, each flame its own phase) and the flame breathes and leans a little. No light changes.",
+          "whole": true
+        },
+        {
+          "id": "indoor-lamp-glass",
+          "label": "Oil-lamp chimneys and diya glass glowing with their flames",
+          "kind": "flicker",
+          "select": {
+            "material": "^(vintage_oil_lamp_glass|brass_diya_lantern_glass)$"
+          },
+          "flicker": {
+            "depth": 0.3,
+            "speed": 2.6,
+            "base": 1.0
+          },
+          "phase": "origin",
+          "note": "The flame sits inside its chimney: the glass glow flickers with it (same speed and phase, so they move together). Emissive only.",
+          "whole": true
         },
         {
           "id": "hearth-embers",

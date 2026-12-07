@@ -4032,6 +4032,404 @@
           "truePeak": -18.5
         }
       ]
+    },
+    {
+      "id": "crowd.voices.restaurant",
+      "category": "cafe",
+      "kind": "pool",
+      "title": "Café crowd fragments: Indian restaurant atmosphere",
+      "caption": "[quiet conversation]",
+      "collections": [
+        "cafe",
+        "intl_cafe",
+        "mountain_table",
+        "kashmiri"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "blaukreuz",
+        "url": "https://freesound.org/people/blaukreuz/sounds/162676/",
+        "title": "ScheuneDDrestaurant111019.wav by blaukreuz"
+      },
+      "variants": [
+        {
+          "file": "audio/cafe/voices-restaurant-01",
+          "dur": 3.773,
+          "bytes": {
+            "webm": 15702,
+            "mp3": 30764
+          },
+          "lufs": -33.0,
+          "truePeak": -18.3
+        },
+        {
+          "file": "audio/cafe/voices-restaurant-02",
+          "dur": 2.948,
+          "bytes": {
+            "webm": 12612,
+            "mp3": 24044
+          },
+          "lufs": -32.3,
+          "truePeak": -18.0
+        },
+        {
+          "file": "audio/cafe/voices-restaurant-03",
+          "dur": 3.142,
+          "bytes": {
+            "webm": 12872,
+            "mp3": 25580
+          },
+          "lufs": -34.2,
+          "truePeak": -13.9
+        },
+        {
+          "file": "audio/cafe/voices-restaurant-04",
+          "dur": 2.996,
+          "bytes": {
+            "webm": 12711,
+            "mp3": 24428
+          },
+          "lufs": -31.6,
+          "truePeak": -16.4
+        },
+        {
+          "file": "audio/cafe/voices-restaurant-05",
+          "dur": 2.903,
+          "bytes": {
+            "webm": 12287,
+            "mp3": 23660
+          },
+          "lufs": -32.2,
+          "truePeak": -18.7
+        },
+        {
+          "file": "audio/cafe/voices-restaurant-06",
+          "dur": 4.1,
+          "bytes": {
+            "webm": 17137,
+            "mp3": 33260
+          },
+          "lufs": -33.2,
+          "truePeak": -17.8
+        }
+      ]
+    },
+    {
+      "id": "crowd.voices.cafe",
+      "category": "cafe",
+      "kind": "pool",
+      "title": "Café crowd fragments: bustling café",
+      "caption": "[quiet conversation]",
+      "collections": [
+        "cafe",
+        "intl_cafe",
+        "mountain_table",
+        "kashmiri"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "Talitha5",
+        "url": "https://freesound.org/people/Talitha5/sounds/509950/",
+        "title": "Bustling Cafe Ambience by Talitha5"
+      },
+      "variants": [
+        {
+          "file": "audio/cafe/voices-cafe-01",
+          "dur": 2.251,
+          "bytes": {
+            "webm": 9811,
+            "mp3": 18476
+          },
+          "lufs": -31.1,
+          "truePeak": -17.3
+        },
+        {
+          "file": "audio/cafe/voices-cafe-02",
+          "dur": 3.144,
+          "bytes": {
+            "webm": 13231,
+            "mp3": 25772
+          },
+          "lufs": -32.3,
+          "truePeak": -18.2
+        },
+        {
+          "file": "audio/cafe/voices-cafe-03",
+          "dur": 2.022,
+          "bytes": {
+            "webm": 8487,
+            "mp3": 16748
+          },
+          "lufs": -31.0,
+          "truePeak": -17.9
+        },
+        {
+          "file": "audio/cafe/voices-cafe-04",
+          "dur": 3.131,
+          "bytes": {
+            "webm": 13277,
+            "mp3": 25580
+          },
+          "lufs": -32.0,
+          "truePeak": -18.0
+        },
+        {
+          "file": "audio/cafe/voices-cafe-05",
+          "dur": 4.647,
+          "bytes": {
+            "webm": 19264,
+            "mp3": 37676
+          },
+          "lufs": -32.6,
+          "truePeak": -14.6
+        }
+      ]
+    },
+    {
+      "id": "crowd.voices.coffeeshop",
+      "category": "cafe",
+      "kind": "pool",
+      "title": "Café crowd fragments: coffee-shop chatter",
+      "caption": "[quiet conversation]",
+      "collections": [
+        "cafe",
+        "intl_cafe",
+        "mountain_table",
+        "kashmiri"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "bvsowle",
+        "url": "https://freesound.org/people/bvsowle/sounds/457895/",
+        "title": "Coffee Shop Chatter by bvsowle"
+      },
+      "variants": [
+        {
+          "file": "audio/cafe/voices-coffeeshop-01",
+          "dur": 4.228,
+          "bytes": {
+            "webm": 17392,
+            "mp3": 34412
+          },
+          "lufs": -32.0,
+          "truePeak": -17.8
+        },
+        {
+          "file": "audio/cafe/voices-coffeeshop-02",
+          "dur": 4.755,
+          "bytes": {
+            "webm": 19030,
+            "mp3": 38636
+          },
+          "lufs": -33.9,
+          "truePeak": -17.6
+        },
+        {
+          "file": "audio/cafe/voices-coffeeshop-03",
+          "dur": 2.504,
+          "bytes": {
+            "webm": 10513,
+            "mp3": 20588
+          },
+          "lufs": -31.1,
+          "truePeak": -17.6
+        },
+        {
+          "file": "audio/cafe/voices-coffeeshop-04",
+          "dur": 4.302,
+          "bytes": {
+            "webm": 18029,
+            "mp3": 34988
+          },
+          "lufs": -35.6,
+          "truePeak": -22.1
+        },
+        {
+          "file": "audio/cafe/voices-coffeeshop-05",
+          "dur": 2.481,
+          "bytes": {
+            "webm": 10427,
+            "mp3": 20396
+          },
+          "lufs": -34.2,
+          "truePeak": -14.1
+        }
+      ]
+    },
+    {
+      "id": "crowd.voices.bakery",
+      "category": "cafe",
+      "kind": "pool",
+      "title": "Café crowd fragments: crowded bakery",
+      "caption": "[quiet conversation]",
+      "collections": [
+        "cafe",
+        "intl_cafe",
+        "mountain_table",
+        "kashmiri"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "mueckenjulie",
+        "url": "https://freesound.org/people/mueckenjulie/sounds/455567/",
+        "title": "three minutes of crowded bakery.m4a by mueckenjulie"
+      },
+      "variants": [
+        {
+          "file": "audio/cafe/voices-bakery-01",
+          "dur": 2.332,
+          "bytes": {
+            "webm": 9781,
+            "mp3": 19244
+          },
+          "lufs": -34.2,
+          "truePeak": -19.0
+        },
+        {
+          "file": "audio/cafe/voices-bakery-02",
+          "dur": 2.985,
+          "bytes": {
+            "webm": 12514,
+            "mp3": 24428
+          },
+          "lufs": -31.0,
+          "truePeak": -17.5
+        },
+        {
+          "file": "audio/cafe/voices-bakery-03",
+          "dur": 3.623,
+          "bytes": {
+            "webm": 14391,
+            "mp3": 29420
+          },
+          "lufs": -31.9,
+          "truePeak": -15.3
+        },
+        {
+          "file": "audio/cafe/voices-bakery-04",
+          "dur": 3.13,
+          "bytes": {
+            "webm": 12944,
+            "mp3": 25580
+          },
+          "lufs": -35.3,
+          "truePeak": -18.3
+        },
+        {
+          "file": "audio/cafe/voices-bakery-05",
+          "dur": 2.223,
+          "bytes": {
+            "webm": 9341,
+            "mp3": 18284
+          },
+          "lufs": -32.8,
+          "truePeak": -19.0
+        }
+      ]
+    },
+    {
+      "id": "crowd.voices.walla",
+      "category": "cafe",
+      "kind": "pool",
+      "title": "Café crowd fragments: indistinct interior walla",
+      "caption": "[quiet conversation]",
+      "collections": [
+        "cafe",
+        "intl_cafe",
+        "mountain_table",
+        "kashmiri"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "brunoboselli",
+        "url": "https://freesound.org/people/brunoboselli/sounds/757318/",
+        "title": "Generic Interior Walla by brunoboselli"
+      },
+      "variants": [
+        {
+          "file": "audio/cafe/voices-walla-01",
+          "dur": 4.606,
+          "bytes": {
+            "webm": 19023,
+            "mp3": 37292
+          },
+          "lufs": -32.4,
+          "truePeak": -18.3
+        },
+        {
+          "file": "audio/cafe/voices-walla-02",
+          "dur": 3.721,
+          "bytes": {
+            "webm": 15310,
+            "mp3": 30380
+          },
+          "lufs": -33.1,
+          "truePeak": -16.5
+        },
+        {
+          "file": "audio/cafe/voices-walla-03",
+          "dur": 2.148,
+          "bytes": {
+            "webm": 9125,
+            "mp3": 17708
+          },
+          "lufs": -33.2,
+          "truePeak": -18.0
+        },
+        {
+          "file": "audio/cafe/voices-walla-04",
+          "dur": 4.567,
+          "bytes": {
+            "webm": 17810,
+            "mp3": 37100
+          },
+          "lufs": -33.6,
+          "truePeak": -18.6
+        }
+      ]
+    },
+    {
+      "id": "cafe.chair.creak",
+      "category": "cafe",
+      "kind": "oneshot",
+      "title": "Chair creak (wooden)",
+      "caption": "[a chair creaks]",
+      "collections": [
+        "cafe",
+        "intl_cafe",
+        "mountain_table",
+        "kashmiri"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "jashngooyen",
+        "url": "https://freesound.org/people/jashngooyen/sounds/556763/",
+        "title": "Squeaky Chair by jashngooyen"
+      },
+      "variants": [
+        {
+          "file": "audio/cafe/chair-creak",
+          "dur": 1.6,
+          "bytes": {
+            "webm": 6670,
+            "mp3": 13292
+          },
+          "lufs": -35.7,
+          "truePeak": -9.3
+        }
+      ]
     }
   ]
 }

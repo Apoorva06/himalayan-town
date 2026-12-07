@@ -332,3 +332,18 @@ cost is the extra overlay particles and the first shader compiles of the patched
   the bell strike and its ringing tail on `temple.bell` with the swing; Mithu's call, wings, card and slip sounds inside his
   sequence; the Whispering Garden hears only its own wind, leaves and owl (no café bed or murmur). The café murmur is a
   positional loop (≈ −32 dB at the square's edge, provisional). All sounds remain candidates.
+
+### Update (7 Dec 2026, user review of the Mountain Table)
+
+| Problem | Finding in the integrated town (:5220, worktree-stabilise) | Fix |
+|---|---|---|
+| Porch lanterns not visibly swaying | Selector binds: `porch-lanterns` **2** (both porch lanterns) | 1.6° was too small. Now 4.8° with an uneven rhythm: each lantern gets its own slow gusts on top of the town's (`env` in `patchAmbient`), its own phase; glass flicker depth 0.28 |
+| Pine swags not seen | They exist (`pine` material, beam and door) but are thin solid cones that read as a dark rope | Real swags from the vegetation library: fir/deodar needle cards from the shared atlas with the library's foliage material (snow, shade, needle flutter) along the beam (same line and sag, so the bells still hang at the dips) and draped on both railings; fairy bulbs (emissive, twinkle); each swag swings about its ends (≤ ~4°). `porch-swags`, 516 cards, 4 draw calls (+4 bulbs) |
+| Indoor flame flicker not seen | Selector binds: `indoor-flames` **2**. The flames sit inside opaque chimneys, and the chimney is lit mostly by its own lamp's light, so an emissive-only flicker changed the picture by ~2 % | Flicker curve spread to the full range (three noises plus a rare gutter); new `indoor-lamp-glass` item; `whole` dims the whole glass/flame surface with the flame (the light never changes); flames breathe and lean (`wobble` 0.12). Chimney brightness now varies 11-16 grey levels frame to frame (was 3.4); a control wall region stays constant |
+| Chatter sounds like a loop | One 40 s `amb.cafe.murmur` loop | Generative crowd (`src/audio/crowd.ts`, engine `crowds`): 25 CC0 fragments of 2-5 s from five recordings (`tools/audio/crowd.py`), played from 4 MT tables (IC 4, Kashmiri 3), random gap / gain / pitch ±3 % / position (so the pan moves), never the same fragment within 15 picks, density from the occupancy hook; a quiet room tone bed; rare laugh, cup on saucer, chair creak, and cards only at the card booth |
+
+Crowd sources (all CC0, licence pages snapshotted in `assets-src/licences/`): Freesound 162676 (Indian restaurant), 509950 (café), 457895 (coffee shop), 455567 (bakery), 757318 (interior walla); chair creak 556763. **Gap:** no CC0 Hindi conversation exists on Freesound; the fragments are English and indistinct. A short home recording of Hindi table talk (own work) would complete the mix.
+
+60 s inside the MT (`node tools/anim/town_crowd_check.mjs`, `venue-life/crowd-60s.json`): 24 fragments, 17 distinct, all 4 tables, pitch 0.977-1.028, no run of 3 fragments ever recurring in order; the nearest repeat of one fragment was 30 s later at another table and pitch. Decoded audio with the crowd loaded: 50.1 MB (was 35.9 MB peak): the fragments are decoded (instant, sample-accurate), the beds stream.
+
+Frames: `venue-life/mt-review/` (porch before/after, railing, two lantern frames 1.4 s apart, two oil-lamp frames).

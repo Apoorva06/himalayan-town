@@ -1,0 +1,47 @@
+{
+ "seconds": 60,
+ "fragments": 24,
+ "distinct": 17,
+ "perMinute": 24,
+ "tables": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "pitch": [
+  0.977,
+  1.028
+ ],
+ "repeatsWithin15": 3,
+ "repeatedRunsOf3": 0,
+ "decodedMB": 50.1,
+ "streams": 8,
+ "voicesNow": 16,
+ "sequence": [
+  "0.0s t1 bakery#0 x1.012",
+  "1.3s t3 bakery#2 x1.027",
+  "1.4s t1 bakery#1 x0.985",
+  "2.0s t0 coffeeshop#2 x1.028",
+  "6.2s t3 cafe#1 x1.025",
+  "11.6s t1 coffeeshop#3 x1.006",
+  "11.7s t3 walla#2 x1.009",
+  "12.4s t0 walla#3 x0.994",
+  "15.6s t2 coffeeshop#4 x1.027",
+  "19.6s t1 restaurant#3 x0.980",
+  "19.9s t0 bakery#3 x0.993",
+  "36.6s t1 restaurant#1 x1.021",
+  "41.0s t3 coffeeshop#0 x1.000",
+  "41.2s t0 coffeeshop#1 x0.978",
+  "41.5s t2 restaurant#0 x0.990",
+  "42.0s t1 coffeeshop#2 x1.002",
+  "47.4s t2 bakery#2 x1.008",
+  "48.2s t3 bakery#0 x0.987",
+  "49.7s t1 bakery#4 x1.000",
+  "49.7s t0 restaurant#3 x0.981",
+  "54.0s t2 coffeeshop#4 x0.977",
+  "54.7s t3 cafe#3 x1.014",
+  "55.9s t1 coffeeshop#3 x1.022",
+  "56.1s t0 walla#2 x1.019"
+ ]
+}

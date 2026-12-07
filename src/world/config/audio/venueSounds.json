@@ -20,7 +20,20 @@
     "doorLowpassHz": 1500,
     "isolationIndoors": 0.22,
     "squareEdgeTargetDb": -30,
-    "$murmurNote": "murmur: a positional loop from the room; inside about its gainDb at 4 m, at the square's edge (30-40 m) about -32 dB after distance (-17 dB) and the door leak (-12 dB). Measured 6 Dec 2026 with tools/anim/town_sound_check.mjs; provisional."
+    "$murmurNote": "murmur: a positional loop from the room; inside about its gainDb at 4 m, at the square's edge (30-40 m) about -32 dB after distance (-17 dB) and the door leak (-12 dB). Measured 6 Dec 2026 with tools/anim/town_sound_check.mjs; provisional.",
+    "crowd": {
+      "voices": [
+        "crowd.voices.restaurant",
+        "crowd.voices.cafe",
+        "crowd.voices.coffeeshop",
+        "crowd.voices.bakery",
+        "crowd.voices.walla"
+      ],
+      "refDistance": 3,
+      "rolloff": 1.0,
+      "gainDb": -3,
+      "$note": "Generative crowd (src/audio/crowd.ts, 7 Dec 2026): 25 CC0 fragments of 2-5 s (tools/audio/crowd.py) played at random from 2-4 spots per room, gap/gain/pitch(±3%)/position random each time, density from the occupancy hook (empty silent, light fewer tables and longer pauses, busy overlapping). Replaces the looped amb.cafe.murmur bed. Spots: `at` in the venue's own frame, or `rel` as fractions of the room's width/depth from its centre. Provisional."
+    }
   },
   "occupancy": {
     "$comment": "Café chatter follows how busy a venue is (src/anim/town/occupancy.ts). Default: lightly occupied.",
@@ -29,7 +42,12 @@
       "light": -3,
       "busy": 0
     },
-    "default": "light"
+    "default": "light",
+    "density": {
+      "empty": 0,
+      "light": 0.55,
+      "busy": 1
+    }
   },
   "quietZones": {
     "$comment": "Protected from café and stage bleed (musicAllowance 0, isolation 0, highest priority); their own local sounds stay.",
@@ -82,9 +100,8 @@
           "gainDb": -8
         },
         {
-          "sound": "amb.cafe.murmur",
-          "gainDb": 0,
-          "occupancy": true
+          "sound": "amb.room.tone",
+          "gainDb": -16
         }
       ],
       "loops": [
@@ -102,17 +119,79 @@
         "chime.ring": "bell.chimes",
         "door.bell": "bell.entrance"
       },
-      "note": "No random card, dice or chai sounds: those come with the chai-making character and players (Phase 2)."
+      "note": "Cards are shuffled now and then only at the card and Ludo booth (user review, 7 Dec 2026). No dice or chai-making sounds: those come with the chai-making character and players (Phase 2).",
+      "crowd": {
+        "spots": [
+          {
+            "at": [
+              13.4,
+              1.1,
+              8.2
+            ],
+            "name": "communal table"
+          },
+          {
+            "at": [
+              11.6,
+              1.1,
+              12.1
+            ],
+            "name": "traveller's table"
+          },
+          {
+            "at": [
+              14.05,
+              1.1,
+              12.3
+            ],
+            "name": "card and ludo booth"
+          },
+          {
+            "at": [
+              16.75,
+              1.1,
+              9.95
+            ],
+            "name": "fireside tea table"
+          }
+        ],
+        "gainDb": 0
+      },
+      "random": [
+        {
+          "sound": "cafe.laugh",
+          "minGap": 35,
+          "maxGap": 110,
+          "gainDb": -6,
+          "spot": 0
+        },
+        {
+          "sound": "cafe.cup.saucer",
+          "minGap": 20,
+          "maxGap": 70,
+          "gainDb": -10,
+          "spot": 3
+        },
+        {
+          "sound": "cafe.chair.creak",
+          "minGap": 45,
+          "maxGap": 140,
+          "gainDb": -8,
+          "spot": 1
+        },
+        {
+          "sound": "games.cards.shuffle",
+          "minGap": 150,
+          "maxGap": 360,
+          "gainDb": -10,
+          "spot": 2
+        }
+      ]
     },
     "international_cafe": {
       "zone": "intl_cafe",
       "musicAllowance": 0.2,
       "beds": [
-        {
-          "sound": "amb.cafe.murmur",
-          "gainDb": 0,
-          "occupancy": true
-        },
         {
           "sound": "amb.room.tone",
           "gainDb": -18
@@ -147,16 +226,67 @@
         "door.open": "cafe.door.wood",
         "door.bell": "bell.entrance"
       },
-      "note": "Coffee preparation sounds come with the barista character (Phase 2)."
+      "note": "Coffee preparation sounds come with the barista character (Phase 2).",
+      "crowd": {
+        "spots": [
+          {
+            "rel": [
+              -0.25,
+              -0.2
+            ]
+          },
+          {
+            "rel": [
+              0.2,
+              -0.15
+            ]
+          },
+          {
+            "rel": [
+              -0.15,
+              0.22
+            ]
+          },
+          {
+            "rel": [
+              0.22,
+              0.2
+            ]
+          }
+        ],
+        "gainDb": 0
+      },
+      "random": [
+        {
+          "sound": "cafe.laugh",
+          "minGap": 40,
+          "maxGap": 120,
+          "gainDb": -7,
+          "spot": 1
+        },
+        {
+          "sound": "cafe.cup.saucer",
+          "minGap": 18,
+          "maxGap": 60,
+          "gainDb": -10,
+          "spot": 2
+        },
+        {
+          "sound": "cafe.chair.creak",
+          "minGap": 50,
+          "maxGap": 150,
+          "gainDb": -9,
+          "spot": 3
+        }
+      ]
     },
     "kashmiri_hall": {
       "zone": "kashmiri",
       "musicAllowance": 0.1,
       "beds": [
         {
-          "sound": "amb.cafe.murmur",
-          "gainDb": -4,
-          "occupancy": true
+          "sound": "amb.room.tone",
+          "gainDb": -18
         },
         {
           "sound": "amb.night.snow_air",
@@ -183,7 +313,46 @@
       "music": {
         "slot": "music.slot.santoor",
         "when": "performance"
-      }
+      },
+      "crowd": {
+        "spots": [
+          {
+            "rel": [
+              -0.2,
+              -0.15
+            ]
+          },
+          {
+            "rel": [
+              0.2,
+              0.1
+            ]
+          },
+          {
+            "rel": [
+              -0.1,
+              0.22
+            ]
+          }
+        ],
+        "gainDb": -4
+      },
+      "random": [
+        {
+          "sound": "cafe.cup.saucer",
+          "minGap": 25,
+          "maxGap": 80,
+          "gainDb": -11,
+          "spot": 0
+        },
+        {
+          "sound": "cafe.laugh",
+          "minGap": 60,
+          "maxGap": 160,
+          "gainDb": -9,
+          "spot": 1
+        }
+      ]
     },
     "temple": {
       "zone": "temple",
