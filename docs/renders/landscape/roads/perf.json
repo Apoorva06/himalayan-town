@@ -1,0 +1,90 @@
+{
+ "road_1_artisan_street": {
+  "before1": {
+   "fps": 10,
+   "calls": 948,
+   "triangles": 1522117
+  },
+  "after1": {
+   "fps": 13,
+   "calls": 948,
+   "triangles": 1522117
+  },
+  "before2": {
+   "fps": 22,
+   "calls": 948,
+   "triangles": 1522117
+  },
+  "after2": {
+   "fps": 23,
+   "calls": 948,
+   "triangles": 1522117
+  }
+ },
+ "road_2_square": {
+  "before1": {
+   "fps": 15,
+   "calls": 522,
+   "triangles": 1115322
+  },
+  "after1": {
+   "fps": 9,
+   "calls": 522,
+   "triangles": 1115322
+  },
+  "before2": {
+   "fps": 34,
+   "calls": 522,
+   "triangles": 1115322
+  },
+  "after2": {
+   "fps": 20,
+   "calls": 522,
+   "triangles": 1115322
+  }
+ },
+ "venue_international_cafe": {
+  "before1": {
+   "fps": 11,
+   "calls": 300,
+   "triangles": 1036376
+  },
+  "after1": {
+   "fps": 9,
+   "calls": 302,
+   "triangles": 1036408
+  },
+  "before2": {
+   "fps": 31,
+   "calls": 300,
+   "triangles": 1036376
+  },
+  "after2": {
+   "fps": 20,
+   "calls": 302,
+   "triangles": 1036408
+  }
+ },
+ "overview_elevated": {
+  "before1": {
+   "fps": 12,
+   "calls": 812,
+   "triangles": 1253512
+  },
+  "after1": {
+   "fps": 7,
+   "calls": 836,
+   "triangles": 1267012
+  },
+  "before2": {
+   "fps": 19,
+   "calls": 812,
+   "triangles": 1253512
+  },
+  "after2": {
+   "fps": 12,
+   "calls": 812,
+   "triangles": 1253512
+  }
+ }
+}

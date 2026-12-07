@@ -1,14 +1,13 @@
 /**
  * The representative artisan-street section, outdoors (landscape integration, 6 Dec 2026; behind `&street=1`):
  * vegetation from the approved shared library (instanced, three versions by distance, snow from the library's own
- * uniform), wooden benches at the two resting points, wooden signposts at the junctions, terracotta planters at two
+ * uniform), wooden benches at the two resting points (the junctions' fingerposts are the town's own), terracotta planters at two
  * shopfronts, and the low dry-stone walls (drawn with the terrain's walls). Everything stands on the terrain (groundY)
  * and comes from config/landscape/streetSample.json, so it stays editable. Lanterns, the stream and the shops are the
  * town's own. About 8 draw calls for the plants (per item and version), 4 for the street furniture.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Text } from '@react-three/drei';
 import * as THREE from 'three';
 import { loadVegetation, type VegLibrary } from '../vegetation/library/loader';
 import { VegetationField, type Placement } from '../vegetation/library/field';
@@ -107,27 +106,6 @@ function Planters() {
   return <primitive object={mesh} />;
 }
 
-/** Wooden signposts: a post with arm boards pointing along the lane, names in English (the town's sign style). */
-function Signposts() {
-  const wood = useMemo(() => createTownMaterial('wood-weathered-exterior'), []);
-  return (
-    <>
-      {streetSample.signposts.map((s, i) => (
-        <group key={i} position={[s.x, groundY(s.x, s.z), s.z]} rotation-y={s.rot} name="street-sample-signpost">
-          <mesh material={wood} position={[0, 1.15, 0]}><boxGeometry args={[0.11, 2.3, 0.11]} /></mesh>
-          {s.boards.map((t, k) => (
-            <group key={k} position={[0, 1.95 - k * 0.3, 0]} rotation-y={(k % 2 ? -1 : 1) * 0.12 + (k === 2 ? Math.PI : 0)}>
-              <mesh material={wood} position={[0, 0, 0.45]}><boxGeometry args={[0.04, 0.2, 0.95]} /></mesh>
-              <Text position={[0.03, 0, 0.45]} rotation-y={Math.PI / 2} fontSize={0.09} color="#f1e4cc" anchorX="center" anchorY="middle" maxWidth={0.9}>{t}</Text>
-              <Text position={[-0.03, 0, 0.45]} rotation-y={-Math.PI / 2} fontSize={0.09} color="#f1e4cc" anchorX="center" anchorY="middle" maxWidth={0.9}>{t}</Text>
-            </group>
-          ))}
-        </group>
-      ))}
-    </>
-  );
-}
-
 function mergeGeometries(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
   let base = 0;
@@ -149,7 +127,6 @@ export function StreetSample() {
       {!OFF_VEG && <Vegetation />}
       <Benches />
       <Planters />
-      <Signposts />
     </group>
   );
 }

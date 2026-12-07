@@ -15,6 +15,5 @@ const TRUNK: Record<string, number> = { deodar: 0.35, bluepine: 0.3, silverfir: 
 /** What a walker cannot walk through (pure): tree trunks, benches, planters, signposts. Low plants and grass are walkable. */
 export function sampleCircles(): { x: number; z: number; r: number }[] {
   const trunks = data.plants.filter((p) => TRUNK[p.item.split('_')[0]]).map((p) => ({ x: p.x, z: p.z, r: TRUNK[p.item.split('_')[0]] * p.scale }));
-  return [...trunks, ...data.benches.map((b) => ({ x: b.x, z: b.z, r: 0.75 })), ...data.planters.map((p) => ({ x: p.x, z: p.z, r: p.r })),
-    ...data.signposts.map((s) => ({ x: s.x, z: s.z, r: 0.18 }))];
+  return [...trunks, ...data.benches.map((b) => ({ x: b.x, z: b.z, r: 0.75 })), ...data.planters.map((p) => ({ x: p.x, z: p.z, r: p.r }))];
 }

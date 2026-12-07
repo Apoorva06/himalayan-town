@@ -14,12 +14,12 @@ import { townMap } from '../town/houseAssets';
 import { useSettings } from '../../app/settings/store';
 import { TERRAIN_META, terrainField } from './terrain';
 import { heightAt, normalAt, type Heightfield } from './heightfield';
-import { streetSample, streetSampleOn } from '../landscape/sample';
+import { streetSample } from '../landscape/sample';
 import { NATURAL_GROUND_GLSL, naturalGroundUniforms } from './naturalGround';
 
 interface Rect { x0: number; z0: number; x1: number; z1: number }
 const SAMPLE_BOX = [streetSample.section.x0, streetSample.section.z0, streetSample.section.x1, streetSample.section.z1];
-const SAMPLE_ON = streetSampleOn;
+const NATURAL_ON = typeof window === 'undefined' || new URLSearchParams(window.location.search).get('ground') !== 'old';
 
 const CORE: Rect = { x0: -64, z0: -88, x1: 64, z1: 64 };
 
@@ -80,7 +80,7 @@ function groundMaterial(splat: THREE.Texture, low: boolean): THREE.MeshStandardM
     uForest: { value: blank as THREE.Texture }, uRock: { value: blank as THREE.Texture }, uMacro: { value: blank as THREE.Texture },
     uSplatBox: { value: new THREE.Vector4(TERRAIN_META.near.x0, TERRAIN_META.near.z0, TERRAIN_META.near.size, TERRAIN_META.near.size) },
     // the representative street section (landscape sample): the final road language is drawn inside this box only
-    uSample: { value: new THREE.Vector4(SAMPLE_BOX[0], SAMPLE_BOX[1], SAMPLE_BOX[2], SAMPLE_BOX[3]) }, uSampleOn: { value: SAMPLE_ON ? 1 : 0 },
+    uSample: { value: new THREE.Vector4(SAMPLE_BOX[0], SAMPLE_BOX[1], SAMPLE_BOX[2], SAMPLE_BOX[3]) }, uSampleOn: { value: NATURAL_ON ? 1 : 0 },
   };
   const maps: [keyof typeof u, string, 'color' | 'orm'][] = [['uSnow', 'snow', 'color'], ['uPaved', 'rock-surface', 'color'], ['uFlag', 'stone-grey', 'color'],
     ['uForest', 'ground-forest', 'color'], ['uRock', 'stone-rustic', 'color'], ['uMacro', 'macro-variation', 'orm']];
@@ -97,6 +97,8 @@ function groundMaterial(splat: THREE.Texture, low: boolean): THREE.MeshStandardM
 varying vec3 vTerrainPos; varying vec3 vTerrainNormal;
 uniform sampler2D uSplat, uSnow, uPaved, uFlag, uForest, uRock, uMacro; uniform vec4 uSplatBox; uniform vec4 uSample; uniform float uSampleOn;
 ${NATURAL_GROUND_GLSL}`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = min(roughnessFactor, ngRough);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(ngTilt.x, 0.0, ngTilt.y, 0.0)).xyz);')
       .replace('#include <map_fragment>', `
 vec2 wp = vTerrainPos.xz;
 vec2 suv = (wp - uSplatBox.xy) / uSplatBox.zw;
@@ -125,11 +127,12 @@ col = mix(col, mix(setts, snow * 0.88, packed), smoothstep(0.08, 0.6, sp.r));
 vec3 flags = texture2D(uFlag, wp / 3.6).rgb * vec3(0.72, 0.7, 0.69);
 col = mix(col, mix(flags, snow * 0.95, 0.22), sp.b);
 // the final road language (landscape sample): irregular natural stone, laid not painted
-float inSample = uSampleOn * smoothstep(0.0, 3.0, min(min(wp.x - uSample.x, uSample.z - wp.x), min(wp.y - uSample.y, uSample.w - wp.y)));
+// the natural ground everywhere on the near map (roads and ground roll-out, 7 Dec 2026); &ground=old shows the old look
+float inSample = uSampleOn * smoothstep(0.0, 3.0, min(min(wp.x - uSplatBox.x, uSplatBox.x + uSplatBox.z - wp.x), min(wp.y - uSplatBox.y, uSplatBox.y + uSplatBox.w - wp.y)));
 if (inSample > 0.001) col = mix(col, naturalGround(wp, sp, macro, rock), inSample);
 diffuseColor.rgb *= col;`);
   };
-  m.customProgramCacheKey = () => `terrain-ground-v4-${SAMPLE_ON ? 1 : 0}-${low ? 'low' : 'high'}`;
+  m.customProgramCacheKey = () => `terrain-ground-v5-${NATURAL_ON ? 1 : 0}-${low ? 'low' : 'high'}`;
   return m;
 }
 

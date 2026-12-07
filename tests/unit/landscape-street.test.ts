@@ -64,7 +64,7 @@ describe('the street through the sample section', () => {
   })
   it('every placement lies on the near terrain map and inside the section', () => {
     const s = sample.section
-    for (const p of [...sample.plants, ...sample.benches, ...sample.planters, ...sample.signposts]) {
+    for (const p of [...sample.plants, ...sample.benches, ...sample.planters]) {
       expect(p.x).toBeGreaterThanOrEqual(s.x0 - 4); expect(p.x).toBeLessThanOrEqual(s.x1 + 4)
       expect(p.z).toBeGreaterThanOrEqual(s.z0 - 4); expect(p.z).toBeLessThanOrEqual(s.z1 + 4)
     }

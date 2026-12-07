@@ -32,6 +32,8 @@ import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
 import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
 import { setGroundProvider } from '../../physics/ground';
+import { inStructure, structureHeight } from '../landscape/structures';
+import { Structures } from '../landscape/LandscapeStructures';
 import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
 import { buildTownCollision, footprintBox, townCameraSolid } from './colliders';
 import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
@@ -134,8 +136,11 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     built.world.boxes = built.world.boxes.filter((o) => !shopSpots.has(`${o.x.toFixed(4)},${o.z.toFixed(4)}`));
     built.world.extra.push(shopBlocker(shops));
     director.setVirtual('shops', shopLights(shops));
-    if (terrainOn) built.world.extra.push(tooSteep); // W01: wall faces and steep banks block walkers
-    if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
+    // W01: wall faces and steep banks block walkers; the stream's water and trench too (not its bridge); the landscape's
+    // log footbridge and temple steps open their corridors through both (landscape/structures.ts)
+    if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && tooSteep(x, z, r));
+    if (activeGround().stream) built.world.extra.push((x, z, r) => !(terrainOn && inStructure(x, z)) && streamBlocks(x, z, r));
+    if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
     setCollisionWorld(built.world);
     // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the
     // roads (with a small collider each), and the venues' prompt points carried to their spots
@@ -358,6 +363,7 @@ export function NewTown() {
       {director.pool.map((l) => <primitive key={l.name} object={l} />)}
       {terrainOn ? <><TerrainMesh /><TerrainWalls extra={sampleWallList} /></> : <TownGround />}
       {streetSampleOn && <StreetSample />}
+      {terrainOn && <Structures />}
       <Entrance />
       {!OFF.has('houses') && <HouseBatches />}
       {buildings.filter((b) => b.kind === 'venue').map((b) => (b.venue && !OFF.has('venues')

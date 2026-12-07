@@ -117,3 +117,106 @@ See TESTING_BOOK §13 and `docs/renders/landscape/street/`:
 - `pair/`: before and after side by side
 - `walk/`: a continuous walk through the sample
 - `perf.json`: paired before/after frame rates and draw calls
+
+## Roads and ground, town-wide (7 Dec 2026, user's order: roads before vegetation)
+
+- **Roll-out scope:**
+  - The natural snow and footpath material now covers the whole near map on the terrain. The old look is still available with `&ground=old`, for comparison.
+  - Vegetation stays on hold outside the sample.
+- **Pavement** (from the user's review of the sample):
+  - Smaller irregular stones: the street's are 0.36 m cells, about 25–50 cm, with an occasional larger flag. The square's are larger, flatter flags.
+  - Joints are thin and soft, filled with grey-brown earth, a little moss and snow, not dark lines.
+  - Edges are chipped by noise.
+  - Stone by stone, the colour varies and each stone tilts slightly (a subtle normal).
+  - Ambient occlusion is soft at the edges, with damp patches and grit.
+  - The walking line is polished (lower roughness).
+  - No photo texture was needed. The stones stay matte and grey-earthy.
+- **Transitions:** gravel and earth fill the road shoulder in an uneven band broken by noise. Snow takes whole stones away from the walking line.
+- **Under trunks:** soil and needle rings.
+- **Bug fixes from the bonfire and garden agents:**
+  - Smooth value noise (`ngVN`) replaces the stepped hash, so no checkerboard.
+  - Trail and garden stones are partly buried, mid-grey and soft-edged, dusted with snow.
+- **Structures** (`config/landscape/structures.json`, user decisions), all on the shared ground hook and walkable:
+  - The explorers' split-log footbridge, (38.2, −42.4) → (39.0, −46.6), with one handrail.
+  - Stone steps from its north end up the temple's stepped base.
+  - Stone steps from the stargazing terrace down to the temple's west forecourt. The temple approach is steps only.
+  - Inside their corridors, the stream's and the terrain's walking rules give way, so the walking map bakes across them.
+- **Lantern posts:**
+  - One shared component (`Lanterns`): a squared deodar post with a collar, a capped top and a braced bracket.
+  - Each carries the library's kerosene lantern, with no transmission, a warm flame and a soft halo. The light is pooled through the light director as data.
+  - They are placed selectively (`landscape/lanternSpots.ts`): at doors, junctions, steps and bridge ends, plus one more on a long dark stretch of a main road, at an uneven distance.
+- **Signposts:** the town-wide junction fingerposts replace the sample's own.
+
+### The user's prompts, item by item
+
+**Streets prompt, §2 Roads and pathways**
+
+| Item | Status | Note |
+|---|---|---|
+| Artisan street: weathered irregular stone, muted grey/beige/brown, varied sizes | done | |
+| Artisan street: gentle curves on the terrain | done | |
+| Artisan street: room to gather | done | |
+| Artisan street: seamless shop entrances | done | aprons paved to the counters, shops at street level |
+| Square: larger, flatter stone | done | |
+| Square: sightlines kept | done | terrain sightline checks |
+| Square: tree rings left to the trees agent | done | |
+| Secondary lanes: narrower irregular stone, softer edges, to every venue | done | the layout's lanes and door paths |
+| Forest and bonfire trails: compacted earth, scattered stones, needles, light snow, no paving | partial | no exposed roots yet |
+| Temple, spring, viewpoints: stone steps, natural stone and earth paths | done | |
+| Temple, spring, viewpoints: step-free access | done | except the temple, which is steps only by the user's decision |
+| Avoid kerbs, asphalt, straight roads, repetitive tiles and painted-on paths | done | |
+
+**Streets prompt, §3 Roadside composition**
+
+| Item | Status | Note |
+|---|---|---|
+| Low dry-stone walls | done | terrain walls with ragged tops, snow lumps and ends that die into the slope; sample boundary walls |
+| Moss and irregular snow | done | |
+| Benches at resting points | partial | the sample's two only |
+| Lanterns | done | |
+| Signposts | done | the town's fingerposts |
+| Rock formations | done | boulders at wall ends and stepped bases |
+| Railings on drops | done | none needed; the log bridge has its handrail |
+| Shrubs, grasses, undergrowth | not done | town-wide on hold for the vegetation round |
+| Planters at venues | partial | the sample's only |
+| No repetition or symmetry | done | |
+
+**Streets prompt, §5 Area character**
+
+| Area | Status | Note |
+|---|---|---|
+| Artisan street | done | in the sample |
+| Square | partial | ground only; the trees agent places the trees |
+| Grove and bonfire | partial | trail ground only; the vegetation round comes later |
+| Whispering Garden | partial | the garden preset exists; its agent adopts it |
+| Café balcony | not changed | |
+| Spring | partial | ground and bridge only |
+| Temple | done | set into the slope, with steps |
+| Stargazing and tower | not changed | |
+
+**Streets prompt, §7 Terrain and snow**
+
+| Item | Status | Note |
+|---|---|---|
+| Break up the white, show earth, stone, moss and needles | done | |
+| Snow along edges and sheltered spots | done | drift mask |
+| Snow on roofs | not done | the roofs are the buildings' own |
+| No white ribbon on walls | done | |
+| Foundations blended | partial | snow fillets from the drift mask; no soil band yet |
+| Drainage and gradients kept | done | |
+| No raise in elevation | done | |
+
+**Footpaths prompt, §1 Natural footpaths and snow**
+
+| Item | Status | Note |
+|---|---|---|
+| Paths appear and disappear beneath the snow | done | |
+| Irregular exposed stone and compacted earth | done | |
+| Snow partly over the path edges | done | |
+| Some stones fully buried | done | |
+| Compacted snow where people walk | done | usage mask from the path graph |
+| Drifts by walls, trees and furniture | done | |
+| Patches of grass, moss and soil | done | |
+| Subtle, unrepeated footprints | done | |
+| One shared system with presets (streets, gardens, trails, courtyards) | done | |
+| Visual paths vanish without affecting walkability | done | walking uses the terrain and the path graph |

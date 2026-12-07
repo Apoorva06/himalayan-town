@@ -43,7 +43,11 @@ export function naturalGroundUniforms(ground: THREE.Texture, classes: THREE.Text
  */
 export const NATURAL_GROUND_GLSL = /* glsl */ `
 uniform sampler2D uGround, uClasses, uStraw; uniform vec4 uGroundBox; uniform vec4 uNG0[7], uNG1[7], uNG2[7];
+vec2 ngTilt = vec2(0.0); float ngRough = 0.95; // set by naturalGround(), used by the normal and roughness chunks
 float ngH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// smooth value noise (bilinear between hashed corners): no hard-edged cells anywhere
+float ngVN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(ngH(i), ngH(i + vec2(1.0, 0.0)), f.x), mix(ngH(i + vec2(0.0, 1.0)), ngH(i + vec2(1.0, 1.0)), f.x), f.y); }
 vec3 ngHash3(vec2 p) { vec3 q = vec3(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9))); return fract(sin(q) * 43758.5453); }
 // x: distance to the stone's edge (cell units), y, z: the stone's own random values
 vec3 ngStones(vec2 x) {
@@ -110,21 +114,46 @@ vec3 naturalGround(vec2 wp, vec4 sp, float macro, vec3 rockTex) {
   float n1 = texture2D(uMacro, wp / 7.0).g, n2 = texture2D(uMacro, wp / 4.1 + 0.3).r;
   vec3 patchCol = mix(mix(grass, moss, smoothstep(0.35, 0.65, n1)), soil, smoothstep(0.55, 0.8, n2) * 0.7);
   vec3 bare = mix(patchCol, litter, canopy);
-  float snowAmt = 1.0 - canopy * 0.42 - exposed * P1.z * 0.7 - trod * (1.0 - P0.y) * 0.75 + drift * 0.45 + (big - 0.5) * 0.2;
+  // a soil and needle ring right under the trunk (canopy mask strongest at the trunk)
+  bare = mix(bare, litter * 0.8, smoothstep(0.75, 0.95, canopy));
+  float snowAmt = 1.0 - canopy * 0.42 - smoothstep(0.8, 0.97, canopy) * 0.5 - exposed * P1.z * 0.7 - trod * (1.0 - P0.y) * 0.75 + drift * 0.45 + (big - 0.5) * 0.2;
   // thin snow first lets the ground through in specks, then in patches: no hard outlines
-  vec3 col = mix(bare, snowCol, smoothstep(0.15, 0.7, snowAmt + (macro - 0.5) * 0.35 + (ngH(floor(wp * 9.0)) - 0.5) * 0.12));
-  // stones: shown where paved, eaten stone by stone by snow away from the walking line and in drifts
+  vec3 col = mix(bare, snowCol, smoothstep(0.15, 0.7, snowAmt + (macro - 0.5) * 0.35 + (ngVN(wp * 9.0) - 0.5) * 0.12));
+  // the shoulder: gravel and earth fill the road's edge, broken up by noise (no border between snow, soil and stone)
+  float shoulder = smoothstep(0.02, 0.22, pathness) * (1.0 - smoothstep(0.4, 0.85, pathness));
+  float grit = texture2D(uMacro, wp / 1.35).r * 0.7 + ngVN(wp * 18.0) * 0.3;
+  vec3 gravel = mix(earth * vec3(0.62, 0.57, 0.5), rockTex * 0.55, step(0.55, ngVN(wp * 11.0)));
+  col = mix(col, mix(gravel, snowCol, 0.25), shoulder * smoothstep(0.42, 0.62, grit) * (1.0 - drift) * 0.8);
+  // stones: mostly 25-50 cm with a few larger flags; snow eats them stone by stone away from the walking line
   if (P0.y > 0.01 && pathness > 0.01) {
-    vec2 warp = vec2(sin(wp.y * 1.3 + sin(wp.x * 0.7)), cos(wp.x * 1.1 + sin(wp.y * 0.9))) * 0.16;
-    vec3 sa = ngStones((wp + warp) / P0.x), sb = ngStones((wp - warp) / (P0.x * 1.7));
-    vec3 s = sb.y > 0.6 ? sb : sa; // two sizes mixed, not a grid
-    vec3 stoneCol = P2.rgb * (0.7 + 0.5 * rockTex.r) * (0.78 + 0.34 * s.y) * mix(0.92, 1.06, s.z);
-    stoneCol *= 1.0 - P2.a * (1.0 - smoothstep(0.0, 0.14, s.x)); // subtle relief: softly darker edges
+    vec2 warp = (vec2(texture2D(uMacro, wp / 3.1).r, texture2D(uMacro, wp / 2.7 + 0.5).g) - 0.5) * 0.45 * P0.x;
+    vec3 sa = ngStones((wp + warp) / P0.x), sb = ngStones((wp + warp * 1.6) / (P0.x * 2.4));
+    vec3 s = (sb.y > 0.86 && sb.x > 0.05) ? sb : sa;                // an occasional larger flag
+    float edge = s.x + (texture2D(uMacro, wp * 1.7).b - 0.5) * 0.06;  // chipped, irregular edges
+    vec3 stoneCol = P2.rgb * (0.76 + 0.44 * rockTex.r) * mix(0.8, 1.14, s.y);
+    stoneCol *= mix(vec3(1.0), vec3(1.03, 1.0, 0.95), step(0.78, s.z)) * mix(vec3(1.0), vec3(0.95, 0.98, 1.02), step(s.z, 0.18));
+    stoneCol *= mix(1.0 - P2.a, 1.0, smoothstep(0.0, 0.13, edge));     // soft ambient occlusion at the edges
+    float damp = smoothstep(0.58, 0.8, texture2D(uMacro, wp / 5.3).r);
+    stoneCol *= (1.0 - 0.16 * damp) * (0.95 + 0.1 * ngVN(wp * 40.0));  // damp patches, grit
+    float polish = trod * smoothstep(0.06, 0.18, edge);                  // the polished walking line
+    stoneCol = mix(stoneCol, stoneCol * 1.07 + 0.015, polish * 0.45);
     float cover = clamp(P0.z + drift * 0.8 - trod * 0.95 + (1.0 - pathness) * P1.w + (big - 0.5) * 0.3, 0.0, 1.0);
-    float shows = pathness * step(s.z, P0.y + 0.001) * smoothstep(cover - 0.06, cover + 0.06, s.y);
-    vec3 joint = mix(earth * 0.3, snowCol, P0.w * (1.0 - 0.7 * trod));
-    vec3 paved = mix(stoneCol, joint, smoothstep(0.075, 0.01, s.x));
+    float shows = pathness * step(s.z, P0.y + 0.001) * smoothstep(cover - 0.07, cover + 0.07, s.y);
+    // scattered stones (trails, gardens: little paving) are partly buried: only their soft-edged crowns show, mid-grey,
+    // dusted with snow, never dark flat shards
+    float buried = 1.0 - P0.y;
+    shows *= mix(1.0, smoothstep(0.05, 0.2, edge), buried);
+    stoneCol = mix(stoneCol, stoneCol * 1.45 + 0.03, buried * 0.6);
+    stoneCol = mix(stoneCol, snowCol, buried * 0.22 * smoothstep(0.1, 0.25, edge));
+    // thin, soft joints filled with earth, moss and snow (not dark lines)
+    float earthL = dot(earth, vec3(0.333));
+    vec3 jfill = mix(vec3(earthL) * vec3(0.62, 0.58, 0.53), vec3(earthL) * vec3(0.5, 0.56, 0.44), smoothstep(0.4, 0.7, texture2D(uMacro, wp / 1.9).g)); // grey-brown earth, a little moss
+    jfill = mix(jfill, snowCol, P0.w * (1.0 - 0.7 * trod) * smoothstep(0.35, 0.65, ngVN(wp * 5.0)));
+    vec3 paved = mix(stoneCol, jfill, (1.0 - smoothstep(0.0, 0.035, edge)) * 0.7);
     col = mix(col, paved, shows);
+    // each stone sits a little differently (normal), polished stone is less rough, damp stone darker and smoother
+    ngTilt = (vec2(s.y, s.z) - 0.5) * 0.18 * shows + vec2(dFdx(edge), dFdy(edge)) * 0.0;
+    ngRough = mix(0.95, 0.72, max(polish * 0.8, damp * 0.6) * shows);
   }
   // fresh drifts on top, brightest against the shaded side
   col = mix(col, fresh * 1.03, drift * 0.45 * (1.0 - trod));

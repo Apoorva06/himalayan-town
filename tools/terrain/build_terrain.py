@@ -745,6 +745,12 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
         return (a + (b - a) * tx) * (1 - tz) + (c + (d - c) * tx) * tz
 
     # 5. retaining walls (runs of wall cells along pad edges)
+    st_file = os.path.join(CONFIG, 'landscape', 'structures.json')
+    openings = []
+    if os.path.exists(st_file):
+        with open(st_file, encoding='utf-8') as f:
+            stj = json.load(f)
+        openings = [(o['from'][0], o['from'][1], o['to'][0], o['to'][1], o['width']) for o in stj.get('stairs', []) + stj.get('logBridges', [])]
     walls = []
     for p in pads_sorted:
         if not p.walls:
@@ -756,6 +762,9 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
             ok = 0 <= i < n and 0 <= j < n and wall[j * n + i] == 1
             io, jo = int(round((x + nx * 1.2 - x0) / step)), int(round((z + nz * 1.2 - z0) / step))
             ok = ok and not (0 <= io < n and 0 <= jo < n and (smask[jo * n + io] or smask[j * n + i]))
+            ok = ok and not any(abs((x - sx0) * (sz1 - sz0) - (z - sz0) * (sx1 - sx0)) / (math.hypot(sx1 - sx0, sz1 - sz0) or 1) < sw / 2 + 0.6
+                                and -0.8 <= ((x - sx0) * (sx1 - sx0) + (z - sz0) * (sz1 - sz0)) / ((sx1 - sx0) ** 2 + (sz1 - sz0) ** 2 or 1) * math.hypot(sx1 - sx0, sz1 - sz0) <= math.hypot(sx1 - sx0, sz1 - sz0) + 0.8
+                                for sx0, sz0, sx1, sz1, sw in openings)  # the landscape's stairs and bridges pass here
             inside, outside = height_at(x - nx * 0.4, z - nz * 0.4), height_at(x + nx * 0.9, z + nz * 0.9)
             ok = ok and abs(inside - outside) > (p.wall_threshold or rules['wallThreshold']) * 0.7
             if ok:

@@ -248,6 +248,7 @@ def build():
     for w in out['walls']:
         if max(p[2] for p in w['points']) > 1.0:
             out['railings'].append({'points': [[p[0], p[1]] for p in w['points']]})
+    out['signposts'] = []  # the town-wide junction fingerposts stand there (stabilise)
     out['counts'] = {k: len(v) for k, v in out.items() if isinstance(v, list)}
     os.makedirs(os.path.join(CONFIG, 'landscape'), exist_ok=True)
     with open(os.path.join(CONFIG, 'landscape', 'streetSample.json'), 'w', encoding='utf-8', newline='\n') as f:
