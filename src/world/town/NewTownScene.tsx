@@ -9,7 +9,7 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
 import { libraryTextureStats } from '../../materials/textureCache';
-import { loadVenue, mountedVenues, VENUE_IDS } from './venues';
+import { loadVenue, mountedVenues, VENUE_IDS, venueMountedAt } from './venues';
 import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
 import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
@@ -50,7 +50,7 @@ async function ready() {
     textures: libraryTextureStats(),
   };
 }
-(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats };
+(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats, venueMountedAt };
 
 /** ?cam=x,y,z,tx,ty,tz (test screenshots): a fixed camera instead of the tour or the walk. */
 const CAM = PARAMS.get('cam')?.split(',').map(Number);

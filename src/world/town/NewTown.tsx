@@ -86,7 +86,7 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
 let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
-export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0 };
+export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0, loadPhases: {} as Record<string, number> };
 
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
@@ -218,7 +218,10 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
     let live = true;
     const models = [...new Set(INITIAL_BUILDINGS.filter((b) => b.kind === 'house').map((b) => b.model as HouseModel))];
     const started = performance.now();
-    Promise.all([...models.map(loadHouse), preloadLooks(), venuesMounted(25000), loadShopKit()])
+    // load phases, timed for the load-time analysis (townStats.loadPhases, ms since the page started)
+    const at = (name: string) => <T,>(v: T) => { townStats.loadPhases[name] = Math.round(performance.now()); return v; };
+    townStats.loadPhases.revealStart = Math.round(started);
+    Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000).then(at('venues')), loadShopKit().then(at('shops'))])
       .then(() => new Promise((r) => setTimeout(r, 300))) // two frames for the batches and venue boundaries to commit
       .then(async () => {
         if (!live || !group.current) return;
@@ -227,7 +230,9 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         stabiliseMaterials(group.current, ANISO(gl), QUALITY_AT_START.antialias); // edges and textures against shimmer
         director.collect(group.current);
         group.current.visible = true;
+        at('compileStart')(0);
         await gl.compileAsync(scene, camera);
+        at('compiled')(0);
         townStats.revealMs = Math.round(performance.now() - started);
       })
       .finally(() => { if (!live) return; if (group.current) group.current.visible = true; setFrameloop('always'); useTown.setState({ revealed: true }); });

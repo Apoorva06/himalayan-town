@@ -247,8 +247,10 @@ export const VENUE_IDS = Object.keys(LOADERS);
 const mounted = new Set<string>();
 export const mountedVenues: ReadonlySet<string> = mounted;
 const mountListeners = new Set<() => void>();
+/** When each venue mounted (ms since the page started; the load-time analysis). */
+export const venueMountedAt: Record<string, number> = {};
 function Mounted({ id }: { id: string }) {
-  useEffect(() => { mounted.add(id); mountListeners.forEach((l) => l()); }, [id]);
+  useEffect(() => { mounted.add(id); venueMountedAt[id] = Math.round(performance.now()); mountListeners.forEach((l) => l()); }, [id]);
   return null;
 }
 /** Resolves when every present venue has mounted (or after the timeout, so a slow venue never holds the town back). */
