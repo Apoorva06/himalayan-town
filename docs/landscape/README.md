@@ -220,3 +220,18 @@ See TESTING_BOOK §13 and `docs/renders/landscape/street/`:
 | Subtle, unrepeated footprints | done | |
 | One shared system with presets (streets, gardens, trails, courtyards) | done | |
 | Visual paths vanish without affecting walkability | done | walking uses the terrain and the path graph |
+
+## Follow-up (8 Dec 2026): open issues from the roll-out
+
+- **Stairs bedded in the ground:** the generator now shapes the terrain under each landscape stair, stepped just under the treads, and eases the banks on either side over 2.2 m. The treads no longer sink into the stargazing terrace or poke through the snow, and the bank behind the log bridge's north end is no longer a cliff.
+- **Walkthrough:** routed over the nav map. Each venue's stop is a walkable spot 3.2 m out from its front, and the frames are densified along the route.
+- **Natural ground on the low tier** (`NG_LOW`), paired headless runs on the loaded laptop, `docs/renders/landscape/roads/perf-low.json`. Draw calls are the same (+24 at the square and the overview: the lantern posts).
+
+  | View | Old ground (fps) | Natural ground (fps) |
+  |---|---|---|
+  | Street | 16 / 20 | 13 / 15 |
+  | Square | 30 / 29 | 19 / 24 |
+  | Café | 19 / 25 | 15 / 9 |
+  | Overview | 13 / 21 | 16 / 20 |
+
+  The cost is roughly 15–25 %. For PERF_BUDGET: the ground shader is the main per-pixel cost of the terrain. If the low tier needs more headroom, the stone pattern could be limited to the paths (it already is) and the stochastic map samples dropped further.

@@ -36,6 +36,9 @@ const want = (n) => !PICK || PICK.some((k) => n.startsWith(k))
 const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
 const errors = []
+// --low: the low quality tier (settings store), for the ground shader's cost on the low tier (NG_LOW)
+const LOW = process.argv.includes('--low')
+if (LOW) await page.addInitScript(() => { try { const k = 'himalayan-town-settings'; const v = JSON.parse(localStorage.getItem(k) ?? '{}'); localStorage.setItem(k, JSON.stringify({ ...v, state: { ...(v.state ?? {}), quality: 'low' } })) } catch { /* default tier */ } })
 page.on('pageerror', (e) => errors.push(String(e)))
 async function open(q, light = 'dusk') {
   await page.goto(`${base}?town=new&test&light=${light}&layout=suggested&terrain=1&terrainVariant=B&street=1${q}&cam=0,40,40,0,0,0`, { waitUntil: 'domcontentloaded', timeout: 180000 })
@@ -54,31 +57,46 @@ if (process.argv.includes('--perf')) {
     await open(q)
     for (const n of views) { await place(ALL[n]); await page.waitForTimeout(3500); (out[n] ??= {})[`${tag}${round}`] = await probe() }
   }
-  writeFileSync(`${OUT}/perf.json`, JSON.stringify(out, null, 1))
+  writeFileSync(`${OUT}/perf${LOW ? '-low' : ''}.json`, JSON.stringify(out, null, 1))
   console.log(JSON.stringify(out))
 } else if (process.argv.includes('--walk')) {
   // a continuous walk: arrival → square → every venue's front, routed over the town's own walking map (the same rules)
   await open('')
-  const stops = [[-0.9, 50], [0, 6], ...['chitthi_ghar', 'fortune_cabin', 'bookshop', 'kashmiri_hall', 'temple', 'international_cafe', 'mountain_table'].map((id) => { const f = front(id, 1.6, 0); return [f[0], f[2]] })]
+  // each venue's front a few metres out (a walkable spot on its approach; inside a venue's own colliders A* finds nothing)
+  const stops = [[-0.9, 50], [0, 6], ...['chitthi_ghar', 'fortune_cabin', 'bookshop', 'kashmiri_hall', 'temple', 'international_cafe', 'mountain_table'].map((id) => { const f = front(id, 3.2, 0); return [f[0], f[2]] })]
   const route = await page.evaluate(async (stops) => {
     const nav = await import('/src/nav/navGrid.ts'), astar = await import('/src/nav/astar.ts'), col = await import('/src/physics/collision.ts')
-    const g = nav.createNavGrid({ minX: -62, maxX: 62, minZ: -95, maxZ: 60 }, 0.5)
+    const g = nav.createNavGrid({ minX: -62, maxX: 62, minZ: -95, maxZ: 60 }, 0.4)
     while (!nav.bakeSome(g, col.blocked, 1e9)) { /* bake */ }
-    const pts = []
-    for (let i = 1; i < stops.length; i++) { const p = astar.findPath(g, stops[i - 1], stops[i]); if (p) pts.push(...p); else pts.push(stops[i]) }
-    return pts
+    const pts = [], fails = []
+    for (let i = 1; i < stops.length; i++) {
+      const a = nav.nearestWalkable(g, stops[i - 1][0], stops[i - 1][1], 4), b = nav.nearestWalkable(g, stops[i][0], stops[i][1], 4)
+      const from = a ? nav.centreOf(g, a[0], a[1]) : stops[i - 1], to = b ? nav.centreOf(g, b[0], b[1]) : stops[i]
+      const p = astar.findPath(g, from, to)
+      if (p) pts.push(...p); else { fails.push(i); pts.push(stops[i]) }
+    }
+    return { pts, fails }
   }, stops)
+  console.log(`legs that fell back: ${JSON.stringify(route.fails)}`)
+  route.pts.splice(0, 0)
   let k = 0, last = null
-  for (let i = 0; i < route.length; i++) {
-    const p = route[i]
-    if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 3.5) continue
-    const q = route[Math.min(route.length - 1, i + 6)]
+  // densify: A* gives turning points; walk between them every 0.8 m
+  const R = []
+  route.pts.forEach((p, i) => {
+    if (i === 0) { R.push(p); return }
+    const q = route.pts[i - 1], n = Math.max(1, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 0.8))
+    for (let k = 1; k <= n; k++) R.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n])
+  })
+  for (let i = 0; i < R.length; i++) {
+    const p = R[i]
+    if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 1.6) continue
+    const q = R[Math.min(R.length - 1, i + 8)]
     await place([p[0], 1.7, p[1], q[0], 1.5, q[1]])
     await page.waitForTimeout(500)
     await page.screenshot({ path: `${OUT}/walk/${String(k++).padStart(3, '0')}.png` })
     last = p
   }
-  console.log(`walk: ${k} frames, route ${route.length} points`)
+  console.log(`walk: ${k} frames, route ${R.length} points`)
 } else {
   for (const light of ['dusk', 'night']) {
     await open('', light)

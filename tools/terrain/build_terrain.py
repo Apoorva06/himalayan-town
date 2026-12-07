@@ -735,6 +735,63 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
         stream = {'source': 'streamTown.json', 'base': base,
                   'note': 'base: metres added to each stream point (level, ground) so the stream rides on the terrain; 0 for the far waterfall'}
     log('stream done')
+    # 4b. the landscape's stairs (config/landscape/structures.json) are bedded in the ground: under each stair the terrain
+    # follows its rise (a little below the treads), and the banks either side ease into it, so no tread sinks into a
+    # terrace and no bank stands as a cliff behind a bridge's end
+    st_path2 = os.path.join(CONFIG, 'landscape', 'structures.json')
+    if os.path.exists(st_path2):
+        with open(st_path2, encoding='utf-8') as f:
+            stj2 = json.load(f)
+
+        def hs(x, z):
+            fi, fj = (x - x0) / step, (z - z0) / step
+            i, j = min(n - 2, max(0, int(fi))), min(n - 2, max(0, int(fj)))
+            tx, tz = fi - i, fj - j
+            a_, b_ = H[j * n + i], H[j * n + i + 1]
+            c_, d_ = H[(j + 1) * n + i], H[(j + 1) * n + i + 1]
+            return (a_ + (b_ - a_) * tx) * (1 - tz) + (c_ + (d_ - c_) * tx) * tz
+
+        def bank_near(x, z):
+            if not stream:
+                return -1e9
+            best, h = 1e18, -1e9
+            for i, p in enumerate(P):
+                d = (p['x'] - x) ** 2 + (p['z'] - z) ** 2
+                if stream['base'][i] and d < best:
+                    best, h = d, stream['base'][i] + p['ground']
+            return h
+        bridges = stj2.get('logBridges', [])
+        for sdef in stj2.get('stairs', []):
+            (ax, az), (bx, bz) = sdef['from'], sdef['to']
+            def end_h(pt):
+                g = hs(*pt)
+                for b in bridges:
+                    if any(math.hypot(e[0] - pt[0], e[1] - pt[1]) < 1.0 for e in (b['from'], b['to'])):
+                        return max(g, bank_near((b['from'][0] + b['to'][0]) / 2, (b['from'][1] + b['to'][1]) / 2))
+                return g
+            ha, hb = end_h((ax, az)), end_h((bx, bz))
+            L = math.hypot(bx - ax, bz - az) or 1
+            hw, ease = sdef['width'] / 2 + 0.35, 2.2
+            xs, zs = (ax, bx), (az, bz)
+            for i, j, x, z in cells((min(xs), min(zs), max(xs), max(zs)), hw + ease + 1.0):
+                t = ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / (L * L)
+                if t < -0.15 or t > 1.15:
+                    continue
+                d = abs((x - ax) * (bz - az) - (z - az) * (bx - ax)) / L
+                if d > hw + ease:
+                    continue
+                k = j * n + i
+                nst = max(1, math.ceil(abs(ha - hb) / sdef['riser']))
+                target = ha + (hb - ha) * min(1.0, max(0.0, math.floor(min(1.0, max(0.0, t)) * nst + 0.5) / nst)) - 0.07  # just under each tread
+                w = 1 - smoothstep(hw, hw + ease, d)
+                if t < 0:
+                    w *= 1 - smoothstep(0.0, 0.15, -t)
+                elif t > 1:
+                    w *= 1 - smoothstep(0.0, 0.15, t - 1)
+                H[k] = H[k] + (target - H[k]) * w
+                if w > 0.3:
+                    wall[k] = 0
+        log('stairs bedded')
 
     def height_at(x, z):
         fi, fj = (x - x0) / step, (z - z0) / step
