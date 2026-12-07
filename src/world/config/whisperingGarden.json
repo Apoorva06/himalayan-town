@@ -200,48 +200,214 @@
   },
   "plants": [
     {
-      "item": "bluepine_young",
-      "x": -8.16,
-      "z": -4.78,
-      "rot": 20,
-      "scale": 0.85,
-      "slot": "deodar",
-      "note": "blue pine framing the west edge (the layout tree slots hold the frame pines and the one bare tree)"
+      "item": "deodar_mature_a",
+      "x": -7.67,
+      "z": -9.5,
+      "rot": 30,
+      "scale": 0.82,
+      "cluster": "west"
     },
     {
-      "item": "bluepine_mature",
-      "x": -5.24,
-      "z": -8.79,
-      "rot": 140,
-      "scale": 0.6,
-      "slot": "deodar",
-      "note": "blue pine, back-left, beyond the wall"
+      "item": "deodar_young",
+      "x": -7.94,
+      "z": -7.42,
+      "rot": 110,
+      "scale": 0.9,
+      "cluster": "west"
+    },
+    {
+      "item": "deodar_mature_b",
+      "x": -6.95,
+      "z": -12.45,
+      "rot": 200,
+      "scale": 0.7,
+      "cluster": "west"
+    },
+    {
+      "item": "deodar_young",
+      "x": -11.5,
+      "z": -8.7,
+      "rot": 250,
+      "scale": 0.65,
+      "cluster": "west"
     },
     {
       "item": "chinar_young",
-      "x": 2.37,
-      "z": -10.66,
+      "x": 0.8,
+      "z": -12.08,
       "rot": 300,
-      "scale": 0.8,
+      "scale": 0.85,
       "slot": "deodar",
-      "note": "THE bare deciduous tree: a young chinar sheltering the back benches, snow on its branches"
+      "note": "THE bare deciduous tree sheltering the seating"
     },
     {
-      "item": "bluepine_young",
-      "x": 7.92,
-      "z": -6.1,
+      "item": "deodar_giant",
+      "x": -1.79,
+      "z": -15.47,
+      "rot": 40,
+      "scale": 0.62,
+      "cluster": "back"
+    },
+    {
+      "item": "deodar_mature_b",
+      "x": 3.93,
+      "z": -12.52,
+      "rot": 140,
+      "scale": 0.78,
+      "cluster": "back"
+    },
+    {
+      "item": "deodar_young",
+      "x": 2.62,
+      "z": -16.28,
+      "rot": 300,
+      "scale": 0.75,
+      "cluster": "back"
+    },
+    {
+      "item": "deodar_mature_a",
+      "x": 7.73,
+      "z": -9.36,
+      "rot": 80,
+      "scale": 0.74,
+      "cluster": "east"
+    },
+    {
+      "item": "poplar_young",
+      "x": 8.41,
+      "z": -7.19,
       "rot": 10,
-      "scale": 0.9,
-      "slot": "deodar",
-      "note": "blue pine framing the east edge"
+      "scale": 0.85,
+      "cluster": "east",
+      "note": "bare poplar"
     },
     {
       "item": "bluepine_young",
-      "x": -6.95,
-      "z": -0.35,
+      "x": 7.03,
+      "z": -12.28,
+      "rot": 220,
+      "scale": 0.9,
+      "cluster": "east"
+    },
+    {
+      "item": "deodar_young",
+      "x": 11.58,
+      "z": -8.1,
+      "rot": 160,
+      "scale": 0.8,
+      "cluster": "east"
+    },
+    {
+      "item": "bluepine_mature",
+      "x": -9.7,
+      "z": -3.38,
       "rot": 200,
+      "scale": 0.62,
+      "cluster": "front-west"
+    },
+    {
+      "item": "deodar_young",
+      "x": -11.16,
+      "z": 0.81,
+      "rot": 20,
+      "scale": 0.85,
+      "cluster": "front-west"
+    },
+    {
+      "item": "deodar_mature_b",
+      "x": -13.7,
+      "z": -2.0,
+      "rot": 90,
+      "scale": 0.6,
+      "cluster": "front-west"
+    },
+    {
+      "item": "deodar_mature_a",
+      "x": 10.4,
+      "z": -3.45,
+      "rot": 330,
       "scale": 0.7,
-      "note": "frames the valley view (west side of the open front)"
+      "cluster": "front-east"
+    },
+    {
+      "item": "bluepine_young",
+      "x": 9.55,
+      "z": -0.33,
+      "rot": 40,
+      "scale": 1.05,
+      "cluster": "front-east"
+    },
+    {
+      "item": "harsingar_mature",
+      "x": -3.85,
+      "z": -10.86,
+      "rot": 60,
+      "scale": 1.1,
+      "note": "harsingar, sheltered by the deodars behind the pergola: an intentional poetic touch (flowering in December)"
+    },
+    {
+      "item": "buransh",
+      "x": -8.29,
+      "z": -6.46,
+      "rot": 40,
+      "scale": 1.0,
+      "slot": "snowy_shrub",
+      "note": "buransh foliage only"
+    },
+    {
+      "item": "buransh",
+      "x": -1.53,
+      "z": -11.26,
+      "rot": 210,
+      "scale": 1.15,
+      "slot": "snowy_shrub"
+    },
+    {
+      "item": "buransh",
+      "x": 4.9,
+      "z": -10.31,
+      "rot": 80,
+      "scale": 0.95,
+      "slot": "snowy_shrub"
+    },
+    {
+      "item": "cotoneaster_upright",
+      "x": 9.31,
+      "z": -5.35,
+      "rot": 260,
+      "scale": 0.9,
+      "slot": "snowy_shrub",
+      "note": "red berries"
+    },
+    {
+      "item": "rose_arching",
+      "x": 1.75,
+      "z": -11.36,
+      "rot": 150,
+      "scale": 0.9,
+      "note": "wild rose hips beyond the wall"
+    },
+    {
+      "item": "shrub_wide",
+      "x": -6.81,
+      "z": -8.67,
+      "rot": 0,
+      "scale": 0.9,
+      "note": "bare winter shrub"
+    },
+    {
+      "item": "shrub_low",
+      "x": 8.14,
+      "z": -8.28,
+      "rot": 90,
+      "scale": 0.8
+    },
+    {
+      "item": "rose_thicket",
+      "x": -9.6,
+      "z": -4.42,
+      "rot": 30,
+      "scale": 0.8
     },
     {
       "item": "cherry_mature",
@@ -250,40 +416,6 @@
       "rot": 25,
       "scale": 0.72,
       "note": "PADAM, the heart: beside the storyteller chair, pink blossom catching the lantern and angithi glow; the wind chimes hang in it"
-    },
-    {
-      "item": "buransh",
-      "x": -5.98,
-      "z": -6.97,
-      "rot": 40,
-      "scale": 1.0,
-      "slot": "snowy_shrub",
-      "note": "buransh foliage only (no flowers in December)"
-    },
-    {
-      "item": "buransh",
-      "x": -1.4,
-      "z": -9.72,
-      "rot": 210,
-      "scale": 1.15,
-      "slot": "snowy_shrub"
-    },
-    {
-      "item": "buransh",
-      "x": 5.06,
-      "z": -8.25,
-      "rot": 80,
-      "scale": 0.95,
-      "slot": "snowy_shrub"
-    },
-    {
-      "item": "cotoneaster_upright",
-      "x": 8.18,
-      "z": -3.09,
-      "rot": 260,
-      "scale": 0.9,
-      "slot": "snowy_shrub",
-      "note": "red berries"
     },
     {
       "item": "cotoneaster_mound",
@@ -303,19 +435,11 @@
     },
     {
       "item": "rose_small",
-      "x": -5.9,
-      "z": -1.85,
+      "x": -6.4,
+      "z": -0.2,
       "rot": 60,
       "scale": 0.8,
       "note": "wild rose hips by the crook lantern"
-    },
-    {
-      "item": "rose_arching",
-      "x": 1.2,
-      "z": -9.3,
-      "rot": 150,
-      "scale": 0.9,
-      "note": "wild rose hips over the wall"
     },
     {
       "item": "litter_leaves",
@@ -704,15 +828,15 @@
     "footprints": false
   },
   "firewood": {
-    "x": -3.05,
-    "z": -1.55,
-    "rot": 35,
+    "x": -4.6,
+    "z": 0.0,
+    "rot": 20,
     "note": "a small stack of split deodar by the angithi"
   },
   "stool": {
-    "x": -0.45,
-    "z": -2.2,
-    "rot": 20,
+    "x": 1.2,
+    "z": -2.0,
+    "rot": -30,
     "book": true,
     "note": "a turned stool with a small book of poems"
   },
@@ -732,8 +856,8 @@
     "seats": [
       {
         "kind": "stump",
-        "x": -2.55,
-        "z": -1.5,
+        "x": -2.75,
+        "z": -1.25,
         "rot": 160,
         "blanket": "folded"
       },
@@ -752,7 +876,112 @@
       "distance": 5,
       "decay": 2
     },
-    "note": "PROPOSED, not an approved placement: a low iron brazier with embers in the open air, two low seats with blankets (plus stone seat 0). Toggle: garden.angithi (prop angithi), default off in the town, on in the preview."
+    "note": "PROPOSED, not an approved placement: a low iron brazier with embers in the open air, two low seats with blankets (plus stone seat 0). Toggle: garden.angithi (prop angithi), default off in the town, on in the preview. Pass 2: the stump moved 0.3 m out (it left a 0.58 m pinch with the brazier that trapped walkers)."
   },
-  "plantsNote": "User decision 6 Dec 2026: padam (wild cherry) is the heart beside the chair; one bare deciduous tree (young chinar) shelters the seating; buransh (foliage only) for winter green; cotoneaster berries and wild rose hips as red accents by the benches and wall; dry golden grass and frosted ferns at the edges; moss and fallen leaves; a few blue pines frame the edges and the valley view. No harsingar, no sweet box, no deodar (that is the Misty Grove)."
+  "plantsNote": "Pass 2 (user brief 7 Dec 2026): deodars dominate in irregular clusters round the boundary (west, back, east, front corners), with the bare chinar sheltering the seating, a bare poplar, a few varied blue pines at the edges, the harsingar sheltered behind the pergola, padam beside the chair. All trees stand outside the perimeter walk (radius 9.3 m and more from the seats centre); the walk ring (7.05-9.05 m) and the gathering spaces stay open. No sweet box.",
+  "route": {
+    "note": "The main walking route (local), width target 1.8-2 m (clearance 0.9 m each side of the line, tested): the east entrance from the upper path, a loop in front of the seats and the chair, out west by the sign side, the perimeter walk outside the stone edge round the back, and back in from the east. The west entrance by the sign leads straight to the storytelling corner.",
+    "lines": [
+      [
+        [
+          3.05,
+          2.4
+        ],
+        [
+          3.3,
+          -1.2
+        ],
+        [
+          2.8,
+          -2.9
+        ]
+      ],
+      [
+        [
+          2.8,
+          -2.9
+        ],
+        [
+          1.4,
+          -3.75
+        ],
+        [
+          -0.4,
+          -3.9
+        ],
+        [
+          -1.35,
+          -3.75
+        ],
+        [
+          -2.2,
+          -2.3
+        ],
+        [
+          -3.6,
+          -1.45
+        ],
+        [
+          -4.9,
+          -1.45
+        ],
+        [
+          -7.0,
+          -1.65
+        ],
+        [
+          -7.92,
+          -2.7
+        ]
+      ],
+      [
+        [
+          8.12,
+          -2.7
+        ],
+        [
+          5.2,
+          -1.6
+        ],
+        [
+          3.3,
+          -1.2
+        ]
+      ],
+      [
+        [
+          -2.2,
+          2.6
+        ],
+        [
+          -1.75,
+          0.6
+        ],
+        [
+          -1.35,
+          -1.1
+        ]
+      ]
+    ],
+    "perimeter": {
+      "centre": [
+        0.1,
+        -2.0
+      ],
+      "radius": 8.05,
+      "fromDeg": 95,
+      "toDeg": 265
+    }
+  },
+  "groundMasks": {
+    "x0": -16.0,
+    "z0": -18.5,
+    "size": 32.0,
+    "px": 256,
+    "files": [
+      "textures/whispering-garden/ground.png",
+      "textures/whispering-garden/classes.png"
+    ],
+    "note": "made by tools/garden/ground_masks_garden.py with the shared generator tools/terrain/ground_masks.py"
+  }
 }

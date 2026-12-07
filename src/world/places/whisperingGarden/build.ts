@@ -912,3 +912,166 @@ export function buranshGeometry(seed = 7): { wood: THREE.BufferGeometry; leaves:
   lg.deleteAttribute('uv');
   return { wood: mergeGeometries(wood)!, leaves: lg };
 }
+
+/* ---------- forest floor debris (own work, instanced): deodar cones, their scales and rosettes, needles, twigs ---------- */
+
+function tint(g: THREE.BufferGeometry, fn: (x: number, y: number, z: number, nx: number, ny: number, nz: number) => THREE.Color): THREE.BufferGeometry {
+  const p = g.getAttribute('position'), n = g.getAttribute('normal'), col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const c = fn(p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i)); col.set([c.r, c.g, c.b], i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return g;
+}
+const C1 = new THREE.Color();
+
+/** A deodar cone, upright barrel (about 9 x 6 cm), flat top: stacked rings of broad, tight scales (it breaks apart on the tree). */
+export function cedarCone(): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  const rings = 7, per = 9;
+  for (let i = 0; i < rings; i++) for (let j = 0; j < per; j++) {
+    const t = i / (rings - 1), a = j * (Math.PI * 2 / per) + i * 0.35, r = 0.026 + 0.006 * Math.sin(Math.PI * Math.min(1, t * 1.1 + 0.1));
+    const s = new THREE.BoxGeometry(0.022, 0.004, 0.026).translate(0.011, 0, 0).rotateZ(0.95 - 0.2 * t).translate(r * 0.6, 0, 0)
+      .rotateY(a).translate(0, 0.008 + t * 0.075, 0);
+    parts.push(clean(s));
+  }
+  parts.push(clean(new THREE.CylinderGeometry(0.022, 0.024, 0.088, 8).translate(0, 0.045, 0)));
+  const g = mergeGeometries(parts)!;
+  g.computeVertexNormals();
+  return tint(g, (_x, y, _z, _nx, ny) => C1.set('#5e4a33').lerp(new THREE.Color('#8f7556'), Math.min(1, y * 9)).lerp(new THREE.Color('#e9edf2'), ny > 0.7 && y > 0.08 ? 0.6 : 0));
+}
+
+/** The cedar "rose": the cone's top that falls whole, a flat rosette of 9 scales round a small boss (about 4 cm across). */
+export function cedarRosette(): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [clean(new THREE.CylinderGeometry(0.006, 0.008, 0.012, 6).translate(0, 0.006, 0))];
+  for (let k = 0; k < 9; k++) {
+    const a = k * (Math.PI * 2 / 9) + (k % 2) * 0.15;
+    const s = new THREE.SphereGeometry(1, 5, 3).scale(0.012, 0.0025, 0.008).translate(0.012, 0.004 + (k % 2) * 0.002, 0).rotateZ(0.25).rotateY(a);
+    parts.push(clean(s));
+  }
+  const g = mergeGeometries(parts)!;
+  g.computeVertexNormals();
+  return tint(g, (x, _y, z) => C1.set('#6b5238').lerp(new THREE.Color('#a98b65'), Math.min(1, Math.hypot(x, z) / 0.022)));
+}
+
+/** One loose cone scale: a broad, thin fan (about 2.5 x 2 cm), lightly cupped. */
+export function cedarScale(): THREE.BufferGeometry {
+  const s = new THREE.Shape();
+  s.moveTo(0, 0); s.quadraticCurveTo(0.014, 0.004, 0.013, 0.018); s.quadraticCurveTo(0.0, 0.026, -0.013, 0.018); s.quadraticCurveTo(-0.014, 0.004, 0, 0);
+  const g = new THREE.ShapeGeometry(s, 3);
+  const p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) p.setZ(i, 0.003 * (p.getX(i) / 0.013) ** 2);
+  g.rotateX(-Math.PI / 2);
+  g.computeVertexNormals();
+  return tint(clean(g), (_x, _y, z) => C1.set('#7a5c3c').lerp(new THREE.Color('#b8976d'), Math.min(1, -z / 0.022)));
+}
+
+/** A small tuft of fallen deodar needles (2-4 cm), dull brown-green: crossed thin strips. */
+export function needleTuft(): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  for (let k = 0; k < 9; k++) {
+    const len = 0.025 + (k % 3) * 0.006;
+    parts.push(clean(new THREE.PlaneGeometry(len, 0.0012).rotateX(-Math.PI / 2).translate(len / 2 - 0.006, 0.0015 * (k % 2), 0).rotateY(k * 0.7 + (k % 3) * 0.3)));
+  }
+  const g = mergeGeometries(parts)!;
+  return tint(g, (x, _y, z) => C1.set(Math.hypot(x, z) > 0.015 ? '#6b5a3a' : '#4f4a2e'));
+}
+
+/** A fallen twig (about 35 cm) with two short side shoots. */
+export function twig(): THREE.BufferGeometry {
+  const parts = [clean(new THREE.CylinderGeometry(0.0035, 0.006, 0.36, 5).rotateZ(Math.PI / 2)),
+    clean(new THREE.CylinderGeometry(0.002, 0.003, 0.09, 4).rotateZ(Math.PI / 2).translate(0.045, 0, 0).rotateY(0.6).translate(0.05, 0, 0)),
+    clean(new THREE.CylinderGeometry(0.002, 0.003, 0.07, 4).rotateZ(Math.PI / 2).translate(0.035, 0, 0).rotateY(-0.7).translate(-0.08, 0, 0))];
+  const g = mergeGeometries(parts)!;
+  return tint(g, () => C1.set('#4a3a2c'));
+}
+
+/**
+ * Fallen harsingar flowers (Nyctanthes arbor-tristis), about 2 cm across: five to seven delicate white petals round an
+ * orange tube. Variants: 0 open, face up; 1 overturned (tube up); 2 wilted (petals curled in, browning at the tips);
+ * 3 folded (half the petals lying over the others). Half-burial is done by the placement (lower y, tilt).
+ */
+export function harsingarFlower(variant: 0 | 1 | 2 | 3): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  const n = variant === 3 ? 6 : 7, curl = variant === 2 ? 0.9 : variant === 3 ? 0.2 : 0.12;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + 0.2;
+    const pg = new THREE.PlaneGeometry(0.0105, 0.0042, 3, 1);
+    const p = pg.getAttribute('position');
+    for (let i = 0; i < p.count; i++) {
+      const u = p.getX(i) / 0.0105 + 0.5;
+      p.setY(i, p.getY(i) * (0.6 + 0.6 * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.1))));   // rounded, notched tip
+      p.setZ(i, curl * 0.008 * u * u);                                                    // the petal lifts or curls
+    }
+    pg.translate(0.0105 / 2 + 0.0015, 0, 0).rotateX(-Math.PI / 2);
+    if (variant === 3 && k < 3) pg.rotateX(Math.PI * 0.85).translate(0, 0.0012, 0);       // folded over
+    pg.rotateY(a);
+    parts.push(clean(pg));
+  }
+  const tube = new THREE.CylinderGeometry(0.0013, 0.0017, 0.011, 6).translate(0, -0.0055, 0);
+  if (variant === 1) tube.rotateX(Math.PI).translate(0, 0.004, 0); else tube.rotateZ(Math.PI / 2 - 0.25).translate(0.003, 0.0015, 0);
+  const tubeG = clean(tube);
+  tint(tubeG, () => C1.set('#ff7a1a'));
+  const petals = mergeGeometries(parts)!;
+  petals.computeVertexNormals();
+  tint(petals, (x, _y, z) => {
+    const r = Math.hypot(x, z);
+    C1.set('#fbfaf5').lerp(new THREE.Color('#ffd9a8'), r < 0.003 ? 0.8 : 0);                // a warm throat round the tube
+    if (variant === 2) C1.lerp(new THREE.Color('#c9b18a'), Math.min(1, r / 0.012) * 0.55); // wilted: browning tips
+    return C1;
+  });
+  const g = mergeGeometries([petals, tubeG])!;
+  if (variant === 1) g.rotateX(Math.PI).translate(0, 0.003, 0);
+  return g;
+}
+
+export interface DebrisSet { cones: THREE.Matrix4[]; rosettes: THREE.Matrix4[]; scales: THREE.Matrix4[]; needles: THREE.Matrix4[]; twigs: THREE.Matrix4[]; flowers: THREE.Matrix4[][] }
+
+/**
+ * Debris under its parent trees (local frame): deodar cones (few whole), many more rosettes and loose scales, needle tufts
+ * and twigs, scattered in drifting clumps (a cluster process, not a grid: clumps of different sizes, empty gaps between),
+ * densest near the trunk and thinning to the crown's edge; partly buried (lower y, tilted), irregular turns.
+ * Harsingar flowers under the harsingar only, densest on its downhill side. Nothing on the walking route.
+ */
+export function debrisPlacements(g: ResolvedGarden, cfg: GardenConfig, onRoute: (x: number, z: number) => boolean): DebrisSet {
+  const r = seeded(4242), out: DebrisSet = { cones: [], rosettes: [], scales: [], needles: [], twigs: [], flowers: [[], [], [], []] };
+  const m = (x: number, y: number, z: number, yaw: number, tilt: number, s: number) =>
+    new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt * (r() - 0.5), yaw, tilt * (r() - 0.5), 'YXZ')), new THREE.Vector3(s, s, s));
+  const scatter = (cx: number, cz: number, crown: number, clumps: number, perClump: number, put: (x: number, z: number, d: number) => void) => {
+    for (let c = 0; c < clumps; c++) {
+      // a clump: its centre biased towards the trunk, its own size; some clumps are small and sparse
+      const a = r() * Math.PI * 2, d = crown * Math.pow(r(), 0.7), cr = 0.25 + r() * 0.8, k = Math.round(perClump * (0.3 + r() * 1.2));
+      const ux = cx + Math.sin(a) * d, uz = cz + Math.cos(a) * d;
+      for (let i = 0; i < k; i++) {
+        const b = r() * Math.PI * 2, e = cr * Math.sqrt(r());
+        const x = ux + Math.sin(b) * e, z = uz + Math.cos(b) * e;
+        if (!onRoute(x, z)) put(x, z, Math.hypot(x - cx, z - cz) / crown);
+      }
+    }
+  };
+  for (const p of g.plants) {
+    const sp = p.item.split('_')[0], s = p.scale ?? 1;
+    if (sp === 'deodar') {
+      const crown = (p.item.includes('young') ? 2.2 : 3.4) * s;
+      scatter(p.x, p.z, crown, 9, 7, (x, z, d) => {
+        const q = r();
+        if (q < 0.06) out.cones.push(m(x, -0.012 - r() * 0.03, z, r() * 6, 0.5, 0.9 + r() * 0.25));         // a few whole cones, sunk
+        else if (q < 0.3) out.rosettes.push(m(x, 0.002 - r() * 0.006, z, r() * 6, 0.4, 0.8 + r() * 0.4));
+        else if (q < 0.62) out.scales.push(m(x, 0.002 - r() * 0.003, z, r() * 6, 0.9, 0.8 + r() * 0.5));
+        else out.needles.push(m(x, 0.001, z, r() * 6, 0.2, 0.8 + r() * 0.6 * (1 - d)));
+      });
+      scatter(p.x, p.z, crown * 1.1, 3, 2, (x, z) => out.twigs.push(m(x, 0.004 - r() * 0.006, z, r() * 6, 0.15, 0.6 + r() * 0.6)));
+    } else if (sp === 'chinar' || sp === 'poplar') {
+      scatter(p.x, p.z, 2.5 * s, 3, 2, (x, z) => out.twigs.push(m(x, 0.004, z, r() * 6, 0.15, 0.7 + r() * 0.6)));
+    } else if (sp === 'harsingar' && !p.item.endsWith('fallen')) {
+      // fallen night-jasmine flowers: many, densest under the crown on its open (garden) side
+      const toward = Math.atan2(cfg.edge.centre[0] - p.x, cfg.edge.centre[1] - p.z);
+      for (let i = 0; i < 170; i++) {
+        const a = toward + (r() - 0.5) * (r() < 0.75 ? 2.2 : 6.28), d = 1.9 * s * Math.pow(r(), 0.65);
+        const x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d;
+        if (onRoute(x, z)) continue;
+        const q = r(), v = q < 0.5 ? 0 : q < 0.68 ? 1 : q < 0.86 ? 2 : 3, buried = r() < 0.3;
+        out.flowers[v].push(m(x, buried ? -0.004 : 0.001, z, r() * 6, buried ? 0.7 : 0.25, 0.9 + r() * 0.25));
+      }
+    }
+  }
+  return out;
+}

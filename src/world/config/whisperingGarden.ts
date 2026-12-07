@@ -36,6 +36,8 @@ export interface GardenConfig {
   stool: { x: number; z: number; rot: number; book: boolean };
   chimes: { tree: string; dx: number; dz: number; y: number; stringTop: number };
   angithi: AngithiConfig;
+  groundMasks: { x0: number; z0: number; size: number; px: number; files: string[] };
+  route: { lines: [number, number][][]; perimeter: { centre: [number, number]; radius: number; fromDeg: number; toDeg: number } };
   sign: { x: number; z: number; rot: number; width: number; height: number; postHeight: number; variant: string; textures: Record<string, string> };
   snowfall: { count: number; size: number; speed: number; radius: number };
   lod: { farDistance: number; hysteresis: number };
@@ -120,17 +122,9 @@ export function resolveGarden(slots?: LayoutSlot[], cfg: GardenConfig = GARDEN):
   }) : cfg.seats;
   const lanternSlots = of('lantern_glow');
   const lanterns = cfg.lanterns.map((l, i) => (lanternSlots[i] ? { ...l, x: lanternSlots[i].x, z: lanternSlots[i].z } : l));
-  const plants: PlantSpot[] = [];
-  const bySlot = new Map<string, PlantSpot[]>();
-  for (const p of cfg.plants) if (p.slot) bySlot.set(p.slot, [...(bySlot.get(p.slot) ?? []), p]); else plants.push(p);
-  for (const kind of ['deodar', 'snowy_shrub']) {
-    const own = bySlot.get(kind) ?? [];
-    const given = of(kind);
-    if (!given.length) { plants.push(...own); continue; }
-    // a slot kind with no configured plants stays empty (the user's choice, 6 Dec: shrub slots wait for a decision)
-    if (!own.length) continue;
-    given.forEach((s, i) => { const base = own[i % own.length]; plants.push({ ...base, x: s.x, z: s.z }); });
-  }
+  // pass 2 (7 Dec 2026): the garden's own tree clusters and shrubs replace the layout's 4 tree and 4 shrub slots (the drawn
+  // slots stood on the perimeter walk); plants are always the config's, in the garden's frame
+  const plants = cfg.plants;
   return { storyteller, seats, lanterns, plants };
 }
 
@@ -250,9 +244,9 @@ export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig
   for (const l of g.lanterns) if (l.mount !== 'ground') out.push({ kind: 'circle', id: `lantern_${l.id}`, x: l.x, z: l.z, r: l.mount === 'stone' ? 0.3 : 0.12 });
   const t = cfg.teaStone;
   for (const [i, p] of cfg.pots.entries()) out.push({ kind: 'circle', id: `pot_${i}`, x: p.x, z: p.z, r: p.width / 2 + 0.02 });
-  out.push({ kind: 'circle', id: 'basket', x: cfg.basket.x, z: cfg.basket.z, r: 0.19 });
+  // (no colliders on small decor: the cone bowl, cones, flowers, debris, stones under 30 cm, grass, the book, ground lanterns)
   out.push({ kind: 'box', id: 'firewood', x: cfg.firewood.x, z: cfg.firewood.z, hx: 0.36, hz: 0.24, rot: cfg.firewood.rot * DEG });
-  out.push({ kind: 'circle', id: 'stool', x: cfg.stool.x, z: cfg.stool.z, r: 0.2 });
+  out.push({ kind: 'circle', id: 'stool', x: cfg.stool.x, z: cfg.stool.z, r: 0.17 });
   if (opts.angithi) {
     out.push({ kind: 'circle', id: 'angithi', x: cfg.angithi.x, z: cfg.angithi.z, r: 0.36 });
     for (const [i, s] of cfg.angithi.seats.entries()) out.push({ kind: 'circle', id: `angithi_seat_${i}`, x: s.x, z: s.z, r: 0.22 });
@@ -266,8 +260,9 @@ export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig
   edgeSegments(cfg).forEach((s, i) => out.push({ kind: 'box', id: `edge_${i}`, x: s.x, z: s.z, hx: s.len / 2, hz: cfg.edge.width / 2, rot: s.rot }));
   for (const p of g.plants) {
     const big = /^(deodar|bluepine|chinar|willow|cherry|harsingar_(small|mature)|poplar)/.test(p.item);
-    if (big) out.push({ kind: 'circle', id: `trunk_${p.item}`, x: p.x, z: p.z, r: (/^(deodar|bluepine|chinar)/.test(p.item) ? 0.45 : 0.25) * (p.scale ?? 1) });
-    else if (/^(sarcococca|shrub|cotoneaster|viburnum|rose)_|^buransh/.test(p.item)) out.push({ kind: 'circle', id: `shrub_${p.item}`, x: p.x, z: p.z, r: 0.45 });
+    // trunks only (a walker passes under the crown); shrubs by their real spread
+    if (big) out.push({ kind: 'circle', id: `trunk_${p.item}`, x: p.x, z: p.z, r: (/^(deodar|chinar)/.test(p.item) ? 0.42 : /^bluepine/.test(p.item) ? 0.32 : 0.2) * Math.max(0.7, p.scale ?? 1) });
+    else if (/^(sarcococca|shrub|cotoneaster|viburnum|rose)_|^buransh/.test(p.item)) out.push({ kind: 'circle', id: `shrub_${p.item}`, x: p.x, z: p.z, r: /mound|small|low|spreading/.test(p.item) ? 0.32 : 0.45 });
   }
   return out;
 }
@@ -298,4 +293,54 @@ export const COLLIDERS_ANGITHI = colliders(resolveGarden(), GARDEN, { angithi: t
 /** The garden's plants as vegetation-library placements (local frame, rot in radians) for the town's own field. */
 export function gardenPlants(slots?: LayoutSlot[]) {
   return resolveGarden(slots).plants.map((p) => ({ item: p.item, x: p.x, z: p.z, rot: (p.rot ?? 0) * DEG, scale: p.scale ?? 1 }));
+}
+
+/* ---------- the walking route (pass 2): 1.8-2 m clear from the entrance round the seating, chair, angithi and perimeter ---------- */
+
+/** The route's polylines (local): the entrance, the inner loop in front of the seats, the perimeter walk outside the edge. */
+export function routeLines(cfg: GardenConfig = GARDEN): [number, number][][] {
+  const pr = cfg.route.perimeter, n = 40;
+  const arc: [number, number][] = Array.from({ length: n + 1 }, (_, i) => {
+    const a = (pr.fromDeg + (i / n) * (pr.toDeg - pr.fromDeg)) * DEG;
+    return [pr.centre[0] + pr.radius * Math.sin(a), pr.centre[1] + pr.radius * Math.cos(a)];
+  });
+  return [...cfg.route.lines, arc];
+}
+
+function segDist(x: number, z: number, a: [number, number], b: [number, number]): number {
+  const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz;
+  const t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)) : 0;
+  return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz);
+}
+
+/** Distance from a point to the route (local). */
+export function routeDistance(x: number, z: number, cfg: GardenConfig = GARDEN): number {
+  let d = Infinity;
+  for (const line of routeLines(cfg)) for (let i = 1; i < line.length; i++) d = Math.min(d, segDist(x, z, line[i - 1], line[i]));
+  return d;
+}
+
+/** Distance from a point to the nearest collider's edge (local). */
+export function colliderClearance(x: number, z: number, list: Collider[] = COLLIDERS): number {
+  let d = Infinity;
+  for (const c of list) {
+    if (c.kind === 'circle') { d = Math.min(d, Math.hypot(x - c.x, z - c.z) - c.r); continue; }
+    const cs = Math.cos(c.rot), sn = Math.sin(c.rot), dx = x - c.x, dz = z - c.z;
+    const bx = Math.abs(cs * dx - sn * dz) - c.hx, bz = Math.abs(sn * dx + cs * dz) - c.hz;
+    d = Math.min(d, Math.hypot(Math.max(bx, 0), Math.max(bz, 0)) + Math.min(Math.max(bx, bz), 0));
+  }
+  return d;
+}
+
+/** The narrowest clear width along the route (twice the smallest clearance, sampled every 10 cm), and where it is. */
+export function routeWidth(list: Collider[] = COLLIDERS, cfg: GardenConfig = GARDEN): { width: number; at: [number, number] } {
+  let best = { width: Infinity, at: [0, 0] as [number, number] };
+  for (const line of routeLines(cfg)) for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.1));
+    for (let k = 0; k <= n; k++) {
+      const x = a[0] + (b[0] - a[0]) * (k / n), z = a[1] + (b[1] - a[1]) * (k / n), w = 2 * colliderClearance(x, z, list);
+      if (w < best.width) best = { width: w, at: [x, z] };
+    }
+  }
+  return best;
 }

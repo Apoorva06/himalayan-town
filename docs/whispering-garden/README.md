@@ -114,3 +114,49 @@ const at = { x: -1.65, z: -34.5, rotY: 0 };
   on: `colliders(g, cfg, { angithi: true })` / `COLLIDERS_ANGITHI`, `gardenAnchors(at, g, cfg, { angithi: true })` adds
   `angithi_seats[]` and `fire_point`, and `gardenLightSource(..., { angithi: true })` makes the fire the garden's one
   light source (data, `#ff8a3d`, 1.3, 5 m). No real light. Faces are lit by the town's light pool from that source.
+
+## Pass 2 (7 Dec 2026): woodland, forest floor, harsingar, navigation, lighting
+
+**Merged / ported:** `worktree-stabilise` (6d3d2e2: shared movement, collision grid, ground hook, stuck recovery) is merged.
+The landscape session's natural snow and footpath material is ported as its shared files from `3fd93af`, unchanged:
+`src/world/terrain/naturalGround.ts`, `src/world/config/groundPresets.json`, `tools/terrain/ground_masks.py`,
+`build_terrain.py` and `png.py`. The full terrain merge conflicted in shared town files (Player, NewTown, the
+vegetation loader), so it was not forced here.
+
+- **Woodland:** irregular deodar clusters (young, mature, giant; varied scale and turn, no repeated pair) round the west,
+  back, east and the two front corners; the bare chinar sheltering the seats and a bare poplar; a few varied blue
+  pines at the edges; buransh, cotoneaster, wild rose and a bare shrub between the trunks; the padam beside the chair.
+  All trees stand outside the perimeter walk. The layout's four tree and four shrub slots stood on that walk, so the
+  garden's own clusters replace them.
+- **Harsingar (intentional, flowering in December):** one tree sheltered behind the pergola, with about 170 fallen
+  flowers in four instanced variants (open, overturned, wilted, folded) under it, some half-buried. Each flower is
+  2 cm across, with white petals, an orange tube and a warm throat.
+- **Forest floor (own work, instanced):** deodar barrel cones (few, sunk), many cone rosettes and loose scales, needle
+  tufts and twigs, in clumps of different sizes under each deodar (densest near the trunk), never on the walking route.
+  The blue-pine hero cones stay under the blue pines.
+- **Ground:** `GardenGround` draws the garden with the shared material, using masks made by the shared generator
+  (`tools/garden/ground_masks_garden.py`):
+  - the route as trail paths that appear and disappear under the snow;
+  - drifts against the edge, seats, stones and trunks;
+  - thin snow with needles and earth under the crowns.
+
+  The garden pad class is not used, because the 'garden' preset paves a third of its area (a courtyard look).
+  Prop `ground="natural"` turns it on in the preview; in the town the terrain draws the ground.
+- **Navigation:**
+  - The preview walker runs on the shared stack: `stepMotion`, `slideMove`, the shared collision world (garden
+    colliders as data), `groundHeight` and `unstick`.
+  - `&debug=colliders` shows every collider, walkable and blocked ground (the shared `blocked()` test) and the route
+    with its 1.8 m band.
+  - Small decor has no colliders: the cone bowl, cones, flowers, debris, stones under 30 cm, grass, the book and the
+    ground lanterns. Trunks only, not crowns.
+  - Route (`route` in the config):
+    - the east entrance;
+    - a loop in front of every seat and the chair;
+    - out west;
+    - the perimeter walk outside the stone edge;
+    - the west entrance to the storytelling corner.
+
+    It is at least 1.8 m clear everywhere (unit test).
+  - Proof: `node tools/garden/walk.mjs` (autopilot on the real inputs, shortest path over the shared `blocked()`).
+- **Lighting:** a less blue hemisphere and fog and a slightly higher exposure after sunset (preview; the town owns its
+  own); warmer pools and baked light unchanged; layered mist veils between the clusters (one instanced draw call).

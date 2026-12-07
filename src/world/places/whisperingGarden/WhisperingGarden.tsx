@@ -15,14 +15,15 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { createEmissiveMaterial, createTownMaterial, initLibraryTextures } from '../../../materials';
-import { DEG, GARDEN, resolveGarden, type GardenConfig, type LayoutSlot, type ResolvedGarden } from '../../config/whisperingGarden';
+import { DEG, GARDEN, resolveGarden, routeDistance, type GardenConfig, type LayoutSlot, type ResolvedGarden } from '../../config/whisperingGarden';
+import { GardenGround } from './GardenGround';
 import { seeded } from '../../seeded';
 import { VegetationField } from '../../vegetation/library/field';
 import { loadVegetation, type VegLibrary } from '../../vegetation/library/loader';
 import { prepareLibraryProp } from '../../town/prepareLibraryProp';
 import {
   angithiParts, angithiSeatParts, bakeInstances, bakeUniform, bakeVertices, bookParts, boulder, buildElements, chimeParts, firewoodParts, transformBuckets, conePlacements, driftGeometry, driftMatrices, edgeStones, footprintMatrices, lanternGeometry,
-  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, turnedBowl, withBake, type BakeLight, type MatKey, type Merged,
+  lanternMounts, lanternPose, mergeBuckets, pergolaLanterns, pineCone, signFace, buranshGeometry, turnedBowl, cedarCone, cedarRosette, cedarScale, needleTuft, twig, harsingarFlower, debrisPlacements, withBake, type BakeLight, type MatKey, type Merged,
 } from './build';
 import { GROUND, footprintTexture, groundTexture, radialTexture, drawSign } from './textures';
 
@@ -43,12 +44,16 @@ export interface WhisperingGardenProps {
   /** The PROPOSED angithi (garden.angithi): a low iron brazier with embers, smoke and two low seats. Default off. */
   angithi?: boolean;
   quality?: 'high' | 'low';
+  /** 'natural': draw the garden's ground with the shared natural snow and footpath material (preview); 'none': the town's terrain does. */
+  ground?: 'natural' | 'none';
+  /** Layered mist between the tree clusters: strength (0 off) and its colour (the sky's haze at this time of day). */
+  mist?: number; mistColor?: string;
   /** Called once the vegetation and props have loaded. */
   onReady?: () => void;
 }
 
 const BASE = import.meta.env.BASE_URL;
-const SPECIES = ['chinar', 'willow', 'cherry', 'grass', 'moss', 'fern', 'litter', 'deodar', 'bluepine'];
+const SPECIES = ['deodar', 'chinar', 'poplar', 'cherry', 'harsingar', 'bluepine', 'cotoneaster', 'rose', 'shrub', 'grass', 'moss', 'fern', 'litter'];
 
 /** Shared materials (library where it has one), each with the baked lantern light. Built once per renderer. */
 function useMaterials() {
@@ -83,7 +88,9 @@ function useMaterials() {
     // a slight resin sheen on the scales
     const cone = withBake(new THREE.MeshStandardMaterial({ name: 'garden_pinecone', vertexColors: true, roughness: 0.58, metalness: 0, envMapIntensity: 1.2 }));
     const leaf = withBake(new THREE.MeshStandardMaterial({ name: 'garden_buransh_leaf', vertexColors: true, roughness: 0.36, metalness: 0, side: THREE.DoubleSide }));
-    return { mats, stone, edge, pane, cone, leaf };
+    const debris = withBake(new THREE.MeshStandardMaterial({ name: 'garden_debris', vertexColors: true, roughness: 0.9, metalness: 0 }));
+    const flower = withBake(new THREE.MeshStandardMaterial({ name: 'garden_harsingar', vertexColors: true, roughness: 0.6, metalness: 0, side: THREE.DoubleSide }));
+    return { mats, stone, edge, pane, cone, leaf, debris, flower };
   }, [gl]);
 }
 
@@ -161,10 +168,10 @@ const compose = (x: number, y: number, z: number, ry: number, s: [number, number
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(...s));
 
 export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, glow = 1, vegetation = 'own', snowfall = true, hidden = [],
-  signVariant, quality = 'high', onReady, angithi = false }: WhisperingGardenProps) {
+  signVariant, quality = 'high', onReady, angithi = false, ground = 'none', mist = 1, mistColor = '#9aa0ad' }: WhisperingGardenProps) {
   const cfg: GardenConfig = GARDEN;
   const gl = useThree((s) => s.gl);
-  const { mats, stone, edge, pane, cone, leaf } = useMaterials();
+  const { mats, stone, edge, pane, cone, leaf, debris: debrisMat, flower: flowerMat } = useMaterials();
   const g = useMemo(() => resolveGarden(slots), [slots]);
   const hide = new Set(hidden);
   const root = useRef<THREE.Group>(null!), close = useRef<THREE.Group>(null!);
@@ -240,6 +247,12 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     return { dusted: { near: pineCone(true, 'mid'), far: pineCone(true, 'low'), list: m(true) }, dry: { near: pineCone(false, 'hero'), far: pineCone(false, 'low'), list: m(false) },
       table: [compose(-0.09, 0.012, -0.07, 0.25, [0.8, 0.8, 0.8], 0, 0.04), compose(-0.06, 0.012, 0.08, -0.2, [0.72, 0.72, 0.72], 0, -0.05)] };
   }, [g, cfg]);
+  // forest floor debris under its parent trees and the harsingar's fallen flowers (instanced, not on the route)
+  const debris = useMemo(() => {
+    const set = debrisPlacements(g, cfg, (x, z) => routeDistance(x, z, cfg) < 0.75);
+    return { set, geo: { cone: cedarCone(), rosette: cedarRosette(), scale: cedarScale(), needles: needleTuft(), twig: twig(),
+      flowers: ([0, 1, 2, 3] as const).map((v) => harsingarFlower(v)) } };
+  }, [g, cfg]);
   const buransh = useMemo(() => {
     const geo = buranshGeometry(7);
     const list = g.plants.filter((p) => p.item === 'buransh').map((p) => compose(p.x, 0, p.z, (p.rot ?? 0) * DEG, [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1]));
@@ -305,7 +318,10 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
         g.plants.map((p) => ({ item: p.item, x: p.x, z: p.z, rot: (p.rot ?? 0) * DEG, scale: p.scale ?? 1 }));
       // sweet box in the terracotta pots (the pot's soil is about 0.6 of its width up)
       for (const p of cfg.pots) if (p.plant) placements.push({ item: p.plant, x: p.x, y: p.width * 0.62, z: p.z, rot: p.x * 3, scale: p.width * 1.3 });
-      const field = new VegetationField(lib, placements, { shadows: quality === 'high', blobShadows: quality === 'low', onFar: (id) => lib.ensureBaked(gl, id) });
+      // pass 2 (more trees): the library's medium version a little sooner for the trees round the edge, and real shadows
+      // only from the trees nearest the seats; the close trees keep the full version
+      const field = new VegetationField(lib, placements, { shadows: quality === 'high', blobShadows: quality === 'low', onFar: (id) => lib.ensureBaked(gl, id),
+        lodScale: quality === 'high' ? 0.62 : 0.42, shadowDistance: quality === 'high' ? 14 : 0 });
       // softer card edges close up (alpha to coverage needs MSAA, so the high tier only)
       if (quality === 'high') lib.setAlphaToCoverage(true);
       made = { lib, field };
@@ -334,6 +350,8 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
   return (
     <group ref={root} name="whispering-garden" position={position} rotation={[0, rotationY, 0]}>
       {/* ground tone: trodden snow, entrance path, contact shadows, thin snow under the trees */}
+      {ground === 'natural' && <GardenGround low={quality === 'low'} />}
+      {mist > 0 && <Mist strength={mist} color={mistColor} />}
       {/* ground: contact shadows only; snow and paths come from the town's snow and footpath system (cfg.ground) */}
       <mesh name="garden-ground" rotation={[-Math.PI / 2, 0, 0]} position={[GROUND.cx, 0.008, GROUND.cz]} material={groundMat} renderOrder={1}>
         <planeGeometry args={[GROUND.w, GROUND.d]} />
@@ -407,6 +425,16 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
           </group>
         )}
         <Chimes cfg={cfg} g={g} mats={mats} merged={details.chimes} />
+        {!hide.has('plants') && (
+          <group name="forest-floor">
+            <Instances geo={debris.geo.cone} mat={debrisMat} list={debris.set.cones} shadow={false} />
+            <Instances geo={debris.geo.rosette} mat={debrisMat} list={debris.set.rosettes} shadow={false} />
+            <Instances geo={debris.geo.scale} mat={debrisMat} list={debris.set.scales} shadow={false} />
+            <Instances geo={debris.geo.needles} mat={debrisMat} list={debris.set.needles} shadow={false} />
+            <Instances geo={debris.geo.twig} mat={debrisMat} list={debris.set.twigs} shadow={false} />
+            {debris.geo.flowers.map((geo, v) => <Instances key={v} geo={geo} mat={flowerMat} list={debris.set.flowers[v]} lights={coneLights} shadow={false} />)}
+          </group>
+        )}
         {vegetation === 'own' && !hide.has('plants') && <BranchSnow g={g} quality={quality} flake={tex.flake} />}
         {cfg.ground.footprints && <Instances name="footprints" geo={planes.foot} mat={footMat} list={steps} shadow={false} order={1} />}
         {snowfall && (
@@ -577,4 +605,41 @@ function SoftSnow({ count, size, speed, height, area, map }: { count: number; si
     p.needsUpdate = true;
   });
   return <points name="snowfall" geometry={st} material={mat} frustumCulled={false} />;
+}
+
+/**
+ * Layered woodland mist: soft vertical veils standing between and behind the tree clusters (outside the perimeter walk),
+ * nearer ones thinner, farther ones denser, drifting very slowly. One instanced draw call; no fog change.
+ */
+function Mist({ strength, color }: { strength: number; color: string }) {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 64;
+    const g = c.getContext('2d')!, img = g.createImageData(128, 64);
+    for (let y = 0; y < 64; y++) for (let x = 0; x < 128; x++) {
+      const u = x / 127 * 2 - 1, v = y / 63;
+      const a = Math.pow(Math.max(0, 1 - u * u), 1.5) * Math.pow(1 - v, 1.6) * (0.85 + 0.15 * Math.sin(x * 0.21 + y * 0.13));
+      img.data.set([255, 255, 255, Math.round(a * 255)], (y * 128 + x) * 4);
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.flipY = true;
+    return t;
+  }, []);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, color, transparent: true, depthWrite: false, opacity: 0.22 * strength, side: THREE.DoubleSide, fog: true }), [tex, color, strength]);
+  const geo = useMemo(() => new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), []);
+  const list = useMemo(() => {
+    const r = seeded(77), out: THREE.Matrix4[] = [];
+    // veils at 11-17 m from the seats' centre, facing it, between the clusters (back half and the front corners)
+    for (const [deg, rad] of [[200, 11.5], [232, 13.5], [258, 12], [180, 15.5], [150, 12.5], [128, 14.5], [104, 12], [215, 17], [165, 18], [245, 16.5], [138, 17]] as const) {
+      const a = deg * DEG, x = 0.1 + rad * Math.sin(a), z = -2 + rad * Math.cos(a);
+      out.push(new THREE.Matrix4().compose(new THREE.Vector3(x, -0.2, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a + Math.PI + (r() - 0.5) * 0.4, 0)),
+        new THREE.Vector3(7 + r() * 5, 2.2 + r() * 1.8 + (rad > 15 ? 1.5 : 0), 1)));
+    }
+    return out;
+  }, []);
+  const ref = useRef<THREE.InstancedMesh>(null!);
+  useFrame(({ clock }) => { mat.opacity = 0.22 * strength * (0.9 + 0.1 * Math.sin(clock.elapsedTime * 0.15)); });
+  return (
+    <instancedMesh ref={(m) => { if (m) { ref.current = m; list.forEach((mx, k) => m.setMatrixAt(k, mx)); m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere(); } }}
+      name="mist" args={[geo, mat, list.length]} renderOrder={5} frustumCulled={false} />
+  );
 }

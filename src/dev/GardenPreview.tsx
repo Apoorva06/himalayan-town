@@ -6,12 +6,17 @@ import { WhisperingGarden, type GardenElement } from '../world/places/whispering
 import { lanternPose } from '../world/places/whisperingGarden/build';
 import { REVIEW_ELEMENTS, type ReviewFile, type Verdict } from '../world/places/whisperingGarden/review';
 import reviewFile from '../world/config/whisperingGardenReview.json';
-import { COLLIDERS, COLLIDERS_ANGITHI, GARDEN, blockedLocal, gardenAnchors, resolveGarden } from '../world/config/whisperingGarden';
+import { COLLIDERS, COLLIDERS_ANGITHI, GARDEN, gardenAnchors, resolveGarden, routeLines } from '../world/config/whisperingGarden';
 import { setLanterns, vegUniforms } from '../world/vegetation/library/material';
 import { Avatar } from '../player/Avatar';
 import { AVATAR_HEIGHT } from '../player/avatarSize';
 import { input, useKeyboard } from '../player/input';
 import { setGlowForLight } from '../materials';
+import { blocked, setCollisionWorld, type CollisionWorld } from '../physics/collision';
+import { slideMove } from '../physics/move';
+import { groundHeight } from '../physics/ground';
+import { stepMotion, unstick } from '../player/movement';
+import { MOVEMENT } from '../world/config/movement';
 
 /**
  * Developer-only preview of the Whispering Garden (/?venue=garden on the dev server; the production build drops it).
@@ -25,6 +30,7 @@ const SHOT = params.get('shot');
 const EYE = params.get('eye') === '1';
 // garden.angithi: the PROPOSED brazier, on by default here so it can be compared (&angithi=0 or the button)
 const ANGITHI = params.get('angithi') !== '0';
+const DEBUG = params.get('debug') === 'colliders';
 
 /** Review cameras (garden local frame). */
 export const SHOTS: Record<string, { pos: [number, number, number]; look: [number, number, number]; fov: number }> = {
@@ -38,14 +44,17 @@ export const SHOTS: Record<string, { pos: [number, number, number]; look: [numbe
   chair: { pos: [1.15, 1.25, -2.95], look: [0.3, 0.85, -1.62], fov: 44 },
   overview: { pos: [3.5, 5.2, 9.5], look: [-0.2, 0.4, -4.2], fov: 50 },
   far: { pos: [4, 4, 46], look: [0, 1, -3], fov: 35 },
-  top: { pos: [0, 15, -3.3], look: [0, 0, -3.4], fov: 60 },
+  top: { pos: [0, 24, -3.4], look: [0, 0, -3.5], fov: 55 },
+  harsingar: { pos: [-2.75, 0.95, -9.0], look: [-3.55, 0.0, -10.25], fov: 48 },
+  floor: { pos: [-6.5, 1.25, -6.35], look: [-7.85, 0.0, -7.6], fov: 55 },
+  perimeter: { pos: [5.6, 1.6, -8.4], look: [-1.5, 1.0, -11.0], fov: 62 },
 };
 
 const TIMES: Record<Time, { sun: [number, number, number]; sky: boolean; dir: { color: string; intensity: number }; hemi: [string, string, number]; fog: string; fogNear: number; glow: number; light: 'dusk' | 'twilight' | 'night'; bg: string; stars: boolean }> = {
-  dusk: { sun: [-60, 7, 80], sky: true, dir: { color: '#ffb877', intensity: 2.3 }, hemi: ['#b4c2e2', '#8a8296', 0.95], fog: '#d4b2a6', fogNear: 25, glow: 0.45, light: 'dusk', bg: '#caa7a6', stars: false },
-  twilight: { sun: [-60, -2, 80], sky: true, dir: { color: '#a8b4d8', intensity: 0.6 }, hemi: ['#9ca6c8', '#6e6a78', 1.15], fog: '#646a86', fogNear: 20, glow: 0.85, light: 'twilight', bg: '#4a5276', stars: false },
-  evening: { sun: [-60, -6, 80], sky: true, dir: { color: '#98a4c8', intensity: 0.42 }, hemi: ['#8a92b0', '#5e5a66', 0.95], fog: '#4a4e64', fogNear: 16, glow: 1.0, light: 'twilight', bg: '#363d5c', stars: false },
-  night: { sun: [0, -30, 0], sky: false, dir: { color: '#aab6dc', intensity: 0.32 }, hemi: ['#4e5878', '#3a3844', 0.75], fog: '#161a28', fogNear: 14, glow: 1.25, light: 'night', bg: '#0b1020', stars: true },
+  dusk: { sun: [-60, 7, 80], sky: true, dir: { color: '#ffb877', intensity: 2.3 }, hemi: ['#c2c6d4', '#8f8780', 0.95], fog: '#cdb6aa', fogNear: 25, glow: 0.45, light: 'dusk', bg: '#caa7a6', stars: false },
+  twilight: { sun: [-60, -2, 80], sky: true, dir: { color: '#b0b4c8', intensity: 0.6 }, hemi: ['#a2a6b8', '#706a66', 1.15], fog: '#6c6e7e', fogNear: 20, glow: 0.85, light: 'twilight', bg: '#4a5276', stars: false },
+  evening: { sun: [-60, -6, 80], sky: true, dir: { color: '#a0a6bc', intensity: 0.42 }, hemi: ['#8e92a4', '#635d58', 1.0], fog: '#53556a', fogNear: 16, glow: 1.0, light: 'twilight', bg: '#363d5c', stars: false },
+  night: { sun: [0, -30, 0], sky: false, dir: { color: '#a8b0cc', intensity: 0.32 }, hemi: ['#565c74', '#3c3a3c', 0.8], fog: '#1a1c26', fogNear: 14, glow: 1.25, light: 'night', bg: '#0b1020', stars: true },
 };
 
 export const stats = { fps: 0, calls: 0, triangles: 0, geometries: 0, textures: 0, programs: 0, points: 0, ready: false, pointLights: 0 };
@@ -66,33 +75,121 @@ function Figure({ x, y = 0, z, facing, seated }: { x: number; y?: number; z: num
   );
 }
 
-function Walker({ shot }: { shot: string | null }) {
+/**
+ * The walker, on the SHARED movement stack (stabilisation, merged 7 Dec): eased speeds from src/player/movement.ts
+ * (2.4 m/s walk, 5 m/s run), slideMove (src/physics/move.ts) against the shared collision world (src/physics/collision.ts,
+ * gridded), the ground-height hook (src/physics/ground.ts) and stuck recovery (unstick). The garden only supplies its
+ * colliders as data (gardenCollisionWorld); nothing garden-specific in the movement.
+ */
+function Walker({ shot, angithi }: { shot: string | null; angithi: boolean }) {
   const body = useRef<THREE.Group>(null!), legL = useRef<THREE.Group>(null!), legR = useRef<THREE.Group>(null!);
-  const walk = useRef(0);
+  const walk = useRef(0), motion = useRef({ speed: 0, turn: 0 });
   const { camera } = useThree();
-  const target = useMemo(() => new THREE.Vector3(), []);
+  const target = useMemo(() => new THREE.Vector3(), []), lookAt = useMemo(() => new THREE.Vector3(), []);
+  useEffect(() => {
+    setCollisionWorld(gardenCollisionWorld(angithi));
+    const u = unstick(walker.x, walker.z, blocked);
+    if (u) { walker.x = u.x; walker.z = u.z; }
+    return () => setCollisionWorld(null);
+  }, [angithi]);
   useFrame((_, raw) => {
     const dt = Math.min(raw, 0.05);
     // in a review shot the walker steps aside, a 1.7 m figure arriving by the sign
-    if (shot) { body.current.position.set(-4.4, 0, 1.0); body.current.rotation.y = 2.5; body.current.visible = true; return; }
-    walker.heading += Math.max(-1, Math.min(1, input.turn + input.joyTurn)) * 2.0 * dt;
-    const fwd = Math.max(-1, Math.min(1, input.forward + input.joyForward)), speed = (input.run ? 3.8 : 1.6) * fwd;
-    const nx = walker.x + Math.sin(walker.heading) * speed * dt, nz = walker.z + Math.cos(walker.heading) * speed * dt;
-    const free = (x: number, z: number) => !blockedLocal(x, z, 0.3, ANGITHI ? COLLIDERS_ANGITHI : COLLIDERS) && Math.abs(x) < 30 && Math.abs(z + 3) < 30;
-    if (free(nx, nz)) { walker.x = nx; walker.z = nz; } else if (free(nx, walker.z)) walker.x = nx; else if (free(walker.x, nz)) walker.z = nz;
-    body.current.position.set(walker.x, 0, walker.z);
+    if (shot) { body.current.position.set(-4.4, 0, 1.6); body.current.rotation.y = 2.5; body.current.visible = true; return; }
+    const auto = nav.auto;
+    const fwd = auto ? auto.forward : Math.max(-1, Math.min(1, input.forward + input.joyForward));
+    const turnIn = auto ? auto.turn : Math.max(-1, Math.min(1, input.turn + input.joyTurn));
+    motion.current = stepMotion(motion.current, { forward: fwd, turn: turnIn, run: auto ? false : input.run }, dt);
+    walker.heading += motion.current.turn * dt;
+    const step = motion.current.speed * dt;
+    const [nx, nz] = slideMove(walker.x, walker.z, Math.sin(walker.heading) * step, Math.cos(walker.heading) * step, blocked);
+    nav.moved = Math.hypot(nx - walker.x, nz - walker.z); nav.wanted = Math.abs(step);
+    walker.x = nx; walker.z = nz;
+    const y = groundHeight(walker.x, walker.z);
+    body.current.position.set(walker.x, y, walker.z);
     body.current.rotation.y = walker.heading;
     body.current.visible = !EYE;
-    walk.current += Math.abs(fwd) > 0.05 ? dt * 7 : 0;
-    const swing = Math.abs(fwd) > 0.05 ? Math.sin(walk.current) * 0.45 : 0;
+    walk.current += nav.moved * MOVEMENT.stride;
+    const swing = motion.current.speed > 0.05 ? Math.sin(walk.current) * 0.45 : 0;
     legL.current.rotation.x = swing; legR.current.rotation.x = -swing;
-    if (shot) return;
     const fx = Math.sin(walker.heading), fz = Math.cos(walker.heading);
-    if (EYE) { camera.position.set(walker.x, 1.6, walker.z); camera.lookAt(walker.x + fx, 1.45, walker.z + fz); return; }
-    camera.position.lerp(target.set(walker.x - fx * 2.6, 1.85, walker.z - fz * 2.6), 1 - Math.pow(0.003, dt));
-    camera.lookAt(walker.x + fx * 2, 1.2, walker.z + fz * 2);
+    if (EYE) { camera.position.set(walker.x, y + 1.6, walker.z); camera.lookAt(walker.x + fx, y + 1.45, walker.z + fz); return; }
+    camera.position.lerp(target.set(walker.x - fx * 2.8, y + 1.9, walker.z - fz * 2.8), 1 - Math.pow(0.003, dt));
+    camera.lookAt(lookAt.set(walker.x + fx * 2, y + 1.2, walker.z + fz * 2));
   });
   return <group ref={body} scale={1.7 / AVATAR_HEIGHT}><Avatar legL={legL} legR={legR} /></group>;
+}
+
+/** The garden's colliders as the shared collision world (preview: the garden at the origin, so local = world). */
+function gardenCollisionWorld(angithi: boolean): CollisionWorld {
+  const list = angithi ? COLLIDERS_ANGITHI : COLLIDERS;
+  return {
+    bounds: { minX: -30, maxX: 30, minZ: -32, maxZ: 26 },
+    boxes: list.filter((c) => c.kind === 'box').map((c) => (c.kind === 'box' ? { x: c.x, z: c.z, hw: c.hx, hd: c.hz, rot: c.rot, rounded: true } : null)!),
+    circles: list.filter((c) => c.kind === 'circle').map((c) => (c.kind === 'circle' ? { x: c.x, z: c.z, r: c.r } : null)!),
+    extra: [],
+  };
+}
+
+/** Navigation API for the automated walk (tools/garden/walk.mjs): pose, autopilot input, teleport, stall counters. */
+const nav = { auto: null as null | { forward: number; turn: number }, moved: 0, wanted: 0 };
+(window as unknown as { __gardenNav: unknown }).__gardenNav = {
+  pose: () => ({ x: walker.x, z: walker.z, heading: walker.heading, moved: nav.moved, wanted: nav.wanted }),
+  drive: (forward: number, turn: number) => { nav.auto = { forward, turn }; },
+  stop: () => { nav.auto = { forward: 0, turn: 0 }; },
+  release: () => { nav.auto = null; },
+  teleport: (x: number, z: number, h: number) => { walker.x = x; walker.z = z; walker.heading = h; },
+  blocked: (x: number, z: number) => blocked(x, z),
+  targets: () => {
+    const a = gardenAnchors(undefined, undefined, undefined, { angithi: ANGITHI });
+    return { seats: a.listener_seats, chair: a.storyteller_seat, angithi: a.angithi_seats, fire: a.fire_point, route: routeLines() };
+  },
+};
+
+/**
+ * Debug overlay (&debug=colliders): every collider outlined (boxes red, circles orange), walkable ground as green points
+ * and blocked as red (the shared blocked() test, 25 cm grid), the main route and its 1.8 m band in yellow.
+ */
+function DebugColliders({ angithi }: { angithi: boolean }) {
+  const list = angithi ? COLLIDERS_ANGITHI : COLLIDERS;
+  const lines = useMemo(() => {
+    const pts: number[] = [], col: number[] = [];
+    const push = (a: number[], b: number[], c: [number, number, number]) => { pts.push(a[0], 0.06, a[1], b[0], 0.06, b[1]); col.push(...c, ...c); };
+    for (const c of list) {
+      if (c.kind === 'circle') {
+        for (let i = 0; i < 16; i++) { const a0 = (i / 16) * 6.283, a1 = ((i + 1) / 16) * 6.283; push([c.x + Math.cos(a0) * c.r, c.z + Math.sin(a0) * c.r], [c.x + Math.cos(a1) * c.r, c.z + Math.sin(a1) * c.r], [1, 0.55, 0.1]); }
+      } else {
+        const cs = Math.cos(c.rot), sn = Math.sin(c.rot), corner = (sx: number, sz: number) => [c.x + cs * sx * c.hx + sn * sz * c.hz, c.z - sn * sx * c.hx + cs * sz * c.hz];
+        const q = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+        for (let i = 0; i < 4; i++) push(q[i], q[(i + 1) % 4], [1, 0.15, 0.15]);
+      }
+    }
+    for (const line of routeLines()) for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1], line[i]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * 0.9, nz = dx / l * 0.9;
+      push(a, b, [1, 0.95, 0.2]);
+      push([a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [0.95, 0.85, 0.2]);
+      push([a[0] - nx, a[1] - nz], [b[0] - nx, b[1] - nz], [0.95, 0.85, 0.2]);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    return g;
+  }, [list]);
+  const grid = useMemo(() => {
+    const pts: number[] = [], col: number[] = [];
+    for (let x = -14; x <= 14; x += 0.25) for (let z = -16; z <= 6; z += 0.25) {
+      const b = blocked(x, z);
+      pts.push(x, 0.04, z); col.push(b ? 0.9 : 0.15, b ? 0.15 : 0.8, b ? 0.15 : 0.3);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    return g;
+  }, [list]);
+  return (
+    <group name="debug-colliders">
+      <lineSegments geometry={lines}><lineBasicMaterial vertexColors depthTest={false} transparent /></lineSegments>
+      <points geometry={grid}><pointsMaterial vertexColors size={4} sizeAttenuation={false} depthTest={false} transparent opacity={0.6} /></points>
+    </group>
+  );
 }
 
 function ShotCamera({ shot }: { shot: string | null }) {
@@ -163,6 +260,9 @@ function Surroundings({ time }: { time: Time }) {
 
 function Lighting({ time }: { time: Time }) {
   const t = TIMES[time];
+  const gl = useThree((s) => s.gl);
+  // shared exposure: a touch brighter after sunset instead of bluer (pass 2: less blue cast, true bark colours)
+  useEffect(() => { gl.toneMappingExposure = time === 'dusk' ? 1.0 : time === 'night' ? 1.2 : 1.15; }, [gl, time]);
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     setGlowForLight(t.light);
@@ -259,7 +359,7 @@ export default function GardenPreview() {
         camera={{ position: [-2.2, 1.85, 4.8], fov: 55, far: 400, near: 0.05 }}>
         <Lighting time={time} />
         <Surroundings time={time} />
-        <WhisperingGarden glow={TIMES[time].glow} hidden={hidden} signVariant={signVariant} quality={QUALITY} onReady={onReady} angithi={angithi} />
+        <WhisperingGarden glow={TIMES[time].glow} hidden={hidden} signVariant={signVariant} quality={QUALITY} onReady={onReady} angithi={angithi} ground="natural" mistColor={TIMES[time].fog} />
         <VegClock />
         {/* 1.7 m figures: the storyteller seated, three listeners seated, two standing at the edge */}
         {shot !== 'chair' && shot !== 'corner' && !shot?.startsWith('cones') && <Figure x={anchors.storyteller_seat.x} y={anchors.storyteller_seat.y} z={anchors.storyteller_seat.z} facing={anchors.storyteller_seat.facing} seated />}
@@ -267,7 +367,8 @@ export default function GardenPreview() {
         {anchors.angithi_seats.map((a, i) => i === 0 && shot !== 'corner' && <Figure key={`ag${i}`} x={a.x} y={a.y} z={a.z} facing={a.facing} seated />)}
         <Figure x={-4.9} z={-1.2} facing={2.1} />
         <Figure x={4.6} z={-1.9} facing={-2.0} />
-        <Walker shot={shot} />
+        <Walker shot={shot} angithi={angithi} />
+        {DEBUG && <DebugColliders angithi={angithi} />}
         <ShotCamera shot={shot} />
         <Stats />
       </Canvas>

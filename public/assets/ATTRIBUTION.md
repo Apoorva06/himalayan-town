@@ -6030,3 +6030,19 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://polyhaven.com/a/planter_pot_clay
 - Changes: Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3080 triangles). Licence snapshot: assets-src/licences/2026-12-05_pot-terracotta.pdf
+
+## tex-whispering-garden-ground-mask
+
+- File: `textures/whispering-garden/ground.png`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Generated data mask (tools/garden/ground_masks_garden.py).
+
+## tex-whispering-garden-classes-mask
+
+- File: `textures/whispering-garden/classes.png`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Generated data mask (tools/garden/ground_masks_garden.py).
