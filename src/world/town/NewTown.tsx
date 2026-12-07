@@ -7,6 +7,9 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { LightDirector } from './lightDirector';
 import { QUALITY_AT_START } from '../../app/settings/quality';
 import { prepareLibraryProp } from './prepareLibraryProp';
+import { stabiliseMaterials } from './stabiliseMaterials';
+/** Anisotropic filtering for the town's textures: up to 8 (what the device allows). */
+const ANISO = (gl: { capabilities: { getMaxAnisotropy: () => number } }) => Math.min(8, gl.capabilities.getMaxAnisotropy());
 import type * as THREE from 'three';
 import { Mountains } from '../terrain/Mountains';
 import { Entrance } from '../landmarks/Entrance';
@@ -221,6 +224,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         if (!live || !group.current) return;
         setFrameloop('never');
         townStats.transmissionStripped += prepareLibraryProp(group.current);
+        stabiliseMaterials(group.current, ANISO(gl), QUALITY_AT_START.antialias); // edges and textures against shimmer
         director.collect(group.current);
         group.current.visible = true;
         await gl.compileAsync(scene, camera);
@@ -237,10 +241,12 @@ export function NewTown() {
   const director = useMemo(() => new LightDirector(QUALITY_AT_START.lightPool), []); // fixed per session (fix 8)
   useReveal(gate, director);
   const tick = useRef(0);
+  const gl = useThree((st) => st.gl);
   useFrame(({ camera }, dt) => {
     if (tick.current++ % 120 === 0 && gate.current?.visible) {
       // things added later (a late venue, a prop model): no transmission glass, and their lights join the director
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
+      stabiliseMaterials(gate.current, ANISO(gl), QUALITY_AT_START.antialias);
       director.collect(gate.current);
     }
     if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());

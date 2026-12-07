@@ -1,0 +1,10 @@
+{
+ "square/still": 0.23,
+ "square/creep": 0.22,
+ "shop-front/still": 0.05,
+ "shop-front/creep": 27.2,
+ "fortune-tarot-room/still": 0.72,
+ "fortune-tarot-room/creep": 14.65,
+ "cafe-inside/still": 0.13,
+ "cafe-inside/creep": 3.98
+}
