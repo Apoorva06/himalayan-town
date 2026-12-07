@@ -8,6 +8,7 @@ import { getTextureSet } from '../../../../playground/materials/textures';
 import { buildSalon, floorShadowTexture, local, rugTexture, spineTexture } from './build';
 import { createIndoorUniforms, indoorMaterial, type IndoorUniforms } from './indoorLight';
 import { SalonProps, type Footprint } from './SalonProps';
+import { VenueDetail } from '../../../detail/VenueDetail';
 
 /** Café groups from the existing build that the sitting room replaces (the old interior, its floor and the balcony furniture). */
 export const SALON_REPLACES = new Set(['furniture', 'floor', 'balconyProps']);
@@ -148,7 +149,10 @@ export function SalonInterior({ register, onSurfaces }: { register: (group: stri
           </group>
         ); })}
       </group>
-      <Suspense fallback={null}><SalonProps env={env} uniforms={uniforms} onFootprints={setPropFeet} /></Suspense>
+      {/* the props only: not drawn from far away (town-wide far detail, src/world/config/venueDetail.ts) */}
+      <VenueDetail id="internationalCafe" cards={[]}>
+        <Suspense fallback={null}><SalonProps env={env} uniforms={uniforms} onFootprints={setPropFeet} /></Suspense>
+      </VenueDetail>
       {/* the café's two real lights (the town's budget): the fire, and the chandelier over the social table */}
       <pointLight ref={fire} position={[firePos.x, 0.55, firePos.z + 0.25]} color="#ff9b52" intensity={3.5} distance={5} decay={2} />
       <pointLight position={[tablePos.x, 1.5, tablePos.z]} color="#ffd9b0" intensity={4} distance={6} decay={2} />

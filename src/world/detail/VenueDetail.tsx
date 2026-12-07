@@ -40,8 +40,9 @@ export function VenueDetail({ id, cards, children }: { id: string; cards: Window
   const interior = useRef<THREE.Group>(null);
   const cover = useRef<THREE.Mesh>(null);
   const state = useRef<DetailState>(START);
+  const frame = useRef<THREE.Object3D | null | undefined>(undefined);
   // all the cards in one mesh: one draw call however many windows
-  const geometry = useMemo(() => mergeGeometries(cards.map((c) => {
+  const geometry = useMemo(() => cards.length === 0 ? null : mergeGeometries(cards.map((c) => {
     const g = new THREE.PlaneGeometry(c.w, c.h);
     g.rotateY(c.ry);
     g.translate(c.x, c.y, c.z);
@@ -60,6 +61,16 @@ export function VenueDetail({ id, cards, children }: { id: string; cards: Window
 
   useFrame(({ camera }, dt) => {
     camera.getWorldPosition(here);
+    // the box is in the venue's own (native) coordinates: measure from the camera brought into that frame, so the distance
+    // is right wherever the town places the venue (stabilisation, 7 Dec 2026: in the suggested layout the Mountain Table
+    // stands 17 m from where it was built, and its far detail measured from the old spot)
+    // the frame the box is in: the town's carrier group of this venue (named venue-<id>), or the world in the original town
+    if (frame.current === undefined && interior.current) {
+      let o: THREE.Object3D | null = interior.current.parent;
+      while (o && !o.name.startsWith('venue-')) o = o.parent;
+      frame.current = o;
+    }
+    frame.current?.worldToLocal(here);
     const d = distanceToBox(here.x, here.z, cfg.box);
     const inside = roomAt(player.x, player.z)?.id === cfg.room || d === 0;
     let s = stepDetail(state.current, d, inside, cfg, Math.min(dt, 0.1));
@@ -75,7 +86,7 @@ export function VenueDetail({ id, cards, children }: { id: string; cards: Window
   return (
     <>
       <group ref={interior} name={`${id}:interior`}>{children}</group>
-      <mesh ref={cover} name={`${id}:window-cards`} geometry={geometry} material={material} visible={false} renderOrder={3} />
+      {geometry && <mesh ref={cover} name={`${id}:window-cards`} geometry={geometry} material={material} visible={false} renderOrder={3} />}
     </>
   );
 }

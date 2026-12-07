@@ -1,5 +1,6 @@
 import type { Box } from '../../physics/collision';
 import { MT_OUTER } from './mountainTable';
+import { IC_OUTER } from './internationalCafe';
 
 /**
  * Far-away low detail for building interiors (town-wide, T2, 4 Dec 2026). Data only: one entry per venue.
@@ -26,7 +27,12 @@ export interface VenueDetailConfig {
   /** The window cards' colour at the bottom and the top (the room's average look through a window from the street). */
   card: { bottom: string; top: string };
 }
+/* Boxes are in the venue's own (native) coordinates; VenueDetail measures from the camera brought into that frame. */
 
 export const VENUE_DETAIL: Record<string, VenueDetailConfig> = {
+  // the International café (stabilisation, 7 Dec 2026): its 158k-triangle prop set (books, cups, plants, piano, chairs) is
+  // not drawn beyond 30 m and returns within 26 m; the room itself (floor, beams, rugs, lamps, candles, fireplace, counter,
+  // shelves) stays, so through its tall glass it still reads as a lit sitting room. No window cards: the room stays drawn.
+  internationalCafe: { box: IC_OUTER, room: 'internationalCafe', showWithin: 26, hideBeyond: 30, fade: 0.6, card: { bottom: '#000000', top: '#000000' } },
   mountainTable: { box: MT_OUTER, room: 'mountainTable', showWithin: 18, hideBeyond: 21, fade: 0.6, card: { bottom: '#72503e', top: '#886e53' } }, // measured 4 Dec 2026 (scripts/calibrate-window-cards.mjs)
 };

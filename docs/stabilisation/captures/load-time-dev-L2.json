@@ -1,0 +1,245 @@
+{
+ "domContentLoaded": 821,
+ "revealed": 40377,
+ "phases": {
+  "revealStart": 4164,
+  "looks": 7642,
+  "shops": 11160,
+  "houses": 13105,
+  "venues": 13184,
+  "compileStart": 16826,
+  "compiled": 25962,
+  "distantReady": 38233
+ },
+ "venues": {
+  "mountain_table": 7451,
+  "international_cafe": 7452,
+  "temple": 7465,
+  "chitthi_ghar": 11631,
+  "fortune_cabin": 13158,
+  "kashmiri_hall": 35654
+ },
+ "requests": 250,
+ "totalMB": 30.9,
+ "jsModules": 200,
+ "biggest": [
+  {
+   "name": "/node_modules/.vite/deps/@react-three_drei.js?v=ec2daf68",
+   "start": 106,
+   "end": 417,
+   "kb": 10635
+  },
+  {
+   "name": "/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=816646b1",
+   "start": 424,
+   "end": 583,
+   "kb": 5876
+  },
+  {
+   "name": "/node_modules/.vite/deps/client-C1y7lYF5.js?v=816646b1",
+   "start": 100,
+   "end": 151,
+   "kb": 3026
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-three-fiber.esm-sGdpHpIR.js?v=816646b1",
+   "start": 141,
+   "end": 322,
+   "kb": 1861
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_normal_1k.ktx2",
+   "start": 1547,
+   "end": 1566,
+   "kb": 1106
+  },
+  {
+   "name": "/decoders/basis/basis_transcoder.wasm",
+   "start": 1823,
+   "end": 1839,
+   "kb": 515
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=232f1213",
+   "start": 396,
+   "end": 431,
+   "kb": 343
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_orm_1k.ktx2",
+   "start": 1843,
+   "end": 1868,
+   "kb": 286
+  },
+  {
+   "name": "/assets/textures/deodar-weathered/deodar-weathered_normal_1k.ktx2",
+   "start": 1846,
+   "end": 1864,
+   "kb": 283
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_color_1k.ktx2",
+   "start": 1546,
+   "end": 1561,
+   "kb": 276
+  },
+  {
+   "name": "/assets/textures/snow/snow_normal_1k.ktx2",
+   "start": 1542,
+   "end": 1556,
+   "kb": 272
+  },
+  {
+   "name": "/assets/textures/rock-surface/rock-surface_normal_1k.ktx2",
+   "start": 1545,
+   "end": 1561,
+   "kb": 269
+  }
+ ],
+ "slowest": [
+  {
+   "name": "/assets/textures/carved-wood/carved-wood_color_1k.ktx2",
+   "start": 1849,
+   "end": 1877,
+   "kb": 198
+  },
+  {
+   "name": "/assets/textures/slate-tiles/slate-tiles_normal_1k.ktx2",
+   "start": 1848,
+   "end": 1870,
+   "kb": 266
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_orm_1k.ktx2",
+   "start": 1843,
+   "end": 1868,
+   "kb": 286
+  },
+  {
+   "name": "/assets/textures/slate-tiles/slate-tiles_color_1k.ktx2",
+   "start": 1847,
+   "end": 1868,
+   "kb": 261
+  },
+  {
+   "name": "/assets/textures/deodar-weathered/deodar-weathered_orm_1k.ktx2",
+   "start": 1846,
+   "end": 1866,
+   "kb": 157
+  },
+  {
+   "name": "/assets/textures/deodar-weathered/deodar-weathered_normal_1k.ktx2",
+   "start": 1846,
+   "end": 1864,
+   "kb": 283
+  },
+  {
+   "name": "/assets/textures/deodar-weathered/deodar-weathered_color_1k.ktx2",
+   "start": 1846,
+   "end": 1862,
+   "kb": 199
+  },
+  {
+   "name": "/assets/textures/macro-variation/macro-variation_orm_256.ktx2",
+   "start": 1845,
+   "end": 1855,
+   "kb": 24
+  }
+ ],
+ "longTasks": [
+  [
+   1434,
+   238
+  ],
+  [
+   1995,
+   750
+  ],
+  [
+   3266,
+   907
+  ],
+  [
+   4494,
+   745
+  ],
+  [
+   5458,
+   1735
+  ],
+  [
+   8048,
+   3014
+  ],
+  [
+   11746,
+   1285
+  ],
+  [
+   13197,
+   1914
+  ],
+  [
+   15353,
+   1448
+  ],
+  [
+   16817,
+   4415
+  ],
+  [
+   21232,
+   4450
+  ],
+  [
+   25961,
+   225
+  ],
+  [
+   26187,
+   3924
+  ],
+  [
+   30499,
+   249
+  ],
+  [
+   30761,
+   348
+  ],
+  [
+   31215,
+   1599
+  ],
+  [
+   32853,
+   2422
+  ],
+  [
+   35276,
+   372
+  ],
+  [
+   35650,
+   733
+  ],
+  [
+   36596,
+   1580
+  ]
+ ],
+ "revealedSeen": 36421,
+ "returning": {
+  "revealed": 25223,
+  "phases": {
+   "revealStart": 6350,
+   "looks": 11947,
+   "shops": 12010,
+   "venues": 14341,
+   "houses": 16376,
+   "compileStart": 17097,
+   "compiled": 18771
+  },
+  "distantReady": 27130
+ }
+}

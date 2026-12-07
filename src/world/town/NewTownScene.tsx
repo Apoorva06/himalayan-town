@@ -9,7 +9,7 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
 import { libraryTextureStats } from '../../materials/textureCache';
-import { loadVenue, mountedVenues, VENUE_IDS } from './venues';
+import { loadVenue, mountedVenues, VENUE_IDS, venueMountedAt } from './venues';
 import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
 import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
@@ -50,7 +50,7 @@ async function ready() {
     textures: libraryTextureStats(),
   };
 }
-(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats };
+(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats, venueMountedAt };
 
 /** ?cam=x,y,z,tx,ty,tz (test screenshots): a fixed camera instead of the tour or the walk. */
 const CAM = PARAMS.get('cam')?.split(',').map(Number);
@@ -98,7 +98,7 @@ export function NewTownScene() {
       <NewTown />
       <Probe />
       {CAM && <FixedCamera />}
-      {WALK_HELP.enabled && <ClickToWalk />}
+      {WALK_HELP.bake && <ClickToWalk />}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
       {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>
@@ -110,6 +110,7 @@ const LIGHTS: { id: Light; label: string }[] = [{ id: 'dusk', label: 'Golden dus
 export function NewTownUi({ edit }: { edit: boolean }) {
   const light = useTown((s) => s.light);
   const revealed = useTown((s) => s.revealed);
+  const distant = useTown((s) => s.distantPending);
   const setLight = useTown((s) => s.setLight);
   const bar: CSSProperties = { position: 'fixed', bottom: 16, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 6, fontFamily: 'Georgia, serif' };
   const btn = (on: boolean): CSSProperties => ({
@@ -121,6 +122,12 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       {!revealed && (
         <div style={{ position: 'fixed', top: '46%', width: '100%', textAlign: 'center', color: '#f3e9d8', font: '20px Georgia, serif', textShadow: '0 1px 6px #000' }}>
           Lighting the lanterns…
+        </div>
+      )}
+      {revealed && distant > 0 && (
+        // load time L2: the far venues are still being prepared (they appear by themselves)
+        <div role="status" style={{ position: 'fixed', bottom: 58, left: '50%', transform: 'translateX(-50%)', color: '#f3e9d8cc', font: 'italic 14px Georgia, serif', textShadow: '0 1px 4px #000', pointerEvents: 'none' }}>
+          Still lighting distant lanterns…
         </div>
       )}
       <div style={bar} data-testid="light-picker">

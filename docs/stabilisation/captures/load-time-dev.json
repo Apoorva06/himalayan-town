@@ -1,0 +1,250 @@
+{
+ "domContentLoaded": 2962,
+ "revealed": 59387,
+ "phases": {
+  "revealStart": 8608,
+  "looks": 17312,
+  "houses": 24392,
+  "shops": 25860,
+  "venues": 34707,
+  "compileStart": 37613,
+  "compiled": 57435
+ },
+ "venues": {
+  "mountain_table": 14241,
+  "international_cafe": 14242,
+  "chitthi_ghar": 24505,
+  "temple": 25800,
+  "fortune_cabin": 32897,
+  "kashmiri_hall": 34707
+ },
+ "requests": 250,
+ "totalMB": 31.7,
+ "jsModules": 196,
+ "biggest": [
+  {
+   "name": "/node_modules/.vite/deps/@react-three_drei.js?v=ec2daf68",
+   "start": 417,
+   "end": 1433,
+   "kb": 10635
+  },
+  {
+   "name": "/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=816646b1",
+   "start": 1544,
+   "end": 2389,
+   "kb": 5876
+  },
+  {
+   "name": "/node_modules/.vite/deps/client-C1y7lYF5.js?v=816646b1",
+   "start": 395,
+   "end": 612,
+   "kb": 3026
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-three-fiber.esm-sGdpHpIR.js?v=816646b1",
+   "start": 608,
+   "end": 1555,
+   "kb": 1861
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_normal_1k.ktx2",
+   "start": 4209,
+   "end": 4639,
+   "kb": 1106
+  },
+  {
+   "name": "/decoders/basis/basis_transcoder.wasm",
+   "start": 4553,
+   "end": 4942,
+   "kb": 515
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=232f1213",
+   "start": 1676,
+   "end": 2283,
+   "kb": 343
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_orm_1k.ktx2",
+   "start": 4684,
+   "end": 4982,
+   "kb": 286
+  },
+  {
+   "name": "/assets/textures/deodar-weathered/deodar-weathered_normal_1k.ktx2",
+   "start": 4688,
+   "end": 5194,
+   "kb": 283
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_color_1k.ktx2",
+   "start": 4208,
+   "end": 4422,
+   "kb": 276
+  },
+  {
+   "name": "/assets/textures/snow/snow_normal_1k.ktx2",
+   "start": 4200,
+   "end": 4398,
+   "kb": 272
+  },
+  {
+   "name": "/assets/textures/rock-surface/rock-surface_normal_1k.ktx2",
+   "start": 4207,
+   "end": 4399,
+   "kb": 269
+  }
+ ],
+ "slowest": [
+  {
+   "name": "/assets/textures/timber-weathered/timber-weathered_color_1k.ktx2",
+   "start": 4915,
+   "end": 6438,
+   "kb": 252
+  },
+  {
+   "name": "/assets/textures/timber-weathered/timber-weathered_normal_1k.ktx2",
+   "start": 4915,
+   "end": 6436,
+   "kb": 243
+  },
+  {
+   "name": "/src/anim/town/cat.ts",
+   "start": 4741,
+   "end": 5714,
+   "kb": 18
+  },
+  {
+   "name": "/src/anim/town/bell.ts",
+   "start": 4741,
+   "end": 5709,
+   "kb": 2
+  },
+  {
+   "name": "/src/anim/mithu/pose.ts",
+   "start": 4741,
+   "end": 5581,
+   "kb": 22
+  },
+  {
+   "name": "/src/anim/mithu/MithuAnimator.tsx",
+   "start": 4741,
+   "end": 5572,
+   "kb": 11
+  },
+  {
+   "name": "/src/anim/idle.ts",
+   "start": 4741,
+   "end": 5571,
+   "kb": 11
+  },
+  {
+   "name": "/src/world/config/houseOfFortune.json?import",
+   "start": 4741,
+   "end": 5565,
+   "kb": 12
+  }
+ ],
+ "longTasks": [
+  [
+   2680,
+   282
+  ],
+  [
+   4029,
+   281
+  ],
+  [
+   4900,
+   1355
+  ],
+  [
+   7156,
+   1460
+  ],
+  [
+   8686,
+   1309
+  ],
+  [
+   10092,
+   328
+  ],
+  [
+   10711,
+   2956
+  ],
+  [
+   13827,
+   266
+  ],
+  [
+   15334,
+   474
+  ],
+  [
+   18100,
+   1423
+  ],
+  [
+   19656,
+   221
+  ],
+  [
+   19935,
+   4201
+  ],
+  [
+   24585,
+   891
+  ],
+  [
+   25903,
+   3196
+  ],
+  [
+   29213,
+   2014
+  ],
+  [
+   31600,
+   1229
+  ],
+  [
+   33733,
+   371
+  ],
+  [
+   34253,
+   425
+  ],
+  [
+   34707,
+   2433
+  ],
+  [
+   37267,
+   207
+  ],
+  [
+   37574,
+   7071
+  ],
+  [
+   44645,
+   12735
+  ],
+  [
+   57435,
+   358
+  ],
+  [
+   57794,
+   612
+  ],
+  [
+   58684,
+   348
+  ]
+ ]
+}

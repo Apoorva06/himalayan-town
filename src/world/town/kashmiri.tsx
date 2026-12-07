@@ -68,6 +68,9 @@ export async function loadKashmiri(renderer?: THREE.WebGLRenderer): Promise<{ sc
   const res = await fetch(`${KASHMIRI_ROOT}/venue.json`).catch(() => null);
   if (!res?.ok || !(res.headers.get('content-type') ?? '').includes('json')) return null;
   const info = await res.json() as KashmiriInfo;
+  // the model and its lightmap are fetched together (load time L1, 7 Dec 2026: the lightmap used to start only after the
+  // 3.8 MB model had arrived and been parsed, making the hall the last venue in by about 7 s)
+  const lightMapLoad = info.lightmap ? new THREE.TextureLoader().loadAsync(`${KASHMIRI_ROOT}/${info.lightmap.file}`).catch(() => null) : Promise.resolve(null);
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${KASHMIRI_ROOT}/venue.glb`);
   const root = gltf.scene;
   const anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
@@ -79,7 +82,7 @@ export async function loadKashmiri(renderer?: THREE.WebGLRenderer): Promise<{ sc
 
   let lightMap: THREE.Texture | null = null;
   if (info.lightmap) {
-    lightMap = await new THREE.TextureLoader().loadAsync(`${KASHMIRI_ROOT}/${info.lightmap.file}`).catch(() => null);
+    lightMap = await lightMapLoad;
     if (lightMap) { lightMap.flipY = false; lightMap.colorSpace = THREE.SRGBColorSpace; lightMap.channel = 1; }
   }
   const lightMapIntensity = (info.lightmap?.scale ?? 1) * Math.PI;

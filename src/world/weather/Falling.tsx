@@ -4,8 +4,13 @@ import * as THREE from 'three';
 import { seeded } from '../seeded';
 import { TEST } from '../../app/testMode';
 
-export function Falling({ count, color, size, speed, area, height = 35 }: {
+/**
+ * Falling snow. `covered` (optional, stabilisation 7 Dec 2026): where a flake is under a roof (inside a building), it is not
+ * drawn there (moved below the ground until it falls clear), so no snow falls inside rooms or shops.
+ */
+export function Falling({ count, color, size, speed, area, height = 35, covered }: {
   count: number; color: string; size: number; speed: number; area: [number, number, number, number]; height?: number;
+  covered?: (x: number, y: number, z: number) => boolean;
 }) {
   const ref = useRef<THREE.Points>(null!);
   const positions = useMemo(() => {
@@ -18,14 +23,21 @@ export function Falling({ count, color, size, speed, area, height = 35 }: {
     }
     return a;
   }, [count, area, height]);
+  const realY = useMemo(() => Float32Array.from({ length: count }, (_, i) => positions[i * 3 + 1]), [count, positions]);
   useFrame((_, dt) => {
-    if (TEST) return;
     const p = ref.current.geometry.attributes.position as THREE.BufferAttribute;
+    if (TEST) {
+      // still frames for tests, but the indoor rule applies
+      if (covered) { for (let i = 0; i < count; i++) p.setY(i, covered(p.getX(i), realY[i], p.getZ(i)) ? -100 : realY[i]); p.needsUpdate = true; }
+      return;
+    }
     for (let i = 0; i < count; i++) {
-      let y = p.getY(i) - dt * speed;
+      let y = realY[i] - dt * speed;
       if (y < 0) y = height;
-      p.setY(i, y);
-      p.setX(i, p.getX(i) + Math.sin(y * 0.7 + i) * dt * 0.25);
+      realY[i] = y;
+      const x = p.getX(i) + Math.sin(y * 0.7 + i) * dt * 0.25;
+      p.setX(i, x);
+      p.setY(i, covered && covered(x, y, p.getZ(i)) ? -100 : y);
     }
     p.needsUpdate = true;
   });

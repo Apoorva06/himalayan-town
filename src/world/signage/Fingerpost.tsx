@@ -59,7 +59,16 @@ function armTexture(a: Arm, flip: boolean): THREE.CanvasTexture {
   let size = a.hi ? 40 : 46;
   while (g.measureText(a.en).width > right - left - 92 && size > 24) { size -= 2; g.font = `700 ${size}px Georgia, serif`; }
   g.fillText(a.en, left, a.hi ? 46 : H / 2);
-  if (a.hi) { g.font = '30px "Noto Sans Devanagari", "Nirmala UI", sans-serif'; g.fillStyle = '#e8d3a8'; g.fillText(a.hi, left, 92); }
+  if (a.hi) {
+    // fitted by its measured ink (Devanagari matras and descenders), never cropped: band y 72..118
+    let hs = 30; const font = () => `${hs}px "Noto Sans Devanagari", "Nirmala UI", sans-serif`;
+    g.font = font();
+    while (hs > 14) { const m = g.measureText(a.hi); if (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent <= 42 && m.width <= right - left - 92) break; hs -= 2; g.font = font(); }
+    const m = g.measureText(a.hi);
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#e8d3a8';
+    g.fillText(a.hi, left, 95 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    g.textBaseline = 'middle';
+  }
   g.textAlign = 'right'; g.font = '600 32px Georgia, serif'; g.fillStyle = '#ffd27a';
   g.fillText(`${a.metres} m`, right, H / 2);
   const t = new THREE.CanvasTexture(c);

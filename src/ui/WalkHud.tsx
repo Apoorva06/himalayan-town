@@ -43,7 +43,7 @@ export function WalkHud({ showNearby }: { showNearby: boolean }) {
       )}
       {place && <div style={{ marginTop: 10, fontSize: 18, color: '#ffd27a' }}>You are at: {place}</div>}
       {showNearby && nearby && <div aria-live="polite" style={{ marginTop: 4, fontSize: 15, color: '#f3e9d8' }}>Nearby: {nearby}</div>}
-      {WALK_HELP.enabled && <div style={{ marginTop: 4, fontSize: 14, color: '#cfe8c8' }}>Walking help (trial): click or tap the ground to walk there; any key stops it</div>}
+      {WALK_HELP.enabled && placesNow.list && <div style={{ marginTop: 4, fontSize: 14, color: '#cfe8c8' }}>Click or tap the ground to walk there · drag to look around · any key takes over</div>}
     </>
   );
 }

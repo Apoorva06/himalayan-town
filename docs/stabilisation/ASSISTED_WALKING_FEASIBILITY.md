@@ -139,3 +139,24 @@ Changes from the study, found while building the prototype:
 - Road help looks 3 m ahead along the road, so it starts round a bend before you drift off.
 - The window is 50°, not 35°.
 - Junctions: help stops only at a real fork (two roads both fit your heading). A side turning at right angles does not stop it.
+
+## Town-wide rollout (approved by the user 7 Dec 2026)
+
+- **On for everyone.** Settings has two switches, stored with the other settings in localStorage:
+  - **Assisted walking** (click or tap the ground to walk there);
+  - **Road help**.
+  `&assist=0` switches both off (development).
+- **Click or tap to walk, everywhere the walker can go:** the square, lanes and trails, every venue doorway and interior, the shop fronts, and the temple platform, steps and ramp (the ground-height hook). The map is baked from the same collision test as the walker, so anything walkable by keyboard is reachable by click.
+- **Road help** on every road and lane of the ground's path data:
+  - only while holding forward with no turn input;
+  - it switches off for 1.5 s whenever the visitor turns;
+  - nothing at forks;
+  - at most 0.6 rad/s of extra turn;
+  - no centring in the middle 60 % of a road.
+  - The window is **50°** with a 3 m look-ahead, not the 35° of the first study: with 35° and no look-ahead, the trial on the artisan street drifted off the road at its bend (on the road 69 % of the time, worse than no help at all).
+- **Drag to look round while walking** (mouse or one finger on the view): the camera orbits within its own arm (same collision). Pitch up and down is included. Two seconds after the last drag, while walking, it eases back behind the visitor; standing still, it stays where it was left.
+- **Phone:** the joystick and buttons are HTML above the canvas, so their touches never reach the tap or drag handlers. A second finger (pinch) cancels a tap or drag. A tap is a press shorter than 300 ms that moves less than 6 px.
+- **Fixes found during the rollout validation:**
+  - **Re-bake after late venues:** the far venues (L2) arrive after the reveal and the map is baked again. The previous answers now stay usable during the re-bake, so clicks no longer fail meanwhile.
+  - **A* heuristic:** weighted ×1.3, so a long route to a narrow door no longer floods 400k cells and gives up.
+  - **The stream's walking test:** it now answers at once far from the water (a 5 m reach grid). The map bake went from 9.4 s to 2.5 s of CPU on the laptop.

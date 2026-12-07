@@ -112,8 +112,8 @@ function parrot(g: CanvasRenderingContext2D, x: number, y: number, s: number, fl
   g.restore();
 }
 
-function text(g: CanvasRenderingContext2D, s: string, x: number, y: number, font: string, colour: string, align: CanvasTextAlign = 'center', shadow = true) {
-  g.font = font; g.textAlign = align; g.textBaseline = 'middle';
+function text(g: CanvasRenderingContext2D, s: string, x: number, y: number, font: string, colour: string, align: CanvasTextAlign = 'center', shadow = true, baseline: CanvasTextBaseline = 'middle') {
+  g.font = font; g.textAlign = align; g.textBaseline = baseline;
   if (shadow) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillText(s, x + 2, y + 2); }
   g.fillStyle = colour; g.fillText(s, x, y);
 }
@@ -178,8 +178,10 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
       woodPanel(g, w, h, P.walnut, name.length * 7, 0.15);
       brassBorder(g, w, h, 10, 4);
       // two rows (English above Devanagari) with comfortable margins inside the brass border
-      fitText(g, S.rooms[room].en, w / 2, h * 0.36, 58, SERIF, P.parchment, w - 70);
-      fitText(g, S.rooms[room].hi, w / 2, h * 0.72, 54, SERIF, P.brass, w - 70);
+      // each row in its own band inside the border (14 px), sized by its real ink so neither row is ever cut
+      const top = 18, mid = h * 0.47, bottom = h - 16;
+      fitText(g, S.rooms[room].en, w / 2, (top + mid) / 2, 58, SERIF, P.parchment, w - 70, mid - top);
+      fitText(g, S.rooms[room].hi, w / 2, (mid + bottom) / 2, 54, SERIF, P.brass, w - 70, bottom - mid);
     });
   }
   within('serving', (w, h) => {
@@ -258,11 +260,31 @@ export function drawSignAtlas(canvas: HTMLCanvasElement): void {
   });
 }
 
-/** One centred line, scaled down horizontally only if it would not fit maxW (never cut). */
-function fitText(g: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, font: string, colour: string, maxW: number) {
-  g.font = `400 ${size}px ${font}`;
-  const k = Math.min(1, maxW / g.measureText(s).width);
-  g.save(); g.translate(x, 0); g.scale(k, 1); text(g, s, 0, y, `400 ${size}px ${font}`, colour); g.restore();
+/**
+ * One centred line that always fits its box (never cut): its real ink extent is measured (actualBoundingBoxAscent and
+ * Descent, which for Devanagari include the matras above the shirorekha and the descenders below), the size is reduced
+ * until the line fits maxW by maxH with `pad` pixels to spare, and it is centred on y by its ink, not its font box.
+ * maxH defaults to 1.25 x size (the old behaviour for wide boxes). Stabilisation, 7 Dec 2026: "ज्योतिष परामर्श" was cut
+ * at the bottom of the hanging astrology board.
+ */
+function fitText(g: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, font: string, colour: string, maxW: number, maxH = size * 1.25, pad = 4) {
+  let sz = size, m: TextMetrics;
+  for (;;) {
+    g.font = `400 ${sz}px ${font}`;
+    m = g.measureText(s);
+    const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    if ((h <= maxH - 2 * pad && m.width <= maxW) || sz <= 12) break;
+    // shrink towards the height that fits; width is handled below by a gentle horizontal squeeze (at most 12 %)
+    if (h > maxH - 2 * pad) sz = Math.max(12, Math.floor(sz * Math.min(0.97, (maxH - 2 * pad) / h)));
+    else if (m.width > maxW / 0.88) sz = Math.max(12, Math.floor(sz * 0.97));
+    else break;
+  }
+  const k = Math.min(1, maxW / m.width);
+  // centre the ink on y: with textBaseline 'middle', the ink's middle sits (descent - ascent) / 2 below y
+  const dy = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  g.save(); g.translate(x, 0); g.scale(k, 1);
+  text(g, s, 0, y + dy, `400 ${sz}px ${font}`, colour, 'center', true, 'alphabetic');
+  g.restore();
 }
 
 function wrap(g: CanvasRenderingContext2D, s: string, x: number, y: number, maxW: number, lh: number, colour: string) {

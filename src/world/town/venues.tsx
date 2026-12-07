@@ -168,7 +168,10 @@ const LOADERS: Record<string, Loader> = {
         // the hall's ceiling (camera stays under it; for later room work)
         rooms: [{ box: { x: 0, z: -10.4, hw: 7, hd: 4.4, rot: 0 }, ceiling: 4.1 }],
         // the hall for the shared camera: its nav boxes carry real heights (columns, lanterns), so they count inside too
-        cameraRooms: [{ room: { id: 'kashmiriHall', minX: -7, maxX: 7, minZ: -14.8, maxZ: -6, ceiling: 4.1, townSolids: true, distance: 3.0, height: 2.2 }, doors: [] }],
+        // its doorway (venue.json nav: 'hall doorway' x -3.3..3.3, the lintel from Blender y 5.33..5.8 = three.js z -5.8..-5.33,
+        // underside 3.04 m): without it a visitor standing in the doorway pinned the camera to the room's edge (the snap to the eyes)
+        cameraRooms: [{ room: { id: 'kashmiriHall', minX: -7, maxX: 7, minZ: -14.8, maxZ: -6, ceiling: 4.1, townSolids: true, distance: 3.0, height: 2.2 },
+          doors: [{ room: 'kashmiriHall', name: 'hall', normal: 'z', outer: -5.33, inward: -1, wall: 0.67, span: [-3.3, 3.3], top: 3.0 }] }],
       },
       lights: lampSources(loaded.info.lights),
       data: { targets: loaded.info.nav.targets, surfaces: loaded.info.nav.surfaces, soft: loaded.info.nav.soft, spawn: loaded.info.nav.spawn, doorY: loaded.info.nav.doorY },
@@ -244,13 +247,16 @@ export const VENUE_IDS = Object.keys(LOADERS);
 const mounted = new Set<string>();
 export const mountedVenues: ReadonlySet<string> = mounted;
 const mountListeners = new Set<() => void>();
+/** When each venue mounted (ms since the page started; the load-time analysis). */
+export const venueMountedAt: Record<string, number> = {};
 function Mounted({ id }: { id: string }) {
-  useEffect(() => { mounted.add(id); mountListeners.forEach((l) => l()); }, [id]);
+  useEffect(() => { mounted.add(id); venueMountedAt[id] = Math.round(performance.now()); mountListeners.forEach((l) => l()); }, [id]);
   return null;
 }
-/** Resolves when every present venue has mounted (or after the timeout, so a slow venue never holds the town back). */
-export async function venuesMounted(timeoutMs: number): Promise<void> {
-  const present = (await Promise.all(VENUE_IDS.map(async (id) => ((await loadVenue(id)) ? id : null)))).filter(Boolean) as string[];
+/** Resolves when every present venue (of `only`, default all) has mounted, or after the timeout (a slow venue never holds
+ * the town back). */
+export async function venuesMounted(timeoutMs: number, only: readonly string[] = VENUE_IDS): Promise<void> {
+  const present = (await Promise.all(only.map(async (id) => ((await loadVenue(id)) ? id : null)))).filter(Boolean) as string[];
   await new Promise<void>((resolve) => {
     const check = () => { if (present.every((id) => mounted.has(id))) { mountListeners.delete(check); resolve(); } };
     mountListeners.add(check);
@@ -276,6 +282,12 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { fa
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
+/**
+ * Venues the town prepares after it is shown (load time L2): their groups stay hidden until their shaders are compiled
+ * (NewTown), then appear. Keyed by building id.
+ */
+export const venueGate = { deferred: new Set<string>() };
+
 /** The group that carries a venue from its native pose to its live layout spot (follows the placement tool). */
 function Carried({ building, native, ownDetail, children }: { building: TownBuilding; native: VenueColliders['native']; ownDetail?: boolean; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null!);
@@ -292,7 +304,7 @@ function Carried({ building, native, ownDetail, children }: { building: TownBuil
     return useTown.subscribe((s, p) => { if (s.version !== p.version) apply(); });
   }, [building.id, native]);
   useDetailCulling(ref, building.id, !ownDetail);
-  return <group ref={ref} name={`venue-${building.id}`}>{children}</group>;
+  return <group ref={ref} name={`venue-${building.id}`} visible={!venueGate.deferred.has(building.id)}>{children}</group>;
 }
 
 /**

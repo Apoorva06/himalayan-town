@@ -7,7 +7,11 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { LightDirector } from './lightDirector';
 import { QUALITY_AT_START } from '../../app/settings/quality';
 import { prepareLibraryProp } from './prepareLibraryProp';
+import { stabiliseMaterials } from './stabiliseMaterials';
+/** Anisotropic filtering for the town's textures: up to 8 (what the device allows). */
+const ANISO = (gl: { capabilities: { getMaxAnisotropy: () => number } }) => Math.min(8, gl.capabilities.getMaxAnisotropy());
 import type * as THREE from 'three';
+import { SPAWN } from '../config/landmarks';
 import { Mountains } from '../terrain/Mountains';
 import { Entrance } from '../landmarks/Entrance';
 import { Shop } from '../buildings/Shop';
@@ -20,8 +24,8 @@ import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
-import { blocked, boxesNear, setCollisionWorld, type Circle } from '../../physics/collision';
-import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
+import { blocked, boxesNear, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
+import { cameraDoors, cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { setWalkWorld } from '../../nav/walkHelp';
 import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
@@ -29,7 +33,8 @@ import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
 import { setGroundProvider } from '../../physics/ground';
 import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
-import { buildTownCollision, townCameraSolid } from './colliders';
+import { buildTownCollision, footprintBox, townCameraSolid } from './colliders';
+import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
@@ -38,7 +43,7 @@ import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
-import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venuesMounted, type LoadedVenue, type ShopKit } from './venues';
+import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venueGate, venuesMounted, VENUE_IDS, type LoadedVenue, type ShopKit } from './venues';
 import { loadHouse } from './houseAssets';
 import { preloadLooks } from './lookMaterials';
 import type { HouseModel } from './layout';
@@ -82,7 +87,10 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
 let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
-export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0 };
+export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0, loadPhases: {} as Record<string, number> };
+
+/** Venues further than this from the arrival are prepared after the town is shown (load time L2). */
+const FAR_FROM_ARRIVAL = 60;
 
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
@@ -143,7 +151,7 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     // walking help (prototype): the nav grid is baked from this same collision world; the roads from the ground shown
     setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })));
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
-    townCamera.solid = (x, y, z) => townCameraSolid(boxesNear(x, z), x, y, z); // grid: only the boxes near the point (A2)
+    townCamera.solid = (x, y, z, sight) => townCameraSolid(boxesNear(x, z), x, y, z, 0.3, sight); // grid: only the boxes near the point (A2)
     // the shared camera's rooms and doors, from every venue present (B1): one camera system, no venue camera code
     setCameraRooms({ rooms: built.cameraRooms.map((c) => c.room), doors: built.cameraRooms.flatMap((c) => c.doors) });
     for (const [id, v] of Object.entries(venues.current)) {
@@ -214,18 +222,57 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
     let live = true;
     const models = [...new Set(INITIAL_BUILDINGS.filter((b) => b.kind === 'house').map((b) => b.model as HouseModel))];
     const started = performance.now();
-    Promise.all([...models.map(loadHouse), preloadLooks(), venuesMounted(25000), loadShopKit()])
+    // load time L2 (7 Dec 2026): venues far from the arrival are prepared after the town is shown. Their groups stay hidden
+    // (venueGate) until their shaders have compiled in the background, then they appear; until then the HUD says
+    // "still lighting distant lanterns…". The near town is walkable sooner.
+    const far = useTown.getState().buildings.filter((b) => b.venue && Math.hypot(b.x - SPAWN.x, b.z - SPAWN.z) > FAR_FROM_ARRIVAL);
+    far.forEach((b) => venueGate.deferred.add(b.id));
+    const nearIds = VENUE_IDS.filter((id) => !far.some((b) => b.venue === id));
+    // load phases, timed for the load-time analysis (townStats.loadPhases, ms since the page started)
+    const at = (name: string) => <T,>(v: T) => { townStats.loadPhases[name] = Math.round(performance.now()); return v; };
+    townStats.loadPhases.revealStart = Math.round(started);
+    Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000, nearIds).then(at('venues')), loadShopKit().then(at('shops'))])
       .then(() => new Promise((r) => setTimeout(r, 300))) // two frames for the batches and venue boundaries to commit
       .then(async () => {
         if (!live || !group.current) return;
         setFrameloop('never');
         townStats.transmissionStripped += prepareLibraryProp(group.current);
+        stabiliseMaterials(group.current, ANISO(gl), QUALITY_AT_START.antialias); // edges and textures against shimmer
         director.collect(group.current);
         group.current.visible = true;
+        at('compileStart')(0);
         await gl.compileAsync(scene, camera);
+        at('compiled')(0);
         townStats.revealMs = Math.round(performance.now() - started);
       })
-      .finally(() => { if (!live) return; if (group.current) group.current.visible = true; setFrameloop('always'); useTown.setState({ revealed: true }); });
+      .finally(() => {
+        if (!live) return;
+        if (group.current) group.current.visible = true;
+        setFrameloop('always');
+        useTown.setState({ revealed: true, distantPending: far.length });
+        // the far venues, one at a time: wait until mounted, compile hidden (with the town's lights), then show
+        (async () => {
+          for (const b of far) {
+            await venuesMounted(60000, [b.venue!]);
+            const g = scene.getObjectByName(`venue-${b.id}`);
+            if (g && live) {
+              townStats.transmissionStripped += prepareLibraryProp(g);
+              stabiliseMaterials(g, ANISO(gl), QUALITY_AT_START.antialias);
+              director.collect(g);
+              // compiled while the town keeps running: the venue's meshes go on a layer the camera does not draw (compile
+              // still sees them), so nothing is drawn half-ready and no frame waits for a shader
+              const masks = new Map<THREE.Object3D, number>();
+              g.traverse((o) => { if ((o as THREE.Mesh).isMesh || (o as THREE.Points).isPoints || (o as THREE.Sprite).isSprite) { masks.set(o, o.layers.mask); o.layers.set(31); } });
+              g.visible = true;
+              await gl.compileAsync(g, camera, scene).catch(() => {});
+              masks.forEach((m, o) => { o.layers.mask = m; });
+            }
+            venueGate.deferred.delete(b.id);
+            useTown.setState((s) => ({ distantPending: Math.max(0, s.distantPending - 1) }));
+          }
+          at('distantReady')(0);
+        })();
+      });
     return () => { live = false; };
   }, [gl, scene, camera, setFrameloop, group, director]);
 }
@@ -236,16 +283,24 @@ export function NewTown() {
   const director = useMemo(() => new LightDirector(QUALITY_AT_START.lightPool), []); // fixed per session (fix 8)
   useReveal(gate, director);
   const tick = useRef(0);
+  const gl = useThree((st) => st.gl);
   useFrame(({ camera }, dt) => {
     if (tick.current++ % 120 === 0 && gate.current?.visible) {
       // things added later (a late venue, a prop model): no transmission glass, and their lights join the director
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
+      stabiliseMaterials(gate.current, ANISO(gl), QUALITY_AT_START.antialias);
       director.collect(gate.current);
     }
     if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());
   });
   if (TEST) Object.assign((window as unknown as { __town: object }).__town, {
     director,
+    // test only: every camera-room door as world points 1.2 m outside and 1.2 m inside its opening (the validation walks)
+    doorsWorld: () => cameraRooms().flatMap((r) => cameraDoors().filter((d) => d.room === r.id).map((d) => {
+      const mid = (d.span[0] + d.span[1]) / 2, w = r.toWorld ?? ((x: number, z: number) => ({ x, z }));
+      const at = (k: number) => (d.normal === 'x' ? w(d.outer + d.inward * k, mid) : w(mid, d.outer + d.inward * k));
+      return { room: r.id, door: d.name, outside: at(-1.2), inside: at(d.wall + 1.2) };
+    })),
     // test only: a venue's native world point (where it was built) at its spot in the town shown
     toTown: async (id: string, x: number, z: number) => {
       const v = await loadVenue(id), b = useTown.getState().buildings.find((q) => q.venue === id);
@@ -301,7 +356,7 @@ export function NewTown() {
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
-      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} />}
+      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} covered={underRoof} />}
       </group>
     </>
   );
@@ -323,6 +378,22 @@ function lightFocus() {
   const room = best;
   focus.inRoom = room ? (x, _y, z) => { const l = room.toLocal ? room.toLocal(x, z) : { x, z }; return l.x > room.minX - 0.3 && l.x < room.maxX + 0.3 && l.z > room.minZ - 0.3 && l.z < room.maxZ + 0.3; } : undefined;
   return focus;
+}
+
+/**
+ * Under a roof (stabilisation, 7 Dec 2026): inside any building's footprint, below its roof. The falling snow is not drawn
+ * there, so no snow falls inside rooms, shops or the venues. Footprints come from the live building list (a grid, rebuilt
+ * when buildings move).
+ */
+let roofGrid: { grid: Grid<OrientedBox & { top: number }>; version: number } | null = null;
+function underRoof(x: number, y: number, z: number): boolean {
+  const v = useTown.getState().version;
+  if (!roofGrid || roofGrid.version !== v) {
+    const boxes = useTown.getState().buildings.map((b) => ({ ...footprintBox(b, 0.3), top: b.kind === 'house' ? (CAMERA_TOP[b.model ?? ''] ?? 9) : b.kind === 'shop' ? 7 : 12 }));
+    roofGrid = { grid: buildGrid(boxes, obbExtent, 0), version: v };
+  }
+  for (const o of nearby(roofGrid.grid, x, z)) if (y < o.top && obbDistance(o, x, z) === 0) return true;
+  return false;
 }
 
 /** Kept for tests: is a point on a road? */

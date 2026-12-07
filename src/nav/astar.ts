@@ -8,13 +8,17 @@ import { centreOf, cellOf, nearestWalkable, walkable, type NavGrid } from './nav
 const SQRT2 = Math.SQRT2;
 const WALL_COST = [2.5, 1.2, 0.4, 0, 0]; // extra cost per step at clearance 0..4 cells (0 never happens on walkable cells)
 
-export function findPath(g: NavGrid, from: [number, number], to: [number, number], maxNodes = 400000): [number, number][] | null {
+/** The heuristic is weighted a little (1.3): routes may be up to about 30 % longer than the very best in the worst case, but
+ * the search no longer floods the town round the wall-clearance costs (a 45 m route to a narrow door used to visit 400k
+ * cells and give up). */
+const H_WEIGHT = 1.3;
+export function findPath(g: NavGrid, from: [number, number], to: [number, number], maxNodes = g.nx * g.nz): [number, number][] | null {
   const s = nearestWalkable(g, from[0], from[1], 1), t = nearestWalkable(g, to[0], to[1], 2);
   if (!s || !t) return null;
   const { nx } = g, start = s[1] * nx + s[0], goal = t[1] * nx + t[0];
   const gScore = new Float32Array(g.nx * g.nz).fill(Infinity), came = new Int32Array(g.nx * g.nz).fill(-1);
   const heap = new MinHeap();
-  const h = (k: number) => { const dx = Math.abs((k % nx) - t[0]), dz = Math.abs(((k / nx) | 0) - t[1]); return Math.max(dx, dz) + (SQRT2 - 1) * Math.min(dx, dz); };
+  const h = (k: number) => { const dx = Math.abs((k % nx) - t[0]), dz = Math.abs(((k / nx) | 0) - t[1]); return H_WEIGHT * (Math.max(dx, dz) + (SQRT2 - 1) * Math.min(dx, dz)); };
   gScore[start] = 0; heap.push(start, h(start));
   let visited = 0;
   while (heap.size) {

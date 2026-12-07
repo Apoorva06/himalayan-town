@@ -99,20 +99,20 @@ function analyse(tr) {
   const dur = (tr.at(-1)[0] - tr[0][0]) / 1000
   const dist = tr.map((f) => Math.hypot(f[5] - f[2], f[7] - f[3]))
   let zig = 0, jumps = 0, worst = 0, yMin = 99, yMax = -99, hidden = 0
-  const ex = []
+  const ex = [], jx = []
   for (let i = 2; i < tr.length; i++) {
     const d1 = dist[i - 1] - dist[i - 2], d2 = dist[i] - dist[i - 1]
     if (Math.sign(d1) !== Math.sign(d2) && Math.abs(d1) > 0.02 && Math.abs(d2) > 0.02) { zig++; if (ex.length < 5) ex.push({ i, x: +tr[i][2].toFixed(2), z: +tr[i][3].toFixed(2), h: +tr[i][4].toFixed(2), d: +dist[i].toFixed(2), d1: +d1.toFixed(3), d2: +d2.toFixed(3) }) }
     // a jump: the camera moving much more than the visitor did this frame
     const step = Math.max(Math.abs(d2), Math.abs(tr[i][6] - tr[i - 1][6]))
-    if (step > 0.15) jumps++
+    if (step > 0.15) { jumps++; if (jx.length < 6) jx.push({ i, x: +tr[i][2].toFixed(2), z: +tr[i][3].toFixed(2), h: +tr[i][4].toFixed(2), from: +dist[i - 1].toFixed(2), to: +dist[i].toFixed(2), y: +tr[i][6].toFixed(2) }) }
     worst = Math.max(worst, step)
   }
   for (const f of tr) { yMin = Math.min(yMin, f[6]); yMax = Math.max(yMax, f[6]); hidden += f[8] }
   return {
     frames: tr.length, seconds: +dur.toFixed(1), fps: +(tr.length / dur).toFixed(1),
     p50: +q(0.5).toFixed(1), p95: +q(0.95).toFixed(1), p99: +q(0.99).toFixed(1), max: +ft.at(-1).toFixed(1), spikes,
-    cam: { zigzags: zig, jumps, worstExtraStep: +worst.toFixed(2), dist: [+Math.min(...dist).toFixed(2), +Math.max(...dist).toFixed(2)], y: [+yMin.toFixed(2), +yMax.toFixed(2)], hiddenAvatarFrames: hidden, examples: ex },
+    cam: { zigzags: zig, jumps, worstExtraStep: +worst.toFixed(2), dist: [+Math.min(...dist).toFixed(2), +Math.max(...dist).toFixed(2)], y: [+yMin.toFixed(2), +yMax.toFixed(2)], hiddenAvatarFrames: hidden, examples: ex, jumpExamples: jx },
   }
 }
 

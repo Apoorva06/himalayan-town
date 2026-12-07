@@ -854,9 +854,9 @@ export function buildHouse(): Built {
   // with a small brass lantern above each door so the doors read as lit entrances
   for (const d of HOF.doors) {
     // directly over the lintel, in front of the overdoor carving: the line of sight from the entrance passes under the beam
-    const x = (d.x0 + d.x1) / 2, y = d.height + 0.31, zf = BODY_FRONT + 0.11;
-    kit.add('veranda', 'carved', block(x - 0.45, x + 0.45, y - 0.15, y + 0.15, BODY_FRONT + 0.08, zf - 0.003));
-    signs.push({ region: d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro', w: 0.84, h: 0.24, x, y, z: zf, ry: 0 });
+    // one name board per door (stabilisation, 7 Dec 2026): the plaque on the lintel stacked under the hanging board below,
+    // two of the same sign over one door; the hanging board reads better from the veranda, so the lintel one is gone
+    const x = (d.x0 + d.x1) / 2;
     for (const sx of [-1, 1]) {
       const lx = x + sx * 0.62;
       kit.add('veranda', 'iron', block(lx - 0.01, lx + 0.01, 2.02, 2.04, BODY_FRONT, BODY_FRONT + 0.16));

@@ -223,11 +223,8 @@ export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = 
       add(block(cx - winW / 2 - 0.08, cx + winW / 2 + 0.08, winY + winH / 2, winY + winH / 2 + 0.1, wallZ - 0.02, wallZ + 0.06), 'carved');
       add(block(cx - winW / 2 - 0.06, cx + winW / 2 + 0.06, winY - winH / 2 - 0.07, winY - winH / 2, wallZ - 0.02, wallZ + 0.1), 'carved');
       for (const x of [cx - winW / 2 - 0.04, cx + winW / 2 + 0.04]) add(block(x - 0.04, x + 0.04, winY - winH / 2, winY + winH / 2, wallZ - 0.02, wallZ + 0.04), 'carved');
-      if (st.loft === 'lattice') lattice.push({ x: cx, y: winY, z: wallZ - 0.035, w: winW, h: winH });   // pinjrakari (Shop.tsx)
-      else {
-        for (let i = 1; i < 4; i++) add(block(cx - winW / 2 + (winW * i) / 4 - 0.015, cx - winW / 2 + (winW * i) / 4 + 0.015, winY - winH / 2, winY + winH / 2, wallZ - 0.04, wallZ - 0.01), 'timberDark');
-        add(block(cx - winW / 2, cx + winW / 2, winY - 0.015, winY + 0.015, wallZ - 0.04, wallZ - 0.01), 'timberDark');
-      }
+      // no bars across the upper windows (user, 7 Dec 2026: "remove bars from the shops"): no pinjrakari lattice, no glazing
+      // bars; the window is clear, framed by its carved surround, and its warm glow reads from the street
       setBevel(0);
       add(block(cx - winW / 2 - 0.06, cx + winW / 2 + 0.06, winY - winH / 2 + 0.005, winY - winH / 2 + 0.05, wallZ, wallZ + 0.12), 'snow', '#ffffff', 'snow');
       // a winter flower box under the upper windows (evergreen sprigs, red berries); the garden has its own
@@ -446,9 +443,9 @@ export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = 
     for (const [ax, az, bx, bz] of panes) {
       const len = Math.hypot(bx - ax, bz - az), ang = Math.atan2(bz - az, bx - ax), mx = (ax + bx) / 2, mz = (az + bz) / 2;
       add(quad(len, y1 - y0, 0, 0, 0).rotateY(-ang).translate(mx, (y0 + y1) / 2, mz), 'glass', '#ffffff', 'interior', false);
-      const cols = Math.max(1, Math.round(len / (bay ? 0.32 : 0.26))), rows = bay ? 3 : 4;
-      for (let i = 0; i <= cols; i++) add(block(-0.018, 0.018, y0, y1, -0.03, 0.03).rotateY(-ang).translate(ax + ((bx - ax) * i) / cols, 0, az + ((bz - az) * i) / cols), 'carved', doorPaint, 'interior');
-      for (let j = 0; j <= rows; j++) { const yy = y0 + ((y1 - y0) * j) / rows; add(block(-len / 2, len / 2, yy - 0.015, yy + 0.015, -0.03, 0.03).rotateY(-ang).translate(mx, 0, mz), 'carved', doorPaint, 'interior'); }
+      // only the pane's frame (its edges), no glazing bars across it (user, 7 Dec 2026): the goods read from the street
+      for (const i of [0, 1]) add(block(-0.025, 0.025, y0, y1, -0.03, 0.03).rotateY(-ang).translate(ax + (bx - ax) * i, 0, az + (bz - az) * i), 'carved', doorPaint, 'interior');
+      for (const yy of [y0, y1]) add(block(-len / 2, len / 2, yy - 0.02, yy + 0.02, -0.03, 0.03).rotateY(-ang).translate(mx, 0, mz), 'carved', doorPaint, 'interior');
     }
     if (bay) {
       // the bay's sill and little roof, with snow

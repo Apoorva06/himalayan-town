@@ -1,0 +1,250 @@
+{
+ "domContentLoaded": 1554,
+ "revealed": 57746,
+ "phases": {
+  "revealStart": 8682,
+  "shops": 19701,
+  "looks": 20816,
+  "houses": 26790,
+  "venues": 35364,
+  "compileStart": 35690,
+  "compiled": 55719
+ },
+ "venues": {
+  "mountain_table": 12629,
+  "international_cafe": 12630,
+  "chitthi_ghar": 16332,
+  "temple": 16498,
+  "fortune_cabin": 19790,
+  "kashmiri_hall": 35361
+ },
+ "requests": 227,
+ "totalMB": 47,
+ "jsModules": 16,
+ "biggest": [
+  {
+   "name": "/assets/venues/kashmiri/venue.glb",
+   "start": 12748,
+   "end": 22375,
+   "kb": 3792
+  },
+  {
+   "name": "/assets/textures/stone-grey/stone-grey_normal_1k.ktx2",
+   "start": 2939,
+   "end": 4335,
+   "kb": 1106
+  },
+  {
+   "name": "/assets/textures/fortune/tarot-rws-atlas.ktx2",
+   "start": 19786,
+   "end": 23399,
+   "kb": 934
+  },
+  {
+   "name": "/assets/models/houses/tower_a_far.glb",
+   "start": 8652,
+   "end": 12148,
+   "kb": 867
+  },
+  {
+   "name": "/assets/textures/ground-forest/ground-forest_normal_1k.jpg",
+   "start": 5116,
+   "end": 5501,
+   "kb": 783
+  },
+  {
+   "name": "/assets/models/houses/house_2f_a_far.glb",
+   "start": 8640,
+   "end": 11067,
+   "kb": 719
+  },
+  {
+   "name": "/assets/models/houses/farmhouse_garden_far.glb",
+   "start": 8644,
+   "end": 11490,
+   "kb": 717
+  },
+  {
+   "name": "/assets/models/houses/tower_a_lod0.glb",
+   "start": 8651,
+   "end": 12070,
+   "kb": 715
+  },
+  {
+   "name": "/assets/models/houses/farmhouse_garden_lod0.glb",
+   "start": 8642,
+   "end": 11184,
+   "kb": 696
+  },
+  {
+   "name": "/assets/venues/kashmiri/lightmap.webp",
+   "start": 26855,
+   "end": 34021,
+   "kb": 648
+  },
+  {
+   "name": "/assets/models/houses/cottage_a_far.glb",
+   "start": 8618,
+   "end": 8994,
+   "kb": 621
+  },
+  {
+   "name": "/assets/models/buildings/cafe_international.glb",
+   "start": 12002,
+   "end": 14644,
+   "kb": 598
+  }
+ ],
+ "slowest": [
+  {
+   "name": "/assets/venues/kashmiri/lightmap.webp",
+   "start": 26855,
+   "end": 34021,
+   "kb": 648
+  },
+  {
+   "name": "/assets/textures/stone-rustic/stone-rustic_normal_1k.jpg",
+   "start": 15488,
+   "end": 33864,
+   "kb": 550
+  },
+  {
+   "name": "/assets/textures/crochet/five_card.png",
+   "start": 20658,
+   "end": 33846,
+   "kb": 51
+  },
+  {
+   "name": "/assets/textures/crochet/rose_card.png",
+   "start": 20658,
+   "end": 33827,
+   "kb": 53
+  },
+  {
+   "name": "/assets/textures/crochet/stitch_normal.png",
+   "start": 20657,
+   "end": 33816,
+   "kb": 174
+  },
+  {
+   "name": "/assets/textures/crochet/stitch_color.png",
+   "start": 20657,
+   "end": 33792,
+   "kb": 74
+  },
+  {
+   "name": "/assets/textures/stone-rustic/stone-rustic_orm_1k.jpg",
+   "start": 15488,
+   "end": 33783,
+   "kb": 194
+  },
+  {
+   "name": "/assets/textures/stone-rustic/stone-rustic_color_1k.jpg",
+   "start": 15487,
+   "end": 33771,
+   "kb": 255
+  }
+ ],
+ "longTasks": [
+  [
+   1352,
+   203
+  ],
+  [
+   2283,
+   298
+  ],
+  [
+   2757,
+   373
+  ],
+  [
+   3537,
+   1578
+  ],
+  [
+   6954,
+   1753
+  ],
+  [
+   8946,
+   700
+  ],
+  [
+   10477,
+   1872
+  ],
+  [
+   12808,
+   2679
+  ],
+  [
+   15690,
+   420
+  ],
+  [
+   16315,
+   628
+  ],
+  [
+   17031,
+   275
+  ],
+  [
+   17698,
+   205
+  ],
+  [
+   18621,
+   846
+  ],
+  [
+   19882,
+   777
+  ],
+  [
+   20914,
+   1441
+  ],
+  [
+   22895,
+   1893
+  ],
+  [
+   24790,
+   231
+  ],
+  [
+   25356,
+   226
+  ],
+  [
+   27250,
+   2020
+  ],
+  [
+   30271,
+   205
+  ],
+  [
+   32670,
+   710
+  ],
+  [
+   34051,
+   794
+  ],
+  [
+   35674,
+   2257
+  ],
+  [
+   37931,
+   17743
+  ],
+  [
+   55811,
+   1663
+  ]
+ ]
+}
