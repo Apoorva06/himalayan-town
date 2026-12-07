@@ -25,13 +25,52 @@ export interface BindResult { found: number; cleanup: Cleanup; note?: string }
 export interface PatchItem {
   select: Select
   sway?: Omit<SwayDef, 'kind'>; flicker?: Omit<FlickerDef, 'kind'>; twinkle?: { depth: number; rate: number }
-  pivot?: 'top'; groupBy?: 'parent' | 'instance'; minY?: number; phase?: 'origin' | 'pivot' | 'vertex'
-  /** with sway: flicker only the meshes whose material name contains this (the glass or flame of a lantern) */
+  pivot?: 'top'; groupBy?: 'parent' | 'instance'; minY?: number; phase?: 'origin' | 'pivot' | 'vertex' | 'cluster'
+  /** a fixed sway pivot in every mesh's own (instance) space, e.g. the hook under a lamp post's cap */
+  pivotAt?: [number, number, number]
+  /** with sway: flicker only the meshes whose material name matches this (regex: the glass or flame of a lantern) */
   flickerMaterial?: string
   /** with flicker: the flame meshes also breathe and lean (fraction of their height, e.g. 0.12) */
   wobble?: number
   /** with flicker: dim the whole surface with the flame (see AmbientPatch.flickerWhole) */
   whole?: boolean
+  /** with wobble: only meshes whose material name matches this regex wobble (the flame, not its glass) */
+  wobbleMaterial?: string
+}
+
+/** One random 0..1 phase per separate lamp in a merged mesh: vertices joined through a 12 cm grid share it. */
+export function clusterPhases(g: THREE.BufferGeometry, cell = 0.12): THREE.BufferAttribute {
+  return clusters(g, cell).phase
+}
+
+/** The clusters of a merged mesh: a phase per lamp, and each lamp's root (bottom centre) and height. */
+export function clusters(g: THREE.BufferGeometry, cell = 0.12): { phase: THREE.BufferAttribute; root: THREE.BufferAttribute } {
+  const pos = g.getAttribute('position'), n = pos.count, key = (x: number, y: number, z: number) => `${x},${y},${z}`
+  const cells = new Map<string, number[]>()
+  for (let i = 0; i < n; i++) {
+    const k = key(Math.floor(pos.getX(i) / cell), Math.floor(pos.getY(i) / cell), Math.floor(pos.getZ(i) / cell))
+    let l = cells.get(k); if (!l) cells.set(k, (l = [])); l.push(i)
+  }
+  const out = new Float32Array(n), root = new Float32Array(n * 4), seen = new Set<string>()
+  let c = 0
+  for (const start of cells.keys()) {
+    if (seen.has(start)) continue
+    const ph = (c++ * 0.618034) % 1, stack = [start]
+    seen.add(start)
+    const members: number[] = []
+    while (stack.length) {
+      const k = stack.pop()!, [x, y, z] = k.split(',').map(Number)
+      for (const i of cells.get(k)!) { out[i] = ph; members.push(i) }
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        const nk = key(x + dx, y + dy, z + dz)
+        if (cells.has(nk) && !seen.has(nk)) { seen.add(nk); stack.push(nk) }
+      }
+    }
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity
+    for (const i of members) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); z0 = Math.min(z0, z); z1 = Math.max(z1, z) }
+    for (const i of members) root.set([(x0 + x1) / 2, y0, (z0 + z1) / 2, Math.max(1e-3, y1 - y0)], i * 4)
+  }
+  return { phase: new THREE.BufferAttribute(out, 1), root: new THREE.BufferAttribute(root, 4) }
 }
 
 /** A flame mesh's root and height in its own (instance) space: the bottom centre of its geometry's bounds. */
@@ -51,21 +90,23 @@ export function bindPatch(venue: THREE.Object3D, item: PatchItem): BindResult {
   for (const m of meshes) {
     const orig = m.material
     const one = (Array.isArray(orig) ? orig[0] : orig) as THREE.MeshStandardMaterial
-    if (!one || !('emissive' in one)) continue
+    if (!one || !('emissive' in one || (item.whole && (one as THREE.Material).type === 'MeshBasicMaterial'))) continue
     const clone = one.clone()
     const name = one.name ?? ''
-    const flick = item.flicker && (!item.sway || !item.flickerMaterial || name.includes(item.flickerMaterial))
+    const flick = item.flicker && (!item.sway || !item.flickerMaterial || new RegExp(item.flickerMaterial).test(name))
     patchAmbient(clone, {
       sway: item.sway ? { kind: 'sway', ...item.sway } : undefined,
       flicker: flick ? { kind: 'flicker', ...item.flicker! } : undefined,
       twinkle: item.twinkle,
-      pivot: pivots?.get(m), minY: minYWorld,
+      pivot: item.pivotAt ?? pivots?.get(m), minY: minYWorld,
       phase: item.phase ?? (pivots ? 'pivot' : 'origin'),
-      flame: flick && item.wobble ? flameRoot(m, item.wobble) : undefined,
+      flame: flick && item.wobble && (!item.wobbleMaterial || new RegExp(item.wobbleMaterial).test(name)) ? flameRoot(m, item.wobble) : undefined,
       flickerWhole: item.whole,
     })
+    const addedPhase = item.phase === 'cluster' && !m.geometry.getAttribute('aFlkPh')
+    if (addedPhase) { const c = clusters(m.geometry); m.geometry.setAttribute('aFlkPh', c.phase); m.geometry.setAttribute('aFlkRoot', c.root) }
     m.material = clone
-    undo.push(() => { m.material = orig; clone.dispose() })
+    undo.push(() => { m.material = orig; clone.dispose(); if (addedPhase) { m.geometry.deleteAttribute('aFlkPh'); m.geometry.deleteAttribute('aFlkRoot') } })
   }
   return { found: meshes.length, cleanup: () => undo.forEach((f) => f()) }
 }

@@ -30,7 +30,20 @@ export interface VenueItem extends Partial<PatchItem> {
   size?: [number, number]; object?: string; event?: string
   paths?: SwagPath[]; ampDeg?: number; glow?: number[][]
 }
-export const VENUES = (config as unknown as { venues: Record<string, { title: string; items: VenueItem[] }> }).venues
+/** `groups`: places that are not one venue group (the six shops, the road lanterns): every scene object whose name
+ *  matches, bound together through one stand-in group (world frame). */
+export const VENUES = (config as unknown as { venues: Record<string, { title: string; groups?: string; items: VenueItem[] }> }).venues
+
+/** A stand-in group whose traverse walks several real groups (world frame: matrixWorld stays identity). */
+function isAncestor(a: THREE.Object3D, o: THREE.Object3D): boolean { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === a) return true; return false }
+
+function multiGroup(parts: THREE.Object3D[]): THREE.Group {
+  const g = new THREE.Group()
+  g.name = 'multi'
+  g.traverse = (fn) => { for (const p of parts) p.traverse(fn) }
+  g.userData.parts = parts
+  return g
+}
 
 type Status = 'waiting' | 'bound' | 'missing' | 'off'
 interface LifeStore {
@@ -228,8 +241,15 @@ export default function TownLife() {
   useEffect(() => {
     const scan = () => {
       const found: Record<string, THREE.Group> = {}
-      for (const id of Object.keys(VENUES)) { const g = scene.getObjectByName(`venue-${id}`); if (g) found[id] = g as THREE.Group }
-      setGroups((old) => (Object.keys(found).length === Object.keys(old).length && Object.entries(found).every(([k, v]) => old[k] === v) ? old : found))
+      for (const [id, v] of Object.entries(VENUES)) {
+        if (v.groups) {
+          const rx = new RegExp(v.groups), parts: THREE.Object3D[] = []
+          scene.traverse((o) => { if (o.name && rx.test(o.name) && !parts.some((p) => isAncestor(p, o))) parts.push(o) })
+          if (parts.length) found[id] = multiGroup(parts)
+        } else { const g = scene.getObjectByName(`venue-${id}`); if (g) found[id] = g as THREE.Group }
+      }
+      const same = (a: THREE.Group, b: THREE.Group) => a === b || (a.name === 'multi' && b.name === 'multi' && (a.userData.parts as unknown[]).length === (b.userData.parts as unknown[]).length && (a.userData.parts as unknown[]).every((x, i) => (b.userData.parts as unknown[])[i] === x))
+      setGroups((old) => (Object.keys(found).length === Object.keys(old).length && Object.entries(found).every(([k, v]) => old[k] && same(old[k], v)) ? old : found))
     }
     scan()
     const id = window.setInterval(scan, 2000)

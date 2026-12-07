@@ -170,6 +170,8 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | ANIM-29 | Venue sound bridge: zones, generative crowd and loops per venue, quiet zones protected, no looped murmur | U | Pass |
 | ANIM-30 | Generative café crowd: no fragment within the last 60 % of the pool, pitch ±3 %, all tables used, busy > light > empty (silent); 60 s in the MT shows no loop | U + A (`tools/anim/town_crowd_check.mjs`) | No repeat within 15 fragments, no run of 3 repeats in order |
 | ANIM-31 | Porch pine swags: needle cards from the vegetation atlas along beam and railings, gentle swing (< 10°), fairy bulbs emissive only | U + M (frames) | Pass |
+| ANIM-32 | Every lamp, lantern, candle, diya and fire in town is bound (none at 0) and flickers visibly with its own phase; hanging outdoor lanterns sway; lights unchanged | U + A (`flame_inventory.mjs`, `flicker_check.mjs`) | All bound > 0; lamp change ≫ control; lights constant |
+| ANIM-33 | Mithu's fortune for a visitor: walk to the station, E, sequence, slip opens on card.place, second ask the same day refused (slip can be re-opened) | U + E2E (`tests/e2e/mithu-fortune.spec.ts`) | Pass |
 
 ## 7. Audio (T01, T02, café soundscape and adrak kutna)
 
@@ -392,6 +394,9 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-07 | ANIM-33 | DEV-2 Dell, real Chrome, dev :5202 | `npx playwright test tests/e2e/mithu-fortune.spec.ts` (against the dev server) + unit (2) | Pass: walked to the station, E, slip opened with Mithu's card.place (< 10.5 s), slip on the table in 3D, second ask refused, slip re-opened | `docs/animation/venue-life/mithu/` |
+| 2026-12-07 | ANIM-32 | DEV-2 Dell, real Chrome, dev :5202, after merging stabilise e79652f | `node tools/anim/flame_inventory.mjs` + `flicker_check.mjs` | Every flame item bound > 0 (IC `bukhari-flame` was 0: removed, the venue animates it). Lamp-pixel change p95: shop 16, road 15, Kashmiri 17, HoF 44, Chitthi 161 (with sway), MT chimney 11-16; control 0; temple / IC candles not framed by the automated camera. Lights 24 | `docs/animation/venue-life/flicker/` |
+| 2026-12-07 | full unit suite | DEV-2 Dell | `node scripts/vitest.mjs run tests/unit` | 533/533 | — |
 | 2026-12-07 | ANIM-29, -30, -31 | DEV-2 Dell | `node scripts/vitest.mjs run tests/unit/anim-town.test.ts` (17) | Pass 17/17 | — |
 | 2026-12-07 | ANIM-30 (in town) | DEV-2 Dell, real Chrome, :5202, inside the MT | `node tools/anim/town_crowd_check.mjs` 60 s | 24 fragments, 17 distinct, 4 tables, pitch 0.977-1.028, no run of 3 recurring; 3 single repeats at 30-40 s (other table and pitch). Decoded 50.1 MB | `docs/animation/venue-life/crowd-60s.json` |
 | 2026-12-07 | ANIM-26, -31 (MT review) | DEV-2 Dell, real Chrome, twilight, :5220 before / :5202 after | `node tools/anim/mt_review_shots.mjs` + `region_brightness.mjs` | Bound: porch-lanterns 2, indoor-flames 2, lamp glass 2, swags 516 cards. Lantern moves visibly between frames; chimney brightness range 3.4 → 11-16 grey levels, control region constant | `docs/animation/venue-life/mt-review/` |

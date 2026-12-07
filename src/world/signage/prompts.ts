@@ -6,6 +6,11 @@
 export interface Prompt { id: string; x: number; z: number; r: number; en: string; hi: string }
 export const promptsNow: { list: Prompt[] } = { list: [] };
 
+/** An action at a prompt (E key or a tap on the prompt's button), registered by whatever runs it (e.g. Mithu's fortune,
+ *  src/anim/town/MithuVisit.tsx). The HUD shows "<en> (E / tap)" under the prompt's own lines. */
+export interface PromptAction { en: string; hi: string; run: () => void }
+export const promptActions: Record<string, PromptAction> = {};
+
 /** The prompt at (x, z): the nearest one whose radius the visitor is inside (pure). */
 export function promptAt(list: Prompt[], x: number, z: number): Prompt | null {
   let best: Prompt | null = null, bestD = Infinity;
