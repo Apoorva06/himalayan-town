@@ -9,6 +9,7 @@ import { Joystick } from '../player/Joystick';
 import { useKeyboard } from '../player/input';
 import { WalkHud } from '../ui/WalkHud';
 import { useSettings } from './settings/store';
+import { QUALITY, QUALITY_AT_START } from './settings/quality';
 import { CAMERA_LABEL, CAMERA_MODES } from '../player/cameraRig';
 import { SettingsPanel } from '../ui/SettingsPanel';
 import { useDebugToggle } from '../dev/useDebugToggle';
@@ -32,6 +33,7 @@ export default function App() {
   const [mode, setMode] = useState<'tour' | 'walk'>(POSE ? 'walk' : 'tour');
   const placeLabels = useSettings((s) => s.placeLabels);
   const cameraMode = useSettings((s) => s.cameraMode);
+  const quality = useSettings((s) => s.quality); // the picture quality profile (fix 8): dpr live, antialias at start
   const nextView = () => useSettings.getState().set({ cameraMode: CAMERA_MODES[(CAMERA_MODES.indexOf(useSettings.getState().cameraMode) + 1) % CAMERA_MODES.length] });
   useEffect(() => { // V changes the walking view (not while typing in a form field)
     const key = (e: KeyboardEvent) => { if (e.key.toLowerCase() === 'v' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)) nextView(); };
@@ -49,7 +51,7 @@ export default function App() {
 
   return (
     <div style={{ width: '100vw', height: '100vh', background: '#1d1b3a' }}>
-      <Canvas camera={{ position: [45, 32, 70], fov: 50, near: 0.15, far: 600 }}>{/* near/far: stabilisation A6 (finer depth, no z-fighting at mid distance) */}
+      <Canvas dpr={QUALITY[quality].dpr} gl={{ antialias: QUALITY_AT_START.antialias }} camera={{ position: [45, 32, 70], fov: 50, near: 0.15, far: 600 }}>{/* near/far: stabilisation A6 (finer depth, no z-fighting at mid distance) */}
         {NEW_TOWN ? <Suspense fallback={null}><NewTownScene /></Suspense> : (
           <>
             <Sky sunPosition={[-120, 6, -60]} turbidity={9} rayleigh={3.5} mieCoefficient={0.01} mieDirectionalG={0.9} />

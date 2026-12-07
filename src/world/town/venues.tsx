@@ -21,6 +21,7 @@ import { KASHMIRI_NATIVE, lampSources, loadKashmiri, navToColliders } from './ka
 import type { Source } from './lightDirector';
 import { lightenSurfaceMaterials } from './lighten';
 import { PARAMS } from '../../app/testMode';
+import { qualityNow } from '../../app/settings/quality';
 import { DOORS, ROOMS, type Door, type Room as CameraRoom } from '../cameraSpaces';
 import type { CameraRoomSpec } from './colliders';
 
@@ -320,7 +321,7 @@ function useDetailCulling(ref: React.RefObject<THREE.Group | null>, id: string, 
     if (!b) return;
     const d = Math.hypot(camera.position.x - b.x, camera.position.z - b.z);
     for (const e of list.current) {
-      const draw = drawDetail(e.radius, d, !e.hidden);
+      const draw = drawDetail(e.radius, d / qualityNow().lodScale, !e.hidden); // quality: lower = small props hide sooner
       if (draw && e.hidden) { e.mesh.visible = true; e.hidden = false; }
       else if (!draw && !e.hidden && e.mesh.visible) { e.mesh.visible = false; e.hidden = true; }
     }

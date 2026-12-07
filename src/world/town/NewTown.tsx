@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { LightDirector } from './lightDirector';
+import { QUALITY_AT_START } from '../../app/settings/quality';
 import { prepareLibraryProp } from './prepareLibraryProp';
 import type * as THREE from 'three';
 import { Mountains } from '../terrain/Mountains';
@@ -196,7 +197,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
 export function NewTown() {
   const light = useTown((s) => s.light);
   const gate = useRef<THREE.Group>(null);
-  const director = useMemo(() => new LightDirector(), []);
+  const director = useMemo(() => new LightDirector(QUALITY_AT_START.lightPool), []); // fixed per session (fix 8)
   useReveal(gate, director);
   const tick = useRef(0);
   useFrame(({ camera }, dt) => {
