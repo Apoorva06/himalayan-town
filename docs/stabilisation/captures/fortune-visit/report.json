@@ -1,0 +1,76 @@
+{
+ "layout": "suggested",
+ "frames": 2197,
+ "p50": 25,
+ "p95": 42.29999999701977,
+ "p99": 82,
+ "zigzags": 13,
+ "jumps": 23,
+ "hiddenAvatarFrames": 572,
+ "steps": [
+  {
+   "name": "street-approach"
+  },
+  {
+   "name": "mithu",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "free-tarot-card",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "booking-waiting",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "tarot-door",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "tarot-room",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "tarot-room-exit-view",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "astrology-door",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "astrology-room",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "astrology-exit-view",
+   "drive": {
+    "ok": true
+   }
+  },
+  {
+   "name": "back-to-street",
+   "drive": {
+    "ok": true
+   }
+  }
+ ],
+ "errors": []
+}

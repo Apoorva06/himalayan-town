@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { isClosed, onAreasChange, setAreaClosed } from '../world/areas';
 import { useSettings } from '../app/settings/store';
 import type { Quality } from '../app/settings/sanitise';
 import './settings.css';
@@ -6,6 +7,7 @@ import './settings.css';
 export function SettingsPanel() {
   const [open, setOpen] = useState(false);
   const s = useSettings();
+  const balconyClosed = useSyncExternalStore(onAreasChange, () => isClosed('cafe_balcony'));
   const toggle = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLInputElement>(null);
   const close = () => { setOpen(false); toggle.current?.focus(); };
@@ -27,7 +29,13 @@ export function SettingsPanel() {
               <option value="high">High</option>
             </select>
           </label>
+          <div style={{ fontSize: 12, opacity: 0.75 }}>Sharpness and detail change at once; smoothing of edges and the number of lamps after a reload.</div>
           <small>Quality is saved but has no effect yet.</small>
+          <label className="row">
+            <input type="checkbox" checked={s.placeLabels} onChange={(e) => s.set({ placeLabels: e.target.checked })} />
+            Show place names floating in the town while walking
+          </label>
+          <small>Off by default. The line under &quot;You are at&quot; always names nearby places and their direction.</small>
           {(['music', 'ambient', 'voice'] as const).map((k) => (
             <label className="row" key={k}>
               {k[0].toUpperCase() + k.slice(1)} volume
@@ -39,6 +47,11 @@ export function SettingsPanel() {
             Mute all
           </label>
           <small>There is no sound yet. These choices are saved for later.</small>
+          <label className="row">
+            <input type="checkbox" checked={balconyClosed} onChange={(e) => setAreaClosed('cafe_balcony', e.target.checked)} />
+            Host demo: close the café balcony (too cold tonight)
+          </label>
+          <small>Hosts will use this to gather people indoors when few have come. The piano is never closed.</small>
           <div className="row">
             <button type="button" onClick={s.reset}>Reset</button>
             <button type="button" onClick={close}>Close</button>

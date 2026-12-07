@@ -1,0 +1,7 @@
+{
+ "frames": 569,
+ "groundMax": 0.9,
+ "groundEnd": 0,
+ "maxGroundStepPerFrame": 0.042,
+ "maxCameraYStepPerFrame": 0.042
+}

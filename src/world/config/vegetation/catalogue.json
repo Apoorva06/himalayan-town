@@ -36,12 +36,12 @@
     90
    ],
    "file": "models/vegetation/deodar.glb",
-   "rawBytes": 4188480,
-   "bytes": 1546932,
+   "rawBytes": 4255280,
+   "bytes": 1566364,
    "materials": {
     "bark-deodar": {
      "set": "bark-deodar",
-     "tint": "#8a8079"
+     "tint": "#ad9f92"
     }
    },
    "items": [
@@ -53,18 +53,18 @@
       "deodar_young_lod1"
      ],
      "triangles": [
-      7958,
+      7912,
       2336
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 6.35,
-     "radius": 2.21,
+     "height": 6.47,
+     "radius": 2.31,
      "age": "young",
      "archetype": "conifer",
-     "cards": 507
+     "cards": 492
     },
     {
      "id": "deodar_mature_a",
@@ -74,18 +74,18 @@
       "deodar_mature_a_lod1"
      ],
      "triangles": [
-      20294,
-      5612
+      22068,
+      5298
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 18.63,
-     "radius": 6.73,
+     "height": 18.66,
+     "radius": 6.58,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 1739
+     "cards": 1833
     },
     {
      "id": "deodar_mature_b",
@@ -95,18 +95,18 @@
       "deodar_mature_b_lod1"
      ],
      "triangles": [
-      16178,
-      3848
+      17036,
+      3620
      ],
      "drawCalls": [
       2,
       2
      ],
-     "height": 15.8,
-     "radius": 6.68,
+     "height": 15.63,
+     "radius": 7.12,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 1401
+     "cards": 1468
     },
     {
      "id": "deodar_giant",
@@ -116,18 +116,18 @@
       "deodar_giant_lod1"
      ],
      "triangles": [
-      22804,
-      7528
+      25384,
+      5132
      ],
      "drawCalls": [
       2,
       2
      ],
      "height": 28.9,
-     "radius": 11.18,
+     "radius": 11.16,
      "age": "old temple-grove giant",
      "archetype": "conifer",
-     "cards": 2390
+     "cards": 2603
     }
    ]
   },
@@ -143,12 +143,12 @@
     90
    ],
    "file": "models/vegetation/bluepine.glb",
-   "rawBytes": 2440028,
-   "bytes": 825152,
+   "rawBytes": 2462980,
+   "bytes": 831128,
    "materials": {
     "bark-bluepine": {
      "set": "bark-pine",
-     "tint": "#8e8680"
+     "tint": "#aa9f94"
     }
    },
    "items": [
@@ -160,7 +160,7 @@
       "bluepine_young_lod1"
      ],
      "triangles": [
-      6261,
+      6466,
       1098
      ],
      "drawCalls": [
@@ -181,7 +181,7 @@
       "bluepine_mature_lod1"
      ],
      "triangles": [
-      16795,
+      17126,
       3010
      ],
      "drawCalls": [
@@ -202,7 +202,7 @@
       "bluepine_old_lod1"
      ],
      "triangles": [
-      15493,
+      15880,
       3722
      ],
      "drawCalls": [
@@ -229,12 +229,12 @@
     80
    ],
    "file": "models/vegetation/silverfir.glb",
-   "rawBytes": 3155960,
-   "bytes": 1120060,
+   "rawBytes": 3350984,
+   "bytes": 1175808,
    "materials": {
     "bark-silverfir": {
      "set": "bark-fir",
-     "tint": "#8c8884"
+     "tint": "#a8a098"
     }
    },
    "items": [
@@ -246,7 +246,7 @@
       "silverfir_young_lod1"
      ],
      "triangles": [
-      7437,
+      7340,
       1784
      ],
      "drawCalls": [
@@ -254,10 +254,10 @@
       2
      ],
      "height": 5.5,
-     "radius": 1.75,
+     "radius": 1.68,
      "age": "young",
      "archetype": "conifer",
-     "cards": 339
+     "cards": 357
     },
     {
      "id": "silverfir_mature",
@@ -267,7 +267,7 @@
       "silverfir_mature_lod1"
      ],
      "triangles": [
-      23781,
+      25964,
       6740
      ],
      "drawCalls": [
@@ -275,10 +275,10 @@
       2
      ],
      "height": 22.0,
-     "radius": 3.3,
+     "radius": 3.64,
      "age": "mature",
      "archetype": "conifer",
-     "cards": 1707
+     "cards": 2021
     },
     {
      "id": "silverfir_tall",
@@ -288,7 +288,7 @@
       "silverfir_tall_lod1"
      ],
      "triangles": [
-      29619,
+      31408,
       7106
      ],
      "drawCalls": [
@@ -296,10 +296,10 @@
       2
      ],
      "height": 30.0,
-     "radius": 3.71,
+     "radius": 3.85,
      "age": "old, tall",
      "archetype": "conifer",
-     "cards": 2350
+     "cards": 2721
     }
    ]
   },

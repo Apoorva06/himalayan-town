@@ -77,6 +77,11 @@ class AuditTest(unittest.TestCase):
         self.assertProblem(self.good(license='CC-BY-4.0'), 'attributionText')
         self.assertEqual(self.good(license='CC-BY-4.0', attributionText='Stone by Someone'), [])
 
+    def test_cc_by_2_is_allowed_with_attribution(self):
+        # approved by the user on 6 Dec 2026: same rule as CC-BY-4.0
+        self.assertProblem(self.good(license='CC-BY-2.0'), 'attributionText')
+        self.assertEqual(self.good(license='CC-BY-2.0', attributionText='Rose by Someone (Flickr), CC BY 2.0'), [])
+
     def test_licence_scope(self):
         self.assertProblem(self.good(license='mixamo-adobe-terms'), 'Mixamo')
         self.assertProblem(self.good(license='OFL-1.1'), 'only for fonts')
@@ -117,12 +122,36 @@ class AuditTest(unittest.TestCase):
         self.assertProblem(self.model(b'not a model'), 'unreadable GLB')
         self.assertProblem(self.model(glb(1), budget=None), '"budget" must be one of')
 
+    def test_no_transmission_in_town_assets(self):
+        ext = {'KHR_materials_transmission': {'transmissionFactor': 1}}
+        self.assertProblem(self.model(glb(1, {'extensionsUsed': ['KHR_materials_transmission'], 'materials': [{'extensions': ext}]})),
+                           'KHR_materials_transmission')
+        self.assertProblem(self.model(glb(1, {'materials': [{'name': 'glass', 'extensions': ext}]})), 'not allowed in town assets')
+        self.assertEqual(self.model(glb(1, {'materials': [{'name': 'glass', 'alphaMode': 'BLEND'}]})), [])
+
     def test_detailed_house_budget_does_not_loosen_other_buildings(self):
         self.assertEqual(self.model(glb(25000), 'house-detailed'), [])
         self.assertProblem(self.model(glb(25001), 'house-detailed'), 'triangles is over')
         self.assertProblem(self.model(glb(25000), 'building'), 'triangles is over')
         self.assertEqual(self.model(glb(40000), 'landmark-detailed'), [])
         self.assertProblem(self.model(glb(40001), 'landmark-detailed'), 'triangles is over')
+
+    def test_venue_budget(self):  # whole walk-in venues (provisional, 4 Dec 2026): never loosens landmark-detailed
+        self.assertEqual(self.model(glb(150000), 'venue'), [])
+        self.assertProblem(self.model(glb(150001), 'venue'), 'triangles is over')
+        self.assertProblem(self.model(glb(40001), 'landmark-detailed'), 'triangles is over')
+
+    def test_venue_data_and_webp(self):
+        e = entry(id='venue-json', file='venues/v/venue.json', kind='data', budget='data')
+        self.assertEqual(self.run_audit([e], {'venues/v/venue.json': b'{}'}), [])
+        self.assertProblem(self.run_audit([e], {'venues/v/venue.json': b'0' * 600000}), 'over the data budget')
+        def webp(w, h):  # lossy VP8 header
+            frame = b'\0\0\0' + b'\x9d\x01\x2a' + struct.pack('<HH', w, h)
+            return b'RIFF' + struct.pack('<I', 4 + 8 + len(frame)) + b'WEBP' + b'VP8 ' + struct.pack('<I', len(frame)) + frame
+        t = entry(id='lightmap', file='venues/v/lightmap.webp')
+        self.assertEqual(self.run_audit([t], {'venues/v/lightmap.webp': webp(2048, 2048)}), [])
+        self.assertProblem(self.run_audit([t], {'venues/v/lightmap.webp': webp(4096, 4096)}), 'over 2048 px')
+        self.assertEqual(ca.image_size(webp(1024, 512)), (1024, 512))
 
     def test_audio_needs_budget_class(self):
         e = entry(id='fire', file='audio/fire.webm', kind='audio', budget='audio-oneshot')

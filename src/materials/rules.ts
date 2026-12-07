@@ -6,7 +6,7 @@
  * turning the oversaturated orange-brown that reads as "cheap 3D" under warm dusk light. Metals are judged by their reflectance
  * colour (F0), which is naturally more saturated for brass and copper.
  */
-import type { Kind, MapRole, MaterialDef, Override, SetUse, TextureSetDef, TextureStats, EmissiveDef, VenueDef } from './types';
+import type { BandException, Kind, MapRole, MaterialDef, Override, SetUse, TextureSetDef, TextureStats, EmissiveDef, VenueDef } from './types';
 
 /** Colour maps hold sRGB-encoded colour; normal and ORM maps hold data and must never be colour-converted. */
 export const COLOUR_SPACE: Record<MapRole, 'srgb' | 'linear'> = { color: 'srgb', normal: 'linear', orm: 'linear' };
@@ -89,8 +89,21 @@ export function applyOverride(m: MaterialDef, o: Override = {}): MaterialDef {
   return { ...m, ...Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) };
 }
 
+/** The named exception that covers this material with this tint, if any. */
+export function bandException(m: Pick<MaterialDef, 'id' | 'tint'>, exceptions: BandException[] = []): BandException | undefined {
+  return exceptions.find((e) => e.material === m.id && e.tint.toLowerCase() === m.tint.toLowerCase());
+}
+
+/** In band, or within a named exception's own limit. */
+export function colourAllowed(m: Pick<MaterialDef, 'id' | 'maps' | 'tint' | 'brightness' | 'kind'>, stats: Record<string, TextureStats>, exceptions: BandException[] = []): boolean {
+  const r = colourReport(m, stats);
+  if (r.ok) return true;
+  const e = bandException(m, exceptions);
+  return !!e && r.c <= e.limit.c + 1e-9 && r.s <= e.limit.s + 1e-9 && r.y >= r.band.y[0];
+}
+
 /** Problems with one override against its library material (empty = fine). */
-export function checkOverride(m: MaterialDef, o: Override, stats: Record<string, TextureStats>): string[] {
+export function checkOverride(m: MaterialDef, o: Override, stats: Record<string, TextureStats>, exceptions: BandException[] = []): string[] {
   const errors: string[] = [];
   for (const key of ['brightness', 'roughness', 'normalScale', 'tileMetres'] as const) {
     const v = o[key];
@@ -101,7 +114,7 @@ export function checkOverride(m: MaterialDef, o: Override, stats: Record<string,
   }
   if (o.tint !== undefined && !HEX.test(o.tint)) errors.push(`tint "${o.tint}" must be #rrggbb`);
   const report = colourReport(applyOverride(m, o), stats);
-  if (!report.ok) errors.push(`colour out of band: C ${report.c.toFixed(3)} s ${report.s.toFixed(2)} Y ${report.y.toFixed(3)}`);
+  if (!colourAllowed(applyOverride(m, o), stats, exceptions)) errors.push(`colour out of band: C ${report.c.toFixed(3)} s ${report.s.toFixed(2)} Y ${report.y.toFixed(3)}`);
   return errors;
 }
 
@@ -111,6 +124,8 @@ export interface Catalogue {
   emissive: EmissiveDef[];
   venues: Record<string, VenueDef>;
   stats: Record<string, TextureStats>;
+  /** Named colours approved outside or at the edge of their band. */
+  exceptions?: BandException[];
 }
 
 /** Every problem in the catalogue (empty = valid): schema, references, colour spaces, resolution budget, scale notes, bands, venues. */
@@ -158,7 +173,7 @@ export function validateCatalogue(cat: Catalogue): string[] {
       if (t.sheen < 0 || t.sheen > 1 || t.pile < 0 || t.pile > 1) errors.push(`${where}: sheen and pile are 0..1`);
       for (const [name, hex] of Object.entries(t.palette ?? {})) {
         if (!HEX.test(hex)) errors.push(`${where}: palette ${name} must be #rrggbb`);
-        else if (m.maps.color && cat.stats[m.maps.color] && !colourReport({ ...m, tint: hex }, cat.stats).ok) errors.push(`${where}: palette ${name} ${hex} is out of the textile band`);
+        else if (m.maps.color && cat.stats[m.maps.color] && !colourAllowed({ ...m, tint: hex }, cat.stats, cat.exceptions)) errors.push(`${where}: palette ${name} ${hex} is out of the textile band`);
       }
     }
     for (const [role, metres] of Object.entries(m.mapMetres ?? {})) if (!(metres > 0) || !(role in m.maps)) errors.push(`${where}: mapMetres.${role} must be positive and name a map it has`);
@@ -175,6 +190,12 @@ export function validateCatalogue(cat: Catalogue): string[] {
     }
     if (!m.dusk || !m.twilight) errors.push(`${where}: needs dusk and twilight notes`);
   }
+  for (const e of cat.exceptions ?? []) {
+    const m = cat.materials.find((x) => x.id === e.material);
+    if (!m) errors.push(`band exception ${e.name}: unknown material ${e.material}`);
+    else if (!e.reason || !e.approved) errors.push(`band exception ${e.name}: needs a reason and an approval date`);
+    else if (!colourAllowed({ ...m, tint: e.tint }, cat.stats, cat.exceptions)) errors.push(`band exception ${e.name}: ${e.tint} exceeds even its own limit`);
+  }
   const emissiveIds = new Set(cat.emissive.map((e) => e.id));
   for (const e of cat.emissive) {
     if (!HEX.test(e.color) || !HEX.test(e.emissive)) errors.push(`emissive ${e.id}: colours must be #rrggbb`);
@@ -184,7 +205,7 @@ export function validateCatalogue(cat: Catalogue): string[] {
     if (v.materials !== 'all') for (const map of v.materials) {
       const m = cat.materials.find((x) => x.id === map.library);
       if (!m) errors.push(`venue ${venue}: ${map.local} maps to unknown material ${map.library}`);
-      else if (map.override) for (const e of checkOverride(m, map.override, cat.stats)) errors.push(`venue ${venue}: ${map.local}: ${e}`);
+      else if (map.override) for (const e of checkOverride(m, map.override, cat.stats, cat.exceptions)) errors.push(`venue ${venue}: ${map.local}: ${e}`);
     }
     if (v.emissive !== 'all') for (const e of v.emissive) if (!emissiveIds.has(e.library)) errors.push(`venue ${venue}: ${e.local} maps to unknown emissive ${e.library}`);
   }

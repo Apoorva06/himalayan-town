@@ -1,0 +1,31 @@
+{
+  "$comment": "Mithu (rose-ringed parakeet) idle and pick-card behaviour. Times in seconds. bones: channel -> bone name and axis for a rigged GLB (fill in when the model arrives; names here follow a typical bird rig). clips: idle action -> clip name, when the model ships hand-made clips instead.",
+  "idle": {
+    "rest": [1.6, 4.5],
+    "noRepeat": 2,
+    "blink": { "gap": [2.2, 6.5], "duration": 0.14, "double": 0.18 },
+    "actions": [
+      { "id": "look", "weight": 3, "duration": [1.4, 2.8] },
+      { "id": "tilt", "weight": 3, "duration": [1.1, 1.9] },
+      { "id": "preen", "weight": 1.4, "duration": [2.4, 4.0], "cooldown": 18 },
+      { "id": "hop", "weight": 0.8, "duration": [1.5, 1.8], "cooldown": 14 },
+      { "id": "tailFlick", "weight": 2, "duration": [0.6, 0.9] },
+      { "id": "ruffle", "weight": 0.8, "duration": [1.1, 1.4], "cooldown": 25 },
+      { "id": "flutter", "weight": 0.5, "duration": [0.9, 1.2], "cooldown": 30 },
+      { "id": "balance", "weight": 1.2, "duration": [1.4, 2.2], "cooldown": 12 }
+    ]
+  },
+  "pick": { "hopHeight": 0.12, "duration": 5.2 },
+  "bones": {
+    "headYaw": { "bone": "head", "axis": "y" },
+    "headPitch": { "bone": "head", "axis": "x" },
+    "headRoll": { "bone": "head", "axis": "z" },
+    "bodyPitch": { "bone": "spine", "axis": "x" },
+    "tailPitch": { "bone": "tail", "axis": "x" },
+    "tailYaw": { "bone": "tail", "axis": "y" },
+    "wingL": { "bone": "wing.L", "axis": "z" },
+    "wingR": { "bone": "wing.R", "axis": "z", "scale": -1 },
+    "beak": { "bone": "jaw", "axis": "x" }
+  },
+  "clips": { "look": "Idle_Look", "tilt": "Idle_Tilt", "preen": "Preen", "hop": "Hop", "tailFlick": "TailFlick", "ruffle": "Ruffle", "flutter": "WingFlutter", "pick": "PickCard" }
+}

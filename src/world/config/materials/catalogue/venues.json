@@ -38,6 +38,14 @@
         {
           "local": "floor rugs (future)",
           "library": "rug-dhurrie"
+        },
+        {
+          "local": "runners (future)",
+          "library": "rug-dhurrie-runner"
+        },
+        {
+          "local": "rug fringes (future)",
+          "library": "rug-fringe"
         }
       ],
       "emissive": [
@@ -247,11 +255,16 @@
         },
         {
           "local": "rugs (rugTexture, all styles)",
-          "library": "rug-dhurrie"
+          "library": "rug-dhurrie",
+          "note": "Rugs take the shared fringe: createRugFringe([2.0, 1.4]) with rug-fringe."
         },
         {
           "local": "table runners",
           "library": "linen-natural"
+        },
+        {
+          "local": "rug fringes",
+          "library": "rug-fringe"
         }
       ],
       "emissive": [
@@ -389,7 +402,8 @@
         },
         {
           "local": "carpet",
-          "library": "rug-kashmiri-pile"
+          "library": "rug-kashmiri-pile-large",
+          "note": "The hall is a big room: the large carpet (3.6 x 2.6 m), not a repeated medium one."
         },
         {
           "local": "crimson (cushions)",
@@ -418,6 +432,19 @@
         {
           "local": "embroidered panels, shawls on display",
           "library": "kashmiri-sozni"
+        },
+        {
+          "local": "carpet_fringe",
+          "library": "rug-fringe"
+        },
+        {
+          "local": "crimson_dark (cushions)",
+          "library": "wool-himalayan",
+          "override": {
+            "tint": "#5a0d1b",
+            "brightness": 0.8
+          },
+          "note": "Named band exception crimson-dark (textiles.json bandExceptions)."
         }
       ],
       "emissive": [
@@ -439,11 +466,11 @@
         }
       ],
       "notInLibrary": [
-        "crimson_dark (deeper than the textile band allows: use the crimson colourway darkened by light, or ask), carpet_fringe (alpha card)",
         "pinjrakari lattice, khatamband panel (venue pattern art: use wood-polished-walnut as the base material)",
         "chinar_bark, leaves, deodar, peak (nature)",
         "kahwa, ink (liquids)",
-        "snowflake, hall_doorway"
+        "snowflake, hall_doorway",
+        "aisle runner: rug-kashmiri-pile-runner is available; left out of the default load list to keep the hall within its download budget (add when an aisle is designed)"
       ]
     },
     "gallery": {
@@ -452,6 +479,77 @@
       "materials": "all",
       "emissive": "all",
       "notInLibrary": []
+    },
+    "stream": {
+      "label": "Shared town stream (W08.1)",
+      "source": "src/world/stream/world.ts",
+      "materials": [
+        {
+          "local": "riverbed",
+          "library": "stone-rock",
+          "override": {
+            "tileMetres": 0.5,
+            "brightness": 1.15,
+            "roughness": 0.8
+          },
+          "note": "bed under the water; pebbles are instanced on top"
+        },
+        {
+          "local": "boulder",
+          "library": "stone-rock",
+          "note": "boulders, outcrops, seats, bridge foundations; wet line and moss come from the stream surface layer"
+        },
+        {
+          "local": "step-slab",
+          "library": "stone-rock",
+          "override": {
+            "brightness": 1.3,
+            "tileMetres": 0.7
+          }
+        },
+        {
+          "local": "path-gravel",
+          "library": "stone-rock",
+          "override": {
+            "tileMetres": 0.5,
+            "brightness": 1.05
+          }
+        },
+        {
+          "local": "retaining-wall",
+          "library": "stone-wall"
+        },
+        {
+          "local": "bridge-timber",
+          "library": "wood-weathered-exterior",
+          "override": {
+            "tint": "#aca69c",
+            "brightness": 0.85
+          }
+        },
+        {
+          "local": "roots",
+          "library": "wood-weathered-exterior",
+          "override": {
+            "tint": "#a49a8c",
+            "brightness": 0.75
+          }
+        }
+      ],
+      "emissive": [
+        {
+          "local": "lantern",
+          "library": "lamp-flame"
+        }
+      ],
+      "notInLibrary": [
+        "water (custom shader, src/world/stream/water.ts)",
+        "ice (thin translucent sheet)",
+        "bank earth (ground-forest texture set, no library material yet)",
+        "moss band, wet darkening and snow (stream surface layer, src/world/stream/surface.ts)",
+        "mist cards",
+        "distant waterfall card"
+      ]
     }
   }
 }

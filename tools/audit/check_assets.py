@@ -19,11 +19,15 @@ MANIFEST = 'assets.manifest.json'
 ATTRIBUTION = 'ATTRIBUTION.md'
 GENERATED = {MANIFEST, ATTRIBUTION, '.gitkeep'}
 
-KINDS = {'model', 'texture', 'audio', 'font', 'hdri'}
+KINDS = {'model', 'texture', 'audio', 'font', 'hdri', 'data'}  # data: a venue's venue.json (nav, lights, placements)
 # Anything not listed here is blocked, which covers NC, ND, editorial, personal-use and unknown.
-LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license'}
+# CC-BY-2.0 approved by the user on 6 Dec 2026 (attribution required, handled like CC-BY-4.0)
+LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'CC-BY-2.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license', 'public-domain'}
+# public-domain (House of Fortune, 4 Dec 2026): works whose copyright has expired (the 1909 Rider-Waite-Smith tarot); the
+# entry must say why in "modifications" (the per-file record, e.g. docs/fortune/tarot_sources.json)
 REQUIRED = ('id', 'file', 'kind', 'source', 'author', 'license', 'addedOn')
 OPTIONAL = ('attributionText', 'modifications', 'budget')
+TRANSMISSION = 'KHR_materials_transmission'
 
 
 def check_entry(entry, index):
@@ -41,12 +45,14 @@ def check_entry(entry, index):
         errors.append(f'{name}: unknown kind "{entry["kind"]}"')
     if entry['license'] not in LICENSES:
         errors.append(f'{name}: licence "{entry["license"]}" is not allowed')
-    if entry['license'] == 'CC-BY-4.0' and not entry.get('attributionText', '').strip():
-        errors.append(f'{name}: CC-BY-4.0 needs "attributionText"')
+    if entry['license'] in ('CC-BY-4.0', 'CC-BY-2.0') and not entry.get('attributionText', '').strip():
+        errors.append(f'{name}: {entry["license"]} needs "attributionText"')
     if entry['license'] == 'mixamo-adobe-terms' and entry['kind'] != 'model':
         errors.append(f'{name}: Mixamo content is only allowed embedded in a model')
     if entry['license'] == 'OFL-1.1' and entry['kind'] != 'font':
         errors.append(f'{name}: OFL-1.1 is only for fonts')
+    if entry['license'] == 'public-domain' and 'public domain' not in entry.get('modifications', '').lower():
+        errors.append(f'{name}: public-domain entries must record the basis in "modifications"')
     if entry['license'] == 'own-work' and entry['source'] != 'own-work':
         errors.append(f'{name}: own-work entries must have source "own-work"')
     if entry['license'] != 'own-work' and not entry['source'].startswith('https://'):
@@ -62,7 +68,17 @@ def check_entry(entry, index):
 
 
 def image_size(data):
-    """(width, height) of PNG, JPEG or KTX2 bytes, or None."""
+    """(width, height) of PNG, JPEG, KTX2 or WebP bytes, or None."""
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP' and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b'VP8 ':  # lossy: 14-bit sizes after the frame tag and start code
+            w, h = struct.unpack('<HH', data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if chunk == b'VP8L':  # lossless: 14-bit sizes minus one, packed after the signature byte
+            bits = int.from_bytes(data[21:25], 'little')
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if chunk == b'VP8X':  # extended: 24-bit sizes minus one
+            return int.from_bytes(data[24:27], 'little') + 1, int.from_bytes(data[27:30], 'little') + 1
     if data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) >= 24:
         return struct.unpack('>II', data[16:24])
     if data[:12] == b'\xabKTX 20\xbb\r\n\x1a\n' and len(data) >= 28:
@@ -121,7 +137,7 @@ def check_budget(entry, data, budgets):
     if kind == 'texture':
         size = image_size(data)
         if size is None:
-            errors.append(f'{name}: cannot read image size (use PNG, JPEG or KTX2)')
+            errors.append(f'{name}: cannot read image size (use PNG, JPEG, KTX2 or WebP)')
         else:
             if max(size) > limit['maxDimension']:
                 errors.append(f'{name}: {size[0]}x{size[1]} is over {limit["maxDimension"]} px')
@@ -135,6 +151,10 @@ def check_budget(entry, data, budgets):
             return errors + [f'{name}: unreadable GLB ({exc})']
         if triangles > limit['maxTriangles']:
             errors.append(f'{name}: {triangles} triangles is over {limit["maxTriangles"]}')
+        # town rule (4 Dec 2026, from the material library, 8b2e878): no transmission. three.js renders the whole scene a second
+        # time for it (measured: draw calls 565 -> 1,063 and multi-second shader stalls from one lantern); glass uses plain transparency
+        if TRANSMISSION in gltf.get('extensionsUsed', []) or any(TRANSMISSION in (m.get('extensions') or {}) for m in gltf.get('materials', [])):
+            errors.append(f'{name}: uses {TRANSMISSION}, which is not allowed in town assets (use plain transparency; see docs/assets/LIBRARY.md)')
         if 'maxMaterials' in limit and len(gltf.get('materials', [])) > limit['maxMaterials']:
             errors.append(f'{name}: more than {limit["maxMaterials"]} materials')
         for part in gltf.get('images', []) + gltf.get('buffers', []):

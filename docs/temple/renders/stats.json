@@ -1,0 +1,20 @@
+{
+  "diya": {
+    "calls": 44,
+    "triangles": 50271,
+    "textures": 25,
+    "geometries": 43
+  },
+  "doorway": {
+    "calls": 50,
+    "triangles": 44304,
+    "textures": 22,
+    "geometries": 52
+  },
+  "three-quarter": {
+    "calls": 86,
+    "triangles": 63080,
+    "textures": 25,
+    "geometries": 78
+  }
+}

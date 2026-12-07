@@ -4,7 +4,8 @@
  * Colour spaces follow rules.ts COLOUR_SPACE: colour maps sRGB, normal and ORM maps linear (NoColorSpace).
  */
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { sharedKtx2Loader } from './ktx2';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { CATALOGUE, TEXTURE_ROOT } from './catalogue';
 import { COLOUR_SPACE, mapFile } from './rules';
 import type { MapRole } from './types';
@@ -23,7 +24,7 @@ const listeners = new Set<() => void>();
 export function initLibraryTextures(renderer: THREE.WebGLRenderer, options: { format?: LibraryFormat; transcoderPath?: string } = {}): void {
   format = options.format ?? 'ktx2';
   anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  if (format === 'ktx2' && !ktx2) ktx2 = new KTX2Loader().setTranscoderPath(options.transcoderPath ?? '/node_modules/three/examples/jsm/libs/basis/').detectSupport(renderer);
+  if (format === 'ktx2' && !ktx2) ktx2 = sharedKtx2Loader(renderer);
 }
 
 export function libraryFormat(): LibraryFormat {

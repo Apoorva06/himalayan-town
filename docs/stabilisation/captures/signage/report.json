@@ -1,0 +1,52 @@
+{
+ "posts": [
+  [
+   1.32,
+   50.42,
+   5
+  ],
+  [
+   1.92,
+   14.52,
+   5
+  ],
+  [
+   1.2,
+   -11.1,
+   4
+  ],
+  [
+   -18,
+   -30.3,
+   3
+  ],
+  [
+   13.8,
+   -30.9,
+   4
+  ]
+ ],
+ "shots": [
+  {
+   "id": "mithu_station",
+   "text": "Mithu — The Little Oracleमिट्ठू — नन्हा भविष्यवक्ता"
+  },
+  {
+   "id": "free_tarot_station",
+   "text": "Complimentary Tarot Cardनिःशुल्क टैरो कार्ड"
+  },
+  {
+   "id": "booking_point",
+   "text": "Booking and Waiting Areaबुकिंग और प्रतीक्षा स्थान"
+  },
+  {
+   "id": "tarot_room",
+   "text": "Private Tarot Readingनिजी टैरो रीडिंग"
+  },
+  {
+   "id": "astrology_room",
+   "text": "Astrology Consultationज्योतिष परामर्श"
+  }
+ ],
+ "errors": []
+}

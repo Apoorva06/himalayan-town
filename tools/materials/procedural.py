@@ -269,7 +269,7 @@ def save(rgb, path, quality):
 
 
 SETS = {
-    'plaster-lime': lambda: {'plaster-lime': plaster_lime()},
+    'plaster-limewash': lambda: {'plaster-limewash': plaster_lime()},  # set renamed 4 Dec 2026: plaster-lime is the café's CC0 set
     'deodar-weathered': lambda: {'deodar-weathered': deodar()},
     'metal-worn': metal,  # also writes copper-aged
     'ceramic-glaze': lambda: {'ceramic-glaze': ceramic()},

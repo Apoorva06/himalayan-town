@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Venue preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #101a30; font: 13px system-ui, sans-serif; color: #f3e9d4; }
+      canvas { display: block; touch-action: none; }
+      .panel { position: fixed; background: #170f0ccc; border-radius: 8px; padding: 8px 10px; }
+      #info { top: 8px; left: 8px; white-space: pre; }
+      #bar { bottom: 8px; left: 8px; right: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      button { background: #5a3620; color: #f3e9d4; border: 1px solid #b08a3e; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+      body.clean .panel { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="info" class="panel">Loading…</div>
+    <div id="bar" class="panel"><span>Walk: WASD or arrows · Shift runs · drag to look · on touch, drag the left half to walk</span></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

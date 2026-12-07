@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-04T23:20:24.213Z",
+  "soft": false,
+  "results": [
+    {
+      "tier": "high",
+      "avatars": 10,
+      "fps": 356,
+      "fpsMin": 291,
+      "drawCalls": 11,
+      "animCpuMs": 0.767,
+      "mixerMsPerAvatar": 0.0744,
+      "frozen": 0
+    },
+    {
+      "tier": "high",
+      "avatars": 30,
+      "fps": 196,
+      "fpsMin": 187,
+      "drawCalls": 31,
+      "animCpuMs": 1.284,
+      "mixerMsPerAvatar": 0.0543,
+      "frozen": 0
+    },
+    {
+      "tier": "high",
+      "avatars": 60,
+      "fps": 126,
+      "fpsMin": 118,
+      "drawCalls": 61,
+      "animCpuMs": 1.998,
+      "mixerMsPerAvatar": 0.0505,
+      "frozen": 0
+    },
+    {
+      "tier": "low",
+      "avatars": 10,
+      "fps": 395,
+      "fpsMin": 379,
+      "drawCalls": 11,
+      "animCpuMs": 0.042,
+      "mixerMsPerAvatar": 0.0848,
+      "frozen": 0
+    },
+    {
+      "tier": "low",
+      "avatars": 30,
+      "fps": 236,
+      "fpsMin": 212,
+      "drawCalls": 31,
+      "animCpuMs": 0.123,
+      "mixerMsPerAvatar": 0.0549,
+      "frozen": 0
+    },
+    {
+      "tier": "low",
+      "avatars": 60,
+      "fps": 168,
+      "fpsMin": 153,
+      "drawCalls": 61,
+      "animCpuMs": 0.276,
+      "mixerMsPerAvatar": 0.0479,
+      "frozen": 0
+    }
+  ]
+}

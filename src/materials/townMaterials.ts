@@ -156,6 +156,11 @@ export function createTownMaterial(id: string, options: TownMaterialOptions = {}
       name: `ml_${id}`, color: colour, metalness: 0, roughness: def.roughness, transparent: true, opacity: def.glass.opacity,
       ior: def.glass.ior, specularIntensity: def.glass.specularIntensity, envMapIntensity: def.glass.envMapIntensity, depthWrite: false, side: THREE.DoubleSide,
     });
+  } else if (def.textile?.silk) {
+    // silk embroidery only: the physical material's sheen lobe gives the thread its soft glint (no transmission, no clearcoat)
+    material = new THREE.MeshPhysicalMaterial({ name: `ml_${id}`, color: colour, roughness: def.roughness, metalness: 0,
+      sheen: 1, sheenColor: new THREE.Color(def.textile.silk.sheenColor), sheenRoughness: def.textile.silk.sheenRoughness,
+      envMapIntensity: def.envMapIntensity ?? 1, aoMapIntensity: def.aoIntensity, side: options.side ?? THREE.FrontSide });
   } else {
     material = new THREE.MeshStandardMaterial({ name: `ml_${id}`, color: colour, roughness: def.roughness, metalness: def.metalness,
       envMapIntensity: def.envMapIntensity ?? 1, aoMapIntensity: def.aoIntensity, side: options.side ?? THREE.FrontSide });
