@@ -31,6 +31,8 @@ const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ def
 const ANIM_TOWN = PARAMS.get('anim') === 'town';
 const TownLife = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLife')) : null;
 const TownLifeUi = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLifeUi')) : null;
+// [travel hook] quick travel + the wishing guide (worktree-travel): on by default (user approval 7 Dec 2026); &travel=0 hides it
+const TravelUi = PARAMS.get('travel') !== '0' ? lazy(() => import('../../ui/travel/TravelUi')) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -140,6 +142,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
       {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
+      {revealed && TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
     </>
   );
 }
