@@ -2678,6 +2678,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://freesound.org/people/willstepp/sounds/188295/
 - Changes: Freesound HQ preview MP3 of "Small Waterfall at the Mill", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade.
 
+## audio-stream-cascade-fall-webm
+
+- File: `audio/stream/cascade-fall.webm`
+- Author: willstepp (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/willstepp/sounds/188295/
+- Changes: Freesound HQ preview MP3 of "Small Waterfall at the Mill", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade. Opus/WebM twin of the same MP3 for the shared sound catalogue (tools/audio/catalogue_stream.py, 48 kb/s).
+
 ## audio-stream-rocky-mp3
 
 - File: `audio/water/stream-rocky.mp3`
@@ -2693,6 +2701,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://freesound.org/people/frnk_cnt/sounds/572463/
 - Changes: Freesound HQ preview MP3 of "Strong mountain stream", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: strong mountain stream over boulders: the rocky upstream.
+
+## audio-stream-rocky-rush-webm
+
+- File: `audio/stream/rocky-rush.webm`
+- Author: frnk_cnt (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/frnk_cnt/sounds/572463/
+- Changes: Freesound HQ preview MP3 of "Strong mountain stream", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: strong mountain stream over boulders: the rocky upstream. Opus/WebM twin of the same MP3 for the shared sound catalogue (tools/audio/catalogue_stream.py, 48 kb/s).
 
 ## audio-stream-rocky-webm
 
@@ -2710,6 +2726,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://freesound.org/people/KEPPLER1332/sounds/691616/
 - Changes: Freesound HQ preview MP3 of "Babbling Brook", cut to whole MP3 frames: the first 20.01 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: gentle babbling brook: the trickle where the spring pool spills out.
 
+## audio-stream-spring-trickle-webm
+
+- File: `audio/stream/spring-trickle.webm`
+- Author: KEPPLER1332 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/KEPPLER1332/sounds/691616/
+- Changes: Freesound HQ preview MP3 of "Babbling Brook", cut to whole MP3 frames: the first 20.01 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: gentle babbling brook: the trickle where the spring pool spills out. Opus/WebM twin of the same MP3 for the shared sound catalogue (tools/audio/catalogue_stream.py, 48 kb/s).
+
 ## audio-stream-village-murmur
 
 - File: `audio/stream/village-murmur.mp3`
@@ -2717,6 +2741,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://freesound.org/people/andrew1280/sounds/728092/
 - Changes: Freesound HQ preview MP3 of "Creek_loop_02", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach.
+
+## audio-stream-village-murmur-webm
+
+- File: `audio/stream/village-murmur.webm`
+- Author: andrew1280 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/andrew1280/sounds/728092/
+- Changes: Freesound HQ preview MP3 of "Creek_loop_02", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach. Opus/WebM twin of the same MP3 for the shared sound catalogue (tools/audio/catalogue_stream.py, 48 kb/s).
 
 ## audio-temple-01-mp3
 

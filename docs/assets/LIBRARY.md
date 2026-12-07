@@ -481,9 +481,13 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `audio/ritual/wish-write.mp3` | audio | own-work: own-work | — | — | 0.02 | — | — | not used yet | own-work |
 | `audio/ritual/wish-write.webm` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
 | `audio/stream/cascade-fall.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.45 | — | — | town (shared code) | https://freesound.org/people/willstepp/sounds/188295/ |
+| `audio/stream/cascade-fall.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.11 | — | — | not used yet | https://freesound.org/people/willstepp/sounds/188295/ |
 | `audio/stream/rocky-rush.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.45 | — | — | town (shared code) | https://freesound.org/people/frnk_cnt/sounds/572463/ |
+| `audio/stream/rocky-rush.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.10 | — | — | not used yet | https://freesound.org/people/frnk_cnt/sounds/572463/ |
 | `audio/stream/spring-trickle.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.44 | — | — | town (shared code) | https://freesound.org/people/KEPPLER1332/sounds/691616/ |
+| `audio/stream/spring-trickle.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.11 | — | — | town (shared code) | https://freesound.org/people/KEPPLER1332/sounds/691616/ |
 | `audio/stream/village-murmur.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.50 | — | — | town (shared code) | https://freesound.org/people/andrew1280/sounds/728092/ |
+| `audio/stream/village-murmur.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.12 | — | — | not used yet | https://freesound.org/people/andrew1280/sounds/728092/ |
 | `audio/ui/click-01.mp3` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
 | `audio/ui/click-01.webm` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |
 | `audio/ui/click-02.mp3` | audio | own-work: own-work | — | — | 0.00 | — | — | not used yet | own-work |

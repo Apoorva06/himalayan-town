@@ -19,6 +19,10 @@ const EAR_HEIGHT = 1.6
 const FADE_TC = 0.5 // setTargetAtTime constant: ~95% after 1.5 s (bed crossfades)
 const LOOKAHEAD = 0.25
 const LOAD_RADIUS = 30 // m: load a zone's collections when within this distance of it
+/** Loops at least this long are streamed through an <audio> element (MediaElementSource) instead of being decoded:
+ *  a 30 s stereo bed is about 11 MB of float PCM once decoded, but only a small buffer when streamed. Short
+ *  one-shots stay decoded (instant, sample-accurate). The loop region, gains, panning and filters are the same. */
+export const STREAM_MIN_S = 12
 
 export interface PlayOptions {
   bus?: BusName
@@ -40,7 +44,7 @@ export interface Voice {
   sound: string
   loop: boolean
   started: number
-  src: AudioScheduledSourceNode
+  src: AudioNode
   gain: GainNode
   panner?: PannerNode
   filter?: BiquadFilterNode
@@ -135,9 +139,16 @@ export class AudioEngine {
   // ---- loading (on demand, per zone/venue) -------------------------------------------------------------------
   url(file: string, fmt: AudioFormat = this.format) { return `${this.baseUrl}assets/${file}.${fmt}` }
 
+  /** Long loops stream instead of decoding (see STREAM_MIN_S). */
+  isStreamed(id: string): boolean {
+    const def = this.catalogue.get(id)
+    return !!def && def.loop && def.variants.length > 0 && def.variants[0].dur >= STREAM_MIN_S
+  }
+
   load(id: string): Promise<AudioBuffer[] | null> {
     const def = this.catalogue.get(id)
     if (!def || def.variants.length === 0 || !this.ctx) return Promise.resolve(null)
+    if (this.isStreamed(id)) return Promise.resolve([]) // nothing to decode: played through an <audio> element
     let p = this.buffers.get(id)
     if (!p) {
       const ctx = this.ctx
@@ -197,6 +208,7 @@ export class AudioEngine {
     const def = this.catalogue.get(id)
     const bufs = this.decoded.get(id)
     if (!ctx || !def) return null
+    if (this.isStreamed(id)) return this.playStreamed(id, o)
     if (!bufs) { void this.load(id); return null } // not loaded yet: load for next time, skip this one-shot
     if (this.voices.size >= this.maxVoices && !this.steal()) return null
     const vi = o.variant ?? (bufs.length > 1 ? this.pick(id, bufs.length) : 0)
@@ -250,6 +262,72 @@ export class AudioEngine {
     this.voices.add(voice)
     if (def.caption && this.settings.captions && (o.zoneGain ?? 1) > 0.05) for (const fn of this.captionListeners) fn(def.caption, id)
     return voice
+  }
+
+  private streams = new Set<{ el: HTMLAudioElement; start: number; end: number }>()
+
+  /** A long loop through an <audio> element: same chain (filter, panner, gain, bus), same loop region and random phase. */
+  private playStreamed(id: string, o: PlayOptions): Voice | null {
+    const ctx = this.ctx!
+    const def = this.catalogue.get(id)!
+    if (this.voices.size >= this.maxVoices && !this.steal()) return null
+    const vi = o.variant ?? (def.variants.length > 1 ? this.pick(id, def.variants.length) : 0)
+    const meta = def.variants[vi % def.variants.length]
+    const el = new Audio()
+    el.crossOrigin = 'anonymous'
+    el.preload = 'auto'
+    el.src = this.url(meta.file)
+    let triedMp3 = this.format === 'mp3'
+    el.onerror = () => { if (!triedMp3) { triedMp3 = true; el.src = this.url(meta.file, 'mp3'); void el.play().catch(() => {}) } }
+    el.playbackRate = o.rate ?? 1
+    const start = meta.loopStart ?? 0, end = meta.loopEnd ?? meta.dur
+    const loopRec = { el, start, end }
+    el.addEventListener('loadedmetadata', () => { el.currentTime = start + this.rand() * (end - start) }, { once: true }) // random phase
+    const src = ctx.createMediaElementSource(el)
+    const gain = ctx.createGain()
+    gain.gain.value = 10 ** ((o.gainDb ?? 0) / 20) * (o.zoneGain ?? 1)
+    let node: AudioNode = src
+    let filter: BiquadFilterNode | undefined
+    if (o.lowpass !== undefined) {
+      filter = ctx.createBiquadFilter()
+      filter.type = 'lowpass'
+      filter.frequency.value = o.lowpass
+      node = node.connect(filter)
+    }
+    let panner: PannerNode | undefined
+    if (o.pos) {
+      panner = new PannerNode(ctx, {
+        panningModel: 'equalpower', distanceModel: 'inverse', refDistance: o.refDistance ?? 2,
+        rolloffFactor: o.rolloffFactor ?? 1, maxDistance: 10000,
+        positionX: o.pos.x, positionY: EAR_HEIGHT, positionZ: o.pos.z,
+      })
+      node = node.connect(panner)
+    }
+    node.connect(gain).connect(this.buses[o.bus ?? 'ambient'])
+    if (!document.hidden) void el.play().catch(() => {})
+    this.streams.add(loopRec)
+    const voice: Voice = {
+      id: `${id}#${Math.floor(this.rand() * 1e9)}`, sound: id, loop: true, started: ctx.currentTime, src, gain, panner, filter,
+      stop: (fadeS = 0.3) => {
+        const t = ctx.currentTime
+        gain.gain.cancelScheduledValues(t)
+        gain.gain.setValueAtTime(gain.gain.value, t)
+        gain.gain.linearRampToValueAtTime(0, t + fadeS)
+        window.setTimeout(() => {
+          el.pause(); el.removeAttribute('src'); el.load()
+          src.disconnect(); gain.disconnect()
+          this.streams.delete(loopRec); this.voices.delete(voice)
+        }, (fadeS + 0.05) * 1000)
+      },
+    }
+    this.voices.add(voice)
+    return voice
+  }
+
+  /** Keep streamed loops inside their loop region: the 0.25 s wrap padding past loopEnd is the audio that follows the
+   *  seam, so jumping back by one loop length while inside it is seamless. */
+  private wrapStreams() {
+    for (const s of this.streams) if (s.el.currentTime >= s.end) s.el.currentTime -= s.end - s.start
   }
 
   /** Steal the oldest one-shot when the voice limit is reached; loops are kept. */
@@ -343,8 +421,8 @@ export class AudioEngine {
 
   private handleVisibility() {
     if (!this.ctx) return
-    if (document.hidden) void this.ctx.suspend() // timelines freeze with the audio clock: no burst on return
-    else void this.ctx.resume().then(() => this.resetTimelines())
+    if (document.hidden) { void this.ctx.suspend(); for (const s of this.streams) s.el.pause() } // timelines freeze with the audio clock: no burst on return
+    else { void this.ctx.resume().then(() => this.resetTimelines()); for (const s of this.streams) void s.el.play().catch(() => {}) }
   }
 
   /** Per-frame (throttled to 10 Hz) update with the listener position and heading (radians, 0 = facing −z). */
@@ -352,6 +430,7 @@ export class AudioEngine {
     const ctx = this.ctx
     if (!ctx || ctx.state !== 'running' || !this.cfg) return
     this.listener = listener
+    this.wrapStreams()
     const now = ctx.currentTime
     const l = ctx.listener
     if (l.positionX) {
@@ -464,7 +543,7 @@ export class AudioEngine {
   stats() {
     let bytes = 0
     for (const bufs of this.decoded.values()) for (const b of bufs) bytes += b.length * b.numberOfChannels * 4
-    return { voices: this.voices.size, decodedMB: bytes / 1048576, loaded: this.decoded.size, format: this.format, state: this.ctx?.state ?? 'locked' }
+    return { voices: this.voices.size, streams: this.streams.size, decodedMB: bytes / 1048576, loaded: this.decoded.size, format: this.format, state: this.ctx?.state ?? 'locked' }
   }
 
   stopAll(fadeS = 0.3) {
