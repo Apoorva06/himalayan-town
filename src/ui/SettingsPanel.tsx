@@ -30,7 +30,15 @@ export function SettingsPanel() {
             </select>
           </label>
           <div style={{ fontSize: 12, opacity: 0.75 }}>Sharpness and detail change at once; smoothing of edges and the number of lamps after a reload.</div>
-          <small>Quality is saved but has no effect yet.</small>
+          <label className="row">
+            <input type="checkbox" checked={s.assistedWalking} onChange={(e) => s.set({ assistedWalking: e.target.checked })} />
+            Assisted walking: click or tap the ground to walk there
+          </label>
+          <label className="row">
+            <input type="checkbox" checked={s.roadHelp} disabled={!s.assistedWalking} onChange={(e) => s.set({ roadHelp: e.target.checked })} />
+            Road help: keep gently to the road while walking forward
+          </label>
+          <small>Any key or the joystick takes over at once. Drag the view to look around while you walk.</small>
           <label className="row">
             <input type="checkbox" checked={s.placeLabels} onChange={(e) => s.set({ placeLabels: e.target.checked })} />
             Show place names floating in the town while walking

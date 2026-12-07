@@ -98,7 +98,7 @@ export function NewTownScene() {
       <NewTown />
       <Probe />
       {CAM && <FixedCamera />}
-      {WALK_HELP.enabled && <ClickToWalk />}
+      {WALK_HELP.bake && <ClickToWalk />}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
       {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>

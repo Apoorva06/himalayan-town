@@ -25,7 +25,7 @@ import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
 import { blocked, boxesNear, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
-import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
+import { cameraDoors, cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { setWalkWorld } from '../../nav/walkHelp';
 import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
@@ -295,6 +295,12 @@ export function NewTown() {
   });
   if (TEST) Object.assign((window as unknown as { __town: object }).__town, {
     director,
+    // test only: every camera-room door as world points 1.2 m outside and 1.2 m inside its opening (the validation walks)
+    doorsWorld: () => cameraRooms().flatMap((r) => cameraDoors().filter((d) => d.room === r.id).map((d) => {
+      const mid = (d.span[0] + d.span[1]) / 2, w = r.toWorld ?? ((x: number, z: number) => ({ x, z }));
+      const at = (k: number) => (d.normal === 'x' ? w(d.outer + d.inward * k, mid) : w(mid, d.outer + d.inward * k));
+      return { room: r.id, door: d.name, outside: at(-1.2), inside: at(d.wall + 1.2) };
+    })),
     // test only: a venue's native world point (where it was built) at its spot in the town shown
     toTown: async (id: string, x: number, z: number) => {
       const v = await loadVenue(id), b = useTown.getState().buildings.find((q) => q.venue === id);

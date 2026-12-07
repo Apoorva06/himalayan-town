@@ -35,7 +35,7 @@ export const inGrid = (g: NavGrid, i: number, j: number) => i >= 0 && j >= 0 && 
 
 /** Bakes cells until `budgetMs` has passed (or `maxCells`); returns true when the whole grid is done. */
 export function bakeSome(g: NavGrid, blocked: (x: number, z: number) => boolean, budgetMs = 3, now = () => performance.now(), maxCells = Infinity): boolean {
-  const t0 = now(), tx = Math.ceil(g.nx / TILE);
+  const t0 = now(), tx = Math.ceil(g.nx / TILE), wasDone = g.tile >= g.tiles.length;
   let n = 0;
   while (g.tile < g.tiles.length && n < maxCells) {
     const t = g.tiles[g.tile], i = (t % tx) * TILE + (g.inTile % TILE), j = ((t / tx) | 0) * TILE + ((g.inTile / TILE) | 0);
@@ -48,7 +48,7 @@ export function bakeSome(g: NavGrid, blocked: (x: number, z: number) => boolean,
     if ((n & 255) === 255 && now() - t0 > budgetMs) break;
   }
   const done = g.tile >= g.tiles.length;
-  if (done && !g.clear) g.clear = clearance(g, 4);
+  if (done && (!wasDone || !g.clear)) g.clear = clearance(g, 4); // after every full (re)bake
   return done;
 }
 

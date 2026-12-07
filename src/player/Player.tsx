@@ -30,6 +30,7 @@ export function Player() {
   const { camera } = useThree();
   const look = useMemo(() => new THREE.Vector3(), []);
 
+  useEffect(() => { input.walking = true; return () => { input.walking = false; input.lookYaw = 0; input.lookPitch = 0; }; }, []);
   useEffect(() => {
     const start = POSE ?? SPAWN;
     player.x = start.x;
@@ -79,7 +80,14 @@ export function Player() {
     const mode = useSettings.getState().cameraMode;
     pitch.current = Math.max(-0.6, Math.min(0.75, pitch.current + input.look * 1.2 * dt));
     if (mode !== 'first') pitch.current *= 1 - Math.min(1, dt * 3); // back to level outside first person
-    const r = stepCamera(rig.current, player, mode, dt, pitch.current);
+    // drag to look round (assisted walking): an offset to the camera's angle and pitch; 2 s after the last drag, while
+    // walking, it eases back behind the visitor (standing still, the view stays where it was left)
+    if (Math.abs(speed) > 0.1 && performance.now() - input.lookAt > 2000) {
+      const k = 1 - Math.exp(-dt * 2.5);
+      input.lookYaw -= input.lookYaw * k; input.lookPitch -= input.lookPitch * k;
+    }
+    const view = input.lookYaw ? { x: player.x, z: player.z, heading: player.heading + input.lookYaw } : player;
+    const r = stepCamera(rig.current, view, mode, dt, Math.max(-0.6, Math.min(0.75, pitch.current + input.lookPitch)));
     rig.current = r.state;
     cafeView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'mountainTable';
     icView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'internationalCafe';
