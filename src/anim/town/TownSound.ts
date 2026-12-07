@@ -134,7 +134,8 @@ export function preloadVenueSounds() {
   for (const s of Object.values(CFG.eventOnly.events)) if (s) ids.add(s)
   for (const z of Object.values(CFG.quietZones.keepLocal)) for (const s of z) ids.add(s)
   ids.add('amb.wind.deodar_soft'); ids.add('amb.night.snow_air')
-  for (const id of ids) if (townAudio.catalogue.get(id)?.kind !== 'slot') void townAudio.load(id)
+  // short one-shots only: long loops stream on demand (no decode), when they become audible
+  for (const id of ids) if (townAudio.catalogue.get(id)?.kind !== 'slot' && !townAudio.isStreamed(id)) void townAudio.load(id)
   return ids.size
 }
 
