@@ -26,6 +26,10 @@ export function streamHole(inset = 0.3, step = 0.6): [number, number][] {
 
 /** The café's balcony deck (stand-in numbers in the stream data, the same as internationalCafe.json): walkable over the trench. */
 const onDeck = (x: number, z: number) => { const d = STREAM_TOWN.cafe.deck; return x >= d.x0 && x <= d.x1 && z >= d.z0 && z <= d.z1; };
+/** Inside the café (it stands over its own reach of the stream by design): its walls and floor decide, not the trench.
+ * Stabilisation, 7 Dec 2026: the trench test, with the walker's 0.3 m radius, reached through the east wall's balcony door
+ * (x 30.8-31.0), so nobody could step from the room onto the deck. */
+const inCafe = (x: number, z: number) => { const b = STREAM_TOWN.cafe.building; return x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1; };
 
 /** A grid of the stream's reach (5 m cells): true where the trench may be within reach. Far from the water the walking test
  * answers at once instead of searching the whole centreline (stabilisation 7 Dec 2026: the walkable-map bake asks about
@@ -49,4 +53,4 @@ function nearStream(x: number, z: number): boolean {
 }
 
 /** Walking rule: the water and the trench block, except on the bridge, the ritual ledge and the café's deck. */
-export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && blocked(streamGround(), x, z, r);
+export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && !inCafe(x, z) && blocked(streamGround(), x, z, r);
