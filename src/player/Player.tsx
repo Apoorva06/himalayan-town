@@ -5,6 +5,10 @@ import { Avatar } from './Avatar';
 import { input, player } from './input';
 import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
+import { stepMotion, unstick, type Motion } from './movement';
+import { bakeStep, helpAxes } from '../nav/walkHelp';
+import { followGround, groundHeight } from '../physics/ground';
+import { MOVEMENT } from '../world/config/movement';
 import { POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
 import { cafeView } from '../world/buildings/mountainTable/view';
@@ -20,6 +24,9 @@ export function Player() {
   const legL = useRef<THREE.Group>(null!);
   const legR = useRef<THREE.Group>(null!);
   const walkTime = useRef(0);
+  const motion = useRef<Motion>({ speed: 0, turn: 0 });
+  const frameNo = useRef(0);
+  const groundY = useRef(0);
   const { camera } = useThree();
   const look = useMemo(() => new THREE.Vector3(), []);
 
@@ -34,25 +41,37 @@ export function Player() {
     if (TEST) (window as unknown as { __heading?: () => number }).__heading = () => player.heading;
     // test mode only: lets the walkthrough script steer to places instead of holding keys for a guessed time
     if (TEST) (window as unknown as { __player?: () => { x: number; z: number; heading: number } }).__player = () => ({ x: player.x, z: player.z, heading: player.heading });
+    // test mode only (stabilisation diagnostics): place the visitor, drive the inputs, record every frame
+    if (TEST) Object.assign(window, { __nav: { player, input, blocked, rec: null as number[][] | null } });
   }, [camera]);
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
-    const forward = Math.max(-1, Math.min(1, input.forward + input.joyForward));
-    const turn = Math.max(-1, Math.min(1, input.turn + input.joyTurn));
-    player.heading += turn * 2.2 * dt;
-    const speed = (input.run ? 8 : 4.5) * forward;
+    // walking help (prototype, ?assist=1): a clicked route or gentle road-following, through the same axes; manual input wins
+    bakeStep();
+    const axes = helpAxes(player.x, player.z, player.heading, Math.max(-1, Math.min(1, input.forward + input.joyForward)), Math.max(-1, Math.min(1, input.turn + input.joyTurn)));
+    const forward = Math.max(-1, Math.min(1, axes.forward));
+    const turn = Math.max(-1, Math.min(1, axes.turn));
+    // speeds, easing and turning from src/world/config/movement.ts (stabilisation C1)
+    motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
+    player.heading += motion.current.turn * dt;
+    const speed = motion.current.speed;
+    // stuck inside something (a venue loaded round the visitor, a moved building): step out to the nearest free spot (C2)
+    if (frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
     const nx = player.x + Math.sin(player.heading) * speed * dt;
     const nz = player.z + Math.cos(player.heading) * speed * dt;
     // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
     [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
 
-    body.current.position.set(player.x, 0, player.z);
+    // the ground under the visitor (fix 9: temple steps and platform, later terrain), followed smoothly
+    groundY.current = followGround(groundY.current, groundHeight(player.x, player.z), dt);
+    const gy = groundY.current;
+    body.current.position.set(player.x, gy, player.z);
     body.current.rotation.y = player.heading;
 
-    const moving = Math.abs(forward) > 0.05;
-    walkTime.current += moving ? dt * (input.run ? 12 : 8) : 0;
-    const swing = moving ? Math.sin(walkTime.current) * 0.6 : 0;
+    const moving = Math.abs(speed) > 0.05;
+    walkTime.current += Math.abs(speed) * MOVEMENT.stride * dt; // the legs keep pace with the ground
+    const swing = moving ? Math.sin(walkTime.current) * 0.6 * Math.min(1, Math.abs(speed) / MOVEMENT.walk) : 0;
     legL.current.rotation.x = swing;
     legR.current.rotation.x = -swing;
 
@@ -65,9 +84,14 @@ export function Player() {
     cafeView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'mountainTable';
     icView.hideRoof = r.frame.hideRoof && r.frame.room?.id === 'internationalCafe';
     body.current.visible = !r.frame.hideAvatar;
-    camera.position.set(r.frame.pos.x, r.frame.pos.y, r.frame.pos.z);
-    look.set(r.frame.look.x, r.frame.look.y, r.frame.look.z);
+    // the rig works above the ground the visitor stands on; lift it to that ground
+    camera.position.set(r.frame.pos.x, r.frame.pos.y + gy, r.frame.pos.z);
+    look.set(r.frame.look.x, r.frame.look.y + gy, r.frame.look.z);
     camera.lookAt(look);
+    if (TEST) {
+      const rec = (window as unknown as { __nav?: { rec: number[][] | null } }).__nav?.rec;
+      if (rec) rec.push([performance.now(), rawDt * 1000, player.x, player.z, player.heading, r.frame.pos.x, r.frame.pos.y, r.frame.pos.z, r.frame.hideAvatar ? 1 : 0, gy]);
+    }
     // priority -1: runs before the buildings' frame code, so a roof hidden for this camera is hidden in this same frame
     // (with the default order the overhead view showed one frame from inside the roof). Negative keeps automatic rendering.
   }, -1);

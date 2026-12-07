@@ -1,44 +1,16 @@
 /**
- * Local stand-in for the material library's shared `prepareLibraryProp(gltf)` (being added to src/materials/ by the
- * material-library session; swap this import for that one when it merges).
- *
- * Glass with KHR_materials_transmission makes three.js render the whole scene a second time into a transmission buffer
- * (café session measured 1,063 vs 565 draw calls, about twice the frame time) and adds shader-compile stalls. Every library
- * or venue prop the town loads goes through here: transmissive materials become a transparent MeshStandardMaterial with a
- * little emissive, so glass still reads as lit glass at dusk.
+ * V04's entry point to the material library's shared `prepareLibraryProp` (src/materials/props.ts). The town keeps its own
+ * call shape (a GLTF result or any Object3D, returning how many materials were changed) so NewTown and its stats stay as
+ * they were; the transmission rule itself lives only in the library (merge stage 1, 5 Dec 2026).
  */
 import * as THREE from 'three';
+import { prepareLibraryProp as prepareShared } from '../../materials/props';
 
-const replaced = new WeakMap<THREE.Material, THREE.Material>();
-
-function standIn(m: THREE.MeshPhysicalMaterial): THREE.Material {
-  let out = replaced.get(m);
-  if (out) return out;
-  const s = new THREE.MeshStandardMaterial({
-    name: `${m.name}_noTransmission`, color: m.color, roughness: Math.max(0.05, m.roughness), metalness: 0,
-    transparent: true, opacity: Math.min(0.55, 1 - 0.6 * m.transmission), depthWrite: false, side: m.side,
-    emissive: new THREE.Color(m.color).multiplyScalar(0.25), emissiveIntensity: 0.4,
-    map: m.map, normalMap: m.normalMap, envMapIntensity: 1,
-  });
-  replaced.set(m, s);
-  out = s;
-  return out;
-}
-
-/** Strips transmission from every material under the object (a GLTF result or any Object3D). Returns how many it changed. */
+/** Strips transmission from every material under the object (a GLTF result or any Object3D). Returns how many material slots it changed. */
 export function prepareLibraryProp(gltfOrObject: { scene: THREE.Object3D } | THREE.Object3D): number {
   const root = 'isObject3D' in gltfOrObject ? gltfOrObject : gltfOrObject.scene;
-  let n = 0;
-  root.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    const fix = (m: THREE.Material) => {
-      const p = m as THREE.MeshPhysicalMaterial;
-      if (p.isMeshPhysicalMaterial && p.transmission > 0) { n++; return standIn(p); }
-      return m;
-    };
-    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(fix) : fix(mesh.material);
-  });
+  const n = countTransmission(root); // material slots, as before (the shared report counts distinct materials)
+  prepareShared(root);
   return n;
 }
 

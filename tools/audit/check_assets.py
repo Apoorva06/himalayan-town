@@ -21,7 +21,8 @@ GENERATED = {MANIFEST, ATTRIBUTION, '.gitkeep'}
 
 KINDS = {'model', 'texture', 'audio', 'font', 'hdri', 'data'}  # data: a venue's venue.json (nav, lights, placements)
 # Anything not listed here is blocked, which covers NC, ND, editorial, personal-use and unknown.
-LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license', 'public-domain'}
+# CC-BY-2.0 approved by the user on 6 Dec 2026 (attribution required, handled like CC-BY-4.0)
+LICENSES = {'CC0-1.0', 'CC-BY-4.0', 'CC-BY-2.0', 'OFL-1.1', 'own-work', 'mixamo-adobe-terms', 'pixabay-content-license', 'public-domain'}
 # public-domain (House of Fortune, 4 Dec 2026): works whose copyright has expired (the 1909 Rider-Waite-Smith tarot); the
 # entry must say why in "modifications" (the per-file record, e.g. docs/fortune/tarot_sources.json)
 REQUIRED = ('id', 'file', 'kind', 'source', 'author', 'license', 'addedOn')
@@ -44,8 +45,8 @@ def check_entry(entry, index):
         errors.append(f'{name}: unknown kind "{entry["kind"]}"')
     if entry['license'] not in LICENSES:
         errors.append(f'{name}: licence "{entry["license"]}" is not allowed')
-    if entry['license'] == 'CC-BY-4.0' and not entry.get('attributionText', '').strip():
-        errors.append(f'{name}: CC-BY-4.0 needs "attributionText"')
+    if entry['license'] in ('CC-BY-4.0', 'CC-BY-2.0') and not entry.get('attributionText', '').strip():
+        errors.append(f'{name}: {entry["license"]} needs "attributionText"')
     if entry['license'] == 'mixamo-adobe-terms' and entry['kind'] != 'model':
         errors.append(f'{name}: Mixamo content is only allowed embedded in a model')
     if entry['license'] == 'OFL-1.1' and entry['kind'] != 'font':

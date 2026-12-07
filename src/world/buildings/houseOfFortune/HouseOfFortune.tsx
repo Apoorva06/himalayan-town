@@ -1,7 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { useLoader } from '@react-three/fiber';
+import { prepareLibraryProp } from './prepareLibraryProp';
 import { HOF, ROT_Y, atlasUV, cutawayFor, roomAt, underRoof } from '../../config/houseOfFortune';
 import { initLibraryTextures } from '../../../materials';
 import { buildFar, buildHouse, FAR_SIGNS, type Glow } from './build';
@@ -65,6 +70,21 @@ function Glows({ spots, texture, facing, colour, scale = 1 }: { spots: Glow[]; t
   );
 }
 
+/** A shared glTF prop (KTX2 + meshopt) at a config placement; transmission stripped by prepareLibraryProp. */
+function PropModel({ file, x, y, z, ryDeg }: { file: string; x: number; y: number; z: number; ryDeg: number }) {
+  const gl = useThree((s) => s.gl);
+  const gltf = useLoader(GLTFLoader, `${BASE}assets/${file}`, (l) => {
+    atlasLoader ??= sharedKtx2Loader(gl);
+    (l as GLTFLoader).setKTX2Loader(atlasLoader).setMeshoptDecoder(MeshoptDecoder);
+  });
+  const scene = useMemo(() => {
+    const sc = prepareLibraryProp(gltf).scene.clone(true);
+    sc.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.isMeshStandardMaterial) { m.roughness = Math.max(m.roughness, 0.35); m.envMapIntensity = 0.6; } });
+    return sc;
+  }, [gltf]);
+  return <primitive object={scene} position={[x, y, z]} rotation={[0, (ryDeg * Math.PI) / 180, 0]} />;
+}
+
 /**
  * The House of Fortune — Kismat Ka Pitara. One component, placeable at any position and rotation (V04 places it through an
  * adapter). Brings no sky, terrain or weather: only the building, its lantern light and Mithu.
@@ -89,7 +109,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   const signMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_signs', color: '#5a4030', roughness: 0.78, emissive: '#ffffff', emissiveIntensity: 0.06, polygonOffset: true, polygonOffsetFactor: -1 }), []);
   useEffect(() => {
     const use = (t: THREE.Texture) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; signMat.map = t; signMat.emissiveMap = t; signMat.color.set('#ffffff'); signMat.needsUpdate = true; };
-    atlasLoader ??= new KTX2Loader().setTranscoderPath(`${BASE}decoders/basis/`).detectSupport(gl);
+    atlasLoader ??= sharedKtx2Loader(gl);
     atlasLoader.load(`${BASE}assets/${HOF.signAtlas}`, use, undefined, () => {
       const c = document.createElement('canvas'); c.width = c.height = 2048; drawSignAtlas(c);
       const t = new THREE.CanvasTexture(c); use(t);
@@ -110,12 +130,27 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
   // tarot cards: one KTX2 atlas (78 public-domain Rider-Waite-Smith cards + our card back), one merged mesh
   const cardMat = useMemo(() => new THREE.MeshStandardMaterial({ name: 'hof_tarot_cards', color: '#e6d7bd', roughness: 0.72, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }), []);
   useEffect(() => {
-    atlasLoader ??= new KTX2Loader().setTranscoderPath(`${BASE}decoders/basis/`).detectSupport(gl);
+    atlasLoader ??= sharedKtx2Loader(gl);
     atlasLoader.load(`${BASE}assets/${HOF.tarotAtlas.file}`, (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       cardMat.map = t; cardMat.color.set('#ffffff'); cardMat.needsUpdate = true;
     }, undefined, () => { /* keeps the parchment colour if the atlas is missing */ });
   }, [gl, cardMat]);
+  // the shared snow set (public/assets/textures/snow, CC0: colour + normal; fine grain and sparkle) on the roof snow
+  useEffect(() => {
+    const snow = mats.snow as THREE.MeshStandardMaterial;
+    atlasLoader ??= sharedKtx2Loader(gl);
+    // normal map only: the set's colour map has grey crevices that read as dirt at roof scale; the colour stays bluish white
+    for (const [role, slot] of [['normal', 'normalMap']] as const) {
+      atlasLoader.load(`${BASE}assets/textures/snow/snow_${role}_1k.ktx2`, (t) => {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.5, 2.5); t.anisotropy = 4;
+        t.colorSpace = THREE.NoColorSpace;
+        (snow as unknown as Record<string, THREE.Texture>)[slot] = t;
+        if (role === 'normal') snow.normalScale.set(0.5, 0.5);
+        snow.needsUpdate = true;
+      }, undefined, () => { /* plain bluish-white snow if the set is missing */ });
+    }
+  }, [gl, mats]);
   const cardGeo = useMemo(() => mergeQuadList(built.cards.map((c) => quad(c.w, c.h, c.x, c.y, c.z, c.rx, c.ry, c.rz, atlasUV(c.faceUp ? c.index : HOF.tarotAtlas.back)))), [built]);
 
   const root = useRef<THREE.Group>(null);
@@ -164,7 +199,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
     if (!byMat) return null;
     return (
       <group key={group} name={group} ref={(g) => { groups.current[group] = g; }}>
-        {[...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => (
+        {[...byMat].filter(([mat]) => ownSnow || (mat !== 'snow' && mat !== 'ice')).map(([mat, geometry]) => (
           <mesh key={mat} name={`${group}:${mat}`} geometry={geometry} material={(group === 'interior' || group === 'ceiling' ? matsIn : mats)[mat]} />
         ))}
       </group>
@@ -187,7 +222,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
         <group position={[mithu.x, mithu.y, mithu.z]} rotation={[0, 0.5, 0]}><Mithu animate={animate} rim /></group>
       </group>
       <group name="far" visible={false} ref={(g) => { groups.current.far = g; }}>
-        {[...far].flatMap(([group, byMat]) => [...byMat].filter(([mat]) => ownSnow || mat !== 'snow').map(([mat, geometry]) => <mesh key={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />))}
+        {[...far].flatMap(([group, byMat]) => [...byMat].filter(([mat]) => ownSnow || (mat !== 'snow' && mat !== 'ice')).map(([mat, geometry]) => <mesh key={`${group}:${mat}`} geometry={geometry} material={mats[mat]} />))}
         <mesh name="far-signs" geometry={farSignGeo} material={signMat} />
       </group>
       <mesh name="window-glow" geometry={built.panes.warm} material={panes.warm} />
@@ -197,6 +232,7 @@ export function HouseOfFortune({ position, rotationY = ROT_Y, cutaway = 'auto', 
         {partGroup('interior')}
         {partGroup('ceiling')}
         <Books books={built.books} name="hof-books" />
+        <Suspense fallback={null}>{Object.entries(HOF.props).map(([id, p]) => <PropModel key={id} {...p} />)}</Suspense>
         <mesh name="snow-windows" geometry={built.panes.cool} material={panes.cool} />
         <Glows spots={built.pools.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing={false} colour="#ffe4c4" scale={0.6} />
         <Glows spots={built.flames.filter((p) => p.z <= HOF.zones.veranda.box[2])} texture={glowTex} facing colour="#fff0dc" scale={0.7} />

@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { CATALOGUE, createEmissiveLight, createEmissiveMaterial, createTownMaterial, type TownMaterial } from '../../materials';
+import { CATALOGUE, createEmissiveLight, createEmissiveMaterial, createRugFringe, createTownMaterial, type TownMaterial } from '../../materials';
 
 type Axis = 'x' | 'y' | 'z';
 
@@ -89,6 +89,13 @@ export function buildGallery(): Gallery {
     parent.add(mesh);
     return mesh;
   };
+  /** A small brass lantern with its flame and warm point light (the dreamy lamp light textiles are judged under). */
+  const hangingLantern = (p: [number, number, number]) => {
+    add(lathe([[0, 0], [0.05, 0], [0.055, 0.02], [0.03, 0.03], [0.03, 0.15], [0.055, 0.16], [0.05, 0.18], [0.01, 0.22], [0, 0.22]], 16), M('brass-antique'), [p[0], p[1] - 0.12, p[2]]);
+    add(lathe([[0.028, 0], [0.032, 0.06], [0.028, 0.12]], 16), M('glass-frosted'), [p[0], p[1] - 0.09, p[2]]);
+    add(new THREE.SphereGeometry(0.01, 10, 8).scale(1, 2, 1), createEmissiveMaterial('lamp-flame'), [p[0], p[1] - 0.04, p[2]]);
+    light('lamp-flame', [p[0], p[1] - 0.03, p[2]]);
+  };
   const light = (id: string, p: [number, number, number], scale = 1) => {
     const l = createEmissiveLight(id, scale)!;
     l.position.set(...p);
@@ -120,6 +127,7 @@ export function buildGallery(): Gallery {
     }
     add(box(0.3, 3.0, 0.3, 'y'), M('timber-structural-dark'), [x + 0.32, 0, 0.32]);
     add(box(3.6, 0.22, 0.24, 'x'), M('timber-structural-dark'), [x + 1.8, 2.78, 0.5]); // ceiling joist
+    hangingLantern([x + 1.5, 2.45, 1.3]); // warm lamp light for judging the woods and plaster at dusk and night
     views.push({ id: 'wall', label: 'Wall corner', position: [x + 4.2, 1.7, 4.4], target: [x + 0.8, 1.2, 0.8] });
     // a close interior view that fills the screen with floor, plaster and beams (the case where the rich shader was slow)
     views.push({ id: 'interior', label: 'Interior close-up (performance view)', position: [x + 1.9, 1.15, 1.9], target: [x + 0.3, 0.9, 0.3] });
@@ -285,23 +293,47 @@ export function buildGallery(): Gallery {
     add(cushion(0.55, 0.09, 0.42), cloth('cushion-upholstery'), [x - 0.45, 0.48, 0.22]);
     add(cushion(0.55, 0.09, 0.42), cloth('cushion-upholstery', { tint: '#6a7f9a', brightness: 1.3 }), [x + 0.15, 0.48, 0.22]);
     add(cushion(0.42, 0.38, 0.12), cloth('kashmiri-sozni'), [x - 0.1, 0.56, 0.04], [-0.15, 0.1, 0]);
-    add(cushion(0.42, 0.38, 0.12), cloth('wool-himalayan', { tint: '#8f1425', brightness: 1.0 }), [x + 0.5, 0.56, 0.04], [-0.12, -0.12, 0]);
+    const plain = cloth('wool-himalayan', { tint: '#7d2a2a', brightness: 1.0 }); // the muted madder colourway
+    const back = add(cushion(0.42, 0.38, 0.12), plain, [x + 0.5, 0.56, 0.04], [-0.12, -0.12, 0]);
+    // piping round the face seam and a tufted button: cheap details that make a plain cushion read as made, not moulded
+    const piping = new THREE.Mesh(new THREE.TubeGeometry(roundedRectPath(0.42, 0.38, 0.05), 96, 0.006, 6, true), cloth('wool-himalayan', { tint: '#5a0d1b', brightness: 0.8 }));
+    piping.position.set(0, 0.19, 0);
+    back.add(piping);
+    const button = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 8).scale(1, 1, 0.5), cloth('wool-himalayan', { tint: '#5a0d1b', brightness: 0.8 }));
+    button.position.set(0, 0.19, 0.06);
+    back.add(button);
+    add(cushion(0.42, 0.38, 0.12), cloth('kashmiri-sozni-charcoal'), [x - 0.62, 0.56, 0.05], [-0.14, 0.18, 0]);
     add(metreRound(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 24).rotateZ(Math.PI / 2), 0.57, 0.5), cloth('linen-natural'), [x + 0.75, 0.57, 0.25]);
+    hangingLantern([x + 0.95, 1.55, 0.75]);
     views.push({ id: 'cushions', label: 'Cushions on a deodar bench', position: [x + 0.4, 1.15, 1.9], target: [x, 0.55, 0.2] });
+    views.push({ id: 'cushions-1.5m', label: 'Cushions at 1.5 m (sozni and plain wool)', position: [x + 0.35, 1.05, 1.5], target: [x + 0.15, 0.65, 0.1] });
   }
   {
-    const x = 47;
-    add(box(4.6, 0.02, 3.4), M('floorboards'), [x, 0, 0.6]);
-    // rugs: their UVs run in metres from one corner, so each rug's design lands on it once
-    const rug = (id: string, px: number, pz: number, ry: number) => {
-      const g = new THREE.BoxGeometry(2.0, 0.012, 1.4).translate(1.0, 0.006, 0.7);
+    // the rug room (behind the stations): every library rug in its three sizes, each with the shared fringe
+    const x = 47, z = -9.4;
+    add(box(12.4, 0.02, 7.6), M('floorboards'), [x + 0.2, 0, z]);
+    const rug = (id: string, size: [number, number], px: number, pz: number, ry: number, seed: number) => {
+      const g = new THREE.BoxGeometry(size[0], 0.012, size[1]).translate(size[0] / 2, 0.006, size[1] / 2);
       metreUv(g);
       add(g, cloth(id), [px, 0.02, pz], [0, ry, 0]);
+      const f = new THREE.Mesh(createRugFringe(size, { top: 0.012, seed }), cloth('rug-fringe'));
+      f.position.set(px, 0.02, pz);
+      f.rotation.y = ry;
+      f.receiveShadow = true;
+      root.add(f);
     };
-    rug('rug-kashmiri-pile', x - 2.15, -0.25, 0);
-    rug('rug-dhurrie', x + 0.15, 0.05, -0.08);
-    views.push({ id: 'rugs', label: 'Rugs on floorboards', position: [x + 0.2, 2.6, 3.2], target: [x, 0, 0.5] });
+    rug('rug-kashmiri-pile-large', [3.6, 2.6], x - 5.5, z - 3.2, 0, 1);
+    rug('rug-kashmiri-pile', [2.0, 1.4], x - 1.2, z - 2.6, 0.03, 2);
+    rug('rug-kashmiri-pile-runner', [2.6, 0.8], x + 1.6, z - 2.3, 0, 3);
+    rug('rug-dhurrie-large', [3.6, 2.6], x - 5.5, z + 0.3, 0, 4);
+    rug('rug-dhurrie', [2.0, 1.4], x - 1.2, z + 1.0, -0.04, 5);
+    rug('rug-dhurrie-runner', [2.6, 0.8], x + 1.6, z + 1.3, 0, 6);
+    hangingLantern([x - 2.0, 1.9, z - 0.2]);
+    hangingLantern([x + 3.0, 1.9, z - 0.2]);
+    views.push({ id: 'rugs', label: 'Rugs: runner, medium and large, with fringes', position: [x + 0.4, 6.2, z + 6.4], target: [x - 0.8, 0, z - 0.3] });
+    views.push({ id: 'rug-fringe', label: 'Rug fringe close up', position: [x + 1.55, 0.55, z - 0.9], target: [x + 0.8, 0.02, z - 1.9] });
   }
+
   {
     const x = 53;
     add(box(3.0, 0.02, 2.6), M('floorboards'), [x, 0, 0.6]);
@@ -313,6 +345,7 @@ export function buildGallery(): Gallery {
     // a blanket thrown over the back and seat, hanging in front: a drape along a path in the y-z plane
     const path: [number, number][] = [[0.05, 0.95], [0.45, 0.92], [0.52, 0.85], [0.52, 0.42], [1.06, 0.4], [1.12, 0.33], [1.14, 0.2]]; // front hem, seat, up the back, over
     add(drape(path, 0.7, 0, Infinity, 0.02), cloth('blanket-wool'), [x, 0, 0.0]);
+    hangingLantern([x + 0.75, 1.5, 1.1]);
     views.push({ id: 'blanket', label: 'Woollen blanket over a chair', position: [x + 1.3, 1.2, 2.2], target: [x, 0.6, 0.6] });
   }
   {
@@ -327,6 +360,7 @@ export function buildGallery(): Gallery {
     add(drape(path, 0.9, 0, band), cloth('kullu-shawl-border'), [x, 0, 0]);
     add(drape(path, 0.9, band, length - band), cloth('wool-himalayan', { tint: '#e9ddc3', brightness: 1.0 }), [x, 0, 0]);
     add(drape(path, 0.9, length - band, length), cloth('kullu-shawl-border'), [x, 0, 0]);
+    hangingLantern([x + 0.95, 1.6, 0.9]);
     views.push({ id: 'shawl', label: 'Kullu-style shawl on a rail', position: [x + 0.7, 1.2, 2.0], target: [x, 0.9, 0.3] });
   }
   {
@@ -350,7 +384,10 @@ export function buildGallery(): Gallery {
     curtain.computeVertexNormals();
     metreUv(curtain);
     add(curtain, cloth('cotton-soft'), [x + 1.15, 1.6, -0.08]);
+    hangingLantern([x - 0.05, 1.85, 0.55]);
     views.push({ id: 'embroidery', label: 'Embroidered panel, linen, cotton', position: [x + 0.2, 1.4, 2.6], target: [x, 1.1, 0] });
+    views.push({ id: 'sozni-close', label: 'Sozni embroidery close up (0.5 m)', position: [x - 0.45, 1.52, 0.38], target: [x - 0.6, 1.45, -0.13] });
+    views.push({ id: 'sozni-2m', label: 'Sozni embroidery at 2 m', position: [x - 0.2, 1.55, 1.85], target: [x - 0.6, 1.45, -0.13] });
   }
 
   /* ---- swatch row: one sphere and one flat panel per material, labelled ---- */
@@ -378,6 +415,21 @@ export function buildGallery(): Gallery {
   });
 
   return { root, views, lamps, lanterns, materials: mats, fireMeshes };
+}
+
+/** A rounded rectangle in the x-y plane (width w, height h, corner radius r), closed: for piping round a cushion face. */
+function roundedRectPath(w: number, h: number, r: number): THREE.CurvePath<THREE.Vector3> {
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  const x = w / 2 - r, y = h / 2 - r;
+  const pts: [number, number][] = [];
+  for (const [cx, cy, a0] of [[x, y, 0], [-x, y, Math.PI / 2], [-x, -y, Math.PI], [x, -y, 1.5 * Math.PI]] as [number, number, number][]) {
+    for (let i = 0; i <= 6; i++) { const a = a0 + (i / 6) * (Math.PI / 2); pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+    path.add(new THREE.LineCurve3(new THREE.Vector3(ax, ay, 0), new THREE.Vector3(bx, by, 0)));
+  }
+  return path;
 }
 
 /** Length of a polyline in the y-z plane. */

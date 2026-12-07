@@ -1,238 +1,820 @@
 {
+ "revision": 2,
  "walks": [
   {
    "from": "gate",
    "to": "square_tree",
-   "metres": 66.2,
-   "seconds_at_4_5": 14.7,
-   "seconds_at_1_3": 50.9
-  },
-  {
-   "from": "square_tree",
-   "to": "bonfire",
    "metres": 56.8,
    "seconds_at_4_5": 12.6,
    "seconds_at_1_3": 43.7
   },
   {
    "from": "square_tree",
-   "to": "stage",
-   "metres": 26.8,
-   "seconds_at_4_5": 6.0,
-   "seconds_at_1_3": 20.6
+   "to": "stage_audience",
+   "metres": 3.7,
+   "seconds_at_4_5": 0.8,
+   "seconds_at_1_3": 2.8
   },
   {
    "from": "square_tree",
-   "to": "international_cafe_door",
-   "metres": 37.1,
-   "seconds_at_4_5": 8.2,
-   "seconds_at_1_3": 28.5
-  },
-  {
-   "from": "international_cafe_door",
-   "to": "spring",
-   "metres": 23.2,
-   "seconds_at_4_5": 5.2,
-   "seconds_at_1_3": 17.8
-  },
-  {
-   "from": "spring",
-   "to": "stars",
-   "metres": 18.8,
-   "seconds_at_4_5": 4.2,
-   "seconds_at_1_3": 14.5
-  },
-  {
-   "from": "stars",
-   "to": "temple",
-   "metres": 9.1,
-   "seconds_at_4_5": 2.0,
-   "seconds_at_1_3": 7.0
+   "to": "wishing_tree",
+   "metres": 15.6,
+   "seconds_at_4_5": 3.5,
+   "seconds_at_1_3": 12.0
   },
   {
    "from": "square_tree",
-   "to": "harsingar",
-   "metres": 25.4,
-   "seconds_at_4_5": 5.6,
-   "seconds_at_1_3": 19.5
-  },
-  {
-   "from": "square_tree",
-   "to": "kashmiri_arch",
-   "metres": 32.9,
-   "seconds_at_4_5": 7.3,
-   "seconds_at_1_3": 25.3
-  },
-  {
-   "from": "gate",
    "to": "chitthi_ghar",
-   "metres": 17.4,
-   "seconds_at_4_5": 3.9,
-   "seconds_at_1_3": 13.4
+   "metres": 11.5,
+   "seconds_at_4_5": 2.6,
+   "seconds_at_1_3": 8.8
   },
   {
    "from": "gate",
    "to": "house_of_fortune",
-   "metres": 39.7,
-   "seconds_at_4_5": 8.8,
-   "seconds_at_1_3": 30.5
+   "metres": 51.8,
+   "seconds_at_4_5": 11.5,
+   "seconds_at_1_3": 39.8
+  },
+  {
+   "from": "square_tree",
+   "to": "house_of_fortune",
+   "metres": 28.9,
+   "seconds_at_4_5": 6.4,
+   "seconds_at_1_3": 22.2
   },
   {
    "from": "square_tree",
    "to": "mountain_table_door",
-   "metres": 27.7,
-   "seconds_at_4_5": 6.2,
-   "seconds_at_1_3": 21.3
+   "metres": 25.5,
+   "seconds_at_4_5": 5.7,
+   "seconds_at_1_3": 19.6
+  },
+  {
+   "from": "square_tree",
+   "to": "whispering_garden",
+   "metres": 33.6,
+   "seconds_at_4_5": 7.5,
+   "seconds_at_1_3": 25.8
+  },
+  {
+   "from": "square_tree",
+   "to": "kashmiri_hall",
+   "metres": 44.9,
+   "seconds_at_4_5": 10.0,
+   "seconds_at_1_3": 34.5
+  },
+  {
+   "from": "square_tree",
+   "to": "bookshop",
+   "metres": 30.6,
+   "seconds_at_4_5": 6.8,
+   "seconds_at_1_3": 23.5
+  },
+  {
+   "from": "square_tree",
+   "to": "bonfire",
+   "metres": 63.0,
+   "seconds_at_4_5": 14.0,
+   "seconds_at_1_3": 48.5
+  },
+  {
+   "from": "square_tree",
+   "to": "international_cafe_door",
+   "metres": 33.4,
+   "seconds_at_4_5": 7.4,
+   "seconds_at_1_3": 25.7
+  },
+  {
+   "from": "international_cafe_door",
+   "to": "spring",
+   "metres": 74.0,
+   "seconds_at_4_5": 16.4,
+   "seconds_at_1_3": 56.9
+  },
+  {
+   "from": "whispering_garden",
+   "to": "spring",
+   "metres": 33.4,
+   "seconds_at_4_5": 7.4,
+   "seconds_at_1_3": 25.7
+  },
+  {
+   "from": "spring",
+   "to": "stars",
+   "metres": 21.6,
+   "seconds_at_4_5": 4.8,
+   "seconds_at_1_3": 16.6
+  },
+  {
+   "from": "stars",
+   "to": "temple",
+   "metres": 7.6,
+   "seconds_at_4_5": 1.7,
+   "seconds_at_1_3": 5.8
   },
   {
    "from": "square_tree",
    "to": "farm",
-   "metres": 49.6,
-   "seconds_at_4_5": 11.0,
-   "seconds_at_1_3": 38.2
+   "metres": 63.2,
+   "seconds_at_4_5": 14.0,
+   "seconds_at_1_3": 48.6
   },
   {
    "from": "bonfire",
    "to": "tower",
-   "metres": 47.9,
-   "seconds_at_4_5": 10.6,
-   "seconds_at_1_3": 36.8
+   "metres": 22.7,
+   "seconds_at_4_5": 5.0,
+   "seconds_at_1_3": 17.5
+  },
+  {
+   "from": "stars",
+   "to": "tower",
+   "metres": 31.5,
+   "seconds_at_4_5": 7.0,
+   "seconds_at_1_3": 24.2
   }
  ],
+ "doorToNetwork_m": {
+  "chitthi_ghar": 1.67,
+  "fortune_cabin": 0,
+  "craft_shop_1": 0,
+  "craft_shop_2": 0,
+  "craft_shop_3": 0,
+  "craft_shop_4": 0.93,
+  "craft_shop_5": 0,
+  "craft_shop_6": 1.38,
+  "mountain_table": 0,
+  "bookshop": 1.38,
+  "kashmiri_hall": 0,
+  "international_cafe": 0,
+  "temple": 6.22
+ },
  "acoustic": [
   {
    "loud": "stage",
-   "quiet": "spring (allowance 0)",
-   "metres": 39.4
+   "quiet": "whispering garden (0)",
+   "metres": 30.7,
+   "dB_drop_free_field": 29.7
+  },
+  {
+   "loud": "stage",
+   "quiet": "spring (0)",
+   "metres": 37.9,
+   "dB_drop_free_field": 31.6
   },
   {
    "loud": "stage",
    "quiet": "stars (0)",
-   "metres": 55.4
-  },
-  {
-   "loud": "stage",
-   "quiet": "harsingar garden (quiet)",
-   "metres": 30.5
+   "metres": 54.1,
+   "dB_drop_free_field": 34.7
   },
   {
    "loud": "stage",
    "quiet": "bookshop / reading (0)",
-   "metres": 39.7
+   "metres": 37.6,
+   "dB_drop_free_field": 31.5
   },
   {
    "loud": "stage",
    "quiet": "temple",
-   "metres": 65.7
+   "metres": 65.2,
+   "dB_drop_free_field": 36.3
   },
   {
    "loud": "square_tree",
-   "quiet": "spring (allowance 0)",
-   "metres": 48.8
+   "quiet": "whispering garden (0)",
+   "metres": 33.0,
+   "dB_drop_free_field": 30.4
+  },
+  {
+   "loud": "square_tree",
+   "quiet": "spring (0)",
+   "metres": 47.9,
+   "dB_drop_free_field": 33.6
   },
   {
    "loud": "square_tree",
    "quiet": "stars (0)",
-   "metres": 61.3
-  },
-  {
-   "loud": "square_tree",
-   "quiet": "harsingar garden (quiet)",
-   "metres": 21.1
+   "metres": 62.0,
+   "dB_drop_free_field": 35.8
   },
   {
    "loud": "square_tree",
    "quiet": "bookshop / reading (0)",
-   "metres": 22.4
+   "metres": 30.4,
+   "dB_drop_free_field": 29.6
   },
   {
    "loud": "square_tree",
    "quiet": "temple",
-   "metres": 76.1
+   "metres": 74.9,
+   "dB_drop_free_field": 37.5
   },
   {
    "loud": "international_cafe",
-   "quiet": "spring (allowance 0)",
-   "metres": 17.1
+   "quiet": "whispering garden (0)",
+   "metres": 29.4,
+   "dB_drop_free_field": 29.4
+  },
+  {
+   "loud": "international_cafe",
+   "quiet": "spring (0)",
+   "metres": 17.1,
+   "dB_drop_free_field": 24.7
   },
   {
    "loud": "international_cafe",
    "quiet": "stars (0)",
-   "metres": 34.2
-  },
-  {
-   "loud": "international_cafe",
-   "quiet": "harsingar garden (quiet)",
-   "metres": 32.2
+   "metres": 36.5,
+   "dB_drop_free_field": 31.2
   },
   {
    "loud": "international_cafe",
    "quiet": "bookshop / reading (0)",
-   "metres": 49.9
+   "metres": 50.7,
+   "dB_drop_free_field": 34.1
   },
   {
    "loud": "international_cafe",
    "quiet": "temple",
-   "metres": 43.3
+   "metres": 44.2,
+   "dB_drop_free_field": 32.9
   },
   {
    "loud": "mountain_table",
-   "quiet": "spring (allowance 0)",
-   "metres": 50.9
+   "quiet": "whispering garden (0)",
+   "metres": 48.8,
+   "dB_drop_free_field": 33.8
+  },
+  {
+   "loud": "mountain_table",
+   "quiet": "spring (0)",
+   "metres": 41.0,
+   "dB_drop_free_field": 32.3
   },
   {
    "loud": "mountain_table",
    "quiet": "stars (0)",
-   "metres": 67.7
-  },
-  {
-   "loud": "mountain_table",
-   "quiet": "harsingar garden (quiet)",
-   "metres": 41.7
+   "metres": 61.7,
+   "dB_drop_free_field": 35.8
   },
   {
    "loud": "mountain_table",
    "quiet": "bookshop / reading (0)",
-   "metres": 46.5
+   "metres": 59.0,
+   "dB_drop_free_field": 35.4
   },
   {
    "loud": "mountain_table",
    "quiet": "temple",
-   "metres": 76.3
+   "metres": 66.3,
+   "dB_drop_free_field": 36.4
   },
   {
    "loud": "bonfire",
-   "quiet": "spring (allowance 0)",
-   "metres": 55.1
+   "quiet": "whispering garden (0)",
+   "metres": 28.2,
+   "dB_drop_free_field": 29.0
+  },
+  {
+   "loud": "bonfire",
+   "quiet": "spring (0)",
+   "metres": 56.7,
+   "dB_drop_free_field": 35.1
   },
   {
    "loud": "bonfire",
    "quiet": "stars (0)",
-   "metres": 51.1
-  },
-  {
-   "loud": "bonfire",
-   "quiet": "harsingar garden (quiet)",
-   "metres": 30.9
+   "metres": 48.8,
+   "dB_drop_free_field": 33.8
   },
   {
    "loud": "bonfire",
    "quiet": "bookshop / reading (0)",
-   "metres": 37.1
+   "metres": 33.8,
+   "dB_drop_free_field": 30.6
   },
   {
    "loud": "bonfire",
    "quiet": "temple",
-   "metres": 72.6
+   "metres": 69.5,
+   "dB_drop_free_field": 36.8
+  },
+  {
+   "loud": "kashmiri_hall",
+   "quiet": "whispering garden (0)",
+   "metres": 18.2,
+   "dB_drop_free_field": 25.2
+  },
+  {
+   "loud": "kashmiri_hall",
+   "quiet": "spring (0)",
+   "metres": 49.7,
+   "dB_drop_free_field": 33.9
+  },
+  {
+   "loud": "kashmiri_hall",
+   "quiet": "stars (0)",
+   "metres": 46.2,
+   "dB_drop_free_field": 33.3
+  },
+  {
+   "loud": "kashmiri_hall",
+   "quiet": "bookshop / reading (0)",
+   "metres": 24.2,
+   "dB_drop_free_field": 27.7
+  },
+  {
+   "loud": "kashmiri_hall",
+   "quiet": "temple",
+   "metres": 66.5,
+   "dB_drop_free_field": 36.5
   }
  ],
+ "removed": [
+  "art_studio"
+ ],
+ "moves": [
+  {
+   "id": "chitthi_ghar",
+   "kind": "venue",
+   "venue": "chitthi_ghar",
+   "from": [
+    8.65,
+    37.2,
+    -71.6
+   ],
+   "to": [
+    -14.5,
+    -9.75,
+    56.1
+   ],
+   "metres": 52.3,
+   "dx": -23.1,
+   "dz": -47.0,
+   "turn": 127.7
+  },
+  {
+   "id": "fortune_cabin",
+   "kind": "venue",
+   "venue": "fortune_cabin",
+   "from": [
+    -11.77,
+    24.95,
+    87.9
+   ],
+   "to": [
+    -26.4,
+    10.95,
+    34.2
+   ],
+   "metres": 20.2,
+   "dx": -14.6,
+   "dz": -14.0,
+   "turn": -53.7
+  },
+  {
+   "id": "craft_shop_1",
+   "kind": "shop",
+   "venue": null,
+   "from": [
+    -6.0,
+    36.5,
+    100.5
+   ],
+   "to": [
+    -20.0,
+    37.1,
+    157.6
+   ],
+   "metres": 14.0,
+   "dx": -14.0,
+   "dz": 0.6,
+   "turn": 57.1
+  },
+  {
+   "id": "craft_shop_2",
+   "kind": "shop",
+   "venue": null,
+   "from": [
+    -6.5,
+    31.0,
+    99.1
+   ],
+   "to": [
+    -5.0,
+    27.6,
+    114.6
+   ],
+   "metres": 3.7,
+   "dx": 1.5,
+   "dz": -3.4,
+   "turn": 15.5
+  },
+  {
+   "id": "craft_shop_3",
+   "kind": "shop",
+   "venue": null,
+   "from": [
+    -6.0,
+    16.5,
+    98.6
+   ],
+   "to": [
+    -6.4,
+    19.5,
+    108.6
+   ],
+   "metres": 3.0,
+   "dx": -0.4,
+   "dz": 3.0,
+   "turn": 10.0
+  },
+  {
+   "id": "craft_shop_4",
+   "kind": "shop",
+   "venue": null,
+   "from": [
+    6.5,
+    30.5,
+    -67.9
+   ],
+   "to": [
+    7.0,
+    36.3,
+    -129.3
+   ],
+   "metres": 5.8,
+   "dx": 0.5,
+   "dz": 5.8,
+   "turn": -61.4
+  },
+  {
+   "id": "craft_shop_5",
+   "kind": "shop",
+   "venue": null,
+   "from": [
+    7.5,
+    24.0,
+    -112.7
+   ],
+   "to": [
+    11.48,
+    28.5,
+    -91.5
+   ],
+   "metres": 6.0,
+   "dx": 4.0,
+   "dz": 4.5,
+   "turn": 21.2
+  },
+  {
+   "id": "craft_shop_6",
+   "kind": "shop",
+   "venue": null,
+   "from": [
+    6.5,
+    16.5,
+    -78.1
+   ],
+   "to": [
+    7.44,
+    19.3,
+    -59.0
+   ],
+   "metres": 3.0,
+   "dx": 0.9,
+   "dz": 2.8,
+   "turn": 19.1
+  },
+  {
+   "id": "welcome_host_cottage",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    -10.8,
+    45.4,
+    87.0
+   ],
+   "to": [
+    -13.2,
+    46.5,
+    15
+   ],
+   "metres": 2.6,
+   "dx": -2.4,
+   "dz": 1.1,
+   "turn": -72.0
+  },
+  {
+   "id": "main_stage",
+   "kind": "stage",
+   "venue": null,
+   "from": [
+    13,
+    -3,
+    -84.6
+   ],
+   "to": [
+    10.25,
+    -6.25,
+    -58.6
+   ],
+   "metres": 4.3,
+   "dx": -2.8,
+   "dz": -3.2,
+   "turn": 26.0
+  },
+  {
+   "id": "mountain_table",
+   "kind": "venue",
+   "venue": "mountain_table",
+   "from": [
+    14.0,
+    10.0,
+    -90.0
+   ],
+   "to": [
+    29.6,
+    3.0,
+    -90
+   ],
+   "metres": 17.1,
+   "dx": 15.6,
+   "dz": -7.0,
+   "turn": 0.0
+  },
+  {
+   "id": "gallery_house_1",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    2.0,
+    -14.5,
+    15.0
+   ],
+   "to": [
+    -37.0,
+    -37.95,
+    15
+   ],
+   "metres": 45.5,
+   "dx": -39.0,
+   "dz": -23.5,
+   "turn": 0.0
+  },
+  {
+   "id": "gallery_house_2",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    -11.25,
+    -15.25,
+    -30.0
+   ],
+   "to": [
+    12.45,
+    -70.95,
+    -13.0
+   ],
+   "metres": 60.5,
+   "dx": 23.7,
+   "dz": -55.7,
+   "turn": 17.0
+  },
+  {
+   "id": "bookshop",
+   "kind": "venue",
+   "venue": null,
+   "from": [
+    -24,
+    -16,
+    85.4
+   ],
+   "to": [
+    -25.5,
+    -18.0,
+    131.2
+   ],
+   "metres": 2.5,
+   "dx": -1.5,
+   "dz": -2.0,
+   "turn": 45.8
+  },
+  {
+   "id": "kashmiri_hall",
+   "kind": "venue",
+   "venue": "kashmiri_hall",
+   "from": [
+    -31,
+    -39.8,
+    0.0
+   ],
+   "to": [
+    -18.55,
+    -41.2,
+    0
+   ],
+   "metres": 12.5,
+   "dx": 12.4,
+   "dz": -1.4,
+   "turn": 0.0
+  },
+  {
+   "id": "trail_cottage",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    10.4,
+    -71.1,
+    0.0
+   ],
+   "to": [
+    24.45,
+    -70.05,
+    6.5
+   ],
+   "metres": 14.1,
+   "dx": 14.0,
+   "dz": 1.0,
+   "turn": 6.5
+  },
+  {
+   "id": "farmhouse",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    29.8,
+    15.2,
+    -90.0
+   ],
+   "to": [
+    34.3,
+    25.5,
+    -15
+   ],
+   "metres": 11.2,
+   "dx": 4.5,
+   "dz": 10.3,
+   "turn": 75.0
+  },
+  {
+   "id": "granary_farm_1",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    26.6,
+    -0.4,
+    -8.9
+   ],
+   "to": [
+    31.8,
+    16.5,
+    -15
+   ],
+   "metres": 17.7,
+   "dx": 5.2,
+   "dz": 16.9,
+   "turn": -6.1
+  },
+  {
+   "id": "granary_farm_2",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    30.4,
+    -1.0,
+    -14.4
+   ],
+   "to": [
+    36.8,
+    16.5,
+    -15
+   ],
+   "metres": 18.6,
+   "dx": 6.4,
+   "dz": 17.5,
+   "turn": -0.6
+  },
+  {
+   "id": "granary_farm_3",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    30.6,
+    26.6,
+    -90.0
+   ],
+   "to": [
+    33.3,
+    36.0,
+    -15
+   ],
+   "metres": 9.8,
+   "dx": 2.7,
+   "dz": 9.4,
+   "turn": 75.0
+  },
+  {
+   "id": "granary_bonfire_1",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    -32.2,
+    -50.2,
+    105.4
+   ],
+   "to": [
+    -34.2,
+    -49.5,
+    15
+   ],
+   "metres": 2.1,
+   "dx": -2.0,
+   "dz": 0.7,
+   "turn": -90.4
+  },
+  {
+   "id": "granary_bonfire_2",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    -33.0,
+    -54.8,
+    80.7
+   ],
+   "to": [
+    -38.2,
+    -45.5,
+    15
+   ],
+   "metres": 10.7,
+   "dx": -5.2,
+   "dz": 9.3,
+   "turn": -65.7
+  },
+  {
+   "id": "koti_banal_tower",
+   "kind": "house",
+   "venue": null,
+   "from": [
+    -7.0,
+    -83.0,
+    4.8
+   ],
+   "to": [
+    -6.0,
+    -70.05,
+    1.3
+   ],
+   "metres": 13.0,
+   "dx": 1.0,
+   "dz": 13.0,
+   "turn": -3.5
+  },
+  {
+   "id": "temple",
+   "kind": "venue",
+   "venue": "temple",
+   "from": [
+    46.5,
+    -57.0,
+    -90.0
+   ],
+   "to": [
+    44.8,
+    -61.5,
+    -90
+   ],
+   "metres": 4.8,
+   "dx": -1.7,
+   "dz": -4.5,
+   "turn": 0.0
+  }
+ ],
+ "whisperingGarden": {
+  "stageDistance_m": 30.7,
+  "musicAllowance": 0
+ },
+ "wishingTree": {
+  "id": "wishing_tree",
+  "x": 12.75,
+  "z": 5.5,
+  "height": 7.0,
+  "crown": 6.5,
+  "side": "south-east of the stage (the audience side stays clear; seen from the street mouth)",
+  "stageDistance": 12.0,
+  "stageSide": "right",
+  "fromSquareCentre": 13.9
+ },
  "allowances": {
   "square": 1.0,
   "lanes": 0.5,
   "main bonfire": 0.15,
-  "caf\u00e9": 0.2,
+  "café": 0.2,
   "community hall": 0.1,
-  "spring / reading / stars": 0
+  "whispering garden / spring / reading / stars": 0
  },
  "speeds": {
   "player_walk": 4.5,

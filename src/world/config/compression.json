@@ -1,11 +1,42 @@
 {
-  "comment": "Asset compression (V03.5). enabled false = ship and load the original GLB and JPEG files. Read by tools/textures/compress.py (build) and the playground (load). Chosen 1 Dec 2026 from the side-by-side comparison in docs/benchmarks/v03-compression-report.md: meshopt geometry (closest to the original, fastest to decode) and ETC1S textures for every map (the only KTX2 option that cuts download size as well as GPU memory; UASTC normals were 2.6x larger with no measurable visual gain). Raise etc1sQuality/etc1sLevel or switch a map to uastc for more quality.",
+  "comment": "Asset compression (V03.5). enabled false = ship and load the original GLB and JPEG files. Read by tools/textures/compress.py (build) and the playground (load). Chosen 1 Dec 2026 from the side-by-side comparison in docs/benchmarks/v03-compression-report.md: meshopt geometry (closest to the original, fastest to decode) and ETC1S textures for every map (the only KTX2 option that cuts download size as well as GPU memory; UASTC normals were 2.6x larger with no measurable visual gain). Raise etc1sQuality/etc1sLevel or switch a map to uastc for more quality. Per-set overrides in textures.sets (6 Dec 2026): stone-grey normal map as UASTC (its ETC1S normals showed block artefacts as white specular flecks on the shop walls; colour and ORM stay ETC1S 255).",
   "enabled": true,
-  "geometry": { "method": "meshopt", "level": "high" },
+  "geometry": {
+    "method": "meshopt",
+    "level": "high"
+  },
   "textures": {
-    "colour": { "encode": "etc1s", "etc1sQuality": 255, "etc1sLevel": 4 },
-    "normal": { "encode": "etc1s", "etc1sQuality": 255, "etc1sLevel": 4 },
-    "orm": { "encode": "etc1s", "etc1sQuality": 255, "etc1sLevel": 4 },
-    "atlas": { "encode": "uastc", "uastcQuality": 2, "rdo": 1.0, "zstd": 18 }
+    "colour": {
+      "encode": "etc1s",
+      "etc1sQuality": 255,
+      "etc1sLevel": 4
+    },
+    "normal": {
+      "encode": "etc1s",
+      "etc1sQuality": 255,
+      "etc1sLevel": 4
+    },
+    "orm": {
+      "encode": "etc1s",
+      "etc1sQuality": 255,
+      "etc1sLevel": 4
+    },
+    "atlas": {
+      "encode": "uastc",
+      "uastcQuality": 2,
+      "rdo": 1.0,
+      "zstd": 18
+    },
+    "sets": {
+      "stone-grey": {
+        "normal": {
+          "encode": "uastc",
+          "uastcQuality": 2,
+          "rdo": 4.0,
+          "zstd": 18,
+          "filter": "lanczos4"
+        }
+      }
+    }
   }
 }

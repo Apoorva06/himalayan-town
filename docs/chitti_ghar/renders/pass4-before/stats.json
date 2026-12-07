@@ -1,0 +1,68 @@
+{
+  "4-interior-entrance": {
+    "calls": 134,
+    "triangles": 209253,
+    "textures": 41,
+    "geometries": 134
+  },
+  "cutaway": {
+    "calls": 127,
+    "triangles": 199124,
+    "textures": 42,
+    "geometries": 120
+  },
+  "letter-wall": {
+    "calls": 90,
+    "triangles": 151673,
+    "textures": 38,
+    "geometries": 90
+  },
+  "8-letters-closeup": {
+    "calls": 63,
+    "triangles": 120992,
+    "textures": 32,
+    "geometries": 65
+  },
+  "5-writer-desk": {
+    "calls": 73,
+    "triangles": 152519,
+    "textures": 38,
+    "geometries": 73
+  },
+  "6-visitor-seat": {
+    "calls": 84,
+    "triangles": 152933,
+    "textures": 38,
+    "geometries": 84
+  },
+  "writing-corner-1": {
+    "calls": 79,
+    "triangles": 179056,
+    "textures": 48,
+    "geometries": 150
+  },
+  "writing-corner-2": {
+    "calls": 62,
+    "triangles": 137064,
+    "textures": 35,
+    "geometries": 64
+  },
+  "fireplace-seating": {
+    "calls": 169,
+    "triangles": 203647,
+    "textures": 53,
+    "geometries": 252
+  },
+  "7-writing-corner": {
+    "calls": 91,
+    "triangles": 195840,
+    "textures": 60,
+    "geometries": 255
+  },
+  "material-fabric": {
+    "calls": 103,
+    "triangles": 195696,
+    "textures": 36,
+    "geometries": 105
+  }
+}

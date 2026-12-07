@@ -15,11 +15,19 @@ import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
+import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
+import { ClickToWalk } from '../../nav/ClickToWalk';
+import { TownMap } from '../../ui/TownMap';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
+// ?anim=town: venue life (ambient and object animation, src/anim/town), loaded on demand: without the flag nothing of it
+// is loaded and the town behaves exactly as before
+const ANIM_TOWN = PARAMS.get('anim') === 'town';
+const TownLife = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLife')) : null;
+const TownLifeUi = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLifeUi')) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -42,7 +50,7 @@ async function ready() {
     textures: libraryTextureStats(),
   };
 }
-(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues };
+(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats };
 
 /** ?cam=x,y,z,tx,ty,tz (test screenshots): a fixed camera instead of the tour or the walk. */
 const CAM = PARAMS.get('cam')?.split(',').map(Number);
@@ -64,7 +72,7 @@ function Probe() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
-  Object.assign((window as unknown as { __town: object }).__town, { scene, camera });
+  Object.assign((window as unknown as { __town: object }).__town, { scene, camera, gl });
   useFrame(() => {
     stats.frames++;
     const now = performance.now();
@@ -90,7 +98,9 @@ export function NewTownScene() {
       <NewTown />
       <Probe />
       {CAM && <FixedCamera />}
+      {WALK_HELP.enabled && <ClickToWalk />}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
+      {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>
   );
 }
@@ -117,6 +127,8 @@ export function NewTownUi({ edit }: { edit: boolean }) {
         {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
+      {revealed && <TownMap />}
+      {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
     </>
   );
 }

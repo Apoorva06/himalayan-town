@@ -31,11 +31,11 @@ export interface Pose { x: number; z: number; heading: number }
 export interface Vec { x: number; y: number; z: number }
 /** The camera between frames. `swing` is the target swing (for its stickiness); `yaw`, `dist`, `up`, `side` and `lookY` are
  * the smoothed values (absent: the next frame snaps to its target). */
-export interface CameraState { pos: Vec; swing: number; room: Room | null; mode: CameraMode; yaw?: number; dist?: number; up?: number; side?: number; lookY?: number; heading?: number }
+export interface CameraState { pos: Vec; swing: number; room: Room | null; mode: CameraMode; yaw?: number; dist?: number; up?: number; side?: number; lookY?: number; heading?: number; y?: number; hold?: number }
 export interface CameraFrame { pos: Vec; look: Vec; hideRoof: boolean; hideAvatar: boolean; room: Room | null }
 
 /** The roof and ceiling are hidden only in the overhead view, and only indoors. */
-export const roofHidden = (mode: CameraMode, room: Room | null) => mode === 'overhead' && room !== null;
+export const roofHidden = (mode: CameraMode, room: Room | null) => mode === 'overhead' && !!room?.cutaway;
 
 /**
  * Walks from `from` towards `to` and returns the last point the camera may be, a little short of anything in the way.
@@ -90,29 +90,40 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 /** Camera smoothing rate (per second): the same feel as before (about 0.15 s to settle). */
 const RATE = 6.9;
-/** The camera moves back out (after being pulled in by a wall) at most this fast, so it never flutters in and out. */
-const OUT_SPEED = 3;
-
-/** While the camera is turning, the angles ahead of it (in the direction it turns) that are probed for walls about to swing
- * in behind (radians), and how much the allowed distance may grow per radian away from a probe that hit (metres per radian).
- * Standing still or walking straight, nothing is probed: the camera is exactly where the spring arm puts it. */
+/**
+ * Distance hysteresis (stabilisation B2, 6 Dec 2026). The camera comes in at once when something is in the way; it goes
+ * back out only once the way has been clear by more than OUT_MARGIN for OUT_HOLD seconds, then at most OUT_SPEED m/s.
+ * One collision query (the spring arm at the camera's own angle and height) decides both how far the camera may be and
+ * where it is placed, so two different tests can no longer disagree from frame to frame (the café "shiver").
+ */
+const OUT_MARGIN = 0.03, OUT_HOLD = 0.25, OUT_SPEED = 1.5, OUT_RATE = 3;
+/** Height: the camera is lowered (towards eye height) rather than pulled in when a lintel, porch roof or ceiling is in the
+ * way, and rises or sinks at most this fast (m/s), so going under a lintel never drops the view in one frame. */
+const Y_SPEED = 1.2;
+/** A camera pulled in closer than this (metres) while its target has room is "squeezed": it swings round faster. */
+const SQUEEZED = 0.6;
+/** While the visitor turns, the angles ahead of the camera (in the direction it swings) that are probed for walls about
+ * to swing in behind (radians), and how much the allowed distance may grow per radian away from a probe that hit (m/rad):
+ * the camera starts coming in before a wall arrives, so the distance changes with the angle instead of all at once. The
+ * probes feed the same distance as the arm (one decision), so they cannot fight it. */
 const PROBES = [0.15, 0.3, 0.45, 0.6];
 const PROBE_SLOPE = 2.5;
-/** A camera pulled in closer than this (metres) while its target has room is "squeezed". */
-const SQUEEZED = 0.6;
-/** Turning slower than this (radians per second) counts as not turning. */
 const TURNING = 0.3;
 
-interface Params { back: number; up: number; swing: number; d: number; side: number; lookY: number; open: boolean }
+interface Params { back: number; up: number; swing: number; side: number; lookY: number; open: boolean }
 /** What the camera wants this frame, as distance, height, swing and shoulder offset (before smoothing). */
 function targetParams(pose: Pose, mode: Exclude<CameraMode, 'first'>, room: Room | null, lastSwing: number, pitch: number): Params {
   const open = roofHidden(mode, room);
   // approaching a door, the distance and height ease from the outdoor to the indoor values, so crossing it changes nothing
-  const near = mode === 'close' && !room ? doorApproach(pose.x, pose.z) : { inward: room ? 1 : 0, centred: 0 };
+  const door = doorApproach(pose.x, pose.z);
+  const near = mode === 'close' && !room ? door : { inward: room ? 1 : 0, centred: 0, room };
+  const inside = room ?? door.room; // the room the indoor values come from (its own camera distance and height)
   const t = room ? 1 : near.inward;
-  const centred = mode === 'close' ? (room ? doorApproach(pose.x, pose.z).centred : near.centred) : 0;
-  const back = lerp(DIST[mode].out[0], DIST[mode].in[0], mode === 'close' ? t : room ? 1 : 0);
-  const up = lerp(DIST[mode].out[1], DIST[mode].in[1], mode === 'close' ? t : room ? 1 : 0);
+  const centred = mode === 'close' ? door.centred : 0;
+  const inVals: [number, number] = mode === 'close' ? [inside?.distance ?? DIST.close.in[0], inside?.height ?? DIST.close.in[1]] : DIST[mode].in;
+  const k = mode === 'close' ? t : room ? 1 : 0;
+  const back = lerp(DIST[mode].out[0], inVals[0], k);
+  const up = lerp(DIST[mode].out[1], inVals[1], k);
   const sight = (p: Vec) => cameraFree(p.x, p.y, p.z, room, open, true);
   // a wall right behind: swing round to the side where there is room (keeping the angle it is on while that still works).
   // Tested along the camera arm as it really runs, rising from the eyes to the camera height (a low doorway is passable).
@@ -129,37 +140,41 @@ function targetParams(pose: Pose, mode: Exclude<CameraMode, 'first'>, room: Room
   // over the right shoulder, except when swung round or going through a doorway (then straight through the opening)
   const side = mode === 'close' && place.swing === 0 ? SHOULDER * (1 - centred) : 0;
   const lookY = mode === 'overhead' ? (room ? 0.6 : 1.45) : lerp(1.5, 1.25, mode === 'close' ? t : 0) + Math.sin(pitch) * 1.5;
-  return { back, up, swing: place.swing, d: place.d, side, lookY, open };
+  return { back, up, swing: place.swing, side, lookY, open };
 }
 
-/** Camera and look point from the (smoothed) parameters, kept out of geometry by the spring arm from the head. */
-function place(pose: Pose, mode: CameraMode, room: Room | null, yaw: number, d: number, up: number, side: number, lookY: number, open: boolean, turn = 0) {
+/**
+ * The spring arm at one angle, distance and height: how much of the arm is free (0..1) and where the camera would be.
+ * The arm stops at walls and big furniture; the camera's own place is then kept out of small hanging things too.
+ */
+function reach(pose: Pose, room: Room | null, open: boolean, yaw: number, d: number, y: number, side: number): { pos: Vec; frac: number } {
   const head: Vec = { x: pose.x, y: EYE, z: pose.z };
-  const free = (p: Vec) => cameraFree(p.x, p.y, p.z, room, open);
-  const sight = (p: Vec) => cameraFree(p.x, p.y, p.z, room, open, true);
   // right of a heading h is (-cos h, sin h): +x is to the left when facing +z
   const rx = -Math.cos(yaw) * side, rz = Math.sin(yaw) * side;
-  const want: Vec = { x: pose.x - Math.sin(yaw) * d + rx, y: up, z: pose.z - Math.cos(yaw) * d + rz };
-  let pos = want;
-  if (!open) {
-    // turning: look a little ahead of the swing. If a wall is about to swing in behind (beside a doorway or a corner), start
-    // coming in before it arrives, so the distance changes gradually with the angle instead of all at once at its edge
-    const len = Math.hypot(want.x - head.x, want.y - head.y, want.z - head.z);
-    let allowed = len;
-    for (const p of turn ? PROBES : []) {
-      const da = p * turn, a = yaw + da, w = { x: pose.x - Math.sin(a) * d + rx, y: up, z: pose.z - Math.cos(a) * d + rz };
-      const r = clearOf(head, springArm(head, w, sight, 0.1), free, 0.1);
-      allowed = Math.min(allowed, Math.hypot(r.x - head.x, r.y - head.y, r.z - head.z) + PROBE_SLOPE * Math.abs(da));
-    }
-    const k = len > 1e-6 ? Math.min(1, allowed / len) : 1;
-    const short = { x: head.x + (want.x - head.x) * k, y: head.y + (want.y - head.y) * k, z: head.z + (want.z - head.z) * k };
-    // the arm stops at walls and big furniture; the camera's own place is then kept out of small hanging things too
-    pos = clearOf(head, springArm(head, short, sight), free);
+  const want: Vec = { x: pose.x - Math.sin(yaw) * d + rx, y, z: pose.z - Math.cos(yaw) * d + rz };
+  if (open) return { pos: want, frac: 1 };
+  const free = (p: Vec) => cameraFree(p.x, p.y, p.z, room, open);
+  const sight = (p: Vec) => cameraFree(p.x, p.y, p.z, room, open, true);
+  const pos = clearOf(head, springArm(head, want, sight), free);
+  const full = Math.hypot(want.x - head.x, want.y - head.y, want.z - head.z);
+  return { pos, frac: full > 1e-6 ? Math.hypot(pos.x - head.x, pos.y - head.y, pos.z - head.z) / full : 1 };
+}
+
+/** The height to aim for: the wanted one if the arm is mostly free there, else lower (towards the eyes) where it is freer. */
+function bestHeight(pose: Pose, room: Room | null, open: boolean, yaw: number, d: number, up: number, side: number): number {
+  if (open || up <= EYE + 0.1) return up;
+  let best = up, bestLen = -1;
+  for (const y of [up, Math.max(EYE + 0.1, up - 0.25), EYE + 0.05]) {
+    const f = reach(pose, room, open, yaw, d, y, side).frac;
+    if (f >= 0.85) return y;
+    if (f * d > bestLen + 0.05) { best = y; bestLen = f * d; }
   }
+  return best;
+}
+
+function look(pose: Pose, mode: CameraMode, yaw: number, side: number, lookY: number): Vec {
   const ahead = mode === 'overhead' ? 0.8 : 1.6, sin = Math.sin(pose.heading), cos = Math.cos(pose.heading);
-  const look: Vec = { x: pose.x + sin * ahead + rx, y: lookY, z: pose.z + cos * ahead + rz };
-  const reach = Math.hypot(want.x - head.x, want.y - head.y, want.z - head.z);
-  return { pos, look, frac: reach > 1e-6 ? Math.hypot(pos.x - head.x, pos.y - head.y, pos.z - head.z) / reach : 1 };
+  return { x: pose.x + sin * ahead - Math.cos(yaw) * side, y: lookY, z: pose.z + cos * ahead + Math.sin(yaw) * side };
 }
 
 /** Where the camera wants to be this frame, before smoothing. `pitch` (radians, up positive) is used in first person. */
@@ -173,16 +188,18 @@ export function cameraTarget(pose: Pose, mode: CameraMode, room: Room | null, la
     return { pos, look: { x: pos.x + sin * c, y: pos.y + Math.sin(pitch), z: pos.z + cos * c }, swing: 0 };
   }
   const t = targetParams(pose, mode, room, lastSwing, pitch);
-  const p = place(pose, mode, room, pose.heading + t.swing, t.d, t.up, t.side, t.lookY, t.open);
-  return { pos: p.pos, look: p.look, swing: t.swing };
+  const yaw = pose.heading + t.swing;
+  const y = bestHeight(pose, room, t.open, yaw, t.back, t.up, t.side);
+  return { pos: reach(pose, room, t.open, yaw, t.back, y, t.side).pos, look: look(pose, mode, yaw, t.side, t.lookY), swing: t.swing };
 }
 
 /**
  * One frame. The camera is described by its yaw, distance, height and shoulder offset; each eases towards its target, so
  * the camera swings round the visitor instead of cutting across a room, and crossing a door or turning by a wall moves it
  * smoothly. It comes in at once when something is in the way (the spring arm from the head, checked every frame, so it is
- * never inside a wall, roof or ceiling) and moves back out gently. It snaps only on a change of view (and, in the overhead
- * view, of room, where the roof is hidden or shown).
+ * never inside a wall, roof or ceiling) and goes back out only once the way has stayed clear (hysteresis), at a limited
+ * speed. Everything is scaled by dt, so the feel is the same at 20 and 60 fps. It snaps only on a change of view (and, in
+ * the overhead view, of room, where the roof is hidden or shown).
  */
 export function stepCamera(state: CameraState, pose: Pose, mode: CameraMode, dt: number, pitch = 0): { state: CameraState; frame: CameraFrame } {
   const room = roomAt(pose.x, pose.z);
@@ -195,31 +212,42 @@ export function stepCamera(state: CameraState, pose: Pose, mode: CameraMode, dt:
   const targetYaw = pose.heading + t.swing;
   const snap = mode !== state.mode || state.yaw === undefined || (mode === 'overhead' && room !== state.room);
   const k = 1 - Math.exp(-RATE * dt);
-  let yaw = targetYaw, d = t.d, up = t.up, side = t.side, lookY = t.lookY;
+  let yaw = targetYaw, up = t.up, side = t.side, lookY = t.lookY, y = t.up, dist = t.back, hold = 0;
   if (!snap) {
-    yaw = state.yaw! + wrap(targetYaw - state.yaw!) * k;
-    d = t.d < state.dist! ? t.d : Math.min(t.d, state.dist! + Math.min(OUT_SPEED * dt, (t.d - state.dist!) * Math.max(k, 0.05)));
+    // pressed close to the visitor while swinging round (a door post): swing faster, never in one jump
+    const squeezed = (state.dist ?? t.back) < SQUEEZED && t.back > 2 * SQUEEZED;
+    yaw = state.yaw! + wrap(targetYaw - state.yaw!) * (squeezed ? 1 - Math.exp(-RATE * 3 * dt) : k);
     up = lerp(state.up!, t.up, k);
     side = lerp(state.side!, t.side, k);
     lookY = lerp(state.lookY!, t.lookY, k);
   }
-  // the visitor turning: look ahead on the side the camera is swinging towards
+  // the height first (lower rather than pull in under a lintel), rate-limited
+  const yWant = bestHeight(pose, room, t.open, yaw, t.back, up, side);
+  y = snap || state.y === undefined ? yWant : state.y + Math.max(-Y_SPEED * dt, Math.min(Y_SPEED * dt, (yWant - state.y) * k));
+  // then the distance: one spring-arm query at the camera's own angle and height
+  let free = t.back * reach(pose, room, t.open, yaw, t.back, y, side).frac;
   const spin = state.heading === undefined || snap ? 0 : wrap(pose.heading - state.heading) / Math.max(dt, 1e-3);
-  const turning = Math.abs(spin) > TURNING ? Math.sign(spin) : 0;
-  let p = place(pose, mode, room, yaw, d, up, side, lookY, t.open, turning);
-  const near = (q: Vec) => Math.hypot(q.x - pose.x, q.z - pose.z);
-  if (!snap && !t.open && near(p.pos) < SQUEEZED && t.d > 2 * SQUEEZED) {
-    // the camera, still swinging round, is pressed against something right beside the visitor (a door post), while where
-    // it is going is open: go there at once rather than sweep through the post into the head
-    // (without the look-ahead: the post it would see is the one being skipped)
-    yaw = targetYaw;
-    p = place(pose, mode, room, yaw, d, up, side, lookY, t.open, 0);
+  if (Math.abs(spin) > TURNING && !t.open) for (const a of PROBES) {
+    const da = a * Math.sign(spin);
+    free = Math.min(free, t.back * reach(pose, room, t.open, yaw + da, t.back, y, side).frac + PROBE_SLOPE * a);
   }
-  // pulled in by something in the way: remember it, so the way back out is eased too
-  if (p.frac < 1) d *= p.frac;
+  if (!snap && state.dist !== undefined) {
+    dist = state.dist;
+    hold = state.hold ?? 0;
+    if (free < dist) { dist = free; hold = 0; }                           // in at once
+    else if (free > dist + OUT_MARGIN) {                                  // out only once it has stayed clear
+      hold += dt;
+      if (hold >= OUT_HOLD) dist = Math.min(free, dist + Math.min(OUT_SPEED * dt, (free - dist) * (1 - Math.exp(-OUT_RATE * dt))) + 1e-4);
+    } else hold = 0;
+    dist = Math.min(dist, t.back);
+  } else dist = free;
+  const s = side * (t.back > 1e-6 ? dist / t.back : 1);
+  // the final place: the same arm, at the smoothed distance (a last guard: it can only come in from here)
+  const p = reach(pose, room, t.open, yaw, dist, y, s);
+  if (p.frac < 1) dist *= p.frac; // the guard pulled it in: remember, so the way back out is eased too
   return {
-    state: { pos: p.pos, swing: t.swing, room, mode, yaw, dist: d, up, side, lookY, heading: pose.heading },
+    state: { pos: p.pos, swing: t.swing, room, mode, yaw, dist, up, side, lookY, heading: pose.heading, y, hold },
     // squeezed close to the head (no room behind): hide the avatar so the view is not filled with its back or from inside it
-    frame: { pos: p.pos, look: p.look, hideRoof: t.open, hideAvatar: Math.hypot(p.pos.x - head.x, p.pos.z - head.z) < HIDE_WITHIN, room },
+    frame: { pos: p.pos, look: look(pose, mode, yaw, side, lookY), hideRoof: t.open, hideAvatar: Math.hypot(p.pos.x - head.x, p.pos.z - head.z) < HIDE_WITHIN, room },
   };
 }

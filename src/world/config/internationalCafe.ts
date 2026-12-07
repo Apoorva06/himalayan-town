@@ -1,12 +1,13 @@
 import data from './internationalCafe.json';
 import type { Box, Circle } from '../../physics/collision';
+import { SALON_FIXED, SALON_HANGING, SALON_SEATS, type RoomFixed, type RoomLamp, type RoomSeat } from './cafeSalonRoom';
 
 /**
  * The International café (cafe_main): one data file (internationalCafe.json, written by tools/cafe/export_config.py from the
  * approved design) drives the 3D building, the collision and the tests. Interior coordinates (u east, v south) start at the
  * inner north-west corner; toWorld() converts them to town coordinates.
  */
-export type Seat = { id: string; area: string; kind: 'chair' | 'armchair' | 'stool'; x: number; z: number; facing: number };
+export type Seat = { id: string; area: string; kind: 'chair' | 'armchair' | 'stool' | 'sofa'; x: number; z: number; facing: number };
 export type Fixed = { id: string; kind: string; name: string; x: number; z: number; w: number; d: number };
 export type Span = [number, number];
 
@@ -25,6 +26,18 @@ export const IC = data as unknown as {
   path: { x: number; z: number }[]; screen: { x: number; z: number; r: number }[];
   viewCheck: { eye: number; sill: number; ledge: number; toe: number; nearEdge: number; wide: number };
 };
+
+/**
+ * Which interior the café shows. The travellers' sitting room (approved for the town 5 Dec 2026) is the default; the earlier
+ * interior stays as the fallback with ?cafe=classic. Collision, seats and the camera's no-go boxes follow the same choice.
+ */
+export const CAFE_INTERIOR: 'salon' | 'classic' =
+  typeof location !== 'undefined' && new URLSearchParams(location.search).get('cafe') === 'classic' ? 'classic' : 'salon';
+
+/** The active interior's furniture, seats and hanging lamps (room coordinates). */
+export const ROOM: { fixed: RoomFixed[]; seats: RoomSeat[]; hanging: RoomLamp[] } = CAFE_INTERIOR === 'salon'
+  ? { fixed: SALON_FIXED, seats: SALON_SEATS, hanging: SALON_HANGING }
+  : { fixed: IC.fixed, seats: IC.seats, hanging: IC.pendants.map(([u, v]) => ({ u, v, half: 0.22, y0: 2.15 })) };
 
 /** Outer footprint in town coordinates. */
 export const IC_OUTER: Box = {
@@ -70,12 +83,13 @@ export const IC_BRIDGE_RAILS: Box[] = [
 ];
 
 const SEAT_SIZE = 0.44, ARMCHAIR_R = 0.38;
-export const IC_SEATS = [...IC.seats.map((s) => ({ ...s, ...toWorld(s.x, s.z) })), ...IC.balcony.seats];
+export const IC_SEATS = [...ROOM.seats.map((s) => ({ ...s, ...toWorld(s.x, s.z) })), ...IC.balcony.seats];
 
 /** Furniture is tested with the exact distance to the shape, so round avatars can slip past corners. */
 export const IC_ROUNDED: Box[] = [
-  ...IC.fixed.filter((f) => f.kind !== 'dark' || f.name !== 'bukhari').map(fixedBox),
-  ...IC.seats.filter((s) => s.kind !== 'armchair').map((s) => { const w = toWorld(s.x, s.z); return boxAt(w.x, w.z, SEAT_SIZE, SEAT_SIZE); }),
+  ...ROOM.fixed.filter((f) => f.kind !== 'dark' || f.name !== 'bukhari').map(fixedBox),
+  // chairs and stools are boxes, armchairs circles (IC_CIRCLES); sofa seats are inside the sofa's box
+  ...ROOM.seats.filter((s) => s.kind === 'chair' || s.kind === 'stool').map((s) => { const w = toWorld(s.x, s.z); return boxAt(w.x, w.z, SEAT_SIZE, SEAT_SIZE); }),
   ...IC.balcony.seats.map((s) => boxAt(s.x, s.z, SEAT_SIZE, SEAT_SIZE)),
   ...IC_RAILS, ...IC_BRIDGE_RAILS,
   // outside: the woodpile and the bench under the west window
@@ -102,8 +116,8 @@ export const DOOR_LEAVES: Circle[] = (() => {
 })();
 
 export const IC_CIRCLES: Circle[] = [
-  ...IC.fixed.filter((f) => f.name === 'bukhari').map((f) => { const b = fixedBox(f); return { x: (b.minX + b.maxX) / 2, z: (b.minZ + b.maxZ) / 2, r: f.w / 2 }; }),
-  ...IC.seats.filter((s) => s.kind === 'armchair').map((s) => ({ ...toWorld(s.x, s.z), r: ARMCHAIR_R })),
+  ...ROOM.fixed.filter((f) => f.name === 'bukhari').map((f) => { const b = fixedBox(f); return { x: (b.minX + b.maxX) / 2, z: (b.minZ + b.maxZ) / 2, r: f.w / 2 }; }),
+  ...ROOM.seats.filter((s) => s.kind === 'armchair').map((s) => ({ ...toWorld(s.x, s.z), r: ARMCHAIR_R })),
   ...IC.balcony.tables.map(([x, z]) => ({ x, z, r: IC.balcony.tableRadius })),
   // the shrubs and rocks that screen the hidden spring: nobody walks through them, only along the path
   ...IC.screen.map((s) => ({ x: s.x, z: s.z, r: s.r * 0.8 })),
@@ -169,12 +183,12 @@ export function onWalkway(x: number, z: number): boolean {
 export const IC_CAMERA_SOLIDS: { minX: number; maxX: number; minZ: number; maxZ: number; y0: number; y1: number }[] = (() => {
   const out: { minX: number; maxX: number; minZ: number; maxZ: number; y0: number; y1: number }[] = [];
   const top = IC.heights.wall;
-  for (const [u, v] of IC.pendants) { const p = toWorld(u, v); out.push({ minX: p.x - 0.22, maxX: p.x + 0.22, minZ: p.z - 0.22, maxZ: p.z + 0.22, y0: 2.15, y1: top }); }
+  for (const l of ROOM.hanging) { const p = toWorld(l.u, l.v); out.push({ minX: p.x - l.half, maxX: p.x + l.half, minZ: p.z - l.half, maxZ: p.z + l.half, y0: l.y0, y1: top }); }
   const tops: Record<string, [number, number]> = {
     bukhari: [0, 1.1], piano: [0, 1.35], bookshelves: [0, 2.2], 'stove shelves': [0, 2.15], 'cup wall': [1.1, 2.0], 'coffee counter': [0, 1.25],
   };
-  for (const f of IC.fixed) {
-    const range = tops[f.name];
+  for (const f of ROOM.fixed) {
+    const range = (f as RoomFixed).cam ?? tops[f.name];
     if (!range) continue;
     const b = fixedBox(f);
     out.push({ ...b, y0: range[0], y1: range[1] });

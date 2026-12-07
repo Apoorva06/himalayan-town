@@ -16,6 +16,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = resolve(ROOT, 'docs/renders/materials')
 const URL = process.env.GALLERY_URL ?? 'http://localhost:5183/?playground=1&gallery=1'
 const shots = !process.argv.includes('--no-shots')
+const perfOn = !process.argv.includes('--no-perf')
+const argValue = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null }
+const onlyViews = argValue('--views')?.split(',') ?? null       // e.g. --views sozni-close,sozni-2m
+const onlyLights = argValue('--lights')?.split(',') ?? null     // e.g. --lights dusk,night
+const prefix = argValue('--prefix') ?? ''                        // e.g. --prefix before_
 mkdirSync(OUT, { recursive: true })
 
 const browser = await chromium.launch({
@@ -56,13 +61,15 @@ async function measure(view, light, mode, variant, ms = 4000) {
 }
 
 // warm-up: visit every station once in both variants so shader compiles and uploads are not measured
-for (const variant of ['rich', 'town']) for (const view of ['interior', 'wall', 'table', 'window', 'overview', 'rugs', 'cushions']) await measure(view, 'dusk', 'single', variant, 300)
 const perf = []
+if (perfOn) {
+for (const variant of ['rich', 'town']) for (const view of ['interior', 'wall', 'table', 'window', 'overview', 'rugs', 'cushions']) await measure(view, 'dusk', 'single', variant, 300)
 for (let round = 1; round <= 2; round++) {
   for (const view of ['interior', 'wall', 'table', 'window', 'overview', 'rugs', 'cushions', 'blanket']) perf.push({ round, ...(await measure(view, 'dusk', 'single', 'town', 2000)) })
   perf.push({ round, ...(await measure('interior', 'twilight', 'single', 'town', 2000)) })
   perf.push({ round, ...(await measure('table', 'dusk', 'side', 'town', 2000)) })
   for (const view of ['interior', 'wall', 'table']) perf.push({ round, ...(await measure(view, 'dusk', 'single', 'rich', 2000)) })
+}
 }
 await g('setVariant', 'town')
 const after = await stats()
@@ -70,22 +77,23 @@ const after = await stats()
 let count = 0
 if (shots) {
   for (const v of views) {
+    if (onlyViews && !onlyViews.includes(v.id)) continue
     await g('setView', v.id)
-    for (const light of ['day', 'dusk', 'twilight']) {
+    for (const light of onlyLights ?? ['day', 'dusk', 'twilight']) {
       await g('setMode', 'single')
       await g('setLight', light)
       await settle(v.id.includes(':') ? 150 : 250)
-      await page.screenshot({ path: resolve(OUT, `${v.id.replace(':', '_')}__${light}.png`) })
+      await page.screenshot({ path: resolve(OUT, `${prefix}${v.id.replace(':', '_')}__${light}.png`) })
       count++
     }
-    if (['window', 'overview', 'e:window-glow', 'e:window-glow-dim'].includes(v.id)) { // the window glow also at night
+    if (!onlyLights && ['window', 'overview', 'e:window-glow', 'e:window-glow-dim', 'cushions', 'rugs', 'blanket', 'shawl', 'embroidery', 'hearth', 'wall', 'interior'].includes(v.id)) { // the window glow also at night
       await g('setMode', 'single')
       await g('setLight', 'night')
       await settle(250)
       await page.screenshot({ path: resolve(OUT, `${v.id.replace(':', '_')}__night.png`) })
       count++
     }
-    if (!v.id.includes(':')) {
+    if (!onlyLights && !v.id.includes(':')) {
       await g('setMode', 'side')
       await settle(300)
       await page.screenshot({ path: resolve(OUT, `${v.id}__side-by-side.png`) })
@@ -97,7 +105,7 @@ if (shots) {
 
 const result = { date: new Date().toISOString(), url: URL, gpu, loadMs, views: views.length, screenshots: count, problems, catalogueErrors: after.errors,
   textures: { count: after.library.count, bytes: after.library.bytes, loadMs: after.library.loadMs }, materials: after.materials, perf }
-writeFileSync(resolve(OUT, 'gallery-check.json'), JSON.stringify(result, null, 2))
+if (perfOn) writeFileSync(resolve(OUT, 'gallery-check.json'), JSON.stringify(result, null, 2))
 console.log(JSON.stringify({ ...result, textures: { count: result.textures.count, MB: +(result.textures.bytes / 1048576).toFixed(2) } }, null, 2))
 await browser.close()
 process.exit(problems.length || after.errors.length ? 1 : 0)

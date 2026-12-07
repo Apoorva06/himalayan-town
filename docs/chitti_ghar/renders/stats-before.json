@@ -1,0 +1,298 @@
+{
+  "from-market:full": {
+    "calls": 555,
+    "triangles": 585708,
+    "textures": 80,
+    "geometries": 275,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19836
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7901
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 12,
+        "triangles": 49117
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/static": {
+        "calls": 18,
+        "triangles": 81675
+      },
+      "chitthi-ghar/ceil": {
+        "calls": 3,
+        "triangles": 1752
+      },
+      "chitthi-ghar/writer": {
+        "calls": 6,
+        "triangles": 6528
+      },
+      "chitthi-ghar/models": {
+        "calls": 12,
+        "triangles": 79979
+      },
+      "chitthi-ghar": {
+        "calls": 67,
+        "triangles": 134
+      },
+      "chitthi-ghar/light-and-shade": {
+        "calls": 29,
+        "triangles": 122
+      },
+      "letter-house-signpost": {
+        "calls": 11,
+        "triangles": 2746
+      }
+    }
+  },
+  "from-market:house": {
+    "calls": 395,
+    "triangles": 572166,
+    "textures": 80,
+    "geometries": 195,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19836
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7901
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 12,
+        "triangles": 49117
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/static": {
+        "calls": 18,
+        "triangles": 81675
+      },
+      "chitthi-ghar/ceil": {
+        "calls": 3,
+        "triangles": 1752
+      },
+      "chitthi-ghar/writer": {
+        "calls": 6,
+        "triangles": 6528
+      },
+      "chitthi-ghar/models": {
+        "calls": 12,
+        "triangles": 79979
+      },
+      "chitthi-ghar": {
+        "calls": 67,
+        "triangles": 134
+      },
+      "chitthi-ghar/light-and-shade": {
+        "calls": 29,
+        "triangles": 122
+      },
+      "letter-house-signpost": {
+        "calls": 11,
+        "triangles": 2746
+      }
+    }
+  },
+  "from-market:surroundings": {
+    "calls": 81,
+    "triangles": 6783,
+    "textures": 1,
+    "geometries": 81,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      }
+    }
+  },
+  "4-interior-entrance:full": {
+    "calls": 310,
+    "triangles": 559884,
+    "textures": 68,
+    "geometries": 162,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19836
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7901
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 12,
+        "triangles": 49117
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/static": {
+        "calls": 18,
+        "triangles": 81675
+      },
+      "chitthi-ghar/ceil": {
+        "calls": 3,
+        "triangles": 1752
+      },
+      "chitthi-ghar/writer": {
+        "calls": 6,
+        "triangles": 6528
+      },
+      "chitthi-ghar/models": {
+        "calls": 12,
+        "triangles": 79979
+      },
+      "chitthi-ghar": {
+        "calls": 67,
+        "triangles": 134
+      },
+      "chitthi-ghar/light-and-shade": {
+        "calls": 29,
+        "triangles": 122
+      },
+      "letter-house-signpost": {
+        "calls": 11,
+        "triangles": 2746
+      }
+    }
+  },
+  "4-interior-entrance:house": {
+    "calls": 284,
+    "triangles": 559544,
+    "textures": 68,
+    "geometries": 149,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19836
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7901
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 12,
+        "triangles": 49117
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/static": {
+        "calls": 18,
+        "triangles": 81675
+      },
+      "chitthi-ghar/ceil": {
+        "calls": 3,
+        "triangles": 1752
+      },
+      "chitthi-ghar/writer": {
+        "calls": 6,
+        "triangles": 6528
+      },
+      "chitthi-ghar/models": {
+        "calls": 12,
+        "triangles": 79979
+      },
+      "chitthi-ghar": {
+        "calls": 67,
+        "triangles": 134
+      },
+      "chitthi-ghar/light-and-shade": {
+        "calls": 29,
+        "triangles": 122
+      },
+      "letter-house-signpost": {
+        "calls": 11,
+        "triangles": 2746
+      }
+    }
+  },
+  "4-interior-entrance:surroundings": {
+    "calls": 14,
+    "triangles": 182,
+    "textures": 1,
+    "geometries": 14,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      }
+    }
+  }
+}

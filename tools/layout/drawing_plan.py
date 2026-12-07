@@ -209,8 +209,9 @@ def plan():
 
     def legal(bid, x, z, rot, ext, kind):
         poly = corners(x, z, rot, ext, 0.25)
+        wide = corners(x, z, rot, ext, 0.7)  # between houses at least 0.6 m (the rules' overlap margin, 0.3 m each side)
         for o in placed:
-            if poly_overlap(poly, o['poly']):
+            if poly_overlap(wide if kind == 'house' and o['kind'] == 'house' else poly, o['poly']):
                 return False
         body = (-7.5, 7.5, -4.7, 4.7) if bid == 'kashmiri_hall' else ext  # its forecourt is open ground: paths may cross it
         for name, p in paths.items():
@@ -223,6 +224,18 @@ def plan():
                 continue
             if any(seg_dist(v, a, b) < w / 2 for v in poly) or poly_path_dist(corners(x, z, rot, ext), [a, b]) < w / 2:
                 return False
+            # exact: points every 0.25 m along the view, inside the footprint or within half the band's width of it
+            body_poly = corners(x, z, rot, ext)
+            n = max(2, int(math.dist(a, b) / 0.25))
+            for k in range(n + 1):
+                q = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+                if in_poly(body_poly, *q) or min(seg_dist(q, body_poly[i - 1], body_poly[i]) for i in range(4)) < w / 2:
+                    return False
+        # the stargazing terrace's open sky (a disc of 8 m) stays clear of every building
+        sc = m(PLACES['Stargazing terrace'][0])
+        sky = corners(x, z, rot, ext)
+        if in_poly(sky, *sc) or min(seg_dist(sc, sky[i - 1], sky[i]) for i in range(4)) < 8.0:
+            return False
         for name, keep in (('Stargazing terrace', 8.0), ('Secret spring', 12.0)):
             c = m(PLACES[name][0])
             if kind == 'house' and any(math.hypot(v[0] - c[0], v[1] - c[1]) < keep for v in poly):
@@ -356,6 +369,73 @@ def whispering_zone(paths, placed):
             'slots': whispering_slots(paths)}
 
 
+def wishing_tree(paths, placed, corridors):
+    """The wishing tree (user decision 5 Dec 2026): separate from the Christmas fir, which stays at the square's centre.
+    A mature tree (about 7 m tall, crown about 6.5 m across) on the square, to one side of the main stage, with a visitor
+    ring of about 6 m radius for tying ribbons and a spot for the "Wishes from the town" board. Searched on a 0.25 m grid:
+    the ring keeps clear of the stage, its audience space (in front of the stage, 10.5 m deep, fanning out), the protected
+    corridors (arrival -> fir, square -> stage, square -> mountains) and the fir; the crown keeps 0.5 m from every building;
+    the trunk keeps 1.5 m off every path; the tree is seen from the artisan street's mouth (nothing in between); trunk at
+    most 14 m from the square's centre (on the square or its rim, where the ring becomes a paved bay). Nearest to the
+    stage wins. The tree itself is the Christmas tree agent's WishingTree component (markers until it lands)."""
+    st = next(b for b in placed if b['id'] == 'main_stage')
+    r = math.radians(st['rotationY']); c, s_ = math.cos(r), math.sin(r)
+    L = lambda lx, lz: (st['x'] + lx * c + lz * s_, st['z'] - lx * s_ + lz * c)
+    audience = [L(-5, 2.5), L(5, 2.5), L(6.5, 13), L(-6.5, 13)]
+    fir = m(TREE)
+    mouth = paths['Artisan street']['points'][-1]
+    RING, CROWN = 6.0, 6.5
+
+    def pdist(p, poly):
+        return -1 if in_poly(poly, *p) else min(seg_dist(p, poly[i - 1], poly[i]) for i in range(len(poly)))
+
+    def seen(p):
+        for b in placed:
+            poly = b['poly']
+            for k in range(1, 21):
+                q = (mouth[0] + (p[0] - mouth[0]) * k / 21, mouth[1] + (p[1] - mouth[1]) * k / 21)
+                if in_poly(poly, *q):
+                    return False
+        return True
+    best = None
+    for xi in range(-60, 100):
+        for zi in range(-80, 80):
+            p = (xi * 0.25, zi * 0.25)
+            if math.hypot(*p) > 14 or math.dist(p, fir) < RING + 3.8:
+                continue
+            if pdist(p, st['poly']) < RING + 0.3 or pdist(p, audience) < RING:
+                continue
+            if any(seg_dist(p, a, b) < RING + w / 2 for _, a, b, w in corridors):
+                continue
+            if any(pdist(p, b['poly']) < CROWN / 2 + 0.5 for b in placed):
+                continue
+            if min(min(seg_dist(p, q['points'][i - 1], q['points'][i]) for i in range(1, len(q['points']))) - q['width'] / 2 for q in paths.values()) < 1.5:
+                continue
+            if not seen(p):
+                continue
+            d = math.dist(p, (st['x'], st['z']))
+            if best is None or d < best[0]:
+                best = (d, p)
+    assert best, 'no spot for the wishing tree'
+    x, z = best[1]
+    lx = (x - st['x']) * c - (z - st['z']) * s_
+    # the board: just outside the ring, on the side towards the street mouth, off the paths
+    a = math.atan2(mouth[1] - z, mouth[0] - x)
+    for da in (0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75):
+        bx, bz = x + (RING + 1.2) * math.cos(a + da), z + (RING + 1.2) * math.sin(a + da)
+        pd = min(min(seg_dist((bx, bz), q['points'][i - 1], q['points'][i]) for i in range(1, len(q['points']))) - q['width'] / 2 for q in paths.values())
+        if pd > 0.8 and all(pdist((bx, bz), b['poly']) > 1.0 for b in placed):
+            break
+    board_rot = round(math.degrees(math.atan2(mouth[0] - bx, mouth[1] - bz)))  # faces people coming up the street
+    return {'component': 'WishingTree', 'note': 'separate from the Christmas fir (centre of the square); markers until the component lands',
+            'slot': {'id': 'wishing_tree', 'x': round(x, 2), 'z': round(z, 2), 'height': 7.0, 'crown': CROWN,
+                     'side': 'south-east of the stage (the audience side stays clear; seen from the street mouth)',
+                     'stageDistance': round(best[0], 1), 'stageSide': 'right' if lx > 0 else 'left', 'fromSquareCentre': round(math.hypot(x, z), 1)},
+            'ring': {'id': 'wishing_tree_ring', 'centre': [round(x, 2), round(z, 2)], 'r': RING, 'use': 'tying ribbons; paved bay of the square'},
+            'board': {'id': 'wishes_board', 'x': round(bx, 2), 'z': round(bz, 2), 'rot': board_rot, 'label': 'Wishes from the town'},
+            'audience': [[round(u, 2), round(v, 2)] for u, v in audience]}
+
+
 def svg_plan(paths, placed, corridors, img64, mode):
     """mode: 'drawing' | 'plan' | 'overlay' (all in the drawing's own pixel frame)."""
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Segoe UI, Arial, sans-serif">']
@@ -403,6 +483,15 @@ def svg_plan(paths, placed, corridors, img64, mode):
             g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#ffc46b" opacity="0.9"/>')
         else:
             g.append(f'<path d="M{x:.1f},{y - 8:.1f} L{x - 6:.1f},{y + 4:.1f} L{x + 6:.1f},{y + 4:.1f} Z" fill="#4f7d5f"/>')
+    wt = wishing_tree(paths, placed, corridors)
+    (wx, wy), rr = px((wt['slot']['x'], wt['slot']['z'])), wt['ring']['r'] / S
+    g.append(f'<circle cx="{wx:.1f}" cy="{wy:.1f}" r="{rr:.1f}" fill="#e6c99a" stroke="#b08a5a" stroke-width="1.5" stroke-dasharray="5 3"/>')
+    g.append(f'<polygon points="{P(wt["audience"])}" fill="#ff9f6a" opacity="0.18"/>')
+    g.append(f'<circle cx="{wx:.1f}" cy="{wy:.1f}" r="{wt["slot"]["crown"] / 2 / S:.1f}" fill="#6f8f4a" stroke="#c0392b" stroke-width="2" opacity="0.9"/>')
+    bx, by = px((wt['board']['x'], wt['board']['z']))
+    g.append(f'<rect x="{bx - 7:.1f}" y="{by - 3:.1f}" width="14" height="6" fill="#7a4a2a" stroke="#fff"/>')
+    g.append(f'<text x="{wx:.1f}" y="{wy + rr + 11:.1f}" font-size="10" text-anchor="middle" fill="#7a2a1a" font-weight="600">Wishing tree (ribbon ring 6 m)</text>')
+    g.append(f'<text x="{bx:.1f}" y="{by - 6:.1f}" font-size="8" text-anchor="middle" fill="#5a3a1a">Wishes board</text>')
     tx, ty = px(m(TREE))
     g.append(f'<path d="M{tx},{ty - 28} L{tx - 22},{ty + 16} L{tx + 22},{ty + 16} Z" fill="#2f5d45"/>')
     g.append(f'<path d="M{CX - 12},{H - 50} q12,-22 24,0" fill="none" stroke="#7a5a3a" stroke-width="7"/>')
@@ -446,7 +535,8 @@ def main():
             'paths': [{'name': n, **p} for n, p in paths.items()],
             'places': [{'name': n, 'centre': list(m(c)), 'radius': [round(r[0] * S, 1), round(r[1] * S, 1)]} for n, (c, r) in PLACES.items()],
             'buildings': [{k: v for k, v in b.items() if k not in ('poly',)} for b in placed],
-            'whisperingGarden': whispering_zone(paths, placed)}
+            'whisperingGarden': whispering_zone(paths, placed),
+            'wishingTree': wishing_tree(paths, placed, corridors)}
     (OUT / 'drawing_plan.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     panels = [('Your drawing', svg_plan(paths, placed, corridors, img64, 'drawing')), ('Plan traced from it (real sizes)', svg_plan(paths, placed, corridors, img64, 'plan')),
               ('Plan over the drawing', svg_plan(paths, placed, corridors, img64, 'overlay'))]
