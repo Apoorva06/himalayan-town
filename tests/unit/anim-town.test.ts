@@ -20,7 +20,7 @@ import { chatterGainDb, occupancyFromCount, occupancyOf } from '../../src/anim/t
 
 type Item = { id: string; kind: string; preset?: string; select?: { mesh?: string; material?: string }; at?: number[]; atXZ?: number[]; anchor?: string; object?: string; event?: string }
 const V = (venues as unknown as { venues: Record<string, { title: string; items: Item[] }> }).venues
-const KINDS = ['sway', 'flicker', 'twinkle', 'drift', 'roofSmoke', 'flame', 'bell', 'cat', 'mithu', 'cupSteam']
+const KINDS = ['sway', 'flicker', 'twinkle', 'drift', 'roofSmoke', 'flame', 'bell', 'cat', 'mithu', 'cupSteam', 'swag']
 
 describe('venue animation map (ANIM-22)', () => {
   const townVenues = new Set((town as unknown as { id: string; venue?: string }[] | { buildings: { venue?: string }[] }) instanceof Array
@@ -151,7 +151,7 @@ describe('venue sounds config (ANIM-27)', () => {
 
 describe('venue sound bridge (ANIM-29)', async () => {
   const { buildSoundscape } = await import('../../src/anim/town/TownSound')
-  it('builds zones, murmur and loops for the venues present, and protected quiet zones', () => {
+  it('builds zones, the generative crowd and loops for the venues present, and protected quiet zones', () => {
     const g = new THREE.Group(); g.updateMatrixWorld(true)
     const sc = buildSoundscape({ mountain_table: { group: g, centre: { x: 10, z: 5 }, size: { w: 10, d: 8 } }, temple: { group: g, centre: { x: -20, z: 0 }, size: { w: 12, d: 12 } } })
     const ids = sc.zones.map((z) => z.id)
@@ -159,9 +159,75 @@ describe('venue sound bridge (ANIM-29)', async () => {
     for (const z of sc.zones.filter((x) => ['whispering_garden', 'spring', 'stargazing'].includes(x.id))) { expect(z.quiet).toBe(true); expect(z.isolation).toBe(0); expect(z.musicAllowance).toBe(0) }
     expect(sc.zones.find((z) => z.id === 'mountain_table')!.indoor).toBe(true)
     expect(sc.zones.find((z) => z.id === 'temple')!.indoor).toBe(false)
-    expect(sc.sources.some((s) => s.id === 'mountain_table:murmur' && s.loop)).toBe(true)
-    // nothing random for actions that need a visible character
+    // no looped murmur recording any more: a crowd of short fragments from four tables, over a quiet room tone
+    expect(sc.sources.some((s) => /murmur/.test(s.sound))).toBe(false)
+    const crowd = sc.crowds!.find((c) => c.id === 'mountain_table:crowd')!
+    expect(crowd.spots.length).toBe(4)
+    expect(crowd.clips.length).toBeGreaterThanOrEqual(20)
+    expect(sc.zones.find((z) => z.id === 'mountain_table')!.beds.some((b) => b.sound === 'amb.room.tone')).toBe(true)
+    // nothing random for actions that need a visible character; cards only now and then, at the card booth
     const random = (sc.emitters ?? []).map((e) => e.sound)
-    for (const s of random) expect(s).not.toMatch(/cards|dice|pieces|pen|stamp|pour|adrak/)
+    for (const s of random) expect(s).not.toMatch(/dice|pieces|pen|stamp|pour|adrak/)
+    const cards = sc.emitters!.find((e) => e.sound === 'games.cards.shuffle')!
+    expect(cards.minGap).toBeGreaterThanOrEqual(120)
+    expect(cards.pos).toEqual(crowd.spots[2])
+  })
+})
+
+describe('generative crowd (ANIM-30)', async () => {
+  const { crowdTimeline } = await import('../../src/audio/crowd')
+  const clips = Array.from({ length: 25 }, (_, i) => ({ sound: `crowd.voices.p${i % 5}`, variant: Math.floor(i / 5), dur: 2 + (i % 4) }))
+  const spots = [{ x: 0, z: 0 }, { x: 3, z: 0 }, { x: 0, z: 3 }, { x: 3, z: 3 }]
+  const take = (density: number, seconds: number) => {
+    const out = [], gen = crowdTimeline({ spots, clips, density: () => density, seed: 7 })
+    for (let e = gen.next().value!; e.t < seconds; e = gen.next().value!) if (e.clip) out.push(e)
+    return out
+  }
+  it('never repeats a fragment within the last 60 % of the pool, and varies pitch, gain and position', () => {
+    const ev = take(1, 600)
+    const keys = ev.map((e) => `${e.clip!.sound}/${e.clip!.variant}`)
+    for (let i = 0; i < keys.length; i++) expect(keys.slice(Math.max(0, i - 14), i)).not.toContain(keys[i])
+    for (const e of ev) { expect(e.rate).toBeGreaterThanOrEqual(0.97); expect(e.rate).toBeLessThanOrEqual(1.03) }
+    expect(new Set(ev.map((e) => e.spot)).size).toBe(4)
+    expect(new Set(ev.map((e) => Math.round(e.pos.x * 10))).size).toBeGreaterThan(20)
+    // the sequence never comes back the same: over 10 minutes, under 5 % of the runs of 4 fragments recur in order
+    const quads = keys.slice(3).map((_, i) => keys.slice(i, i + 4).join())
+    expect(1 - new Set(quads).size / quads.length).toBeLessThan(0.05)
+  })
+  it('follows occupancy: busy rooms talk more than light ones, empty rooms are silent', () => {
+    const busy = take(1, 300).length, light = take(0.55, 300).length
+    expect(busy).toBeGreaterThan(light * 1.4)
+    expect(take(0, 300).length).toBe(0)
+    // busy: two to four fragments overlap most of the time
+    const ev = take(1, 300)
+    const overlap = ev.filter((e) => ev.some((o) => o !== e && o.t < e.t && o.t + o.clip!.dur > e.t)).length / ev.length
+    expect(overlap).toBeGreaterThan(0.5)
+  })
+})
+
+describe('porch pine swags (ANIM-31)', async () => {
+  const { swagGeometry, ropePoints, swagAngle, cellRect } = await import('../../src/anim/town/swag')
+  const atlas = { grid: 4, cells: ['deodar', 'fir', 'pine', 'cherry'] }
+  const mt = (venues as unknown as { venues: Record<string, { items: { id: string; kind: string; paths?: never[] }[] }> }).venues.mountain_table.items.find((i) => i.id === 'porch-swags')!
+  it('hangs along the beam and both railings with needle cards from the shared atlas, and bulbs on the front', () => {
+    expect(mt.kind).toBe('swag')
+    expect(mt.paths!.length).toBe(4)
+    const g = swagGeometry({ from: [0, 2.6, 0], to: [0, 2.6, 2.58], sag: 0.22, width: 0.22, out: [-1, 0, 0], bulbs: 0.15 }, atlas)
+    expect(g.cards).toBeGreaterThan(150)
+    expect(g.needles.getAttribute('_veg').itemSize).toBe(4)
+    const uv = g.needles.getAttribute('uv')
+    const [u0, , u1] = cellRect(atlas, 'deodar'), [f0, , f1] = cellRect(atlas, 'pine')
+    for (let i = 0; i < uv.count; i++) expect(uv.getX(i) >= Math.min(u0, u1) - 1e-6 && uv.getX(i) <= Math.max(f0, f1) + 1e-6).toBe(true)
+    expect(g.bulbs!.getAttribute('position').count).toBeGreaterThan(0)
+    // the rope sags by exactly `sag` in the middle and meets both ends
+    const r = ropePoints(new THREE.Vector3(0, 2, 0), new THREE.Vector3(0, 2, 2), 0.2, 0.05)
+    expect(r[0].y).toBeCloseTo(2); expect(r[r.length - 1].y).toBeCloseTo(2); expect(r[Math.floor(r.length / 2)].y).toBeCloseTo(1.8, 2)
+  })
+  it('swings gently (a few degrees at most), more in the gusts', () => {
+    let calm = 0, gusty = 0
+    for (let t = 0; t < 60; t += 0.1) { calm = Math.max(calm, Math.abs(swagAngle(t, 0.3, 0, 0, 2.5))); gusty = Math.max(gusty, Math.abs(swagAngle(t, 0.5, 1, 0, 2.5))) }
+    expect(gusty).toBeGreaterThan(calm)
+    expect(gusty * 180 / Math.PI).toBeLessThan(10)
+    expect(calm * 180 / Math.PI).toBeGreaterThan(0.5)
   })
 })

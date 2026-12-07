@@ -167,6 +167,9 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | ANIM-26 | Only hanging outdoor lanterns sway; parts of one lantern share one hook; fixed ones and indoor ones stay still; no two lights flicker in step | U + M | Pass |
 | ANIM-27 | Venue sounds config: only shared event names, event-only list for actions, quiet zones protected, occupancy default "light", empty = silent | U | Pass |
 | ANIM-28 | Light count constant with and without `?anim=town`, high and low tiers, overview and a walk past every venue; cost of the layer | A (`tools/anim/town_life_perf.mjs`) | Count never changes; animation CPU ≤ 0.5 ms |
+| ANIM-29 | Venue sound bridge: zones, generative crowd and loops per venue, quiet zones protected, no looped murmur | U | Pass |
+| ANIM-30 | Generative café crowd: no fragment within the last 60 % of the pool, pitch ±3 %, all tables used, busy > light > empty (silent); 60 s in the MT shows no loop | U + A (`tools/anim/town_crowd_check.mjs`) | No repeat within 15 fragments, no run of 3 repeats in order |
+| ANIM-31 | Porch pine swags: needle cards from the vegetation atlas along beam and railings, gentle swing (< 10°), fairy bulbs emissive only | U + M (frames) | Pass |
 
 ## 7. Audio (T01, T02, café soundscape and adrak kutna)
 
@@ -389,6 +392,9 @@ Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-07 | ANIM-29, -30, -31 | DEV-2 Dell | `node scripts/vitest.mjs run tests/unit/anim-town.test.ts` (17) | Pass 17/17 | — |
+| 2026-12-07 | ANIM-30 (in town) | DEV-2 Dell, real Chrome, :5202, inside the MT | `node tools/anim/town_crowd_check.mjs` 60 s | 24 fragments, 17 distinct, 4 tables, pitch 0.977-1.028, no run of 3 recurring; 3 single repeats at 30-40 s (other table and pitch). Decoded 50.1 MB | `docs/animation/venue-life/crowd-60s.json` |
+| 2026-12-07 | ANIM-26, -31 (MT review) | DEV-2 Dell, real Chrome, twilight, :5220 before / :5202 after | `node tools/anim/mt_review_shots.mjs` + `region_brightness.mjs` | Bound: porch-lanterns 2, indoor-flames 2, lamp glass 2, swags 516 cards. Lantern moves visibly between frames; chimney brightness range 3.4 → 11-16 grey levels, control region constant | `docs/animation/venue-life/mt-review/` |
 | 2026-12-06 | ANIM-28 | DEV-2 Dell, Iris Xe, real Chrome 1600×900, CPU 39 % (shared) | `node tools/anim/town_life_perf.mjs` | Lights **24** in every sample, with and without `anim=town`, high and low, overview and the walk past all six venues. FPS high 36 → 34, low 32 → 30; animation CPU 0.025 ms high, 0.004 ms low. An earlier run under heavier load: 45 → 33 / 27 → 30 (indicative) | `docs/animation/venue-life/perf.json` |
 | 2026-12-06 | ANIM-22…27 | DEV-2 Dell | `npm test` (`anim-town.test.ts`, 12) + debug-list status in the town | Pass 12/12; all 31 items bound in the town (the café garland after widening its selection window) | session output |
 | 2026-12-06 | ANIM-23, -24, -25 (frames) | DEV-2 Dell, real Chrome, twilight | `node tools/anim/town_life_shots.mjs` | Mithu: perch → chest → pick → hops → slip laid → perch, as designed; bell and its rope swing after the strike; cat and samovar steam in place. Breathing (mm) not visible in stills | `docs/animation/venue-life/frames-*.jpg` |

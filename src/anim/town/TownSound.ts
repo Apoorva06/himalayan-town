@@ -13,7 +13,8 @@ import type { BedRef, Catalogue, EmitterDef, PositionalSource, SoundscapeConfig,
 import { townBus, type TownEvent } from '../../events/bus'
 import sounds from '../../world/config/audio/venueSounds.json'
 import extras from '../../world/config/townProposalExtras.json'
-import { chatterGainDb, occupancyOf } from './occupancy'
+import { crowdDensity, occupancyOf } from './occupancy'
+import type { CrowdClip, CrowdDef } from '../../audio/crowd'
 
 type P3 = [number, number, number]
 interface VenueSounds {
@@ -22,10 +23,11 @@ interface VenueSounds {
   loops?: { sound: string; at: P3; gainDb: number; maxDistance?: number; zone?: string }[]
   events?: Record<string, string | string[]>
   eventAt?: Record<string, P3>
-  random?: { sound: string; minGap: number; maxGap: number; gainDb: number }[]
+  random?: { sound: string; minGap: number; maxGap: number; gainDb: number; spot?: number }[]
+  crowd?: { spots: ({ at: P3 } | { rel: [number, number] })[]; gainDb?: number }
 }
 const CFG = sounds as unknown as {
-  defaults: { murmur: { refDistance: number; maxDistance: number; rolloff: number }; loop: { refDistance: number; rolloff: number }; oneShot: { refDistance: number; rolloff: number }; doorLeakDb: number; doorLowpassHz: number; isolationIndoors: number }
+  defaults: { crowd: { voices: string[]; refDistance: number; rolloff: number; gainDb: number }; loop: { refDistance: number; rolloff: number }; oneShot: { refDistance: number; rolloff: number }; doorLeakDb: number; doorLowpassHz: number; isolationIndoors: number }
   venues: Record<string, VenueSounds>
   eventOnly: { events: Record<string, string | null> }
   quietZones: { zones: string[]; keepLocal: Record<string, string[]> }
@@ -48,9 +50,14 @@ function quietZones(): Zone[] {
 
 export interface VenuePlace { group: THREE.Object3D; centre: { x: number; z: number }; size: { w: number; d: number } }
 
+/** Every variant of the crowd's voice pools, with its length (from the catalogue). */
+function crowdClips(pools: string[]): CrowdClip[] {
+  return pools.flatMap((sound) => (townAudio.catalogue.get(sound)?.variants ?? []).map((v, variant) => ({ sound, variant, dur: (v as { dur?: number }).dur ?? 3 })))
+}
+
 /** The soundscape for the venues present, in world coordinates. */
 export function buildSoundscape(places: Record<string, VenuePlace>): SoundscapeConfig {
-  const zones: Zone[] = [...quietZones()], sources: PositionalSource[] = [], emitters: EmitterDef[] = []
+  const zones: Zone[] = [...quietZones()], sources: PositionalSource[] = [], emitters: EmitterDef[] = [], crowds: CrowdDef[] = []
   const w = (g: THREE.Object3D, p: P3) => { const v = new THREE.Vector3(...p).applyMatrix4(g.matrixWorld); return { x: v.x, z: v.z } }
   for (const [vid, place] of Object.entries(places)) {
     const v = CFG.venues[vid]
@@ -64,21 +71,23 @@ export function buildSoundscape(places: Record<string, VenuePlace>): SoundscapeC
       ...(indoor ? { leak: db(CFG.defaults.doorLeakDb), isolation: CFG.defaults.isolationIndoors, occlusionLowpassHz: CFG.defaults.doorLowpassHz } : {}),
       collections: [v.zone],
     })
-    // the café murmur: a positional loop from the room so it fades out towards the square's edge, scaled by occupancy
-    for (const b of (v.beds ?? []).filter((x) => x.occupancy)) {
-      const m = CFG.defaults.murmur
-      sources.push({ id: `${vid}:murmur`, sound: b.sound, bus: 'ambient', pos: place.centre, zone: v.zone, loop: true,
-        gain: db(b.gainDb + chatterGainDb(occupancyOf(vid))), refDistance: m.refDistance, rolloffFactor: m.rolloff, maxDistance: m.maxDistance })
+    // the café crowd: voice fragments from the tables (src/audio/crowd.ts), as busy as the occupancy hook says
+    let spots: { x: number; z: number }[] = []
+    if (v.crowd) {
+      spots = v.crowd.spots.map((sp) => 'at' in sp ? w(place.group, sp.at) : { x: place.centre.x + sp.rel[0] * place.size.w, z: place.centre.z + sp.rel[1] * place.size.d })
+      const c = CFG.defaults.crowd
+      crowds.push({ id: `${vid}:crowd`, zone: v.zone, spots, clips: crowdClips(c.voices), density: () => crowdDensity(occupancyOf(vid)),
+        gainDb: c.gainDb + (v.crowd.gainDb ?? 0), refDistance: c.refDistance, rolloffFactor: c.rolloff })
     }
     for (const [i, l] of (v.loops ?? []).entries()) {
       sources.push({ id: `${vid}:loop${i}`, sound: l.sound, bus: 'ambient', pos: w(place.group, l.at), zone: l.zone ?? v.zone, loop: true, gain: db(l.gainDb),
         refDistance: CFG.defaults.loop.refDistance, rolloffFactor: CFG.defaults.loop.rolloff, maxDistance: l.maxDistance ?? 8 })
     }
-    for (const [i, r] of (v.random ?? []).entries()) emitters.push({ id: `${vid}:rnd${i}`, sound: r.sound, bus: 'ambient', minGap: r.minGap, maxGap: r.maxGap, zone: v.zone, pos: place.centre, gainDb: r.gainDb })
+    for (const [i, r] of (v.random ?? []).entries()) emitters.push({ id: `${vid}:rnd${i}`, sound: r.sound, bus: 'ambient', minGap: r.minGap, maxGap: r.maxGap, zone: v.zone, pos: r.spot !== undefined && spots[r.spot] ? spots[r.spot] : place.centre, gainDb: r.gainDb })
   }
   return {
     outdoor: { id: 'town', musicAllowance: 0.5, beds: [{ sound: 'amb.wind.deodar_soft', gain: db(-12) }, { sound: 'amb.night.snow_air', gain: db(-16) }], collections: ['town'] },
-    zones, sources, emitters,
+    zones, sources, emitters, crowds,
   }
 }
 
@@ -129,6 +138,7 @@ export function preloadVenueSounds() {
     for (const b of v.beds ?? []) ids.add(b.sound)
     for (const l of v.loops ?? []) ids.add(l.sound)
     for (const r of v.random ?? []) ids.add(r.sound)
+    if (v.crowd) for (const s of CFG.defaults.crowd.voices) ids.add(s)
     for (const e of Object.values(v.events ?? {})) for (const s of ([] as string[]).concat(e)) ids.add(s)
   }
   for (const s of Object.values(CFG.eventOnly.events)) if (s) ids.add(s)
