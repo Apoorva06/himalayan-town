@@ -28,7 +28,7 @@ import rules from '../config/townRules.json';
 import { blocked, boxesNear, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
 import { cameraDoors, cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
-import { setWalkWorld } from '../../nav/walkHelp';
+import { sealedAt, setWalkWorld } from '../../nav/walkHelp';
 import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
 import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
@@ -39,7 +39,8 @@ import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
-import { WhisperingGardenSlot, WishingTreeSlot } from './slots';
+import { slotComponents, WhisperingGardenSlot, WishingTreeSlot } from './slots';
+import { COLLIDERS as GARDEN_COLLIDERS, GARDEN as GARDEN_CFG } from '../config/whisperingGarden';
 import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
@@ -76,7 +77,8 @@ const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
 const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   const l = landmarks(g);
   const wt = g.wishingTree;
-  const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
+  // the garden's markers only when its real component is absent (else gardenSolids gives its real solids)
+  const slots = slotComponents.whisperingGarden === 'component' ? [] : (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
   return [
     // the square's two trees (their own module: the fir's trunk, set stones and gifts; the cherry's trunk, stones, board)
     ...squareTreeCircles(l.tree, wt ? wt.slot : null, g.square.tree), { x: l.fire[0], z: l.fire[1], r: 1.6 },
@@ -117,6 +119,7 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
       if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
     });
     if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
+    built.world.extra.push(sealedAt); // pockets with no way out, sealed after each full walkable-map bake (zero stuck spots)
     setCollisionWorld(built.world);
     // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the
     // roads (with a small collider each), and the venues' prompt points carried to their spots
@@ -125,6 +128,9 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     const onAnyRoad = (x: number, z: number) => g.paths.some((p) => distanceToPath(p.points, x, z) < p.width / 2 + 0.4);
     const posts = junctionPosts(useTown.getState().ground, places, onAnyRoad, blocked);
     built.world.circles.push(...posts.map((p) => ({ x: p.x, z: p.z, r: 0.15 })));
+    // the Whispering Garden's own solids at their real places (its seats, chair, lanterns, pots, firewood, and the trunks
+    // of its trees), not the layout's old slot markers (garden merge, 7 Dec 2026)
+    if (g.whisperingGarden) { const gc = gardenSolids(g.whisperingGarden.slots); built.world.boxes.push(...gc.boxes); built.world.circles.push(...gc.circles); }
     // name boards at venue entrances that have none (signage.json boards; venue-native coordinates carried to the spot)
     const boards: Board[] = SIGNAGE.boards.flatMap((bd) => {
       const v = venues.current[bd.venue], b = buildings.find((x) => x.venue === bd.venue), p = SIGNAGE.places[bd.place];
@@ -272,6 +278,20 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
             useTown.setState((s) => ({ distantPending: Math.max(0, s.distantPending - 1) }));
           }
           at('distantReady')(0);
+          // prepare the shaders of things not shown yet (interiors behind far-detail cards, near versions of far venues,
+          // effects that switch on later): they used to compile on first sight, a 1-2.4 s freeze on approaching a venue
+          // (benchmark, 7 Dec 2026). One venue or part at a time, after the town is shown; nothing is drawn by it.
+          if (group.current) for (const part of [...group.current.children]) {
+            if (!live) break;
+            const shown: THREE.Object3D[] = [];
+            part.traverse((o) => { if (!o.visible) { shown.push(o); o.visible = true; } });
+            if (!shown.length) continue;
+            const ready = gl.compileAsync(part, camera, scene).catch(() => {}); // the shader list is taken now, synchronously
+            shown.forEach((o) => { o.visible = false; });
+            await ready;
+            await new Promise((r) => setTimeout(r, 50));
+          }
+          at('hiddenWarm')(0);
         })();
       });
     return () => { live = false; };
@@ -408,6 +428,23 @@ function roofsNear(x: number, z: number, out: RoofBox[]): number {
   const near = all.map((o) => ({ o, d: Math.hypot(o.x - x, o.z - z) - Math.max(o.hw, o.hd) })).filter((e) => e.d < 40).sort((a, b) => a.d - b.d).slice(0, out.length);
   near.forEach(({ o }, i) => { Object.assign(out[i], { x: o.x, z: o.z, hw: o.hw, hd: o.hd, rot: o.rot, top: o.top }); });
   return near.length;
+}
+
+/** The Whispering Garden's solids in town metres: its own collider list (garden frame) placed where its town entry point
+ * places it (from the storyteller chair's slot), plus trunks for its trees (walkers used to pass through them). */
+function gardenSolids(slots: { kind: string; x: number; z: number }[]): { boxes: OrientedBox[]; circles: Circle[] } {
+  const chair = slots.find((s) => s.kind === 'storyteller_chair');
+  const cx = chair ? chair.x - GARDEN_CFG.storyteller.x : GARDEN_CFG.layoutCentre[0], cz = chair ? chair.z - GARDEN_CFG.storyteller.z : GARDEN_CFG.layoutCentre[1];
+  const boxes: OrientedBox[] = [], circles: Circle[] = [];
+  for (const c of GARDEN_COLLIDERS) {
+    if (c.kind === 'circle') circles.push({ x: cx + c.x, z: cz + c.z, r: c.r });
+    else boxes.push({ x: cx + c.x, z: cz + c.z, hw: c.hx, hd: c.hz, rot: c.rot, top: 2.4 });
+  }
+  for (const p of GARDEN_CFG.plants) {
+    const trunk = /^deodar_giant/.test(p.item) ? 0.45 : /^(deodar|chinar|bluepine|poplar|cherry|harsingar)/.test(p.item) ? 0.25 * (p.scale ?? 1) + 0.1 : 0;
+    if (trunk) circles.push({ x: cx + p.x, z: cz + p.z, r: trunk });
+  }
+  return { boxes, circles };
 }
 
 /** Kept for tests: is a point on a road? */

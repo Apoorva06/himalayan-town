@@ -1,0 +1,92 @@
+# Town performance budget (living table)
+
+Stabilisation sprint, 7–8 Dec 2026. Machine data: `docs/stabilisation/perf-budget.json` (the table below, read by
+`scripts/diag/budget-check.mjs`). Raw benchmark runs: `docs/stabilisation/perf/*.json|txt` (`scripts/diag/bench-town.mjs`).
+
+## How to use it (every new feature)
+
+1. Benchmark the town without and with the feature, same machine and quality:
+   `node scripts/diag/bench-town.mjs before.json http://localhost:5220 --quality=high` (feature off), then `after.json` (on).
+2. `node scripts/diag/budget-check.mjs --tier=high --area=<area> --before=before.json --after=after.json`
+   Exit 0 = fits its area; anything beyond comes from the reserve, which must stay at or above its floor (25 % of the
+   tier). Exit 1 = over budget: optimise first (LOD, instancing, KTX2, baking), then ask.
+3. Update `used` in perf-budget.json and the table below when the feature merges.
+
+## A word on the numbers (honesty)
+
+The counts (draw calls, triangles, programs, GPU memory) are exact and repeatable. **Frame times are not**: every run on
+7 Dec shared the Dell with 4–6 other agent sessions (CPU at ~88 %), so fps and p50/p95/p99 swing 2–3x between identical
+runs. They are recorded but must be re-measured on an idle machine (and a real phone) in the device-quality pass before
+launch (memory: device-adaptive optimisation). Per-system frame cost was estimated from system-off runs and is indicative only.
+
+## Benchmark results (fixed routes, 14 poses; 7 Dec 2026)
+
+| Tier / run | worst p95 (ms) | p99 spikes | draw calls (max) | triangles (max) | programs | GPU MB (geo + tex) | JS heap MB | load s |
+|---|---|---|---|---|---|---|---|---|
+| High | 167 | 2.4 s (first-sight compiles) | 866 | 978 k | 531–598 | 79 + 860 | 310–334 | 84 |
+| Low | 2083 (café approach, compile) | 2.1 s | 865 | 972 k | 613–679 | 79 + 860 | 310–332 | 106 |
+| High + 60 avatars (skinning LOD) | 1367 | 1.8 s | 926 | 1.05 M | 627–697 | 79 + 860 | 320–386 | 92 |
+| High + 60 avatars (no LOD) | 83 | 1.5 s | 926 | 1.06 M | 606–609 | 79 + 860 | 345–364 | 89 |
+
+Crowd of 60: +60 draw calls, +100 k triangles, +60 MB heap; mixers 0.5–1.4 ms with skinning LOD (15/30/60 m), 1.0–2.0 ms
+without. No shadow maps are used in the town (shadow cost 0 today).
+
+### Per-system cost (system-off deltas, High, worst pose)
+
+| System | draw calls | triangles | GPU MB | note |
+|---|---|---|---|---|
+| Venues (all interiors and exteriors) | 329 | 469 k | 781 | the dominant cost; textures 860 → 135 MB without them |
+| Stream | 72 | 200 k | 17 | |
+| Effects (snow 28, smoke 27, lanterns 5, animation 22) | 82 | 32 k | 5 | snow GPU; smoke is the costliest effect per call |
+| Houses | 8 | 9 k | 30 | |
+| Vegetation (forest) | 4 | 26 k | — | instanced; the square fir adds +12 ms (xmas-tree session's measurement) |
+| Town base (terrain, square, shops, signage, landmarks, avatar) | ~371 | ~242 k | ~106 | the remainder |
+| Anti-aliasing (FXAA pass) | 0 | 0 | 1 RT | programs +50 |
+
+## Top 5 bottlenecks
+
+1. **Texture memory 860 MB** (estimate): uncompressed 1k JPG library textures and 2k canvas atlases (5 × 21 MB at the top,
+   Kashmiri lightmap 21 MB, santoor / samovar 10.6 MB each). Fix: KTX2 for library textures (4–6x), atlases at 1k on Low/Phone.
+2. **Shader programs 530–690, compiled lazily** on first sight of each venue: 1–2.4 s stalls (the p99 spikes above).
+   Fix ready: compile hidden materials after the reveal (warm-up, invisible).
+3. **Draw calls 866 at the arrival/street**: venues 329 + town base ~371. Fix: merge static venue props per material,
+   instance repeated props (draw-audit.mjs lists candidates).
+4. **Stream 200 k triangles / 72 calls**: bank and rock detail at full density everywhere; LOD the far reaches.
+5. **Load 84–106 s here, 131.6 s on the phone proxy** (PROGRESS debts L3–L5): parallel venue loading, KTX2, smaller first view.
+
+## Budget per tier (allowances; reserve never allocated)
+
+Totals: High 16.7 ms / 1200 calls / 1.7 M tris / 1024 MB · Medium 16.7 / 1000 / 1.3 M / 768 · Low 33.3 / 700 / 900 k / 512 ·
+Phone 33.3 / 400 / 500 k / 300. Areas scale with the tier total. High tier:
+
+| Area | frame ms | calls | triangles | GPU MB | used now (calls / tris / MB) | status |
+|---|---|---|---|---|---|---|
+| venues | 3.5 | 300 | 520 k | 300 | 329 / 469 k / 781 | **over** (calls, texture memory) |
+| townBase | 1.5 | 280 | 220 k | 120 | ~371 / ~242 k / ~106 | **over** (calls, triangles) |
+| vegetation | 2.0 | 60 | 140 k | 60 | 4 / 26 k / 0 (+ fir 12 ms) | frame time over with the fir |
+| stream | 1.0 | 80 | 200 k | 25 | 72 / 200 k / 17 | at its limit |
+| houses | 0.5 | 20 | 30 k | 40 | 8 / 9 k / 30 | fits |
+| effects | 1.2 | 90 | 40 k | 20 | 82 / 32 k / 5 | fits |
+| crowd (60 avatars) | 1.5 | 70 | 110 k | 30 | 60 / 100 k / ~1 | fits (with skinning LOD) |
+| **reserve** | **5.5 (33 %)** | **300 (25 %)** | **440 k (26 %)** | **429 (42 %)** | | floor 25 % |
+
+Decoded audio is separate from GPU memory: budget **50 MB** decoded (animation session's note, 05ec73e); count it in the JS heap.
+
+## Tier settings (src/app/settings/quality.ts)
+
+| Tier | pixel ratio | MSAA | AA pass | detail LOD scale | light pool | snow flakes | shadows |
+|---|---|---|---|---|---|---|---|
+| High | 1–2 | on | FXAA | 1.25 | 5 | 8000 | casters within 12 m (when shadows arrive) |
+| Medium | 1–1.5 | on | FXAA | 1.0 | 5 | 5000 | casters within 8 m |
+| Low | 1 | off | FXAA | 0.7 | 4 | 2400 | none |
+| Phone | 1 | off | FXAA | 0.6 | 3 | 1500 | none (to add as a fourth profile in the device pass) |
+
+Shadow advice (garden session): when shadows come, freeze the shadow map and re-render it only when something that casts
+changes (the town is static); casters within 12 m High / 8 m Medium / none on Low and Phone.
+
+## Cheap invisible wins
+
+- Done: crowd skinning LOD (mixers 1.0–2.0 → 0.5–1.4 ms); far venues compiled on a hidden layer before reveal (L2);
+  `gl.info` counted per frame correctly under FXAA; texture memory de-duplicated per image in the report.
+- Ready, next: hidden-material warm-up after reveal (removes the 1–2.4 s first-sight stalls; no visual change).
+- Next: KTX2 for library textures; merge static venue props.

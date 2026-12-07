@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "high",
+  "crowd": 0,
+  "extra": "&off=venues",
+  "loadS": 214.408,
+  "date": "2026-12-07T15:38:38.055Z"
+ },
+ "poses": {
+  "arrival": {
+   "fps": 37.3,
+   "p50": 33.3,
+   "p95": 33.4,
+   "p99": 50,
+   "spikes": 0,
+   "calls": 537,
+   "triangles": 424801,
+   "programs": 343,
+   "geometries": 464,
+   "textures": 155,
+   "gpuMB": {
+    "geometry": 22.3,
+    "textures": 135.5
+   },
+   "heapMB": 218,
+   "crowd": null
+  },
+  "street": {
+   "fps": 35.3,
+   "p50": 33.3,
+   "p95": 33.4,
+   "p99": 49.9,
+   "spikes": 0,
+   "calls": 469,
+   "triangles": 508971,
+   "programs": 346,
+   "geometries": 529,
+   "textures": 155,
+   "gpuMB": {
+    "geometry": 22.3,
+    "textures": 135.5
+   },
+   "heapMB": 214,
+   "crowd": null
+  },
+  "square": {
+   "fps": 41,
+   "p50": 16.8,
+   "p95": 33.4,
+   "p99": 33.4,
+   "spikes": 0,
+   "calls": 219,
+   "triangles": 415379,
+   "programs": 346,
+   "geometries": 534,
+   "textures": 155,
+   "gpuMB": {
+    "geometry": 22.3,
+    "textures": 135.5
+   },
+   "heapMB": 220,
+   "crowd": null
+  }
+ },
+ "topTextures": [
+  {
+   "name": "CompressedTexture",
+   "size": "2048x2048",
+   "mb": 5.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "2048x2048",
+   "mb": 5.3,
+   "compressed": true
+  },
+  {
+   "name": "ground-forest_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "ground-forest_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "1024x562",
+   "mb": 2.9,
+   "compressed": false
+  },
+  {
+   "name": "christmas-sign_color.jpg",
+   "size": "1024x512",
+   "mb": 2.7,
+   "compressed": false
+  },
+  {
+   "name": "wishing-sign_color.jpg",
+   "size": "1024x512",
+   "mb": 2.7,
+   "compressed": false
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  },
+  {
+   "name": "CompressedTexture",
+   "size": "1024x1024",
+   "mb": 1.3,
+   "compressed": true
+  }
+ ]
+}

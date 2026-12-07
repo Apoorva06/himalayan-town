@@ -7,6 +7,8 @@ export const input = {
   lookYaw: 0, lookPitch: 0, lookAt: 0,
   /** the walking view is on (Player mounted): pointer gestures act only then */
   walking: false,
+  /** an explicit stop this frame (S / down pressed, E, a click on the avatar); Player reads and clears it */
+  stop: false,
 };
 export const player = { ...SPAWN };
 
@@ -22,7 +24,9 @@ export function useKeyboard() {
     const down = (e: KeyboardEvent) => {
       // arrow keys used on form controls must not walk the avatar
       if (e.target instanceof HTMLSelectElement || (e.target instanceof HTMLInputElement && e.target.type === 'range')) return;
-      keys.add(e.key.toLowerCase());
+      const k = e.key.toLowerCase();
+      if (!keys.has(k) && (k === 's' || k === 'arrowdown' || k === 'e')) input.stop = true; // stops a continuous walk
+      keys.add(k);
       update();
     };
     const up = (e: KeyboardEvent) => { keys.delete(e.key.toLowerCase()); update(); };

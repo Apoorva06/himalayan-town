@@ -38,7 +38,11 @@ export function SettingsPanel() {
             <input type="checkbox" checked={s.roadHelp} disabled={!s.assistedWalking} onChange={(e) => s.set({ roadHelp: e.target.checked })} />
             Road help: keep gently to the road while walking forward
           </label>
-          <small>Any key or the joystick takes over at once. Drag the view to look around while you walk.</small>
+          <label className="row">
+            <input type="checkbox" checked={s.keepWalking} disabled={!s.assistedWalking} onChange={(e) => s.set({ keepWalking: e.target.checked })} />
+            Keep walking after arrival (S, E or a click on yourself stops)
+          </label>
+          <small>Turning keys and the joystick steer without stopping. Drag the view to look around while you walk.</small>
           <label className="row">
             <input type="checkbox" checked={s.placeLabels} onChange={(e) => s.set({ placeLabels: e.target.checked })} />
             Show place names floating in the town while walking

@@ -1,0 +1,40 @@
+{
+ "routeFound": true,
+ "afterArrival": {
+  "m": 4.24,
+  "cruising": true,
+  "turned": -0.49
+ },
+ "whileTurning": {
+  "m": 0.94,
+  "cruising": true,
+  "turned": 0.7
+ },
+ "afterRelease": {
+  "m": 3.12,
+  "cruising": true,
+  "turned": 0.13
+ },
+ "afterS": {
+  "m": 0,
+  "cruising": false,
+  "turned": 0
+ },
+ "atWall": {
+  "perSecond": [
+   2.29,
+   2.47,
+   2.49,
+   2.46,
+   2.43,
+   2.46
+  ],
+  "never": true
+ },
+ "afterAvatarClick": {
+  "m": 0,
+  "cruising": false,
+  "turned": 0
+ },
+ "pass": true
+}

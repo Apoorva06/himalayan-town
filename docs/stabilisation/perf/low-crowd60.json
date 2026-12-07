@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "low",
+  "crowd": 60,
+  "extra": "",
+  "loadS": 69.063,
+  "date": "2026-12-07T15:34:40.254Z"
+ },
+ "poses": {
+  "arrival": {
+   "fps": 23.5,
+   "p50": 33.4,
+   "p95": 66.7,
+   "p99": 116.7,
+   "spikes": 3,
+   "calls": 925,
+   "triangles": 1003609,
+   "programs": 564,
+   "geometries": 817,
+   "textures": 342,
+   "gpuMB": {
+    "geometry": 79.3,
+    "textures": 860.4
+   },
+   "heapMB": 325,
+   "crowd": {
+    "avatars": 60,
+    "mixersUpdated": 26,
+    "mixerMs": 1.0999999940395355
+   }
+  },
+  "street": {
+   "fps": 28.2,
+   "p50": 33.3,
+   "p95": 50,
+   "p99": 50.1,
+   "spikes": 0,
+   "calls": 809,
+   "triangles": 1049977,
+   "programs": 567,
+   "geometries": 881,
+   "textures": 342,
+   "gpuMB": {
+    "geometry": 79.3,
+    "textures": 860.4
+   },
+   "heapMB": 337,
+   "crowd": {
+    "avatars": 60,
+    "mixersUpdated": 45,
+    "mixerMs": 0.800000011920929
+   }
+  },
+  "square": {
+   "fps": 35.6,
+   "p50": 33.3,
+   "p95": 33.4,
+   "p99": 33.5,
+   "spikes": 0,
+   "calls": 363,
+   "triangles": 677488,
+   "programs": 567,
+   "geometries": 885,
+   "textures": 342,
+   "gpuMB": {
+    "geometry": 79.3,
+    "textures": 860.4
+   },
+   "heapMB": 340,
+   "crowd": {
+    "avatars": 60,
+    "mixersUpdated": 37,
+    "mixerMs": 1.4000000059604645
+   }
+  }
+ },
+ "topTextures": [
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "lightmap.webp",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "santoor_strings",
+   "size": "2048x1024",
+   "mb": 10.6,
+   "compressed": false
+  },
+  {
+   "name": "samovar_belly",
+   "size": "2048x1024",
+   "mb": 10.6,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "1024x1536",
+   "mb": 8,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_orm_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_orm_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "timber-weathered_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  }
+ ]
+}

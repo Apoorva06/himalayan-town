@@ -1,0 +1,3 @@
+arrival                            {"fps":37.3,"p50":33.3,"p95":33.4,"p99":50,"spikes":0,"calls":537,"triangles":424801,"programs":343,"geometries":464,"textures":155,"gpuMB":{"geometry":22.3,"textures":135.5},"heapMB":218,"crowd":null}
+street                             {"fps":35.3,"p50":33.3,"p95":33.4,"p99":49.9,"spikes":0,"calls":469,"triangles":508971,"programs":346,"geometries":529,"textures":155,"gpuMB":{"geometry":22.3,"textures":135.5},"heapMB":214,"crowd":null}
+square                             {"fps":41,"p50":16.8,"p95":33.4,"p99":33.4,"spikes":0,"calls":219,"triangles":415379,"programs":346,"geometries":534,"textures":155,"gpuMB":{"geometry":22.3,"textures":135.5},"heapMB":220,"crowd":null}

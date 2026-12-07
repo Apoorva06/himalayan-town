@@ -52,5 +52,15 @@ function nearStream(x: number, z: number): boolean {
   return i >= 0 && j >= 0 && i < near.nx && j < near.nz && near.cells[j * near.nx + i] === 1;
 }
 
-/** Walking rule: the water and the trench block, except on the bridge, the ritual ledge and the café's deck. */
-export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && !inCafe(x, z) && blocked(streamGround(), x, z, r);
+/**
+ * The bridge's landings: the path meets the bridge ends on level ground, but the trench test (bank + margin + the walker's
+ * radius) reached up to 2 m past the west end, so the explorers' bridge could not be walked onto and the whole forest bank
+ * (914 m2) was a pocket nobody could reach (stuck sweep, 7 Dec 2026). The band of the deck carries on over the landing.
+ */
+export const BRIDGE_LANDING = 2.2;
+export function onBridgeLanding(x: number, z: number, r = 0.3): boolean {
+  const b = STREAM_TOWN.bridge;
+  return Math.abs(z - b.z) <= b.width / 2 - r && ((x >= b.x0 - BRIDGE_LANDING && x <= b.x0) || (x >= b.x1 && x <= b.x1 + BRIDGE_LANDING));
+}
+/** Walking rule: the water and the trench block, except on the bridge (and its landings), the ritual ledge and the café's deck. */
+export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && !inCafe(x, z) && !onBridgeLanding(x, z, r) && blocked(streamGround(), x, z, r);

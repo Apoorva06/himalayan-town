@@ -1,0 +1,356 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "high",
+  "crowd": 0,
+  "extra": "",
+  "loadS": 83.878,
+  "date": "2026-12-07T15:22:29.579Z"
+ },
+ "poses": {
+  "arrival": {
+   "fps": 6.8,
+   "p50": 66.8,
+   "p95": 100,
+   "p99": 2449.8,
+   "spikes": 1,
+   "calls": 866,
+   "triangles": 899817,
+   "programs": 531,
+   "geometries": 743,
+   "textures": 274,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 310,
+   "crowd": null
+  },
+  "street": {
+   "fps": 10,
+   "p50": 100,
+   "p95": 133.3,
+   "p99": 183.3,
+   "spikes": 0,
+   "calls": 763,
+   "triangles": 978419,
+   "programs": 534,
+   "geometries": 808,
+   "textures": 274,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 315,
+   "crowd": null
+  },
+  "square": {
+   "fps": 11.8,
+   "p50": 99.9,
+   "p95": 116.6,
+   "p99": 116.7,
+   "spikes": 0,
+   "calls": 352,
+   "triangles": 658275,
+   "programs": 534,
+   "geometries": 823,
+   "textures": 274,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 315,
+   "crowd": null
+  },
+  "approach chitthiGhar": {
+   "fps": 8.9,
+   "p50": 50,
+   "p95": 99.9,
+   "p99": 1683.3,
+   "spikes": 1,
+   "calls": 315,
+   "triangles": 658232,
+   "programs": 545,
+   "geometries": 894,
+   "textures": 295,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 319,
+   "crowd": null
+  },
+  "inside chitthiGhar": {
+   "fps": 10.8,
+   "p50": 100,
+   "p95": 116.7,
+   "p99": 116.7,
+   "spikes": 0,
+   "calls": 272,
+   "triangles": 569268,
+   "programs": 545,
+   "geometries": 898,
+   "textures": 297,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 319,
+   "crowd": null
+  },
+  "approach fortune:tarot_room": {
+   "fps": 28.1,
+   "p50": 33.3,
+   "p95": 66.7,
+   "p99": 66.7,
+   "spikes": 12,
+   "calls": 260,
+   "triangles": 369045,
+   "programs": 559,
+   "geometries": 984,
+   "textures": 321,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 317,
+   "crowd": null
+  },
+  "inside fortune:tarot_room": {
+   "fps": 15.2,
+   "p50": 66.7,
+   "p95": 100,
+   "p99": 100,
+   "spikes": 0,
+   "calls": 169,
+   "triangles": 302983,
+   "programs": 559,
+   "geometries": 984,
+   "textures": 321,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 316,
+   "crowd": null
+  },
+  "approach mountainTable": {
+   "fps": 11.5,
+   "p50": 66.7,
+   "p95": 100,
+   "p99": 783.4,
+   "spikes": 1,
+   "calls": 308,
+   "triangles": 705187,
+   "programs": 571,
+   "geometries": 1088,
+   "textures": 393,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 329,
+   "crowd": null
+  },
+  "inside mountainTable": {
+   "fps": 9.3,
+   "p50": 116.6,
+   "p95": 166.6,
+   "p99": 166.7,
+   "spikes": 0,
+   "calls": 223,
+   "triangles": 572391,
+   "programs": 571,
+   "geometries": 1088,
+   "textures": 393,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 328,
+   "crowd": null
+  },
+  "approach kashmiriHall": {
+   "fps": 12.3,
+   "p50": 66.8,
+   "p95": 166.6,
+   "p99": 166.7,
+   "spikes": 2,
+   "calls": 170,
+   "triangles": 413408,
+   "programs": 573,
+   "geometries": 1100,
+   "textures": 396,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 314,
+   "crowd": null
+  },
+  "inside kashmiriHall": {
+   "fps": 26.5,
+   "p50": 33.4,
+   "p95": 50.1,
+   "p99": 83.3,
+   "spikes": 1,
+   "calls": 131,
+   "triangles": 298384,
+   "programs": 574,
+   "geometries": 1107,
+   "textures": 397,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 319,
+   "crowd": null
+  },
+  "approach internationalCafe": {
+   "fps": 16.1,
+   "p50": 33.4,
+   "p95": 50.1,
+   "p99": 1149.9,
+   "spikes": 2,
+   "calls": 359,
+   "triangles": 733968,
+   "programs": 598,
+   "geometries": 1182,
+   "textures": 511,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 328,
+   "crowd": null
+  },
+  "inside internationalCafe": {
+   "fps": 28.2,
+   "p50": 33.4,
+   "p95": 50,
+   "p99": 50.1,
+   "spikes": 0,
+   "calls": 255,
+   "triangles": 659057,
+   "programs": 598,
+   "geometries": 1182,
+   "textures": 511,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 330,
+   "crowd": null
+  },
+  "cafe bridge": {
+   "fps": 54.3,
+   "p50": 16.7,
+   "p95": 33.3,
+   "p99": 33.4,
+   "spikes": 1,
+   "calls": 117,
+   "triangles": 362345,
+   "programs": 598,
+   "geometries": 1182,
+   "textures": 511,
+   "gpuMB": {
+    "geometry": 78.8,
+    "textures": 860.4
+   },
+   "heapMB": 334,
+   "crowd": null
+  }
+ },
+ "topTextures": [
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "lightmap.webp",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "santoor_strings",
+   "size": "2048x1024",
+   "mb": 10.6,
+   "compressed": false
+  },
+  {
+   "name": "samovar_belly",
+   "size": "2048x1024",
+   "mb": 10.6,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "1024x1536",
+   "mb": 8,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_orm_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_orm_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "timber-weathered_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  }
+ ]
+}
