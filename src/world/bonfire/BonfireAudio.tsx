@@ -7,6 +7,15 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { townAudio, unlockOnGesture } from '../../anim/town/TownSound';
+import { activeGround } from '../town/ground';
+
+/** Inside the Whispering Garden (its ellipse, with a 2 m margin)? Pure. */
+export function inQuietGarden(x: number, z: number): boolean {
+  const g = activeGround().whisperingGarden;
+  if (!g) return false;
+  const [cx, cz] = g.centre, [rx, rz] = g.radius as [number, number];
+  return ((x - cx) / (rx + 2)) ** 2 + ((z - cz) / (rz + 2)) ** 2 <= 1;
+}
 import type { Voice } from '../../audio/engine';
 import { animUniforms } from '../../anim/town';
 import { player } from '../../player/input';
@@ -67,10 +76,13 @@ export function BonfireAudio({ layouts, listener = 'player', water = null }: {
         l.forwardX.setTargetAtTime(fwd.x, now, 0.03); l.forwardY.setTargetAtTime(0, now, 0.03); l.forwardZ.setTargetAtTime(fwd.z, now, 0.03);
       } else { l.setPosition(ear.x, 1.6, ear.z); l.setOrientation(fwd.x, 0, fwd.z, 0, 1, 0); }
     }
+    // the Whispering Garden is a quiet zone: no fire is heard inside it (the main fire's 24 m reach touched its south-west
+    // edge at 20 m; stabilisation check, 8 Dec 2026)
+    const hush = inQuietGarden(ear.x, ear.z);
     // beds: started when within reach, stopped (faded) beyond it
     let nb = 0;
     for (const b of beds) {
-      const d = Math.hypot(ear.x - b.pos.x, ear.z - b.pos.z);
+      const d = hush ? Infinity : Math.hypot(ear.x - b.pos.x, ear.z - b.pos.z);
       if (d < b.reach && !b.voice) b.voice = townAudio.play(b.sound, { bus: 'ambient', loop: true, pos: b.pos, gainDb: b.gainDb, refDistance: b.ref, rolloffFactor: b.roll });
       else if (d > b.reach + 4 && b.voice) { b.voice.stop(1.5); b.voice = null; }
       if (b.voice) nb++;
@@ -84,7 +96,7 @@ export function BonfireAudio({ layouts, listener = 'player', water = null }: {
       bonfireAudioStats.lastDistance[l.def.id] = d;
       let tl = s.tls.get(l.def.id);
       if (!tl) { tl = timeline(now, (l.x * 1000) ^ (animUniforms.uTime.value * 1e3), a); s.tls.set(l.def.id, tl); }
-      if (d > a.maxDistance) { tl.nextCrackle = Math.max(tl.nextCrackle, now + 0.5); tl.nextPop = Math.max(tl.nextPop, now + 1); continue; }
+      if (hush || d > a.maxDistance) { tl.nextCrackle = Math.max(tl.nextCrackle, now + 0.5); tl.nextPop = Math.max(tl.nextPop, now + 1); continue; }
       const heat = bonfireStats[l.def.id]?.flicker ?? 1;
       for (const e of due(tl, now + 0.25, a, heat, l.def.fire.coalRadius * 1.2, s.out)) {
         townAudio.play(e.sound, { bus: 'ambient', when: Math.max(now, e.t), pos: { x: l.x + e.dx, z: l.z + e.dz }, gainDb: e.gainDb, rate: e.rate, refDistance: a.refDistance, rolloffFactor: a.rolloff });
