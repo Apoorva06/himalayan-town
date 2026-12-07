@@ -72,7 +72,7 @@ export const ADAPTER_HOOKS = {
   international_cafe: 'buildings/internationalCafe/InternationalCafe.tsx: InternationalCafe. config/internationalCafe.ts: IC (centre, wall), IC_OUTER, IC_WALLS, IC_ROUNDED, IC_CIRCLES, BALCONY_GATE, onWalkway; config/cafeStream.ts: inTrench; areas.ts: isClosed.',
   chitthi_ghar: 'buildings/chitthiGhar/ChitthiGhar.tsx: ChitthiGhar({ y, streetMouth }). config/chitthiGhar.ts: CG (site.centre, interior), ROT_Y, COLLIDERS (local [x0, x1, z0, z1]), HX, HZ, T, WH.',
   kashmiri_hall: 'public/assets/venues/kashmiri/ venue.glb + lightmap.webp + venue.json (docs/kashmiri/INTEGRATION.md): nav, lights, instances, ownTrees, textures, lightmap.',
-  fortune_cabin: 'buildings/houseOfFortune/HouseOfFortune.tsx: HouseOfFortune({ position, rotationY (radians), cutaway, ownSnow, lights, animate, cullDistance, farDistance }). config/houseOfFortune.ts: HOF (site, anchors), ROT_Y, toWorld, colliders(), blockedWorld, cameraPose, collideCamera (docs/fortune/V04_API.md).',
+  fortune_cabin: 'buildings/houseOfFortune/HouseOfFortune.tsx: HouseOfFortune({ position, rotationY (radians), cutaway, ownSnow, lights, animate, cullDistance, farDistance }). config/houseOfFortune.ts: HOF (site, anchors, zones, doors, items, heights, prompts), ROT_Y, BODY_FRONT, T, toWorld, toLocal, colliders(), wallBoxes() (docs/fortune/V04_API.md). Its camera comes from the shared rig (fortuneCameraRooms), not cameraPose/collideCamera.',
   temple: 'buildings/temple/Temple.tsx: Temple({ position, rotationY }). config/temple.ts: COLLIDERS (local [x0, x1, z0, z1]), heightAt, ANCHORS.',
 };
 
@@ -200,7 +200,11 @@ const LOADERS: Record<string, Loader> = {
         }),
         cameraRooms: fortuneCameraRooms(c),
       },
-      data: { anchors: c.HOF.anchors, blockedWorld: c.blockedWorld, cameraPose: c.cameraPose, collideCamera: c.collideCamera },
+      data: {
+        anchors: c.HOF.anchors,
+        // the venue's prompt points (houseOfFortune.json prompts, local frame) in its native world, for the shared prompt
+        prompts: ((c.HOF.prompts ?? []) as { id: string; at: [number, number]; radius: number; en: string; hi: string }[]).map((q) => ({ ...q, ...toW(q.at[0], q.at[1]) })),
+      },
     };
   },
   temple: async () => {

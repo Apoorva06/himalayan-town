@@ -24,6 +24,9 @@ import { blocked, boxesNear, setCollisionWorld, type Circle } from '../../physic
 import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { setWalkWorld } from '../../nav/walkHelp';
+import { placesNow, townPlaces } from '../signage/places';
+import { promptsNow } from '../signage/prompts';
+import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
 import { buildTownCollision, townCameraSolid } from './colliders';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
@@ -88,7 +91,7 @@ export { townCameraSolid } from './colliders';
  * Keeps the collision world, the town camera's solids and the venues' data-only lights in step with the buildings
  * (placement tool moves) and with the venues as they load.
  */
-function useTownCollision(director: LightDirector) {
+function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void) {
   const venues = useRef<Record<string, LoadedVenue | null>>({});
   const rebuild = useCallback(() => {
     const buildings = useTown.getState().buildings;
@@ -104,6 +107,21 @@ function useTownCollision(director: LightDirector) {
     });
     if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
     setCollisionWorld(built.world);
+    // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the
+    // roads (with a small collider each), and the venues' prompt points carried to their spots
+    const g = activeGround(), places = townPlaces(buildings, g);
+    placesNow.list = places;
+    const onAnyRoad = (x: number, z: number) => g.paths.some((p) => distanceToPath(p.points, x, z) < p.width / 2 + 0.4);
+    const posts = junctionPosts(useTown.getState().ground, places, onAnyRoad, blocked);
+    built.world.circles.push(...posts.map((p) => ({ x: p.x, z: p.z, r: 0.15 })));
+    setCollisionWorld(built.world);
+    setPosts(posts);
+    promptsNow.list = Object.entries(venues.current).flatMap(([id, v]) => {
+      const b = buildings.find((x) => x.venue === id), list = v?.data?.prompts as { id: string; x: number; z: number; radius: number; en: string; hi: string }[] | undefined;
+      if (!b || !v || !list) return [];
+      const d = venueDelta(v.colliders.native, b);
+      return list.map((q) => ({ id: `${id}:${q.id}`, ...d.apply(q.x, q.z), r: q.radius, en: q.en, hi: q.hi }));
+    });
     // walking help (prototype): the nav grid is baked from this same collision world; the roads from the ground shown
     setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })));
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
@@ -217,7 +235,8 @@ export function NewTown() {
     },
   });
   townStats.lightSources = director.sourceCount;
-  const onColliders = useTownCollision(director);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const onColliders = useTownCollision(director, setPosts);
   // the forest clears round the buildings of the arrangement shown (recomputed when switching current / suggested)
   const variant = useTown((s) => s.variant);
   const arrangement = useTown((s) => s.stashed === null && s.variant === 'current' ? s.history.length : -1);
@@ -258,6 +277,7 @@ export function NewTown() {
       {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
       {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}
+      <Fingerposts posts={posts} />
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}

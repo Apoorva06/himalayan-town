@@ -17,6 +17,7 @@ import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
 import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
 import { ClickToWalk } from '../../nav/ClickToWalk';
+import { TownMap } from '../../ui/TownMap';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
@@ -126,6 +127,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
         {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
+      {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
     </>
   );
