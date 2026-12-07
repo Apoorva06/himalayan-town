@@ -3,6 +3,7 @@
  * courses of stone and deodar on a stone plinth, a slate gable with snow, a carved door and warm lit windows, and a small
  * name board. Library materials only (shared, cached), so many greyboxes cost little.
  */
+import { groundY } from '../terrain/terrain';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { Text } from '@react-three/drei';
@@ -73,7 +74,7 @@ export function Greybox({ building, storeys = 1, label = true }: { building: Tow
   const g = useMemo(() => shapeFor(w, d, storeys), [w, d, storeys]);
   const wallH = 3.1 * storeys;
   return (
-    <group position={[building.x, 0, building.z]} rotation-y={THREE.MathUtils.degToRad(building.rotationY)} name={`greybox-${building.id}`}>
+    <group position={[building.x, groundY(building.x, building.z), building.z]} rotation-y={THREE.MathUtils.degToRad(building.rotationY)} name={`greybox-${building.id}`}>
       <mesh geometry={g.stone} material={m.stone} />
       <mesh geometry={g.timber} material={m.timber} />
       <mesh geometry={g.slate} material={m.slate} />

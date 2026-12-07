@@ -33,6 +33,8 @@ import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
 import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
 import { setGroundProvider } from '../../physics/ground';
+import { inStructure, structureHeight } from '../landscape/structures';
+import { Structures } from '../landscape/LandscapeStructures';
 import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
 import { buildTownCollision, footprintBox, townCameraSolid } from './colliders';
 import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
@@ -41,6 +43,7 @@ import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDr
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
 import { slotComponents, WhisperingGardenSlot, WishingTreeSlot } from './slots';
 import { COLLIDERS as GARDEN_COLLIDERS, GARDEN as GARDEN_CFG } from '../config/whisperingGarden';
+import { TownShops, shopBlocker, shopCameraSolid, shopIdOf, shopLights, townShops } from './townShops';
 import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
@@ -53,6 +56,14 @@ import { TownSky, SKIES } from './TownSky';
 import { INITIAL_BUILDINGS, useTown } from './store';
 import { DEG, venueDelta, type TownBuilding } from './layout';
 import { PARAMS, TEST } from '../../app/testMode';
+// W01 terrain hooks (?terrain=1): heights for everything placed, the terrain meshes, walking and camera limits
+import { groundY, terrainFrame, terrainOn, tooSteep } from '../terrain/terrain';
+import { TerrainMesh } from '../terrain/TerrainMesh';
+import { TerrainWalls } from '../terrain/TerrainWalls';
+// landscape integration (6 Dec 2026): the representative street section, behind &street=1
+import { streetSample, streetSampleOn } from '../landscape/sample';
+import { StreetSample, sampleWalls } from '../landscape/StreetSample';
+import { sampleCircles } from '../landscape/sample';
 
 /** The fir, the two fires and the spring of a ground. */
 function landmarks(g: TownGroundData) {
@@ -71,6 +82,8 @@ function openGround(g: TownGroundData): [number, number][][] {
 /** The forest as it is (no new trees), with the trees standing on a building, a road, the square or a garden taken out. */
 const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
   const open = openGround(g);
+  // the street sample's library trees replace the old cone trees in its section (landscape integration)
+  if (streetSampleOn) open.push([[SS.x0, SS.z0], [SS.x1, SS.z0], [SS.x1, SS.z1], [SS.x0, SS.z1]]);
   return clearTrees(TREES, buildings, g.paths, g.square.outline).filter((t) => open.every((poly) => !inPolygon(poly, t.x, t.z))
     && !(g.stream && streamBlocks(t.x, t.z, 0.6 * t.s)));
 };
@@ -85,8 +98,10 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
     ...(l.small ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
+    ...(streetSampleOn ? sampleCircles() : []), // the street sample's trunks, benches, planters and signposts block walkers
   ];
 };
+const SS = streetSample.section;
 let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
@@ -118,7 +133,17 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
       const b = buildings.find((x) => x.kind === 'house' && Math.abs(x.x - o.x) < 1e-6 && Math.abs(x.z - o.z) < 1e-6);
       if (b && o.top === undefined) o.top = CAMERA_TOP[b.model ?? ''] ?? 9;
     });
-    if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
+    // the real shops (townShops.tsx): their own colliders instead of the slot's footprint box
+    const shops = townShops(buildings);
+    const shopSpots = new Set(buildings.filter((b) => shopIdOf(b)).map((b) => `${b.x.toFixed(4)},${b.z.toFixed(4)}`));
+    built.world.boxes = built.world.boxes.filter((o) => !shopSpots.has(`${o.x.toFixed(4)},${o.z.toFixed(4)}`));
+    built.world.extra.push(shopBlocker(shops));
+    director.setVirtual('shops', shopLights(shops));
+    // W01: wall faces and steep banks block walkers; the stream's water and trench too (not its bridge); the landscape's
+    // log footbridge and temple steps open their corridors through both (landscape/structures.ts)
+    if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && tooSteep(x, z, r));
+    if (activeGround().stream) built.world.extra.push((x, z, r) => !(terrainOn && inStructure(x, z)) && streamBlocks(x, z, r));
+    if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
     built.world.extra.push(sealedAt); // pockets with no way out, sealed after each full walkable-map bake (zero stuck spots)
     setCollisionWorld(built.world);
     // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the
@@ -147,7 +172,8 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
       const b = buildings.find((x) => x.venue === id), h = v?.data?.heightAt as ((x: number, z: number) => number) | undefined;
       if (!b || !v || !h) { setGroundProvider(`venue:${id}`, null); continue; }
       const d = venueDelta(v.colliders.native, b);
-      setGroundProvider(`venue:${id}`, (x, z) => { const n = d.invert(x, z); const y = h(n.x, n.z); return y > 0 ? y : null; });
+      const base = groundY(b.x, b.z); // W01: the venue's own heights stand on its terrain pad
+      setGroundProvider(`venue:${id}`, (x, z) => { const n = d.invert(x, z); const y = h(n.x, n.z); return y > 0 ? y + base : null; });
     }
     promptsNow.list = Object.entries(venues.current).flatMap(([id, v]) => {
       const b = buildings.find((x) => x.venue === id), list = v?.data?.prompts as { id: string; x: number; z: number; radius: number; en: string; hi: string }[] | undefined;
@@ -158,14 +184,18 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     // walking help (prototype): the nav grid is baked from this same collision world; the roads from the ground shown
     setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })));
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
-    townCamera.solid = (x, y, z, sight) => townCameraSolid(boxesNear(x, z), x, y, z, 0.3, sight); // grid: only the boxes near the point (A2)
+    // W01: the rig works above the player's ground; on the terrain each box counts from the ground under the camera, the
+    // camera also stays out of the hillside, and out of the shops' storefronts (townShops.tsx)
+    townCamera.solid = terrainOn
+      ? (x, y, z, sight) => { const wy = y + terrainFrame.playerGround, g = groundY(x, z); return wy < g + 0.35 || townCameraSolid(boxesNear(x, z), x, wy - g, z, 0.3, sight) || shopCameraSolid(shops, x, wy, z); }
+      : (x, y, z, sight) => townCameraSolid(boxesNear(x, z), x, y, z, 0.3, sight) || shopCameraSolid(shops, x, y, z); // grid: only the boxes near the point (A2)
     // the shared camera's rooms and doors, from every venue present (B1): one camera system, no venue camera code
     setCameraRooms({ rooms: built.cameraRooms.map((c) => c.room), doors: built.cameraRooms.flatMap((c) => c.doors) });
     for (const [id, v] of Object.entries(venues.current)) {
       const b = buildings.find((x) => x.venue === id);
       if (!b || !v?.lights) continue;
       const d = venueDelta(v.colliders.native, b);
-      director.setVirtual(`venue:${id}`, v.lights.map((l) => ({ ...l, ...d.apply(l.x, l.z), y: l.y })));
+      director.setVirtual(`venue:${id}`, v.lights.map((l) => ({ ...l, ...d.apply(l.x, l.z), y: l.y + groundY(b.x, b.z) }))); // W01: on its pad
     }
   }, [director]);
   useEffect(() => {
@@ -185,7 +215,7 @@ function streetAt(paths: Path[], z: number): number {
   return best[0];
 }
 
-const streetSpans = (paths: Path[]) => [20, 27, 34, 41].map((z) => { const x = streetAt(paths, z); return [[x - 4.4, 4.3, z], [x + 4.4, 4.3, z]] as [[number, number, number], [number, number, number]]; });
+const streetSpans = (paths: Path[]) => [20, 27, 34, 41].map((z) => { const x = streetAt(paths, z), y = 4.3 + groundY(x, z); return [[x - 4.4, y, z], [x + 4.4, y, z]] as [[number, number, number], [number, number, number]]; });
 
 /** The shops kit once loaded (null: absent; the placeholder shop stands in). */
 const shopKitNow: { kit: ShopKit | null } = { kit: null };
@@ -202,13 +232,13 @@ function PlaceholderShop({ b, i }: { b: TownBuilding; i: number }) {
   if (!live) return null;
   // the old placeholder shop, only if the shops kit is absent
   const theme = (rules.shopThemes as Record<string, string> | undefined)?.[b.id] ?? s.name;
-  return <Shop position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
+  return <Shop position={[live.x, groundY(live.x, live.z), live.z]} rotation={live.rotationY * DEG} name={theme} awning={s.a} goods={s.g} />;
 }
 
 function StageAt({ b }: { b: TownBuilding }) {
   const live = useTown((st) => st.buildings.find((x) => x.id === b.id));
   if (!live) return null;
-  return <Stage position={[live.x, 0, live.z]} rotation={live.rotationY * DEG} />;
+  return <Stage position={[live.x, groundY(live.x, live.z), live.z]} rotation={live.rotationY * DEG} />;
 }
 
 /** A greybox venue; none when the arrangement shown has left the building out (revision 2 has no art studio). */
@@ -345,37 +375,41 @@ export function NewTown() {
   }, [variant, arrangement, g]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { useTown.setState((s) => ({ version: s.version + 1 })); }, [trees]); // colliders follow the new forest
   const buildings = INITIAL_BUILDINGS; // identity and kind never change; positions are read live
+  const sampleWallList = useMemo(() => (streetSampleOn ? sampleWalls() : []), []);
   const shops = useMemo(() => buildings.filter((b) => b.kind === 'shop'), [buildings]);
   return (
     <>
       <TownSky light={light} />
       <group ref={gate} visible={false} name="town">
       {director.pool.map((l) => <primitive key={l.name} object={l} />)}
-      <TownGround />
+      {terrainOn ? <><TerrainMesh /><TerrainWalls extra={sampleWallList} /></> : <TownGround />}
+      {streetSampleOn && <StreetSample />}
+      {terrainOn && <Structures />}
       <Entrance />
       {!OFF.has('houses') && <HouseBatches />}
       {buildings.filter((b) => b.kind === 'venue').map((b) => (b.venue && !OFF.has('venues')
         ? <Venue key={b.id} building={b} onColliders={onColliders} />
         : <GreyboxAt key={b.id} b={b} />))}
-      {shops.map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
+      <TownShops buildings={shops} />
+      {shops.filter((b) => !shopIdOf(b)).map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
       {/* ?off=squaretrees: the earlier placeholder tree (before/after measurements of the square's two trees) */}
-      {OFF.has('squaretrees') ? <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} /> : <TownChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} director={director} />}
+      {OFF.has('squaretrees') ? <ChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} /> : <TownChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} director={director} />}
       <BulbStrings spans={spans} />
-      <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
+      <Bonfire position={[marks.fire[0], groundY(marks.fire[0], marks.fire[1]), marks.fire[1]]} scale={1} />
       {g.stream && !OFF.has('stream') && <TownStream light={light} />}
       {/* the old spring stays mounted (hidden under the stream) so its light is in the director's pool from the start:
           mounting it later would add a real light and recompile every shader */}
-      <group visible={!g.stream}><Spring position={[marks.spring[0], 0, marks.spring[1]]} /></group>
+      <group visible={!g.stream}><Spring position={[marks.spring[0], groundY(marks.spring[0], marks.spring[1]), marks.spring[1]]} /></group>
       {/* the small spring fire: always mounted (its light stays in the pool), hidden where the ground has none (rev 2: the
           stream's ritual space is there) */}
-      <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], 0, (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
-      {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
-      {g.wishingTree && !OFF.has('squaretrees') && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
+      <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], groundY(...(marks.small ?? SMALL_DEFAULT) as [number, number]), (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
+      {g.whisperingGarden && <group position-y={groundY(...g.whisperingGarden.centre)}><WhisperingGardenSlot slots={g.whisperingGarden.slots} /></group>}
+      {g.wishingTree && !OFF.has('squaretrees') && <group position-y={groundY(g.wishingTree.slot.x, g.wishingTree.slot.z)}><WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} /></group>}
       {!OFF.has('forest') && <Forest trees={trees} />}
       <Fingerposts posts={posts} />
       <NameBoards boards={boards} />
-      <Mountains />
+      {!terrainOn && <Mountains />}
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
       {/* the shared falling snow (real-snow pass, 7 Dec 2026): a near layer round the camera and a wider one, counts by

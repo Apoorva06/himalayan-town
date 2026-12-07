@@ -1,0 +1,262 @@
+"""
+The representative artisan-street section (outdoor landscape integration, 6 Dec 2026): roadside and vegetation
+placements as editable data, generated from the layout and the working terrain (variant B) by rules, deterministic.
+
+    python tools/terrain/street_sample.py   ->  src/world/config/landscape/streetSample.json
+
+Rules (the user's brief):
+- the street, the lanes, every shop's front and apron, and the view down the street stay clear;
+- trees in loose clusters behind and between the shops (not lining the street), deodar, blue pine and silver fir of
+  varied ages; background canopy further out; a few smaller trees and shrubs nearer the street, never in front of a shop;
+- undergrowth (sarcococca, cotoneaster, viburnum in bud, grass tussocks, ferns, mossy boulders, pine-cone litter)
+  where it would grow: at tree feet, against walls and the backs of shops, at the street's edge in a few places only;
+- low dry-stone walls where the ground beside the street drops; wooden railing only on a real drop;
+- benches at two meaningful resting points (the side-lane junction; the bend with the view down the street),
+  signposts at the two junctions, planters at the two shops that open onto the street most (the Everlasting Garden, kahwa);
+- nothing evenly spaced or mirrored: positions come from seeded value noise and rejection sampling.
+"""
+import json
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from png import read_gray16  # noqa: E402
+from build_terrain import CONFIG, value_noise, seg_closest  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SECTION = {'x0': -24.0, 'z0': 14.0, 'x1': 24.0, 'z1': 44.0, 'streetFrom': 16.0, 'streetTo': 42.0}
+
+
+def load(name):
+    with open(os.path.join(CONFIG, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+class Ground:
+    def __init__(self, terrain='B'):
+        m = load(f'terrain/{terrain}.json')['near']
+        self.m = m
+        self.w, _, self.v = read_gray16(os.path.join(ROOT, 'public', m['file']))
+        self.step = m['size'] / (m['n'] - 1)
+
+    def __call__(self, x, z):
+        m, n = self.m, self.m['n']
+        fi, fj = (x - m['x0']) / self.step, (z - m['z0']) / self.step
+        i, j = min(n - 2, int(fi)), min(n - 2, int(fj))
+        tx, tz = fi - i, fj - j
+        k = (m['max'] - m['min']) / 65535
+        a, b = self.v[j * n + i], self.v[j * n + i + 1]
+        c, d = self.v[(j + 1) * n + i], self.v[(j + 1) * n + i + 1]
+        return m['min'] + k * ((a + (b - a) * tx) * (1 - tz) + (c + (d - c) * tx) * tz)
+
+
+def rnd(seed):
+    s = [seed & 0xffffffff]
+
+    def r():
+        s[0] = (s[0] * 1664525 + 1013904223) & 0xffffffff
+        return s[0] / 4294967296
+    return r
+
+
+def dist_poly(pts, x, z):
+    best, bi, bt = 1e9, 0, 0.0
+    for i in range(len(pts) - 1):
+        d, t = seg_closest(x, z, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])
+        if d < best:
+            best, bi, bt = d, i, t
+    return best, bi, bt
+
+
+def build():
+    ground = load('townGround.proposal.json')
+    buildings = load('townBuildings.proposal.json')['buildings']
+    slots = load('townShops.json')['slots']
+    H = Ground('B')
+    street = next(p for p in ground['paths'] if p['kind'] == 'street')
+    spts = street['points']
+    lanes = [p for p in ground['paths'] if p['kind'] != 'street']
+    shops = [b for b in buildings if b['id'] in slots]
+    others = [b for b in buildings if b['id'] not in slots]
+    sec = SECTION
+
+    def in_section(x, z, pad=0.0):
+        return sec['x0'] - pad <= x <= sec['x1'] + pad and sec['z0'] - pad <= z <= sec['z1'] + pad
+
+    def local(b, x, z):
+        a = math.radians(b['rotationY'])
+        dx, dz = x - b['x'], z - b['z']
+        return dx * math.cos(a) - dz * math.sin(a), dx * math.sin(a) + dz * math.cos(a)
+
+    def world(b, lx, lz):
+        a = math.radians(b['rotationY'])
+        return b['x'] + lx * math.cos(a) + lz * math.sin(a), b['z'] - lx * math.sin(a) + lz * math.cos(a)
+
+    def clear_of_everything(x, z, r, front_reach=5.5):
+        """Not on the street or a lane, not in a building, not in front of a shop (its apron and the view of it)."""
+        if dist_poly(spts, x, z)[0] < street['width'] / 2 + 1.3 + r:
+            return False
+        for p in lanes:
+            if len(p['points']) > 1 and dist_poly(p['points'], x, z)[0] < p['width'] / 2 + 0.7 + r:
+                return False
+        for b in shops + others:
+            lx, lz = local(b, x, z)
+            hw, hd = b['footprint']['w'] / 2, b['footprint']['d'] / 2
+            if abs(lx) < hw + 0.6 + r and abs(lz) < hd + 0.6 + r:
+                return False
+            if b in shops and abs(lx) < hw + 1.5 and hd - 0.2 < lz < hd + front_reach:  # the shopfront, its apron and its view
+                return False
+        return True
+
+    out = {'comment': 'Representative artisan-street section (outdoor landscape integration, 6 Dec 2026), generated by tools/terrain/street_sample.py from the layout and terrain B. Editable data: items are vegetation-library ids; y comes from the terrain at runtime.',
+           'section': sec, 'plants': [], 'benches': [], 'planters': [], 'signposts': [], 'walls': [], 'railings': [], 'rocks': []}
+    plants = out['plants']
+    taken = []
+
+    def free(x, z, r):
+        return all(math.hypot(x - a, z - b) > r + c for a, b, c in taken)
+
+    def put(item, x, z, r, scale, rot):
+        plants.append({'item': item, 'x': round(x, 2), 'z': round(z, 2), 'rot': round(rot, 2), 'scale': round(scale, 2)})
+        taken.append((x, z, r))
+
+    # 1. tree clusters: behind and between the shops, a few deeper in as background canopy
+    r = rnd(4111)
+    centres = []
+    for b in shops:
+        lx_back = -b['footprint']['d'] / 2 - 4.5
+        cx, cz = world(b, (r() - 0.5) * 3.0, lx_back - r() * 3.0)
+        if in_section(cx, cz, 6):
+            centres.append((cx, cz, 'behind'))
+    for x, z in ((-15.5, 24.0), (16.5, 34.5), (-13.0, 42.5), (19.0, 24.5), (-19.5, 17.0)):  # background, irregular
+        centres.append((x + (r() - 0.5) * 3, z + (r() - 0.5) * 3, 'background'))
+    species = [('deodar_mature_a', 4.2, 1.0), ('deodar_young', 2.2, 1.0), ('bluepine_mature', 3.6, 0.9), ('silverfir_young', 1.8, 1.0),
+               ('deodar_mature_b', 3.8, 1.0), ('bluepine_young', 2.0, 1.0), ('silverfir_mature', 3.5, 0.85), ('deodar_giant', 5.5, 0.8)]
+    for ci, (cx, cz, kind) in enumerate(centres):
+        n = 2 + int(r() * (3 if kind == 'behind' else 4))
+        for k in range(n * 6):
+            if n <= 0:
+                break
+            a, d = r() * 6.283, (0.5 + r() * 1.5) * (3.0 if kind == 'behind' else 4.5)
+            x, z = cx + math.cos(a) * d, cz + math.sin(a) * d
+            item, rad, _ = species[int(r() * len(species)) if kind == 'background' else int(r() * 6)]
+            if not in_section(x, z, 4) or not clear_of_everything(x, z, rad * 0.5, 7.0) or not free(x, z, rad * 0.6):
+                continue
+            put(item, x, z, rad * 0.6, 0.8 + r() * 0.4, r() * 6.283)
+            n -= 1
+    # 2. a few smaller trees nearer the street (never two facing each other across it)
+    for x, z, item in ((-6.2, 31.8, 'viburnum_buds'), (8.8, 23.4, 'cotoneaster_upright'), (-4.6, 41.6, 'deodar_young'), (5.6, 40.2, 'viburnum_small')):
+        for _ in range(12):
+            jx, jz = x + (r() - 0.5) * 2.0, z + (r() - 0.5) * 2.0
+            if clear_of_everything(jx, jz, 0.6) and free(jx, jz, 0.8):
+                put(item, jx, jz, 0.8, 0.85 + r() * 0.3, r() * 6.283)
+                break
+    # 3. undergrowth where it would grow: tree feet, shop backs and sides, the street's edge in a few places
+    under = ['sarcococca_clump', 'sarcococca_low', 'cotoneaster_mound', 'cotoneaster_spreading', 'grass_tussock', 'grass_tall', 'fern_clump',
+             'shrub_low', 'grass_short', 'litter_pinecones', 'moss_boulder', 'moss_stone']
+    trees = [p for p in plants if p['item'].split('_')[0] in ('deodar', 'bluepine', 'silverfir')]
+    for t in trees:
+        for _ in range(2 + int(r() * 4)):
+            a, d = r() * 6.283, 1.2 + r() * 2.6
+            x, z = t['x'] + math.cos(a) * d, t['z'] + math.sin(a) * d
+            item = under[int(r() * len(under))]
+            if in_section(x, z) and clear_of_everything(x, z, 0.3) and free(x, z, 0.35):
+                put(item, x, z, 0.35, 0.7 + r() * 0.6, r() * 6.283)
+    for b in shops:  # against the back corners and sides of the shops
+        for _ in range(3 + int(r() * 3)):
+            side = 1 if r() > 0.5 else -1
+            x, z = world(b, side * (b['footprint']['w'] / 2 + 0.7 + r() * 0.8), (r() - 0.65) * b['footprint']['d'])
+            item = under[int(r() * 8)]
+            if in_section(x, z) and clear_of_everything(x, z, 0.25, 4.0) and free(x, z, 0.3):
+                put(item, x, z, 0.3, 0.7 + r() * 0.5, r() * 6.283)
+    edge = 0
+    for i in range(len(spts) - 1):  # a few tufts at the street's edge, irregular
+        (ax, az), (bx, bz) = spts[i], spts[i + 1]
+        if not (sec['streetFrom'] <= az <= sec['streetTo']) or value_noise(ax * 0.6, az * 0.6, 77) < 0.12:
+            continue
+        L = math.hypot(bx - ax, bz - az) or 1
+        nx, nz = -(bz - az) / L, (bx - ax) / L
+        side = 1 if value_noise(ax, az, 78) > 0 else -1
+        x, z = ax + nx * side * (street['width'] / 2 + 1.5 + r() * 0.8), az + nz * side * (street['width'] / 2 + 1.5 + r() * 0.8)
+        if clear_of_everything(x, z, 0.0) and free(x, z, 0.3) and edge < 9:
+            put(['grass_tussock', 'grass_short', 'sarcococca_low', 'moss_stone'][int(r() * 4)], x, z, 0.3, 0.6 + r() * 0.5, r() * 6.283)
+            edge += 1
+
+    # 4. low dry-stone walls where the ground beside the street drops (both sides, sampled every metre)
+    for side in (1, -1):
+        run = []
+        acc = 0.0
+        for i in range(len(spts) - 1):
+            (ax, az), (bx, bz) = spts[i], spts[i + 1]
+            L = math.hypot(bx - ax, bz - az)
+            if L == 0:
+                continue
+            nx, nz = -(bz - az) / L * side, (bx - ax) / L * side
+            for t in (0.0, 0.5):
+                x, z = ax + (bx - ax) * t, az + (bz - az) * t
+                if not (sec['streetFrom'] <= z <= sec['streetTo']):
+                    continue
+                ex, ez = x + nx * (street['width'] / 2 + 0.9), z + nz * (street['width'] / 2 + 0.9)
+                drop = H(ex, ez) - H(ex + nx * 1.6, ez + nz * 1.6)
+                ok = drop > 0.35 and clear_of_everything(ex + nx * 0.5, ez + nz * 0.5, 0.0, 6.0)
+                if ok:
+                    run.append([round(ex, 2), round(ez, 2), round(drop, 2), round(nx, 3), round(nz, 3)])
+                elif run:
+                    if len(run) >= 4:
+                        out['walls'].append({'kind': 'roadside', 'points': run})
+                    run = []
+        if len(run) >= 4:
+            out['walls'].append({'kind': 'roadside', 'points': run})
+    # 5. resting points, signposts, planters
+    def junction(lane_name):
+        lane = next(p for p in lanes if p['name'].startswith(lane_name))
+        return lane['points'][0], lane['points'][min(3, len(lane['points']) - 1)]
+    for name, label in (('Little side lane', ['The Whispering Garden', 'Kashmiri hall', 'House of Fortune']), ('Scenic lane', ['The Mountain Table', 'Farm and fields', 'Scenic lane'])):
+        (jx, jz), (kx, kz) = junction(name)
+        dx, dz = kx - jx, kz - jz
+        L = math.hypot(dx, dz) or 1
+        # signpost at the corner, a little off the lane; the bench beside it, turned to the view down the street
+        cands = [(off, side, perp) for off in (2.0, 3.0, 4.0, 5.0, 6.5, 8.0, 9.5) for perp in (2.3, 3.0) for side in (1, -1)]
+        for off, side, perp in cands:
+            sx, sz = jx + dx / L * off - dz / L * perp * side, jz + dz / L * off + dx / L * perp * side
+            if clear_of_everything(sx, sz, 0.2, 4.0) and free(sx, sz, 0.5):
+                out['signposts'].append({'x': round(sx, 2), 'z': round(sz, 2), 'rot': round(math.atan2(dx, dz), 2), 'boards': label})
+                taken.append((sx, sz, 0.5))
+                break
+        for off, side, perp in [(o, sd, p) for o in (3.5, 5.0, 6.5, 8.0, 9.5, 11.0, 12.5) for p in (2.6, 3.3) for sd in (-1, 1)]:
+            bx, bz = jx + dx / L * off - dz / L * perp * side, jz + dz / L * off + dx / L * perp * side
+            if clear_of_everything(bx, bz, 0.7, 4.0) and free(bx, bz, 0.9):
+                face = math.atan2(0 - bx, 60 - bz)  # turned towards the gate and the valley beyond it
+                out['benches'].append({'x': round(bx, 2), 'z': round(bz, 2), 'rot': round(face, 2), 'note': f'resting point at the {name.lower()} junction, facing down the street towards the valley'})
+                taken.append((bx, bz, 1.0))
+                # a low curving dry-stone wall behind the bench (a garden edge), its ends dying into the ground
+                wall = []
+                for k in range(9):
+                    t = (k / 8 - 0.5) * 1.6
+                    wx = bx - math.sin(face) * 1.0 + math.cos(face) * t * 2.2 - math.sin(face) * 0.25 * t * t
+                    wz = bz - math.cos(face) * 1.0 - math.sin(face) * t * 2.2 - math.cos(face) * 0.25 * t * t
+                    wall.append([round(wx, 2), round(wz, 2), round(0.55 + 0.12 * value_noise(wx, wz, 91), 2), round(math.sin(face), 3), round(math.cos(face), 3)])
+                out['walls'].append({'kind': 'boundary', 'points': wall})
+                break
+    for sid, kinds in (('craft_shop_5', ('sarcococca_low', 'cotoneaster_mound')), ('craft_shop_3', ('viburnum_small', 'sarcococca_clump'))):
+        b = next(x for x in shops if x['id'] == sid)
+        for k, (lx, size) in enumerate(((b['footprint']['w'] / 2 + 0.45, 0.42), (-(b['footprint']['w'] / 2 + 0.3), 0.32))):
+            x, z = world(b, lx, b['footprint']['d'] / 2 + 0.2 + 0.15 * k)
+            out['planters'].append({'x': round(x, 2), 'z': round(z, 2), 'r': size, 'plant': kinds[k], 'shop': sid})
+    # 6. railings on real drops only (none needed where the street edge falls less than 1 m)
+    for w in out['walls']:
+        if max(p[2] for p in w['points']) > 1.0:
+            out['railings'].append({'points': [[p[0], p[1]] for p in w['points']]})
+    out['signposts'] = []  # the town-wide junction fingerposts stand there (stabilise)
+    out['counts'] = {k: len(v) for k, v in out.items() if isinstance(v, list)}
+    os.makedirs(os.path.join(CONFIG, 'landscape'), exist_ok=True)
+    with open(os.path.join(CONFIG, 'landscape', 'streetSample.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    return out
+
+
+if __name__ == '__main__':
+    o = build()
+    print(o['counts'])

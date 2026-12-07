@@ -1,0 +1,50 @@
+{
+  "comment": "Walkable structures of the outdoor landscape (user decisions, 7 Dec 2026): the explorers' split-log footbridge over the stream just upstream of the spring pool, and the stone steps from the stargazing terrace down to the temple's west forecourt (steps only, no ramp). Each is drawn, registered with the shared ground-height hook (feet, camera, walking help) and opens its corridor through the stream's and the terrain's walking rules.",
+  "logBridges": [
+    {
+      "id": "LOG_BRIDGE_SPRING",
+      "from": [
+        38.2,
+        -42.4
+      ],
+      "to": [
+        39.0,
+        -46.6
+      ],
+      "width": 1.1,
+      "handrail": "right",
+      "deckAbove": 0.18,
+      "note": "split-log footbridge with one handrail (explorers' route: spring → temple and the steps to the stars)"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "STEPS_STARS_TO_TEMPLE",
+      "from": [
+        30.4,
+        -58.6
+      ],
+      "to": [
+        34.4,
+        -58.6
+      ],
+      "width": 2.6,
+      "riser": 0.17,
+      "note": "irregular stone steps from the stargazing terrace down to the temple's west forecourt (the temple faces west)"
+    },
+    {
+      "id": "STEPS_BRIDGE_TO_TEMPLE",
+      "from": [
+        39.0,
+        -46.9
+      ],
+      "to": [
+        40.4,
+        -51.6
+      ],
+      "width": 1.6,
+      "riser": 0.17,
+      "note": "steep stone steps from the log footbridge's north end up the temple's stepped base (steps only, user decision)"
+    }
+  ]
+}

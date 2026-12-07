@@ -27,7 +27,7 @@
       "relief": 0.1
     },
     "street": {
-      "stoneScale": 0.5,
+      "stoneScale": 0.36,
       "paved": 1.0,
       "snow": 0.42,
       "jointSnow": 0.6,
@@ -43,7 +43,7 @@
       "relief": 0.16
     },
     "square": {
-      "stoneScale": 1.0,
+      "stoneScale": 0.8,
       "paved": 1.0,
       "snow": 0.34,
       "jointSnow": 0.5,
@@ -59,7 +59,7 @@
       "relief": 0.1
     },
     "lane": {
-      "stoneScale": 0.32,
+      "stoneScale": 0.28,
       "paved": 0.85,
       "snow": 0.55,
       "jointSnow": 0.75,
@@ -75,7 +75,7 @@
       "relief": 0.14
     },
     "courtyard": {
-      "stoneScale": 0.62,
+      "stoneScale": 0.45,
       "paved": 0.9,
       "snow": 0.48,
       "jointSnow": 0.6,
@@ -100,9 +100,9 @@
       "exposed": 0.4,
       "ragged": 1.0,
       "tint": [
-        0.232,
-        0.222,
-        0.206
+        0.31,
+        0.303,
+        0.29
       ],
       "relief": 0.12
     },
@@ -116,9 +116,9 @@
       "exposed": 0.25,
       "ragged": 1.0,
       "tint": [
-        0.218,
-        0.209,
-        0.192
+        0.3,
+        0.295,
+        0.285
       ],
       "relief": 0.1
     }

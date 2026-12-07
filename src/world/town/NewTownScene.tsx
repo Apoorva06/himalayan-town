@@ -15,6 +15,7 @@ import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
+import { loadTerrain, terrainOn } from '../terrain/terrain'; // W01 terrain hook
 import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
 import { ClickToWalk } from '../../nav/ClickToWalk';
 import { TownMap } from '../../ui/TownMap';
@@ -26,6 +27,9 @@ const CROWD = import.meta.env.DEV ? Math.min(80, Number(PARAMS.get('crowd') ?? 0
 const Crowd = CROWD ? lazy(() => import('../../dev/Crowd').then((m) => { (window as unknown as { __crowdStats?: unknown }).__crowdStats = m.crowdStats; return { default: m.Crowd }; })) : null;
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
+const RebuildButton = EDIT ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.RebuildButton }))) : null; // W01
+const TEST_UI = PARAMS.has('cam'); // screenshots: no toggle in the frame
+const VariantToggle = import.meta.env.DEV ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.TerrainVariantToggle }))) : null; // W01 A | B
 // ?anim=town: venue life (ambient and object animation, src/anim/town), loaded on demand: without the flag nothing of it
 // is loaded and the town behaves exactly as before
 const ANIM_TOWN = PARAMS.get('anim') === 'town';
@@ -95,7 +99,7 @@ export function NewTownScene() {
   useEffect(() => {
     initLibraryTextures(gl, { transcoderPath: DECODER_PATH });
     initHouseLoaders(gl);
-    setReady(true);
+    loadTerrain().then(() => setReady(true)); // W01: the heights are in before anything is placed (no-op when flat)
   }, [gl]);
   if (!ready) return null;
   return (
@@ -140,6 +144,8 @@ export function NewTownUi({ edit }: { edit: boolean }) {
         {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
+      {edit && terrainOn && RebuildButton && <Suspense fallback={null}><RebuildButton /></Suspense>}
+      {terrainOn && !TEST_UI && VariantToggle && <Suspense fallback={null}><VariantToggle /></Suspense>}
       {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
       {revealed && TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}

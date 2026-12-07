@@ -1,0 +1,25 @@
+{
+  "comment": "Proposals for the user's review (landscape integration, 6 Dec 2026), as data; nothing here is built. Traced on terrain B along the explorers' route: café → explorers' bridge → spring (ritual space) → steps → stargazing terrace → temple.",
+  "explorersRoute": {
+    "finding": "The café's explorers' bridge (x 33.2–38.0, z −28.6) takes explorers to the forest side, where the spring's ritual space is (37.3, −39.9). The steps up to the stargazing terrace start on the other side of the spring pool, at its north-west bank (30.4, −42.9): the pool and the rocky upstream reach (41.0, −45.6 → 32.9, −41.0) lie between them, so the walk ritual space → steps needs a second crossing (or a walk back over the bridge and round the café's village side). From the stargazing terrace (+8.0) to the temple (+7.0) there is no stream, but there is a 1.0 m terrace step (0.4 m on A) along the temple's west front, which the temple faces.",
+    "steps": "One set of steps to the stars: the terrain's treads along the stream's step line (the stream's own slabs are left out when the terrain is on)."
+  },
+  "crossings": [
+    {
+      "id": "CROSSING_SPRING_STONES",
+      "kind": "stepping stones (5–6 flat river stones), or a single split-log footbridge with one handrail if the stones read too adventurous",
+      "from": [38.2, -42.4], "to": [39.0, -46.6], "span": 3.2,
+      "where": "the narrow rocky reach just upstream of the spring pool (stream width about 1.7 m), between the ritual space and the north bank below the temple's stepped base",
+      "why": "explorers reach the temple and the steps to the stars from the spring without walking back over the café's bridge; the crossing is natural (rocky character, shallow), hidden from the café by the screen shrubs, and keeps one stream",
+      "terrainB": { "southBank": 3.71, "bed": 2.8, "northBank": 3.29 }
+    }
+  ],
+  "links": [
+    {
+      "id": "STARS_TO_TEMPLE",
+      "kind": "irregular stone steps (6 risers of about 17 cm) where the stargazing terrace meets the temple's west forecourt, with a 12 m 1:12 ramp along the terrace edge for step-free access",
+      "at": [33.2, -58.5], "rise": 1.0,
+      "why": "the temple's front faces west towards the stargazing terrace across a 1.0 m terrace step on B (0.4 m on A)"
+    }
+  ]
+}

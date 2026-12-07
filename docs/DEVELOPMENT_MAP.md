@@ -341,16 +341,16 @@ A plain-block version of the whole approved town that can be walked, so distance
 | W00.12 | User walkthrough; on approval C-final becomes the default town | User sign-off | T08, T11 | PENDING |
 
 
-### W01 · Terrain, hills and flat gathering spaces — PENDING
-Deps: F03 · Tools: simplex-noise (validate) or own noise · Known issues: the ground is flat today.
+### W01 · Terrain, hills and flat gathering spaces — READY_FOR_REVIEW
+Deps: F03 · Tools: own Python generator (standard library), own 16-bit PNG reader; no new dependency · Built 5 Dec 2026 on the approved layout revision 2 (worktree `terrain`), behind `?terrain=1` (`/?town=new&layout=suggested&terrain=1`); the flat town is unchanged without the flag. Levels toned down on the user's guidance (moderate slopes; venues level with or above the square): see `docs/terrain/README.md`. **Two variants (user, 5 Dec 2026):** A moderate (default) and B moderately steeper (trial: square +3.1, bonfire +5.0, temple +7.0, stars +8.0, tower knoll +9.5), both generated and committed, `&terrainVariant=A|B` plus a dev toggle; side-by-side comparison in `docs/renders/terrain/compare/`. Temple set into the slope in both (stepped irregular base, boulders, no tall fill wall). Known issues: the café balcony's view east is screened by the stream's forest-side trees; in B the temple has a 3.5 m cut wall on its uphill (west) side below the stargazing terrace; the tour camera is not terrain-aware.
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors | Unit tested | NAV-09 | PENDING |
-| W01.2 | Plateaus from the **final C-final heights** (TECHNICAL_SPEC §5.1: gate 0, square +1.8, café +2.5, spring +1.5, hall +3.8, bonfire +5, stars +8, trail to +9) with smoothstep blending; W00.4 builds the first version | Slope ≤ 2% inside each plateau | NAV-04 | PENDING |
-| W01.3 | Terrain mesh (220 m, ~1 m grid) + skirt to the mountains | No seams; good FPS | PERF-02 | PENDING |
-| W01.4 | Player, camera and props follow `heightAt` | Nothing floating or sunken | NAV-09, CAM-02 | PENDING |
-| W01.5 | **+** Snow ground material from CC0 textures | Visual check | VIS-05 | PENDING |
+| W01.1 | Pure `heightAt(x,z)`: base rise toward the north + noise outside the corridors (generated heightfield, `tools/terrain/build_terrain.py`; runtime `src/world/terrain/heightfield.ts`) | Unit tested | NAV-09 | READY_FOR_REVIEW |
+| W01.2 | Plateaus (pads) from the layout with soft banks and dry-stone walls; levels toned down: gate 0, square +1.8, café +2.5, spring +2.5, hall +2.7, bonfire +3.5, stars +5.0, temple +4.6, tower knoll +6.4 | Slope ≤ 2% inside each plateau | NAV-04 | READY_FOR_REVIEW |
+| W01.3 | Terrain mesh: 4 core tiles at 0.5 m (1 m low tier), a 2 m ring and an 8 m far landscape (valley, ridges, mountains) with skirts | No seams; good FPS | PERF-02 | READY_FOR_REVIEW |
+| W01.4 | Player, camera and props follow `heightAt` (houses, venues, shops, stage, landmarks, lanterns, forest, slots, the shared stream) | Nothing floating or sunken | NAV-09, CAM-02 | READY_FOR_REVIEW |
+| W01.5 | **+** Snow ground material from CC0 textures (library snow, setts, flagstones, forest floor, rock, macro variation) | Visual check | VIS-05 | READY_FOR_REVIEW |
 
 ### W02 · Roads, pathways and connecting lanes — PENDING
 Deps: W01

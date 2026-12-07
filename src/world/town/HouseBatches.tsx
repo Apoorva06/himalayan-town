@@ -6,6 +6,7 @@
  * houses currently at that level. So 5 granaries in two looks cost the same draw calls as 2, and a far house costs one call.
  * Per house: an instanced snow amount (aSnow) and a small colour variation (instanceColor), so houses sharing a look differ.
  */
+import { groundY } from '../terrain/terrain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { qualityNow } from '../../app/settings/quality';
 import { useFrame, useThree } from '@react-three/fiber';
@@ -37,7 +38,7 @@ const colour = new THREE.Color();
 
 export function buildingMatrix(b: { x: number; z: number; rotationY: number }, target = place): THREE.Matrix4 {
   q.setFromAxisAngle(up, THREE.MathUtils.degToRad(b.rotationY));
-  return target.compose(pos.set(b.x, 0, b.z), q, one);
+  return target.compose(pos.set(b.x, groundY(b.x, b.z), b.z), q, one); // W01: on its terrain pad (0 when flat)
 }
 
 /** A geometry sharing the model's buffers plus this batch's own per-instance snow attribute. */

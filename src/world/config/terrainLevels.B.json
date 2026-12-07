@@ -1,0 +1,213 @@
+{
+  "comment": "Terrain variant B (moderately steeper, trial, 5 Dec 2026): square +3.1, bonfire +5.0, temple +7.0, stars +8.0, tower knoll +9.5; in-between pads scaled and kept within 1:12 on the main routes (the welcome garden follows the slope so the street can climb through it). Same rules and generator as A.",
+  "grid": {
+    "x0": -96,
+    "z0": -112,
+    "size": 192,
+    "step": 0.5
+  },
+  "far": {
+    "half": 640,
+    "step": 8
+  },
+  "rules": {
+    "mainTargetGrade": 0.0667,
+    "mainMaxGrade": 0.0833,
+    "secondaryMaxGrade": 0.16,
+    "trailMaxGrade": 0.35,
+    "stepsAboveGrade": 0.1,
+    "bankSlope": 0.3,
+    "bankMin": 3.0,
+    "wallThreshold": 0.85,
+    "wallBand": 0.45,
+    "padMargin": 1.2,
+    "maxWalkSlope": 0.62
+  },
+  "anchors": [
+    {
+      "name": "arrival",
+      "x": -0.9,
+      "z": 55.0,
+      "level": 0.0,
+      "r": 7
+    },
+    {
+      "name": "square",
+      "x": 0,
+      "z": 0,
+      "level": 3.1,
+      "r": 13
+    },
+    {
+      "name": "The Whispering Garden",
+      "level": 4.1
+    },
+    {
+      "name": "Forest bonfire",
+      "level": 5.0
+    },
+    {
+      "name": "Stargazing terrace",
+      "level": 8.0
+    },
+    {
+      "name": "chitthi_ghar",
+      "level": 3.4
+    },
+    {
+      "name": "fortune_cabin",
+      "level": 3.1
+    },
+    {
+      "name": "bookshop",
+      "level": 4.0
+    },
+    {
+      "name": "kashmiri_hall",
+      "level": 4.1
+    },
+    {
+      "name": "international_cafe",
+      "level": 4.2
+    },
+    {
+      "name": "mountain_table",
+      "level": 3.1
+    },
+    {
+      "name": "main_stage",
+      "level": 3.1
+    },
+    {
+      "name": "temple",
+      "level": 7.0
+    },
+    {
+      "name": "koti_banal_tower",
+      "level": 9.5,
+      "r": 6
+    }
+  ],
+  "padLevels": {
+    "The Whispering Garden": 4.1,
+    "Forest bonfire": 5.0,
+    "Secret spring": 4.2,
+    "Stargazing terrace": 8.0,
+    "chitthi_ghar": 3.4,
+    "fortune_cabin": 3.1,
+    "bookshop": 4.0,
+    "kashmiri_hall": 4.1,
+    "international_cafe": 4.2,
+    "mountain_table": 3.1,
+    "main_stage": 3.1,
+    "temple": 7.0,
+    "koti_banal_tower": 9.5,
+    "square": 3.1
+  },
+  "softPlaces": [
+    "Secret spring"
+  ],
+  "farmTerraces": {
+    "around": "farmhouse",
+    "count": 4,
+    "width": 5.0,
+    "length": 20.0,
+    "drop": 0.9,
+    "offset": [
+      8.5,
+      0.0
+    ]
+  },
+  "stream": {
+    "comment": "The shared stream (config/streamTown.json, V04) rides on the terrain: the generator gives each of its points a base height and carves its trench; src/world/terrain/streamOnTerrain.ts adds the base to the stream's levels at runtime.",
+    "source": "streamTown.json"
+  },
+  "sitePads": {
+    "comment": "Venue grounds that reach beyond the building's footprint (built for flat ground at the venue's floor): flat at the venue's pad level. Offsets in metres from the building's position (world axes); they move with the building. The café's ground stops at the stream's east bank except round its bridge and spring path, so the land falls away east of the balcony (the valley view).",
+    "pads": [
+      {
+        "id": "kashmiri_forecourt",
+        "follows": "kashmiri_hall",
+        "dx": 0.0,
+        "dz": 12.75,
+        "w": 14.6,
+        "d": 12.0
+      },
+      {
+        "id": "mountain_table_porch",
+        "follows": "mountain_table",
+        "dx": -1.2,
+        "dz": 0.0,
+        "w": 16.4,
+        "d": 13.4
+      },
+      {
+        "id": "international_cafe_site",
+        "follows": "international_cafe",
+        "dx": 3.25,
+        "dz": -0.15,
+        "w": 17.5,
+        "d": 32.4
+      },
+      {
+        "id": "international_cafe_spring_path",
+        "follows": "international_cafe",
+        "dx": 13.9,
+        "dz": -10.2,
+        "w": 5.8,
+        "d": 12.8,
+        "round": 1.0
+      }
+    ]
+  },
+  "trend": {
+    "scale": 1.83,
+    "farScale": 1.25
+  },
+  "steppedBases": {
+    "comment": "Buildings set into the slope: low irregular dry-stone steps on the downhill side only (each step: [extra margin m, drop below the building's pad m]), wobbly outlines that follow the ground, rock outcrops along them and at wall ends.",
+    "temple": {
+      "steps": [
+        [
+          2.2,
+          0.8
+        ],
+        [
+          4.6,
+          1.6
+        ],
+        [
+          7.2,
+          2.4
+        ],
+        [
+          10.0,
+          3.2
+        ]
+      ],
+      "wallThreshold": 0.45,
+      "wobble": 0.9
+    },
+    "Stargazing terrace": {
+      "steps": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          4.4,
+          2.0
+        ],
+        [
+          7.0,
+          3.0
+        ]
+      ],
+      "wallThreshold": 0.45,
+      "wobble": 0.9
+    }
+  },
+  "unpaddedPlaces": [
+    "Welcome garden"
+  ]
+}

@@ -8,6 +8,7 @@ import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
 import { bakeStep, escapeFrom, helpAxes, inPocket } from '../nav/walkHelp';
 import { followGround, groundHeight } from '../physics/ground';
+import { terrainFrame } from '../world/terrain/terrain';
 import { MOVEMENT } from '../world/config/movement';
 import { POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
@@ -87,6 +88,7 @@ export function Player() {
     // the ground under the visitor (fix 9: temple steps and platform, later terrain), followed smoothly
     groundY.current = followGround(groundY.current, groundHeight(player.x, player.z), dt);
     const gy = groundY.current;
+    terrainFrame.playerGround = gy; // W01: the town camera's hillside and building checks count from here
     body.current.position.set(player.x, gy, player.z);
     body.current.rotation.y = player.heading;
 

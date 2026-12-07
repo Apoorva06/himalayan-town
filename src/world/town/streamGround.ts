@@ -5,9 +5,12 @@
  */
 import data from '../config/streamTown.json';
 import type { StreamConfig } from '../config/stream';
+import { TERRAIN_META, terrainOn } from '../terrain/terrain';
+import { streamOnTerrain } from '../terrain/streamOnTerrain';
 import { blocked, buildSamples, isNear, makeGround, trenchHalf, type Ground } from '../stream/spline';
 
-export const STREAM_TOWN = data as unknown as StreamConfig;
+// W01 hook (?terrain=1): the stream rides on the terrain (its heights plus the terrain's base under each point)
+export const STREAM_TOWN = terrainOn && TERRAIN_META.stream ? streamOnTerrain(data as unknown as StreamConfig, TERRAIN_META.stream.base) : data as unknown as StreamConfig;
 let cached: Ground | null = null;
 export const streamGround = (): Ground => (cached ??= makeGround(STREAM_TOWN, buildSamples(STREAM_TOWN)));
 

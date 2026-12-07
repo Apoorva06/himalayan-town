@@ -1,10 +1,11 @@
+import { groundY } from '../terrain/terrain';
 import { Text } from '@react-three/drei';
 import { C } from '../config/palette';
 import { StringLights } from './StringLights';
 
 export function Entrance() {
   return (
-    <group position={[0, 0, 50]}>
+    <group position={[0, groundY(0, 50), 50]}>
       {[-4, 4].map((x) => (
         <mesh key={x} position={[x, 2.5, 0]}>
           <boxGeometry args={[0.6, 5, 0.6]} />
