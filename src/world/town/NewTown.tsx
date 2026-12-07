@@ -29,6 +29,7 @@ import { blocked, boxesNear, hitsObb, obbDistance, setCollisionWorld, type Orien
 import { cameraDoors, cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { sealedAt, setWalkWorld } from '../../nav/walkHelp';
+import { WELCOME_CAT, WelcomeCat } from './WelcomeCat';
 import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
 import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
@@ -109,6 +110,7 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   return [
     // the square's two trees (their own module: the fir's trunk, set stones and gifts; the cherry's trunk, stones, board)
     ...squareTreeCircles(l.tree, wt ? wt.slot : null, g.square.tree), ...(BONFIRE ? [] : [{ x: l.fire[0], z: l.fire[1], r: 1.6 }]),
+    { x: WELCOME_CAT.x, z: WELCOME_CAT.z, r: WELCOME_CAT.collider }, // the cat at the start of the town (and its blanket)
     ...(l.small && !BONFIRE ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
@@ -420,6 +422,7 @@ export function NewTown() {
       <TownShops buildings={shops} />
       {shops.filter((b) => !shopIdOf(b)).map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
+      <WelcomeCat />
       {/* ?off=squaretrees: the earlier placeholder tree (before/after measurements of the square's two trees) */}
       {OFF.has('squaretrees') ? <ChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} /> : <TownChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} director={director} />}
       <BulbStrings spans={spans} />
