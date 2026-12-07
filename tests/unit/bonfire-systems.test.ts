@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BONFIRES, clearingPaths, fireColliders, fireDef, hitsAny, layoutFire } from '../../src/world/bonfire/config'
+import { BONFIRES, clearingPaths, clearingTrees, fireColliders, fireDef, hitsAny, layoutFire } from '../../src/world/bonfire/config'
 import { createNavGrid, bakeSome, nearestWalkable } from '../../src/nav/navGrid'
 import { findPath } from '../../src/nav/astar'
 import { fireFlicker, maxFrameStep } from '../../src/world/bonfire/light'
@@ -61,9 +61,13 @@ describe('bonfire reachability (shared nav grid and A*)', () => {
       const c = fireColliders(l)
       expect(hitsAny(c, l.x, l.z, R)).toBe(true)
       for (const p of l.props) expect(hitsAny(c, p.x, p.z, R), p.def.id).toBe(true)
-      for (const v of l.vegetation.filter((q) => q.item.startsWith('deodar'))) expect(hitsAny(c, v.x, v.z, R)).toBe(true)
-      // trunks are camera solids too (boxes with a top)
-      expect(c.boxes.filter((b) => (b.top ?? 0) > 5).length).toBe(l.vegetation.filter((q) => q.item.startsWith('deodar')).length)
+      // the clearing's trees come from the shared vegetation pass (8 Dec 2026): none drawn or collided here
+      expect(l.vegetation.some((q) => q.item.startsWith('deodar'))).toBe(false)
+      // the exported tree layout keeps clear of the seats, the fire and the approach line
+      for (const t of clearingTrees(l)) {
+        expect(Math.hypot(t.x - l.x, t.z - l.z)).toBeGreaterThan(l.def.purpose === 'gather' ? 8 : 4.5)
+        for (const s of l.seats) expect(Math.hypot(t.x - s.x, t.z - s.z)).toBeGreaterThan(1.5)
+      }
     }
   })
 })

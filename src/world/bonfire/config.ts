@@ -8,6 +8,7 @@
  */
 import data from '../config/bonfires.json';
 import vegCatalogue from '../config/vegetation/catalogue.json';
+import clearingTreesData from '../config/bonfireClearingTrees.json';
 
 export type Quality = 'low' | 'medium' | 'high';
 export type Variant = 'current' | 'suggested';
@@ -46,7 +47,7 @@ export interface FireDef {
   keepClear?: { id: string; x: number; z: number; r: number }[];
   minWaterDistance?: number;
 }
-export interface Tier { flameSheets: number; embers: number; sparks: number; smoke: number; drawDistance: number; effectsDistance: number; groundDetail: 'high' | 'low' }
+export interface Tier { flameSheets: number; embers: number; sparks: number; smoke: number; drawDistance: number; effectsDistance: number; propsDistance: number; groundDetail: 'high' | 'low' }
 
 export const BONFIRES = data as unknown as { tiers: Record<Quality, Tier>; fires: FireDef[] };
 export const fireDef = (id: string): FireDef => {
@@ -146,6 +147,14 @@ export function layoutFire(def: FireDef, variant: Variant): FireLayout | null {
   }
   const vegetation = def.vegetation.map((v, i) => { const p = at(v); return { item: v.item, x: p.x, z: p.z, rot: hash01(i * 13 + v.a) * Math.PI * 2, scale: v.scale, billboard: v.billboard }; });
   return { def, variant, x: cx, z: cz, yaw: yaw * DEG, props, seats, ring: { r: def.fire.ringDiameter / 2 }, stack, branches, lanterns, path, vegetation };
+}
+
+/** The clearing's trees (8 Dec 2026: planted by the shared vegetation pass, not drawn by the bonfire; the ground masks still
+ * use them for thin snow and needles under the crowns). */
+export interface ClearingTree { item: string; x: number; z: number; rot: number; scale: number; crown: number }
+export function clearingTrees(l: FireLayout): ClearingTree[] {
+  const f = (clearingTreesData as unknown as { fires: { fire: string; arrangements: Record<string, { trees: ClearingTree[] }> }[] }).fires.find((q) => q.fire === l.def.id);
+  return f?.arrangements[l.variant]?.trees ?? [];
 }
 
 /** Radius (m) of a vegetation item's trunk or body for walking (from the vegetation catalogue). */

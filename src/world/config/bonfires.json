@@ -1,9 +1,9 @@
 {
   "comment": "The two bonfires on one shared fire system (user brief, 7 Dec 2026). All numbers are proposals to validate against the real terrain and avatar scale. Positions: 'anchor' is the fire's centre in town metres (x east, z south) per arrangement; everything else is local to the fire, in polar form: 'a' = degrees clockwise seen from above from the approach direction ('approachYaw', degrees, 0 = +z), 'r' = metres from the fire's centre. Seating props face the fire; their seats get stable ids '<fire>:<prop>:<n>'. Quality tiers (high, medium, low) follow the town's Picture quality setting (src/app/settings/quality.ts).",
   "tiers": {
-    "high": { "flameSheets": 1.0, "embers": 1.0, "sparks": 1.0, "smoke": 1.0, "drawDistance": 70, "effectsDistance": 45, "groundDetail": "high" },
-    "medium": { "flameSheets": 0.75, "embers": 0.7, "sparks": 0.6, "smoke": 0.7, "drawDistance": 60, "effectsDistance": 35, "groundDetail": "high" },
-    "low": { "flameSheets": 0.5, "embers": 0.4, "sparks": 0.3, "smoke": 0.35, "drawDistance": 45, "effectsDistance": 22, "groundDetail": "low" }
+    "high": { "flameSheets": 1.0, "embers": 1.0, "sparks": 1.0, "smoke": 1.0, "drawDistance": 60, "effectsDistance": 45, "propsDistance": 42, "groundDetail": "high" },
+    "medium": { "flameSheets": 0.75, "embers": 0.7, "sparks": 0.6, "smoke": 0.7, "drawDistance": 55, "effectsDistance": 35, "propsDistance": 36, "groundDetail": "high" },
+    "low": { "flameSheets": 0.5, "embers": 0.4, "sparks": 0.3, "smoke": 0.35, "drawDistance": 45, "effectsDistance": 22, "propsDistance": 28, "groundDetail": "low" }
   },
   "fires": [
     {
@@ -39,20 +39,6 @@
       "lanterns": [{ "a": 18, "r": 7.2 }, { "a": -14, "r": 10.2 }, { "a": 10, "r": 13.4 }],
       "approach": { "width": 1.8, "length": 14, "bend": 8 },
       "vegetation": [
-        { "item": "deodar_mature_b", "a": 52, "r": 10.5, "scale": 1.05 },
-        { "item": "deodar_mature_a", "a": 84, "r": 11.8, "scale": 0.95 },
-        { "item": "deodar_mature_b", "a": 108, "r": 9.6, "scale": 1.05 },
-        { "item": "deodar_mature_a", "a": 132, "r": 12.4, "scale": 1.1 },
-        { "item": "deodar_giant", "a": 158, "r": 13.5, "scale": 0.85, "billboard": true },
-        { "item": "deodar_mature_b", "a": 214, "r": 10.8, "scale": 0.9 },
-        { "item": "deodar_mature_a", "a": 236, "r": 12.9, "scale": 1.0, "billboard": true },
-        { "item": "deodar_mature_a", "a": 262, "r": 10.1, "scale": 0.95 },
-        { "item": "deodar_mature_b", "a": 290, "r": 11.6, "scale": 1.0 },
-        { "item": "deodar_mature_a", "a": 316, "r": 10.0, "scale": 0.9 },
-        { "item": "deodar_young", "a": 334, "r": 8.6, "scale": 1.0 },
-        { "item": "deodar_mature_b", "a": 40, "r": 14.5, "scale": 1.0 },
-        { "item": "deodar_young", "a": 70, "r": 8.9, "scale": 0.9 },
-        { "item": "deodar_mature_a", "a": 186, "r": 14.8, "scale": 1.05, "billboard": true },
         { "item": "moss_boulder", "a": 98, "r": 7.4, "scale": 1.1 },
         { "item": "moss_boulder", "a": 226, "r": 7.6, "scale": 0.9 },
         { "item": "moss_stone", "a": 300, "r": 7.9, "scale": 1.2 },
@@ -98,8 +84,6 @@
         { "item": "moss_stone", "a": 290, "r": 3.1, "scale": 1.1 },
         { "item": "moss_mat", "a": 240, "r": 2.9, "scale": 1.0 },
         { "item": "moss_stone", "a": 140, "r": 3.2, "scale": 0.8 },
-        { "item": "deodar_mature_b", "a": 230, "r": 6.6, "scale": 0.85 },
-        { "item": "deodar_young", "a": 180, "r": 5.2, "scale": 0.9 },
         { "item": "litter_pinecones", "a": 260, "r": 2.6, "scale": 0.8 },
         { "item": "grass_tussock", "a": 300, "r": 3.4, "scale": 0.8 },
         { "item": "fern_small", "a": 205, "r": 3.0, "scale": 0.7 }

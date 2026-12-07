@@ -6,7 +6,7 @@
  * - classes: R garden (unused), G courtyard (the trampled ring: a few flat stones show), B trail (the approach paths),
  *   A the town's paved path running into the clearing (the edge fades into it).
  */
-import { hash01, type FireLayout } from './config';
+import { clearingTrees, hash01, type FireLayout } from './config';
 
 export interface Masks { size: number; box: [number, number, number]; ground: Uint8Array; classes: Uint8Array }
 
@@ -36,7 +36,7 @@ export function clearingMasks(l: FireLayout, paths: { points: [number, number][]
   const R = l.def.ground.radius + 1;
   const box: [number, number, number] = [l.x - R, l.z - R, 2 * R];
   const ground = new Uint8Array(size * size * 4), classes = new Uint8Array(size * size * 4);
-  const trees = l.vegetation.filter((v) => v.item.startsWith('deodar')).map((v) => ({ ...v, crown: v.item.includes('young') ? 2.0 : v.item.includes('giant') ? 5.5 : 4.0 }));
+  const trees = clearingTrees(l);
   const rocks = l.vegetation.filter((v) => v.item.startsWith('moss_'));
   const trampled = l.def.ground.trampledRadius, ringR = l.ring.r;
   for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {

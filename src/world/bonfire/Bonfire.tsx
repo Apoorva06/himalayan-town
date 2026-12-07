@@ -113,6 +113,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
       const g = logGeometry({ length: L, radius: R, split: 'round', seed: seed + 50 + i, charPlus: 1, charMinus: 1, charReach: 0.7 });
       wood.push(placed(g, [(r() - 0.5) * f.coalRadius * 0.7, R * 0.55, (r() - 0.5) * f.coalRadius * 0.7], r() * Math.PI, (r() - 0.5) * 0.08, r()));
     }
+    const fireWoodCount = wood.length; // the logs in the fire (the rest: seats, stack, branches)
     // ring stones
     for (let i = 0; i < f.ringStones; i++) {
       const a = (i / f.ringStones) * Math.PI * 2 + (r() - 0.5) * 0.25;
@@ -216,7 +217,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     }
     const coal = coalBedGeometry(f.coalRadius, seed, big ? 0.1 : 0.07);
     return {
-      wood: merge(wood), ring: merge(ringStones), seatStones: merge(seatStones), coal,
+      wood: merge(wood.slice(0, fireWoodCount)), propWood: merge(wood.slice(fireWoodCount)), ring: merge(ringStones), seatStones: merge(seatStones), coal,
       kullu: merge(blankets.filter((b) => b.kind === 'kullu').map((b) => b.g)), gaddi: merge(blankets.filter((b) => b.kind === 'gaddi').map((b) => b.g)),
     };
   }, [l, f, seed, big]);
@@ -360,7 +361,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
   }, [onLight, l.def.id, source]);
 
   /* ---- per frame: flicker, distance LOD, off-screen ---- */
-  const fxGroup = useRef<THREE.Group>(null);
+  const fxGroup = useRef<THREE.Group>(null), propsGroup = useRef<THREE.Group>(null), rootGroup = useRef<THREE.Group>(null);
   const flameMesh = useRef<THREE.Mesh>(null), sparkMesh = useRef<THREE.Mesh>(null), emberMesh = useRef<THREE.Mesh>(null), smokeMesh = useRef<THREE.Mesh>(null), haloMesh = useRef<THREE.Mesh>(null);
   const { camera } = useThree();
   const frustum = useMemo(() => new THREE.Frustum(), []);
@@ -378,6 +379,10 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     frustum.setFromProjectionMatrix(pv);
     const onScreen = frustum.intersectsSphere(sphere);
+    // distance culling (budget check, 8 Dec 2026): the whole fire beyond its draw distance, the seating and small props
+    // beyond the props distance
+    if (rootGroup.current) rootGroup.current.visible = d < tier.drawDistance + 10;
+    if (propsGroup.current) propsGroup.current.visible = d < tier.propsDistance;
     const near = onScreen && effects && d < tier.effectsDistance;
     // fewer particles with distance: full within 12 m, down to a third at the effects distance
     const share = Math.max(0.33, Math.min(1, 1 - (d - 12) / Math.max(1, tier.effectsDistance - 12) * 0.67));
@@ -393,17 +398,21 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
   });
 
   return (
-    <group name={`bonfire-${l.def.id}`} position={[l.x, gy, l.z]}>
+    <group ref={rootGroup} name={`bonfire-${l.def.id}`} position={[l.x, gy, l.z]}>
       <mesh geometry={ground.g} material={ground.mat} position={[-0, 0, 0]} name="bonfire-ground" renderOrder={-2} />
-      <primitive object={blobs} />
       {geo.wood && <mesh geometry={geo.wood} material={mats.wood} name="bonfire-wood" />}
       {geo.ring && <mesh geometry={geo.ring} material={mats.ring} name="bonfire-ring" />}
-      {geo.seatStones && <mesh geometry={geo.seatStones} material={mats.seatStone} name="bonfire-seat-stones" />}
-      {geo.kullu && <mesh geometry={geo.kullu} material={mats.kullu} name="bonfire-blanket-kullu" />}
-      {geo.gaddi && <mesh geometry={geo.gaddi} material={mats.gaddi} name="bonfire-blanket-gaddi" />}
       <mesh geometry={geo.coal} material={mats.coals} name="bonfire-coals" />
-      <primitive object={chunks} />
-      <primitive object={scatter} />
+      {/* the seating and small things: drawn within the props distance only (at 40+ m they are a few pixels) */}
+      <group ref={propsGroup} name="bonfire-props">
+        <primitive object={blobs} />
+        {geo.propWood && <mesh geometry={geo.propWood} material={mats.wood} name="bonfire-prop-wood" />}
+        {geo.seatStones && <mesh geometry={geo.seatStones} material={mats.seatStone} name="bonfire-seat-stones" />}
+        {geo.kullu && <mesh geometry={geo.kullu} material={mats.kullu} name="bonfire-blanket-kullu" />}
+        {geo.gaddi && <mesh geometry={geo.gaddi} material={mats.gaddi} name="bonfire-blanket-gaddi" />}
+        <primitive object={chunks} />
+        <primitive object={scatter} />
+      </group>
       {lanternPosts && <mesh geometry={lanternPosts} material={iron} />}
       {lanterns.length > 0 && <HangingLanterns spots={lanterns} />}
       {glowPts && <primitive object={glowPts} />}
