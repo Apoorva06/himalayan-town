@@ -471,5 +471,38 @@
       "256x256",
       "256x256"
     ]
+  },
+  "rock-scan-07": {
+    "bytes": 133700,
+    "triangles": 3194,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "rock-scan-09": {
+    "bytes": 124892,
+    "triangles": 2994,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
+  },
+  "pot-terracotta": {
+    "bytes": 92488,
+    "triangles": 3080,
+    "materials": 1,
+    "meshes": 1,
+    "textures": [
+      "512x512",
+      "512x512",
+      "512x512"
+    ]
   }
 }

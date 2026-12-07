@@ -18,6 +18,8 @@ const Playground = import.meta.env.DEV && params.has('stream')
     : null
 // Developer-only House of Fortune preview (/?venue=fortune on the dev server); dropped from the production build.
 const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
+// Developer-only Whispering Garden preview (/?venue=garden on the dev server); dropped from the production build.
+const GardenPreview = import.meta.env.DEV && params.get('venue') === 'garden' ? lazy(() => import('./dev/GardenPreview.tsx')) : null
 // Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
 const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
 // Developer-only square-trees preview (/?tree=1): the Christmas fir and the wishing cherry; dropped from production builds.
@@ -43,6 +45,7 @@ createRoot(document.getElementById('root')!).render(
       : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense>
       : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
-      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense> : <App />}
+      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense>
+      : GardenPreview ? <Suspense fallback={null}><GardenPreview /></Suspense> : <App />}
   </StrictMode>,
 )

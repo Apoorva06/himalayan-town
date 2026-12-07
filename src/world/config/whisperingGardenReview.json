@@ -1,0 +1,12 @@
+{
+  "comment": "Review of the Whispering Garden per element (Approve / Replace / Reject + note), written by the dev preview ?venue=garden through /__garden/review.",
+  "updated": "2026-12-05",
+  "items": {
+    "benches": { "verdict": "READY_FOR_REVIEW", "note": "" },
+    "stones": { "verdict": "READY_FOR_REVIEW", "note": "" },
+    "chair": { "verdict": "READY_FOR_REVIEW", "note": "" },
+    "lanterns": { "verdict": "READY_FOR_REVIEW", "note": "" },
+    "sign": { "verdict": "READY_FOR_REVIEW", "note": "" },
+    "plants": { "verdict": "READY_FOR_REVIEW", "note": "" }
+  }
+}
