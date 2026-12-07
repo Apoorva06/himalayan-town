@@ -38,10 +38,10 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `models/props/dresser-glazed.glb` | model | CC0-1.0: none (CC0) | 10397 | 512x512 | 0.27 | — | 10.23 | town (shared code) | https://polyhaven.com/a/vintage_cabinet_01 |
 | `models/props/espresso-lever.glb` | model | CC-BY-4.0: credit required: This work is based on "Willoughsby Coffee Maker 1" (https://sketchfab.com/3d-models/willoughsby-coffee-maker-1-f6d95cb77fe74da494e440d7a523e7da) by Kuba Wójcik (https://sketchfab.com/KWojcik) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 10668 | 1024x1024 | 0.55 | — | 17.16 | town (shared code) | https://sketchfab.com/3d-models/willoughsby-coffee-maker-1-f6d95cb77fe74da494e440d7a523e7da |
 | `models/props/jug-floral.glb` | model | CC0-1.0: none (CC0) | 3540 | 256x256 | 0.05 | — | 0.81 | mountainTable, town (shared code) | https://polyhaven.com/a/jug_01 |
-| `models/props/kahwa-cup.glb` | model | own-work: own-work | 302 | 256x256, 512x256 | 0.02 | — | 1.06 | not used yet | own-work |
+| `models/props/kahwa-cup.glb` | model | own-work: own-work | 302 | 256x256, 512x256 | 0.02 | — | 1.06 | town (shared code) | own-work |
 | `models/props/kahwa-service.glb` | model | own-work: own-work | 2014 | 1024x1024, 256x256, 512x256 | 0.10 | — | 6.68 | not used yet | own-work |
 | `models/props/lantern-brass.glb` | model | CC0-1.0: none (CC0) | 6445 | 512x512 | 0.16 | — | 4.46 | chitthiGhar, mountainTable, temple, town (shared code) | https://polyhaven.com/a/brass_diya_lantern |
-| `models/props/lantern-kerosene.glb` | model | CC0-1.0: none (CC0) | 8575 | 512x512 | 0.19 | — | 4.49 | mountainTable | https://polyhaven.com/a/Lantern_01 |
+| `models/props/lantern-kerosene.glb` | model | CC0-1.0: none (CC0) | 8575 | 512x512 | 0.19 | — | 4.49 | mountainTable, town (shared code) | https://polyhaven.com/a/Lantern_01 |
 | `models/props/milk-can.glb` | model | CC0-1.0: none (CC0) | 3624 | 256x256 | 0.05 | — | 0.81 | mountainTable | https://polyhaven.com/a/metal_jug |
 | `models/props/moka-pot.glb` | model | CC-BY-4.0: credit required: This work is based on "Moka Pot" (https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143) by Kuba Wójcik (https://sketchfab.com/KWojcik) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | 1774 | 512x512 | 0.09 | — | 4.26 | town (shared code) | https://sketchfab.com/3d-models/moka-pot-963c5f8b81c045fcab90387bf3aa5143 |
 | `models/props/oil-lamp.glb` | model | CC0-1.0: none (CC0) | 4326 | 256x256 | 0.08 | — | 1.89 | mountainTable | https://polyhaven.com/a/vintage_oil_lamp |
@@ -55,6 +55,9 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `models/props/plate-carved.glb` | model | CC0-1.0: none (CC0) | 2112 | 256x256 | 0.03 | — | 0.76 | mountainTable, shops | https://polyhaven.com/a/carved_wooden_plate |
 | `models/props/postcards.glb` | model | CC0-1.0: none (CC0) | 2720 | 512x512 | 0.08 | — | 2.90 | mountainTable, town (shared code) | https://polyhaven.com/a/postcard_set_01 |
 | `models/props/pot-brass.glb` | model | CC0-1.0: none (CC0) | 3760 | 256x256 | 0.05 | — | 0.82 | mountainTable, town (shared code) | https://polyhaven.com/a/brass_pot_01 |
+| `models/props/pot-terracotta.glb` | model | CC0-1.0: none (CC0) | 3080 | 512x512 | 0.09 | — | 4.29 | town (shared code) | https://polyhaven.com/a/planter_pot_clay |
+| `models/props/rock-scan-07.glb` | model | CC0-1.0: none (CC0) | 3194 | 512x512 | 0.13 | — | 4.29 | town (shared code) | https://polyhaven.com/a/rock_07 |
+| `models/props/rock-scan-09.glb` | model | CC0-1.0: none (CC0) | 2994 | 512x512 | 0.12 | — | 4.29 | town (shared code) | https://polyhaven.com/a/rock_09 |
 | `models/props/rocks-river.glb` | model | CC0-1.0: none (CC0) | 3572 | — | 0.05 | — | 0.10 | town (shared code) | https://polyhaven.com/a/rock_moss_set_01 |
 | `models/props/samovar-kashmiri.glb` | model | own-work: own-work | 3848 | 1024x1024, 128x128, 2048x1024, 512x256 | 0.21 | — | 17.68 | not used yet | own-work |
 | `models/props/santoor.glb` | model | own-work: own-work | 554 | 1024x512, 2048x1024 | 0.05 | — | 14.02 | not used yet | own-work |
@@ -127,6 +130,7 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `textures/weave-pile` | texture set | own-work: own-work | — | 512x512 | 0.22 | 0.25 | 1.05 | town (shared code) | own-work |
 | `textures/weave-plain` | texture set | own-work: own-work | — | 512x512 | 0.22 | 0.13 | 1.05 | town (shared code) | own-work |
 | `textures/weave-twill` | texture set | own-work: own-work | — | 512x512 | 0.19 | 0.18 | 1.05 | town (shared code) | own-work |
+| `textures/whispering-garden` | texture set | own-work: own-work | — | 1024x512, 256x256 | 0.07 | 0.15 | 1.40 | town (shared code) | own-work |
 | `textures/wishing-tree` | texture set | own-work: own-work | — | 1024x512 | 0.08 | — | 2.80 | town (shared code) | own-work |
 | `textures/wool-herringbone` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.04 | 0.71 | 4.19 | internationalCafe | https://polyhaven.com/a/poly_wool_herringbone |
 | `textures/wool-knit` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.20 | 0.71 | 4.19 | internationalCafe, town (shared code) | https://polyhaven.com/a/knitted_fleece |
@@ -318,10 +322,124 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `audio/fire/bonfire-large.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.14 | — | — | not used yet | https://freesound.org/people/HECKFRICKER/sounds/729396/ |
 | `audio/fire/bonfire-small.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | not used yet | https://freesound.org/people/ahriik/sounds/508110/ |
 | `audio/fire/bonfire-small.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.09 | — | — | not used yet | https://freesound.org/people/ahriik/sounds/508110/ |
+| `audio/fire/crackle-a-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-09.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-09.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-10.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-10.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-11.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-11.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-12.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-a-12.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563766/ |
+| `audio/fire/crackle-b-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-09.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-09.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-10.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-10.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-11.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-11.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-12.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-b-12.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/ID_23/sounds/680634/ |
+| `audio/fire/crackle-c-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-09.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-09.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-10.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-10.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-11.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-11.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-12.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/crackle-c-12.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/silencyo/sounds/81801/ |
+| `audio/fire/hiss-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
+| `audio/fire/hiss-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/florianreichelt/sounds/563012/ |
 | `audio/fire/lantern-hiss.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.16 | — | — | not used yet | https://freesound.org/people/clairinski/sounds/159386/ |
 | `audio/fire/lantern-hiss.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.08 | — | — | not used yet | https://freesound.org/people/clairinski/sounds/159386/ |
 | `audio/fire/match-strike.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/HunteR4708/sounds/256799/ |
 | `audio/fire/match-strike.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/HunteR4708/sounds/256799/ |
+| `audio/fire/pop-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-07.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-07.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-08.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-09.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-09.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-10.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/pop-10.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/YouMightLikeThis/sounds/785057/ |
+| `audio/fire/settle-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
+| `audio/fire/settle-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Ambient-X/sounds/660298/ |
 | `audio/footsteps/bridge-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
 | `audio/footsteps/bridge-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
 | `audio/footsteps/bridge-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/OBXJohn/sounds/253090/ |
@@ -528,8 +646,8 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `audio/ritual/fairy-appear.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
 | `audio/ritual/fairy-vanish.mp3` | audio | own-work: own-work | — | — | 0.04 | — | — | not used yet | own-work |
 | `audio/ritual/fairy-vanish.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
-| `audio/ritual/lantern-glow.mp3` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
-| `audio/ritual/lantern-glow.webm` | audio | own-work: own-work | — | — | 0.01 | — | — | not used yet | own-work |
+| `audio/ritual/lantern-glow.mp3` | audio | own-work: own-work | — | — | 0.01 | — | — | town (shared code) | own-work |
+| `audio/ritual/lantern-glow.webm` | audio | own-work: own-work | — | — | 0.01 | — | — | town (shared code) | own-work |
 | `audio/ritual/wish-bloom.mp3` | audio | own-work: own-work | — | — | 0.04 | — | — | not used yet | own-work |
 | `audio/ritual/wish-bloom.webm` | audio | own-work: own-work | — | — | 0.03 | — | — | not used yet | own-work |
 | `audio/ritual/wish-write.mp3` | audio | own-work: own-work | — | — | 0.02 | — | — | not used yet | own-work |
@@ -608,6 +726,16 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `models/vegetation/willow.glb` | model | own-work: own-work | 5596 | — | 0.11 | — | 0.26 | town (shared code) | own-work |
 | `models/vegetation/wishcherry.glb` | model | own-work: own-work | 8440 | — | 0.15 | — | 0.39 | material playground (tool), town (shared code) | own-work |
 | `models/vegetation/xmasfir.glb` | model | own-work: own-work | 70155 | — | 1.17 | — | 3.58 | material playground (tool), town (shared code) | own-work |
+| `terrain/A/classes.png` | texture | own-work: own-work | — | 512x512 | 0.01 | — | 1.40 | town (shared code) | own-work |
+| `terrain/A/far.png` | data | own-work: own-work | — | — | 0.05 | — | — | houseOfFortune, material playground (tool), shops, town (shared code) | own-work |
+| `terrain/A/ground.png` | texture | own-work: own-work | — | 512x512 | 0.20 | — | 1.40 | town (shared code) | own-work |
+| `terrain/A/height.png` | data | own-work: own-work | — | — | 0.22 | — | — | town (shared code) | own-work |
+| `terrain/A/splat.png` | texture | own-work: own-work | — | 512x512 | 0.06 | — | 1.40 | town (shared code) | own-work |
+| `terrain/B/classes.png` | texture | own-work: own-work | — | 512x512 | 0.01 | — | 1.40 | town (shared code) | own-work |
+| `terrain/B/far.png` | data | own-work: own-work | — | — | 0.05 | — | — | houseOfFortune, material playground (tool), shops, town (shared code) | own-work |
+| `terrain/B/ground.png` | texture | own-work: own-work | — | 512x512 | 0.21 | — | 1.40 | town (shared code) | own-work |
+| `terrain/B/height.png` | data | own-work: own-work | — | — | 0.22 | — | — | town (shared code) | own-work |
+| `terrain/B/splat.png` | texture | own-work: own-work | — | 512x512 | 0.06 | — | 1.40 | town (shared code) | own-work |
 | `textures/cafe-international` | texture set | own-work: own-work | — | 1024x1024, 2048x256, 512x512 | 0.15 | — | 9.79 | internationalCafe | own-work |
 | `venues/kashmiri/lightmap.webp` | texture | own-work: own-work | — | 2048x2048 | 0.66 | — | 22.37 | town (shared code) | own-work |
 | `venues/kashmiri/venue.glb` | model | own-work: own-work | 113681 | 1024x1024, 1024x512, 128x128, 128x222, 2048x1024, 220x1144, 252x2048, 256x256, 256x512, 32x16, 400x260, 512x256, 512x512, 528x737, 580x550, 935x281 | 3.88 | — | 76.51 | town (shared code) | own-work |

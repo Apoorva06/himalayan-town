@@ -57,6 +57,22 @@ Names are Mixamo's search names; pick the closest-looking result when several ex
 | ☐ | `praying.fbx` | Praying | — | temple prayer |
 | ☐ | `dancing_folk.fbx` | a slow, calm folk or circle dance (search "folk dance"); skip if nothing is calm | ✓ | Nati base only if one fits (the Nati most likely needs mocap) |
 
+## Bonfire (7 Dec 2026): seated by the fire
+Same settings as above: FBX Binary, **Without Skin**, **30 fps**, Keyframe Reduction none; none of these move, so
+**In Place** does not apply (leave it unticked; tick it only if Mixamo shows the box). The bonfire plays them through
+`src/world/bonfire/clips.ts` (BONFIRE_CLIPS): once packed into the library each replaces its hand-keyed stand-in by name.
+Rows marked P1 above are also needed here (download once).
+| ☐ | File name | Search on Mixamo | In place | Replaces |
+|---|---|---|---|---|
+| ☐ | `stand_to_sit.fbx` (P1) | Stand To Sit | — | sit.down (bench, log, stone) |
+| ☐ | `sit_to_stand.fbx` (P1) | Sit To Stand | — | stand.up (today: sit-down reversed) |
+| ☐ | `sitting_idle.fbx` (P1) | Sitting Idle | — | fire.idle.* (seated idle) |
+| ☐ | `fire_sitting_idle_2.fbx` | Sitting Idle (a second, different variant) | — | idle variety (weight shifts) |
+| ☐ | `sitting_talking.fbx` (P1) | Sitting Talking | — | conversation by the fire (later) |
+| ☐ | `fire_sitting_drinking.fbx` | search "Sitting Drinking"; if none, `drinking.fbx` (P1, Drinking) | — | fire.chai.* |
+| ☐ | `fire_warm_hands.fbx` | search "warming hands" or "cold"; skip if nothing fits | — | fire.hands.* |
+| ☐ | `fire_rub_hands.fbx` | search "rubbing hands"; skip if nothing fits | — | fire.rub.* |
+
 ## Not on Mixamo (hand-keyed here, or needing mocap)
 namaste, holding / drinking from a kulhad, crushing ginger, pouring from a kettle or samovar, santoor, bansuri,
 dhol (Himachali style), wax sealing, folding a letter, tarot spread and flip, drawing a token, tying a ribbon,

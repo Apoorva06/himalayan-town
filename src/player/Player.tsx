@@ -1,23 +1,28 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Avatar } from './Avatar';
-import { input, player } from './input';
+import { input, player, playerMotion } from './input';
+import { seatStep } from './seat';
 import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
-import { bakeStep, escapeFrom, helpAxes, inPocket } from '../nav/walkHelp';
+import { bakeStep, escapeFrom, helpAxes, inPocket, requestStop } from '../nav/walkHelp';
 import { applyShot } from './cameraShot';
 import { followGround, groundHeight } from '../physics/ground';
 import { terrainFrame } from '../world/terrain/terrain';
 import { MOVEMENT } from '../world/config/movement';
-import { POSE, TEST } from '../app/testMode';
+import { PARAMS, POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
 import { cafeView } from '../world/buildings/mountainTable/view';
 import { icView } from '../world/buildings/internationalCafe/view';
 import { stepCamera, EYE, type CameraState } from './cameraRig';
 import { useSettings } from '../app/settings/store';
 
+// the rigged body (bonfire brief: sitting and gestures need a skeleton): on in the town with the bonfires (8 Dec 2026);
+// &bonfire=0 (or &body=box) gives the earlier box avatar
+const RIG = PARAMS.get('town') === 'new' ? PARAMS.get('bonfire') !== '0' && PARAMS.get('body') !== 'box' : PARAMS.get('body') === 'rig';
+const RigBody = RIG ? lazy(() => import('./RigBody').then((m) => ({ default: m.RigBody }))) : null;
 
 export function Player() {
   const rig = useRef<CameraState>({ pos: { x: 0, y: EYE, z: 0 }, swing: 0, room: null, mode: 'close' });
@@ -59,18 +64,21 @@ export function Player() {
     const forward = Math.max(-1, Math.min(1, axes.forward));
     const turn = Math.max(-1, Math.min(1, axes.turn));
     // speeds, easing and turning from src/world/config/movement.ts (stabilisation C1)
-    motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
-    player.heading += motion.current.turn * dt;
+    // sitting (seat.ts): the seat holds the body; any movement input stands up smoothly first
+    const seated = seatStep(dt, Math.abs(input.forward + input.joyForward) > 0.01 || Math.abs(input.turn + input.joyTurn) > 0.01);
+    if (seated) { player.x = seated.x; player.z = seated.z; player.heading = seated.heading; motion.current = { speed: 0, turn: 0 }; requestStop(); } // sitting ends a continuous walk
+    else motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
+    if (!seated) player.heading += motion.current.turn * dt;
     const speed = motion.current.speed;
     // stuck inside something (a venue loaded round the visitor, a moved building): step out to the nearest free spot (C2)
-    if (frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
+    if (!seated && frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
     // zero stuck spots (7 Dec 2026): if the visitor means to move (keys, a route, a continuous walk) but has not got
     // anywhere for 1.5 s, or stands in a pocket of the map one cannot walk out of, ease them (0.35 s, not a jump) to the
     // nearest open spot of the town's walkable area
-    const trying = Math.abs(axes.forward) > 0.05;
+    const trying = !seated && Math.abs(axes.forward) > 0.05;
     stuckT.current = trying && Math.hypot(player.x - lastPos.current.x, player.z - lastPos.current.z) < 0.02 * Math.max(1, dt * 60) ? stuckT.current + dt : 0;
     lastPos.current = { x: player.x, z: player.z };
-    if (!nudge.current && (stuckT.current > 1.5 || (frameNo.current % 30 === 0 && (inPocket(player.x, player.z) || blocked(player.x, player.z))))) {
+    if (!seated && !nudge.current && (stuckT.current > 1.5 || (frameNo.current % 30 === 0 && (inPocket(player.x, player.z) || blocked(player.x, player.z))))) {
       const to = escapeFrom(player.x, player.z);
       if (to && Math.hypot(to[0] - player.x, to[1] - player.z) > 0.05) nudge.current = { from: [player.x, player.z], to, t: 0 };
       stuckT.current = 0;
@@ -81,15 +89,18 @@ export function Player() {
       player.x = n.from[0] + (n.to[0] - n.from[0]) * k; player.z = n.from[1] + (n.to[1] - n.from[1]) * k;
       if (n.t >= 1) nudge.current = null;
     }
-    const nx = player.x + Math.sin(player.heading) * speed * dt;
-    const nz = player.z + Math.cos(player.heading) * speed * dt;
-    // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
-    [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
+    if (!seated) {
+      const nx = player.x + Math.sin(player.heading) * speed * dt;
+      const nz = player.z + Math.cos(player.heading) * speed * dt;
+      // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
+      [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
+    }
 
     // the ground under the visitor (fix 9: temple steps and platform, later terrain), followed smoothly
     groundY.current = followGround(groundY.current, groundHeight(player.x, player.z), dt);
     const gy = groundY.current;
     terrainFrame.playerGround = gy; // W01: the town camera's hillside and building checks count from here
+    playerMotion.speed = speed; playerMotion.groundY = gy;
     body.current.position.set(player.x, gy, player.z);
     body.current.rotation.y = player.heading;
 
@@ -130,7 +141,8 @@ export function Player() {
 
   return (
     <group ref={body}>
-      <Avatar legL={legL} legR={legR} />
+      <group visible={!RigBody}><Avatar legL={legL} legR={legR} /></group>
+      {RigBody && <Suspense fallback={null}><RigBody /></Suspense>}
     </group>
   );
 }

@@ -38,6 +38,8 @@ const TownLife = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLife')) : nu
 const TownLifeUi = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLifeUi')) : null;
 // [travel hook] quick travel + the wishing guide (worktree-travel): on by default (user approval 7 Dec 2026); &travel=0 hides it
 const TravelUi = PARAMS.get('travel') !== '0' ? lazy(() => import('../../ui/travel/TravelUi')) : null;
+// the bonfires' sit and gesture prompts (on with the fires; &bonfire=0 off)
+const SeatPrompts = PARAMS.get('bonfire') !== '0' ? lazy(() => import('../bonfire/SeatInteraction').then((m) => ({ default: m.SeatPrompts }))) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -151,6 +153,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
       {revealed && TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
+      {SeatPrompts && revealed && <Suspense fallback={null}><SeatPrompts /></Suspense>}
     </>
   );
 }

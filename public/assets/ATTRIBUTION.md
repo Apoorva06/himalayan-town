@@ -1406,6 +1406,582 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: own-work
 - Changes: Synthesised with numpy by tools/audio/synth.py (ui_confirm), own design.
 
+## audio-crackle-a-01-mp3
+
+- File: `audio/fire/crackle-a-01.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-01-webm
+
+- File: `audio/fire/crackle-a-01.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-02-mp3
+
+- File: `audio/fire/crackle-a-02.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-02-webm
+
+- File: `audio/fire/crackle-a-02.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-03-mp3
+
+- File: `audio/fire/crackle-a-03.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-03-webm
+
+- File: `audio/fire/crackle-a-03.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-04-mp3
+
+- File: `audio/fire/crackle-a-04.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-04-webm
+
+- File: `audio/fire/crackle-a-04.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-05-mp3
+
+- File: `audio/fire/crackle-a-05.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-05-webm
+
+- File: `audio/fire/crackle-a-05.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-06-mp3
+
+- File: `audio/fire/crackle-a-06.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-06-webm
+
+- File: `audio/fire/crackle-a-06.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-07-mp3
+
+- File: `audio/fire/crackle-a-07.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-07-webm
+
+- File: `audio/fire/crackle-a-07.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-08-mp3
+
+- File: `audio/fire/crackle-a-08.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-08-webm
+
+- File: `audio/fire/crackle-a-08.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-09-mp3
+
+- File: `audio/fire/crackle-a-09.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-09-webm
+
+- File: `audio/fire/crackle-a-09.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-10-mp3
+
+- File: `audio/fire/crackle-a-10.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-10-webm
+
+- File: `audio/fire/crackle-a-10.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-11-mp3
+
+- File: `audio/fire/crackle-a-11.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-11-webm
+
+- File: `audio/fire/crackle-a-11.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-a-12-mp3
+
+- File: `audio/fire/crackle-a-12.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-a-12-webm
+
+- File: `audio/fire/crackle-a-12.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563766/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-01-mp3
+
+- File: `audio/fire/crackle-b-01.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-01-webm
+
+- File: `audio/fire/crackle-b-01.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-02-mp3
+
+- File: `audio/fire/crackle-b-02.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-02-webm
+
+- File: `audio/fire/crackle-b-02.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-03-mp3
+
+- File: `audio/fire/crackle-b-03.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-03-webm
+
+- File: `audio/fire/crackle-b-03.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-04-mp3
+
+- File: `audio/fire/crackle-b-04.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-04-webm
+
+- File: `audio/fire/crackle-b-04.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-05-mp3
+
+- File: `audio/fire/crackle-b-05.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-05-webm
+
+- File: `audio/fire/crackle-b-05.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-06-mp3
+
+- File: `audio/fire/crackle-b-06.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-06-webm
+
+- File: `audio/fire/crackle-b-06.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-07-mp3
+
+- File: `audio/fire/crackle-b-07.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-07-webm
+
+- File: `audio/fire/crackle-b-07.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-08-mp3
+
+- File: `audio/fire/crackle-b-08.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-08-webm
+
+- File: `audio/fire/crackle-b-08.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-09-mp3
+
+- File: `audio/fire/crackle-b-09.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-09-webm
+
+- File: `audio/fire/crackle-b-09.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-10-mp3
+
+- File: `audio/fire/crackle-b-10.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-10-webm
+
+- File: `audio/fire/crackle-b-10.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-11-mp3
+
+- File: `audio/fire/crackle-b-11.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-11-webm
+
+- File: `audio/fire/crackle-b-11.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-b-12-mp3
+
+- File: `audio/fire/crackle-b-12.mp3`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-b-12-webm
+
+- File: `audio/fire/crackle-b-12.webm`
+- Author: ID_23
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/ID_23/sounds/680634/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-01-mp3
+
+- File: `audio/fire/crackle-c-01.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-01-webm
+
+- File: `audio/fire/crackle-c-01.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-02-mp3
+
+- File: `audio/fire/crackle-c-02.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-02-webm
+
+- File: `audio/fire/crackle-c-02.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-03-mp3
+
+- File: `audio/fire/crackle-c-03.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-03-webm
+
+- File: `audio/fire/crackle-c-03.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-04-mp3
+
+- File: `audio/fire/crackle-c-04.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-04-webm
+
+- File: `audio/fire/crackle-c-04.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-05-mp3
+
+- File: `audio/fire/crackle-c-05.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-05-webm
+
+- File: `audio/fire/crackle-c-05.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-06-mp3
+
+- File: `audio/fire/crackle-c-06.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-06-webm
+
+- File: `audio/fire/crackle-c-06.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-07-mp3
+
+- File: `audio/fire/crackle-c-07.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-07-webm
+
+- File: `audio/fire/crackle-c-07.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-08-mp3
+
+- File: `audio/fire/crackle-c-08.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-08-webm
+
+- File: `audio/fire/crackle-c-08.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-09-mp3
+
+- File: `audio/fire/crackle-c-09.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-09-webm
+
+- File: `audio/fire/crackle-c-09.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-10-mp3
+
+- File: `audio/fire/crackle-c-10.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-10-webm
+
+- File: `audio/fire/crackle-c-10.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-11-mp3
+
+- File: `audio/fire/crackle-c-11.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-11-webm
+
+- File: `audio/fire/crackle-c-11.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-crackle-c-12-mp3
+
+- File: `audio/fire/crackle-c-12.mp3`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-crackle-c-12-webm
+
+- File: `audio/fire/crackle-c-12.webm`
+- Author: silencyo
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/silencyo/sounds/81801/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
 ## audio-cup-saucer-mp3
 
 - File: `audio/cafe/cup-saucer.mp3`
@@ -1773,6 +2349,86 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://freesound.org/people/alienistcog/sounds/219272/
 - Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, looped with a crossfade, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-hiss-01-mp3
+
+- File: `audio/fire/hiss-01.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-hiss-01-webm
+
+- File: `audio/fire/hiss-01.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-hiss-02-mp3
+
+- File: `audio/fire/hiss-02.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-hiss-02-webm
+
+- File: `audio/fire/hiss-02.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-hiss-03-mp3
+
+- File: `audio/fire/hiss-03.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-hiss-03-webm
+
+- File: `audio/fire/hiss-03.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-hiss-04-mp3
+
+- File: `audio/fire/hiss-04.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-hiss-04-webm
+
+- File: `audio/fire/hiss-04.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-hiss-05-mp3
+
+- File: `audio/fire/hiss-05.mp3`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-hiss-05-webm
+
+- File: `audio/fire/hiss-05.webm`
+- Author: florianreichelt
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/florianreichelt/sounds/563012/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
 
 ## audio-kettle-boil-mp3
 
@@ -2254,6 +2910,166 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://freesound.org/people/IENBA/sounds/755250/
 - Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
 
+## audio-pop-01-mp3
+
+- File: `audio/fire/pop-01.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-01-webm
+
+- File: `audio/fire/pop-01.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-02-mp3
+
+- File: `audio/fire/pop-02.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-02-webm
+
+- File: `audio/fire/pop-02.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-03-mp3
+
+- File: `audio/fire/pop-03.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-03-webm
+
+- File: `audio/fire/pop-03.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-04-mp3
+
+- File: `audio/fire/pop-04.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-04-webm
+
+- File: `audio/fire/pop-04.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-05-mp3
+
+- File: `audio/fire/pop-05.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-05-webm
+
+- File: `audio/fire/pop-05.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-06-mp3
+
+- File: `audio/fire/pop-06.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-06-webm
+
+- File: `audio/fire/pop-06.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-07-mp3
+
+- File: `audio/fire/pop-07.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-07-webm
+
+- File: `audio/fire/pop-07.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-08-mp3
+
+- File: `audio/fire/pop-08.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-08-webm
+
+- File: `audio/fire/pop-08.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-09-mp3
+
+- File: `audio/fire/pop-09.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-09-webm
+
+- File: `audio/fire/pop-09.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-pop-10-mp3
+
+- File: `audio/fire/pop-10.mp3`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-pop-10-webm
+
+- File: `audio/fire/pop-10.webm`
+- Author: YouMightLikeThis
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/YouMightLikeThis/sounds/785057/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
 ## audio-pour-chai-mp3
 
 - File: `audio/cafe/pour-chai.mp3`
@@ -2317,6 +3133,102 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: CC0-1.0
 - Source: https://freesound.org/people/bolkmar/sounds/451287/
 - Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, looped with a crossfade, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-settle-01-mp3
+
+- File: `audio/fire/settle-01.mp3`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-settle-01-webm
+
+- File: `audio/fire/settle-01.webm`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-settle-02-mp3
+
+- File: `audio/fire/settle-02.mp3`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-settle-02-webm
+
+- File: `audio/fire/settle-02.webm`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-settle-03-mp3
+
+- File: `audio/fire/settle-03.mp3`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-settle-03-webm
+
+- File: `audio/fire/settle-03.webm`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-settle-04-mp3
+
+- File: `audio/fire/settle-04.mp3`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-settle-04-webm
+
+- File: `audio/fire/settle-04.webm`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-settle-05-mp3
+
+- File: `audio/fire/settle-05.mp3`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-settle-05-webm
+
+- File: `audio/fire/settle-05.webm`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
+
+## audio-settle-06-mp3
+
+- File: `audio/fire/settle-06.mp3`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to MP3 by tools/audio/process.py.
+
+## audio-settle-06-webm
+
+- File: `audio/fire/settle-06.webm`
+- Author: Ambient-X
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Ambient-X/sounds/660298/
+- Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
 
 ## audio-singing_bowl-mp3
 

@@ -116,7 +116,13 @@
 
     {"id": "ui.click", "cat": "ui", "kind": "oneshot", "synth": "ui_click", "variants": 3, "ch": 1, "lufs": -32, "col": ["ui"], "title": "Very soft click (wood tick)"},
     {"id": "ui.confirm", "cat": "ui", "kind": "oneshot", "synth": "ui_confirm", "ch": 1, "lufs": -32, "col": ["ui"], "title": "Soft confirm (two warm notes)"},
-    {"id": "ui.toggle", "cat": "ui", "kind": "oneshot", "synth": "ui_toggle", "ch": 1, "lufs": -34, "col": ["ui"], "title": "Soft toggle"}
+    {"id": "ui.toggle", "cat": "ui", "kind": "oneshot", "synth": "ui_toggle", "ch": 1, "lufs": -34, "col": ["ui"], "title": "Soft toggle"},
+    {"id": "fire.crackle.a", "cat": "fire", "kind": "pool", "fs": 563766, "pool": {"count": 12, "len": 0.45}, "ch": 1, "hp": 160, "lufs": -30, "col": ["bonfire", "spring"], "cap": "[fire crackles]", "title": "Fire crackle one-shots (pool A)"},
+    {"id": "fire.crackle.b", "cat": "fire", "kind": "pool", "fs": 680634, "pool": {"count": 12, "len": 0.45}, "ch": 1, "hp": 160, "lufs": -30, "col": ["bonfire", "spring"], "cap": "[fire crackles]", "title": "Fire crackle one-shots (pool B)"},
+    {"id": "fire.crackle.c", "cat": "fire", "kind": "pool", "fs": 81801, "pool": {"count": 12, "len": 0.4}, "ch": 1, "hp": 160, "lufs": -30, "col": ["bonfire", "spring"], "cap": "[fire crackles]", "title": "Fire crackle one-shots (pool C, close)"},
+    {"id": "fire.pop", "cat": "fire", "kind": "pool", "fs": 785057, "pool": {"count": 10, "len": 0.6}, "ch": 1, "hp": 120, "lufs": -27, "col": ["bonfire", "spring"], "cap": "[a log pops]", "title": "Pinewood pops"},
+    {"id": "fire.settle", "cat": "fire", "kind": "pool", "fs": 660298, "pool": {"count": 6, "len": 1.4}, "ch": 1, "hp": 70, "lufs": -31, "col": ["bonfire", "spring"], "cap": "[a log settles]", "title": "Log settling (wood knocks in the fire)"},
+    {"id": "fire.hiss", "cat": "fire", "kind": "pool", "fs": 563012, "pool": {"count": 5, "len": 2.4}, "ch": 1, "hp": 300, "lufs": -34, "col": ["bonfire", "spring"], "cap": "[sap hisses]", "title": "Sap hiss and sizzle"}
   ],
   "slots": [
     {"id": "music.slot.arrival_flute", "cat": "music", "title": "PLACEHOLDER: pahari flute (arrival)", "col": ["square"]},

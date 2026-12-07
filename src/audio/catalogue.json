@@ -4430,6 +4430,702 @@
           "truePeak": -9.3
         }
       ]
+    },
+    {
+      "id": "fire.crackle.a",
+      "category": "fire",
+      "kind": "pool",
+      "title": "Fire crackle one-shots (pool A)",
+      "caption": "[fire crackles]",
+      "collections": [
+        "bonfire",
+        "spring"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "florianreichelt",
+        "url": "https://freesound.org/people/florianreichelt/sounds/563766/",
+        "title": "fire crackles"
+      },
+      "variants": [
+        {
+          "file": "audio/fire/crackle-a-01",
+          "dur": 0.45,
+          "bytes": {
+            "webm": 2377,
+            "mp3": 4076
+          },
+          "lufs": -30.0,
+          "truePeak": -8.2
+        },
+        {
+          "file": "audio/fire/crackle-a-02",
+          "dur": 0.175,
+          "bytes": {
+            "webm": 1262,
+            "mp3": 1964
+          },
+          "lufs": -30.0,
+          "truePeak": -9.3
+        },
+        {
+          "file": "audio/fire/crackle-a-03",
+          "dur": 0.45,
+          "bytes": {
+            "webm": 2392,
+            "mp3": 4076
+          },
+          "lufs": -30.0,
+          "truePeak": -10.2
+        },
+        {
+          "file": "audio/fire/crackle-a-04",
+          "dur": 0.45,
+          "bytes": {
+            "webm": 2341,
+            "mp3": 4076
+          },
+          "lufs": -30.0,
+          "truePeak": -10.8
+        },
+        {
+          "file": "audio/fire/crackle-a-05",
+          "dur": 0.295,
+          "bytes": {
+            "webm": 1744,
+            "mp3": 2924
+          },
+          "lufs": -30.0,
+          "truePeak": -11.0
+        },
+        {
+          "file": "audio/fire/crackle-a-06",
+          "dur": 0.395,
+          "bytes": {
+            "webm": 2193,
+            "mp3": 3692
+          },
+          "lufs": -30.0,
+          "truePeak": -8.0
+        },
+        {
+          "file": "audio/fire/crackle-a-07",
+          "dur": 0.335,
+          "bytes": {
+            "webm": 1961,
+            "mp3": 3116
+          },
+          "lufs": -30.0,
+          "truePeak": -10.6
+        },
+        {
+          "file": "audio/fire/crackle-a-08",
+          "dur": 0.235,
+          "bytes": {
+            "webm": 1533,
+            "mp3": 2348
+          },
+          "lufs": -30.0,
+          "truePeak": -5.6
+        },
+        {
+          "file": "audio/fire/crackle-a-09",
+          "dur": 0.095,
+          "bytes": {
+            "webm": 974,
+            "mp3": 1196
+          },
+          "lufs": -30.0,
+          "truePeak": -8.9
+        },
+        {
+          "file": "audio/fire/crackle-a-10",
+          "dur": 0.45,
+          "bytes": {
+            "webm": 2406,
+            "mp3": 4076
+          },
+          "lufs": -30.0,
+          "truePeak": -9.1
+        },
+        {
+          "file": "audio/fire/crackle-a-11",
+          "dur": 0.115,
+          "bytes": {
+            "webm": 1031,
+            "mp3": 1388
+          },
+          "lufs": -30.0,
+          "truePeak": -9.5
+        },
+        {
+          "file": "audio/fire/crackle-a-12",
+          "dur": 0.125,
+          "bytes": {
+            "webm": 1052,
+            "mp3": 1580
+          },
+          "lufs": -30.0,
+          "truePeak": -9.4
+        }
+      ]
+    },
+    {
+      "id": "fire.crackle.b",
+      "category": "fire",
+      "kind": "pool",
+      "title": "Fire crackle one-shots (pool B)",
+      "caption": "[fire crackles]",
+      "collections": [
+        "bonfire",
+        "spring"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "ID_23",
+        "url": "https://freesound.org/people/ID_23/sounds/680634/",
+        "title": "Fire Crackles.WAV"
+      },
+      "variants": [
+        {
+          "file": "audio/fire/crackle-b-01",
+          "dur": 0.28,
+          "bytes": {
+            "webm": 1589,
+            "mp3": 2732
+          },
+          "lufs": -31.6,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/crackle-b-02",
+          "dur": 0.155,
+          "bytes": {
+            "webm": 1105,
+            "mp3": 1772
+          },
+          "lufs": -30.0,
+          "truePeak": -2.6
+        },
+        {
+          "file": "audio/fire/crackle-b-03",
+          "dur": 0.45,
+          "bytes": {
+            "webm": 2105,
+            "mp3": 4076
+          },
+          "lufs": -30.0,
+          "truePeak": -2.3
+        },
+        {
+          "file": "audio/fire/crackle-b-04",
+          "dur": 0.23,
+          "bytes": {
+            "webm": 1380,
+            "mp3": 2348
+          },
+          "lufs": -30.0,
+          "truePeak": -2.7
+        },
+        {
+          "file": "audio/fire/crackle-b-05",
+          "dur": 0.145,
+          "bytes": {
+            "webm": 1077,
+            "mp3": 1772
+          },
+          "lufs": -30.0,
+          "truePeak": -5.7
+        },
+        {
+          "file": "audio/fire/crackle-b-06",
+          "dur": 0.22,
+          "bytes": {
+            "webm": 1337,
+            "mp3": 2348
+          },
+          "lufs": -30.0,
+          "truePeak": -2.9
+        },
+        {
+          "file": "audio/fire/crackle-b-07",
+          "dur": 0.095,
+          "bytes": {
+            "webm": 887,
+            "mp3": 1196
+          },
+          "lufs": -30.0,
+          "truePeak": -2.4
+        },
+        {
+          "file": "audio/fire/crackle-b-08",
+          "dur": 0.23,
+          "bytes": {
+            "webm": 1370,
+            "mp3": 2348
+          },
+          "lufs": -30.0,
+          "truePeak": -3.2
+        },
+        {
+          "file": "audio/fire/crackle-b-09",
+          "dur": 0.2,
+          "bytes": {
+            "webm": 1283,
+            "mp3": 2156
+          },
+          "lufs": -30.8,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/crackle-b-10",
+          "dur": 0.2,
+          "bytes": {
+            "webm": 1285,
+            "mp3": 2156
+          },
+          "lufs": -30.0,
+          "truePeak": -3.0
+        },
+        {
+          "file": "audio/fire/crackle-b-11",
+          "dur": 0.22,
+          "bytes": {
+            "webm": 1370,
+            "mp3": 2348
+          },
+          "lufs": -30.0,
+          "truePeak": -2.5
+        },
+        {
+          "file": "audio/fire/crackle-b-12",
+          "dur": 0.1,
+          "bytes": {
+            "webm": 895,
+            "mp3": 1388
+          },
+          "lufs": -30.0,
+          "truePeak": -4.1
+        }
+      ]
+    },
+    {
+      "id": "fire.crackle.c",
+      "category": "fire",
+      "kind": "pool",
+      "title": "Fire crackle one-shots (pool C, close)",
+      "caption": "[fire crackles]",
+      "collections": [
+        "bonfire",
+        "spring"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "silencyo",
+        "url": "https://freesound.org/people/silencyo/sounds/81801/",
+        "title": "Silencyo_CC_Fire in Fireplace_Close Up_Reverberant2.aif"
+      },
+      "variants": [
+        {
+          "file": "audio/fire/crackle-c-01",
+          "dur": 0.4,
+          "bytes": {
+            "webm": 2217,
+            "mp3": 3692
+          },
+          "lufs": -30.0,
+          "truePeak": -3.0
+        },
+        {
+          "file": "audio/fire/crackle-c-02",
+          "dur": 0.4,
+          "bytes": {
+            "webm": 2163,
+            "mp3": 3692
+          },
+          "lufs": -30.0,
+          "truePeak": -4.3
+        },
+        {
+          "file": "audio/fire/crackle-c-03",
+          "dur": 0.195,
+          "bytes": {
+            "webm": 1354,
+            "mp3": 2156
+          },
+          "lufs": -30.0,
+          "truePeak": -5.1
+        },
+        {
+          "file": "audio/fire/crackle-c-04",
+          "dur": 0.135,
+          "bytes": {
+            "webm": 1100,
+            "mp3": 1580
+          },
+          "lufs": -30.7,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/crackle-c-05",
+          "dur": 0.275,
+          "bytes": {
+            "webm": 1657,
+            "mp3": 2732
+          },
+          "lufs": -30.0,
+          "truePeak": -1.8
+        },
+        {
+          "file": "audio/fire/crackle-c-06",
+          "dur": 0.095,
+          "bytes": {
+            "webm": 946,
+            "mp3": 1196
+          },
+          "lufs": -30.0,
+          "truePeak": -1.9
+        },
+        {
+          "file": "audio/fire/crackle-c-07",
+          "dur": 0.4,
+          "bytes": {
+            "webm": 2180,
+            "mp3": 3692
+          },
+          "lufs": -30.1,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/crackle-c-08",
+          "dur": 0.235,
+          "bytes": {
+            "webm": 1524,
+            "mp3": 2348
+          },
+          "lufs": -30.0,
+          "truePeak": -4.3
+        },
+        {
+          "file": "audio/fire/crackle-c-09",
+          "dur": 0.265,
+          "bytes": {
+            "webm": 1579,
+            "mp3": 2732
+          },
+          "lufs": -30.2,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/crackle-c-10",
+          "dur": 0.4,
+          "bytes": {
+            "webm": 2155,
+            "mp3": 3692
+          },
+          "lufs": -30.0,
+          "truePeak": -3.8
+        },
+        {
+          "file": "audio/fire/crackle-c-11",
+          "dur": 0.4,
+          "bytes": {
+            "webm": 2226,
+            "mp3": 3692
+          },
+          "lufs": -31.5,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/crackle-c-12",
+          "dur": 0.275,
+          "bytes": {
+            "webm": 1661,
+            "mp3": 2732
+          },
+          "lufs": -33.3,
+          "truePeak": -1.5
+        }
+      ]
+    },
+    {
+      "id": "fire.pop",
+      "category": "fire",
+      "kind": "pool",
+      "title": "Pinewood pops",
+      "caption": "[a log pops]",
+      "collections": [
+        "bonfire",
+        "spring"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "YouMightLikeThis",
+        "url": "https://freesound.org/people/YouMightLikeThis/sounds/785057/",
+        "title": "Pinewood fire pops"
+      },
+      "variants": [
+        {
+          "file": "audio/fire/pop-01",
+          "dur": 0.6,
+          "bytes": {
+            "webm": 2835,
+            "mp3": 5228
+          },
+          "lufs": -30.6,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/pop-02",
+          "dur": 0.6,
+          "bytes": {
+            "webm": 2809,
+            "mp3": 5228
+          },
+          "lufs": -28.7,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/pop-03",
+          "dur": 0.4,
+          "bytes": {
+            "webm": 2043,
+            "mp3": 3692
+          },
+          "lufs": -29.3,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/pop-04",
+          "dur": 0.6,
+          "bytes": {
+            "webm": 2930,
+            "mp3": 5228
+          },
+          "lufs": -27.1,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/pop-05",
+          "dur": 0.195,
+          "bytes": {
+            "webm": 1369,
+            "mp3": 2156
+          },
+          "lufs": -27.0,
+          "truePeak": -5.6
+        },
+        {
+          "file": "audio/fire/pop-06",
+          "dur": 0.175,
+          "bytes": {
+            "webm": 1259,
+            "mp3": 1964
+          },
+          "lufs": -27.0,
+          "truePeak": -2.4
+        },
+        {
+          "file": "audio/fire/pop-07",
+          "dur": 0.23,
+          "bytes": {
+            "webm": 1400,
+            "mp3": 2348
+          },
+          "lufs": -27.0,
+          "truePeak": -2.5
+        },
+        {
+          "file": "audio/fire/pop-08",
+          "dur": 0.395,
+          "bytes": {
+            "webm": 2080,
+            "mp3": 3692
+          },
+          "lufs": -28.8,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/pop-09",
+          "dur": 0.6,
+          "bytes": {
+            "webm": 2913,
+            "mp3": 5228
+          },
+          "lufs": -32.0,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/pop-10",
+          "dur": 0.23,
+          "bytes": {
+            "webm": 1420,
+            "mp3": 2348
+          },
+          "lufs": -28.7,
+          "truePeak": -1.5
+        }
+      ]
+    },
+    {
+      "id": "fire.settle",
+      "category": "fire",
+      "kind": "pool",
+      "title": "Log settling (wood knocks in the fire)",
+      "caption": "[a log settles]",
+      "collections": [
+        "bonfire",
+        "spring"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "Ambient-X",
+        "url": "https://freesound.org/people/Ambient-X/sounds/660298/",
+        "title": "Campfire deer camp - adding kindling - med wind - part 4.wav"
+      },
+      "variants": [
+        {
+          "file": "audio/fire/settle-01",
+          "dur": 0.235,
+          "bytes": {
+            "webm": 1408,
+            "mp3": 2348
+          },
+          "lufs": -33.5,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/settle-02",
+          "dur": 0.495,
+          "bytes": {
+            "webm": 2394,
+            "mp3": 4460
+          },
+          "lufs": -34.1,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/settle-03",
+          "dur": 0.105,
+          "bytes": {
+            "webm": 911,
+            "mp3": 1388
+          },
+          "lufs": -32.2,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/settle-04",
+          "dur": 0.295,
+          "bytes": {
+            "webm": 1676,
+            "mp3": 2924
+          },
+          "lufs": -34.8,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/settle-05",
+          "dur": 0.315,
+          "bytes": {
+            "webm": 1720,
+            "mp3": 3116
+          },
+          "lufs": -32.7,
+          "truePeak": -1.5
+        },
+        {
+          "file": "audio/fire/settle-06",
+          "dur": 1.4,
+          "bytes": {
+            "webm": 5982,
+            "mp3": 11756
+          },
+          "lufs": -31.0,
+          "truePeak": -1.6
+        }
+      ]
+    },
+    {
+      "id": "fire.hiss",
+      "category": "fire",
+      "kind": "pool",
+      "title": "Sap hiss and sizzle",
+      "caption": "[sap hisses]",
+      "collections": [
+        "bonfire",
+        "spring"
+      ],
+      "channels": 1,
+      "loop": false,
+      "source": {
+        "licence": "CC0-1.0",
+        "author": "florianreichelt",
+        "url": "https://freesound.org/people/florianreichelt/sounds/563012/",
+        "title": "flames sizzling of a bonfire - FIRE"
+      },
+      "variants": [
+        {
+          "file": "audio/fire/hiss-01",
+          "dur": 0.095,
+          "bytes": {
+            "webm": 911,
+            "mp3": 1196
+          },
+          "lufs": -34.0,
+          "truePeak": -6.9
+        },
+        {
+          "file": "audio/fire/hiss-02",
+          "dur": 0.295,
+          "bytes": {
+            "webm": 1705,
+            "mp3": 2924
+          },
+          "lufs": -34.0,
+          "truePeak": -7.3
+        },
+        {
+          "file": "audio/fire/hiss-03",
+          "dur": 0.175,
+          "bytes": {
+            "webm": 1254,
+            "mp3": 1964
+          },
+          "lufs": -34.0,
+          "truePeak": -11.5
+        },
+        {
+          "file": "audio/fire/hiss-04",
+          "dur": 0.125,
+          "bytes": {
+            "webm": 991,
+            "mp3": 1580
+          },
+          "lufs": -34.0,
+          "truePeak": -3.2
+        },
+        {
+          "file": "audio/fire/hiss-05",
+          "dur": 0.235,
+          "bytes": {
+            "webm": 1487,
+            "mp3": 2348
+          },
+          "lufs": -34.0,
+          "truePeak": -10.0
+        }
+      ]
     }
   ]
 }
