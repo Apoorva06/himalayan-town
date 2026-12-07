@@ -159,7 +159,7 @@ vec3 wn = normalize(vWorldN);
 float rl = dot(tri(uRock, vWorld, wn, 0.32), vec3(0.3, 0.55, 0.15));
 float grain = bfN(vWorld.xz * 23.0 + vWorld.y * 17.0);
 float stoneH = clamp(rl - 0.3, -0.25, 0.25) * 2.0 + (grain - 0.5) * 0.6; // relief height (used for the bump below)
-vec3 rock = vec3(0.27, 0.265, 0.26) * (0.72 + 0.55 * clamp(stoneH * 0.5 + 0.5, 0.0, 1.0));
+vec3 rock = vec3(0.17, 0.168, 0.165) * (0.65 + 0.7 * clamp(stoneH * 0.5 + 0.5, 0.0, 1.0));
 // weathered local stone: mid grey, a little warm or cool per stone, lichen-pale on top
 float big = bfFbm(vWorld.xz * 0.7 + vWorld.y);
 rock *= mix(vec3(0.75, 0.75, 0.76), vec3(1.0, 0.99, 0.96), big) * mix(0.85, 1.15, bfN(vWorld.xz * 2.3 + vWorld.y * 3.0));
@@ -188,7 +188,7 @@ diffuseColor.rgb *= rock;`)
   vec3 sp = -vViewPosition, sx = dFdx(sp), sy = dFdy(sp);
   vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
   float det = dot(sx, r1);
-  vec2 dh = vec2(dFdx(stoneH), dFdy(stoneH)) * 0.012 * (1.0 - cap);
+  vec2 dh = vec2(dFdx(stoneH), dFdy(stoneH)) * 0.03 * (1.0 - cap);
   normal = normalize(abs(det) * normal - sign(det) * (dh.x * r1 + dh.y * r2));
 }
 #endif`)
