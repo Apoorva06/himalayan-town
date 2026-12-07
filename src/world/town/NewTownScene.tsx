@@ -15,6 +15,8 @@ import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
+import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
+import { ClickToWalk } from '../../nav/ClickToWalk';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
@@ -47,7 +49,7 @@ async function ready() {
     textures: libraryTextureStats(),
   };
 }
-(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues };
+(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats };
 
 /** ?cam=x,y,z,tx,ty,tz (test screenshots): a fixed camera instead of the tour or the walk. */
 const CAM = PARAMS.get('cam')?.split(',').map(Number);
@@ -95,6 +97,7 @@ export function NewTownScene() {
       <NewTown />
       <Probe />
       {CAM && <FixedCamera />}
+      {WALK_HELP.enabled && <ClickToWalk />}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
       {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>

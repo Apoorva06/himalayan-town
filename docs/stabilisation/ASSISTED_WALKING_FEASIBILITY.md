@@ -123,3 +123,19 @@ Everything builds on what the stabilisation sprint already put in shared modules
    - Routes go round the veranda furniture and through the 1.2 m doors.
    - Manual input cancels at once.
 3. Captured as a recorded walkthrough, with the frame times and the bake and A* timings. Then reviewed before rolling it out.
+
+## Prototype results (7 Dec 2026; opt in with `?assist=1`; off by default)
+
+Code: `src/nav/` (`navGrid.ts`, `astar.ts`, `assist.ts` are pure and unit-tested in `tests/unit/stabilise-nav.test.ts`; `walkHelp.ts` is the runtime; `ClickToWalk.tsx` handles clicks and taps). It is wired into the shared `Player.tsx` through the input axes only. Checked with `scripts/diag/assist-proto.mjs`, in the suggested layout at twilight, on the laptop GPU. Captures are in `captures/assist-proto/`.
+
+| Check | Without help | With help |
+|---|---|---|
+| Artisan street, holding W only for 9 s from its top (no steering) | 72 % of frames on the road, drifted 6.3 m off it | **100 % on the road**, at most 1.63 m from the centre line (the road is 4 m wide), so never held to the centre |
+| Click-to-walk from the street to Mithu, the free tarot card, booking, the tarot room, the astrology room and back | – | **6/6 arrived** (within 0.3–0.55 m of the click); routes 2–5 ms, the first 17 ms; through both 1.2 m doors and round the veranda furniture |
+| Manual override (a key pressed during a route) | – | Route cancelled at once |
+| Nav grid bake (480k cells, 0.2 m) | – | 2.95 s of CPU, in ≤ 4 ms slices, nearest tiles first. The street and the House of Fortune were ready within seconds; the whole town after 24 s |
+
+Changes from the study, found while building the prototype:
+- Road help looks 3 m ahead along the road, so it starts round a bend before you drift off.
+- The window is 50°, not 35°.
+- Junctions: help stops only at a real fork (two roads both fit your heading). A side turning at right angles does not stop it.

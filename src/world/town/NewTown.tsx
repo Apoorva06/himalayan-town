@@ -19,9 +19,10 @@ import { Falling } from '../weather/Falling';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
-import { boxesNear, setCollisionWorld, type Circle } from '../../physics/collision';
+import { blocked, boxesNear, setCollisionWorld, type Circle } from '../../physics/collision';
 import { cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
+import { setWalkWorld } from '../../nav/walkHelp';
 import { buildTownCollision, townCameraSolid } from './colliders';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
@@ -102,6 +103,8 @@ function useTownCollision(director: LightDirector) {
     });
     if (activeGround().stream) built.world.extra.push(streamBlocks); // the shared stream's water and trench (not the bridge)
     setCollisionWorld(built.world);
+    // walking help (prototype): the nav grid is baked from this same collision world; the roads from the ground shown
+    setWalkWorld(built.world.bounds, blocked, activeGround().paths.filter((p) => !p.hidden).map((p) => ({ points: p.points, width: p.width })));
     Object.assign((window as unknown as { __town: object }).__town, { collision: built.world, rooms: built.rooms }); // placement checks, diagnostics
     townCamera.solid = (x, y, z) => townCameraSolid(boxesNear(x, z), x, y, z); // grid: only the boxes near the point (A2)
     // the shared camera's rooms and doors, from every venue present (B1): one camera system, no venue camera code

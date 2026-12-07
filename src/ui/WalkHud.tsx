@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { nearbyPlaces, nearestPlace } from '../world/places';
 import { player } from '../player/input';
+import { WALK_HELP } from '../nav/walkHelp';
 
 /**
  * "You are at" and "Nearby" while walking (stabilisation A1, 6 Dec 2026). It owns its own timer and state, so the text
@@ -22,6 +23,7 @@ export function WalkHud({ showNearby }: { showNearby: boolean }) {
     <>
       {place && <div style={{ marginTop: 10, fontSize: 18, color: '#ffd27a' }}>You are at: {place}</div>}
       {showNearby && nearby && <div aria-live="polite" style={{ marginTop: 4, fontSize: 15, color: '#f3e9d8' }}>Nearby: {nearby}</div>}
+      {WALK_HELP.enabled && <div style={{ marginTop: 4, fontSize: 14, color: '#cfe8c8' }}>Walking help (trial): click or tap the ground to walk there; any key stops it</div>}
     </>
   );
 }

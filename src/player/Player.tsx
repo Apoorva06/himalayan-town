@@ -6,6 +6,7 @@ import { input, player } from './input';
 import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
+import { bakeStep, helpAxes } from '../nav/walkHelp';
 import { MOVEMENT } from '../world/config/movement';
 import { POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
@@ -44,8 +45,11 @@ export function Player() {
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
-    const forward = Math.max(-1, Math.min(1, input.forward + input.joyForward));
-    const turn = Math.max(-1, Math.min(1, input.turn + input.joyTurn));
+    // walking help (prototype, ?assist=1): a clicked route or gentle road-following, through the same axes; manual input wins
+    bakeStep();
+    const axes = helpAxes(player.x, player.z, player.heading, Math.max(-1, Math.min(1, input.forward + input.joyForward)), Math.max(-1, Math.min(1, input.turn + input.joyTurn)));
+    const forward = Math.max(-1, Math.min(1, axes.forward));
+    const turn = Math.max(-1, Math.min(1, axes.turn));
     // speeds, easing and turning from src/world/config/movement.ts (stabilisation C1)
     motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
     player.heading += motion.current.turn * dt;
