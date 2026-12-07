@@ -42,7 +42,12 @@ export function AntiAlias({ mode }: { mode: AAMode }) {
       if (u) u.value.set(1 / (size.width * dpr), 1 / (size.height * dpr));
     }
   }, [composer, gl, size]);
-  useEffect(() => () => composer?.dispose(), [composer]);
-  useFrame((_, dt) => { if (composer) composer.render(dt); }, composer ? 1 : 0);
+  useEffect(() => {
+    // count the whole frame (scene pass and post passes) in renderer.info, not only the last pass
+    if (!composer) return;
+    gl.info.autoReset = false;
+    return () => { gl.info.autoReset = true; composer.dispose(); };
+  }, [composer, gl]);
+  useFrame((_, dt) => { if (composer) { gl.info.reset(); composer.render(dt); } }, composer ? 1 : 0);
   return null;
 }

@@ -16,7 +16,7 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } })
 await ctx.addInitScript((q) => localStorage.setItem('himalayan-town-settings', JSON.stringify({ state: { quality: q, cameraMode: 'close' }, version: 1 })), quality)
 const page = await ctx.newPage()
 const t0 = Date.now()
-await page.goto(`${base}/?town=new&layout=suggested&anim=town&test=1&light=twilight&cam=-0.9,1.7,50,0,1.6,30${crowd ? `&crowd=${crowd}` : ''}${extra}`, { waitUntil: 'domcontentloaded', timeout: 300000 })
+await page.goto(`${base}/?town=new&layout=suggested${args.includes("--noanim") ? "" : "&anim=town"}&test=1&light=twilight&cam=-0.9,1.7,50,0,1.6,30${crowd ? `&crowd=${crowd}` : ''}${extra}`, { waitUntil: 'domcontentloaded', timeout: 300000 })
 await page.waitForFunction(() => window.__town?.ready && window.__town.doorsWorld, null, { timeout: 600000 })
 await page.evaluate(() => window.__town.ready())
 await page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 600000, polling: 1000 }).catch(() => {})
@@ -55,11 +55,18 @@ for (const [name, ...cam] of poses) {
     })
     let gb = 0; for (const g of geos) { for (const a of Object.values(g.attributes)) gb += a.array?.byteLength ?? 0; if (g.index) gb += g.index.array.byteLength }
     let tb = 0
+    const byImage = new Map()
     for (const t of texs) {
-      if (t.isCompressedTexture) { for (const m of t.mipmaps ?? []) tb += m.data?.byteLength ?? 0; continue }
-      const w = t.image?.width ?? 0, h = t.image?.height ?? 0
-      tb += w * h * 4 * (t.generateMipmaps ? 1.33 : 1)
+      // textures sharing one image (clones with other repeats) are one upload
+      const key = t.source ?? t.image
+      if (byImage.has(key)) continue
+      let b = 0
+      if (t.isCompressedTexture) { for (const m of t.mipmaps ?? []) b += m.data?.byteLength ?? 0 }
+      else { const w = t.image?.width ?? 0, h = t.image?.height ?? 0; b = w * h * 4 * (t.generateMipmaps ? 1.33 : 1) }
+      byImage.set(key, { name: t.name || t.image?.src?.split('/').pop() || t.constructor.name, size: `${t.image?.width ?? '?'}x${t.image?.height ?? '?'}`, mb: +(b / 1048576).toFixed(1), compressed: !!t.isCompressedTexture })
+      tb += b
     }
+    window.__benchTopTextures = [...byImage.values()].sort((a, b) => b.mb - a.mb).slice(0, 15)
     return {
       fps: +(1000 / (ft.reduce((a, b) => a + b, 0) / ft.length)).toFixed(1), p50: med, p95: q(0.95), p99: q(0.99),
       spikes: ft.filter((f) => f > Math.max(33.4, 2 * med)).length, calls: info.render.calls, triangles: info.render.triangles,
@@ -72,5 +79,6 @@ for (const [name, ...cam] of poses) {
   report.poses[name] = r
   console.log(name.padEnd(34), JSON.stringify(r))
 }
+report.topTextures = await page.evaluate(() => window.__benchTopTextures)
 writeFileSync(out, JSON.stringify(report, null, 1))
 await browser.close()
