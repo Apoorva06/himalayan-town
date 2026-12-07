@@ -1,0 +1,266 @@
+{
+  "from-market:full": {
+    "calls": 179,
+    "triangles": 131333,
+    "textures": 29,
+    "geometries": 174,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19958
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7962
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 15,
+        "triangles": 50205
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/models-outside": {
+        "calls": 4,
+        "triangles": 6445
+      },
+      "chitthi-ghar": {
+        "calls": 10,
+        "triangles": 86
+      },
+      "letter-house-signpost": {
+        "calls": 10,
+        "triangles": 2746
+      }
+    }
+  },
+  "from-market:house": {
+    "calls": 99,
+    "triangles": 124562,
+    "textures": 29,
+    "geometries": 94,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19958
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7962
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 15,
+        "triangles": 50205
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/models-outside": {
+        "calls": 4,
+        "triangles": 6445
+      },
+      "chitthi-ghar": {
+        "calls": 10,
+        "triangles": 86
+      },
+      "letter-house-signpost": {
+        "calls": 10,
+        "triangles": 2746
+      }
+    }
+  },
+  "from-market:surroundings": {
+    "calls": 81,
+    "triangles": 6783,
+    "textures": 1,
+    "geometries": 81,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      }
+    }
+  },
+  "4-interior-entrance:full": {
+    "calls": 122,
+    "triangles": 200291,
+    "textures": 31,
+    "geometries": 124,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19958
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7962
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 15,
+        "triangles": 50205
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/models-outside": {
+        "calls": 4,
+        "triangles": 6445
+      },
+      "chitthi-ghar": {
+        "calls": 17,
+        "triangles": 546
+      },
+      "chitthi-ghar/static": {
+        "calls": 19,
+        "triangles": 79686
+      },
+      "chitthi-ghar/ceil": {
+        "calls": 3,
+        "triangles": 1764
+      },
+      "chitthi-ghar/writer": {
+        "calls": 6,
+        "triangles": 6528
+      },
+      "chitthi-ghar/models-inside": {
+        "calls": 6,
+        "triangles": 20559
+      },
+      "letter-house-signpost": {
+        "calls": 10,
+        "triangles": 2746
+      }
+    }
+  },
+  "4-interior-entrance:house": {
+    "calls": 117,
+    "triangles": 220874,
+    "textures": 39,
+    "geometries": 117,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "chitthi-ghar/wallW": {
+        "calls": 15,
+        "triangles": 19958
+      },
+      "chitthi-ghar/wallS": {
+        "calls": 13,
+        "triangles": 14472
+      },
+      "chitthi-ghar/wallN": {
+        "calls": 13,
+        "triangles": 7962
+      },
+      "chitthi-ghar/wallE": {
+        "calls": 10,
+        "triangles": 4152
+      },
+      "chitthi-ghar/porch": {
+        "calls": 15,
+        "triangles": 50205
+      },
+      "chitthi-ghar/roof": {
+        "calls": 6,
+        "triangles": 18330
+      },
+      "chitthi-ghar/models-outside": {
+        "calls": 4,
+        "triangles": 6445
+      },
+      "chitthi-ghar": {
+        "calls": 17,
+        "triangles": 546
+      },
+      "chitthi-ghar/static": {
+        "calls": 19,
+        "triangles": 79686
+      },
+      "chitthi-ghar/ceil": {
+        "calls": 3,
+        "triangles": 1764
+      },
+      "chitthi-ghar/writer": {
+        "calls": 6,
+        "triangles": 6528
+      },
+      "chitthi-ghar/models-inside": {
+        "calls": 6,
+        "triangles": 20559
+      },
+      "letter-house-signpost": {
+        "calls": 10,
+        "triangles": 2746
+      }
+    }
+  },
+  "4-interior-entrance:surroundings": {
+    "calls": 14,
+    "triangles": 182,
+    "textures": 1,
+    "geometries": 14,
+    "parts": {
+      "Mesh": {
+        "calls": 1,
+        "triangles": 12
+      },
+      "Group": {
+        "calls": 97,
+        "triangles": 7297
+      }
+    }
+  }
+}

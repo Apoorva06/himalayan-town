@@ -1,0 +1,206 @@
+{
+ "routes": [
+  {
+   "name": "chitthiGhar/front: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.27,
+   "seconds": 29.552,
+   "pathMs": 20.3
+  },
+  {
+   "name": "chitthiGhar/front: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 2.381,
+   "pathMs": 5.8
+  },
+  {
+   "name": "fortune:tarot_room/tarot_door: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 22.585,
+   "pathMs": 88.6
+  },
+  {
+   "name": "fortune:tarot_room/tarot_door: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 2.413,
+   "pathMs": 3.9
+  },
+  {
+   "name": "fortune:astrology_room/astrology_door: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.3,
+   "seconds": 22.647,
+   "pathMs": 5.8
+  },
+  {
+   "name": "fortune:astrology_room/astrology_door: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 3.694,
+   "pathMs": 3
+  },
+  {
+   "name": "mountainTable/front: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.3,
+   "seconds": 32.773,
+   "pathMs": 14.6
+  },
+  {
+   "name": "mountainTable/front: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 1.742,
+   "pathMs": 4
+  },
+  {
+   "name": "kashmiriHall/hall: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 41.61,
+   "pathMs": 10.6
+  },
+  {
+   "name": "kashmiriHall/hall: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 1.728,
+   "pathMs": 27.8
+  },
+  {
+   "name": "internationalCafe/main: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 79.831,
+   "pathMs": 37.8
+  },
+  {
+   "name": "internationalCafe/main: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.3,
+   "seconds": 2.256,
+   "pathMs": 6.4
+  },
+  {
+   "name": "internationalCafe/rear: outside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 50.8,
+   "pathMs": 304.9
+  },
+  {
+   "name": "internationalCafe/rear: inside",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.27,
+   "seconds": 3.152,
+   "pathMs": 3.1
+  },
+  {
+   "name": "internationalCafe/balcony: outside",
+   "routeFound": false,
+   "arrived": false,
+   "miss": 73.26,
+   "seconds": 0.019,
+   "pathMs": 743.2
+  },
+  {
+   "name": "internationalCafe/balcony: inside",
+   "routeFound": false,
+   "arrived": false,
+   "miss": 72.07,
+   "seconds": 0.034,
+   "pathMs": 718.7
+  },
+  {
+   "name": "station fortune_cabin:mithu_station",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 17.395,
+   "pathMs": 3.7
+  },
+  {
+   "name": "station fortune_cabin:free_tarot_station",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 16.888,
+   "pathMs": 3.2
+  },
+  {
+   "name": "station fortune_cabin:booking_point",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 17.778,
+   "pathMs": 3.8
+  },
+  {
+   "name": "station fortune_cabin:tarot_room",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 18.476,
+   "pathMs": 16.5
+  },
+  {
+   "name": "station fortune_cabin:astrology_room",
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 18.404,
+   "pathMs": 3.1
+  }
+ ],
+ "roads": {
+  "Artisan street": {
+   "width": 4,
+   "onRoadPct": 100,
+   "maxOff": 1.62,
+   "metres": 19.6
+  },
+  "Café lane (square to the International café)": {
+   "width": 3.2,
+   "onRoadPct": 100,
+   "maxOff": 1.44,
+   "metres": 20.3
+  },
+  "Scenic lane": {
+   "width": 1.8,
+   "onRoadPct": 98.8,
+   "maxOff": 0.94,
+   "metres": 21
+  },
+  "Little side lane": {
+   "width": 1.8,
+   "onRoadPct": 94,
+   "maxOff": 0.98,
+   "metres": 21.3
+  }
+ },
+ "bake": {
+  "cpu1x": {
+   "revealedS": 37.581,
+   "nearestQuarterOfMapS": 46.577,
+   "mapReadyS": 66.131,
+   "bakeCpuMs": 2462
+  }
+ }
+}

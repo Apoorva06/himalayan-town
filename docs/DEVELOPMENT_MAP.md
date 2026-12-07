@@ -62,7 +62,7 @@ Updated 2 December 2026 for the approved C-final layout (`docs/layout/MASTER_LAY
 | 2 | **L2 Visual, first part:** V01 Blender, V02 Kath-Kuni house, V03 materials | ✅ COMPLETED |
 | 3 | **Town plan:** C-final master layout with elevations, trees, Town Life, voice rules | ✅ COMPLETED (approved 1–2 Dec 2026; no milestone ID) |
 | 4 | **W00 · C-final layout in the town (greybox):** every place as simple blocks at the approved positions and heights, behind a switch | **NEXT** (waiting for the go-ahead) |
-| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c Chitti Ghar (proposed), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
+| 5 | **Place designs in progress,** finished on the greybox one at a time: W05b The Mountain Table (in progress), V03b house types (in progress), V03c The Letter House — Chitthi Ghar (completed 5 Dec 2026, not yet in town), W05 International café (design round 3c), W09 Kashmiri hall (concept) | IN_PROGRESS |
 | 6 | **S01 · Multiplayer foundation, town-wide:** guests see each other walk anywhere; reused by café tables, courtyard and bonfire. Sitting, cards, voice and chess build on it | PENDING (after W00) |
 | 7 | **L2 Visual, second part:** V04 GLB into the town (READY_FOR_REVIEW 4 Dec 2026), V05 dusk lighting, V06 café street, V07 approval → **G2** | IN PROGRESS |
 | 8 | **L3 Town** W01→W12 on the C-final layout, with **L4** P01–P04 alongside → **G3**, **G4 (part 1)** | PENDING |
@@ -217,7 +217,7 @@ Deps: V03 (textures, playground material system, compression), V03b's library ad
 | ML1.9 | Docs: `docs/materials/CATALOGUE.md` (generated), `docs/materials/MIGRATION.md` | Written | — | READY_FOR_REVIEW |
 | ML1.10 | **Review fixes (3 Dec 2026):** window glow warm amber after tone mapping at dusk, twilight and night (`#ff7f1e` x 1.1; the kit's `#ffb648` x 2.2 rendered cream); café glass neutral with the glow behind; houses keep deodar at 5.4 m; lime plaster's worn patches softened and broken up (larger macro variation, rotated detail blend); stone at near-real scale (dry-stone 2.0 m, scan 2.5 m) and crisper (micro-normal layer), plain rock as individual stones; deodar and dark structural timber on a new own-work weathered-deodar texture (raised grain, checks, knots, adze marks, silvering) instead of furniture veneers; `fft_noise` anisotropy fixed (it stretched features across the intended axis: candle drips and glaze runs ran sideways) and all procedural sets regenerated | Unit test with the renderer's ACES curve (hue 25–42°, saturation ≥ 0.55); gallery screenshots incl. night | unit, VIS-05 | READY_FOR_REVIEW |
 
-### ML2 · Shared material library, phase 2: textiles — READY_FOR_REVIEW
+### ML2 · Shared material library, phase 2: textiles — committed (`656be6a`); follow-up ML2.7–ML2.11 READY_FOR_REVIEW
 Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, toktx, Playwright (existing) · Requested 3 Dec 2026. Venue migration is planned for V04. Known issues: fringes are left to the venues; one rug size (2.0 x 1.4 m, larger rugs repeat the design); FPS readings headless and noisy
 
 | # | Subtask | Done when | Tests | Status |
@@ -228,9 +228,32 @@ Deps: ML1 · Tools: Blender's Python (numpy) for own-design procedural maps, tok
 | ML2.4 | Venue mappings replace the duplicated canvas weave/rug/embroidery/shawl drawings and the Kashmiri carpet; load lists updated | MIGRATION.md tables; download and GPU per venue | — | READY_FOR_REVIEW |
 | ML2.5 | Gallery stations: cushions on a bench, rugs on floorboards, blanket over a chair, shawl on a rail, embroidered panel (+ linen, cotton) under the three lights | Headless check: no errors, screenshots | REG-02 | READY_FOR_REVIEW |
 | ML2.6 | Docs: CATALOGUE (textiles section) and MIGRATION updated | Written | — | READY_FOR_REVIEW |
+| ML2.7 | **Follow-up (4 Dec 2026):** Kashmiri embroidery reads as real sozni/aari work: dense motif coverage, satin fills following each motif and aari chain outlines in the normal map, raised height, silk roughness on stitches and a MeshPhysical sheen | Before/after renders at dusk and night, close up and at 2 m | VIS-05 | READY_FOR_REVIEW |
+| ML2.8 | Shared rug fringe (`createRugFringe`, `rug-fringe`): every venue's rugs end the same way; one merged mesh per rug | Unit test on the geometry; renders | unit | READY_FOR_REVIEW |
+| ML2.9 | Rugs in three sizes per design (runner, medium, large), each its own drawing at real motif spacing | Unit test; renders | unit | READY_FOR_REVIEW |
+| ML2.10 | Named band exceptions in the catalogue and validator; Kashmiri crimson-dark documented as the first | Unit tests (only that material and tint, within its own limit, with a reason) | unit | READY_FOR_REVIEW |
+| ML2.11 | Dreamy pass: textiles and woods judged under warm lantern and fire light at dusk and night (lanterns at every station); fibre fuzz and sheen tuned; the house presets unchanged | Renders at dusk and night; per-venue download and GPU within about 10% | VIS-05 | READY_FOR_REVIEW |
+| ML2.12 | **Realism pass (4 Dec 2026):** sozni as a jaal (ogee trellis) with a different kairi per cell, chinar at the nodes, muted vegetable dyes in three tonal steps per motif, raffal/pashmina twill ground with fuzz; three colourways (oatmeal, charcoal, maroon; one normal and ORM); plain wool heathered, stronger weave and fuzz, cushion piping and tufting in the gallery | Before/after renders at dusk and night, close up, 1.5 m and 2 m; per-venue sizes within 0.3% | VIS-05 | READY_FOR_REVIEW |
+| ML2.13 | **No transmission in town assets:** `prepareLibraryProp()` replaces transmissive glass with plain transparency at load; the asset audit fails on `KHR_materials_transmission`. The kerosene lantern's re-export waits until `public/assets/models/props/` is committed on main | Unit tests (helper 5, audit 1) | unit, ASSET-01 | READY_FOR_REVIEW |
 
 ### V03c · Chitti Ghar (letter and poetry cottage) — PROPOSED, awaiting approval
 Deps: V03 · Tools: Blender, `tools/venue-preview`, V03 materials · Floor plan and subtasks: [chitti_ghar/FLOOR_PLAN.md](chitti_ghar/FLOOR_PLAN.md) · Proposed 2 Dec 2026. Needs the user's approval of the larger footprint (8.8 × 6.4 m instead of C-final's 4.5 × 5 m) and of its place in the build order relative to V03b. Not started.
+### V03c · The Letter House — Chitthi Ghar — COMPLETED (approved 5 Dec 2026; writer, town mount and cost follow-ups open)
+Deps: V03 · Tools: the procedural kit of The Mountain Table, V03 Heritage materials, Poly Haven CC0 models, Kalam and Tiro Devanagari Hindi (OFL), Blender 5.2 cloth simulation · Site: the final layout's artisan street (8.65, 37.2, −71.6°) · Built as a self-contained module with its own preview (`tools/chitthi-preview/`), not yet mounted in the town. Report: [chitti_ghar/BUILD_REPORT.md](chitti_ghar/BUILD_REPORT.md)
+
+| # | Subtask | Done when | Tests | Status |
+|---|---|---|---|---|
+| V03c.1 | Floor plan on the final-layout site, 8 visitor seats + writer | Plan checks pass | LOC-01 | COMPLETED (16/16) |
+| V03c.2 | Shell: Kath-Kuni walls, carved door and windows, deep front roof over a porch, slate, snow, icicles, chimney | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.3 | Interior: writer's desk, letter wall, writing corners, postcard rack, fireplace and seating, window display | Renders reviewed; walk check | VIS-05, COL-04 | COMPLETED (walk 3/3) |
+| V03c.4 | Signs with real fonts: carved main sign, signature board, invitation board, signpost + pillar postbox at the street mouth | Texts tested exactly | VIS-05 | COMPLETED |
+| V03c.5 | Resident writer: the shared town character at `writerSeat` (placeholder hidden by default) | Shared character system exists | AV-01 | PENDING |
+| V03c.6 | Mount in the town (Town.tsx, rotated colliders, signpost; switches ownSnow, ownFire + fireAnchor, interiorLights, cullDistance) | Town integration | REG-02, COL-04 | PENDING |
+| V03c.7 | Cost follow-up: a lighter curtain for distance, measure on the Dell and a phone | Measured on devices | PERF-02 | PENDING |
+| V03c.8 | Refinement pass (2 Dec): sign hierarchy, fewer signs, flowers, organic stones, softer light | Renders reviewed | VIS-05 | COMPLETED |
+| V03c.9 | Third pass (4 Dec): final-layout site, shared-library materials, writing corners, layered light, integration switches, rendering cost cut | Renders reviewed | VIS-05, PERF-02 | COMPLETED |
+| V03c.10 | Final visual refinement (4 Dec): letter wall with real envelopes, seals, stamps, notes and photos; muted Himalayan rugs; lime plaster vs dark timber; desk glare; contact shadows; clear glass; shared `heritageInterior` materials | Before/after renders | VIS-05 | COMPLETED |
+| V03c.11 | Fabric and chair correction (5 Dec): cloth-simulated tied-back curtains and Kullu shawls (shared library models, `textiles.ts`, `FabricProps.tsx`); chairs rebuilt as jointed walnut furniture with fitted cushions; matching visitor pair | Renders reviewed; unit 9/9 | VIS-05, PERF-02 | COMPLETED |
 
 ### V04 · Everything into the town (`?town=new`) — READY_FOR_REVIEW (4 Dec 2026, worktree `v04-town`)
 Deps: V03, V03b, ML1/ML2, approved master layout E v2 (`docs/layout/final_layout.json`) · Tools: three's GLTFLoader + KTX2Loader + meshopt decoder (no new dependency), Playwright (existing) · Pre-approved by the user ("decide by your mind"). The new town is opt-in: `/?town=new` (placement tool: `/?town=new&edit=1`, dev server only); the original town stays the default until approval. Known issues: FPS readings are headless and were taken while other sessions loaded the laptop (paired runs in TESTING_BOOK §13); the four venues are dev-only untracked copies in the worktree (not committed; greybox without them); no terrain heights (W01) or new trees (W11); entrance gate, host and garland later.
@@ -437,7 +460,7 @@ Deps: W05 · Tools: CC0 water normal map
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | PENDING |
+| W08.1 | Spring pool and the stream with its wide calm reach and footbridge, as in the café design (round 3c); water material (scrolling normal map) | Visual check | VIS-05 | READY_FOR_REVIEW (prototype, 4 Dec 2026: `docs/stream/README.md`) |
 | W08.2 | Mossy rocks, footbridge, secluded seats | Visual check | — | PENDING |
 | W08.3 | Small bonfire, distinct from the main one | Visual check | — | PENDING |
 | W08.4 | Behind the café and hidden from the square's sightline; quiet-zone marker | Rule test passes | LOC-03, NAV-06 | PENDING |
@@ -578,17 +601,19 @@ AV tests pass; T16 review; FPS with 30 avatars; user sign-off.
 
 # Layer 5: Audio and Soundscape
 
+> **4 Dec 2026, worktree `sound`:** library- and engine-level pass (shared sound library, `src/audio/` engine, pure mixer and chai scheduler, gallery at `/?sound=1`, `docs/audio/SOUND_DESIGN_SPEC.md`, `docs/assets/SOUNDS.md`). Venue integration, final zones and the A03 recording session wait for building placement, terrain and the user's review.
+
 ### A01 · Environmental sound engine — PENDING
 Deps: F03 · Tools: Web Audio API; numpy, scipy, soundfile, pyloudnorm; ffmpeg (may need install)
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A01.1 | AudioContext + buses (master, music, ambient, voice, ui) | Graph correct | — | PENDING |
-| A01.2 | Gesture unlock + visible "Sound on" control | Silent before the gesture; no errors | AUD-05 | PENDING |
-| A01.3 | Loop and one-shot players; Opus/MP3 format selection | Plays in Chrome, Edge, Firefox | AUD-08 | PENDING |
-| A01.4 | Pure, seeded scheduler framework | Unit tested | — | PENDING |
-| A01.5 | **+** Pause scheduling when the tab is hidden; no burst on return | e2e passes | ADK-F5 | PENDING |
-| A01.6 | Python tools: `analyse.py` (LUFS, true peak, spectrum, spectrograms), `normalise.py`, ffmpeg transcode | Fixtures pass | ADK-S5 | PENDING |
+| A01.1 | AudioContext + buses (master, music, ambient, voice, ui) | Graph correct | — | READY_FOR_REVIEW (engine) |
+| A01.2 | Gesture unlock + visible "Sound on" control | Silent before the gesture; no errors | AUD-05 | READY_FOR_REVIEW (engine + gallery button; town button at integration) |
+| A01.3 | Loop and one-shot players; Opus/MP3 format selection | Plays in Chrome, Edge, Firefox | AUD-08 | READY_FOR_REVIEW |
+| A01.4 | Pure, seeded scheduler framework | Unit tested | — | READY_FOR_REVIEW |
+| A01.5 | **+** Pause scheduling when the tab is hidden; no burst on return | e2e passes | ADK-F5 | IMPLEMENTED (context suspends when hidden; e2e pending) |
+| A01.6 | Python tools: `analyse.py` (LUFS, true peak, spectrum, spectrograms), `normalise.py`, ffmpeg transcode | Fixtures pass | ADK-S5 | READY_FOR_REVIEW |
 | A01.7 | Audio CPU budget measured | ≤ 32 voices; ≤ 2 ms per frame | AUD-09 | PENDING |
 
 ### A02 · Bonfire, wind and spring sounds — PENDING
@@ -596,12 +621,12 @@ Deps: A01 · Tools: own recordings, Freesound CC0/CC-BY, Sonniss, Pixabay
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A02.1 | Fire crackle in two sizes (main and small bonfire) | Seamless loops | AUD-07 | PENDING |
-| A02.2 | Wind through deodars (gusting, layered) | Seamless loops | AUD-07 | PENDING |
-| A02.3 | Spring water and trickle | Seamless loops | AUD-07 | PENDING |
-| A02.4 | **+** Market chatter, distant town chatter, occasional night owl | Seamless loops | AUD-07 | PENDING |
-| A02.5 | Licences and manifest entries | Audit passes | ASSET-02 | PENDING |
-| A02.6 | Safari playback | Plays | AUD-08 | PENDING |
+| A02.1 | Fire crackle in two sizes (main and small bonfire) | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.2 | Wind through deodars (gusting, layered) | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.3 | Spring water and trickle | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.4 | **+** Market chatter, distant town chatter, occasional night owl | Seamless loops | AUD-07 | READY_FOR_REVIEW (library) |
+| A02.5 | Licences and manifest entries | Audit passes | ASSET-02 | READY_FOR_REVIEW |
+| A02.6 | Safari playback | Plays | AUD-08 | PARTIAL (Playwright WebKit only; real Safari untested) |
 
 ### A03 · Ginger crushing (adrak kutne ki awaaz), kettle and chai sounds — PENDING
 Deps: A01, W05 · Tools: phone, Audacity, pyloudnorm, PannerNode · Known issues: needs the user for recording (~1 hour) and a listening panel of 6–8 people.
@@ -609,12 +634,12 @@ Deps: A01, W05 · Tools: phone, Audacity, pyloudnorm, PannerNode · Known issues
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | A03.1 | **Recording session:** steel, brass and stone mortars; fresh ginger; 40+ strikes + scrapes each; 48 kHz WAV | Raw files in `assets-src/` | ADK-P1 | PENDING |
-| A03.2 | Edit (trim, 5 ms fades, gentle noise reduction) → ≥ 8 strikes + 3 scrapes per mortar | Pool built | — | PENDING |
-| A03.3 | **Spectral checks:** rumble < 70 Hz, thud 150–400 Hz, crunch 2–6 kHz, ≥ 40% energy above 300 Hz, no harsh 3–4 kHz peak | All files pass | ADK-S1…S5 | PENDING |
-| A03.4 | **Level checks:** true peak ≤ −1 dBTP; strikes within ±1.5 LU of each other | All files pass | ADK-V1 | PENDING |
-| A03.5 | **Chai-cycle scheduler:** bouts of 6–14 strikes, 0.45–0.75 s apart, gap 60–300 s, never the same sample twice in a row, jitter on gain/rate/timing, kettle/pour 10–30 s after | Unit tests pass | ADK-N1, ADK-N2, ADK-N6, ADK-F1…F3 | PENDING |
-| A03.6 | Kettle boil, bubbling, pour, cups, spoon stir, café room tone, soft café music | Assets licensed | ASSET-02 | PENDING |
-| A03.7 | Counter panner + wall occlusion (−12 dB, low-pass) | Mixer maths pass | ADK-V2 | PENDING |
+| A03.2 | Edit (trim, 5 ms fades, gentle noise reduction) → ≥ 8 strikes + 3 scrapes per mortar | Pool built | — | PARTIAL (Freesound stand-in pool; own recording pending) |
+| A03.3 | **Spectral checks:** rumble < 70 Hz, thud 150–400 Hz, crunch 2–6 kHz, ≥ 40% energy above 300 Hz, no harsh 3–4 kHz peak | All files pass | ADK-S1…S5 | PARTIAL (bands measured; see §13) |
+| A03.4 | **Level checks:** true peak ≤ −1 dBTP; strikes within ±1.5 LU of each other | All files pass | ADK-V1 | READY_FOR_REVIEW |
+| A03.5 | **Chai-cycle scheduler:** bouts of 6–14 strikes, 0.45–0.75 s apart, gap 60–300 s, never the same sample twice in a row, jitter on gain/rate/timing, kettle/pour 10–30 s after | Unit tests pass | ADK-N1, ADK-N2, ADK-N6, ADK-F1…F3 | READY_FOR_REVIEW |
+| A03.6 | Kettle boil, bubbling, pour, cups, spoon stir, café room tone, soft café music | Assets licensed | ASSET-02 | READY_FOR_REVIEW (café music slot empty) |
+| A03.7 | Counter panner + wall occlusion (−12 dB, low-pass) | Mixer maths pass | ADK-V2 | READY_FOR_REVIEW (mixer maths) |
 | A03.8 | **Volume in-browser:** meter at counter, table, door, lane and spring; < 1 LU impact; inaudible at the spring | Recorded | ADK-V3, ADK-V4 | PENDING |
 | A03.9 | Playback on laptop speakers, phone speaker and headphones | Recognisable everywhere | ADK-S6 | PENDING |
 | A03.10 | **Listening panel (blind):** naturalness, unprompted recognition, frequency, volume | Realism ≥ 3.5; ≥ 60% recognise; ≥ 70% "about right" | ADK-N3, ADK-N4, ADK-F4, ADK-V6 | PENDING |
@@ -626,21 +651,21 @@ Deps: A01, P02
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A04.1 | Footsteps by surface (snow, stone, wood), synced to the walk cycle | Correct surface | AUD-06 | PENDING |
-| A04.2 | Wind chimes at selected houses | Not fatiguing | — | PENDING |
+| A04.1 | Footsteps by surface (snow, stone, wood), synced to the walk cycle | Correct surface | AUD-06 | PARTIAL (`onFootstep` hook + pools; walk-cycle sync at integration) |
+| A04.2 | Wind chimes at selected houses | Not fatiguing | — | READY_FOR_REVIEW (library) |
 | A04.3 | Clock-tower chime marking key moments | Triggers on schedule | — | PENDING |
-| A04.4 | **+** Wooden-bridge creak at the spring footbridge | Plays | — | PENDING |
+| A04.4 | **+** Wooden-bridge creak at the spring footbridge | Plays | — | READY_FOR_REVIEW (library) |
 
 ### A05 · Spatial audio zones — PENDING
 Deps: A02, W09
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A05.1 | Sound-zone config (beds, music allowance, priority, quiet flag) | Typecheck passes | — | PENDING |
-| A05.2 | Pure mixer: listener position → gains | Unit tested | AUD-01 | PENDING |
-| A05.3 | Stage-music bleed limits; quiet zones at 0 | Numbers pass | AUD-01, T01 | PENDING |
-| A05.4 | Community stage and main stage isolated from each other | ≤ −24 dB | AUD-02 | PENDING |
-| A05.5 | Zone crossfades (1.5 s) with no clicks or jumps | Behaves correctly | AUD-06 | PENDING |
+| A05.1 | Sound-zone config (beds, music allowance, priority, quiet flag) | Typecheck passes | — | READY_FOR_REVIEW (format + example; real zones after placement) |
+| A05.2 | Pure mixer: listener position → gains | Unit tested | AUD-01 | READY_FOR_REVIEW |
+| A05.3 | Stage-music bleed limits; quiet zones at 0 | Numbers pass | AUD-01, T01 | READY_FOR_REVIEW (example layout) |
+| A05.4 | Community stage and main stage isolated from each other | ≤ −24 dB | AUD-02 | READY_FOR_REVIEW (example layout) |
+| A05.5 | Zone crossfades (1.5 s) with no clicks or jumps | Behaves correctly | AUD-06 | PARTIAL (unit-tested; listening review pending) |
 | A05.6 | **Community hall soundscape:** room tone, warm wooden-room reverb (ConvolverNode with our own generated impulse response), applause, muffled sound outside the doors; final ambience tuned to the reference images | Isolation ≤ −24 dB from the main stage; listening review | AUD-02, AUD-06, HALL-01 | PENDING |
 
 ### A06 · Volume controls and audio transitions — PENDING
@@ -648,10 +673,10 @@ Deps: A05
 
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
-| A06.1 | Music / Ambient / Voice sliders + Mute all, persisted | Independent | AUD-03, T02 | PENDING |
-| A06.2 | Ginger-crushing follows the Ambient slider only | Behaves correctly | ADK-V5 | PENDING |
-| A06.3 | Sound captions (e.g. "[ginger being crushed]") | Zone-aware | AUD-10, ADK-P2, A11Y-04 | PENDING |
-| A06.4 | Ducking hook (−6 dB on voice activity), ready for S04 | Envelope unit test passes | AUD-04 | PENDING |
+| A06.1 | Music / Ambient / Voice sliders + Mute all, persisted | Independent | AUD-03, T02 | PARTIAL (engine + gallery; town settings UI at integration) |
+| A06.2 | Ginger-crushing follows the Ambient slider only | Behaves correctly | ADK-V5 | READY_FOR_REVIEW (by design: ambient bus) |
+| A06.3 | Sound captions (e.g. "[ginger being crushed]") | Zone-aware | AUD-10, ADK-P2, A11Y-04 | READY_FOR_REVIEW (engine; town UI at integration) |
+| A06.4 | Ducking hook (−6 dB on voice activity), ready for S04 | Envelope unit test passes | AUD-04 | READY_FOR_REVIEW (envelope) |
 | A06.5 | Audio settings fully keyboard accessible | Passes | A11Y-01 | PENDING |
 
 ### G5 · Audio gate — PENDING
@@ -817,6 +842,10 @@ Deps: W03
 | N07.1 | Wishing wall/tree with moderation | Moderated | T13 | PENDING |
 | N07.2 | Photo capture (`canvas.toBlob`), saved locally, no auto-upload | Works | — | PENDING |
 | N07.3 | Group photo at the tree | Works | T18 | PENDING |
+
+<!-- BEGIN wishing-ritual pointer (4 Dec 2026) -->
+> **Wishing ritual (approved 4 Dec 2026):** N07.1 and TL.7 follow the approved ritual in `PRODUCT_SPEC.md` §4.1 (bridge → spring reflection → cloth ribbon → carried to the square → tied on a reachable bough of the great fir → light flower drifts up to a free spot anywhere on the fir → closing-ceremony glow; private by default, opt-in anonymous sharing after moderation). Tests RIT-01…RIT-14 in `TESTING_BOOK.md`. A dev-only, walkable proof of concept exists (`?ritual=1`, `src/ritual/`, READY_FOR_REVIEW after the 4 Dec review round); the bridge, trail and spring themselves belong to the stream work. Placement is decided at terrain integration.
+<!-- END wishing-ritual pointer -->
 
 ### N08 · Hidden discoveries — PENDING
 Deps: W11
@@ -1089,10 +1118,12 @@ Spots for TL.1–TL.3 are reserved on the C-final plan (`docs/layout/MASTER_LAYO
 | TL.4 | Chai-pouring animation at the chai stall and café counters, in time with the pour sound of the chai cycle (A03.5) | Visual check | — | PENDING |
 | TL.5 | Distant temple bells: occasional and faint. **To decide:** a small shrine on the hidden trail, or a sound from the valley | Not fatiguing | — | PENDING |
 | TL.6 | Wah button. **Proposed:** a brief "Wah!" above your avatar with a soft voice, for performances, poetry and the open mic; rate-limited; next to applause (E04.4) | Works | — | PENDING |
-| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation | Moderated | T13 | PENDING |
+| TL.7 | Tying a wish ribbon on the wishing tree (extends N07.1); same moderation. Approved ritual: `PRODUCT_SPEC.md` §4.1 | Moderated | T13 | PENDING |
 
 ### New ideas
 Add new ideas here, one line each, with the date. They are checked and placed at the end, like the Town Life items.
+
+- 2026-12-04 · **Visual refinement backlog (materials):** VR.1 shared furniture materials with fabric colour variants (separate upholstery/cushion/frame slots, no hard-coded colours); VR.2 shared book asset library (original spine designs, spine atlas + instanced books; The Mountain Table, Literary Café, Chitthi Ghar). Details: `docs/materials/CATALOGUE.md` § Visual refinement backlog. Not started.
 
 | Date | Idea | Notes |
 |---|---|---|

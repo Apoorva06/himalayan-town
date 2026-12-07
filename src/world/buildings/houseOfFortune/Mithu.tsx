@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -13,6 +13,24 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
  * Idle: an occasional head tilt and blink (a few multiplications per frame; nothing when `animate` is false).
  * Local frame: feet at the origin on the perch bar, the bird faces +z.
  */
+
+/**
+ * Animation pivots (Mithu's local frame: feet at the origin on the perch bar, facing +z). Every part group sits at its
+ * pivot, so rotating the group moves the part naturally: the head about the neck, the wings about the shoulders, the tail
+ * about its base. The head's children are offset so the head itself still sits where it always did (no visual change).
+ */
+export const PIVOTS = {
+  root: [0, 0, 0] as const,
+  head: [0, 0.155, 0.035] as const,          // the neck
+  headCentre: [0, 0.18, 0.05] as const,      // the head sphere's centre (where it was placed before the split)
+  beak: [0, 0.004, 0.026] as const,          // base of the upper mandible, relative to the head centre
+  wingL: [-0.03, 0.15, 0.0] as const,        // shoulders
+  wingR: [0.03, 0.15, 0.0] as const,
+  tail: [0, 0.02, -0.07] as const,           // base of the tail
+};
+
+/** The named, separately animatable groups (exported through `onParts` and the root's userData.parts). */
+export interface MithuParts { root: THREE.Group; body: THREE.Group; head: THREE.Group; beak: THREE.Group; wingL: THREE.Group; wingR: THREE.Group; tail: THREE.Group; feet: THREE.Group }
 
 /** A tube along a curve whose radius tapers from r0 to r1; sx/sz flatten it (feathers), colours shade from c0 to c1. */
 function taperTube(points: THREE.Vector3[], r0: number, r1: number, sx = 1, sz = 1, c0 = '#ffffff', c1 = '#ffffff', radial = 8, seg = 14): THREE.BufferGeometry {
@@ -61,8 +79,15 @@ function featherTexture(kind: 'body' | 'wing'): THREE.CanvasTexture {
 }
 
 /** rim: a gentle warm self-light on the plumage, the lamp-lit rim that makes Mithu read against the wall (no real light). */
-export function Mithu({ animate = true, rim = false }: { animate?: boolean; rim?: boolean }) {
+export function Mithu({ animate = true, rim = false, onParts }: { animate?: boolean; rim?: boolean; onParts?: (parts: MithuParts) => void }) {
   const head = useRef<THREE.Group>(null);
+  const refs = useRef<Partial<MithuParts>>({});
+  const set = (k: keyof MithuParts) => (g: THREE.Group | null) => { if (g) refs.current[k] = g; };
+  useEffect(() => {
+    const parts = refs.current as MithuParts;
+    parts.root.userData.parts = parts;
+    onParts?.(parts);
+  }, [onParts]);
   const lids = useRef<THREE.Mesh>(null);
   const geo = useMemo(() => {
     const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -101,7 +126,9 @@ export function Mithu({ animate = true, rim = false }: { animate?: boolean; rim?
       toes.push(new THREE.CylinderGeometry(0.0035, 0.004, 0.02, 6).translate(s * 0.014, 0.012, 0.0));
       for (const [dz, dy] of [[0.014, -0.004], [-0.014, -0.004]]) toes.push(taperTube([V(s * 0.014, 0.002, 0), V(s * 0.015, -0.002, dz * 0.7), V(s * 0.016, dy - 0.008, dz)], 0.0028, 0.0014, 1, 1, '#9a948a', '#6a655e', 5, 5));
     }
-    return { body: strip([body]), wings: strip([wing(-1), wing(1)]), tail: strip(tail), head: strip([headG]), nape: strip([nape]), beak: strip([upper, lower]),
+    // each animatable part is built in place, then moved so its pivot is at its own origin (the group puts it back)
+    const at = (g: THREE.BufferGeometry, p: readonly [number, number, number]) => g.translate(-p[0], -p[1], -p[2]);
+    return { body: strip([body]), wingL: at(strip([wing(-1)]), PIVOTS.wingL), wingR: at(strip([wing(1)]), PIVOTS.wingR), tail: at(strip(tail), PIVOTS.tail), head: strip([headG]), nape: strip([nape]), beak: at(strip([upper, lower]), PIVOTS.beak),
       black: strip([chin, collarB]), rose: strip([collarR]), eyes: strip(eyes), rings: strip(rings), lid: strip(lid), feet: strip(toes) };
   }, []);
   const m = useMemo(() => {
@@ -126,22 +153,27 @@ export function Mithu({ animate = true, rim = false }: { animate?: boolean; rim?
     head.current.rotation.y = Math.sin(k * 0.4) * 0.25;
     if (lids.current) lids.current.visible = (k % 4.2) < 0.12;
   });
+  const hc = PIVOTS.headCentre, hp = PIVOTS.head;
+  const inHead: [number, number, number] = [hc[0] - hp[0], hc[1] - hp[1], hc[2] - hp[2]];
   return (
-    <group name="mithu">
-      <mesh geometry={geo.body} material={m.body} />
-      <mesh geometry={geo.wings} material={m.wing} />
-      <mesh geometry={geo.tail} material={m.tail} />
-      <mesh geometry={geo.feet} material={m.feet} />
-      <group ref={head} position={[0, 0.18, 0.05]}>
-        <mesh geometry={geo.head} material={m.head} />
-        <mesh geometry={geo.nape} material={m.nape} />
-        <mesh geometry={geo.beak} material={m.beak} />
-        <mesh geometry={geo.black} material={m.black} />
-        <mesh geometry={geo.rose} material={m.rose} />
-        <mesh geometry={geo.eyes} material={m.eyes} />
-        <mesh geometry={pupils} material={pupil} />
-        <mesh geometry={geo.rings} material={m.rings} />
-        <mesh ref={lids} geometry={geo.lid} material={m.head} visible={false} />
+    <group name="mithu" ref={set('root')}>
+      <group name="mithu-body" ref={set('body')}><mesh geometry={geo.body} material={m.body} /></group>
+      <group name="mithu-wing-L" ref={set('wingL')} position={PIVOTS.wingL as unknown as [number, number, number]}><mesh geometry={geo.wingL} material={m.wing} /></group>
+      <group name="mithu-wing-R" ref={set('wingR')} position={PIVOTS.wingR as unknown as [number, number, number]}><mesh geometry={geo.wingR} material={m.wing} /></group>
+      <group name="mithu-tail" ref={set('tail')} position={PIVOTS.tail as unknown as [number, number, number]}><mesh geometry={geo.tail} material={m.tail} /></group>
+      <group name="mithu-feet" ref={set('feet')}><mesh geometry={geo.feet} material={m.feet} /></group>
+      <group name="mithu-head" ref={(g) => { head.current = g; set('head')(g); }} position={PIVOTS.head as unknown as [number, number, number]}>
+        <group position={inHead}>
+          <mesh geometry={geo.head} material={m.head} />
+          <mesh geometry={geo.nape} material={m.nape} />
+          <group name="mithu-beak" ref={set('beak')} position={PIVOTS.beak as unknown as [number, number, number]}><mesh geometry={geo.beak} material={m.beak} /></group>
+          <mesh geometry={geo.black} material={m.black} />
+          <mesh geometry={geo.rose} material={m.rose} />
+          <mesh geometry={geo.eyes} material={m.eyes} />
+          <mesh geometry={pupils} material={pupil} />
+          <mesh geometry={geo.rings} material={m.rings} />
+          <mesh ref={lids} geometry={geo.lid} material={m.head} visible={false} />
+        </group>
       </group>
     </group>
   );

@@ -5,6 +5,7 @@
  * Pure geometry (no React). Output: merged geometry per group and material, plus card quads, sign quads, glow spots.
  */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { HOF, HX, HZ, T, BODY_FRONT } from '../../config/houseOfFortune';
 import { block, cylinder, drapedCloth, Kit, lathe, quad, setBevel, sphere, tiedCurtain, torus, turnY, type Group, type Pool } from './kit';
 import { mulberry } from './random';
@@ -40,7 +41,7 @@ const zone = HOF.zones;
 /** Lantern positions (also the baked warm pools). */
 const LANTERNS: { x: number; y: number; z: number; hang: boolean; scale: number }[] = [
   { x: -3.0, y: 2.05, z: 3.2, hang: true, scale: 1.0 },    // over Mithu's table, off the tarot door's axis (a camera on that axis must never pass through it)
-  { x: 0, y: 2.15, z: 2.95, hang: true, scale: 1.25 },     // over the entrance
+  { x: -0.75, y: 2.15, z: 2.95, hang: true, scale: 1.2 },  // over the left bench (off the centre line, so the booking sign reads from the entrance)
   { x: 3.0, y: 2.05, z: 3.2, hang: true, scale: 1.0 },     // over the free card, off the astrology door's axis
   { x: -1.85, y: F + 0.74, z: -1.75, hang: false, scale: 0.8 },   // tarot table
   { x: -2.95, y: F + 0.6, z: -3.2, hang: false, scale: 1.0 },     // tarot lantern stand
@@ -53,6 +54,67 @@ const LANTERNS: { x: number; y: number; z: number; hang: boolean; scale: number 
  * pillars, front beam), the roof with its snow, gables, ridge and the signboard frame. The signs and the lantern glow
  * sprites of the close version are drawn on top. A few hundred triangles; 1 draw call per material.
  */
+/**
+ * Winter snow on the slate roof, one continuous soft blanket per slope from the ridge to the eave: thickest in the middle
+ * of the slope, thinning to the gables, the ridge and behind the sign crest, gently undulating (layered sines), with smooth
+ * normals. Where it is thinner than about 1 cm it sinks just under the slate top, so dark slate peeks through at the edges,
+ * the corners and around the finials. seg: segments across / along (the far version uses fewer).
+ */
+export function snowBlanketGeo(front: 1 | -1, segX = 48, segZ = 20): THREE.BufferGeometry {
+  const pitch = Math.atan(TAN), halfLen = (HZ + OVER) / Math.cos(pitch);
+  const w = 2 * (HX + GOVER) - 0.04, len = halfLen - 0.02;
+  const g = new THREE.PlaneGeometry(w, len, segX, segZ);
+  g.rotateX(-Math.PI / 2).translate(0, 0, len / 2);
+  const pos = g.getAttribute('position') as THREE.BufferAttribute, uv = g.getAttribute('uv') as THREE.BufferAttribute;
+  const ss = (a: number) => { const t = Math.min(1, Math.max(0, a)); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const noise = 0.5 + 0.22 * Math.sin(x * 2.1 + z * 1.3 + front * 1.7) + 0.16 * Math.sin(x * 4.7 - z * 3.1) + 0.12 * Math.sin(x * 9.3 + z * 6.7 + 0.4);
+    let t = 0.1 * ss((w / 2 - Math.abs(x)) / 0.45) * (0.55 + 0.45 * ss(z / 0.9)) * ss((len - z) / 0.25 + 0.15) * (0.55 + 0.6 * noise);
+    if (front > 0 && Math.abs(x) < 2.1 && z > halfLen - 0.95) t *= 0.35;                   // behind the sign crest
+    if (Math.abs(x) > w / 2 - 0.5 && z < 0.7) t *= 0.4;                                       // around the ridge finials
+    pos.setY(i, t < 0.012 ? 0.094 : 0.1 + t);
+    uv.setXY(i, x, z);
+  }
+  g.computeVertexNormals();
+  g.rotateX(pitch);
+  if (front < 0) g.rotateY(Math.PI);
+  return g.translate(0, roofY(0), 0);
+}
+
+/** The rounded snow lip curling over an eave (irregular radius and sag), and a few short icicles under it. */
+export function snowLipGeo(front: 1 | -1, seed: number): { lip: THREE.BufferGeometry; icicles: THREE.BufferGeometry } {
+  const rnd = mulberry(seed), pitch = Math.atan(TAN), halfLen = (HZ + OVER) / Math.cos(pitch);
+  const x0 = -HX - GOVER + 0.25, x1 = HX + GOVER - 0.25, segs = 56, radial = 8;
+  const pos: number[] = [], idx: number[] = [], uv: number[] = [];
+  const bumps = Array.from({ length: 6 }, () => [rnd() * 6 + 2, rnd() * 6]);
+  for (let i = 0; i <= segs; i++) {
+    const u = i / segs, x = x0 + (x1 - x0) * u;
+    const taper = Math.min(1, u / 0.06, (1 - u) / 0.06);
+    const n = bumps.reduce((a, [f, ph]) => a + Math.sin(x * f + ph), 0) / bumps.length;
+    const r = (0.045 + 0.02 * n) * (0.4 + 0.6 * taper), sag = 0.015 * (n + 1);
+    for (let j = 0; j <= radial; j++) {
+      const a = (j / radial) * Math.PI * 2;
+      // a squashed tube, just past the eave: out along the slope, down a little
+      pos.push(x, 0.1 + Math.sin(a) * r * 0.75 - sag, halfLen - 0.03 + Math.cos(a) * r * 1.2);
+      uv.push(x, a * r);
+    }
+  }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) { const a = i * (radial + 1) + j, b = a + radial + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const lip = new THREE.BufferGeometry();
+  lip.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  lip.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  lip.setIndex(idx); lip.computeVertexNormals();
+  const ic: THREE.BufferGeometry[] = [];
+  for (let k = 0; k < 11; k++) {
+    const x = x0 + 0.3 + rnd() * (x1 - x0 - 0.6), l = 0.05 + rnd() * 0.13;
+    ic.push(new THREE.ConeGeometry(0.008 + rnd() * 0.006, l, 5).rotateX(Math.PI).translate(x, 0.1 - 0.035 - l / 2, halfLen - 0.01).toNonIndexed());
+  }
+  const icicles = mergeGeometries(ic)!;
+  for (const g of [lip, icicles]) { g.rotateX(pitch); if (front < 0) g.rotateY(Math.PI); g.translate(0, roofY(0), 0); }
+  return { lip, icicles };
+}
+
 /** A carved parrot in profile (own design), about 1 unit long facing +x; extrude and scale it. */
 export function parrotShape(): THREE.Shape {
   const p = new THREE.Shape();
@@ -91,10 +153,11 @@ export function buildFar(): Map<Group, Map<string, THREE.BufferGeometry>> {
   kit.add('shell', 'floorVeranda', block(-HX, HX, 0, F, BODY_FRONT, HZ), '#ffffff', false);
   for (const p of HOF.pillars) kit.add('shell', 'carved', block(p.x - 0.11, p.x + 0.11, 0, 2.6, p.z - 0.11, p.z + 0.11), '#ffffff', false);
   kit.add('shell', 'timber', block(-HX - 0.1, HX + 0.1, 2.6, WALL, HOF.pillars[0].z - 0.11, HOF.pillars[0].z + 0.11), '#ffffff', false);
-  for (const front of [1, -1] as const) for (const [y0, y1, mat, reach] of [[0, 0.1, 'slate', 1], [0.1, 0.17, 'snow', 0.7]] as const) {
-    const g = block(-HX - GOVER, HX + GOVER, y0, y1, 0, halfLen * reach);
-    g.rotateX(front * pitch); if (front < 0) g.rotateY(Math.PI);
-    kit.add('roof', mat, g.translate(0, roofY(0), 0), '#ffffff', false);
+  for (const front of [1, -1] as const) {
+    const g = block(-HX - GOVER, HX + GOVER, 0, 0.1, 0, halfLen);
+    g.rotateX(pitch); if (front < 0) g.rotateY(Math.PI);
+    kit.add('roof', 'slate', g.translate(0, roofY(0), 0), '#ffffff', false);
+    kit.add('roof', 'snow', snowBlanketGeo(front, 16, 7), '#ffffff', false);   // the same blanket, coarser
   }
   for (const sx of [-1, 1]) {
     const shape = new THREE.Shape([new THREE.Vector2(-HZ, 0), new THREE.Vector2(HZ, 0), new THREE.Vector2(0, roofY(0) - WALL)]);
@@ -293,29 +356,10 @@ export function buildHouse(): Built {
   /* ---------------- roof ---------------- */
   const halfLen = (HZ + OVER) / Math.cos(Math.atan(TAN));
   const pitch = Math.atan(TAN);
-  /** Snow on the upper slope: a soft, gently undulating blanket (smooth normals) that thins out towards the eave and gable edges. */
-  const snowBlanket = (front: 1 | -1) => {
-    const w = 2 * (HX + GOVER) - 0.2, len = halfLen * 0.7;
-    const g = new THREE.PlaneGeometry(w, len, 32, 12);
-    g.rotateX(-Math.PI / 2).translate(0, 0, len / 2);
-    const pos = g.getAttribute('position') as THREE.BufferAttribute, uv = g.getAttribute('uv') as THREE.BufferAttribute;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), z = pos.getZ(i);
-      const edge = Math.min(1, (w / 2 - Math.abs(x)) / 0.3, (len - z) / 0.35);
-      const soft = edge * edge * (3 - 2 * edge);
-      const lump = 0.82 + 0.1 * Math.sin(x * 2.3 + z * 1.7 + front) + 0.08 * Math.sin(x * 5.1 - z * 3.3);
-      pos.setY(i, 0.1 + 0.003 + soft * 0.065 * lump);
-      uv.setXY(i, x, z);
-    }
-    g.computeVertexNormals();
-    g.rotateX(front * pitch);
-    if (front < 0) g.rotateY(Math.PI);
-    return g.translate(0, roofY(0), 0);
-  };
   const slab = (front: 1 | -1, y0: number, y1: number, mat: string, inset = 0, group: Group = 'roof', reach = 1) => {
     // a layer y0..y1 above the roof line, from the ridge towards the eave (reach = share of the slope), x over the gables
     const g = block(-HX - GOVER + inset, HX + GOVER - inset, y0, y1, 0, halfLen * reach - inset * 1.5, 0.8);
-    g.rotateX(front * pitch);
+    g.rotateX(pitch);
     if (front < 0) g.rotateY(Math.PI);
     g.translate(0, roofY(0), 0);
     kit.add(group, mat, g, mat === 'slate' ? new THREE.Color(1, 1, 1).multiplyScalar(0.95) : '#ffffff', mat !== 'snow');
@@ -324,7 +368,10 @@ export function buildHouse(): Built {
     slab(s, 0, 0.04, 'boards');
     slab(s, 0.04, 0.1, 'slate');
     // snow lies on the upper slope; the lower slates near the eaves are swept clear by the sun and the drip
-    kit.add('roof', 'snow', snowBlanket(s), '#ffffff', false);
+    kit.add('roof', 'snow', snowBlanketGeo(s), '#ffffff', false);
+    const { lip, icicles } = snowLipGeo(s, s > 0 ? 31 : 47);
+    kit.add('roof', 'snow', lip, '#ffffff', false);
+    kit.add('roof', 'ice', icicles, '#ffffff', false);
   }
   kit.add('roof', 'timber', block(-HX - GOVER - 0.05, HX + GOVER + 0.05, roofY(0) + 0.02, roofY(0) + 0.24, -0.11, 0.11));   // ridge beam
   kit.add('roof', 'snow', block(-HX - GOVER, HX + GOVER, roofY(0) + 0.24, roofY(0) + 0.3, -0.13, 0.13));
@@ -347,7 +394,7 @@ export function buildHouse(): Built {
     kit.add('roof', 'boards', g);
     for (const f of [1, -1] as const) {
       const b = block(s * (HX + GOVER) - 0.03, s * (HX + GOVER) + 0.03, -0.16, 0.06, 0, halfLen);
-      b.rotateX(f * pitch); if (f < 0) b.rotateY(Math.PI);
+      b.rotateX(pitch); if (f < 0) b.rotateY(Math.PI);
       kit.add('roof', 'carved', b.translate(0, roofY(0), 0));
     }
   }
@@ -434,7 +481,7 @@ export function buildHouse(): Built {
     kit.add(group, 'brass', torus(x, y0 + h * 0.72 + 0.23 * s, z, 0.025 * s, 0.005 * s, 0, 0));
     kit.add(group, 'flame', sphere(x, y0 + 0.1 * s, z, 0.018 * s, 1, 1.8, 1, 6, 5), '#ffffff', false);
     if (hang) {
-      kit.add(group, 'iron', cylinder(x, y0 + h * 0.72 + 0.25 * s, Math.max(y0 + h * 0.72 + 0.26 * s, group === 'interior' ? CEIL - 0.13 : y > 2.12 && y < 2.14 ? 2.16 : 2.6), z, 0.005, 0.005, 4));
+      kit.add(group, 'iron', cylinder(x, y0 + h * 0.72 + 0.25 * s, Math.max(y0 + h * 0.72 + 0.26 * s, group === 'interior' ? CEIL - 0.13 : y > 2.12 && y < 2.14 ? 2.16 : y > 1.99 && y < 2.01 ? 2.03 : 2.6), z, 0.005, 0.005, 4));
     }
     flames.push({ x, y: y0 + 0.11 * s, z, size: 0.55 * s, strength: 1 });
     glowPools.push({ x, y: hang ? F + 0.018 : y + 0.002, z, size: hang ? 2.6 * s : 1.3 * s, strength: hang ? 0.5 : 0.65 });
@@ -494,11 +541,11 @@ export function buildHouse(): Built {
     glowPools.push({ x: -2.5, y: t.h + 0.016, z: 3.12, size: 1.35, strength: 0.85 }, { x: -2.2, y: F + 0.02, z: 3.6, size: 2.6, strength: 0.55 });
     flames.push({ x: m.x, y: m.y + 0.15, z: m.z - 0.08, size: 0.9, strength: 0.45 }, { x: m.x, y: m.y + 0.62, z: m.z - 0.05, size: 0.3, strength: 0.6 });
     // a small two-sided hanging board under the beam: "Mithu" with a painted parrot
-    kit.add('veranda', 'iron', cylinder(m.x - 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
-    kit.add('veranda', 'iron', cylinder(m.x + 0.15, 2.3, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
-    kit.add('veranda', 'carved', block(m.x - 0.22, m.x + 0.22, 2.08, 2.31, HOF.pillars[0].z - 0.018, HOF.pillars[0].z + 0.018));
-    signs.push({ region: 'mithuTag', w: 0.4, h: 0.19, x: m.x, y: 2.195, z: HOF.pillars[0].z + 0.02, ry: 0 });
-    signs.push({ region: 'mithuTag', w: 0.4, h: 0.19, x: m.x, y: 2.195, z: HOF.pillars[0].z - 0.02, ry: Math.PI });
+    kit.add('veranda', 'iron', cylinder(m.x - 0.15, 2.48, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
+    kit.add('veranda', 'iron', cylinder(m.x + 0.15, 2.48, 2.6, HOF.pillars[0].z, 0.003, 0.003, 4));
+    kit.add('veranda', 'carved', block(m.x - 0.27, m.x + 0.27, 2.22, 2.49, HOF.pillars[0].z - 0.018, HOF.pillars[0].z + 0.018));
+    signs.push({ region: 'mithuTag', w: 0.5, h: 0.235, x: m.x, y: 2.355, z: HOF.pillars[0].z + 0.02, ry: 0 });
+    signs.push({ region: 'mithuTag', w: 0.5, h: 0.235, x: m.x, y: 2.355, z: HOF.pillars[0].z - 0.02, ry: Math.PI });
     // a fan of fortune slips in front of the chest for Mithu to pick from
     for (let i = 0; i < 9; i++) signs.push({ region: 'fortune', w: 0.06, h: 0.09, x: -2.5 + Math.sin((i - 4) * 0.16) * 0.2, y: t.h + 0.014 + i * 0.0006, z: 3.28 - Math.cos((i - 4) * 0.16) * 0.2, ry: -(i - 4) * 0.16, rx: -Math.PI / 2 });
     signs.push({ region: 'mithu', w: 0.44, h: 0.58, x: -2.36, y: t.h + 0.43, z: 2.93, ry: 0, rx: -0.12 });
@@ -519,11 +566,12 @@ export function buildHouse(): Built {
     // antique card box and a brass candleholder with a candle
     kit.add('veranda', 'walnut', block(2.12, 2.26, t.h + 0.006, t.h + 0.06, 2.95, 3.13));
     kit.add('veranda', 'brass', block(2.11, 2.27, t.h + 0.06, t.h + 0.068, 2.94, 3.14));
-    kit.add('veranda', 'brass', lathe([[0, 0], [0.05, 0], [0.04, 0.01], [0.012, 0.02], [0.01, 0.09], [0.03, 0.1], [0, 0.1]], 2.75, t.h + 0.006, 2.98, 10));
-    kit.add('veranda', 'wax', cylinder(2.75, t.h + 0.1, t.h + 0.2, 2.98, 0.012, 0.012, 8));
-    kit.add('veranda', 'flame', sphere(2.75, t.h + 0.215, 2.98, 0.008, 1, 2, 1, 6, 4), '#ffffff', false);
-    flames.push({ x: 2.75, y: t.h + 0.22, z: 2.98, size: 0.25, strength: 0.8 });
-    signs.push({ region: 'card', w: 0.42, h: 0.55, x: 2.62, y: t.h + 0.3, z: 2.9, ry: 0, rx: -0.12 });
+    kit.add('veranda', 'brass', lathe([[0, 0], [0.05, 0], [0.04, 0.01], [0.012, 0.02], [0.01, 0.09], [0.03, 0.1], [0, 0.1]], 2.16, t.h + 0.006, 3.32, 10));
+    kit.add('veranda', 'wax', cylinder(2.16, t.h + 0.1, t.h + 0.2, 3.32, 0.012, 0.012, 8));
+    kit.add('veranda', 'flame', sphere(2.16, t.h + 0.215, 3.32, 0.008, 1, 2, 1, 6, 4), '#ffffff', false);
+    flames.push({ x: 2.16, y: t.h + 0.22, z: 3.32, size: 0.25, strength: 0.8 });
+    // in front of its backing board even with the backward lean (the top was sinking into the board)
+    signs.push({ region: 'card', w: 0.42, h: 0.55, x: 2.62, y: t.h + 0.3, z: 2.935, ry: 0, rx: -0.12 });
     kit.add('veranda', 'carved', block(2.39, 2.85, t.h, t.h + 0.59, 2.85, 2.88));
   }
   /* ---------------- veranda: booking point and waiting benches ---------------- */
@@ -743,7 +791,7 @@ export function buildHouse(): Built {
       const y = F + 0.08 + k * 0.42;
       kit.add('interior', 'walnut', block(bx0, bx1 - 0.03, y - 0.03, y, bz0 + 0.04, bz1 - 0.04));
       // a full shelf of individually varied books, spines facing the room (-x); gaps for the scrolls and the brass disc
-      const gaps: [number, number][] = k === 4 ? [[bz0 + 0.42, bz0 + 0.66]] : k === 3 ? [[bz1 - 0.48, bz1 - 0.22]] : k === 1 ? [[bz0 + 1.1, bz0 + 1.3]] : [];
+      const gaps: [number, number][] = k === 4 ? [[bz0 + 0.42, bz0 + 0.66]] : k === 3 ? [[bz1 - 0.48, bz1 - 0.22]] : k === 1 ? [[bz0 + 1.1, bz0 + 1.3]] : k === 2 ? [[bz0 + 0.6, bz0 + 0.95]] : [];   // k = 2: the porcelain parakeet figurine
       shelfOfBooks(bz0 + 0.05, bz1 - 0.05, y, bx0 + 0.02, 0.28, 'z', 0.37, gaps);
     }
     // rolled manuscripts on the top shelf front, a brass astrolabe-like disc
@@ -802,10 +850,49 @@ export function buildHouse(): Built {
     kit.add('shell', 'brass', relief(starShape(), 0.07, 0.012).translate(0.45, 0.72, 0.0).rotateX(lean).translate(0, sy, sz));
     kit.add('shell', 'brass', relief(starShape(8, 0.4), 0.09, 0.012).translate(0, 1.3, -0.01).rotateX(lean).translate(0, sy, sz));
   }
-  // room plaques beside the doors
+  // room plaques: a two-row carved board centred over each door ("Private Tarot Reading", "Astrology Consultation"),
+  // with a small brass lantern above each door so the doors read as lit entrances
   for (const d of HOF.doors) {
-    const x = d.id.startsWith('tarot') ? d.x1 + 0.38 : d.x0 - 0.38;
-    signs.push({ region: d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro', w: 0.44, h: 0.17, x, y: 1.62, z: BODY_FRONT + 0.035, ry: 0 });
+    // directly over the lintel, in front of the overdoor carving: the line of sight from the entrance passes under the beam
+    // one name board per door (stabilisation, 7 Dec 2026): the plaque on the lintel stacked under the hanging board below,
+    // two of the same sign over one door; the hanging board reads better from the veranda, so the lintel one is gone
+    const x = (d.x0 + d.x1) / 2;
+    for (const sx of [-1, 1]) {
+      const lx = x + sx * 0.62;
+      kit.add('veranda', 'iron', block(lx - 0.01, lx + 0.01, 2.02, 2.04, BODY_FRONT, BODY_FRONT + 0.16));
+      lantern(lx, 2.0, BODY_FRONT + 0.16, true, 0.55, 'veranda');
+    }
+    glowPools.push({ x, y: F + 0.02, z: BODY_FRONT + 0.45, size: 1.4, strength: 0.4 });
+    // and a small two-sided board on an iron wall bracket out over the door's approach: seen from the entrance between
+    // the middle pillars (the plaque over the door hides behind them from the centre line)
+    const bz = 2.3, region = d.room === 'tarot_room' ? 'plaqueTarot' : 'plaqueAstro';
+    kit.add('veranda', 'iron', block(x - 0.012, x + 0.012, 2.6, 2.63, BODY_FRONT, bz + 0.05));
+    for (const dx of [-0.24, 0.24]) kit.add('veranda', 'iron', cylinder(x + dx, 2.49, 2.6, bz, 0.003, 0.003, 4));
+    kit.add('veranda', 'carved', block(x - 0.32, x + 0.32, 2.3, 2.5, bz - 0.016, bz + 0.016));
+    signs.push({ region, w: 0.6, h: 0.171, x, y: 2.4, z: bz + 0.018, ry: 0 });
+    signs.push({ region, w: 0.6, h: 0.171, x, y: 2.4, z: bz - 0.018, ry: Math.PI });
+  }
+  // "Booking and Waiting Area": a carved board on the wall above the "Now serving" board
+  kit.add('veranda', 'carved', block(-0.31, 0.31, 2.0, 2.72, BODY_FRONT + 0.005, BODY_FRONT + 0.035));
+  signs.push({ region: 'bookingSign', w: 0.56, h: 0.66, x: 0, y: 2.36, z: BODY_FRONT + 0.04, ry: 0 });
+  // "Complimentary Tarot Card": a hanging two-sided board over the free-card station, like Mithu's
+  {
+    const cx = HOF.anchors.free_tarot_station.x, pz = HOF.pillars[0].z;
+    for (const dx of [-0.17, 0.17]) kit.add('veranda', 'iron', cylinder(cx + dx, 2.48, 2.6, pz, 0.003, 0.003, 4));
+    kit.add('veranda', 'carved', block(cx - 0.25, cx + 0.25, 2.23, 2.48, pz - 0.018, pz + 0.018));
+    signs.push({ region: 'cardTag', w: 0.47, h: 0.235, x: cx, y: 2.355, z: pz + 0.02, ry: 0 });
+    signs.push({ region: 'cardTag', w: 0.47, h: 0.235, x: cx, y: 2.355, z: pz - 0.02, ry: Math.PI });
+  }
+  // wayfinding on the floor: dhurrie runners from the entrance rug to each room door, and flagstones from the street
+  for (const sx of [-1, 1]) {
+    const dx = sx * 2.3;
+    const along = block(Math.min(sx * 1.0, dx), Math.max(sx * 1.0, dx), F, F + 0.008, 2.0, 2.6);
+    kit.add('veranda', 'rugDhurrie', along);
+    kit.add('veranda', 'rugDhurrie', block(dx - 0.3, dx + 0.3, F, F + 0.009, BODY_FRONT + 0.02, 2.0));
+  }
+  for (let k = 0; k < 6; k++) {
+    const z = HZ + 0.35 + k * 0.48, w = 0.55 + rnd() * 0.25, d2 = 0.32 + rnd() * 0.1, x = (rnd() - 0.5) * 0.15;
+    kit.add('shell', 'stone', block(x - w / 2, x + w / 2, -0.01, 0.025, z - d2 / 2, z + d2 / 2), new THREE.Color(1, 1, 1).multiplyScalar(0.9 + rnd() * 0.2));
   }
   // a projecting blade sign on the right corner, readable from both directions along the street
   {
@@ -841,13 +928,6 @@ export function buildHouse(): Built {
       kit.add('veranda', 'snow', lathe([[0, 0], [r * 0.55, 0.02], [r * 0.25, 0.13], [0, 0.17]], x + 0.01, y0 + 0.09, z - 0.01, 8), '#ffffff', false);
     }
     kit.add('veranda', 'timber', cylinder(x, 0.34, 0.45, z, 0.025, 0.02, 6));
-  }
-  // snow caught along the lower slates and the eave edges, in uneven clumps
-  for (const f of [1, -1]) for (let x = -HX - GOVER + 0.1 + rnd() * 0.2; x < HX + GOVER - 0.1; x += 0.16 + rnd() * 0.42) {
-    if (rnd() < 0.18) continue;   // a bare gap where the drip has cleared it
-    const j = rnd(), k = rnd(), back = 0.06 + j * 0.22, zz = f * (HZ + OVER - back), y = roofY(HZ + OVER - back) + 0.1 + k * 0.012;
-    const r = 0.06 + k * 0.13;
-    kit.add('roof', 'snow', sphere(x, y, zz, r, 1.2 + j * 1.3, 0.28 + k * 0.2, 0.6 + j * 0.4, 8, 5).rotateY(0), '#ffffff', false);
   }
   // warm light spilling from the veranda onto the snow in front
   glowPools.push({ x: 0, y: 0.012, z: HZ + 1.1, size: 4.8, strength: 0.32 }, { x: -2.3, y: 0.012, z: HZ + 0.8, size: 2.6, strength: 0.28 }, { x: 2.3, y: 0.012, z: HZ + 0.8, size: 2.6, strength: 0.28 });

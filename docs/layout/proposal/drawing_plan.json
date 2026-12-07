@@ -1590,15 +1590,15 @@
   {
    "id": "craft_shop_2",
    "label": "Papier-mâché & Kashmiri Crafts",
-   "x": -2.0,
-   "z": 29.6,
-   "rotationY": 50.4,
+   "x": -5.0,
+   "z": 27.6,
+   "rotationY": 114.6,
    "kind": "shop",
    "drawn": [
     -2.5,
     27.6
    ],
-   "off": 9.0,
+   "off": 5.8,
    "drawnShop": [
     -10.8,
     27.6
@@ -1794,15 +1794,15 @@
   {
    "id": "temple",
    "label": "Temple (beside the stargazing terrace)",
-   "x": 40.3,
-   "z": -67.0,
+   "x": 44.8,
+   "z": -61.5,
    "rotationY": -90,
    "kind": "venue",
    "drawn": [
     34.8,
     -61.5
    ],
-   "off": 7.8,
+   "off": 10.0,
    "drawnVenue": [
     34.8,
     -61.5
@@ -1876,7 +1876,7 @@
   {
    "id": "granary_farm_2",
    "label": "Granary (farm)",
-   "x": 36.3,
+   "x": 36.8,
    "z": 16.5,
    "rotationY": -15,
    "kind": "house",
@@ -1884,20 +1884,20 @@
     36.3,
     16.5
    ],
-   "off": 0.0
+   "off": 0.5
   },
   {
    "id": "granary_farm_3",
    "label": "Granary (farm)",
    "x": 33.3,
-   "z": 35.5,
+   "z": 36.0,
    "rotationY": -15,
    "kind": "house",
    "drawn": [
     36.3,
     31.5
    ],
-   "off": 5.0
+   "off": 5.4
   },
   {
    "id": "granary_bonfire_1",
@@ -1915,28 +1915,28 @@
   {
    "id": "granary_bonfire_2",
    "label": "Granary (bonfire)",
-   "x": -37.2,
-   "z": -45.0,
+   "x": -38.2,
+   "z": -45.5,
    "rotationY": 15,
    "kind": "house",
    "drawn": [
     -34.2,
     -43.5
    ],
-   "off": 3.4
+   "off": 4.5
   },
   {
    "id": "trail_cottage",
    "label": "Trail cottage (top-trail hamlet)",
-   "x": 22.95,
-   "z": -76.55,
-   "rotationY": -15,
+   "x": 24.45,
+   "z": -70.05,
+   "rotationY": 6.5,
    "kind": "house",
    "drawn": [
     24.45,
     -70.05
    ],
-   "off": 6.7
+   "off": 0.0
   },
   {
    "id": "koti_banal_tower",
@@ -2099,6 +2099,55 @@
     "x": 6.53,
     "z": -37.59
    }
+  ]
+ },
+ "wishingTree": {
+  "component": "WishingTree",
+  "note": "separate from the Christmas fir (centre of the square); markers until the component lands",
+  "slot": {
+   "id": "wishing_tree",
+   "x": 12.75,
+   "z": 5.5,
+   "height": 7.0,
+   "crown": 6.5,
+   "side": "south-east of the stage (the audience side stays clear; seen from the street mouth)",
+   "stageDistance": 12.0,
+   "stageSide": "right",
+   "fromSquareCentre": 13.9
+  },
+  "ring": {
+   "id": "wishing_tree_ring",
+   "centre": [
+    12.75,
+    5.5
+   ],
+   "r": 6.0,
+   "use": "tying ribbons; paved bay of the square"
+  },
+  "board": {
+   "id": "wishes_board",
+   "x": 6.49,
+   "z": 9.05,
+   "rot": -60,
+   "label": "Wishes from the town"
+  },
+  "audience": [
+   [
+    5.51,
+    -9.22
+   ],
+   [
+    10.72,
+    -0.68
+   ],
+   [
+    2.54,
+    6.07
+   ],
+   [
+    -4.23,
+    -5.02
+   ]
   ]
  }
 }

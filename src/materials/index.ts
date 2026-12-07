@@ -15,4 +15,6 @@ export {
   venueMaterialIds, venueTextureFiles,
 } from './catalogue';
 export { disposeLibraryTextures, initLibraryTextures, libraryTextureStats, onLibraryTextureLoaded, preloadLibraryMaps } from './textureCache';
+export { createRugFringe, type FringeOptions } from './fringe';
+export { prepareLibraryProp, transparentGlassFor, type PrepareOptions, type PrepareReport } from './props';
 export { builtMaterials, createEmissiveLight, createEmissiveMaterial, createTownMaterial, libraryMaterialsReady, setGlowForLight, type TownMaterial } from './townMaterials';

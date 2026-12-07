@@ -9,19 +9,27 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
 import { libraryTextureStats } from '../../materials/textureCache';
-import { loadVenue, mountedVenues, VENUE_IDS } from './venues';
+import { loadVenue, mountedVenues, VENUE_IDS, venueMountedAt } from './venues';
 import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
 import { NewTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
+import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
+import { ClickToWalk } from '../../nav/ClickToWalk';
+import { TownMap } from '../../ui/TownMap';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
-// [travel hook] quick travel + the wishing guide (worktree-travel), behind ?travel=1 until approved
-const TravelUi = PARAMS.has('travel') ? lazy(() => import('../../ui/travel/TravelUi')) : null;
+// ?anim=town: venue life (ambient and object animation, src/anim/town), loaded on demand: without the flag nothing of it
+// is loaded and the town behaves exactly as before
+const ANIM_TOWN = PARAMS.get('anim') === 'town';
+const TownLife = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLife')) : null;
+const TownLifeUi = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLifeUi')) : null;
+// [travel hook] quick travel + the wishing guide (worktree-travel): on by default (user approval 7 Dec 2026); &travel=0 hides it
+const TravelUi = PARAMS.get('travel') !== '0' ? lazy(() => import('../../ui/travel/TravelUi')) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -44,7 +52,7 @@ async function ready() {
     textures: libraryTextureStats(),
   };
 }
-(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues };
+(window as unknown as { __town: unknown }).__town = { stats, store: useTown, ready, mounted: mountedVenues, walkHelp: walkHelpStats, venueMountedAt };
 
 /** ?cam=x,y,z,tx,ty,tz (test screenshots): a fixed camera instead of the tour or the walk. */
 const CAM = PARAMS.get('cam')?.split(',').map(Number);
@@ -66,7 +74,7 @@ function Probe() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
-  Object.assign((window as unknown as { __town: object }).__town, { scene, camera });
+  Object.assign((window as unknown as { __town: object }).__town, { scene, camera, gl });
   useFrame(() => {
     stats.frames++;
     const now = performance.now();
@@ -92,7 +100,9 @@ export function NewTownScene() {
       <NewTown />
       <Probe />
       {CAM && <FixedCamera />}
+      {WALK_HELP.bake && <ClickToWalk />}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
+      {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>
   );
 }
@@ -102,6 +112,7 @@ const LIGHTS: { id: Light; label: string }[] = [{ id: 'dusk', label: 'Golden dus
 export function NewTownUi({ edit }: { edit: boolean }) {
   const light = useTown((s) => s.light);
   const revealed = useTown((s) => s.revealed);
+  const distant = useTown((s) => s.distantPending);
   const setLight = useTown((s) => s.setLight);
   const bar: CSSProperties = { position: 'fixed', bottom: 16, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 6, fontFamily: 'Georgia, serif' };
   const btn = (on: boolean): CSSProperties => ({
@@ -115,11 +126,19 @@ export function NewTownUi({ edit }: { edit: boolean }) {
           Lighting the lanterns…
         </div>
       )}
+      {revealed && distant > 0 && (
+        // load time L2: the far venues are still being prepared (they appear by themselves)
+        <div role="status" style={{ position: 'fixed', bottom: 58, left: '50%', transform: 'translateX(-50%)', color: '#f3e9d8cc', font: 'italic 14px Georgia, serif', textShadow: '0 1px 4px #000', pointerEvents: 'none' }}>
+          Still lighting distant lanterns…
+        </div>
+      )}
       <div style={bar} data-testid="light-picker">
         {LIGHTS.map((l) => <button key={l.id} style={btn(light === l.id)} onClick={() => setLight(l.id)}>{l.label}</button>)}
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
-      {TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
+      {revealed && <TownMap />}
+      {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
+      {revealed && TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
     </>
   );
 }

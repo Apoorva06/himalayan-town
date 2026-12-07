@@ -12,6 +12,13 @@ import './travel.css';
 
 const typing = (t: EventTarget | null) => t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement;
 
+/** Opening Go to closes the town map first (the map listens for Escape), so the two panels never overlap. */
+function toggleTravel(): void {
+  const open = !useTravel.getState().open;
+  if (open) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  useTravel.getState().setOpen(open);
+}
+
 export function TravelUi() {
   const open = useTravel((s) => s.open);
   const step = useTravel((s) => s.ritual.step);
@@ -22,19 +29,24 @@ export function TravelUi() {
     const key = (e: KeyboardEvent) => {
       if (typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
-      if (k === 'm' || k === 'g') useTravel.getState().setOpen(!useTravel.getState().open);
+      // G opens Go to (M is the town map): one panel at a time, so the map's key closes this one
+      if (k === 'g') toggleTravel();
+      else if (k === 'm' && useTravel.getState().open) useTravel.getState().setOpen(false);
       else if (k === 'escape' && useTravel.getState().open) { useTravel.getState().setOpen(false); button.current?.focus(); }
     };
     window.addEventListener('keydown', key);
+    // the map's button also closes Go to
+    const click = (e: MouseEvent) => { if ((e.target as HTMLElement | null)?.closest?.('[aria-label="Open the town map"]')) useTravel.getState().setOpen(false); };
+    document.addEventListener('click', click, true);
     const id = window.setInterval(() => setNearTree(watchTick()), 250);
-    return () => { window.removeEventListener('keydown', key); window.clearInterval(id); };
+    return () => { window.removeEventListener('keydown', key); document.removeEventListener('click', click, true); window.clearInterval(id); };
   }, []);
 
   return (
     <div className="tv">
       <button ref={button} className="tv-open-btn" data-testid="travel-open" aria-expanded={open} aria-controls="tv-panel"
-        onClick={() => useTravel.getState().setOpen(!open)} title="Go to a place (M)">
-        <Icon name="compass" /> <span>Go to</span> <span className="tv-hi">जाएँ</span> <span className="tv-key">M</span>
+        onClick={toggleTravel} title="Go to a place (G)">
+        <Icon name="compass" /> <span>Go to</span> <span className="tv-hi">जाएँ</span> <span className="tv-key">G</span>
       </button>
       {open && <GoToPanel onClose={() => { useTravel.getState().setOpen(false); button.current?.focus(); }} />}
       {step !== 'idle' && <RitualGuide step={step} />}

@@ -39,3 +39,20 @@ export function createEventBus(memory = 256) {
 
 /** The town's travel events (one per page). */
 export const travelEvents = createEventBus();
+
+/**
+ * Multiplayer speed rule (S01 `acceptMove`: a move may cover at most MAX_SPEED x 1.5 x dt + 0.5 m) and quick travel: a
+ * jump is acceptable only when it follows this visitor's own `travel.depart` and lands on that travel's arrival
+ * (`travel.arrive`), within a short window. Pure, for the server and the tests.
+ */
+export const SPEED_RULE = { maxSpeed: 8, slack: 1.5, extra: 0.5, windowMs: 6000, landingM: 1.0 };
+export function moveAllowed(
+  prev: { x: number; z: number; t: number }, next: { x: number; z: number; t: number },
+  travel?: { depart: TravelEvents['travel.depart']; arrive?: TravelEvents['travel.arrive'] },
+): boolean {
+  const dt = Math.max((next.t - prev.t) / 1000, 1 / 20);
+  if (Math.hypot(next.x - prev.x, next.z - prev.z) <= SPEED_RULE.maxSpeed * SPEED_RULE.slack * dt + SPEED_RULE.extra) return true;
+  if (!travel?.arrive || travel.arrive.travelId !== travel.depart.travelId || travel.arrive.who !== travel.depart.who) return false;
+  if (next.t - travel.depart.at > SPEED_RULE.windowMs) return false;
+  return Math.hypot(next.x - travel.arrive.x, next.z - travel.arrive.z) <= SPEED_RULE.landingM;
+}

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { blocked, PLAYER_R } from '../../src/physics/collision'
-import { IC, IC_OUTER, IC_SEATS, DECK, toWorld } from '../../src/world/config/internationalCafe'
+import { CAFE_INTERIOR, IC, IC_OUTER, IC_SEATS, DECK, ROOM, toWorld } from '../../src/world/config/internationalCafe'
+import { SALON_PROPS } from '../../src/world/config/cafeSalon'
 import { SAMPLES, STREAM_HOLE, inTrench, streamXAt, BANK } from '../../src/world/config/cafeStream'
 import { CLOSABLE, isClosed, resetAreas, setAreaClosed } from '../../src/world/areas'
 import { TREES } from '../../src/world/config/trees'
@@ -39,19 +40,31 @@ describe('International café: the approved design', () => {
   it('is at most 12 x 9 m, 19 seats inside and 10 on the balcony', () => {
     expect(IC.outer.w).toBeLessThanOrEqual(12)
     expect(IC.outer.d).toBeLessThanOrEqual(9)
-    expect(IC.seats.length).toBe(19)
+    expect(IC.seats.length).toBe(19) // the earlier interior (the fallback, ?cafe=classic)
     expect(IC.balcony.seats.length).toBe(10)
-    expect(IC_SEATS.length).toBe(29)
-    expect(new Set(IC_SEATS.map((s) => s.id)).size).toBe(29)
+    // the active interior: the sitting room has 18 seats inside (6 at the social table, 2 armchairs and the sofa by the fire,
+    // 2 in the stream bay, 2 at the glass gable, 1 in the piano corner, 3 counter stools)
+    expect(CAFE_INTERIOR).toBe('salon')
+    expect(ROOM.seats.length).toBe(18)
+    expect(IC_SEATS.length).toBe(ROOM.seats.length + 10)
+    expect(new Set(IC_SEATS.map((s) => s.id)).size).toBe(IC_SEATS.length)
   })
 
-  it('has no communal table: no table seats more than 4', () => {
-    const tables = [...IC.fixed.filter((f) => f.name.includes('table')).map((f) => toWorld(f.x + f.w / 2, f.z + f.d / 2)), ...IC.balcony.tables.map(([x, z]) => ({ x, z }))]
+  it('has every sitting-room seat on a placed chair, stool, armchair or the sofa', () => {
+    const seatModels: Record<string, string[]> = { chair: ['chair-bentwood'], stool: ['stool-turned'], armchair: ['armchair-sage', 'armchair-upholstered'], sofa: ['sofa-linen'] }
+    for (const seat of ROOM.seats) {
+      const near = SALON_PROPS.filter((p) => seatModels[seat.kind].includes(p.model) && Math.hypot(p.u - seat.x, p.v - seat.z) < (seat.kind === 'sofa' ? 0.6 : 0.05))
+      expect(near.length, seat.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('has no long communal table: the largest is the round social table for six (chosen 5 Dec 2026)', () => {
+    const tables = [...ROOM.fixed.filter((f) => f.name.includes('table')).map((f) => toWorld(f.x + f.w / 2, f.z + f.d / 2)), ...IC.balcony.tables.map(([x, z]) => ({ x, z }))]
     for (const t of tables) {
       const seated = IC_SEATS.filter((s) => s.kind === 'chair' && Math.hypot(s.x - t.x, s.z - t.z) < 1.05).length
-      expect(seated).toBeLessThanOrEqual(4)
+      expect(seated).toBeLessThanOrEqual(6)
     }
-    expect(IC.fixed.some((f) => /communal/i.test(f.name))).toBe(false)
+    expect(ROOM.fixed.some((f) => /communal/i.test(f.name))).toBe(false)
   })
 
   it('has five two-seat balcony tables with every seat at the rail', () => {
@@ -92,26 +105,27 @@ describe('host control: closable areas', () => {
 describe('walking in the café (the real collision)', { timeout: 30000 }, () => {
   const lane: [number, number] = [25, -10]
   const doorstep: [number, number] = [23.3, -15.0]
-  const inside: [number, number] = [23.3, -20.2]
+  // past the entrance runner, in front of the social table (its nearest chair is about 0.9 m further in)
+  const inside: [number, number] = [23.3, -19.7]
   const onDeck: [number, number] = [32.2, -19.4]
 
   it('goes from the lane through the open door and across the room', () => {
     expect(blocked(...lane)).toBe(false)
     expect(blocked(...doorstep)).toBe(false)
-    for (let z = -15; z >= -20.2; z -= 0.1) expect(blocked(23.3, z)).toBe(false)
+    for (let z = -15; z >= -19.7; z -= 0.1) expect(blocked(23.3, z)).toBe(false)
     expect(blocked(...inside)).toBe(false)
   })
 
-  it('is blocked by the walls, the counter, the piano and the bukhari', () => {
+  it('is blocked by the walls, the counter, the piano and the stove', () => {
     expect(blocked(21, IC_OUTER.maxZ - 0.2)).toBe(true) // south wall beside the door
     expect(blocked(IC_OUTER.maxX - 0.2, -24.5)).toBe(true) // east wall by the bay
-    const counter = IC.fixed.find((f) => f.name === 'coffee counter')!
+    const counter = ROOM.fixed.find((f) => f.name === 'coffee counter')!
     const c = toWorld(counter.x + counter.w / 2, counter.z + counter.d / 2)
     expect(blocked(c.x, c.z)).toBe(true)
-    const piano = IC.fixed.find((f) => f.name === 'piano')!
+    const piano = ROOM.fixed.find((f) => f.name === 'piano')!
     const p = toWorld(piano.x + piano.w / 2, piano.z + piano.d / 2)
     expect(blocked(p.x, p.z)).toBe(true)
-    const stove = IC.fixed.find((f) => f.name === 'bukhari')!
+    const stove = ROOM.fixed.find((f) => f.name === 'bukhari' || f.name === 'hearth')!
     const s = toWorld(stove.x + stove.w / 2, stove.z + stove.d / 2)
     expect(blocked(s.x, s.z)).toBe(true)
   })
@@ -136,7 +150,7 @@ describe('walking in the café (the real collision)', { timeout: 30000 }, () => 
     expect(blocked(30.3, -19.8)).toBe(true) // the gate
     const { near } = reach(lane)
     for (const seat of IC.balcony.seats) expect(near(seat.x, seat.z, 1.0), seat.id).toBe(false)
-    for (const seat of IC.seats) {
+    for (const seat of ROOM.seats) {
       const w = toWorld(seat.x, seat.z)
       expect(near(w.x, w.z, 1.0), seat.id).toBe(true)
     }
@@ -258,7 +272,22 @@ function waterSeen(eyeX: number, z: number, edges: [number, number][], snow = 0)
 
 describe('seeing the water', () => {
   const east = IC_OUTER.maxX
-  it('from every bay seat, through a window with a 45 cm sill, also with 5 cm of snow', () => {
+  it('from both sitting-room bay armchairs, over the window bench, also with 5 cm of snow', () => {
+    const bay = ROOM.seats.filter((s) => s.area === 'bay')
+    expect(bay.length).toBe(2)
+    const bench = ROOM.fixed.find((f) => f.name === 'window bench')!
+    for (const seat of bay) {
+      const w = toWorld(seat.x, seat.z)
+      const edges: [number, number][] = [
+        [toWorld(bench.x, 0).x, 0.47], [toWorld(bench.x + bench.w, 0).x, 0.47], // the bench's cushions
+        [east, IC.viewCheck.sill],
+      ]
+      expect(waterSeen(w.x, w.z, edges), seat.id).toBeGreaterThan(0.7)
+      expect(waterSeen(w.x, w.z, edges, 0.05), seat.id).toBeGreaterThan(0.7)
+    }
+  })
+
+  it('from every bay seat of the earlier interior, through a window with a 45 cm sill, also with 5 cm of snow', () => {
     const bay = IC.seats.filter((s) => s.area === 'bay')
     expect(bay.length).toBe(4)
     for (const seat of bay) {
@@ -310,7 +339,7 @@ describe('the hidden spring stays hidden', () => {
     return seen / pool.length
   }
   const spots: Record<string, [number, number]> = {
-    ...Object.fromEntries(IC.seats.filter((s) => s.area === 'bay' || s.area === 'glass').map((s) => [s.id, [toWorld(s.x, s.z).x, toWorld(s.x, s.z).z] as [number, number]])),
+    ...Object.fromEntries([...IC.seats, ...ROOM.seats].filter((s) => s.area === 'bay' || s.area === 'glass').map((s) => [s.id, [toWorld(s.x, s.z).x, toWorld(s.x, s.z).z] as [number, number]])),
     ...Object.fromEntries(IC.balcony.seats.map((s) => [s.id, [s.x, s.z] as [number, number]])),
     'middle of the bridge': [35.6, IC.stream.bridge.z], 'rear door': [27.25, -27.0], 'square approach': [13, -15], 'south approach': [23, -8], 'lane': [25, -10],
   }

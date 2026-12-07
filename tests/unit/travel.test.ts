@@ -4,7 +4,7 @@ import buildings from '../../src/world/config/townBuildings.json';
 import { findFreeSpot, frameToWorld, headingTo, placeArrival, resolveArrival, type Destination, type TravelWorld } from '../../src/world/travel/anchors';
 import { lineClear, planTransition, sampleTransition, type TransitionTiming } from '../../src/world/travel/transition';
 import { newlyDiscovered, parseDiscovered, visibleDestinations, loadDiscovered, saveDiscovered, DISCOVERED_KEY } from '../../src/world/travel/discovery';
-import { createEventBus } from '../../src/world/travel/bus';
+import { createEventBus, moveAllowed } from '../../src/world/travel/bus';
 import { guideIndex, RITUAL_START, ritualStep, type RitualEvent, type RitualState } from '../../src/world/travel/ritualFlow';
 
 const DESTS = config.destinations as unknown as Destination[];
@@ -46,16 +46,17 @@ describe('travel: destination resolution', () => {
     close(viaFallback.lookX, -1.65);
   });
 
-  it('landmarks registered at runtime win over the fallback (wishing tree)', () => {
+  it('the wishing tree uses the `wishing_tree.arrival` anchor, else the fallback beside the main stage', () => {
     const d = DESTS.find((x) => x.id === 'wishing_tree')!;
+    expect(d.anchor.frame).toBe('landmark:wishing_tree.arrival');
     expect(resolveArrival(d, world())).toBeNull(); // no stage, no landmark
     const stage = { x: 13, z: -3, rotationY: -84.6, footprint: { w: 8, d: 5 } };
     const fb = resolveArrival(d, world({ buildings: { main_stage: stage } }))!;
-    const tree = frameToWorld(stage, 6.5, 0.5);
-    const f = frameToWorld({ ...tree, rotationY: -84.6 }, 0, 4.6);
-    close(fb.x, f.x); close(fb.z, f.z); close(fb.lookX, tree.x); // beside the stage, follows it
-    const reg = resolveArrival(d, world({ landmarks: { wishing_tree: { x: 0, z: 0, rotationY: 0 } } }))!;
-    close(reg.x, 0); close(reg.z, 4.6);
+    const spot = frameToWorld(stage, 6.5, 3.5);
+    close(fb.x, spot.x); close(fb.z, spot.z); // beside the stage, follows it
+    // the registered anchor is the standing spot itself, facing along its local +z (towards the tree)
+    const reg = resolveArrival(d, world({ landmarks: { 'wishing_tree.arrival': { x: 2, z: 1, rotationY: 90 } } }))!;
+    close(reg.x, 2); close(reg.z, 1); close(reg.lookX, 5); close(reg.lookZ, 1);
   });
 
   it('every configured building destination resolves against townBuildings.json', () => {
@@ -207,5 +208,21 @@ describe('travel: events', () => {
     bus.emit('travel.depart', d('a')); bus.emit('travel.depart', d('b')); bus.emit('travel.depart', d('c'));
     bus.emit('travel.depart', d('a')); // forgotten after 2 newer ids: delivered again
     expect(n.n).toBe(4);
+  });
+});
+
+describe('travel and the multiplayer speed rule', () => {
+  const depart = { id: 't1:depart', travelId: 't1', who: 'me', to: 'temple', from: { x: 0, z: 0 }, at: 1000 };
+  const arrive = { id: 't1:arrive', travelId: 't1', who: 'me', to: 'temple', x: 40, z: -30, heading: 0, at: 2200 };
+  it('a walk or run passes; a jump without travel.depart is refused', () => {
+    expect(moveAllowed({ x: 0, z: 0, t: 0 }, { x: 0.4, z: 0, t: 100 })).toBe(true);
+    expect(moveAllowed({ x: 0, z: 0, t: 2200 }, { x: 40, z: -30, t: 2300 })).toBe(false);
+  });
+  it('a jump onto its own travel arrival, soon after travel.depart, passes; anything else does not', () => {
+    expect(moveAllowed({ x: 0, z: 0, t: 1000 }, { x: 40.3, z: -30, t: 2300 }, { depart, arrive })).toBe(true);
+    expect(moveAllowed({ x: 0, z: 0, t: 2200 }, { x: 20, z: 20, t: 2300 }, { depart, arrive })).toBe(false);          // not the arrival
+    expect(moveAllowed({ x: 0, z: 0, t: 8900 }, { x: 40, z: -30, t: 9000 }, { depart, arrive })).toBe(false);         // too late
+    expect(moveAllowed({ x: 0, z: 0, t: 2200 }, { x: 40, z: -30, t: 2300 }, { depart, arrive: { ...arrive, who: 'other' } })).toBe(false);
+    expect(moveAllowed({ x: 0, z: 0, t: 2200 }, { x: 40, z: -30, t: 2300 }, { depart })).toBe(false);                 // no arrival yet
   });
 });

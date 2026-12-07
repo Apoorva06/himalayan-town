@@ -5,10 +5,12 @@
  */
 import { create } from 'zustand';
 import config from '../config/travel.json';
-import ground from '../config/townGround.json';
 import { useTown } from '../town/store';
 import { player } from '../../player/input';
 import { blocked } from '../../physics/collision';
+import { groundHeight } from '../../physics/ground';
+import { cancelWalk } from '../../nav/walkHelp';
+import { activeGround } from '../town/ground';
 import { useSettings } from '../../app/settings/store';
 import { placeArrival, resolveArrival, type Destination, type Frame, type TravelWorld, type Arrival } from './anchors';
 import { lerpAngle, lineClear, planTransition, sampleTransition, type TransitionTiming } from './transition';
@@ -33,15 +35,49 @@ export function registerTravelLandmark(id: string, frame: Frame | null): void {
   if (frame) landmarks[id] = frame; else delete landmarks[id];
 }
 
-const PLACES: Record<string, Frame> = {
-  'Christmas tree': { x: ground.square.tree[0], z: ground.square.tree[1], rotationY: 0 },
-  ...Object.fromEntries(ground.areas.map((a) => [a.name, { x: a.centre[0], z: a.centre[1], rotationY: 0 }])),
-};
+/** Places from the ground shown now (the suggested layout or the current one), so arrivals follow the live layout. */
+function placesNow(): Record<string, Frame> {
+  const g = activeGround();
+  return {
+    'Christmas tree': { x: g.square.tree[0], z: g.square.tree[1], rotationY: 0 },
+    ...Object.fromEntries(g.areas.map((a) => [a.name, { x: a.centre[0], z: a.centre[1], rotationY: 0 }])),
+  };
+}
+
+/**
+ * The wishing tree's arrival anchor, `wishing_tree.arrival`: the spot a visitor stands on, facing along its local +z
+ * (towards the tree). The tree component (worktree-xmas-tree) registers it; until then it is derived from the ground's
+ * wishingTree slot (just outside its ring, on the main stage's side, facing the trunk), else travel.json's fallback.
+ */
+function wishingArrival(buildings: Record<string, Frame>): Frame | null {
+  const t = activeGround().wishingTree;
+  if (!t) return null;
+  const stage = buildings.main_stage, sx = stage ? stage.x - t.slot.x : 0, sz = stage ? stage.z - t.slot.z : 1, l = Math.hypot(sx, sz) || 1;
+  const r = t.ring.r + 1.2, x = t.slot.x + (sx / l) * r, z = t.slot.z + (sz / l) * r;
+  return { x, z, rotationY: (Math.atan2(t.slot.x - x, t.slot.z - z) * 180) / Math.PI };
+}
 
 export function travelWorld(): TravelWorld {
   const buildings: Record<string, Frame> = {};
   for (const b of useTown.getState().buildings) buildings[b.id] = { x: b.x, z: b.z, rotationY: b.rotationY, footprint: b.footprint };
-  return { buildings, places: PLACES, landmarks };
+  const marks = { ...landmarks };
+  if (!marks['wishing_tree.arrival']) { const w = wishingArrival(buildings); if (w) marks['wishing_tree.arrival'] = w; }
+  return { buildings, places: placesNow(), landmarks: marks };
+}
+
+/**
+ * Arrival check: the shared collision (the town's collision grid through physics/collision) plus the shared ground-height
+ * hook: a spot on a ledge or a step (more than 0.35 m height change within 0.4 m), or one boxed in (fewer than 3 of 8
+ * directions free at 0.6 m), is not an arrival spot.
+ */
+export function arrivalBlocked(x: number, z: number): boolean {
+  if (blocked(x, z)) return true;
+  const hs = [groundHeight(x, z), groundHeight(x + 0.4, z), groundHeight(x - 0.4, z), groundHeight(x, z + 0.4), groundHeight(x, z - 0.4)];
+  if (Math.max(...hs) - Math.min(...hs) > 0.35) return true;
+  // not a stuck spot: the visitor must be able to step away in at least 3 of 8 directions (0.6 m)
+  let free = 0;
+  for (let k = 0; k < 8 && free < 3; k++) { const a = (k * Math.PI) / 4; if (!blocked(x + Math.sin(a) * 0.6, z + Math.cos(a) * 0.6)) free++; }
+  return free < 3;
 }
 
 export const destinationById = (id: string) => DESTINATIONS.find((d) => d.id === id);
@@ -50,7 +86,7 @@ export const destinationById = (id: string) => DESTINATIONS.find((d) => d.id ===
 export function arrivalFor(id: string): Arrival | null {
   const d = destinationById(id);
   const a = d && resolveArrival(d, travelWorld());
-  return a ? placeArrival(a, blocked) : null;
+  return a ? placeArrival(a, arrivalBlocked) : null;
 }
 
 /* ---------- panel state ---------- */
@@ -104,6 +140,10 @@ export function travelTo(id: string): Promise<Arrival | null> {
   const dist = Math.hypot(arrival.x - from.x, arrival.z - from.z);
   const plan = planTransition(dist, useSettings.getState().reducedMotion, lineClear(from.x, from.z, arrival.x, arrival.z, blocked), TIMING);
   const travelId = `${who}-${Date.now().toString(36)}-${++seq}`;
+  // travel needs the walking visitor: from the tour, enter the town first (the App's own button)
+  const enter = [...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Enter the town');
+  enter?.click();
+  cancelWalk();   // a click-to-walk route in progress ends here
   useTravel.setState({ busy: id, open: false });
   travelEvents.emit('travel.depart', { id: `${travelId}:depart`, travelId, who, to: id, from: { x: from.x, z: from.z }, at: Date.now() });
   if (mist?.caption) mist.caption.textContent = `${dest.en} · ${dest.hi}`;
@@ -124,6 +164,7 @@ export function travelTo(id: string): Promise<Arrival | null> {
       if (!t.done) { requestAnimationFrame(frame); return; }
       player.x = arrival.x; player.z = arrival.z; player.heading = arrival.heading;
       if (mist) mist.el.style.opacity = '0';
+      cancelWalk();   // and nothing walks on by itself after arriving
       useTravel.setState({ busy: null });
       travelEvents.emit('travel.arrive', { id: `${travelId}:arrive`, travelId, who, to: id, x: arrival.x, z: arrival.z, heading: arrival.heading, at: Date.now() });
       resolve(arrival);
@@ -218,5 +259,5 @@ export function watchTick(): boolean {
 
 // dev server only: hooks for the review screenshots and checks (window.__travel)
 if (import.meta.env.DEV) {
-  (window as unknown as { __travel: unknown }).__travel = { travelTo, arrivalFor, ritualFlow, useTravel, player, blocked, DESTINATIONS, registerTravelLandmark };
+  (window as unknown as { __travel: unknown }).__travel = { travelTo, arrivalFor, arrivalBlocked, ritualFlow, useTravel, player, blocked, DESTINATIONS, registerTravelLandmark };
 }

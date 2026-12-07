@@ -77,6 +77,11 @@ class AuditTest(unittest.TestCase):
         self.assertProblem(self.good(license='CC-BY-4.0'), 'attributionText')
         self.assertEqual(self.good(license='CC-BY-4.0', attributionText='Stone by Someone'), [])
 
+    def test_cc_by_2_is_allowed_with_attribution(self):
+        # approved by the user on 6 Dec 2026: same rule as CC-BY-4.0
+        self.assertProblem(self.good(license='CC-BY-2.0'), 'attributionText')
+        self.assertEqual(self.good(license='CC-BY-2.0', attributionText='Rose by Someone (Flickr), CC BY 2.0'), [])
+
     def test_licence_scope(self):
         self.assertProblem(self.good(license='mixamo-adobe-terms'), 'Mixamo')
         self.assertProblem(self.good(license='OFL-1.1'), 'only for fonts')
