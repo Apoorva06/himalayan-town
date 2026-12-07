@@ -253,9 +253,10 @@ function Mounted({ id }: { id: string }) {
   useEffect(() => { mounted.add(id); venueMountedAt[id] = Math.round(performance.now()); mountListeners.forEach((l) => l()); }, [id]);
   return null;
 }
-/** Resolves when every present venue has mounted (or after the timeout, so a slow venue never holds the town back). */
-export async function venuesMounted(timeoutMs: number): Promise<void> {
-  const present = (await Promise.all(VENUE_IDS.map(async (id) => ((await loadVenue(id)) ? id : null)))).filter(Boolean) as string[];
+/** Resolves when every present venue (of `only`, default all) has mounted, or after the timeout (a slow venue never holds
+ * the town back). */
+export async function venuesMounted(timeoutMs: number, only: readonly string[] = VENUE_IDS): Promise<void> {
+  const present = (await Promise.all(only.map(async (id) => ((await loadVenue(id)) ? id : null)))).filter(Boolean) as string[];
   await new Promise<void>((resolve) => {
     const check = () => { if (present.every((id) => mounted.has(id))) { mountListeners.delete(check); resolve(); } };
     mountListeners.add(check);
@@ -281,6 +282,12 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { fa
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
+/**
+ * Venues the town prepares after it is shown (load time L2): their groups stay hidden until their shaders are compiled
+ * (NewTown), then appear. Keyed by building id.
+ */
+export const venueGate = { deferred: new Set<string>() };
+
 /** The group that carries a venue from its native pose to its live layout spot (follows the placement tool). */
 function Carried({ building, native, ownDetail, children }: { building: TownBuilding; native: VenueColliders['native']; ownDetail?: boolean; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null!);
@@ -297,7 +304,7 @@ function Carried({ building, native, ownDetail, children }: { building: TownBuil
     return useTown.subscribe((s, p) => { if (s.version !== p.version) apply(); });
   }, [building.id, native]);
   useDetailCulling(ref, building.id, !ownDetail);
-  return <group ref={ref} name={`venue-${building.id}`}>{children}</group>;
+  return <group ref={ref} name={`venue-${building.id}`} visible={!venueGate.deferred.has(building.id)}>{children}</group>;
 }
 
 /**

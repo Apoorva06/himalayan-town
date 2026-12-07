@@ -179,3 +179,10 @@ This is the reordered roadmap; detail is in TECHNICAL_SPEC §12.
 | D6 | Town Life category; new items and new ideas wait in a backlog at the end of the development map | ✅ 1 Dec 2026 |
 | D7 | Leva (GUI for the developer-only Material Playground) approved: MIT, v0.10.1, React 18/19 peer (fine with React 19.3), ~677 KB unpacked, brings its own zustand v3 alongside our zustand 5. Loaded only by the lazy playground route; not in the production bundle | ✅ 1 Dec 2026 |
 | D8 | gltf-transform 4.5.1 (npm devDependency) and KTX-Software 4.4.2 `toktx` approved; toktx files extracted to `%LOCALAPPDATA%\Programs\KTX-Software\4.4.2\bin` because the installer needs admin rights. Plaster stays out of the kit until a building needs it. The user's three looks (Heritage default) are the reusable presets | ✅ 1 Dec 2026 |
+
+## Load-time debts for the device-optimisation pass (stabilisation sprint, 7 Dec 2026; not started)
+
+Measured in `docs/stabilisation/LOAD_TIME.md`. L1 (the Kashmiri lightmap fetched with its model) and L2 (far venues prepared after the reveal, with a "still lighting distant lanterns…" hint) are done. Open:
+- **L3: fewer shader programs.** About 215 GPU programs compile before the reveal (about 15–20 s cold on the laptop's D3D11; about 2 s for a returning visitor with the browser's shader cache). Share materials that differ only in colour; this is mostly the venue owners' materials.
+- **L4: venue geometry off the main thread.** About 20 s of main-thread long tasks while loading: the shop kit, the House of Fortune build, the café salon, the Kashmiri parse. Move them to a Web Worker, or pre-bake them to glTF.
+- **L5: download budget for phones.** 47 MB against the provisional 40 MB budget; KTX2 for the remaining JPG/PNG textures.

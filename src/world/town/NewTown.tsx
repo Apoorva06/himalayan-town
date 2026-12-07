@@ -11,6 +11,7 @@ import { stabiliseMaterials } from './stabiliseMaterials';
 /** Anisotropic filtering for the town's textures: up to 8 (what the device allows). */
 const ANISO = (gl: { capabilities: { getMaxAnisotropy: () => number } }) => Math.min(8, gl.capabilities.getMaxAnisotropy());
 import type * as THREE from 'three';
+import { SPAWN } from '../config/landmarks';
 import { Mountains } from '../terrain/Mountains';
 import { Entrance } from '../landmarks/Entrance';
 import { Shop } from '../buildings/Shop';
@@ -42,7 +43,7 @@ import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
-import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venuesMounted, type LoadedVenue, type ShopKit } from './venues';
+import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venueGate, venuesMounted, VENUE_IDS, type LoadedVenue, type ShopKit } from './venues';
 import { loadHouse } from './houseAssets';
 import { preloadLooks } from './lookMaterials';
 import type { HouseModel } from './layout';
@@ -87,6 +88,9 @@ let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
 export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0, loadPhases: {} as Record<string, number> };
+
+/** Venues further than this from the arrival are prepared after the town is shown (load time L2). */
+const FAR_FROM_ARRIVAL = 60;
 
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
@@ -218,10 +222,16 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
     let live = true;
     const models = [...new Set(INITIAL_BUILDINGS.filter((b) => b.kind === 'house').map((b) => b.model as HouseModel))];
     const started = performance.now();
+    // load time L2 (7 Dec 2026): venues far from the arrival are prepared after the town is shown. Their groups stay hidden
+    // (venueGate) until their shaders have compiled in the background, then they appear; until then the HUD says
+    // "still lighting distant lanterns…". The near town is walkable sooner.
+    const far = useTown.getState().buildings.filter((b) => b.venue && Math.hypot(b.x - SPAWN.x, b.z - SPAWN.z) > FAR_FROM_ARRIVAL);
+    far.forEach((b) => venueGate.deferred.add(b.id));
+    const nearIds = VENUE_IDS.filter((id) => !far.some((b) => b.venue === id));
     // load phases, timed for the load-time analysis (townStats.loadPhases, ms since the page started)
     const at = (name: string) => <T,>(v: T) => { townStats.loadPhases[name] = Math.round(performance.now()); return v; };
     townStats.loadPhases.revealStart = Math.round(started);
-    Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000).then(at('venues')), loadShopKit().then(at('shops'))])
+    Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000, nearIds).then(at('venues')), loadShopKit().then(at('shops'))])
       .then(() => new Promise((r) => setTimeout(r, 300))) // two frames for the batches and venue boundaries to commit
       .then(async () => {
         if (!live || !group.current) return;
@@ -235,7 +245,34 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         at('compiled')(0);
         townStats.revealMs = Math.round(performance.now() - started);
       })
-      .finally(() => { if (!live) return; if (group.current) group.current.visible = true; setFrameloop('always'); useTown.setState({ revealed: true }); });
+      .finally(() => {
+        if (!live) return;
+        if (group.current) group.current.visible = true;
+        setFrameloop('always');
+        useTown.setState({ revealed: true, distantPending: far.length });
+        // the far venues, one at a time: wait until mounted, compile hidden (with the town's lights), then show
+        (async () => {
+          for (const b of far) {
+            await venuesMounted(60000, [b.venue!]);
+            const g = scene.getObjectByName(`venue-${b.id}`);
+            if (g && live) {
+              townStats.transmissionStripped += prepareLibraryProp(g);
+              stabiliseMaterials(g, ANISO(gl), QUALITY_AT_START.antialias);
+              director.collect(g);
+              // compiled while the town keeps running: the venue's meshes go on a layer the camera does not draw (compile
+              // still sees them), so nothing is drawn half-ready and no frame waits for a shader
+              const masks = new Map<THREE.Object3D, number>();
+              g.traverse((o) => { if ((o as THREE.Mesh).isMesh || (o as THREE.Points).isPoints || (o as THREE.Sprite).isSprite) { masks.set(o, o.layers.mask); o.layers.set(31); } });
+              g.visible = true;
+              await gl.compileAsync(g, camera, scene).catch(() => {});
+              masks.forEach((m, o) => { o.layers.mask = m; });
+            }
+            venueGate.deferred.delete(b.id);
+            useTown.setState((s) => ({ distantPending: Math.max(0, s.distantPending - 1) }));
+          }
+          at('distantReady')(0);
+        })();
+      });
     return () => { live = false; };
   }, [gl, scene, camera, setFrameloop, group, director]);
 }

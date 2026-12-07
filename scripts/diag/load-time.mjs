@@ -10,6 +10,9 @@ const page = await (await browser.newContext({ viewport: { width: 1280, height: 
 await page.addInitScript(() => { window.__long = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__long.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ entryTypes: ['longtask'] }) })
 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 240000 })
 await page.waitForFunction(() => window.__town?.store?.getState().revealed, null, { timeout: 300000, polling: 200 })
+const revealedSeen = await page.evaluate(() => Math.round(performance.now()))
+// the far venues prepared after the reveal (load time L2)
+await page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 300000, polling: 200 }).catch(() => {})
 const r = await page.evaluate(() => {
   const res = performance.getEntriesByType('resource').map((e) => ({ name: e.name.replace(location.origin, ''), start: Math.round(e.startTime), end: Math.round(e.responseEnd), kb: Math.round((e.transferSize || e.encodedBodySize) / 1024) }))
   const nav = performance.getEntriesByType('navigation')[0]
@@ -21,6 +24,21 @@ const r = await page.evaluate(() => {
     longTasks: window.__long.filter((l) => l[1] > 200),
   }
 })
+r.revealedSeen = revealedSeen
+// a returning visit: reload with the HTTP and shader caches now filled
+const second = process.env.RETURNING ? await (async () => {
+  await page.close() // only one tab at a time
+  // a second tab in the same browser profile: HTTP cache and GPU shader cache filled by the first visit
+  const p2 = await page.context().newPage()
+  await p2.goto(url, { waitUntil: 'domcontentloaded', timeout: 240000 })
+  await p2.waitForFunction(() => window.__town?.store?.getState().revealed, null, { timeout: 300000, polling: 200 })
+  const t = await p2.evaluate(() => ({ revealed: Math.round(performance.now()), phases: { ...window.__town.stats.town.loadPhases } }))
+  await p2.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 300000, polling: 200 }).catch(() => {})
+  const d = await p2.evaluate(() => window.__town.stats.town.loadPhases.distantReady ?? null)
+  await p2.close()
+  return { ...t, distantReady: d }
+})() : null
+r.returning = second
 console.log(JSON.stringify({ ...r, biggest: undefined, slowest: undefined }, null, 1))
 writeFileSync(out, JSON.stringify(r, null, 1))
 await browser.close()
