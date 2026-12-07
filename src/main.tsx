@@ -20,6 +20,8 @@ const Playground = import.meta.env.DEV && params.has('stream')
 const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
 // Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
 const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
+// Developer-only square-trees preview (/?tree=1): the Christmas fir and the wishing cherry; dropped from production builds.
+const Tree = import.meta.env.DEV && params.has('tree') ? lazy(() => import('./playground/xmasTree/XmasTreePage.tsx')) : null
 // Developer-only artisan-street shops preview (/?venue=shops on the dev server); dropped from the production build.
 const ShopsPreview = import.meta.env.DEV && params.get('venue') === 'shops' ? lazy(() => import('./dev/ShopsPreview.tsx')) : null
 
@@ -35,7 +37,8 @@ const SoundGallery = import.meta.env.DEV && params.has('sound') ? lazy(() => imp
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {SoundGallery ? <Suspense fallback={null}><SoundGallery /></Suspense>
+    {Tree ? <Suspense fallback={null}><Tree /></Suspense>
+      : SoundGallery ? <Suspense fallback={null}><SoundGallery /></Suspense>
       : AnimPlayground ? <Suspense fallback={null}><AnimPlayground /></Suspense>
       : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense>

@@ -1,0 +1,126 @@
+{
+  "comment": "Presets of the town-wide natural snow and footpath material (src/world/terrain/naturalGround.ts), one material with parameters (user priority, 6 Dec 2026). Classes come from the terrain's masks (street/main, square, lane, courtyard, garden, trail; open ground elsewhere). stoneScale: stone size (m). paved: share of ground that is stone (1 paved, 0.25 scattered stones on a trail, 0 none). snow: how much of the stones snow covers away from the walking line. jointSnow: snow in the joints. trodden: how strongly usage packs the snow and wears the stones bare. prints: footprint density on trodden snow. exposed: how much grass, moss and soil the thin-snow patches show. ragged: how unevenly snow eats the path's edge. tint: the stones' base colour (matte grey-earthy; user, 6 Dec: not yellow, not embossed). relief: how much the stone edges darken (subtle).",
+  "order": [
+    "open",
+    "street",
+    "square",
+    "lane",
+    "courtyard",
+    "garden",
+    "trail"
+  ],
+  "presets": {
+    "open": {
+      "stoneScale": 0.45,
+      "paved": 0.0,
+      "snow": 0.9,
+      "jointSnow": 0.0,
+      "trodden": 0.35,
+      "prints": 0.06,
+      "exposed": 0.75,
+      "ragged": 1.0,
+      "tint": [
+        0.232,
+        0.229,
+        0.222
+      ],
+      "relief": 0.1
+    },
+    "street": {
+      "stoneScale": 0.5,
+      "paved": 1.0,
+      "snow": 0.42,
+      "jointSnow": 0.6,
+      "trodden": 1.0,
+      "prints": 0.18,
+      "exposed": 0.0,
+      "ragged": 0.85,
+      "tint": [
+        0.232,
+        0.229,
+        0.222
+      ],
+      "relief": 0.16
+    },
+    "square": {
+      "stoneScale": 1.0,
+      "paved": 1.0,
+      "snow": 0.34,
+      "jointSnow": 0.5,
+      "trodden": 0.9,
+      "prints": 0.22,
+      "exposed": 0.0,
+      "ragged": 0.6,
+      "tint": [
+        0.258,
+        0.255,
+        0.248
+      ],
+      "relief": 0.1
+    },
+    "lane": {
+      "stoneScale": 0.32,
+      "paved": 0.85,
+      "snow": 0.55,
+      "jointSnow": 0.75,
+      "trodden": 0.85,
+      "prints": 0.2,
+      "exposed": 0.05,
+      "ragged": 1.0,
+      "tint": [
+        0.225,
+        0.218,
+        0.209
+      ],
+      "relief": 0.14
+    },
+    "courtyard": {
+      "stoneScale": 0.62,
+      "paved": 0.9,
+      "snow": 0.48,
+      "jointSnow": 0.6,
+      "trodden": 0.75,
+      "prints": 0.2,
+      "exposed": 0.05,
+      "ragged": 0.9,
+      "tint": [
+        0.246,
+        0.239,
+        0.232
+      ],
+      "relief": 0.13
+    },
+    "garden": {
+      "stoneScale": 0.38,
+      "paved": 0.35,
+      "snow": 0.7,
+      "jointSnow": 0.8,
+      "trodden": 0.6,
+      "prints": 0.16,
+      "exposed": 0.4,
+      "ragged": 1.0,
+      "tint": [
+        0.232,
+        0.222,
+        0.206
+      ],
+      "relief": 0.12
+    },
+    "trail": {
+      "stoneScale": 0.28,
+      "paved": 0.22,
+      "snow": 0.55,
+      "jointSnow": 0.0,
+      "trodden": 0.9,
+      "prints": 0.24,
+      "exposed": 0.25,
+      "ragged": 1.0,
+      "tint": [
+        0.218,
+        0.209,
+        0.192
+      ],
+      "relief": 0.1
+    }
+  }
+}

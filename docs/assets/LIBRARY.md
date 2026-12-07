@@ -127,8 +127,10 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `textures/weave-pile` | texture set | own-work: own-work | — | 512x512 | 0.22 | 0.25 | 1.05 | town (shared code) | own-work |
 | `textures/weave-plain` | texture set | own-work: own-work | — | 512x512 | 0.22 | 0.13 | 1.05 | town (shared code) | own-work |
 | `textures/weave-twill` | texture set | own-work: own-work | — | 512x512 | 0.19 | 0.18 | 1.05 | town (shared code) | own-work |
+| `textures/wishing-tree` | texture set | own-work: own-work | — | 1024x512 | 0.08 | — | 2.80 | town (shared code) | own-work |
 | `textures/wool-herringbone` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.04 | 0.71 | 4.19 | internationalCafe | https://polyhaven.com/a/poly_wool_herringbone |
 | `textures/wool-knit` | texture set | CC0-1.0: none (CC0) | — | 1024x1024 | 1.20 | 0.71 | 4.19 | internationalCafe, town (shared code) | https://polyhaven.com/a/knitted_fleece |
+| `textures/xmas-tree` | texture set | own-work: own-work | — | 1024x512 | 0.07 | — | 2.80 | town (shared code) | own-work |
 
 ## Venue-only
 
@@ -224,6 +226,8 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `audio/cafe/adrak-stone-08.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/werapol/sounds/337619/ |
 | `audio/cafe/chai-bubbling.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.10 | — | — | not used yet | https://freesound.org/people/monsterthing/sounds/456382/ |
 | `audio/cafe/chai-bubbling.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.05 | — | — | not used yet | https://freesound.org/people/monsterthing/sounds/456382/ |
+| `audio/cafe/chair-creak.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/jashngooyen/sounds/556763/ |
+| `audio/cafe/chair-creak.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/jashngooyen/sounds/556763/ |
 | `audio/cafe/chair-wood.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Joao_Janz/sounds/485145/ |
 | `audio/cafe/chair-wood.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Joao_Janz/sounds/485145/ |
 | `audio/cafe/coffee-brew.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.16 | — | — | not used yet | https://freesound.org/people/wichogarcia/sounds/819968/ |
@@ -260,6 +264,56 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `audio/cafe/spoon-stir-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
 | `audio/cafe/spoon-stir-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
 | `audio/cafe/spoon-stir-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.00 | — | — | not used yet | https://freesound.org/people/cupido-1/sounds/433539/ |
+| `audio/cafe/voices-bakery-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-bakery-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/mueckenjulie/sounds/455567/ |
+| `audio/cafe/voices-cafe-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-cafe-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/Talitha5/sounds/509950/ |
+| `audio/cafe/voices-coffeeshop-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-coffeeshop-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/bvsowle/sounds/457895/ |
+| `audio/cafe/voices-restaurant-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-05.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-05.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-06.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-restaurant-06.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/blaukreuz/sounds/162676/ |
+| `audio/cafe/voices-walla-01.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-01.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-02.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.03 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-02.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-03.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-03.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.01 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-04.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.04 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
+| `audio/cafe/voices-walla-04.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.02 | — | — | not used yet | https://freesound.org/people/brunoboselli/sounds/757318/ |
 | `audio/fire/bonfire-large.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.29 | — | — | not used yet | https://freesound.org/people/HECKFRICKER/sounds/729396/ |
 | `audio/fire/bonfire-large.webm` | audio | CC0-1.0: none (CC0) | — | — | 0.14 | — | — | not used yet | https://freesound.org/people/HECKFRICKER/sounds/729396/ |
 | `audio/fire/bonfire-small.mp3` | audio | CC0-1.0: none (CC0) | — | — | 0.20 | — | — | not used yet | https://freesound.org/people/ahriik/sounds/508110/ |
@@ -539,7 +593,7 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `models/vegetation/cherry.glb` | model | own-work: own-work | 16294 | — | 0.31 | — | 0.75 | material playground (tool), town (shared code) | own-work |
 | `models/vegetation/chinar.glb` | model | own-work: own-work | 22305 | — | 0.34 | — | 0.96 | town (shared code) | own-work |
 | `models/vegetation/cotoneaster.glb` | model | own-work: own-work | 2134 | — | 0.06 | — | 0.11 | town (shared code) | own-work |
-| `models/vegetation/deodar.glb` | model | own-work: own-work | 88786 | — | 1.57 | — | 4.36 | town (shared code) | own-work |
+| `models/vegetation/deodar.glb` | model | own-work: own-work | 88786 | — | 1.57 | — | 4.36 | material playground (tool), town (shared code) | own-work |
 | `models/vegetation/fern.glb` | model | own-work: own-work | 144 | — | 0.02 | — | 0.01 | town (shared code) | own-work |
 | `models/vegetation/grass.glb` | model | own-work: own-work | 116 | — | 0.01 | — | 0.01 | town (shared code) | own-work |
 | `models/vegetation/harsingar.glb` | model | own-work: own-work | 2352 | — | 0.06 | — | 0.11 | town (shared code) | own-work |
@@ -549,9 +603,11 @@ GPU memory is an estimate (see the script). "Download" is the JPEG/PNG/GLB size;
 | `models/vegetation/rose.glb` | model | own-work: own-work | 1452 | — | 0.05 | — | 0.06 | town (shared code) | own-work |
 | `models/vegetation/sarcococca.glb` | model | own-work: own-work | 1526 | — | 0.05 | — | 0.07 | town (shared code) | own-work |
 | `models/vegetation/shrub.glb` | model | own-work: own-work | 1790 | — | 0.05 | — | 0.08 | town (shared code) | own-work |
-| `models/vegetation/silverfir.glb` | model | own-work: own-work | 80342 | — | 1.18 | — | 3.50 | town (shared code) | own-work |
+| `models/vegetation/silverfir.glb` | model | own-work: own-work | 80342 | — | 1.18 | — | 3.50 | material playground (tool), town (shared code) | own-work |
 | `models/vegetation/viburnum.glb` | model | own-work: own-work | 1310 | — | 0.04 | — | 0.06 | town (shared code) | own-work |
 | `models/vegetation/willow.glb` | model | own-work: own-work | 5596 | — | 0.11 | — | 0.26 | town (shared code) | own-work |
+| `models/vegetation/wishcherry.glb` | model | own-work: own-work | 8440 | — | 0.15 | — | 0.39 | material playground (tool), town (shared code) | own-work |
+| `models/vegetation/xmasfir.glb` | model | own-work: own-work | 70155 | — | 1.17 | — | 3.58 | material playground (tool), town (shared code) | own-work |
 | `textures/cafe-international` | texture set | own-work: own-work | — | 1024x1024, 2048x256, 512x512 | 0.15 | — | 9.79 | internationalCafe | own-work |
 | `venues/kashmiri/lightmap.webp` | texture | own-work: own-work | — | 2048x2048 | 0.66 | — | 22.37 | town (shared code) | own-work |
 | `venues/kashmiri/venue.glb` | model | own-work: own-work | 113681 | 1024x1024, 1024x512, 128x128, 128x222, 2048x1024, 220x1144, 252x2048, 256x256, 256x512, 32x16, 400x260, 512x256, 512x512, 528x737, 580x550, 935x281 | 3.88 | — | 76.51 | town (shared code) | own-work |
