@@ -67,9 +67,9 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
   const mats = useMemo(() => {
     const wet = l.def.purpose === 'stay' ? { x: l.x + Math.sin(l.yaw + 1.9) * 5, z: l.z + Math.cos(l.yaw + 1.9) * 5, r: 4 } : null;
     return {
-      wood: woodMaterial(load, glow),
-      ring: stoneMaterial(load, glow, { soot: 1, snow: 0.12, ringRadius: l.ring.r }),
-      seatStone: stoneMaterial(load, glow, { soot: 0, snow: 0.45, moss: l.def.purpose === 'stay' ? 0.45 : 0.1, ringRadius: l.ring.r, wet }),
+      wood: woodMaterial(load, glow, { cheap: tier.groundDetail === 'low' || tier.flameSheets < 1 }),
+      ring: stoneMaterial(load, glow, { soot: 1, snow: 0.12, ringRadius: l.ring.r, cheap: tier.flameSheets < 1 }),
+      seatStone: stoneMaterial(load, glow, { soot: 0, snow: 0.45, moss: l.def.purpose === 'stay' ? 0.45 : 0.1, ringRadius: l.ring.r, wet, cheap: tier.flameSheets < 1 }),
       coals: coalMaterial(glow, heat),
       kullu: blanketMaterial(load, glow, 'kullu'),
       gaddi: blanketMaterial(load, glow, 'gaddi'),
@@ -117,8 +117,10 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
       const s = f.stoneSize[0] + r() * (f.stoneSize[1] - f.stoneSize[0]);
       const rr = l.ring.r + (r() - 0.5) * 0.08 * (big ? 1 : 0.5);
       const g = stoneGeometry({ size: [s * (0.9 + r() * 0.6), s * (0.5 + r() * 0.45), s * (0.7 + r() * 0.35)], seed: seed + 100 + i, detail: 3, roughness: 1.35 });
-      g.rotateY(-a + (r() - 0.5) * 0.6);
-      g.translate(Math.cos(a) * rr, -0.02, Math.sin(a) * rr);
+      // each stone set by hand: tipped a little, turned any way, some sunk deeper
+      g.rotateX((r() - 0.5) * 0.45); g.rotateZ((r() - 0.5) * 0.45);
+      g.rotateY(-a + (r() - 0.5) * 1.4);
+      g.translate(Math.cos(a) * rr, -0.015 - r() * 0.025 * (big ? 1 : 0.6), Math.sin(a) * rr);
       ringStones.push(g);
     }
     // seating
@@ -241,18 +243,18 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     const r = rng(seed + 33);
     const tongues: { off: [number, number, number]; size: [number, number]; seed: number }[] = [];
     // two core tongues always burn (seed < 0.12), the rest come and go
-    tongues.push({ off: [0, 0.06, 0], size: [f.flameWidth * 0.85, f.flameHeight * 1.0], seed: 0.03 });
-    tongues.push({ off: [0.05, 0.06, -0.04], size: [f.flameWidth * 0.7, f.flameHeight * 0.85], seed: 0.09 });
-    tongues.push({ off: [-0.06, 0.06, 0.05], size: [f.flameWidth * 0.6, f.flameHeight * 0.7], seed: 0.11 });
+    tongues.push({ off: [0, 0.02, 0], size: [f.flameWidth * 0.85, f.flameHeight * 1.0], seed: 0.03 });
+    tongues.push({ off: [0.05, 0.02, -0.04], size: [f.flameWidth * 0.7, f.flameHeight * 0.85], seed: 0.09 });
+    tongues.push({ off: [-0.06, 0.02, 0.05], size: [f.flameWidth * 0.6, f.flameHeight * 0.7], seed: 0.11 });
     const n = Math.max(2, Math.round(f.tongues * tier.flameSheets));
     for (let i = 0; i < n; i++) {
       const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * f.coalRadius * 0.55;
-      tongues.push({ off: [Math.cos(a) * rr, 0.08 + r() * 0.12, Math.sin(a) * rr], size: [f.flameWidth * (0.4 + r() * 0.35), f.flameHeight * (0.6 + r() * 0.5)], seed: 0.15 + r() * 0.85 });
+      tongues.push({ off: [Math.cos(a) * rr, 0.03 + r() * 0.06, Math.sin(a) * rr], size: [f.flameWidth * (0.4 + r() * 0.35), f.flameHeight * (0.6 + r() * 0.5)], seed: 0.15 + r() * 0.85 });
     }
     // small licks from between the logs, low
     for (let i = 0; i < Math.round(n * 0.8); i++) {
       const a = r() * Math.PI * 2, rr = f.coalRadius * (0.35 + r() * 0.45);
-      tongues.push({ off: [Math.cos(a) * rr, 0.04, Math.sin(a) * rr], size: [f.flameWidth * (0.15 + r() * 0.15), f.flameHeight * (0.2 + r() * 0.25)], seed: 0.15 + r() * 0.85 });
+      tongues.push({ off: [Math.cos(a) * rr, 0.02, Math.sin(a) * rr], size: [f.flameWidth * (0.15 + r() * 0.15), f.flameHeight * (0.2 + r() * 0.25)], seed: 0.15 + r() * 0.85 });
     }
     const flames = tongueGeometry(tongues);
     flames.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, f.flameHeight * 0.6, 0), f.flameHeight * 1.6);

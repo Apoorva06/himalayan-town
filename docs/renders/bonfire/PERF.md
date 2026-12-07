@@ -6,15 +6,15 @@ Laptop (Intel Iris Xe, Direct3D 11 via ANGLE), Chrome headless, 1600×900, dev s
 
 | Fire | Quality | Effects | View | FPS | p50 ms | p95 ms | Draw calls | Triangles |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| main | high | on | eye | 20.2 | 43 | 79.1 | 49 | 251,331 |
-| main | high | on | close | 31.6 | 25.8 | 59.6 | 43 | 270,661 |
-| main | high | on | wide | 34.2 | 25.1 | 53.3 | 52 | 137,953 |
+| main | high | on | eye | 39.3 | 25.2 | 27.5 | 50 | 188,329 |
+| main | high | on | close | 42.9 | 23.3 | 25.4 | 42 | 200,861 |
+| main | high | on | wide | 46.9 | 21.2 | 23.3 | 51 | 92,045 |
 | main | high | off | eye | 32.8 | 25.3 | 61.9 | 44 | 250,497 |
 | main | high | off | close | 35.8 | 22.3 | 59 | 38 | 269,827 |
 | main | high | off | wide | 28.1 | 28 | 68.9 | 47 | 137,205 |
-| main | low | on | eye | 48.1 | 17.5 | 50 | 48 | 203,391 |
-| main | low | on | close | 45.1 | 18.7 | 49.6 | 44 | 202,575 |
-| main | low | on | wide | 45.0 | 17.5 | 50.9 | 45 | 83,023 |
+| main | low | on | eye | 52.5 | 18.3 | 20.2 | 49 | 127,289 |
+| main | low | on | close | 59.7 | 16.6 | 18.3 | 41 | 95,545 |
+| main | low | on | wide | 60.0 | 16.7 | 17.1 | 47 | 63,683 |
 | main | low | off | eye | 44.5 | 18 | 51.5 | 43 | 202,977 |
 | main | low | off | close | 42.3 | 18.8 | 52.1 | 39 | 202,161 |
 | main | low | off | wide | 45.2 | 18.6 | 50.9 | 42 | 82,731 |

@@ -35,3 +35,18 @@ Tools: `tools/bonfire/shoot.mjs`, `interact.mjs`, `walk.mjs`, `sound.mjs`, `town
 - Next optimisation steps (proposed, not done): cheaper stone/wood shading at medium/low, fewer close deodars (one or two
   billboards in the back ring), and fitting the per-area budget once docs/stabilisation/PERF_BUDGET.md exists (it did not
   on worktree-stabilise at the time of writing).
+
+## Polish round (coordinator review, 7 Dec 2026)
+- Ring stones: angular weathered grey stone (5-7 broken faces each, tipped and turned by hand, some sunk), relief from
+  the rock scan (screen-space bump), soot on the fire side, snow only on outer tops.
+- Flames start between the logs (lower base, quicker fade-in); the tallest tear-offs are shorter.
+- Blankets thrown over the front edge with deeper folds and wrinkles on the seat.
+- The trodden ring and the melted earth have wobbling edges with snow tongues (no circle).
+- Performance: cheaper stone and wood shading on medium/low (one map sample, no relief, no crack cells), closer tree LOD
+  switch; in the previews low quality now runs at 52-60 fps (was 45-48), high 39-47 fps.
+- Back-row billboards: A/B at dusk in `ab_billboards/` (`ab_*_dusk.jpg`, left = full trees, right = billboards). The
+  saving is about 15k triangles, no draw calls; the giant deodar's trunk and roots visibly change at dusk, so it is OFF by
+  default (`&bb=1` to see it).
+- In-town bottleneck after the polish (`town/bottleneck_polish.json`): hiding only the ground disc, or only the clearing's
+  deodars, brings the main fire back to 60 fps pacing; with everything shown it is 30. The two together are the budget to
+  cut next (e.g. a cheaper ground on medium/low, or fewer close deodars, which needs your word).

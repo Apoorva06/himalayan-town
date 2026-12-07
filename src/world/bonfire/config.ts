@@ -38,7 +38,8 @@ export interface FireDef {
   branches: (Polar & { length: number })[];
   lanterns: Polar[];
   approach: { width: number; length: number; bend: number };
-  vegetation: (Polar & { item: string; scale: number })[];
+  /** billboard: always drawn as the library's baked picture (the back row behind the fire; performance, 7 Dec 2026) */
+  vegetation: (Polar & { item: string; scale: number; billboard?: boolean })[];
   clearTrees: number;
   keepClear?: { id: string; x: number; z: number; r: number }[];
   minWaterDistance?: number;
@@ -89,7 +90,7 @@ export interface FireLayout {
   lanterns: { x: number; z: number }[];
   /** the approach path from the clearing's edge outwards (polyline, world) */
   path: [number, number][];
-  vegetation: { item: string; x: number; z: number; rot: number; scale: number }[];
+  vegetation: { item: string; x: number; z: number; rot: number; scale: number; billboard?: boolean }[];
 }
 
 /** A small deterministic hash -> [0, 1). */
@@ -141,7 +142,7 @@ export function layoutFire(def: FireDef, variant: Variant): FireLayout | null {
     const p = polarToWorld(cx, cz, yaw, a, r);
     path.push([p.x, p.z]);
   }
-  const vegetation = def.vegetation.map((v, i) => { const p = at(v); return { item: v.item, x: p.x, z: p.z, rot: hash01(i * 13 + v.a) * Math.PI * 2, scale: v.scale }; });
+  const vegetation = def.vegetation.map((v, i) => { const p = at(v); return { item: v.item, x: p.x, z: p.z, rot: hash01(i * 13 + v.a) * Math.PI * 2, scale: v.scale, billboard: v.billboard }; });
   return { def, variant, x: cx, z: cz, yaw: yaw * DEG, props, seats, ring: { r: def.fire.ringDiameter / 2 }, stack, branches, lanterns, path, vegetation };
 }
 

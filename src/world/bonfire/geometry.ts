@@ -206,18 +206,24 @@ export function stoneGeometry(o: StoneOptions): THREE.BufferGeometry {
   const p = g.attributes.position as THREE.BufferAttribute;
   const r = rng(o.seed), s = r() * 100, rough = o.roughness ?? 1;
   // a couple of broad planes cut into it, like a split or worn face
-  const cuts = [0, 1, 2, 3].map((i) => { const v = new THREE.Vector3(r() - 0.5, i === 0 ? 1 : r() - 0.3, r() - 0.5).normalize(); return { v, d: (i === 0 ? 0.55 : 0.6) + r() * 0.22 }; });
+  // broken, weathered faces: several planes at every angle, some deep (angular local stone, not a pebble)
+  const nCuts = 5 + Math.floor(r() * 3);
+  const cuts = Array.from({ length: nCuts }, (_, i) => { const v = new THREE.Vector3(r() - 0.5, i === 0 ? 1 : r() - 0.4, r() - 0.5).normalize(); return { v, d: (i === 0 ? 0.5 : 0.48) + r() * 0.24 }; });
   const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();
     let k = 1 + rough * (0.36 * (fbm3(v.x * 1.3, v.y * 1.3, v.z * 1.3, s) - 0.5) + 0.1 * (noise3(v.x * 5, v.y * 5, v.z * 5, s + 3) - 0.5) + 0.035 * (noise3(v.x * 14, v.y * 14, v.z * 14, s + 5) - 0.5));
     // worn, split faces: broad flattish planes with softened edges (weathered local stone, not river pebbles)
-    for (const c of cuts) { const d = v.dot(c.v) * k; if (d > c.d) k -= (d - c.d) * 0.92; }
+    for (const c of cuts) { const d = v.dot(c.v) * k; if (d > c.d) k -= (d - c.d) * 0.97; }
     v.multiplyScalar(k);
     const fb = o.flatBottom ?? 0.25;
     if (v.y < -fb) v.y = -fb - (v.y + fb) * 0.15;
-    p.setXYZ(i, v.x * o.size[0], v.y * o.size[1], v.z * o.size[2]);
+    p.setXYZ(i, v.x, v.y, v.z);
   }
+  // the cuts shrink the stone: scale it back to the size asked for (its extent, not its radius before cutting)
+  g.computeBoundingBox();
+  const bb = g.boundingBox!, ext = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z];
+  g.scale((2 * o.size[0]) / ext[0], (2 * o.size[1]) / ext[1], (2 * o.size[2]) / ext[2]);
   g.computeVertexNormals();
   // baked AO: dark at the contact with the ground and in hollows
   const col = new Float32Array(p.count * 3);
@@ -285,14 +291,16 @@ export function blanketGeometry(w: number, l: number, profile: (z: number) => nu
   const s = rng(seed)() * 50;
   const top = profile(0), R = 0.045, maxHang = Math.max(0.05, top - 0.06);
   // a little sideways shift of the whole cloth so it is not centred like a placemat
-  const shift = (noise3(s, 1, 2) - 0.5) * l * 0.25;
+  // thrown over the front edge (towards the fire): most of it hangs in front, the back end lies on the seat
+  const shift = l * (0.22 + 0.1 * noise3(s, 1, 2));
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i);
     const sz = p.getZ(i) + shift; // distance along the cloth
     const side = Math.sign(sz) || 1, a = Math.abs(sz);
     let y: number, z: number;
     const lie = half - R * 0.5;
-    if (a <= lie) { y = profile(sz) + 0.012; z = sz; }
+    // on the seat: soft wrinkles and the thickness of a folded cloth
+    if (a <= lie) { y = profile(sz) + 0.014 + 0.012 * noise3(x * 6, sz * 6, s + 1) + 0.008 * Math.sin(x * 14 + sz * 5 + s); z = sz; }
     else {
       const over = a - lie, arc = (Math.PI / 2) * R;
       if (over < arc) { const phi = over / R; y = top + 0.012 - R * (1 - Math.cos(phi)); z = side * (lie + R * Math.sin(phi)); }
@@ -300,7 +308,7 @@ export function blanketGeometry(w: number, l: number, profile: (z: number) => nu
         const hang = Math.min(over - arc, maxHang + 0.25);
         const k = Math.min(1, hang / 0.3);
         // folds: a few soft vertical pleats, deeper towards the hem, each blanket its own
-        const fold = (Math.sin(x * 11 + s) * 0.6 + Math.sin(x * 23 + s * 2) * 0.4) * 0.022 * k + (noise3(x * 3, hang * 4, s) - 0.5) * 0.03 * k;
+        const fold = (Math.sin(x * 9 + s) * 0.6 + Math.sin(x * 21 + s * 2) * 0.4) * 0.06 * k + (noise3(x * 3, hang * 4, s) - 0.5) * 0.05 * k;
         y = top + 0.012 - R - Math.min(hang, maxHang);
         // the hem flares out a little and the extra length gathers on the ground side
         z = side * (lie + R + 0.015 + fold + Math.max(0, hang - maxHang) * 0.5 + hang * 0.06);

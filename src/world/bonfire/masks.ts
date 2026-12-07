@@ -45,7 +45,10 @@ export function clearingMasks(l: FireLayout, paths: { points: [number, number][]
     const n = vn(x * 0.9, z * 0.9), n2 = vn(x * 2.7 + 9, z * 2.7);
     // usage: the walking ring between the fire and the seats, and in front of every seat
     // (kept away from the middle values where the shared material's thin-snow specks show as small squares)
-    let usage = sm(trampled + 0.8, trampled - 1.2, d + (n - 0.5) * 1.6) * 0.42;
+    // the trodden area's edge: wobbling, with snow tongues reaching in where nobody walks (never a circle)
+    const ang = Math.atan2(z - l.z, x - l.x);
+    const tongues = (vn(ang * 2.4 + 7, 1.3) - 0.5) * 3.2 + (vn(ang * 6.5, d * 0.35) - 0.5) * 1.2;
+    let usage = sm(trampled + 0.8, trampled - 1.6, d + (n - 0.5) * 2.2 + tongues) * 0.42;
     for (const s of l.seats) usage = Math.max(usage, sm(0.9, 0.2, Math.hypot(x - s.approach.x, z - s.approach.z)));
     let trail = 0;
     for (const p of paths) { const pd = distToPolyline(p.points, x, z); trail = Math.max(trail, sm(p.width / 2 + 0.5, p.width / 2 - 0.25, pd + (n2 - 0.5) * 0.5)); }

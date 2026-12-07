@@ -64,8 +64,9 @@ function addGlow(s: THREE.WebGLProgramParametersWithUniforms, glow: FireGlow) {
 /* ---------- wood ---------- */
 
 export interface WoodUniforms { uEmber: { value: number }; uTime: { value: number } }
-export function woodMaterial(load: MapLoader, glow: FireGlow, opts: { ember?: number } = {}): THREE.MeshStandardMaterial {
+export function woodMaterial(load: MapLoader, glow: FireGlow, opts: { ember?: number; cheap?: boolean } = {}): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.92, metalness: 0, map: blank, normalMap: flatNormal });
+  if (opts.cheap) m.defines = { BF_CHEAP: '' };
   m.normalScale.setScalar(0.9);
   const u = { uWood: { value: blank as THREE.Texture }, uEmber: { value: opts.ember ?? 1 }, uTime: animUniforms.uTime };
   load('bark-deodar', 'color').then((t) => { m.map = wrap(t); m.needsUpdate = true; }).catch(() => {});
@@ -113,21 +114,26 @@ float chg = charAmt();
 // glowing cracks on the burning ends, breathing slowly (never a strobe)
 float breathe = 0.65 + 0.35 * bfN(vec2(uTime * 0.6 + vRing.y * 3.0, vWUv.x * 2.0));
 vec2 cp = vec2(vWUv.x * 7.0, vWUv.y * 24.0); cp += vec2(bfN(cp * 0.6), bfN(cp * 0.6 + 5.0)) * 1.1; // alligator char: cracks across the grain
+#ifdef BF_CHEAP
+float cr = smoothstep(0.55, 0.9, bfN(cp * 1.7)) * smoothstep(0.62, 0.95, chg) * 0.6;
+#else
 float cr = crackle(cp) * smoothstep(0.62, 0.95, chg) * smoothstep(0.35, 0.65, bfN(vWUv * 4.0 + 2.0));
+#endif
 float hot = smoothstep(0.75, 1.0, chg) * (0.25 + 0.75 * bfN(vWUv * 6.0 + uTime * 0.15));
 totalEmissiveRadiance += uEmber * breathe * (vec3(1.0, 0.3, 0.05) * cr * 1.3 + vec3(0.85, 0.16, 0.03) * hot * 0.7);
 totalEmissiveRadiance += fireLight(normal, diffuseColor.rgb);`);
   };
-  m.customProgramCacheKey = () => 'bonfire-wood-v1';
+  m.customProgramCacheKey = () => `bonfire-wood-v2-${opts.cheap ? 'cheap' : 'full'}`;
   m.name = 'bonfire-wood';
   return m;
 }
 
 /* ---------- stone ---------- */
 
-export interface StoneOptions { soot?: number; snow?: number; moss?: number; wet?: { x: number; z: number; r: number } | null; ringRadius?: number }
+export interface StoneOptions { soot?: number; snow?: number; moss?: number; wet?: { x: number; z: number; r: number } | null; ringRadius?: number; /** medium/low quality: one map sample, no relief */ cheap?: boolean }
 export function stoneMaterial(load: MapLoader, glow: FireGlow, o: StoneOptions = {}): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88, metalness: 0, vertexColors: true });
+  if (o.cheap) m.defines = { BF_CHEAP: '' };
   const u = {
     uRock: { value: blank as THREE.Texture }, uSoot: { value: o.soot ?? 0 }, uSnowCap: { value: o.snow ?? 1 }, uMoss: { value: o.moss ?? 0 },
     uWet: { value: new THREE.Vector4(o.wet?.x ?? 0, o.wet?.z ?? 0, o.wet?.r ?? 0, o.wet ? 1 : 0) }, uRingR: { value: o.ringRadius ?? 0.8 },
@@ -138,14 +144,22 @@ export function stoneMaterial(load: MapLoader, glow: FireGlow, o: StoneOptions =
     Object.assign(s.uniforms, u);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 uniform sampler2D uRock; uniform float uSoot, uSnowCap, uMoss, uRingR; uniform vec4 uWet;
-vec3 tri(sampler2D t, vec3 p, vec3 n, float s) { vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z;
-  return texture2D(t, p.zy / s).rgb * w.x + texture2D(t, p.xz / s).rgb * w.y + texture2D(t, p.xy / s).rgb * w.z; }
+vec3 tri(sampler2D t, vec3 p, vec3 n, float s) {
+#ifdef BF_CHEAP
+  return texture2D(t, (p.xz + p.y * 0.5) / s).rgb;
+#else
+  vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z;
+  return texture2D(t, p.zy / s).rgb * w.x + texture2D(t, p.xz / s).rgb * w.y + texture2D(t, p.xy / s).rgb * w.z;
+#endif
+}
 float wetAt() { return uWet.w * (1.0 - smoothstep(uWet.z * 0.6, uWet.z, length(vWorld.xz - uWet.xy))); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 vec3 wn = normalize(vWorldN);
-// the rock map gives only fine detail (its pale veins would read as stripes); the tone is weathered local grey
-float rl = dot(tri(uRock, vWorld, wn, 0.45), vec3(0.3, 0.55, 0.15));
-vec3 rock = vec3(0.34, 0.33, 0.32) * (0.82 + 0.45 * clamp(rl - 0.35, -0.3, 0.3));
+// weathered local grey stone: the rock scan's grain and pits in its own light and dark (not its pale veins)
+float rl = dot(tri(uRock, vWorld, wn, 0.32), vec3(0.3, 0.55, 0.15));
+float grain = bfN(vWorld.xz * 23.0 + vWorld.y * 17.0);
+float stoneH = clamp(rl - 0.3, -0.25, 0.25) * 2.0 + (grain - 0.5) * 0.6; // relief height (used for the bump below)
+vec3 rock = vec3(0.27, 0.265, 0.26) * (0.72 + 0.55 * clamp(stoneH * 0.5 + 0.5, 0.0, 1.0));
 // weathered local stone: mid grey, a little warm or cool per stone, lichen-pale on top
 float big = bfFbm(vWorld.xz * 0.7 + vWorld.y);
 rock *= mix(vec3(0.75, 0.75, 0.76), vec3(1.0, 0.99, 0.96), big) * mix(0.85, 1.15, bfN(vWorld.xz * 2.3 + vWorld.y * 3.0));
@@ -168,13 +182,20 @@ rock = mix(rock, vec3(0.46, 0.47, 0.41), lich * 0.35);
 rock *= 0.78 + 0.22 * smoothstep(0.2, 0.5, bfN(vec2(vWorld.x + vWorld.y, vWorld.z) * 16.0));
 diffuseColor.rgb *= rock;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-// a rough, pitted surface without a normal map (world-space noise, turned into view space)
-vec3 bumpW = vec3(bfN(vWorld.zy * 11.0) - 0.5, bfN(vWorld.xz * 11.0 + 3.0) - 0.5, bfN(vWorld.xy * 11.0 + 7.0) - 0.5) + 0.5 * vec3(bfN(vWorld.zy * 31.0) - 0.5, bfN(vWorld.xz * 31.0 + 3.0) - 0.5, bfN(vWorld.xy * 31.0 + 7.0) - 0.5);
-normal = normalize(normal + (viewMatrix * vec4(bumpW, 0.0)).xyz * 0.55);`)
+#ifndef BF_CHEAP
+// relief from the rock scan itself (screen-space bump: the height's slope across the pixel tilts the normal)
+{
+  vec3 sp = -vViewPosition, sx = dFdx(sp), sy = dFdy(sp);
+  vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
+  float det = dot(sx, r1);
+  vec2 dh = vec2(dFdx(stoneH), dFdy(stoneH)) * 0.012 * (1.0 - cap);
+  normal = normalize(abs(det) * normal - sign(det) * (dh.x * r1 + dh.y * r2));
+}
+#endif`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.32, wetAt() * (1.0 - cap));')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += fireLight(normal, diffuseColor.rgb) * 0.6;');
   };
-  m.customProgramCacheKey = () => 'bonfire-stone-v1';
+  m.customProgramCacheKey = () => `bonfire-stone-v2-${o.cheap ? 'cheap' : 'full'}`;
   m.name = 'bonfire-stone';
   return m;
 }
@@ -312,7 +333,10 @@ if (detail) {
     vec3 needles = texture2D(uStraw, wp / 0.9).rgb * vec3(0.42, 0.33, 0.24);
     damp = mix(damp, needles, smoothstep(0.45, 0.75, bfFbm(wp * 2.2 + 4.0)) * 0.7);
     // the melted ring: an uneven, soft-edged shape (never a circle), wider where people stand
-    float edgeN = (bfFbm(wp * 0.55 + 1.7) - 0.5) * uRadii.y * 0.9 + (bfN(wp * 2.5) - 0.5) * 0.35;
+    vec2 rel = wp - uFirePos.xz; float ang = atan(rel.y, rel.x);
+    // snow tongues reaching in and earth spurs reaching out (trodden paths, drifts): never a circle
+    float edgeN = (bfFbm(wp * 0.55 + 1.7) - 0.5) * uRadii.y * 1.0 + (bfN(wp * 2.5) - 0.5) * 0.35
+      + (bfFbm(vec2(ang * 1.8, fd * 0.8) + 4.0) - 0.5) * uRadii.y * 0.7;
     float bare = 1.0 - smoothstep(uRadii.y * 0.8, uRadii.y * 1.15, fd + edgeN);
     ng = mix(ng, damp, bare);
     // wet ring where the melt runs off: darker, slushy snow
@@ -376,7 +400,7 @@ void main() {
   float life = smoothstep(0.15, 0.85, fn3(vec3(t * 0.42 + aSeed * 31.0, aSeed * 7.0, 0.0)));
   life = mix(life, 1.0, step(aSeed, 0.12)); // the core tongues always burn
   vLife = life;
-  float h = aSize.y * mix(0.35, 1.1, life) * uHeight * (0.92 + 0.16 * fn3(vec3(t * 2.3, aSeed * 13.0, 1.0)));
+  float h = aSize.y * mix(0.35, 0.95, life) * uHeight * (0.92 + 0.16 * fn3(vec3(t * 2.3, aSeed * 13.0, 1.0)));
   vH = h;
   float w = aSize.x * mix(0.75, 1.05, life);
   vec3 centre = (modelMatrix * vec4(aOff, 1.0)).xyz;
@@ -409,8 +433,8 @@ void main() {
   // body: wide at the root, narrowing and tearing into ragged tips
   float width = 0.4 * pow(max(0.0, 1.0 - y), 0.55) * (0.55 + 0.8 * n2);
   float body = smoothstep(width, width * 0.2, abs(x));
-  float tear = smoothstep(0.0, 0.25, n2 * 1.15 - y * 0.95 + 0.18 * vLife);
-  float root = smoothstep(0.0, 0.12, y);
+  float tear = smoothstep(0.0, 0.22, n2 * 1.1 - y * 1.1 + 0.2 * vLife) * (1.0 - smoothstep(0.7, 0.98, y));
+  float root = smoothstep(0.0, 0.05, y);
   float m = body * tear * root;
   if (m < 0.003) discard;
   float heat = clamp((1.0 - y * 1.25) * (1.0 - abs(x) * 2.4) * 1.15 + (n2 - 0.5) * 0.35, 0.0, 1.0);
