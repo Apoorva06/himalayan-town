@@ -1,27 +1,26 @@
-bake 1x {"revealedS":37.897,"nearestQuarterOfMapS":47.034,"mapReadyS":56.848,"bakeCpuMs":1605}
-walk {"name":"chitthiGhar/front: outside","routeFound":true,"arrived":true,"miss":0.28,"seconds":24.446,"pathMs":14.1}
-walk {"name":"chitthiGhar/front: inside","routeFound":true,"arrived":true,"miss":0.28,"seconds":1.624,"pathMs":4}
-walk {"name":"fortune:tarot_room/tarot_door: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":18.45,"pathMs":11.7}
-walk {"name":"fortune:tarot_room/tarot_door: inside","routeFound":true,"arrived":true,"miss":0.28,"seconds":2.096,"pathMs":3}
-walk {"name":"fortune:astrology_room/astrology_door: outside","routeFound":true,"arrived":true,"miss":0.28,"seconds":18.536,"pathMs":4.8}
-walk {"name":"fortune:astrology_room/astrology_door: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":2.175,"pathMs":4.2}
-walk {"name":"mountainTable/front: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":24.894,"pathMs":4.7}
-walk {"name":"mountainTable/front: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":1.697,"pathMs":5}
-walk {"name":"kashmiriHall/hall: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":37,"pathMs":9.5}
-walk {"name":"kashmiriHall/hall: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":1.921,"pathMs":6.4}
-walk {"name":"internationalCafe/main: outside","routeFound":true,"arrived":true,"miss":0.3,"seconds":30.335,"pathMs":6.2}
-walk {"name":"internationalCafe/main: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":1.617,"pathMs":5}
-walk {"name":"internationalCafe/rear: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":37.148,"pathMs":15.2}
-walk {"name":"internationalCafe/rear: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":2.873,"pathMs":4.1}
-walk {"name":"internationalCafe/balcony: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":34.994,"pathMs":27.9}
-walk {"name":"internationalCafe/balcony: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":2.613,"pathMs":3.2}
-walk {"name":"station fortune_cabin:mithu_station","routeFound":true,"arrived":true,"miss":0.29,"seconds":17.196,"pathMs":3.2}
-walk {"name":"station fortune_cabin:free_tarot_station","routeFound":true,"arrived":true,"miss":0.29,"seconds":16.937,"pathMs":3.5}
-walk {"name":"station fortune_cabin:booking_point","routeFound":true,"arrived":true,"miss":0.29,"seconds":17.828,"pathMs":4}
-walk {"name":"station fortune_cabin:tarot_room","routeFound":true,"arrived":true,"miss":0.28,"seconds":18.497,"pathMs":4.3}
-walk {"name":"station fortune_cabin:astrology_room","routeFound":true,"arrived":true,"miss":0.29,"seconds":18.523,"pathMs":3.3}
-road Artisan street {"width":4,"onRoadPct":100,"maxOff":1.62,"metres":19.1}
-road Café lane (square to the International café) {"width":3.2,"onRoadPct":100,"maxOff":1.45,"metres":20.3}
-road Scenic lane {"width":1.8,"onRoadPct":99.1,"maxOff":0.93,"metres":20.9}
-road Little side lane {"width":1.8,"onRoadPct":94.2,"maxOff":0.98,"metres":21.2}
-FINISHED
+bake 1x {"revealedS":51.534,"nearestQuarterOfMapS":110.446,"mapReadyS":124.63,"bakeCpuMs":1652}
+walk {"name":"chitthiGhar/front: outside","routeFound":true,"arrived":true,"miss":0.27,"seconds":34.631,"pathMs":33}
+walk {"name":"chitthiGhar/front: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":1.758,"pathMs":4.4}
+walk {"name":"fortune:tarot_room/tarot_door: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":19.837,"pathMs":10.5}
+walk {"name":"fortune:tarot_room/tarot_door: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":2.257,"pathMs":2.7}
+walk {"name":"fortune:astrology_room/astrology_door: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":21.58,"pathMs":3.6}
+walk {"name":"fortune:astrology_room/astrology_door: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":2.267,"pathMs":2.8}
+walk {"name":"mountainTable/front: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":35.061,"pathMs":6.3}
+walk {"name":"mountainTable/front: inside","routeFound":true,"arrived":true,"miss":0.3,"seconds":1.623,"pathMs":4.5}
+walk {"name":"kashmiriHall/hall: outside","routeFound":true,"arrived":true,"miss":0.29,"seconds":35.713,"pathMs":6.4}
+walk {"name":"kashmiriHall/hall: inside","routeFound":true,"arrived":true,"miss":0.29,"seconds":2.142,"pathMs":6.6}
+walk {"name":"internationalCafe/main: outside","routeFound":true,"arrived":true,"miss":0.28,"seconds":43.487,"pathMs":9.8}
+walk {"name":"internationalCafe/main: inside","routeFound":true,"arrived":true,"miss":0.28,"seconds":2.237,"pathMs":3.9}
+walk {"name":"internationalCafe/rear: outside","routeFound":true,"arrived":true,"miss":0.3,"seconds":50.048,"pathMs":22.7}
+walk {"name":"internationalCafe/rear: inside","routeFound":true,"arrived":true,"miss":0.28,"seconds":3.806,"pathMs":7.4}
+walk {"name":"internationalCafe/balcony: outside","routeFound":true,"arrived":true,"miss":0.28,"seconds":38.081,"pathMs":119.5}
+walk {"name":"internationalCafe/balcony: inside","routeFound":true,"arrived":true,"miss":0.27,"seconds":3.356,"pathMs":6.6}
+walk {"name":"station fortune_cabin:mithu_station","routeFound":true,"arrived":true,"miss":0.29,"seconds":17.351,"pathMs":4.3}
+walk {"name":"station fortune_cabin:free_tarot_station","routeFound":true,"arrived":true,"miss":0.27,"seconds":17.345,"pathMs":5.1}
+walk {"name":"station fortune_cabin:booking_point","routeFound":true,"arrived":true,"miss":0.29,"seconds":17.767,"pathMs":3.7}
+walk {"name":"station fortune_cabin:tarot_room","routeFound":true,"arrived":true,"miss":0.28,"seconds":18.638,"pathMs":6.7}
+walk {"name":"station fortune_cabin:astrology_room","routeFound":true,"arrived":true,"miss":0.29,"seconds":18.981,"pathMs":5.4}
+road Artisan street {"width":4,"onRoadPct":100,"maxOff":1.64,"metres":18.4}
+road Café lane (square to the International café) {"width":3.2,"onRoadPct":100,"maxOff":0.99,"metres":18.2}
+road Scenic lane {"width":1.8,"onRoadPct":99.7,"maxOff":0.91,"metres":21}
+road Little side lane {"width":1.8,"onRoadPct":93.9,"maxOff":0.98,"metres":21.2}
