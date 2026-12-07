@@ -10,6 +10,10 @@ import { useKeyboard } from '../player/input';
 import { WalkHud } from '../ui/WalkHud';
 import { useSettings } from './settings/store';
 import { QUALITY, QUALITY_AT_START } from './settings/quality';
+import { AntiAlias, type AAMode } from './AntiAlias';
+/** Anti-aliasing pass after the frame (stabilisation flicker fix): &aa=off|smaa|fxaa overrides the quality profile. */
+const AA_PARAM = PARAMS.get('aa');
+const AA: AAMode = AA_PARAM === 'off' || AA_PARAM === 'smaa' || AA_PARAM === 'fxaa' ? AA_PARAM : QUALITY_AT_START.aa;
 import { CAMERA_LABEL, CAMERA_MODES } from '../player/cameraRig';
 import { SettingsPanel } from '../ui/SettingsPanel';
 import { useDebugToggle } from '../dev/useDebugToggle';
@@ -64,6 +68,7 @@ export default function App() {
         )}
         {DebugOverlay && debug.on && <Suspense fallback={null}><DebugOverlay /></Suspense>}
         {SHOT ? <ShotCamera /> : mode === 'tour' ? (NEW_TOWN && PARAMS.has('cam') ? null : <TourCamera />) : <Player />}
+        {AA !== 'off' && <AntiAlias mode={AA} />}
         <PerfCollector />
         <ShaderWarmup />
       </Canvas>

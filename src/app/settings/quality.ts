@@ -10,11 +10,13 @@ import { useSettings } from './store';
  * - lodScale: multiplies house LOD and venue small-prop distances (lower = simpler sooner).
  * - lightPool: real point lights in the town's light director. Fixed for the session (changing it recompiles every shader).
  */
-export interface QualityProfile { dpr: [number, number]; antialias: boolean; lodScale: number; lightPool: number }
+export interface QualityProfile { dpr: [number, number]; antialias: boolean; lodScale: number; lightPool: number;
+  /** post anti-aliasing against the shimmer of fine patterns while moving (AntiAlias.tsx), set when the page starts */
+  aa: 'off' | 'smaa' | 'fxaa' }
 export const QUALITY: Record<Quality, QualityProfile> = {
-  low: { dpr: [1, 1], antialias: false, lodScale: 0.7, lightPool: 4 },
-  medium: { dpr: [1, 1.5], antialias: true, lodScale: 1, lightPool: 5 },
-  high: { dpr: [1, 2], antialias: true, lodScale: 1.25, lightPool: 5 },
+  low: { dpr: [1, 1], antialias: false, lodScale: 0.7, lightPool: 4, aa: 'fxaa' },
+  medium: { dpr: [1, 1.5], antialias: true, lodScale: 1, lightPool: 5, aa: 'fxaa' },
+  high: { dpr: [1, 2], antialias: true, lodScale: 1.25, lightPool: 5, aa: 'fxaa' },
 };
 /** The profile now (outside React; per-frame code reads this). */
 export const qualityNow = (): QualityProfile => QUALITY[useSettings.getState().quality];
