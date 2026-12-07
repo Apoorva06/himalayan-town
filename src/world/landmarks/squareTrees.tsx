@@ -78,6 +78,9 @@ export function TownChristmasTree({ position, director }: { position: [number, n
   useTreeLight((l) => {
     const s = SKY[l];
     lightUniforms.uIntensity.value = s.glow;
+    // steady fairy lights in the town (stabilisation, 7 Dec 2026: the user's acceptance test is that nothing blinks while
+    // standing still; the twinkle read as blinking among the needles). The playground keeps its twinkle switch.
+    lightUniforms.uTwinkle.value = 0;
     craftUniforms.uWarm.value = s.warm;
     craftUniforms.uPaneGlow.value = s.pane;
     forestUniforms.uForestKeep.value = s.forest;

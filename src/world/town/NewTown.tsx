@@ -238,7 +238,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         if (!live || !group.current) return;
         setFrameloop('never');
         townStats.transmissionStripped += prepareLibraryProp(group.current);
-        stabiliseMaterials(group.current, ANISO(gl), QUALITY_AT_START.antialias); // edges and textures against shimmer
+        stabiliseMaterials(group.current, ANISO(gl), PARAMS.get("a2c") === "1"); // edges and textures against shimmer
         director.collect(group.current);
         group.current.visible = true;
         at('compileStart')(0);
@@ -258,7 +258,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
             const g = scene.getObjectByName(`venue-${b.id}`);
             if (g && live) {
               townStats.transmissionStripped += prepareLibraryProp(g);
-              stabiliseMaterials(g, ANISO(gl), QUALITY_AT_START.antialias);
+              stabiliseMaterials(g, ANISO(gl), PARAMS.get("a2c") === "1");
               director.collect(g);
               // compiled while the town keeps running: the venue's meshes go on a layer the camera does not draw (compile
               // still sees them), so nothing is drawn half-ready and no frame waits for a shader
@@ -289,7 +289,7 @@ export function NewTown() {
     if (tick.current++ % 120 === 0 && gate.current?.visible) {
       // things added later (a late venue, a prop model): no transmission glass, and their lights join the director
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
-      stabiliseMaterials(gate.current, ANISO(gl), QUALITY_AT_START.antialias);
+      stabiliseMaterials(gate.current, ANISO(gl), PARAMS.get("a2c") === "1");
       director.collect(gate.current);
     }
     if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());

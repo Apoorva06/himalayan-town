@@ -18,7 +18,7 @@ mkdirSync(out, { recursive: true })
 const ONLY = process.env.ONLY?.split(',')
 const browser = await chromium.launch({ headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage()
-await page.goto(`${base}/?town=new&layout=suggested&test=1&light=twilight&off=snow,smoke&cam=0,30,50,0,0,0${extra}`, { waitUntil: 'domcontentloaded', timeout: 300000 })
+await page.goto(`${base}/?town=new&layout=suggested&test=1&light=twilight${process.env.SNOW ? '' : '&off=snow,smoke'}&cam=0,30,50,0,0,0${extra}`, { waitUntil: 'domcontentloaded', timeout: 300000 })
 await page.waitForFunction(() => window.__town?.ready && window.__town.doorsWorld, null, { timeout: 600000 })
 await page.evaluate(() => window.__town.ready())
 await page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 600000, polling: 1000 }).catch(() => {})
@@ -39,6 +39,8 @@ for (const [id, x, z, rot] of shops) { const r = (rot * Math.PI) / 180; spots.pu
 const temple = await page.evaluate(async () => ({ a: await window.__town.toTown('temple', 0, 8.5), b: await window.__town.toTown('temple', 0, 2) }))
 spots.push(['temple', temple.a.x, 2.5, temple.a.z, temple.b.x, 2.2, temple.b.z])
 spots.push(['square', 6, 1.7, 9, -2, 2.2, -4])
+// the square's trees (fairy lights, ornaments, wish glows) and the long street view with its far lanterns
+spots.push(['fir', 6, 1.7, 6, 0, 3, -1.5], ['fir close', 2.5, 1.7, 3, 0, 2.6, -1.5], ['wishing tree', 11.25, 1.7, -1.54, 12.6, 2.6, 4.5], ['street far lanterns', -0.9, 1.7, 52, -0.3, 1.6, 14])
 const ground = JSON.parse(readFileSync('src/world/config/townGround.proposal.json', 'utf8'))
 for (const p of ground.paths.filter((q) => !q.hidden && ['street', 'main', 'secondary', 'trail'].includes(q.kind) && q.points.length > 6)) {
   const i = Math.floor(p.points.length / 2), [ax, az] = p.points[i - 2], [bx, bz] = p.points[i + 2]
@@ -75,11 +77,11 @@ for (const [name, ...cam] of spots) {
   for (const mode of ['still', 'creep']) {
     const s = await sequence(cam, mode === 'creep')
     r[mode] = s.permille
-    if (mode === 'creep') {
+    {
       const img = Buffer.from(s.frames[0])
       for (let p = 0; p < W * H; p++) if (s.heat[p] >= 2) { img[p * 3] = 255; img[p * 3 + 1] = 0; img[p * 3 + 2] = 0 }
       const safe = name.replace(/[^a-z0-9]+/gi, '_')
-      await sharp(img, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 70 }).toFile(join(out, `${safe}.jpg`))
+      await sharp(img, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 70 }).toFile(join(out, `${safe}-${mode}.jpg`))
     }
   }
   report[name] = r

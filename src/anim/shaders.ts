@@ -115,7 +115,14 @@ varying float vFlick;`)
   float env = 0.55 + 0.25 * aNoise(uTime * 0.37 + aPh * 2.1) + 0.5 * max(uGust, gl);
   float ax = uSwayAmp * env * (0.5 * s2 + push * 0.6 * uWindDir.y * (0.6 + 0.4 * s1)) * aFade;
   float az = -uSwayAmp * env * (s1 * (0.6 + push) + push * 0.8 * uWindDir.x) * aFade;
-  ax *= aMask; az *= aMask;
+  // far away a swing of a few centimetres moves an edge by under a pixel, which reads as a blink, not a sway: it settles
+  // between 6 and 16 m (stabilisation, 7 Dec 2026: the road lanterns blinked at distance)
+  vec4 swP = vec4(uPivot, 1.0);
+#ifdef USE_INSTANCING
+  swP = instanceMatrix * swP;
+#endif
+  float swNear = 1.0 - smoothstep(6.0, 16.0, -(modelViewMatrix * swP).z);
+  ax *= aMask * swNear; az *= aMask * swNear;
   transformed -= uPivot;
   float cz = cos(az), sz = sin(az);
   transformed.xy = mat2(cz, sz, -sz, cz) * transformed.xy;
@@ -126,11 +133,20 @@ varying float vFlick;`)
     }
     vertexChunk += p.flicker
       ? /* glsl */ `
-  float fn = 0.6 * aNoise(uTime * uFlkSpeed + aPh * 10.0) + 0.3 * aNoise(uTime * uFlkSpeed * 2.9 + aPh * 20.0) + 0.1 * aNoise(uTime * uFlkSpeed * 7.1 + aPh * 30.0);
-  // three layered noises spread back to the full -1..1 range (their mix huddles round the middle), plus a rare gutter
-  float f = clamp((fn - 0.5) * 2.6, -1.0, 1.0);
-  float gut = smoothstep(0.8, 0.95, aNoise(uTime * 0.31 + aPh));
-  vFlick = mix(1.0, max(0.35, uFlkBase + uFlkDepth * (f - 0.6 * gut)), uAnimOn);
+  // a flame breathing, not blinking (stabilisation, 7 Dec 2026: the user saw the flames as blinks). Two slow noises (the
+  // third, at 7x the speed, flashed the surface 20-30 times a second), a gentle, rare gutter, never darker than 55 %, and
+  // calmer with distance: a few pixels of fast flicker far away reads as a blink, so from 6 to 16 m it settles to a steady glow
+  // breathing, not blinking: however deep or fast a venue asks for, at most +-0.2 of brightness at under 2 cycles a second
+  float flkSpd = min(uFlkSpeed, 2.0), flkDepth = min(uFlkDepth, 0.2);
+  float fn = 0.7 * aNoise(uTime * flkSpd + aPh * 10.0) + 0.3 * aNoise(uTime * flkSpd * 2.3 + aPh * 20.0);
+  float f = clamp((fn - 0.5) * 2.2, -1.0, 1.0);
+  float gut = smoothstep(0.82, 0.97, aNoise(uTime * 0.23 + aPh));
+  vec4 flkP = vec4(position, 1.0);
+#ifdef USE_INSTANCING
+  flkP = instanceMatrix * flkP;
+#endif
+  float flkNear = 1.0 - smoothstep(6.0, 16.0, -(modelViewMatrix * flkP).z);
+  vFlick = mix(1.0, max(0.6, uFlkBase + flkDepth * flkNear * (f - 0.4 * gut)), uAnimOn);
 ${p.flame ? /* glsl */ `
   // the flame breathes with its flicker (taller when brighter) and leans a little, most at the tip
   {
@@ -139,10 +155,10 @@ ${p.flame ? /* glsl */ `
     float fH = ${phase === 'cluster' ? 'aFlkRoot.w' : 'uFlameH'};
     vec3 fp = transformed - fBase;
     float h = clamp(fp.y / fH, 0.0, 1.0);
-    float br = (vFlick - 1.0) / max(uFlkDepth, 0.01);
-    fp.y *= 1.0 + uFlameWob * 0.6 * br * uAnimOn;
-    fp.xz *= 1.0 - uFlameWob * 0.25 * br * uAnimOn;
-    float lean = uFlameWob * fH * h * h * uAnimOn;
+    float br = (vFlick - 1.0) / max(flkDepth, 0.01);
+    fp.y *= 1.0 + uFlameWob * 0.6 * br * uAnimOn * flkNear;
+    fp.xz *= 1.0 - uFlameWob * 0.25 * br * uAnimOn * flkNear;
+    float lean = uFlameWob * fH * h * h * uAnimOn * flkNear; // settles with distance too (7 Dec 2026)
     fp.x += lean * (0.6 * sin(uTime * 6.3 + aPh * 5.0) + 0.4 * sin(uTime * 13.7 + aPh * 3.0));
     fp.z += lean * (0.6 * cos(uTime * 5.1 + aPh * 4.0) + 0.4 * sin(uTime * 11.3 + aPh * 7.0));
     transformed = fp + fBase;
@@ -166,7 +182,7 @@ ${p.flame ? /* glsl */ `
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying float vFlick;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vFlick;')
-      if (p.flicker && p.flickerWhole) shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= mix(1.0, vFlick, 0.85);\n#include <opaque_fragment>')
+      if (p.flicker && p.flickerWhole) shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= mix(1.0, vFlick, 0.5);\n#include <opaque_fragment>') // half the dim: a lit surface breathes with its flame, it does not blink (7 Dec 2026)
     }
   }
   mat.customProgramCacheKey = () => key

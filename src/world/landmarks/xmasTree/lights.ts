@@ -21,9 +21,13 @@ const VERT = /* glsl */ `
   attribute float aPhase, aSpeed, aSize, aKind;
   attribute vec3 aColor;
   varying vec3 vColor;
-  varying float vKind, vBright;
+  varying float vKind, vBright, vPx;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    // bulbs hang among needles that sway in the wind while the bulbs do not: a needle crossing a bulb hid it for a frame,
+    // so bulbs blinked even with the camera still (stabilisation, 7 Dec 2026). Each bulb is drawn 0.3 m nearer the camera
+    // (same place on screen, a little in front for the depth test), so the twigs right round it no longer cover it.
+    mv.xyz *= max(0.0, 1.0 - 0.3 / max(length(mv.xyz), 0.31));
     float tw = 0.5 + 0.5 * sin((uTime * aSpeed + aPhase) * 6.2832);
     tw = smoothstep(0.0, 1.0, tw);
     float twinkle = mix(1.0, 0.55 + 0.45 * tw, uTwinkle * step(aKind, 0.5));
@@ -37,20 +41,25 @@ const VERT = /* glsl */ `
     vColor = aColor;
     vKind = aKind;
     // capped: a bulb right in front of the camera stays a soft dot, not a screen-filling additive sprite (fill rate)
-    gl_PointSize = clamp(aSize * uPx / -mv.z, 1.5, aKind > 0.5 ? 160.0 : 48.0);
+    // never under 2.5 px: a bulb smaller than a pixel lands on a pixel centre in one frame and between pixels in the next,
+    // so far bulbs blinked as the view moved (stabilisation, 7 Dec 2026); the fragment spreads the core to match
+    gl_PointSize = clamp(aSize * uPx / -mv.z, 2.5, aKind > 0.5 ? 160.0 : 48.0);
+    vPx = gl_PointSize;
     gl_Position = projectionMatrix * mv;
   }
 `;
 const FRAG = /* glsl */ `
   varying vec3 vColor;
-  varying float vKind, vBright;
+  varying float vKind, vBright, vPx;
   void main() {
     vec2 c = gl_PointCoord * 2.0 - 1.0;
     float d2 = dot(c, c);
     if (d2 > 1.0) discard;
     float core, halo;
     if (vKind < 0.5) {            // fairy bulb: tiny hot core, small warm halo
-      core = exp(-d2 * 60.0);
+      // the hot core is sized in pixels (about 1.2 px across at least), so a small, far bulb keeps a steady brightness
+      float k = mix(6.0, 60.0, smoothstep(3.0, 14.0, vPx));
+      core = exp(-d2 * k) * mix(0.35, 1.0, smoothstep(3.0, 14.0, vPx));
       halo = exp(-d2 * 7.0) * 0.35;
     } else if (vKind < 1.5) {     // topper: soft disc and eight faint rays
       float a = atan(c.y, c.x);

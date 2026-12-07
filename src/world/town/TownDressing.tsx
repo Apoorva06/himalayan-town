@@ -124,6 +124,11 @@ export function Lanterns({ director }: { director?: LightDirector }) {
     });
     const haloGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(halo, 3));
     const haloMat = new THREE.PointsMaterial({ map: glowTexture(), size: 1.6, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, color: '#ffc27a' });
+    // each halo sits at the centre of its lamp box: drawn half a metre nearer the camera, so the lamp's own glass never
+    // cuts it on and off as the depth test flips between them (stabilisation, 7 Dec 2026: road lanterns blinked)
+    haloMat.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+  mvPosition.xyz *= max(0.0, 1.0 - 0.5 / max(length(mvPosition.xyz), 0.51));
+  gl_Position = projectionMatrix * mvPosition;`); };
     for (const mesh of [post, arm, cap, lamp]) mesh.computeBoundingSphere();
     return { meshes: [post, arm, cap, lamp], halo: new THREE.Points(haloGeo, haloMat), heads: halo };
   }, [spots]);
