@@ -1,0 +1,37 @@
+{
+ "steps": [
+  "toSpring",
+  "reflecting",
+  "writing",
+  "carrying",
+  "atTree",
+  "tying",
+  "bloomed"
+ ],
+ "walkingBefore": true,
+ "ribbonInHand": true,
+ "tieHereShown": true,
+ "flowersBefore": 60,
+ "walkingAfterTie": false,
+ "kept": {
+  "added": 1,
+  "last": {
+   "text": "May the hills stay white and kind this winter",
+   "share": true,
+   "moderation": "pending",
+   "at": 1796675420870
+  }
+ },
+ "boardBeforeApproval": "May everyone at home stay healthy this winter",
+ "approved": 1,
+ "boardAfterApproval": "May the hills stay white and kind this winter",
+ "boardSlips": [
+  "May the hills stay white and kind this winter",
+  "May everyone at home stay healthy this winter",
+  "सबके घर में सुख और शांति रहे",
+  "I hope I find the courage to sing on stage"
+ ],
+ "ceremonyUniform": 179.82769999998825,
+ "errors": 0,
+ "pass": true
+}

@@ -17,26 +17,26 @@
     },
     "townBase": {
      "frameMs": 1.5,
-     "calls": 280,
+     "calls": 255,
      "triangles": 220000.0,
      "gpuMB": 120.0
     },
     "vegetation": {
      "frameMs": 2.0,
      "calls": 60.0,
-     "triangles": 140000,
+     "triangles": 130000,
      "gpuMB": 60.0
     },
     "stream": {
      "frameMs": 1.0,
      "calls": 80.0,
-     "triangles": 200000,
+     "triangles": 190000,
      "gpuMB": 25.0
     },
     "houses": {
      "frameMs": 0.5,
      "calls": 20.0,
-     "triangles": 30000.0,
+     "triangles": 20000,
      "gpuMB": 40.0
     },
     "effects": {
@@ -50,13 +50,19 @@
      "calls": 70.0,
      "triangles": 110000.0,
      "gpuMB": 30.0
+    },
+    "bonfires": {
+     "frameMs": 0.6,
+     "calls": 20.0,
+     "triangles": 40000.0,
+     "gpuMB": 12.0
     }
    },
    "reserve": {
-    "frameMs": 5.5,
-    "calls": 300.0,
-    "triangles": 440000.0,
-    "gpuMB": 429.0,
+    "frameMs": 4.9,
+    "calls": 305.0,
+    "triangles": 430000.0,
+    "gpuMB": 417.0,
     "floor": {
      "frameMs": 4.17,
      "calls": 300.0,
@@ -99,6 +105,11 @@
      "calls": 0,
      "triangles": 0,
      "gpuMB": 0
+    },
+    "bonfires": {
+     "calls": 16,
+     "triangles": 34000,
+     "gpuMB": 9.6
     }
    }
   },
@@ -118,26 +129,26 @@
     },
     "townBase": {
      "frameMs": 1.5,
-     "calls": 233,
+     "calls": 212,
      "triangles": 168235.0,
      "gpuMB": 90.0
     },
     "vegetation": {
      "frameMs": 2.0,
      "calls": 50.0,
-     "triangles": 107059,
+     "triangles": 99412,
      "gpuMB": 45.0
     },
     "stream": {
      "frameMs": 1.0,
      "calls": 67.0,
-     "triangles": 152941,
+     "triangles": 145294,
      "gpuMB": 19.0
     },
     "houses": {
      "frameMs": 0.5,
      "calls": 17.0,
-     "triangles": 22941.0,
+     "triangles": 15294,
      "gpuMB": 30.0
     },
     "effects": {
@@ -151,13 +162,19 @@
      "calls": 58.0,
      "triangles": 84118.0,
      "gpuMB": 22.0
+    },
+    "bonfires": {
+     "frameMs": 0.6,
+     "calls": 17.0,
+     "triangles": 30588.0,
+     "gpuMB": 9.0
     }
    },
    "reserve": {
-    "frameMs": 5.5,
-    "calls": 250.0,
-    "triangles": 336471.0,
-    "gpuMB": 322.0,
+    "frameMs": 4.9,
+    "calls": 254.0,
+    "triangles": 328824.0,
+    "gpuMB": 313.0,
     "floor": {
      "frameMs": 4.17,
      "calls": 250.0,
@@ -182,26 +199,26 @@
     },
     "townBase": {
      "frameMs": 2.99,
-     "calls": 163,
+     "calls": 149,
      "triangles": 116471.0,
      "gpuMB": 60.0
     },
     "vegetation": {
      "frameMs": 3.99,
      "calls": 35.0,
-     "triangles": 74118,
+     "triangles": 68824,
      "gpuMB": 30.0
     },
     "stream": {
      "frameMs": 1.99,
      "calls": 47.0,
-     "triangles": 105882,
+     "triangles": 100588,
      "gpuMB": 12.0
     },
     "houses": {
      "frameMs": 1.0,
      "calls": 12.0,
-     "triangles": 15882.0,
+     "triangles": 10588,
      "gpuMB": 20.0
     },
     "effects": {
@@ -215,13 +232,19 @@
      "calls": 41.0,
      "triangles": 58235.0,
      "gpuMB": 15.0
+    },
+    "bonfires": {
+     "frameMs": 1.2,
+     "calls": 12.0,
+     "triangles": 21176.0,
+     "gpuMB": 6.0
     }
    },
    "reserve": {
-    "frameMs": 10.97,
-    "calls": 175.0,
-    "triangles": 232942.0,
-    "gpuMB": 215.0,
+    "frameMs": 9.77,
+    "calls": 177.0,
+    "triangles": 227648.0,
+    "gpuMB": 209.0,
     "floor": {
      "frameMs": 8.32,
      "calls": 175.0,
@@ -246,26 +269,26 @@
     },
     "townBase": {
      "frameMs": 2.99,
-     "calls": 93,
+     "calls": 85,
      "triangles": 64706.0,
      "gpuMB": 35.0
     },
     "vegetation": {
      "frameMs": 3.99,
      "calls": 20.0,
-     "triangles": 41176,
+     "triangles": 38235,
      "gpuMB": 18.0
     },
     "stream": {
      "frameMs": 1.99,
      "calls": 27.0,
-     "triangles": 58824,
+     "triangles": 55882,
      "gpuMB": 7.0
     },
     "houses": {
      "frameMs": 1.0,
      "calls": 7.0,
-     "triangles": 8824.0,
+     "triangles": 5882,
      "gpuMB": 12.0
     },
     "effects": {
@@ -279,13 +302,19 @@
      "calls": 23.0,
      "triangles": 32353.0,
      "gpuMB": 9.0
+    },
+    "bonfires": {
+     "frameMs": 1.2,
+     "calls": 7.0,
+     "triangles": 11765.0,
+     "gpuMB": 4.0
     }
    },
    "reserve": {
-    "frameMs": 10.97,
-    "calls": 100.0,
-    "triangles": 129411.0,
-    "gpuMB": 125.0,
+    "frameMs": 9.77,
+    "calls": 101.0,
+    "triangles": 126471.0,
+    "gpuMB": 121.0,
     "floor": {
      "frameMs": 8.32,
      "calls": 100.0,

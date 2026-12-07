@@ -86,7 +86,9 @@ export function Board({ at, facing, lines, pinned, glow }: { at: Vec3; facing: n
   const wood = useMemo(() => woodTexture(), []);
   const header = useMemo(() => headerTexture(), []);
   const slips = useMemo(() => SLOTS.map(() => {
-    const c = document.createElement('canvas');
+    // sized before the texture exists: three allocates a texture's storage once, at its first upload, so a canvas resized
+    // later (the slips drawn after the first frame) never showed: the empty board in the user's browser (8 Dec 2026)
+    const c = document.createElement('canvas'); c.width = 512; c.height = 236;
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: '#ffd6a0', roughness: 0.9, transparent: true, side: THREE.DoubleSide });
     return { c, tex, mat };

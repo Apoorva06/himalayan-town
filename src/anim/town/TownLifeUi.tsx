@@ -3,6 +3,7 @@
 // (saved with the gallery's marks: src/anim/review.json, keys venue.<id>).
 import { useEffect, useState, type CSSProperties } from 'react'
 import { makeEventId, townBus } from '../../events/bus'
+import { approvePending, startClosingCeremony } from '../../world/town/ritualTown'
 import { loadReview, saveReview, type ReviewFile, type Verdict } from '../playground/review'
 import { townScheduler } from '../town'
 import { useTownLife, VENUES } from './TownLife'
@@ -55,6 +56,9 @@ function TownLifePanel() {
       <div>
         <button style={btn} onClick={() => send('temple.bell')}>ring the temple bell</button>
         <button style={btn} onClick={() => send('mithu.pick.start')}>ask Mithu for a card</button>
+        <button style={btn} onClick={() => startClosingCeremony(true)} data-testid="closing-ceremony">closing ceremony: all wishes glow</button>
+        <button style={btn} onClick={() => startClosingCeremony(false)}>end ceremony</button>
+        <button style={btn} onClick={() => approvePending()}>approve shared wishes (moderation, dev)</button>
       </div>
       {Object.entries(VENUES).map(([vid, v]) => {
         const rid = `venue.${vid}`, r = review.animations[rid]

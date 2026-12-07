@@ -7,6 +7,7 @@ import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
 import { bakeStep, escapeFrom, helpAxes, inPocket } from '../nav/walkHelp';
+import { applyShot } from './cameraShot';
 import { followGround, groundHeight } from '../physics/ground';
 import { terrainFrame } from '../world/terrain/terrain';
 import { MOVEMENT } from '../world/config/movement';
@@ -117,6 +118,7 @@ export function Player() {
     // the rig works above the ground the visitor stands on; lift it to that ground
     camera.position.set(r.frame.pos.x, r.frame.pos.y + gy, r.frame.pos.z);
     look.set(r.frame.look.x, r.frame.look.y + gy, r.frame.look.z);
+    applyShot(camera.position, look, dt); // a framed moment (the wish's bloom close-up), eased in and out
     camera.lookAt(look);
     if (TEST) {
       const rec = (window as unknown as { __nav?: { rec: number[][] | null } }).__nav?.rec;

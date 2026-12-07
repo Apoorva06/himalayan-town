@@ -9,7 +9,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { townBus } from '../../events/bus';
-import { boardWishes } from '../../ritual/logic';
 import { Board } from '../../ritual/Board';
 import { wishUniforms } from '../../ritual/wishes';
 import { setStones } from './treeGround';
@@ -25,6 +24,7 @@ import { lightUniforms } from './xmasTree/lights';
 import { XMAS } from './xmasTree/layout';
 import { craftUniforms, XmasTree } from './xmasTree/XmasTree';
 import type { Vec3 } from '../../ritual/logic';
+import { boardLines, useWishes } from '../town/ritualTown';
 
 /** The trees' own glow per town light (the same values the ?tree=1 preview uses; no real light involved). */
 const SKY: Record<Light, { glow: number; warm: number; pane: number; wish: number; forest: number }> = {
@@ -131,14 +131,15 @@ export function TownWishingTree({ slot, centre }: WishingTreeProps & { centre: [
     if (!tree) return;
     tree.group.position.set(slot.x, 0, slot.z);
     tree.group.rotation.y = facing;
-    tree.setWishes(XMAS_TOWN_WISHES);
+    tree.setWishes(XMAS_TOWN_WISHES + useWishes.getState().kept.length); // the samples and the wishes tied in this browser
     squareTrees.wishing = tree;
     return () => { squareTrees.wishing = null; };
   }, [tree, slot.x, slot.z, facing]);
   useFrame((state) => tree?.update(state.camera, gl, state.clock.elapsedTime, ceremony.at));
   // the ritual's own "Wishes from the town" board, beside the tree (its spot from the tree's anchors)
   const b = namedAnchors([slot.x, 0, slot.z], facing).find((a) => a.id === 'wishes_board')!;
-  const lines = useMemo(() => boardWishes([]), []);
+  const kept = useWishes((s) => s.kept);
+  const lines = useMemo(() => boardLines(kept), [kept]);
   return (
     <>
       {tree && <primitive object={tree.group} />}

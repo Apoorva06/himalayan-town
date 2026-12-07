@@ -18,6 +18,7 @@ import { PARAMS } from '../../app/testMode';
 import { loadTerrain, terrainOn } from '../terrain/terrain'; // W01 terrain hook
 import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
 import { ClickToWalk } from '../../nav/ClickToWalk';
+import { RitualProps } from './ritualTown';
 import { TownMap } from '../../ui/TownMap';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
@@ -108,6 +109,7 @@ export function NewTownScene() {
       <Probe />
       {CAM && <FixedCamera />}
       {WALK_HELP.bake && <ClickToWalk />}
+      <RitualProps />
       {Crowd && <Suspense fallback={null}><Crowd count={CROWD} lod={PARAMS.get('crowdlod') !== '0'} /></Suspense>}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
       {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}

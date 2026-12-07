@@ -146,7 +146,7 @@ function RitualGuide({ step }: { step: RitualStep }) {
       </>}
       {step === 'tying' && <p>Your ribbon is knotted to the bough…</p>}
       {step === 'bloomed' && <>
-        <p>A light-flower opens on the cherry and drifts up among the others. Your wish stays {wish?.shared ? 'on the town board, without your name' : 'yours alone'}.</p>
+        <p>A light-flower opens on the cherry and drifts up among the others. Your wish stays {wish?.shared ? 'on the town board, without your name, once a moderator has checked it' : 'yours alone'}.</p>
         <div className="tv-row"><button className="tv-btn" onClick={() => ritualFlow.cancel()} data-testid="ritual-done">Close</button></div>
       </>}
     </section>

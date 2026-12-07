@@ -57,18 +57,19 @@ without. No shadow maps are used in the town (shadow cost 0 today).
 ## Budget per tier (allowances; reserve never allocated)
 
 Totals: High 16.7 ms / 1200 calls / 1.7 M tris / 1024 MB · Medium 16.7 / 1000 / 1.3 M / 768 · Low 33.3 / 700 / 900 k / 512 ·
-Phone 33.3 / 400 / 500 k / 300. Areas scale with the tier total. High tier:
+Phone 33.3 / 400 / 500 k / 300. Areas scale with the tier total. High tier (8 Dec: bonfires added from the reserve; to keep the reserve at its 25 % floor the town base's call allowance went 280 → 255, vegetation 140 k → 130 k and houses 30 k → 20 k triangles, stream 200 k → 190 k: allowances only, nothing drawn changed):
 
 | Area | frame ms | calls | triangles | GPU MB | used now (calls / tris / MB) | status |
 |---|---|---|---|---|---|---|
 | venues | 3.5 | 300 | 520 k | 300 | 329 / 469 k / 781 | **over** (calls, texture memory) |
-| townBase | 1.5 | 280 | 220 k | 120 | ~371 / ~242 k / ~106 | **over** (calls, triangles) |
-| vegetation | 2.0 | 60 | 140 k | 60 | 4 / 26 k / 0 (+ fir 12 ms) | frame time over with the fir |
-| stream | 1.0 | 80 | 200 k | 25 | 72 / 200 k / 17 | at its limit |
-| houses | 0.5 | 20 | 30 k | 40 | 8 / 9 k / 30 | fits |
+| townBase | 1.5 | 255 | 220 k | 120 | ~371 / ~242 k / ~106 | **over** (calls, triangles) |
+| vegetation | 2.0 | 60 | 130 k | 60 | 4 / 26 k / 0 (+ fir 12 ms) | frame time over with the fir |
+| stream | 1.0 | 80 | 190 k | 25 | 72 / 200 k / 17 | **over** by 10 k tris (far-reach LOD, bottleneck 4) |
+| houses | 0.5 | 20 | 20 k | 40 | 8 / 9 k / 30 | fits |
 | effects | 1.2 | 90 | 40 k | 20 | 82 / 32 k / 5 | fits |
 | crowd (60 avatars) | 1.5 | 70 | 110 k | 30 | 60 / 100 k / ~1 | fits (with skinning LOD) |
-| **reserve** | **5.5 (33 %)** | **300 (25 %)** | **440 k (26 %)** | **429 (42 %)** | | floor 25 % |
+| bonfires (both fires, new 8 Dec) | 0.6 | 20 | 40 k | 12 | 16 / 34 k / 9.6 (worst pose) | fits; carved from the reserve (coordinator's decision: an approved feature; stone detail kept) |
+| **reserve** | **4.9 (29 %)** | **305 (25 %)** | **430 k (25 %)** | **417 (41 %)** | | floor 25 % |
 
 Decoded audio is separate from GPU memory: budget **50 MB** decoded (animation session's note, 05ec73e); count it in the JS heap.
 
@@ -90,3 +91,19 @@ changes (the town is static); casters within 12 m High / 8 m Medium / none on Lo
   `gl.info` counted per frame correctly under FXAA; texture memory de-duplicated per image in the report.
 - Ready, next: hidden-material warm-up after reveal (removes the 1–2.4 s first-sight stalls; no visual change).
 - Next: KTX2 for library textures; merge static venue props.
+
+## Device-optimisation pass: plan (logged 8 Dec 2026; runs after the town-wide validation)
+
+The user's ask: "retain beauty with perfect performance". Invisible levers first; each one is proven with a same-camera
+A/B on High (screenshots and the shimmer scan) before it ships. Anything with a visible difference on High needs the
+user's approval with the A/B; the rest ships.
+
+| # | Lever | Target | Expected gain | Risk / check |
+|---|---|---|---|---|
+| 1 | KTX2-compress every remaining uncompressed texture (library JPGs, canvas atlases baked to files where static) | GPU textures 860 MB (the biggest cost) | 4–6x on library textures | visually lossless at eye distance: A/B close-ups of stone, timber, fabric |
+| 2 | Interior occlusion culling: a venue's interior props not drawn while the visitor is outside and the camera cannot see in (room-box + door/window visibility) | venues: 329 calls, 469 k tris | most of a venue's interior cost outside it | invisible by definition; check views through doors and windows |
+| 3 | Shadow-map freeze: re-render shadows only when something in them changes | 11–21 ms (garden agent's measurement) once shadows are on | — | moving casters (avatars, flames) excluded or on a small dynamic map |
+| 4 | Octahedral impostors for distant trees (8+ angles, with normals) | forest and the vegetation pass's tree count | near-identical beyond 40 m | before the vegetation pass multiplies the tree count; A/B at 40/60/100 m |
+| 5 | Merge / batch static meshes per area; atlases for small props | draw calls (town base ~371, venues 329) | large call reduction | culling granularity kept per area |
+| 6 | Bake static interior lighting into lightmaps where materials allow, dynamic flames on top | venue light cost | fewer lights per pixel | colour match A/B per venue |
+| 7 | Half-resolution compositing for soft transparents (steam, smoke, far snow layer) | fill rate | — | test carefully; drop it if any visible edge artefacts |
