@@ -17,7 +17,16 @@ function boardTexture(b: Board): THREE.CanvasTexture {
   let size = 104; g.font = `700 ${size}px Georgia, serif`;
   while (g.measureText(b.en).width > W - 220 && size > 44) { size -= 4; g.font = `700 ${size}px Georgia, serif`; }
   g.fillText(b.en, W / 2, b.hi ? 140 : 170);
-  if (b.hi) { g.font = '64px "Noto Sans Devanagari", "Nirmala UI", sans-serif'; g.fillStyle = '#e8d3a8'; g.fillText(b.hi, W / 2, 245); }
+  if (b.hi) {
+    // fitted by its measured ink (Devanagari matras and descenders), never cropped: band y 200..290
+    let hs = 64; const font = () => `${hs}px "Noto Sans Devanagari", "Nirmala UI", sans-serif`;
+    g.font = font();
+    while (hs > 24) { const m = g.measureText(b.hi); if (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent <= 82 && m.width <= W - 220) break; hs -= 2; g.font = font(); }
+    const m = g.measureText(b.hi);
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#e8d3a8';
+    g.fillText(b.hi, W / 2, 245 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    g.textBaseline = 'middle';
+  }
   g.font = 'italic 52px Georgia, serif'; g.fillStyle = '#ffd27a';
   g.fillText(b.purpose, W / 2, b.hi ? 345 : 315);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
