@@ -1,0 +1,40 @@
+[
+ {
+  "name": "Chitthi desk lantern",
+  "lampChangeP95": 161,
+  "controlChangeP95": 0
+ },
+ {
+  "name": "Kashmiri hall lantern",
+  "lampChangeP95": 17,
+  "controlChangeP95": 0
+ },
+ {
+  "name": "Temple corner lantern",
+  "lampChangeP95": 0,
+  "controlChangeP95": 0
+ },
+ {
+  "name": "HoF veranda lantern",
+  "lampChangeP95": 44,
+  "controlChangeP95": 0
+ },
+ {
+  "name": "IC candleholder",
+  "lampChangeP95": 3,
+  "controlChangeP95": 2
+ },
+ {
+  "name": "Shop lamp",
+  "lampChangeP95": 16,
+  "controlChangeP95": 0
+ },
+ {
+  "name": "Road lantern",
+  "lampChangeP95": 15,
+  "controlChangeP95": 0
+ },
+ {
+  "lights": 24
+ }
+]

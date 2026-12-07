@@ -6,11 +6,17 @@ import { makeEventId, townBus } from '../../events/bus'
 import { loadReview, saveReview, type ReviewFile, type Verdict } from '../playground/review'
 import { townScheduler } from '../town'
 import { useTownLife, VENUES } from './TownLife'
+import { MithuVisit } from './MithuVisit'
 
 let n = 0
 const send = (name: string, extra: Record<string, unknown> = {}) => townBus.emit(name, { eventId: makeEventId('townlife', ++n), origin: 'local', startAt: townScheduler.time, ...extra })
 
+/** The panel, and the visitor's fortune from Mithu (prompt action, slip). */
 export default function TownLifeUi() {
+  return <><TownLifePanel /><MithuVisit /></>
+}
+
+function TownLifePanel() {
   const { off, status, toggle, setVenue } = useTownLife()
   const [open, setOpen] = useState(true)
   const [review, setReview] = useState<ReviewFile>({ animations: {} })

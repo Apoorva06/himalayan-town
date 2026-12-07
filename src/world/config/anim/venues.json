@@ -194,6 +194,21 @@
           "whole": true
         },
         {
+          "id": "hearth-fire",
+          "label": "Hearth fire glow",
+          "kind": "flicker",
+          "select": {
+            "material": "^fire$"
+          },
+          "flicker": {
+            "depth": 0.35,
+            "speed": 2.2,
+            "base": 1.0
+          },
+          "phase": "origin",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only."
+        },
+        {
           "id": "hearth-embers",
           "label": "Hearth: a few embers rising into the flue",
           "kind": "drift",
@@ -276,18 +291,39 @@
           }
         },
         {
-          "id": "bukhari-flame",
-          "label": "Bukhari: flame flicker (emissive) + embers",
+          "id": "candleholders",
+          "label": "Brass candleholder flames",
           "kind": "flicker",
           "select": {
-            "material": "^fire$"
+            "material": "^brass_candleholders_flame$"
           },
           "flicker": {
-            "depth": 0.12,
-            "speed": 2.4,
+            "depth": 0.3,
+            "speed": 2.6,
             "base": 1.0
           },
-          "phase": "vertex"
+          "phase": "origin",
+          "wobble": 0.12,
+          "whole": true,
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only."
+        },
+        {
+          "id": "brass-lanterns",
+          "label": "Brass diya lanterns",
+          "kind": "flicker",
+          "select": {
+            "material": "^brass_diya_lantern_(glass|flame)$"
+          },
+          "flicker": {
+            "depth": 0.28,
+            "speed": 2.6,
+            "base": 1.0
+          },
+          "phase": "origin",
+          "wobble": 0.12,
+          "wobbleMaterial": "flame",
+          "whole": true,
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only."
         },
         {
           "id": "bukhari-embers",
@@ -310,6 +346,9 @@
             -24.02
           ]
         }
+      ],
+      "notes": [
+        "Flame audit 7 Dec 2026: bukhari-flame removed (selector `^fire$` bound 0: the v5 sitting room has no `fire` material; its bukhari glass and balcony candles are animated by the venue itself, Salon.tsx, as approved)."
       ]
     },
     "kashmiri_hall": {
@@ -323,10 +362,11 @@
             "mesh": "^inst__lantern$"
           },
           "flicker": {
-            "depth": 0.03,
-            "speed": 1.6,
-            "base": 1.0
-          }
+            "depth": 0.45,
+            "speed": 2.0,
+            "base": 0.75
+          },
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only. Each of the 53 hall lanterns on its own phase (instance origin). Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white."
         },
         {
           "id": "floor-lantern",
@@ -336,11 +376,12 @@
             "mesh": "^main__lamp_glow$"
           },
           "flicker": {
-            "depth": 0.03,
-            "speed": 1.6,
-            "base": 1.0
+            "depth": 0.45,
+            "speed": 2.0,
+            "base": 0.75
           },
-          "phase": "vertex"
+          "phase": "vertex",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only. Each of the 53 hall lanterns on its own phase (instance origin). Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white."
         },
         {
           "id": "bulbs",
@@ -404,16 +445,17 @@
           "groupBy": "parent",
           "minY": 1.5,
           "sway": {
-            "amplitudeDeg": 1.4,
+            "amplitudeDeg": 3.0,
             "period": 3.8,
             "windResponse": 1.0
           },
           "flicker": {
-            "depth": 0.08,
+            "depth": 0.3,
             "speed": 2.6,
             "base": 1.0
           },
-          "flickerMaterial": "flame"
+          "flickerMaterial": "(glass|flame)",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only. Outdoor hanging lanterns: gentle sway (3 deg) with the uneven gusts."
         },
         {
           "id": "diya",
@@ -469,11 +511,12 @@
             "windResponse": 1.0
           },
           "flicker": {
-            "depth": 0.08,
+            "depth": 0.3,
             "speed": 2.6,
             "base": 1.0
           },
-          "flickerMaterial": "flame"
+          "flickerMaterial": "(glass|flame)",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only."
         },
         {
           "id": "desk-lantern",
@@ -489,10 +532,28 @@
             }
           },
           "flicker": {
-            "depth": 0.08,
+            "depth": 0.35,
+            "speed": 2.6,
+            "base": 1.0
+          },
+          "wobble": 0.12,
+          "whole": true,
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only."
+        },
+        {
+          "id": "stove-fire",
+          "label": "Stove fire glow",
+          "kind": "flicker",
+          "select": {
+            "material": "^fire$"
+          },
+          "flicker": {
+            "depth": 0.3,
             "speed": 2.2,
             "base": 1.0
-          }
+          },
+          "phase": "origin",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only."
         },
         {
           "id": "chai-steam",
@@ -534,11 +595,15 @@
             "mesh": "^veranda:(flame|glass)$"
           },
           "flicker": {
-            "depth": 0.09,
-            "speed": 2.4,
-            "base": 1.0
+            "depth": 0.45,
+            "speed": 2.6,
+            "base": 0.75
           },
-          "phase": "vertex"
+          "phase": "cluster",
+          "wobble": 0.12,
+          "wobbleMaterial": "flame",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only. Several lanterns are merged into one mesh: 'cluster' gives each its own phase and its own flame root. No sway: the veranda lanterns are merged with the veranda's brass (a split, like the cat's, is the owner's call). Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white.",
+          "whole": true
         },
         {
           "id": "interior-flames",
@@ -548,11 +613,15 @@
             "mesh": "^interior:(flame|glass)$"
           },
           "flicker": {
-            "depth": 0.09,
-            "speed": 2.0,
-            "base": 1.0
+            "depth": 0.45,
+            "speed": 2.6,
+            "base": 0.75
           },
-          "phase": "vertex"
+          "phase": "cluster",
+          "wobble": 0.12,
+          "wobbleMaterial": "flame",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only. Several lanterns are merged into one mesh: 'cluster' gives each its own phase and its own flame root. No sway: the veranda lanterns are merged with the veranda's brass (a split, like the cat's, is the owner's call). Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white.",
+          "whole": true
         },
         {
           "id": "incense",
@@ -581,6 +650,92 @@
             "maxSize": 0.2,
             "minSize": 0.13
           }
+        }
+      ]
+    },
+    "shops": {
+      "title": "The six entrance shops",
+      "groups": "^(shop:|shops-goods$)",
+      "items": [
+        {
+          "id": "lamps",
+          "label": "Inside lamp and outside lantern glass (6 shops)",
+          "kind": "flicker",
+          "select": {
+            "material": "^shops_lamp_glass$"
+          },
+          "flicker": {
+            "depth": 0.45,
+            "speed": 2.6,
+            "base": 0.75
+          },
+          "phase": "cluster",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase; emissive and flame scale only. Merged into each shopfront: every lamp gets its own phase from its vertex cluster. No sway: the outside lantern is merged with its brass cap and bracket (would come apart). Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white."
+        },
+        {
+          "id": "string-bulbs",
+          "label": "String bulbs over the goods (electric)",
+          "kind": "twinkle",
+          "select": {
+            "material": "^shops_string_bulb$"
+          },
+          "twinkle": {
+            "depth": 0.3,
+            "rate": 0.05
+          },
+          "phase": "vertex"
+        }
+      ]
+    },
+    "street": {
+      "title": "Road lanterns",
+      "groups": "^lanterns$",
+      "items": [
+        {
+          "id": "road-lanterns",
+          "label": "Road lantern heads (one per post)",
+          "kind": "sway",
+          "select": {
+            "material": "^ml_lamp-flame$"
+          },
+          "pivotAt": [
+            0,
+            2.12,
+            0.38
+          ],
+          "sway": {
+            "amplitudeDeg": 3.0,
+            "period": 3.6,
+            "windResponse": 1.0
+          },
+          "flicker": {
+            "depth": 0.45,
+            "speed": 2.2,
+            "base": 0.75
+          },
+          "phase": "origin",
+          "note": "Flame audit 7 Dec 2026: visible, irregular flicker, own phase (instance origin). The head hangs under the arm's cap: it swings gently about the hook; the light director's real lights are untouched. Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white."
+        }
+      ]
+    },
+    "garden_posts": {
+      "title": "Whispering Garden lantern posts (placeholder markers)",
+      "groups": "^whispering-garden-markers$",
+      "items": [
+        {
+          "id": "post-lanterns",
+          "label": "Lantern on each post (standing: flicker only)",
+          "kind": "flicker",
+          "select": {
+            "material": "^ml_lamp-flame$"
+          },
+          "flicker": {
+            "depth": 0.45,
+            "speed": 2.2,
+            "base": 0.75
+          },
+          "phase": "origin",
+          "note": "Flame audit 7 Dec 2026. The real Whispering Garden (worktree-garden) is not merged yet; its lanterns get added when it is. Bright, tone-mapped glow (emissive 1.3-2.5 saturates to cream): base 0.75 and depth 0.45 so the dips read as a flame dimming, not a steady white."
         }
       ]
     }

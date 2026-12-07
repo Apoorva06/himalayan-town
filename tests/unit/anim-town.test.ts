@@ -19,7 +19,9 @@ import { lanternPivots, selectMeshes } from '../../src/anim/town/select'
 import { chatterGainDb, occupancyFromCount, occupancyOf } from '../../src/anim/town/occupancy'
 
 type Item = { id: string; kind: string; preset?: string; select?: { mesh?: string; material?: string }; at?: number[]; atXZ?: number[]; anchor?: string; object?: string; event?: string }
-const V = (venues as unknown as { venues: Record<string, { title: string; items: Item[] }> }).venues
+const ALL = (venues as unknown as { venues: Record<string, { title: string; groups?: string; items: Item[] }> }).venues
+/** the six venues (one venue group each); shops, road lanterns and garden posts are matched by `groups` */
+const V = Object.fromEntries(Object.entries(ALL).filter(([, v]) => !v.groups))
 const KINDS = ['sway', 'flicker', 'twinkle', 'drift', 'roofSmoke', 'flame', 'bell', 'cat', 'mithu', 'cupSteam', 'swag']
 
 describe('venue animation map (ANIM-22)', () => {
@@ -32,7 +34,7 @@ describe('venue animation map (ANIM-22)', () => {
   })
   it('every item resolves: known kind, existing preset, a selection, a point or an anchor', () => {
     const temple = new Set(ANCHORS.map((a) => `anchor-${a.id}`))
-    for (const [vid, v] of Object.entries(V)) {
+    for (const [vid, v] of Object.entries(ALL)) {
       const ids = new Set<string>()
       for (const i of v.items) {
         expect(KINDS, `${vid}/${i.id}`).toContain(i.kind)
@@ -229,5 +231,47 @@ describe('porch pine swags (ANIM-31)', async () => {
     expect(gusty).toBeGreaterThan(calm)
     expect(gusty * 180 / Math.PI).toBeLessThan(10)
     expect(calm * 180 / Math.PI).toBeGreaterThan(0.5)
+  })
+})
+
+describe('every flame in town (ANIM-32)', async () => {
+  const { clusterPhases } = await import('../../src/anim/town/binders')
+  it('shops, road lanterns and garden posts are covered; every flame item flickers visibly', () => {
+    expect(Object.keys(ALL)).toEqual(expect.arrayContaining(['shops', 'street', 'garden_posts']))
+    for (const [vid, v] of Object.entries(ALL)) for (const i of v.items) {
+      const f = (i as { flicker?: { depth: number } }).flicker
+      if (i.kind === 'flicker' || (i.kind === 'sway' && f)) expect(f!.depth, `${vid}/${i.id}`).toBeGreaterThanOrEqual(0.2)
+    }
+  })
+  it('gives each separate lamp in a merged mesh its own phase', () => {
+    const a = new THREE.BoxGeometry(0.1, 0.1, 0.1), b = new THREE.BoxGeometry(0.1, 0.1, 0.1).translate(1, 0, 0)
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute([...a.attributes.position.array, ...b.attributes.position.array], 3))
+    const ph = clusterPhases(g), n = a.attributes.position.count
+    expect(new Set(Array.from(ph.array).slice(0, n)).size).toBe(1)
+    expect(new Set(Array.from(ph.array).slice(n)).size).toBe(1)
+    expect(ph.array[0]).not.toBe(ph.array[n])
+  })
+})
+
+describe("Mithu's fortune for a visitor (ANIM-33)", async () => {
+  const { canAsk, chooseFortune, dayKey, FORTUNES, visitEventId, VISIT_TEXT } = await import('../../src/anim/town/mithuFortune')
+  it('has 30 draft fortunes in English and Hindi, gentle and non-predictive', () => {
+    expect(FORTUNES.length).toBe(30)
+    for (const f of FORTUNES) {
+      expect(f.en.length).toBeGreaterThan(10); expect(f.hi).toMatch(/[ऀ-ॿ]/)
+      expect((f as { draft?: boolean }).draft).toBe(true)
+      expect(f.en).not.toMatch(/\b(health|illness|money|rich|wealth|death|die|lottery)\b|will (?:win|get|marry)/i)
+    }
+    expect(VISIT_TEXT.askEn).toBe('Ask Mithu for your fortune')
+  })
+  it('one complimentary slip a day; a new day may ask again; never the same slip twice in a row', () => {
+    const d = new Date(2026, 11, 19, 20, 0)
+    expect(canAsk(null, d)).toBe(true)
+    const rec = { day: dayKey(d), cardId: 'h05', eventId: visitEventId('v1', d.getTime()) }
+    expect(canAsk(rec, new Date(2026, 11, 19, 23, 59))).toBe(false)
+    expect(canAsk(rec, new Date(2026, 11, 20, 0, 1))).toBe(true)
+    for (let s = 0; s < 60; s++) expect(chooseFortune(s, 'h05')).not.toBe('h05')
+    expect(visitEventId('v1', 1000)).toBe(visitEventId('v1', 1000))
   })
 })

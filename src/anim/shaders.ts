@@ -34,8 +34,9 @@ export interface AmbientPatch {
   /** sway only where the pivot is at least this high (world y): hanging lanterns sway, ones standing on the boards don't */
   minY?: number
   /** what desynchronises neighbours: the instance/model origin (default), the pivot (all parts of one lantern move and
-   *  flicker together), or each vertex's position (several flames merged into one mesh) */
-  phase?: 'origin' | 'pivot' | 'vertex'
+   *  flicker together), or each vertex's position (several flames merged into one mesh), or 'cluster': the geometry's
+   *  aFlkPh attribute (0..1, one value per separate lamp in a merged mesh; written by the binder) */
+  phase?: 'origin' | 'pivot' | 'vertex' | 'cluster'
   /** with flicker: the flame itself breathes and leans a little with its flicker (base = its root in local space) */
   flame?: { base: [number, number, number]; height: number; wobble: number }
   /** with flicker: dim the whole surface with the flame, not only its glow (a chimney lit mostly by its own lamp's
@@ -44,7 +45,7 @@ export interface AmbientPatch {
 }
 
 /** Adds the chosen ambient motions to a material (in place) and returns it. Safe to call once per material. */
-export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: AmbientPatch): M {
+export function patchAmbient<M extends THREE.MeshStandardMaterial | THREE.MeshBasicMaterial>(mat: M, p: AmbientPatch): M {
   const own = {
     uSwayAmp: { value: p.sway ? (p.sway.amplitudeDeg * Math.PI) / 180 : 0 },
     uSwayW: { value: p.sway ? (2 * Math.PI) / p.sway.period : 1 },
@@ -73,12 +74,14 @@ export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: Am
     let vs = shader.vertexShader.replace('#include <common>', `#include <common>
 ${COMMON}
 uniform float uSwayAmp, uSwayW, uSwayResp, uFlkDepth, uFlkSpeed, uFlkBase, uClothAmp, uClothFreq, uClothRipple, uClothResp, uMinY, uTwDepth, uTwRate;
+${phase === 'cluster' ? 'attribute float aFlkPh; attribute vec4 aFlkRoot;' : ''}
 uniform vec3 uPivot, uFlameBase;
 uniform float uFlameH, uFlameWob;
 varying float vFlick;`)
     let normalChunk = ORIGIN + /* glsl */ `
   vec3 aPiv = (aModel * vec4(uPivot, 1.0)).xyz;
   ${phase === 'pivot' ? 'aPh = aHash(aPiv.xz + aPiv.y) * 6.2831;' : ''}
+  ${phase === 'cluster' ? 'aPh = aFlkPh * 6.2831;' : ''}
   ${phase === 'vertex' ? 'vec3 aW = (aModel * vec4(position, 1.0)).xyz; aPh = aHash(floor(aW.xz * 3.0) + floor(aW.y * 3.0)) * 6.2831;' : ''}
   float aMask = step(uMinY, aPiv.y);
 `
@@ -131,15 +134,18 @@ varying float vFlick;`)
 ${p.flame ? /* glsl */ `
   // the flame breathes with its flicker (taller when brighter) and leans a little, most at the tip
   {
-    vec3 fp = transformed - uFlameBase;
-    float h = clamp(fp.y / uFlameH, 0.0, 1.0);
+    // merged flames (phase 'cluster'): each its own root and height from aFlkRoot; else the mesh's own
+    vec3 fBase = ${phase === 'cluster' ? 'aFlkRoot.xyz' : 'uFlameBase'};
+    float fH = ${phase === 'cluster' ? 'aFlkRoot.w' : 'uFlameH'};
+    vec3 fp = transformed - fBase;
+    float h = clamp(fp.y / fH, 0.0, 1.0);
     float br = (vFlick - 1.0) / max(uFlkDepth, 0.01);
     fp.y *= 1.0 + uFlameWob * 0.6 * br * uAnimOn;
     fp.xz *= 1.0 - uFlameWob * 0.25 * br * uAnimOn;
-    float lean = uFlameWob * uFlameH * h * h * uAnimOn;
+    float lean = uFlameWob * fH * h * h * uAnimOn;
     fp.x += lean * (0.6 * sin(uTime * 6.3 + aPh * 5.0) + 0.4 * sin(uTime * 13.7 + aPh * 3.0));
     fp.z += lean * (0.6 * cos(uTime * 5.1 + aPh * 4.0) + 0.4 * sin(uTime * 11.3 + aPh * 7.0));
-    transformed = fp + uFlameBase;
+    transformed = fp + fBase;
   }
 ` : ''}`
       : p.twinkle
@@ -149,8 +155,12 @@ ${p.flame ? /* glsl */ `
   vFlick = mix(1.0, 1.0 - uTwDepth * tw, uAnimOn);
 `
         : '  vFlick = 1.0;\n'
-    vs = vs.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${normalChunk}`)
-    vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexChunk}`)
+    // MeshBasicMaterial computes normals only with an env map: there, everything goes in after begin_vertex
+    if ((mat as THREE.Material).type === 'MeshBasicMaterial') vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${normalChunk}\n${vertexChunk}`)
+    else {
+      vs = vs.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${normalChunk}`)
+      vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexChunk}`)
+    }
     shader.vertexShader = vs
     if (p.flicker || p.twinkle) {
       shader.fragmentShader = shader.fragmentShader

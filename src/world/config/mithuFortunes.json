@@ -1,37 +1,351 @@
 {
-  "status": "draft, to be reviewed by a professional reader",
+  "status": "DRAFT (7 Dec 2026): 30 Himalayan fortunes for the user to edit (English first, Hindi below). The House of Fortune session's first 30 drafts are kept in earlierDrafts.",
   "framing": "Mithu's little fortunes are for fun and a moment of reflection, not predictions. No health, money, legal or remedy claims.",
   "framingHi": "मिट्ठू की छोटी-छोटी पर्चियाँ मनोरंजन और एक पल के चिंतन के लिए हैं, भविष्यवाणी नहीं।",
   "fortunes": [
-    { "id": "m01", "en": "A small kindness you offer this week may come back to you as a smile.", "hi": "इस हफ़्ते आपकी छोटी-सी दयालुता शायद मुस्कान बनकर लौट आए।" },
-    { "id": "m02", "en": "Mithu says: the warmest seat is the one beside a friend.", "hi": "मिट्ठू कहता है: सबसे गर्म जगह वही है जो किसी दोस्त के पास हो।" },
-    { "id": "m03", "en": "Look up tonight. One star is shining just for your good mood.", "hi": "आज रात ऊपर देखिए। एक तारा आपके अच्छे मूड के लिए ही चमक रहा है।" },
-    { "id": "m04", "en": "A question you carry gently may find its own answer in time.", "hi": "जो सवाल आप नरमी से साथ लिए चलते हैं, समय के साथ उसका जवाब ख़ुद मिल सकता है।" },
-    { "id": "m05", "en": "Slow steps on a snowy path are still steps forward.", "hi": "बर्फ़ीले रास्ते पर धीमे क़दम भी आगे बढ़ते क़दम ही हैं।" },
-    { "id": "m06", "en": "Someone is glad you exist. Perhaps tell someone you are glad they do.", "hi": "कोई ख़ुश है कि आप हैं। शायद आप भी किसी को बताएँ कि आप उनके होने से ख़ुश हैं।" },
-    { "id": "m07", "en": "Mithu picked this one because it likes your hat.", "hi": "मिट्ठू ने यह पर्ची इसलिए चुनी क्योंकि उसे आपकी टोपी पसंद आई।" },
-    { "id": "m08", "en": "A cup of chai shared is worth two drunk alone.", "hi": "बाँटी हुई एक प्याली चाय, अकेले पी गई दो प्यालियों के बराबर है।" },
-    { "id": "m09", "en": "The mountain does not hurry, yet it is always there. Be a little like the mountain.", "hi": "पहाड़ जल्दी नहीं करता, फिर भी हमेशा वहीं रहता है। थोड़ा पहाड़ जैसा बनिए।" },
-    { "id": "m10", "en": "An old song may find you this week. Sing along if you like.", "hi": "इस हफ़्ते कोई पुराना गीत आपको ढूँढ सकता है। मन हो तो साथ गुनगुनाइए।" },
-    { "id": "m11", "en": "Curiosity is a lantern: carry it into a corner you have not explored.", "hi": "जिज्ञासा एक लालटेन है: उसे किसी ऐसे कोने में ले जाइए जहाँ आप अब तक नहीं गए।" },
-    { "id": "m12", "en": "Rest is not lost time. Even the river pauses in a quiet pool.", "hi": "आराम खोया हुआ समय नहीं है। नदी भी किसी शांत कुंड में ठहरती है।" },
-    { "id": "m13", "en": "Your laugh is a small festival. Let it out more often.", "hi": "आपकी हँसी एक छोटा-सा उत्सव है। उसे और अक्सर बाहर आने दीजिए।" },
-    { "id": "m14", "en": "Write down one thing you are thankful for before you sleep.", "hi": "सोने से पहले एक ऐसी बात लिखिए जिसके लिए आप आभारी हैं।" },
-    { "id": "m15", "en": "A door you knock on kindly is more likely to open.", "hi": "जिस दरवाज़े पर आप नरमी से दस्तक देते हैं, उसके खुलने की संभावना ज़्यादा होती है।" },
-    { "id": "m16", "en": "The snow covers the path, but the path is still there.", "hi": "बर्फ़ रास्ते को ढक देती है, पर रास्ता फिर भी वहीं रहता है।" },
-    { "id": "m17", "en": "Mithu thinks you are braver than you feel today.", "hi": "मिट्ठू को लगता है कि आप आज जितना महसूस करते हैं, उससे कहीं ज़्यादा बहादुर हैं।" },
-    { "id": "m18", "en": "Make room for something new by tidying one small corner.", "hi": "एक छोटा-सा कोना सँवारकर किसी नई चीज़ के लिए जगह बनाइए।" },
-    { "id": "m19", "en": "A walk in fresh air may bring a fresh idea.", "hi": "ताज़ी हवा में टहलना शायद कोई ताज़ा विचार ले आए।" },
-    { "id": "m20", "en": "Listen closely today; someone may be saying more than their words.", "hi": "आज ध्यान से सुनिए; कोई अपने शब्दों से ज़्यादा कुछ कह रहा हो सकता है।" },
-    { "id": "m21", "en": "Patience is a seed. Water it and see what grows.", "hi": "धैर्य एक बीज है। उसे सींचिए और देखिए क्या उगता है।" },
-    { "id": "m22", "en": "A forgotten hobby is waiting for you like an old friend.", "hi": "कोई भूला हुआ शौक़ एक पुराने दोस्त की तरह आपका इंतज़ार कर रहा है।" },
-    { "id": "m23", "en": "Even small lanterns light a whole bazaar together.", "hi": "छोटी-छोटी लालटेनें मिलकर पूरे बाज़ार को रोशन कर देती हैं।" },
-    { "id": "m24", "en": "You do not need to carry every worry tonight. Leave one here with Mithu.", "hi": "आज रात हर चिंता उठाने की ज़रूरत नहीं। एक यहीं मिट्ठू के पास छोड़ जाइए।" },
-    { "id": "m25", "en": "A good conversation is waiting where you least expect it.", "hi": "एक अच्छी बातचीत वहाँ आपका इंतज़ार कर रही है जहाँ आप सबसे कम उम्मीद करते हैं।" },
-    { "id": "m26", "en": "Be gentle with yourself, as you would with a friend in the cold.", "hi": "ख़ुद के साथ वैसे ही नरमी बरतिए जैसे ठंड में किसी दोस्त के साथ बरतते।" },
-    { "id": "m27", "en": "The deodar grows tall by standing still and reaching up.", "hi": "देवदार स्थिर खड़े रहकर और ऊपर की ओर बढ़कर ही ऊँचा होता है।" },
-    { "id": "m28", "en": "Something made with your hands could make someone smile.", "hi": "आपके हाथों से बनी कोई चीज़ किसी के चेहरे पर मुस्कान ला सकती है।" },
-    { "id": "m29", "en": "Today is a good day to start a little tradition of your own.", "hi": "आज अपनी कोई छोटी-सी परंपरा शुरू करने का अच्छा दिन है।" },
-    { "id": "m30", "en": "Mithu wishes you a warm evening and a light heart.", "hi": "मिट्ठू आपको एक गर्म शाम और हल्के मन की शुभकामनाएँ देता है।" }
-  ]
+    {
+      "id": "h01",
+      "en": "Like snow settling on a deodar branch, let today rest softly on you.",
+      "hi": "जैसे देवदार की डाल पर बर्फ़ धीरे से ठहरती है, वैसे ही आज का दिन आप पर हल्के से ठहरे।",
+      "draft": true
+    },
+    {
+      "id": "h02",
+      "en": "A mountain path is never in a hurry, and still it reaches the top.",
+      "hi": "पहाड़ी पगडंडी कभी जल्दी में नहीं होती, फिर भी चोटी तक पहुँच जाती है।",
+      "draft": true
+    },
+    {
+      "id": "h03",
+      "en": "Somewhere a kettle is singing for you. Follow the warmth.",
+      "hi": "कहीं कोई केतली आपके लिए गुनगुना रही है। उस गरमाहट के पीछे चलिए।",
+      "draft": true
+    },
+    {
+      "id": "h04",
+      "en": "The river does not argue with the stones; it sings around them.",
+      "hi": "नदी पत्थरों से बहस नहीं करती; उनके चारों ओर गाती हुई बहती है।",
+      "draft": true
+    },
+    {
+      "id": "h05",
+      "en": "Your kindness is a lantern. Others find their way by it.",
+      "hi": "आपकी दयालुता एक लालटेन है। दूसरे उसी की रोशनी में राह पाते हैं।",
+      "draft": true
+    },
+    {
+      "id": "h06",
+      "en": "Even the tallest peak was first a quiet hill. Be patient with yourself.",
+      "hi": "सबसे ऊँची चोटी भी पहले एक शांत पहाड़ी थी। अपने साथ धीरज रखिए।",
+      "draft": true
+    },
+    {
+      "id": "h07",
+      "en": "A friend's laughter is the best shawl on a cold evening.",
+      "hi": "ठंडी शाम में दोस्त की हँसी सबसे अच्छी शॉल है।",
+      "draft": true
+    },
+    {
+      "id": "h08",
+      "en": "The first snowfall comes without a sound. So do the best changes.",
+      "hi": "पहली बर्फ़ बिना आवाज़ के आती है। सबसे अच्छे बदलाव भी ऐसे ही आते हैं।",
+      "draft": true
+    },
+    {
+      "id": "h09",
+      "en": "Mithu chose this slip slowly, just for you. Smile, you were worth the wait.",
+      "hi": "मिट्ठू ने यह पर्ची धीरे से, सिर्फ़ आपके लिए चुनी है। मुस्कुराइए, आप इंतज़ार के लायक़ थे।",
+      "draft": true
+    },
+    {
+      "id": "h10",
+      "en": "Pine needles fall, and the forest stays green. Let small worries go.",
+      "hi": "चीड़ की पत्तियाँ गिरती हैं, फिर भी जंगल हरा रहता है। छोटी चिंताओं को जाने दीजिए।",
+      "draft": true
+    },
+    {
+      "id": "h11",
+      "en": "A cup of tea shared is a story begun.",
+      "hi": "बाँटी हुई चाय की प्याली, एक कहानी की शुरुआत है।",
+      "draft": true
+    },
+    {
+      "id": "h12",
+      "en": "The stars above the valley are old friends. Look up and say hello.",
+      "hi": "घाटी के ऊपर के तारे पुराने दोस्त हैं। ऊपर देखिए और नमस्ते कहिए।",
+      "draft": true
+    },
+    {
+      "id": "h13",
+      "en": "Wool is spun one thread at a time. So is a good life.",
+      "hi": "ऊन एक-एक धागे से काता जाता है। अच्छा जीवन भी ऐसे ही बुनता है।",
+      "draft": true
+    },
+    {
+      "id": "h14",
+      "en": "Like a prayer flag in the wind, your good wishes travel farther than you know.",
+      "hi": "हवा में लहराते प्रार्थना-ध्वज की तरह, आपकी शुभकामनाएँ आपकी सोच से कहीं दूर तक जाती हैं।",
+      "draft": true
+    },
+    {
+      "id": "h15",
+      "en": "The sun reaches the far side of the valley a little late, but it always reaches.",
+      "hi": "सूरज घाटी के उस पार थोड़ा देर से पहुँचता है, पर पहुँचता ज़रूर है।",
+      "draft": true
+    },
+    {
+      "id": "h16",
+      "en": "Today, notice one beautiful thing and keep it like a pebble in your pocket.",
+      "hi": "आज एक सुंदर चीज़ को ध्यान से देखिए और उसे जेब के कंकड़ की तरह संभाल लीजिए।",
+      "draft": true
+    },
+    {
+      "id": "h17",
+      "en": "A warm window in the snow is an invitation. Be someone's warm window.",
+      "hi": "बर्फ़ में जलती गरम खिड़की एक न्योता है। किसी के लिए वह खिड़की बनिए।",
+      "draft": true
+    },
+    {
+      "id": "h18",
+      "en": "The quiet spring behind the trees never stops. Neither does a gentle heart.",
+      "hi": "पेड़ों के पीछे का शांत झरना कभी नहीं रुकता। कोमल दिल भी नहीं रुकता।",
+      "draft": true
+    },
+    {
+      "id": "h19",
+      "en": "Walk slowly today. The mountains have been waiting to show you something.",
+      "hi": "आज धीरे चलिए। पहाड़ आपको कुछ दिखाने का इंतज़ार कर रहे हैं।",
+      "draft": true
+    },
+    {
+      "id": "h20",
+      "en": "Every footprint in the snow tells someone: you are not the first, you are not alone.",
+      "hi": "बर्फ़ में हर पदचिह्न कहता है: आप पहले नहीं हैं, आप अकेले नहीं हैं।",
+      "draft": true
+    },
+    {
+      "id": "h21",
+      "en": "A song hummed by the fire stays in the walls of the house for years.",
+      "hi": "आग के पास गुनगुनाया गीत बरसों तक घर की दीवारों में रहता है।",
+      "draft": true
+    },
+    {
+      "id": "h22",
+      "en": "The apricot tree waits all winter, sure of its blossoms. Be sure of yours.",
+      "hi": "खुबानी का पेड़ पूरी सर्दी अपने फूलों के भरोसे इंतज़ार करता है। अपने फूलों पर भरोसा रखिए।",
+      "draft": true
+    },
+    {
+      "id": "h23",
+      "en": "Mithu whispers: you are braver than the wind on the high pass.",
+      "hi": "मिट्ठू फुसफुसाता है: आप ऊँचे दर्रे की हवा से भी ज़्यादा बहादुर हैं।",
+      "draft": true
+    },
+    {
+      "id": "h24",
+      "en": "A letter written with love arrives even when the road is long.",
+      "hi": "प्यार से लिखी चिट्ठी पहुँच ही जाती है, चाहे रास्ता कितना भी लंबा हो।",
+      "draft": true
+    },
+    {
+      "id": "h25",
+      "en": "Like the moon on fresh snow, a little light can brighten a whole valley.",
+      "hi": "ताज़ा बर्फ़ पर चाँदनी की तरह, थोड़ी-सी रोशनी पूरी घाटी को उजला कर सकती है।",
+      "draft": true
+    },
+    {
+      "id": "h26",
+      "en": "Rest is not lost time. The fields sleep under snow and wake up green.",
+      "hi": "आराम खोया हुआ समय नहीं है। खेत बर्फ़ के नीचे सोते हैं और हरे-भरे होकर जागते हैं।",
+      "draft": true
+    },
+    {
+      "id": "h27",
+      "en": "The bell at the temple rings once, and the whole hillside listens. Your words matter too.",
+      "hi": "मंदिर की घंटी एक बार बजती है और पूरी पहाड़ी सुनती है। आपके शब्द भी मायने रखते हैं।",
+      "draft": true
+    },
+    {
+      "id": "h28",
+      "en": "Someone is glad you came here tonight.",
+      "hi": "कोई आज रात आपके यहाँ आने से ख़ुश है।",
+      "draft": true
+    },
+    {
+      "id": "h29",
+      "en": "Carry today's warmth home, like embers wrapped in clay.",
+      "hi": "आज की गरमाहट घर ले जाइए, जैसे मिट्टी में लिपटे अंगारे।",
+      "draft": true
+    },
+    {
+      "id": "h30",
+      "en": "The path ahead is covered in snow, so every step you take is a new one.",
+      "hi": "आगे का रास्ता बर्फ़ से ढका है, इसलिए आपका हर क़दम एक नया क़दम है।",
+      "draft": true
+    }
+  ],
+  "earlierDrafts": [
+    {
+      "id": "m01",
+      "en": "A small kindness you offer this week may come back to you as a smile.",
+      "hi": "इस हफ़्ते आपकी छोटी-सी दयालुता शायद मुस्कान बनकर लौट आए।"
+    },
+    {
+      "id": "m02",
+      "en": "Mithu says: the warmest seat is the one beside a friend.",
+      "hi": "मिट्ठू कहता है: सबसे गर्म जगह वही है जो किसी दोस्त के पास हो।"
+    },
+    {
+      "id": "m03",
+      "en": "Look up tonight. One star is shining just for your good mood.",
+      "hi": "आज रात ऊपर देखिए। एक तारा आपके अच्छे मूड के लिए ही चमक रहा है।"
+    },
+    {
+      "id": "m04",
+      "en": "A question you carry gently may find its own answer in time.",
+      "hi": "जो सवाल आप नरमी से साथ लिए चलते हैं, समय के साथ उसका जवाब ख़ुद मिल सकता है।"
+    },
+    {
+      "id": "m05",
+      "en": "Slow steps on a snowy path are still steps forward.",
+      "hi": "बर्फ़ीले रास्ते पर धीमे क़दम भी आगे बढ़ते क़दम ही हैं।"
+    },
+    {
+      "id": "m06",
+      "en": "Someone is glad you exist. Perhaps tell someone you are glad they do.",
+      "hi": "कोई ख़ुश है कि आप हैं। शायद आप भी किसी को बताएँ कि आप उनके होने से ख़ुश हैं।"
+    },
+    {
+      "id": "m07",
+      "en": "Mithu picked this one because it likes your hat.",
+      "hi": "मिट्ठू ने यह पर्ची इसलिए चुनी क्योंकि उसे आपकी टोपी पसंद आई।"
+    },
+    {
+      "id": "m08",
+      "en": "A cup of chai shared is worth two drunk alone.",
+      "hi": "बाँटी हुई एक प्याली चाय, अकेले पी गई दो प्यालियों के बराबर है।"
+    },
+    {
+      "id": "m09",
+      "en": "The mountain does not hurry, yet it is always there. Be a little like the mountain.",
+      "hi": "पहाड़ जल्दी नहीं करता, फिर भी हमेशा वहीं रहता है। थोड़ा पहाड़ जैसा बनिए।"
+    },
+    {
+      "id": "m10",
+      "en": "An old song may find you this week. Sing along if you like.",
+      "hi": "इस हफ़्ते कोई पुराना गीत आपको ढूँढ सकता है। मन हो तो साथ गुनगुनाइए।"
+    },
+    {
+      "id": "m11",
+      "en": "Curiosity is a lantern: carry it into a corner you have not explored.",
+      "hi": "जिज्ञासा एक लालटेन है: उसे किसी ऐसे कोने में ले जाइए जहाँ आप अब तक नहीं गए।"
+    },
+    {
+      "id": "m12",
+      "en": "Rest is not lost time. Even the river pauses in a quiet pool.",
+      "hi": "आराम खोया हुआ समय नहीं है। नदी भी किसी शांत कुंड में ठहरती है।"
+    },
+    {
+      "id": "m13",
+      "en": "Your laugh is a small festival. Let it out more often.",
+      "hi": "आपकी हँसी एक छोटा-सा उत्सव है। उसे और अक्सर बाहर आने दीजिए।"
+    },
+    {
+      "id": "m14",
+      "en": "Write down one thing you are thankful for before you sleep.",
+      "hi": "सोने से पहले एक ऐसी बात लिखिए जिसके लिए आप आभारी हैं।"
+    },
+    {
+      "id": "m15",
+      "en": "A door you knock on kindly is more likely to open.",
+      "hi": "जिस दरवाज़े पर आप नरमी से दस्तक देते हैं, उसके खुलने की संभावना ज़्यादा होती है।"
+    },
+    {
+      "id": "m16",
+      "en": "The snow covers the path, but the path is still there.",
+      "hi": "बर्फ़ रास्ते को ढक देती है, पर रास्ता फिर भी वहीं रहता है।"
+    },
+    {
+      "id": "m17",
+      "en": "Mithu thinks you are braver than you feel today.",
+      "hi": "मिट्ठू को लगता है कि आप आज जितना महसूस करते हैं, उससे कहीं ज़्यादा बहादुर हैं।"
+    },
+    {
+      "id": "m18",
+      "en": "Make room for something new by tidying one small corner.",
+      "hi": "एक छोटा-सा कोना सँवारकर किसी नई चीज़ के लिए जगह बनाइए।"
+    },
+    {
+      "id": "m19",
+      "en": "A walk in fresh air may bring a fresh idea.",
+      "hi": "ताज़ी हवा में टहलना शायद कोई ताज़ा विचार ले आए।"
+    },
+    {
+      "id": "m20",
+      "en": "Listen closely today; someone may be saying more than their words.",
+      "hi": "आज ध्यान से सुनिए; कोई अपने शब्दों से ज़्यादा कुछ कह रहा हो सकता है।"
+    },
+    {
+      "id": "m21",
+      "en": "Patience is a seed. Water it and see what grows.",
+      "hi": "धैर्य एक बीज है। उसे सींचिए और देखिए क्या उगता है।"
+    },
+    {
+      "id": "m22",
+      "en": "A forgotten hobby is waiting for you like an old friend.",
+      "hi": "कोई भूला हुआ शौक़ एक पुराने दोस्त की तरह आपका इंतज़ार कर रहा है।"
+    },
+    {
+      "id": "m23",
+      "en": "Even small lanterns light a whole bazaar together.",
+      "hi": "छोटी-छोटी लालटेनें मिलकर पूरे बाज़ार को रोशन कर देती हैं।"
+    },
+    {
+      "id": "m24",
+      "en": "You do not need to carry every worry tonight. Leave one here with Mithu.",
+      "hi": "आज रात हर चिंता उठाने की ज़रूरत नहीं। एक यहीं मिट्ठू के पास छोड़ जाइए।"
+    },
+    {
+      "id": "m25",
+      "en": "A good conversation is waiting where you least expect it.",
+      "hi": "एक अच्छी बातचीत वहाँ आपका इंतज़ार कर रही है जहाँ आप सबसे कम उम्मीद करते हैं।"
+    },
+    {
+      "id": "m26",
+      "en": "Be gentle with yourself, as you would with a friend in the cold.",
+      "hi": "ख़ुद के साथ वैसे ही नरमी बरतिए जैसे ठंड में किसी दोस्त के साथ बरतते।"
+    },
+    {
+      "id": "m27",
+      "en": "The deodar grows tall by standing still and reaching up.",
+      "hi": "देवदार स्थिर खड़े रहकर और ऊपर की ओर बढ़कर ही ऊँचा होता है।"
+    },
+    {
+      "id": "m28",
+      "en": "Something made with your hands could make someone smile.",
+      "hi": "आपके हाथों से बनी कोई चीज़ किसी के चेहरे पर मुस्कान ला सकती है।"
+    },
+    {
+      "id": "m29",
+      "en": "Today is a good day to start a little tradition of your own.",
+      "hi": "आज अपनी कोई छोटी-सी परंपरा शुरू करने का अच्छा दिन है।"
+    },
+    {
+      "id": "m30",
+      "en": "Mithu wishes you a warm evening and a light heart.",
+      "hi": "मिट्ठू आपको एक गर्म शाम और हल्के मन की शुभकामनाएँ देता है।"
+    }
+  ],
+  "visit": {
+    "onePer": "day",
+    "askEn": "Ask Mithu for your fortune",
+    "askHi": "मिट्ठू से अपना भाग्य पूछिए",
+    "key": "E",
+    "againEn": "Mithu has already chosen for you today.",
+    "againHi": "मिट्ठू आज आपके लिए पर्ची चुन चुका है।",
+    "reopenEn": "Open my slip",
+    "reopenHi": "मेरी पर्ची खोलें",
+    "busyEn": "Mithu is choosing a slip…",
+    "busyHi": "मिट्ठू पर्ची चुन रहा है…"
+  }
 }
