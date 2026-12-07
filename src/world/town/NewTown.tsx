@@ -16,11 +16,12 @@ import { Mountains } from '../terrain/Mountains';
 import { Entrance } from '../landmarks/Entrance';
 import { Shop } from '../buildings/Shop';
 import { ChristmasTree } from '../landmarks/ChristmasTree';
+import { squareTreeCircles, TownChristmasTree } from '../landmarks/squareTrees';
 import { Stage } from '../landmarks/Stage';
 import { Bonfire } from '../landmarks/Bonfire';
 import { Spring } from '../landmarks/Spring';
 import { Forest } from '../vegetation/Forest';
-import { Falling } from '../weather/Falling';
+import { Snowfall, type RoofBox } from '../weather/Snowfall';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
@@ -77,9 +78,9 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   const wt = g.wishingTree;
   const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
   return [
-    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 },
+    // the square's two trees (their own module: the fir's trunk, set stones and gifts; the cherry's trunk, stones, board)
+    ...squareTreeCircles(l.tree, wt ? wt.slot : null, g.square.tree), { x: l.fire[0], z: l.fire[1], r: 1.6 },
     ...(l.small ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
-    ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
   ];
@@ -338,7 +339,8 @@ export function NewTown() {
         : <GreyboxAt key={b.id} b={b} />))}
       {shops.map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
-      <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} />
+      {/* ?off=squaretrees: the earlier placeholder tree (before/after measurements of the square's two trees) */}
+      {OFF.has('squaretrees') ? <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} /> : <TownChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} director={director} />}
       <BulbStrings spans={spans} />
       <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
       {g.stream && !OFF.has('stream') && <TownStream light={light} />}
@@ -349,14 +351,17 @@ export function NewTown() {
           stream's ritual space is there) */}
       <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], 0, (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
       {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
-      {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
+      {g.wishingTree && !OFF.has('squaretrees') && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}
       <Fingerposts posts={posts} />
       <NameBoards boards={boards} />
       <Mountains />
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
-      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} covered={underRoof} />}
+      {/* the shared falling snow (real-snow pass, 7 Dec 2026): a near layer round the camera and a wider one, counts by
+          picture quality; no snow under roofs; flakes near the pool lights catch their warmth */}
+      {!OFF.has('snow') && <Snowfall count={Math.round(QUALITY_AT_START.snow * 0.4)} half={7} height={9} size={0.03} color={SKIES[light].snowfall} roofs={roofsNear} lights={director.pool} />}
+      {!OFF.has('snow') && <Snowfall count={Math.round(QUALITY_AT_START.snow * 0.6)} half={32} height={22} size={0.045} color={SKIES[light].snowfall} roofs={roofsNear} lights={director.pool} />}
       </group>
     </>
   );
@@ -394,6 +399,15 @@ function underRoof(x: number, y: number, z: number): boolean {
   }
   for (const o of nearby(roofGrid.grid, x, z)) if (y < o.top && obbDistance(o, x, z) === 0) return true;
   return false;
+}
+
+/** The roof boxes nearest a point (for the falling snow's no-snow-indoors rule; the shader takes up to out.length). */
+function roofsNear(x: number, z: number, out: RoofBox[]): number {
+  underRoof(x, 0, z); // builds the grid if the buildings changed
+  const all = roofGrid!.grid.all as (OrientedBox & { top: number })[];
+  const near = all.map((o) => ({ o, d: Math.hypot(o.x - x, o.z - z) - Math.max(o.hw, o.hd) })).filter((e) => e.d < 40).sort((a, b) => a.d - b.d).slice(0, out.length);
+  near.forEach(({ o }, i) => { Object.assign(out[i], { x: o.x, z: o.z, hw: o.hw, hd: o.hd, rot: o.rot, top: o.top }); });
+  return near.length;
 }
 
 /** Kept for tests: is a point on a road? */

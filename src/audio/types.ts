@@ -131,4 +131,6 @@ export interface SoundscapeConfig {
   sources: PositionalSource[]
   emitters?: EmitterDef[]
   chai?: ChaiCounter[]
+  /** Generative café crowds (src/audio/crowd.ts): voice fragments from a few spots around the tables. */
+  crowds?: import('./crowd').CrowdDef[]
 }

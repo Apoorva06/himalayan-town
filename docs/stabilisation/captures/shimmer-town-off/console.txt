@@ -1,0 +1,27 @@
+interior chitthiGhar                                         still      0 ‰  creep  46.51 ‰
+interior fortune:tarot_room                                  still      0 ‰  creep 115.81 ‰
+interior fortune:astrology_room                              still      0 ‰  creep 123.75 ‰
+interior mountainTable                                       still      0 ‰  creep  50.96 ‰
+interior kashmiriHall                                        still      0 ‰  creep  80.88 ‰
+interior internationalCafe                                   still      0 ‰  creep  41.59 ‰
+shop craft_shop_1                                            still      0 ‰  creep 148.09 ‰
+shop craft_shop_2                                            still      0 ‰  creep 123.12 ‰
+shop craft_shop_3                                            still   2.33 ‰  creep 121.22 ‰
+shop craft_shop_4                                            still   0.27 ‰  creep 155.77 ‰
+shop craft_shop_5                                            still      0 ‰  creep 139.81 ‰
+shop craft_shop_6                                            still   0.22 ‰  creep 126.14 ‰
+temple                                                       still   0.17 ‰  creep  12.18 ‰
+square                                                       still   0.01 ‰  creep  21.56 ‰
+lane Artisan street                                          still   1.82 ‰  creep  18.56 ‰
+lane Little side lane                                        still      0 ‰  creep  10.94 ‰
+lane Scenic lane                                             still      0 ‰  creep  16.52 ‰
+lane Lane to the Whispering Garden                           still      0 ‰  creep  17.77 ‰
+lane Poets' walk (square to the literary café)               still      0 ‰  creep  19.39 ‰
+lane West path (bookshop, Kashmiri hall, bonfire)            still      0 ‰  creep  52.24 ‰
+lane Upper path (Kashmiri hall, Whispering Garden, spring)   still      0 ‰  creep  11.23 ‰
+lane Lane to the International café                          still      0 ‰  creep    7.1 ‰
+lane Streamside walk                                         still      0 ‰  creep  14.82 ‰
+lane Café lane (square to the International café)            still      0 ‰  creep  16.44 ‰
+lane Café to the streamside walk                             still      0 ‰  creep   6.59 ‰
+cafe bridge                                                  still      0 ‰  creep  12.88 ‰
+stream                                                       still   0.13 ‰  creep  19.02 ‰

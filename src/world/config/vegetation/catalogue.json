@@ -1527,6 +1527,94 @@
      "cards": 43
     }
    ]
+  },
+  "xmasfir": {
+   "round": 0,
+   "label": "Town Christmas fir (hero silver fir)",
+   "latin": "Abies pindrow",
+   "note": "The square's wishing tree: an old, open-grown silver fir, broad at the base (16 m, 10 m across) so a ring of visitors can tie ribbons on the lowest boughs. Same generator, needles and bark as the silver fir.",
+   "archetype": "conifer",
+   "impostor": true,
+   "lod": [
+    45,
+    120
+   ],
+   "file": "models/vegetation/xmasfir.glb",
+   "rawBytes": 3507168,
+   "bytes": 1171388,
+   "materials": {
+    "bark-xmasfir": {
+     "set": "bark-fir",
+     "tint": "#8c8884"
+    }
+   },
+   "items": [
+    {
+     "id": "xmasfir_hero",
+     "variant": "hero",
+     "nodes": [
+      "xmasfir_hero_lod0",
+      "xmasfir_hero_lod1"
+     ],
+     "triangles": [
+      61703,
+      8452
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 16.0,
+     "radius": 5.51,
+     "age": "old, open-grown",
+     "archetype": "conifer",
+     "cards": 6916
+    }
+   ]
+  },
+  "wishcherry": {
+   "round": 0,
+   "label": "Wishing tree (hero wild cherry, padam)",
+   "latin": "Prunus cerasoides",
+   "note": "The square's wishing tree beside the main stage (user decision 5 Dec 2026): a mature, open-grown wild cherry with low, spreading limbs a visitor can reach, bare dark wood, sparse December blossom and snow on the branches. Same generator, bark and blossom cards as the library cherry.",
+   "archetype": "broadleaf",
+   "impostor": true,
+   "lod": [
+    35,
+    90
+   ],
+   "file": "models/vegetation/wishcherry.glb",
+   "rawBytes": 375756,
+   "bytes": 150412,
+   "materials": {
+    "bark-wishcherry": {
+     "set": "bark-cherry",
+     "tint": "#ffffff"
+    }
+   },
+   "items": [
+    {
+     "id": "wishcherry_hero",
+     "variant": "hero",
+     "nodes": [
+      "wishcherry_hero_lod0",
+      "wishcherry_hero_lod1"
+     ],
+     "triangles": [
+      7007,
+      1433
+     ],
+     "drawCalls": [
+      2,
+      2
+     ],
+     "height": 5.73,
+     "radius": 4.95,
+     "age": "mature, spreading, open-grown",
+     "archetype": "broadleaf",
+     "cards": 518
+    }
+   ]
   }
  }
 }

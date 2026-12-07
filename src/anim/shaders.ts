@@ -34,12 +34,18 @@ export interface AmbientPatch {
   /** sway only where the pivot is at least this high (world y): hanging lanterns sway, ones standing on the boards don't */
   minY?: number
   /** what desynchronises neighbours: the instance/model origin (default), the pivot (all parts of one lantern move and
-   *  flicker together), or each vertex's position (several flames merged into one mesh) */
-  phase?: 'origin' | 'pivot' | 'vertex'
+   *  flicker together), or each vertex's position (several flames merged into one mesh), or 'cluster': the geometry's
+   *  aFlkPh attribute (0..1, one value per separate lamp in a merged mesh; written by the binder) */
+  phase?: 'origin' | 'pivot' | 'vertex' | 'cluster'
+  /** with flicker: the flame itself breathes and leans a little with its flicker (base = its root in local space) */
+  flame?: { base: [number, number, number]; height: number; wobble: number }
+  /** with flicker: dim the whole surface with the flame, not only its glow (a chimney lit mostly by its own lamp's
+   *  light would otherwise hardly change; the light itself is never touched) */
+  flickerWhole?: boolean
 }
 
 /** Adds the chosen ambient motions to a material (in place) and returns it. Safe to call once per material. */
-export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: AmbientPatch): M {
+export function patchAmbient<M extends THREE.MeshStandardMaterial | THREE.MeshBasicMaterial>(mat: M, p: AmbientPatch): M {
   const own = {
     uSwayAmp: { value: p.sway ? (p.sway.amplitudeDeg * Math.PI) / 180 : 0 },
     uSwayW: { value: p.sway ? (2 * Math.PI) / p.sway.period : 1 },
@@ -55,9 +61,12 @@ export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: Am
     uMinY: { value: p.minY ?? -1e6 },
     uTwDepth: { value: p.twinkle?.depth ?? 0 },
     uTwRate: { value: p.twinkle?.rate ?? 0.05 },
+    uFlameBase: { value: new THREE.Vector3(...(p.flame?.base ?? [0, 0, 0])) },
+    uFlameH: { value: p.flame?.height ?? 1 },
+    uFlameWob: { value: p.flame?.wobble ?? 0 },
   }
   const phase = p.phase ?? 'origin'
-  const key = `anim:${p.sway ? 's' : ''}${p.flicker ? 'f' : ''}${p.twinkle ? 't' : ''}${p.cloth ? 'c' + p.cloth.pin : ''}:${phase}`
+  const key = `anim:${p.sway ? 's' : ''}${p.flicker ? 'f' : ''}${p.twinkle ? 't' : ''}${p.cloth ? 'c' + p.cloth.pin : ''}${p.flicker && p.flame ? 'w' : ''}${p.flicker && p.flickerWhole ? 'W' : ''}:${phase}`
   const prev = mat.onBeforeCompile
   mat.onBeforeCompile = (shader, r) => {
     prev?.call(mat, shader, r)
@@ -65,11 +74,14 @@ export function patchAmbient<M extends THREE.MeshStandardMaterial>(mat: M, p: Am
     let vs = shader.vertexShader.replace('#include <common>', `#include <common>
 ${COMMON}
 uniform float uSwayAmp, uSwayW, uSwayResp, uFlkDepth, uFlkSpeed, uFlkBase, uClothAmp, uClothFreq, uClothRipple, uClothResp, uMinY, uTwDepth, uTwRate;
-uniform vec3 uPivot;
+${phase === 'cluster' ? 'attribute float aFlkPh; attribute vec4 aFlkRoot;' : ''}
+uniform vec3 uPivot, uFlameBase;
+uniform float uFlameH, uFlameWob;
 varying float vFlick;`)
     let normalChunk = ORIGIN + /* glsl */ `
   vec3 aPiv = (aModel * vec4(uPivot, 1.0)).xyz;
   ${phase === 'pivot' ? 'aPh = aHash(aPiv.xz + aPiv.y) * 6.2831;' : ''}
+  ${phase === 'cluster' ? 'aPh = aFlkPh * 6.2831;' : ''}
   ${phase === 'vertex' ? 'vec3 aW = (aModel * vec4(position, 1.0)).xyz; aPh = aHash(floor(aW.xz * 3.0) + floor(aW.y * 3.0)) * 6.2831;' : ''}
   float aMask = step(uMinY, aPiv.y);
 `
@@ -98,8 +110,11 @@ varying float vFlick;`)
   float s1 = sin(uTime * uSwayW + aPh) + 0.35 * sin(uTime * uSwayW * 2.3 + aPh * 1.7);
   float s2 = cos(uTime * uSwayW * 0.83 + aPh * 1.3);
   float push = uWind * uSwayResp;
-  float ax = uSwayAmp * (0.5 * s2 + push * 0.6 * uWindDir.y * (0.6 + 0.4 * s1)) * aFade;
-  float az = -uSwayAmp * (s1 * (0.6 + push) + push * 0.8 * uWindDir.x) * aFade;
+  // irregular: each lantern has its own slow gusts on top of the town's, so the swing grows and settles unevenly
+  float gl = smoothstep(0.45, 0.9, aNoise(uTime * 0.12 + aPh * 3.7));
+  float env = 0.55 + 0.25 * aNoise(uTime * 0.37 + aPh * 2.1) + 0.5 * max(uGust, gl);
+  float ax = uSwayAmp * env * (0.5 * s2 + push * 0.6 * uWindDir.y * (0.6 + 0.4 * s1)) * aFade;
+  float az = -uSwayAmp * env * (s1 * (0.6 + push) + push * 0.8 * uWindDir.x) * aFade;
   ax *= aMask; az *= aMask;
   transformed -= uPivot;
   float cz = cos(az), sz = sin(az);
@@ -112,9 +127,27 @@ varying float vFlick;`)
     vertexChunk += p.flicker
       ? /* glsl */ `
   float fn = 0.6 * aNoise(uTime * uFlkSpeed + aPh * 10.0) + 0.3 * aNoise(uTime * uFlkSpeed * 2.9 + aPh * 20.0) + 0.1 * aNoise(uTime * uFlkSpeed * 7.1 + aPh * 30.0);
-  float dip = 1.0 - 0.5 * smoothstep(0.82, 0.92, aNoise(uTime * 0.31 + aPh));
-  vFlick = mix(1.0, max(0.5, uFlkBase + uFlkDepth * (fn - 0.5) * 2.0 * dip), uAnimOn);
-`
+  // three layered noises spread back to the full -1..1 range (their mix huddles round the middle), plus a rare gutter
+  float f = clamp((fn - 0.5) * 2.6, -1.0, 1.0);
+  float gut = smoothstep(0.8, 0.95, aNoise(uTime * 0.31 + aPh));
+  vFlick = mix(1.0, max(0.35, uFlkBase + uFlkDepth * (f - 0.6 * gut)), uAnimOn);
+${p.flame ? /* glsl */ `
+  // the flame breathes with its flicker (taller when brighter) and leans a little, most at the tip
+  {
+    // merged flames (phase 'cluster'): each its own root and height from aFlkRoot; else the mesh's own
+    vec3 fBase = ${phase === 'cluster' ? 'aFlkRoot.xyz' : 'uFlameBase'};
+    float fH = ${phase === 'cluster' ? 'aFlkRoot.w' : 'uFlameH'};
+    vec3 fp = transformed - fBase;
+    float h = clamp(fp.y / fH, 0.0, 1.0);
+    float br = (vFlick - 1.0) / max(uFlkDepth, 0.01);
+    fp.y *= 1.0 + uFlameWob * 0.6 * br * uAnimOn;
+    fp.xz *= 1.0 - uFlameWob * 0.25 * br * uAnimOn;
+    float lean = uFlameWob * fH * h * h * uAnimOn;
+    fp.x += lean * (0.6 * sin(uTime * 6.3 + aPh * 5.0) + 0.4 * sin(uTime * 13.7 + aPh * 3.0));
+    fp.z += lean * (0.6 * cos(uTime * 5.1 + aPh * 4.0) + 0.4 * sin(uTime * 11.3 + aPh * 7.0));
+    transformed = fp + fBase;
+  }
+` : ''}`
       : p.twinkle
         ? /* glsl */ `
   // electric: steady, then now and then a slow, shallow, uneven dip (never a flicker)
@@ -122,13 +155,18 @@ varying float vFlick;`)
   vFlick = mix(1.0, 1.0 - uTwDepth * tw, uAnimOn);
 `
         : '  vFlick = 1.0;\n'
-    vs = vs.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${normalChunk}`)
-    vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexChunk}`)
+    // MeshBasicMaterial computes normals only with an env map: there, everything goes in after begin_vertex
+    if ((mat as THREE.Material).type === 'MeshBasicMaterial') vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${normalChunk}\n${vertexChunk}`)
+    else {
+      vs = vs.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${normalChunk}`)
+      vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>\n${vertexChunk}`)
+    }
     shader.vertexShader = vs
     if (p.flicker || p.twinkle) {
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying float vFlick;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vFlick;')
+      if (p.flicker && p.flickerWhole) shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= mix(1.0, vFlick, 0.85);\n#include <opaque_fragment>')
     }
   }
   mat.customProgramCacheKey = () => key

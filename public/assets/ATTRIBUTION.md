@@ -1150,6 +1150,22 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://freesound.org/people/monsterthing/sounds/456382/
 - Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, looped with a crossfade, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
 
+## audio-chair-creak-mp3
+
+- File: `audio/cafe/chair-creak.mp3`
+- Author: jashngooyen (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/jashngooyen/sounds/556763/
+- Changes: Freesound HQ preview of "Squeaky Chair by jashngooyen" (CC0, licence snapshot assets-src/licences/*_fs556763.html): the loudest 1.6 s; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-chair-creak-webm
+
+- File: `audio/cafe/chair-creak.webm`
+- Author: jashngooyen (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/jashngooyen/sounds/556763/
+- Changes: Freesound HQ preview of "Squeaky Chair by jashngooyen" (CC0, licence snapshot assets-src/licences/*_fs556763.html): the loudest 1.6 s; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
 ## audio-chair-wood-mp3
 
 - File: `audio/cafe/chair-wood.mp3`
@@ -2862,6 +2878,406 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://freesound.org/people/Anzbot/sounds/562181/
 - Changes: From the Freesound high-quality preview; trimmed/sliced, filtered, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py.
 
+## audio-voices-bakery-01-mp3
+
+- File: `audio/cafe/voices-bakery-01.mp3`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-01-webm
+
+- File: `audio/cafe/voices-bakery-01.webm`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-02-mp3
+
+- File: `audio/cafe/voices-bakery-02.mp3`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-02-webm
+
+- File: `audio/cafe/voices-bakery-02.webm`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-03-mp3
+
+- File: `audio/cafe/voices-bakery-03.mp3`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-03-webm
+
+- File: `audio/cafe/voices-bakery-03.webm`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-04-mp3
+
+- File: `audio/cafe/voices-bakery-04.mp3`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-04-webm
+
+- File: `audio/cafe/voices-bakery-04.webm`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-05-mp3
+
+- File: `audio/cafe/voices-bakery-05.mp3`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-bakery-05-webm
+
+- File: `audio/cafe/voices-bakery-05.webm`
+- Author: mueckenjulie (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/mueckenjulie/sounds/455567/
+- Changes: Freesound HQ preview of "three minutes of crowded bakery.m4a by mueckenjulie" (CC0, licence snapshot assets-src/licences/*_fs455567.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-01-mp3
+
+- File: `audio/cafe/voices-cafe-01.mp3`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-01-webm
+
+- File: `audio/cafe/voices-cafe-01.webm`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-02-mp3
+
+- File: `audio/cafe/voices-cafe-02.mp3`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-02-webm
+
+- File: `audio/cafe/voices-cafe-02.webm`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-03-mp3
+
+- File: `audio/cafe/voices-cafe-03.mp3`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-03-webm
+
+- File: `audio/cafe/voices-cafe-03.webm`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-04-mp3
+
+- File: `audio/cafe/voices-cafe-04.mp3`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-04-webm
+
+- File: `audio/cafe/voices-cafe-04.webm`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-05-mp3
+
+- File: `audio/cafe/voices-cafe-05.mp3`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-cafe-05-webm
+
+- File: `audio/cafe/voices-cafe-05.webm`
+- Author: Talitha5 (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/Talitha5/sounds/509950/
+- Changes: Freesound HQ preview of "Bustling Cafe Ambience by Talitha5" (CC0, licence snapshot assets-src/licences/*_fs509950.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-01-mp3
+
+- File: `audio/cafe/voices-coffeeshop-01.mp3`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-01-webm
+
+- File: `audio/cafe/voices-coffeeshop-01.webm`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-02-mp3
+
+- File: `audio/cafe/voices-coffeeshop-02.mp3`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-02-webm
+
+- File: `audio/cafe/voices-coffeeshop-02.webm`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-03-mp3
+
+- File: `audio/cafe/voices-coffeeshop-03.mp3`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-03-webm
+
+- File: `audio/cafe/voices-coffeeshop-03.webm`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-04-mp3
+
+- File: `audio/cafe/voices-coffeeshop-04.mp3`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-04-webm
+
+- File: `audio/cafe/voices-coffeeshop-04.webm`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-05-mp3
+
+- File: `audio/cafe/voices-coffeeshop-05.mp3`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-coffeeshop-05-webm
+
+- File: `audio/cafe/voices-coffeeshop-05.webm`
+- Author: bvsowle (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/bvsowle/sounds/457895/
+- Changes: Freesound HQ preview of "Coffee Shop Chatter by bvsowle" (CC0, licence snapshot assets-src/licences/*_fs457895.html): 5 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-01-mp3
+
+- File: `audio/cafe/voices-restaurant-01.mp3`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-01-webm
+
+- File: `audio/cafe/voices-restaurant-01.webm`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-02-mp3
+
+- File: `audio/cafe/voices-restaurant-02.mp3`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-02-webm
+
+- File: `audio/cafe/voices-restaurant-02.webm`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-03-mp3
+
+- File: `audio/cafe/voices-restaurant-03.mp3`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-03-webm
+
+- File: `audio/cafe/voices-restaurant-03.webm`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-04-mp3
+
+- File: `audio/cafe/voices-restaurant-04.mp3`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-04-webm
+
+- File: `audio/cafe/voices-restaurant-04.webm`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-05-mp3
+
+- File: `audio/cafe/voices-restaurant-05.mp3`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-05-webm
+
+- File: `audio/cafe/voices-restaurant-05.webm`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-06-mp3
+
+- File: `audio/cafe/voices-restaurant-06.mp3`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-restaurant-06-webm
+
+- File: `audio/cafe/voices-restaurant-06.webm`
+- Author: blaukreuz (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/blaukreuz/sounds/162676/
+- Changes: Freesound HQ preview of "ScheuneDDrestaurant111019.wav by blaukreuz" (CC0, licence snapshot assets-src/licences/*_fs162676.html): 6 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-01-mp3
+
+- File: `audio/cafe/voices-walla-01.mp3`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-01-webm
+
+- File: `audio/cafe/voices-walla-01.webm`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-02-mp3
+
+- File: `audio/cafe/voices-walla-02.mp3`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-02-webm
+
+- File: `audio/cafe/voices-walla-02.webm`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-03-mp3
+
+- File: `audio/cafe/voices-walla-03.mp3`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-03-webm
+
+- File: `audio/cafe/voices-walla-03.webm`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-04-mp3
+
+- File: `audio/cafe/voices-walla-04.mp3`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
+## audio-voices-walla-04-webm
+
+- File: `audio/cafe/voices-walla-04.webm`
+- Author: brunoboselli (Freesound)
+- Licence: CC0-1.0
+- Source: https://freesound.org/people/brunoboselli/sounds/757318/
+- Changes: Freesound HQ preview of "Generic Interior Walla by brunoboselli" (CC0, licence snapshot assets-src/licences/*_fs757318.html): 4 fragments of 2-5 s from the busiest stretches; cut, faded, high/low-passed, normalised and encoded by tools/audio/crowd.py.
+
 ## audio-wax-seal-mp3
 
 - File: `audio/letters/wax-seal.mp3`
@@ -3862,6 +4278,22 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: own-work
 - Changes: Generated by tools/vegetation/build.py from tools/vegetation/species.json (own procedural generator, fixed seeds); every variant as close and medium versions; meshopt compression (gltf-transform).
 
+## model-vegetation-wishcherry
+
+- File: `models/vegetation/wishcherry.glb`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Generated by tools/vegetation/build.py from tools/vegetation/species.json (own procedural generator, fixed seeds); the square's wishing tree (hero wild cherry, inherits cherry): one hero variant as close and medium versions; anchors in src/world/config/vegetation/anchors/; meshopt compression (gltf-transform).
+
+## model-vegetation-xmasfir
+
+- File: `models/vegetation/xmasfir.glb`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Generated by tools/vegetation/build.py from tools/vegetation/species.json (own procedural generator, fixed seeds); the square's Christmas fir (hero silver fir, inherits silverfir): one hero variant as close and medium versions; anchors in src/world/config/vegetation/anchors/; meshopt compression (gltf-transform).
+
 ## tex-bark-cherry-color-1k
 
 - File: `textures/bark-cherry/bark-cherry_color_1k.jpg`
@@ -4373,6 +4805,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: own-work
 - Source: own-work
 - Changes: Procedural orm map generated with numpy by tools/materials/procedural.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-christmas-sign-color
+
+- File: `textures/xmas-tree/christmas-sign_color.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Carved deodar board lettered "Christmas Tree", painted procedurally on a canvas by src/world/landmarks/carvedSign.ts (lettering in Kalam by Indian Type Foundry, SIL OFL 1.1, rendered as an image; the font itself is the entry font-kalam-regular) and baked to JPEG by tools/xmasTree/capture.mjs --sign.
 
 ## tex-copper-aged-color-512
 
@@ -5870,6 +6310,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Licence: own-work
 - Source: own-work
 - Changes: Procedural orm map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.
+
+## tex-wishing-sign-color
+
+- File: `textures/wishing-tree/wishing-sign_color.jpg`
+- Author: Himalayan Town project (own work)
+- Licence: own-work
+- Source: own-work
+- Changes: Carved deodar board lettered "Wishing Tree · मन्नत का पेड़", painted procedurally on a canvas by src/world/landmarks/carvedSign.ts (lettering in Kalam by Indian Type Foundry, SIL OFL 1.1, rendered as an image; the font itself is the entry font-kalam-regular) and baked to JPEG by tools/xmasTree/capture.mjs --sign.
 
 ## tex-wool-herringbone-color-1k
 

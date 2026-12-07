@@ -2,7 +2,7 @@
 // frame to its town spot), binds the approved animations to what the venue already draws (src/world/config/anim/
 // venues.json), and adds overlays (steam, smoke, embers, incense, the diya flame) as children of that group, in the
 // venue's own coordinates. No lights are added or changed. Reversible: toggle an item off and its binding is undone.
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { create } from 'zustand'
@@ -14,6 +14,8 @@ import { preset } from '../ambient'
 import { QUALITY_ANIM } from '../scheduler'
 import { driftMaterial, flameMaterial, steamGeometry } from '../shaders'
 import { findCups, type CupFind } from './select'
+import { Swags } from './Swags'
+import type { SwagPath } from './swag'
 import { useTown } from '../../world/town/store'
 import { useOccupancy } from './occupancy'
 import { useAnimTask } from '../ambient'
@@ -22,12 +24,26 @@ import { activeVoices, mixInfo, applyStoredAudioSettings, bridgeEvents, buildSou
 import { bindBell, bindCat, bindMithu, bindPatch, type BindResult, type PatchItem } from './binders'
 
 export interface VenueItem extends Partial<PatchItem> {
-  id: string; label: string; kind: 'sway' | 'flicker' | 'twinkle' | 'drift' | 'roofSmoke' | 'flame' | 'bell' | 'cat' | 'mithu' | 'cupSteam'
+  id: string; label: string; kind: 'sway' | 'flicker' | 'twinkle' | 'drift' | 'roofSmoke' | 'flame' | 'bell' | 'cat' | 'mithu' | 'cupSteam' | 'swag'
   find?: CupFind
   preset?: string; at?: [number, number, number]; atXZ?: [number, number]; anchor?: string; offset?: [number, number, number]
   size?: [number, number]; object?: string; event?: string
+  paths?: SwagPath[]; ampDeg?: number; glow?: number[][]
 }
-export const VENUES = (config as unknown as { venues: Record<string, { title: string; items: VenueItem[] }> }).venues
+/** `groups`: places that are not one venue group (the six shops, the road lanterns): every scene object whose name
+ *  matches, bound together through one stand-in group (world frame). */
+export const VENUES = (config as unknown as { venues: Record<string, { title: string; groups?: string; items: VenueItem[] }> }).venues
+
+/** A stand-in group whose traverse walks several real groups (world frame: matrixWorld stays identity). */
+function isAncestor(a: THREE.Object3D, o: THREE.Object3D): boolean { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === a) return true; return false }
+
+function multiGroup(parts: THREE.Object3D[]): THREE.Group {
+  const g = new THREE.Group()
+  g.name = 'multi'
+  g.traverse = (fn) => { for (const p of parts) p.traverse(fn) }
+  g.userData.parts = parts
+  return g
+}
 
 type Status = 'waiting' | 'bound' | 'missing' | 'off'
 interface LifeStore {
@@ -154,12 +170,21 @@ function CupSteam({ venue, venueId, item }: { venue: THREE.Group; venueId: strin
   return geo ? <points geometry={geo} material={mat} /> : null
 }
 
+function SwagItem({ venueId, item }: { venueId: string; item: VenueItem }) {
+  const report = useTownLife((s) => s.report)
+  const key = `${venueId}/${item.id}`
+  const onReady = useCallback((cards: number) => report(key, 'bound', cards), [report, key])
+  useEffect(() => { report(key, 'waiting'); return () => report(key, 'off') }, [report, key])
+  return <Swags paths={item.paths!} ampDeg={item.ampDeg} glow={item.glow} onReady={onReady} />
+}
+
 function VenueLife({ venueId, group }: { venueId: string; group: THREE.Group }) {
   const off = useTownLife((s) => s.off)
   return (
     <>
       {VENUES[venueId].items.filter((i) => !off[`${venueId}/${i.id}`]).map((i) =>
         i.kind === 'cupSteam' ? <CupSteam key={i.id} venue={group} venueId={venueId} item={i} />
+          : i.kind === 'swag' ? <SwagItem key={i.id} venueId={venueId} item={i} />
           : ['drift', 'roofSmoke', 'flame'].includes(i.kind)
           ? <Overlay key={i.id} venue={group} venueId={venueId} item={i} />
           : <Binder key={i.id} venue={group} venueId={venueId} item={i} />)}
@@ -191,7 +216,7 @@ function TownSoundHost({ groups }: { groups: Record<string, THREE.Group> }) {
     applyStoredAudioSettings()
     const offU = unlockOnGesture(() => { preloadVenueSounds() })
     const offB = bridgeEvents(() => ref.places)
-    ;(window as unknown as { __townSound: unknown }).__townSound = { stats: () => townAudio.stats(), voices: activeVoices, mix: mixInfo, unlock: () => townAudio.unlock().then(() => preloadVenueSounds()) }
+    ;(window as unknown as { __townSound: unknown }).__townSound = { stats: () => townAudio.stats(), voices: activeVoices, mix: mixInfo, crowd: () => townAudio.crowdLog, unlock: () => townAudio.unlock().then(() => preloadVenueSounds()) }
     return () => { offU(); offB(); townAudio.setSoundscape(null) }
   }, [ref])
   useEffect(() => { townAudio.setSoundscape(buildSoundscape(places)) }, [places, occupancy])
@@ -216,8 +241,15 @@ export default function TownLife() {
   useEffect(() => {
     const scan = () => {
       const found: Record<string, THREE.Group> = {}
-      for (const id of Object.keys(VENUES)) { const g = scene.getObjectByName(`venue-${id}`); if (g) found[id] = g as THREE.Group }
-      setGroups((old) => (Object.keys(found).length === Object.keys(old).length && Object.entries(found).every(([k, v]) => old[k] === v) ? old : found))
+      for (const [id, v] of Object.entries(VENUES)) {
+        if (v.groups) {
+          const rx = new RegExp(v.groups), parts: THREE.Object3D[] = []
+          scene.traverse((o) => { if (o.name && rx.test(o.name) && !parts.some((p) => isAncestor(p, o))) parts.push(o) })
+          if (parts.length) found[id] = multiGroup(parts)
+        } else { const g = scene.getObjectByName(`venue-${id}`); if (g) found[id] = g as THREE.Group }
+      }
+      const same = (a: THREE.Group, b: THREE.Group) => a === b || (a.name === 'multi' && b.name === 'multi' && (a.userData.parts as unknown[]).length === (b.userData.parts as unknown[]).length && (a.userData.parts as unknown[]).every((x, i) => (b.userData.parts as unknown[])[i] === x))
+      setGroups((old) => (Object.keys(found).length === Object.keys(old).length && Object.entries(found).every(([k, v]) => old[k] && same(old[k], v)) ? old : found))
     }
     scan()
     const id = window.setInterval(scan, 2000)

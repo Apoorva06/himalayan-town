@@ -1,0 +1,18 @@
+{
+  "comment": "Review status per element of the square's two trees (the ?tree=1 preview starts from these; choices are saved in the browser and exported as JSON).",
+  "christmas": {
+    "tree": "READY_FOR_REVIEW",
+    "ornaments": "READY_FOR_REVIEW",
+    "lights": "READY_FOR_REVIEW",
+    "topper": "READY_FOR_REVIEW",
+    "base": "READY_FOR_REVIEW",
+    "sign": "READY_FOR_REVIEW"
+  },
+  "wishing": {
+    "tree": "READY_FOR_REVIEW",
+    "ribbons": "READY_FOR_REVIEW",
+    "flowers": "READY_FOR_REVIEW",
+    "board": "READY_FOR_REVIEW",
+    "base": "READY_FOR_REVIEW"
+  }
+}
