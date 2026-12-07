@@ -47,8 +47,10 @@ The current layout has its own five (in `signage.json`). The arms point at the p
 | Chitthi Ghar | "The Letter House — Chitthi Ghar" | "Letters, Poetry & Personalised Keepsakes" | Venue's own | Porch and door | None yet (venue to add data) | ✅ name/purpose; prompts to add |
 | The Mountain Table | "The Mountain Table — Khel Khilona" | Easel "Chai, Games & Good Company" | Hanging name boards for the signature tables | Porch | None yet | ✅ name/purpose; prompts to add |
 | International Café | "International Café" (green signboard) | Small line under the name | Venue's own | Main, rear and balcony doors | None yet | ✅ name; purpose line small at 6 m; prompts to add |
-| Kashmiri Courtyard | Hall's own carved boards | None at the gate | None | Open arcade | None yet | ⚠ needs a name board and purpose at the courtyard gate (venue owner) |
+| Kashmiri Courtyard | Shared name board at the courtyard entrance: "Kashmiri Courtyard" (`captures/signage/board-0.jpg`) | "The community hall and courtyard" | None | Open arcade | None yet | ✅ board added (English only until Hindi approved) |
 | Six shops | Bilingual name boards + blade signs | Tagline and "Opening soon" easel | – | Browsed from the street | None yet | ✅ |
-| Temple | None in town | None | – | Steps (not walkable yet: fix 9) | None yet | ⚠ needs a name board (venue owner) |
+| Temple | Shared name board beside the steps: "Temple" (`board-1.jpg`) | "Ring the bell, light a diya" | – | Steps and ramp, walkable since fix 9 | None yet | ✅ board added (English only until a name is approved) |
 
-**Hindi to approve** (signage.json; used on the fingerposts): चौक (Town square), कारीगर गली (Artisan street), मंदिर (Temple), खेल खिलौना (The Mountain Table: its approved transliteration in Devanagari). The International Café and the Kashmiri Courtyard are English only until their Hindi is approved.
+**Hindi:** only approved lines are used. The Mountain Table's second line is its approved transliteration "Khel Khilona". Proposals awaiting approval, not shown yet: चौक (Town square), कारीगर गली (Artisan street), मंदिर (Temple). The International Café, the Kashmiri Courtyard and the temple are English only until their Hindi is approved.
+
+**Name boards** (`signage.json` `boards`, the shared `NameBoards`): a carved board on two posts with the name and the purpose line. They are placed in the venue's own coordinates beside the entrance (posts with colliders, off the walkway), for venues whose entrance had none.
