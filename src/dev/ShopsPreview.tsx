@@ -147,7 +147,7 @@ let review: Record<string, Review> = loadReview();
 function ShotCam() {
   const { camera } = useThree();
   useEffect(() => {
-    const s = SHOT && shotCamera(SHOT);
+    const s = SHOT && (STONE_TEST ? stoneShot(SHOT) : shotCamera(SHOT));
     if (!s) return;
     camera.position.set(...s.pos);
     (camera as THREE.PerspectiveCamera).fov = s.fov;
@@ -277,6 +277,37 @@ function Stats() {
 const panel: CSSProperties = { position: 'fixed', right: 10, top: 10, width: 330, maxHeight: 'calc(100vh - 20px)', overflowY: 'auto', background: 'rgba(20,18,30,0.82)', color: '#f3e9d8', fontFamily: 'Georgia, serif', fontSize: 13, padding: 10, borderRadius: 8 };
 const btn = (on: boolean, colour = '#f28c28'): CSSProperties => ({ padding: '3px 7px', margin: '2px 3px 2px 0', borderRadius: 5, border: '1px solid #8a7a6a', background: on ? colour : 'transparent', color: on ? '#1d1208' : '#f3e9d8', cursor: 'pointer', fontSize: 12 });
 
+/* ---------- stone study (?stonetest=1): four copies of the pashmina shop, side walls to the camera, neutral light ---------- */
+const STONE_TEST = params.has('stonetest');
+const STONE_X = [-8.1, -2.7, 2.7, 8.1];
+const STONE_V = ['A', 'B', 'C', 'D'] as const;
+function stoneShot(name: string) {
+  if (name === 'stone-street') return { pos: [0, 1.7, 14] as [number, number, number], look: [0, 2.6, 0] as [number, number, number], fov: 52 };
+  const i = STONE_V.indexOf(name.replace('stone-', '') as (typeof STONE_V)[number]);
+  return i < 0 ? null : { pos: [STONE_X[i] - 0.15, 1.5, 3.6] as [number, number, number], look: [STONE_X[i] - 0.15, 1.35, 2.3] as [number, number, number], fov: 48 };
+}
+// average colour of the centre of the frame (the wall in a close-up), linear 0..255 sRGB as drawn
+W.__stoneMeasure = () => {
+  const c = document.querySelector('canvas') as HTMLCanvasElement, t = document.createElement('canvas');
+  t.width = c.width; t.height = c.height; const g = t.getContext('2d')!; g.drawImage(c, 0, 0);
+  const d = g.getImageData(Math.floor(c.width * 0.3), Math.floor(c.height * 0.3), Math.floor(c.width * 0.4), Math.floor(c.height * 0.4)).data;
+  let r = 0, gg = 0, b = 0; const n = d.length / 4;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
+  return [Math.round(r / n), Math.round(gg / n), Math.round(b / n)];
+};
+function StoneStudy() {
+  const scene = useThree((s) => s.scene), aship = params.has('aship');
+  useEffect(() => { scene.background = new THREE.Color('#8c9096'); setShopLight(params.get('shoplight') === 'twilight' ? 'twilight' : 'dusk'); }, [scene]);
+  return (
+    <>
+      <hemisphereLight args={['#ffffff', '#9a9a9a', 1.8]} />
+      <directionalLight position={[-6, 9, 10]} intensity={2.6} color="#ffffff" />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, 0]}><planeGeometry args={[60, 40]} /><meshStandardMaterial color="#d8dadc" roughness={1} /></mesh>
+      {STONE_X.map((x, i) => <Shop key={i} id="pashmina" position={[x, 0, 0]} rotationY={Math.PI / 2} state="open" animate={false} stoneVariant={i === 0 && aship ? undefined : STONE_V[i]} />)}
+    </>
+  );
+}
+
 export default function ShopsPreview() {
   useKeyboard();
   const [time, setTime] = useState<Time>(TIME);
@@ -297,15 +328,18 @@ export default function ShopsPreview() {
   return (
     <div style={{ width: '100vw', height: '100vh', background: '#1d1b3a' }}>
       <Canvas dpr={QUALITY === 'low' ? 1 : [1, 2]} gl={{ antialias: QUALITY !== 'low', preserveDrawingBuffer: true }} camera={{ position: [0, 3, 10], fov: 50, far: 500, near: 0.05 }}>
+        {STONE_TEST ? <StoneStudy /> : <>
         <Lighting time={time} />
         <Surroundings time={time} />
         <LightPool states={states} />
         {PLACEMENTS.map((p) => <Shop key={p.id} id={p.id} position={[p.at.x, 0, p.at.z]} rotationY={p.at.rotY} state={states[p.id]} animate={QUALITY !== 'low'} />)}
         <Walker />
+        </>}
         <ShotCam />
         <Stats />
       </Canvas>
-      {!SHOT && (
+      {STONE_TEST && <div style={{ position: 'fixed', left: 0, right: 0, bottom: 10, display: 'flex', justifyContent: 'space-around', color: '#111', fontFamily: 'Georgia, serif', fontSize: 15, textShadow: '0 0 4px #fff' }}><span>A previous</span><span>B grey masonry</span><span>C dry-stacked</span><span>D dry-stacked, greyer</span></div>}
+      {!SHOT && !STONE_TEST && (
         <>
           <div style={{ position: 'fixed', top: 12, left: 12, color: '#f3e9d8', fontFamily: 'Georgia, serif', textShadow: '0 1px 4px #000' }}>
             <div style={{ fontSize: 22 }}>The artisan street — six entrance shops (dev preview)</div>

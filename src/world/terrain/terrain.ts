@@ -10,6 +10,7 @@
 import metaA from '../config/terrain/A.json';
 import metaB from '../config/terrain/B.json';
 import { browserInflate, decodePng } from './png16';
+import { setGroundProvider } from '../../physics/ground';
 import { gridFromPng, heightAt, normalAt, slopeAt, type Heightfield } from './heightfield';
 
 // read here, not through app/testMode: the stream and venue code that imports this also runs in node (unit tests)
@@ -36,7 +37,12 @@ async function fetchPng(file: string) {
 export function loadTerrain(): Promise<Heightfield | null> {
   if (!terrainOn) return Promise.resolve(null);
   pending ??= Promise.all([fetchPng(meta.near.file), fetchPng(meta.far.file)])
-    .then(([near, far]) => { field = { near: gridFromPng(meta.near, near), far: gridFromPng(meta.far, far) }; return field; })
+    .then(([near, far]) => {
+      field = { near: gridFromPng(meta.near, near), far: gridFromPng(meta.far, far) };
+      const f = field;
+      setGroundProvider('terrain', (x, z) => heightAt(f, x, z)); // the shared ground hook: feet, eyes, camera, walking help
+      return field;
+    })
     .catch((e) => { console.warn('terrain failed to load; flat ground instead', e); return null; });
   return pending;
 }

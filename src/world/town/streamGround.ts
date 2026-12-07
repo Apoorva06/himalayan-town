@@ -30,5 +30,26 @@ export function streamHole(inset = 0.3, step = 0.6): [number, number][] {
 /** The café's balcony deck (stand-in numbers in the stream data, the same as internationalCafe.json): walkable over the trench. */
 const onDeck = (x: number, z: number) => { const d = STREAM_TOWN.cafe.deck; return x >= d.x0 && x <= d.x1 && z >= d.z0 && z <= d.z1; };
 
+/** A grid of the stream's reach (5 m cells): true where the trench may be within reach. Far from the water the walking test
+ * answers at once instead of searching the whole centreline (stabilisation 7 Dec 2026: the walkable-map bake asks about
+ * every 0.2 m cell of the town, and this search was most of its time). */
+let near: { x0: number; z0: number; nx: number; nz: number; cells: Uint8Array } | null = null;
+function nearStream(x: number, z: number): boolean {
+  if (!near) {
+    const g = streamGround(), C = 5, pad = 12; // trench half-width + bank + walker margin, generously
+    const xs = g.samples.map((s) => s.x), zs = g.samples.map((s) => s.z);
+    const x0 = Math.min(...xs) - pad, z0 = Math.min(...zs) - pad;
+    const nx = Math.ceil((Math.max(...xs) + pad - x0) / C), nz = Math.ceil((Math.max(...zs) + pad - z0) / C);
+    const cells = new Uint8Array(nx * nz);
+    for (const s of g.samples) {
+      const i0 = Math.floor((s.x - pad - x0) / C), i1 = Math.floor((s.x + pad - x0) / C), j0 = Math.floor((s.z - pad - z0) / C), j1 = Math.floor((s.z + pad - z0) / C);
+      for (let j = Math.max(0, j0); j <= Math.min(nz - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(nx - 1, i1); i++) cells[j * nx + i] = 1;
+    }
+    near = { x0, z0, nx, nz, cells };
+  }
+  const i = Math.floor((x - near.x0) / 5), j = Math.floor((z - near.z0) / 5);
+  return i >= 0 && j >= 0 && i < near.nx && j < near.nz && near.cells[j * near.nx + i] === 1;
+}
+
 /** Walking rule: the water and the trench block, except on the bridge, the ritual ledge and the café's deck. */
-export const streamBlocks = (x: number, z: number, r: number): boolean => !onDeck(x, z) && blocked(streamGround(), x, z, r);
+export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && blocked(streamGround(), x, z, r);

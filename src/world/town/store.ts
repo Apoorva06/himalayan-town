@@ -32,6 +32,8 @@ interface TownState {
   stashed: TownBuilding[] | null;
   /** the town is shown once its models and venues are in and every shader is compiled (one pass, no hitches later) */
   revealed: boolean;
+  /** far venues still being prepared after the reveal (load time L2): the HUD says "still lighting distant lanterns…" */
+  distantPending: number;
   select: (id: string | null) => void;
   /** Changes one building; history = true records an undo step first (once per gesture). */
   update: (id: string, patch: Partial<Pick<TownBuilding, 'x' | 'z' | 'rotationY' | 'look'>>, history?: boolean) => void;
@@ -51,6 +53,7 @@ export const useTown = create<TownState>((set) => ({
   version: 0,
   light: 'dusk',
   revealed: false,
+  distantPending: 0,
   select: (id) => set({ selected: id }),
   update: (id, patch, history = false) => set((s) => ({
     history: history ? pushHistory(s.history, s.buildings) : s.history,

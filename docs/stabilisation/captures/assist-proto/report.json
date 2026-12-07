@@ -1,0 +1,90 @@
+{
+ "street-off": {
+  "frames": 304,
+  "onRoadPct": 72.4,
+  "maxOff": 6.27,
+  "metres": 20.3,
+  "errors": 0
+ },
+ "bake": {
+  "baked": 1,
+  "bakeMs": 2951.500000357628,
+  "lastPathMs": 0,
+  "route": 0,
+  "cells": 480500,
+  "wallSeconds": 23.552
+ },
+ "street-on": {
+  "frames": 298,
+  "onRoadPct": 100,
+  "maxOff": 1.63,
+  "metres": 19.1,
+  "errors": 0
+ },
+ "override": {
+  "routeLeft": 0
+ },
+ "clicks": [
+  {
+   "name": "mithu",
+   "how": "click",
+   "screen": [
+    396,
+    442
+   ],
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 2.975,
+   "pathMs": 5.3
+  },
+  {
+   "name": "free-tarot",
+   "how": "api",
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 3.101,
+   "pathMs": 2.7
+  },
+  {
+   "name": "booking",
+   "how": "api",
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 3.126,
+   "pathMs": 2.1
+  },
+  {
+   "name": "tarot-room",
+   "how": "click",
+   "screen": [
+    412,
+    507
+   ],
+   "arrived": true,
+   "miss": 0.55,
+   "seconds": 2.918,
+   "pathMs": 3
+  },
+  {
+   "name": "astrology-room",
+   "how": "click",
+   "screen": [
+    894,
+    497
+   ],
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 6.832,
+   "pathMs": 2.4
+  },
+  {
+   "name": "back-to-street",
+   "how": "api",
+   "arrived": true,
+   "miss": 0.29,
+   "seconds": 5.92,
+   "pathMs": 3.4
+  }
+ ],
+ "errors": []
+}

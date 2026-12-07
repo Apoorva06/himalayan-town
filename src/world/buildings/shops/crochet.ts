@@ -106,7 +106,7 @@ export const FLOWER_GEOMETRY_OLD: Record<string, () => THREE.BufferGeometry> = {
 const CROCHET_KINDS = ['fl-rose', 'fl-five', 'fl-harsingar', 'fl-buransh', 'fl-tulip', 'fl-bud', 'fl-leaf', 'fl-sprig', 'fl-poinsettia'];
 export const FLOWER_GEOMETRY: Record<string, () => THREE.BufferGeometry> = {
   // five-petal flowers use the lighter version everywhere (the hero roses carry the close-up detail now)
-  ...Object.fromEntries(CROCHET_KINDS.map((k) => [k, () => flowerGeometry(k, k === 'fl-five')])),
+  ...Object.fromEntries(CROCHET_KINDS.map((k) => [k, () => flowerGeometry(k)])),
   yarn: FLOWER_GEOMETRY_OLD.yarn, kraft: FLOWER_GEOMETRY_OLD.kraft, jbox: FLOWER_GEOMETRY_OLD.jbox, jcard: FLOWER_GEOMETRY_OLD.jcard, bulb: FLOWER_GEOMETRY_OLD.bulb,
 };
 export const FLOWER_GEOMETRY_LITE: Record<string, () => THREE.BufferGeometry> = Object.fromEntries(CROCHET_KINDS.map((k) => [k, () => flowerGeometry(k, true)]));

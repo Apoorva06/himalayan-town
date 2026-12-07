@@ -9,9 +9,13 @@ export interface Settings {
   placeLabels: boolean;
   /** Walking view: close behind (default), first person, or the high overhead navigation view. */
   cameraMode: CameraView;
+  /** Assisted walking (approved 7 Dec 2026): click or tap the ground to walk there. */
+  assistedWalking: boolean;
+  /** Gentle help along roads while holding forward (part of assisted walking). */
+  roadHelp: boolean;
 }
 
-export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close' };
+export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close', assistedWalking: true, roadHelp: true };
 
 /** Returns valid settings from untrusted input, falling back to defaults field by field. */
 export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Settings {
@@ -27,5 +31,7 @@ export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Setting
     muted: bool(v.muted, fallback.muted),
     placeLabels: bool(v.placeLabels, fallback.placeLabels),
     cameraMode: v.cameraMode === 'close' || v.cameraMode === 'first' || v.cameraMode === 'overhead' ? v.cameraMode : fallback.cameraMode,
+    assistedWalking: bool(v.assistedWalking, fallback.assistedWalking),
+    roadHelp: bool(v.roadHelp, fallback.roadHelp),
   };
 }

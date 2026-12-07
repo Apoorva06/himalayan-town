@@ -46,3 +46,11 @@ Own-work procedural crochet (`src/world/buildings/shops/crochetGeo.ts`):
 ## Trial of the Sketchfab rose (6 Dec 2026): removed
 
 The user downloaded "rose" by yingxuee (CC BY 4.0). It was processed (meshoptimizer: 186, 543, 1,026 and the full 6,036 triangles; the albedo normalised to KTX2), credited, and placed: first in the statement bouquets and on the jewellery, and finally as a single full-detail centrepiece in a vase at eye level. At every level it read dark and crumpled, not as soft crochet, and clearly worse than the camera-facing CC0 photo roses next to it (comparison shot: docs/renders/shops/model-rose-trial_vase_evening.png, kept locally). Following the agreed rule (keep it only if it is better than the photo cards), the model, its texture, its code and its manifest and attribution entries were removed. The vase keeps a photo rose.
+
+## CC BY 2.0 approved (user, 6 Dec 2026)
+
+The user approved CC BY 2.0 (attribution required, handled like CC BY 4.0); `tools/audit/check_assets.py` allows
+`CC-BY-2.0` with an `attributionText` (unit-tested). Shipped from it: `textures/crochet/five_card.png` from "Buttercup I"
+by Siona Karen (Flickr), the five-petal card (also used, tinted ivory, for harsingar). A daisy card from "Daisy Brooch I"
+was tried but its white petals could not be separated cleanly from the white cloth, so it was not shipped. Buds use a
+small photo rose.

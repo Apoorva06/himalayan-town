@@ -675,18 +675,28 @@ export function buildChitthiGhar(): Built {
     k.sphere('glow', p.x + 0.12, ty + 0.11, p.z + 0.12, 0.01); halos.push({ x: p.x + 0.12, y: ty + 0.12, z: p.z + 0.12, size: 0.35, strength: 0.55 });
     shadow(p.x, p.z, 0.6, 0.45);
   }
-  // the sleeping cat on a cushion by the hearth
+  // the sleeping cat on a cushion by the hearth. Each part is its own kit group (cat-cushion, cat-body, cat-head,
+  // cat-ear-l, cat-ear-r, cat-tail) so the town's animation layer can let it breathe and stir (src/anim/town/cat.ts);
+  // same geometry, colours and placement as before. Back to 'static' afterwards.
   { const p = place(CG.cat.x, CG.cat.z);
+    k.group = 'cat-cushion';
     k.geometry('fabric', soft(0.46, 0.08, 0.4, 0.04), p.x, FLOOR + 0.04, p.z, { color: PAL.madder });
     k.at(p.x, FLOOR + 0.12, p.z, 0.6, () => {
+      k.group = 'cat-body';
       k.geometry('painted', new THREE.SphereGeometry(0.12, 14, 10).scale(1.25, 0.6, 0.95), 0, 0.02, 0, { color: '#efe8dc' });
       k.geometry('painted', new THREE.SphereGeometry(0.07, 10, 8).scale(1.2, 0.6, 1), 0.05, 0.06, -0.04, { color: '#c8782e' });
       k.geometry('painted', new THREE.SphereGeometry(0.06, 10, 8).scale(1, 0.6, 1), -0.07, 0.05, 0.04, { color: '#2e2622' });
+      k.group = 'cat-head';
       k.geometry('painted', new THREE.SphereGeometry(0.065, 12, 10), 0.14, 0.03, 0.05, { color: '#efe8dc' });
       k.geometry('painted', new THREE.SphereGeometry(0.04, 8, 6).scale(1, 0.7, 1), 0.16, 0.06, 0.03, { color: '#c8782e' });
-      for (const e of [-1, 1]) k.geometry('painted', new THREE.ConeGeometry(0.022, 0.05, 4), 0.15 + e * 0.01, 0.1, 0.05 + e * 0.035, { color: '#c8782e', rz: -0.3 });
+      for (const e of [-1, 1]) {
+        k.group = e < 0 ? 'cat-ear-l' : 'cat-ear-r';
+        k.geometry('painted', new THREE.ConeGeometry(0.022, 0.05, 4), 0.15 + e * 0.01, 0.1, 0.05 + e * 0.035, { color: '#c8782e', rz: -0.3 });
+      }
+      k.group = 'cat-tail';
       k.geometry('painted', new THREE.TorusGeometry(0.11, 0.02, 6, 16, Math.PI * 1.1).rotateX(Math.PI / 2), -0.02, -0.02, 0.02, { color: '#2e2622' });
     });
+    k.group = 'static';
     shadow(p.x, p.z, 0.7, 0.4);
   }
 

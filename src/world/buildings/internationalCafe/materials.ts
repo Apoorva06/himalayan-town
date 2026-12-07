@@ -189,27 +189,27 @@ function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D)
 }
 
 /**
- * Lettering for the café's wooden signboard (the board itself is part of the shell): gilded letters cut into the wood, with a
- * dark inner shadow and a fine flourish. The background is transparent, so the real carved board shows through.
+ * The café's signboard face (the carved board itself is part of the shell). Option A, chosen 5 Dec 2026: a deep bottle-green
+ * painted panel with a thin gilt border, gilt letters with a dark cut shadow, and the small line in cream. The classic
+ * European café sign; the green answers the sage inside and stands apart from the timber facade (the earlier gilt-on-wood
+ * letters disappeared into the board). Outside the panel the texture is transparent, so the carved frame shows round it.
  */
 export function signTexture(): THREE.CanvasTexture {
   const t = canvasTexture(1024, 176, (c) => {
     c.clearRect(0, 0, 1024, 176);
+    // the painted panel: bottle green, a little lighter at the top (old paint catching the sky), and its gilt line
+    const paint = c.createLinearGradient(0, 14, 0, 162);
+    paint.addColorStop(0, '#24443a'); paint.addColorStop(1, '#1a3129');
+    c.fillStyle = paint; c.beginPath(); c.roundRect(22, 14, 980, 148, 10); c.fill();
+    c.strokeStyle = '#c9a55a'; c.lineWidth = 4; c.beginPath(); c.roundRect(34, 24, 956, 128, 7); c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = 'italic 600 92px Georgia, "Palatino Linotype", "Book Antiqua", serif';
-    // the cut: a dark shadow offset down-right, then a light edge up-left, then the gilt face
-    c.fillStyle = 'rgba(20, 10, 4, 0.85)'; c.fillText('International Café', 515, 84);
-    c.fillStyle = 'rgba(255, 236, 190, 0.55)'; c.fillText('International Café', 509, 78);
-    const gold = c.createLinearGradient(0, 40, 0, 120);
-    gold.addColorStop(0, '#f3d79a'); gold.addColorStop(0.5, '#c99a4b'); gold.addColorStop(1, '#8f6327');
-    c.fillStyle = gold; c.fillText('International Café', 512, 81);
-    // a small flourish and dots either side of a line of smaller text
-    c.strokeStyle = '#c99a4b'; c.lineWidth = 3;
-    for (const sx of [-1, 1]) {
-      c.beginPath(); c.moveTo(512 + sx * 150, 146); c.bezierCurveTo(512 + sx * 250, 132, 512 + sx * 320, 160, 512 + sx * 420, 140); c.stroke();
-    }
-    c.font = '600 26px Georgia, serif'; c.fillStyle = '#e8c887';
-    c.fillText('COFFEE  ·  CAKE  ·  STORIES', 512, 146);
+    c.font = 'italic 600 88px Georgia, "Palatino Linotype", "Book Antiqua", serif';
+    c.fillStyle = 'rgba(0, 0, 0, 0.6)'; c.fillText('International Café', 515, 80);
+    const gold = c.createLinearGradient(0, 40, 0, 115);
+    gold.addColorStop(0, '#fff1c4'); gold.addColorStop(0.45, '#e9bf62'); gold.addColorStop(1, '#b8842f');
+    c.fillStyle = gold; c.fillText('International Café', 512, 77);
+    c.font = '600 24px Georgia, serif'; c.fillStyle = '#efe3cc';
+    c.fillText('COFFEE  ·  CAKE  ·  STORIES', 512, 140);
   });
   t.premultiplyAlpha = false;
   return t;

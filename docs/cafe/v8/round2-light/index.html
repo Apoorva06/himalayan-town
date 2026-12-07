@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International café · round 2, step 1: light</title>
+<style>
+  body { margin: 0; background: #f4efe6; color: #2b241d; font: 15px/1.5 Georgia, serif; }
+  main { max-width: 1500px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-weight: normal; font-size: 28px; margin: 0 0 6px; }
+  h2 { font-weight: normal; font-size: 20px; margin: 0 0 10px; }
+  .sub, figcaption, li { font: 13.5px/1.5 system-ui, sans-serif; color: #6d6256; }
+  section { border-top: 1px solid #d9cfbf; padding: 20px 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  figure { margin: 0; } img { width: 100%; display: block; border-radius: 4px; }
+  @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body><main>
+<h1>Round 2, step 1: light with contrast</h1>
+<p class="sub">5 December 2026 · same six fixed views as round 1, left before, right after · <a href="../round1/index.html">round 1 against the references</a> · live: <a href="http://localhost:5230/">localhost:5230</a> (compare settings with <code>?fill=0.62&amp;lamps=0.5&amp;range=10</code>, close to round 1)</p>
+<ul>
+  <li><b>A bug fixed:</b> lamp shades sent their light upwards. The counter pendants and the chandelier lit the ceiling above them and left the counter and table dim. Now the light goes down, as from a real shade.</li>
+  <li><b>Each lamp has a reach.</b> Its pool fades to nothing within about 1.5 to 3 m, so lamps make pools instead of adding up to an even wash.</li>
+  <li><b>Less even fill</b> (half of round 1), so corners, the ceiling between beams and the far walls fall into soft shadow. The lamps are twice as strong to keep the lit places bright.</li>
+  <li>The map sconces now wash the wall up and down; the counter pendants are stronger, so the coffee counter is a lit focal point.</li>
+  <li>No extra cost: the same draw calls and triangles; the lamps are still not three.js lights.</li>
+  <li>Not yet: soft shadows cast by furniture, and light bouncing off the cream walls. That needs the Blender bake; I'd like your view on this step first.</li>
+</ul>
+<section><h2>Entrance</h2><div class="pair"><figure><img src="../round1/entrance.png" alt="Entrance, round 1"><figcaption>Round 1: even light everywhere</figcaption></figure><figure><img src="entrance.png" alt="Entrance, round 2"><figcaption>Round 2: lamps make pools, corners fall into shadow</figcaption></figure></div></section>
+<section><h2>Fireplace lounge</h2><div class="pair"><figure><img src="../round1/lounge.png" alt="Fireplace lounge, round 1"><figcaption>Round 1: even light everywhere</figcaption></figure><figure><img src="lounge.png" alt="Fireplace lounge, round 2"><figcaption>Round 2: lamps make pools, corners fall into shadow</figcaption></figure></div></section>
+<section><h2>Social table</h2><div class="pair"><figure><img src="../round1/social.png" alt="Social table, round 1"><figcaption>Round 1: even light everywhere</figcaption></figure><figure><img src="social.png" alt="Social table, round 2"><figcaption>Round 2: lamps make pools, corners fall into shadow</figcaption></figure></div></section>
+<section><h2>Window seating</h2><div class="pair"><figure><img src="../round1/window.png" alt="Window seating, round 1"><figcaption>Round 1: even light everywhere</figcaption></figure><figure><img src="window.png" alt="Window seating, round 2"><figcaption>Round 2: lamps make pools, corners fall into shadow</figcaption></figure></div></section>
+<section><h2>Piano corner</h2><div class="pair"><figure><img src="../round1/piano.png" alt="Piano corner, round 1"><figcaption>Round 1: even light everywhere</figcaption></figure><figure><img src="piano.png" alt="Piano corner, round 2"><figcaption>Round 2: lamps make pools, corners fall into shadow</figcaption></figure></div></section>
+<section><h2>Café counter</h2><div class="pair"><figure><img src="../round1/counter.png" alt="Café counter, round 1"><figcaption>Round 1: even light everywhere</figcaption></figure><figure><img src="counter.png" alt="Café counter, round 2"><figcaption>Round 2: lamps make pools, corners fall into shadow</figcaption></figure></div></section>
+</main></body></html>

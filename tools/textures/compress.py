@@ -48,6 +48,8 @@ def tool(name):
 def toktx_args(setting, colour, flip=True):
     # flip: tiling textures are loaded upright like the JPEGs (flipY); glTF atlases are not flipped
     args = ['--t2', '--genmipmap', '--assign_oetf', 'srgb' if colour else 'linear']
+    if setting.get('filter'):
+        args += ['--filter', setting['filter']]
     if flip:
         args.append('--lower_left_maps_to_s0t0')
     if setting['encode'] == 'etc1s':
@@ -76,7 +78,9 @@ def compress_textures(settings, out_root, only=None):
         if only and jpg.parent.name not in only:
             continue
         kind = jpg.stem.split('_')[-2]  # color / normal / orm
-        setting = settings['colour' if kind == 'color' else kind]
+        role = 'colour' if kind == 'color' else kind
+        # per-set overrides (compression.json textures.sets): e.g. stone-grey's normal map as UASTC (6 Dec 2026)
+        setting = settings.get('sets', {}).get(jpg.parent.name, {}).get(role) or settings[role]
         jobs.append((jpg, out_root / jpg.parent.name / (jpg.stem + '.ktx2'), setting, kind == 'color'))
     with ThreadPoolExecutor(max_workers=4) as pool:
         return sum(pool.map(lambda job: encode(*job), jobs))

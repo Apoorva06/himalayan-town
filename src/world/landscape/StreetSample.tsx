@@ -15,7 +15,6 @@ import { VegetationField, type Placement } from '../vegetation/library/field';
 import { vegUniforms } from '../vegetation/library/material';
 import { VEG_SETTINGS } from '../vegetation/library/catalogue';
 import { createTownMaterial } from '../../materials';
-import { DECODER_PATH } from '../town/houseAssets';
 import { groundY } from '../terrain/terrain';
 import { streetSample } from './sample';
 import { useSettings } from '../../app/settings/store';
@@ -45,7 +44,7 @@ function Vegetation() {
   useEffect(() => {
     let live = true;
     const species = [...new Set(samplePlacements(() => 0).map((p) => p.item.split('_')[0]))];
-    libOnce ??= loadVegetation(gl, species, { transcoderPath: DECODER_PATH });
+    libOnce ??= loadVegetation(gl, species);
     sampleStats.status = 'loading';
     libOnce.then((l) => { sampleStats.status = 'loaded'; sampleStats.loadMs = Math.round(l.loadMs); if (live) setLib(l); })
       .catch((e) => { sampleStats.status = `failed: ${(e as Error).message}`; console.warn('vegetation library failed', e); });

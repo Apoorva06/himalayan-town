@@ -90,7 +90,8 @@ for (const [k, geo] of Object.entries(FLOWER_GEOMETRY)) KINDS[k] = { mat: FLOWER
 /** Material key of a kind (the ~snow variants use the snow-dusted crochet). */
 export function kindMaterial(kind: string): string {
   const [base, variant] = kind.split('~');
-  if (base === 'fl-rose') return variant ? 'roseCard' : 'roseFace';   // the photo rose (CC0): crossed cards far, camera-facing close
+  if (base === 'fl-rose' || base === 'fl-bud') return variant ? 'roseCard' : 'roseFace';   // the photo rose (CC0); buds are small roses
+  if (base === 'fl-five' || base === 'fl-harsingar') return variant ? 'fiveCard' : 'fiveFace';   // the photo five-petal flower (CC BY 2.0)
   return variant === 'snow' ? 'crochetSnow' : KINDS[base].mat;   // '~lite': same material, lighter geometry
 }
 

@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-05T18:22:32.175Z",
+  "cases": [
+    {
+      "quality": "high",
+      "anim": false,
+      "fps": 36,
+      "fpsMin": 29,
+      "animCpuMs": null,
+      "lights": 24
+    },
+    {
+      "quality": "high",
+      "anim": true,
+      "fps": 34,
+      "fpsMin": 31,
+      "animCpuMs": 0.025,
+      "lights": 24
+    },
+    {
+      "quality": "low",
+      "anim": false,
+      "fps": 32,
+      "fpsMin": 29,
+      "animCpuMs": null,
+      "lights": 24
+    },
+    {
+      "quality": "low",
+      "anim": true,
+      "fps": 30,
+      "fpsMin": 28,
+      "animCpuMs": 0.004,
+      "lights": 24
+    }
+  ],
+  "walk": [
+    {
+      "quality": "high",
+      "anim": false,
+      "lightCounts": [
+        24
+      ]
+    },
+    {
+      "quality": "high",
+      "anim": true,
+      "lightCounts": [
+        24
+      ]
+    },
+    {
+      "quality": "low",
+      "anim": false,
+      "lightCounts": [
+        24
+      ]
+    },
+    {
+      "quality": "low",
+      "anim": true,
+      "lightCounts": [
+        24
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@
  */
 import { groundY } from '../terrain/terrain';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { qualityNow } from '../../app/settings/quality';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { chooseLod, LOD_SCALE, lookFor, seedFor, type HouseModel, type TownBuilding } from './layout';
@@ -174,12 +175,12 @@ export function HouseBatches() {
   const frame = useMemo(() => ({ n: 0 }), []);
   useFrame(() => {
     if (frame.n++ % 4 !== 0) return; // LOD choice 15 times a second is plenty at walking speed
-    const levels = [0, 0, 0];
+    const levels = [0, 0, 0], lodScale = qualityNow().lodScale; // the picture quality setting (fix 8)
     for (const batch of live.current) {
       let changed = batch.levels.includes(-1);
       batch.members.forEach((b, i) => {
         const d = Math.hypot(camera.position.x - b.x, camera.position.y - 3, camera.position.z - b.z);
-        const next = lodOverride.level ?? chooseLod(d, Math.max(0, batch.levels[i]), LOD_SCALE[b.model as HouseModel]);
+        const next = lodOverride.level ?? chooseLod(d, Math.max(0, batch.levels[i]), LOD_SCALE[b.model as HouseModel] * lodScale);
         if (next !== batch.levels[i]) { batch.levels[i] = next; changed = true; }
         levels[next]++;
       });

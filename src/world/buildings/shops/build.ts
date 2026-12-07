@@ -75,7 +75,13 @@ function paint(c: string): string {
 }
 
 /** Builds one shop (close and far versions) in its local frame. */
-export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
+/**
+ * Options for the stone study (stoneTest.ts): courseUV gives each stone course its own part of the texture (the shipped
+ * walls repeat the same band on every course); neutralStone uses grey course tints instead of the warm beige ones.
+ */
+export interface BuildOptions { courseUV?: boolean; neutralStone?: boolean }   // both on by default (the chosen stones); the study's A turns them off
+
+export function buildShop(id: string, stateIn?: ShopState, opts: BuildOptions = {}): BuiltShop {
   const s = getShop(id), state = resolveState(id, stateIn), f = stateFeatures(state);
   const d = dims(s), { W, hw, hd, T, P, CF, counterH, lintelY, beamY, G, E, openX } = d;
   const st = s.style, r = rng(st.seed);
@@ -106,6 +112,7 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
     return low * deep * corner;
   };
   const add = (g: THREE.BufferGeometry, mat: string, tint = '#ffffff', group: Group = 'shell', bake = true) => k.add(group, mat, g, tint, bake);
+  const stoneJitter = { h: (r() - 0.5) * 0.02, s: (r() - 0.5) * 0.04, l: (r() - 0.5) * 0.04 };
   const jit = (a: number) => (r() - 0.5) * 2 * a;
   const warmWood = ['#ffffff', '#f2e6d8', '#e8dccb'];
 
@@ -123,9 +130,15 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
   }
   for (const [y0, y1, kind] of courses) {
     if (kind === 'stone') {
-      const tint = ['#e6e0d6', '#d9d2c6', '#ece4d8'][Math.floor(r() * 3)];
-      for (const sx of [-1, 1]) add(block(sx > 0 ? hw - T : -hw, sx > 0 ? hw : -hw + T, y0, y1, -hd, CF - 0.12), 'stone', tint);
-      add(block(-hw + T, hw - T, y0, y1, -hd, -hd + T), 'stone', tint);
+      // neutral grey course tints with a per-building jitter (two shops with the same stone never look copied)
+      const base = new THREE.Color((opts.neutralStone === false ? ['#e6e0d6', '#d9d2c6', '#ece4d8'] : ['#d6d6d4', '#cbc9c5', '#dedcd8'])[Math.floor(r() * 3)]);
+      const tint = '#' + base.offsetHSL(stoneJitter.h, stoneJitter.s, stoneJitter.l + jit(0.02)).getHexString();
+      const course = (g: THREE.BufferGeometry) => {
+        if (opts.courseUV !== false) { const uv = g.getAttribute('uv') as THREE.BufferAttribute, du = r() * 5, dv = r() * 5; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv); }
+        return g;
+      };
+      for (const sx of [-1, 1]) add(course(block(sx > 0 ? hw - T : -hw, sx > 0 ? hw : -hw + T, y0, y1, -hd, CF - 0.12)), 'stone', tint);
+      add(course(block(-hw + T, hw - T, y0, y1, -hd, -hd + T)), 'stone', tint);
     } else {
       // beams proud of the stone by 3 cm; their ends cross out at the corners by about 10 cm
       const over = 0.1 + jit(0.03), tint = warmWood[Math.floor(r() * 3)];
@@ -210,11 +223,8 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
       add(block(cx - winW / 2 - 0.08, cx + winW / 2 + 0.08, winY + winH / 2, winY + winH / 2 + 0.1, wallZ - 0.02, wallZ + 0.06), 'carved');
       add(block(cx - winW / 2 - 0.06, cx + winW / 2 + 0.06, winY - winH / 2 - 0.07, winY - winH / 2, wallZ - 0.02, wallZ + 0.1), 'carved');
       for (const x of [cx - winW / 2 - 0.04, cx + winW / 2 + 0.04]) add(block(x - 0.04, x + 0.04, winY - winH / 2, winY + winH / 2, wallZ - 0.02, wallZ + 0.04), 'carved');
-      if (st.loft === 'lattice') lattice.push({ x: cx, y: winY, z: wallZ - 0.035, w: winW, h: winH });   // pinjrakari (Shop.tsx)
-      else {
-        for (let i = 1; i < 4; i++) add(block(cx - winW / 2 + (winW * i) / 4 - 0.015, cx - winW / 2 + (winW * i) / 4 + 0.015, winY - winH / 2, winY + winH / 2, wallZ - 0.04, wallZ - 0.01), 'timberDark');
-        add(block(cx - winW / 2, cx + winW / 2, winY - 0.015, winY + 0.015, wallZ - 0.04, wallZ - 0.01), 'timberDark');
-      }
+      // no bars across the upper windows (user, 7 Dec 2026: "remove bars from the shops"): no pinjrakari lattice, no glazing
+      // bars; the window is clear, framed by its carved surround, and its warm glow reads from the street
       setBevel(0);
       add(block(cx - winW / 2 - 0.06, cx + winW / 2 + 0.06, winY - winH / 2 + 0.005, winY - winH / 2 + 0.05, wallZ, wallZ + 0.12), 'snow', '#ffffff', 'snow');
       // a winter flower box under the upper windows (evergreen sprigs, red berries); the garden has its own
@@ -433,9 +443,9 @@ export function buildShop(id: string, stateIn?: ShopState): BuiltShop {
     for (const [ax, az, bx, bz] of panes) {
       const len = Math.hypot(bx - ax, bz - az), ang = Math.atan2(bz - az, bx - ax), mx = (ax + bx) / 2, mz = (az + bz) / 2;
       add(quad(len, y1 - y0, 0, 0, 0).rotateY(-ang).translate(mx, (y0 + y1) / 2, mz), 'glass', '#ffffff', 'interior', false);
-      const cols = Math.max(1, Math.round(len / (bay ? 0.32 : 0.26))), rows = bay ? 3 : 4;
-      for (let i = 0; i <= cols; i++) add(block(-0.018, 0.018, y0, y1, -0.03, 0.03).rotateY(-ang).translate(ax + ((bx - ax) * i) / cols, 0, az + ((bz - az) * i) / cols), 'carved', doorPaint, 'interior');
-      for (let j = 0; j <= rows; j++) { const yy = y0 + ((y1 - y0) * j) / rows; add(block(-len / 2, len / 2, yy - 0.015, yy + 0.015, -0.03, 0.03).rotateY(-ang).translate(mx, 0, mz), 'carved', doorPaint, 'interior'); }
+      // only the pane's frame (its edges), no glazing bars across it (user, 7 Dec 2026): the goods read from the street
+      for (const i of [0, 1]) add(block(-0.025, 0.025, y0, y1, -0.03, 0.03).rotateY(-ang).translate(ax + (bx - ax) * i, 0, az + (bz - az) * i), 'carved', doorPaint, 'interior');
+      for (const yy of [y0, y1]) add(block(-len / 2, len / 2, yy - 0.02, yy + 0.02, -0.03, 0.03).rotateY(-ang).translate(mx, 0, mz), 'carved', doorPaint, 'interior');
     }
     if (bay) {
       // the bay's sill and little roof, with snow

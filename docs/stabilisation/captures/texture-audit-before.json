@@ -1,0 +1,268 @@
+{
+ "materials": 832,
+ "noMip": {
+  "town / shops_crochet .alphaMap": {
+   "compressed": false,
+   "mips": 0,
+   "minFilter": 1003,
+   "size": 128
+  }
+ },
+ "alpha": {
+  "town / far_cottage_a:warm-welcoming-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_house_2f_a:heritage-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_house_2f_a:warm-welcoming-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_cottage_a:winter-cottage": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / kit_produce": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_farmhouse_garden:heritage-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_granary_a:heritage-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_granary_a:warm-welcoming-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_granary_a:winter-cottage": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / far_tower_a:heritage-house": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-chitthi_ghar / MeshStandardMaterial": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-chitthi_ghar / shawl-charcoal": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-chitthi_ghar / shawl-sage": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-chitthi_ghar / shawl-madder": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-fortune_cabin / hof_pinjrakari": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-fortune_cabin / hof_fringe": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-mountain_table / fir_sprigs": {
+   "alphaTest": 0.45,
+   "a2c": false
+  },
+  "venue-mountain_table / MeshStandardMaterial": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-kashmiri_hall / web_chinar_twigs": {
+   "alphaTest": 0.5,
+   "a2c": true
+  },
+  "venue-kashmiri_hall / web_leaf_chinar": {
+   "alphaTest": 0.5,
+   "a2c": true
+  },
+  "venue-kashmiri_hall / web_carpet_fringe": {
+   "alphaTest": 0.5,
+   "a2c": true
+  },
+  "venue-kashmiri_hall / web_pinjrakari": {
+   "alphaTest": 0.02,
+   "a2c": false
+  },
+  "venue-kashmiri_hall / web_santoor_strings": {
+   "alphaTest": 0.5,
+   "a2c": true
+  },
+  "venue-kashmiri_hall / web_walnut_fretwork": {
+   "alphaTest": 0.5,
+   "a2c": true
+  },
+  "venue-international_cafe / foliage": {
+   "alphaTest": 0.45,
+   "a2c": false
+  },
+  "venue-international_cafe / fir": {
+   "alphaTest": 0.45,
+   "a2c": false
+  },
+  "venue-international_cafe / potted_plant_02_leaves": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "venue-international_cafe / MeshStandardMaterial": {
+   "alphaTest": 0.05,
+   "a2c": false
+  },
+  "town / shops_lace": {
+   "alphaTest": 0.4,
+   "a2c": false
+  },
+  "town / MeshStandardMaterial": {
+   "alphaTest": 0.45,
+   "a2c": false
+  },
+  "town / fingerpost_arm": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / shops_fringe": {
+   "alphaTest": 0.45,
+   "a2c": false
+  },
+  "town / shops_crochet": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / shops_rose_card": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / shops_five_card": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / shops_rose_face": {
+   "alphaTest": 0.5,
+   "a2c": false
+  },
+  "town / shops_five_face": {
+   "alphaTest": 0.5,
+   "a2c": false
+  }
+ },
+ "lowAniso": {
+  "town / far_cottage_a:warm-welcoming-house .map": 1,
+  "town / far_house_2f_a:heritage-house .map": 1,
+  "town / far_house_2f_a:warm-welcoming-house .map": 1,
+  "town / far_cottage_a:winter-cottage .map": 1,
+  "town / kit_produce .map": 1,
+  "town / far_farmhouse_garden:heritage-house .map": 1,
+  "town / far_granary_a:heritage-house .map": 1,
+  "town / far_granary_a:warm-welcoming-house .map": 1,
+  "town / far_granary_a:winter-cottage .map": 1,
+  "town / far_tower_a:heritage-house .map": 1,
+  "venue-chitthi_ghar / brass_diya_lantern .map": 1,
+  "venue-chitthi_ghar / brass_diya_lantern_glass .map": 1,
+  "venue-chitthi_ghar / brass_diya_lantern_flame .map": 1,
+  "venue-chitthi_ghar / Armchair_01 .map": 1,
+  "venue-chitthi_ghar / wicker_basket_01 .map": 1,
+  "venue-fortune_cabin / hof_fringe .map": 1,
+  "venue-fortune_cabin / mithu_body .map": 1,
+  "venue-fortune_cabin / mithu_wing .map": 1,
+  "venue-fortune_cabin / hof_window_light .map": 1,
+  "venue-fortune_cabin / MeshBasicMaterial .map": 1,
+  "venue-fortune_cabin / material_0 .map": 1,
+  "venue-mountain_table / Lantern_01_brass .map": 1,
+  "venue-mountain_table / Lantern_01_glass .map": 1,
+  "venue-mountain_table / metal_jug .map": 1,
+  "venue-mountain_table / dining_chair_02 .map": 1,
+  "venue-mountain_table / painted_wooden_chair_01 .map": 1,
+  "venue-mountain_table / wooden_stool_02 .map": 1,
+  "venue-mountain_table / wooden_stool_01 .map": 1,
+  "venue-mountain_table / Armchair_01 .map": 1,
+  "venue-mountain_table / round_wooden_table_01 .map": 1,
+  "venue-mountain_table / tea_set_01 .map": 1,
+  "venue-mountain_table / chinese_tea_table .map": 1,
+  "venue-mountain_table / seadogs_compass .map": 1,
+  "venue-mountain_table / carved_wooden_plate .map": 1,
+  "venue-mountain_table / postcard_set_01 .map": 1,
+  "venue-mountain_table / vintage_oil_lamp_glass .map": 1,
+  "venue-mountain_table / vintage_oil_lamp .map": 1,
+  "venue-mountain_table / vintage_oil_lamp_flame .map": 1,
+  "venue-mountain_table / brass_diya_lantern .map": 1,
+  "venue-mountain_table / brass_diya_lantern_glass .map": 1,
+  "venue-mountain_table / brass_diya_lantern_flame .map": 1,
+  "venue-mountain_table / jug_01 .map": 1,
+  "venue-mountain_table / brass_pot_01 .map": 1,
+  "venue-mountain_table / wicker_basket_01 .map": 1,
+  "venue-mountain_table / MeshBasicMaterial .map": 1,
+  "venue-international_cafe / salon-books .map": 1,
+  "venue-international_cafe / round_wooden_table_01 .map": 1,
+  "venue-international_cafe / Scene_-_Root .map": 1,
+  "venue-international_cafe / moka-pot-material1 .map": 1,
+  "venue-international_cafe / seadogs_compass .map": 1,
+  "venue-international_cafe / Chandelier_02 .map": 1,
+  "venue-international_cafe / Sofa_01 .map": 1,
+  "venue-international_cafe / GreenChair_01 .map": 1,
+  "venue-international_cafe / chinese_tea_table .map": 1,
+  "venue-international_cafe / lambert1 .map": 1,
+  "venue-international_cafe / side_table_tall_01 .map": 1,
+  "venue-international_cafe / brass_pot_01 .map": 1,
+  "venue-international_cafe / mantel_clock_01 .map": 1,
+  "venue-international_cafe / mantel_clock_01_glass .map": 1,
+  "venue-international_cafe / brass_candleholders_03 .map": 1,
+  "venue-international_cafe / brass_candleholders_flame .map": 1,
+  "venue-international_cafe / brass_candleholders_02 .map": 1,
+  "venue-international_cafe / brass_candleholders_candles .map": 1,
+  "venue-international_cafe / brass_candleholders_01 .map": 1,
+  "venue-international_cafe / antique_ceramic_vase_01 .map": 1,
+  "venue-international_cafe / fancy_picture_frame_01 .map": 1,
+  "venue-international_cafe / fancy_picture_frame_01_canvas .map": 1,
+  "venue-international_cafe / brass_diya_lantern .map": 1,
+  "venue-international_cafe / brass_diya_lantern_glass .map": 1,
+  "venue-international_cafe / brass_diya_lantern_flame .map": 1,
+  "venue-international_cafe / throw_pillows_01 .map": 1,
+  "venue-international_cafe / Armchair_01 .map": 1,
+  "venue-international_cafe / lambert7 .map": 1,
+  "venue-international_cafe / Ottoman_01 .map": 1,
+  "venue-international_cafe / potted_plant_02_pot .map": 1,
+  "venue-international_cafe / potted_plant_02_leaves .map": 1,
+  "venue-international_cafe / vintage_cabinet_01_b .map": 1,
+  "venue-international_cafe / vintage_cabinet_01_a .map": 1,
+  "venue-international_cafe / wooden_stool_01 .map": 1,
+  "venue-international_cafe / wgsby-cm1-mat .map": 1,
+  "venue-international_cafe / Coffee_Grinder .map": 1,
+  "venue-international_cafe / jug_01 .map": 1,
+  "venue-international_cafe / carrot_cake .map": 1,
+  "venue-international_cafe / croissant .map": 1,
+  "venue-international_cafe / ruchka_derevo .map": 1,
+  "venue-international_cafe / koltso .map": 1,
+  "venue-international_cafe / turka .map": 1,
+  "venue-international_cafe / ceramic_vase_02 .map": 1,
+  "venue-international_cafe / brass_vase_03 .map": 1,
+  "venue-international_cafe / postcard_set_01 .map": 1,
+  "venue-international_cafe / painted_wooden_chair_01 .map": 1,
+  "venue-international_cafe / stream_water .map": 1,
+  "venue-temple / brass_diya_lantern .map": 1,
+  "venue-temple / brass_diya_lantern_glass .map": 1,
+  "venue-temple / brass_diya_lantern_flame .map": 1,
+  "venue-temple / SpriteMaterial .map": 1,
+  "town / shops_glow_halo .map": 1,
+  "town / shops_glow_flat .map": 1,
+  "town / shops_steam .map": 1,
+  "town / shops_lace .map": 1,
+  "town / MeshBasicMaterial .map": 1,
+  "town / SpriteMaterial .map": 1,
+  "town / MeshStandardMaterial .map": 1,
+  "town / PointsMaterial .map": 1,
+  "town / shops_fringe .map": 1
+ }
+}

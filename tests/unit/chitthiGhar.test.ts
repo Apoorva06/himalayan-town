@@ -30,7 +30,8 @@ function reachable(step = 0.05) {
 describe('The Letter House — Chitthi Ghar', { timeout: 180000 }, () => {
   it('builds, with the parts the brief asks for', () => {
     const b = built();
-    expect([...b.parts.keys()].sort()).toEqual(['ceil', 'fire', 'porch', 'roof', 'static', 'wallE', 'wallN', 'wallS', 'wallW', 'writer']);
+    // the cat's parts are their own groups so the animation layer can let it breathe (src/anim/town/cat.ts)
+    expect([...b.parts.keys()].sort()).toEqual(['cat-body', 'cat-cushion', 'cat-ear-l', 'cat-ear-r', 'cat-head', 'cat-tail', 'ceil', 'fire', 'porch', 'roof', 'static', 'wallE', 'wallN', 'wallS', 'wallW', 'writer']);
     // ready for shared systems: an anchor for the animated fire, its own flames separable, cool window light, local lights
     expect(b.fireAnchor.width).toBeGreaterThan(0.5);
     expect(b.parts.get('fire')!.has('fire')).toBe(true);
