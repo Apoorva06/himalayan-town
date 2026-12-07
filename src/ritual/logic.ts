@@ -9,8 +9,12 @@ export type Vec3 = [number, number, number];
 /** One tier of the stand-in fir: a cone from y0 (base) to y0 + height, base radius `radius`. */
 export interface FirTier { y0: number; height: number; radius: number }
 
-/** The tree shape the placement needs. The vegetation library's silver fir can supply its own tiers later. */
-export interface TreeShape { tiers: FirTier[]; trunkRadius: number }
+/**
+ * The tree shape the placement needs. The vegetation library's fir supplies its own tiers plus `samples`: real points on
+ * its foliage (crown: spray centres and bough tips; reach: low bough points a standing visitor can tie a ribbon to).
+ * With samples, wishes sit on the real boughs; without, on the cone tiers (the POC stand-in).
+ */
+export interface TreeShape { tiers: FirTier[]; trunkRadius: number; samples?: { crown: WishSlot[]; reach: WishSlot[] } }
 
 export interface WishSlot { position: Vec3; normal: Vec3; tier: number }
 
@@ -48,6 +52,7 @@ export function tierRadiusAt(t: FirTier, y: number): number {
  * pushed slightly outside the needles so it is visible. The weighting by radius keeps the density even.
  */
 function sampleSlot(tree: TreeShape, r: () => number, minY: number, maxY: number): WishSlot | null {
+  if (tree.samples?.crown.length) return jitterSample(tree.samples.crown, r, 0.22, 0.16, minY, maxY);
   const weights = tree.tiers.map((t) => t.radius * t.height);
   const total = weights.reduce((a, b) => a + b, 0);
   let pick = r() * total, i = 0;
@@ -65,6 +70,18 @@ function sampleSlot(tree: TreeShape, r: () => number, minY: number, maxY: number
     normal: [Math.cos(a) / len, slope / len, Math.sin(a) / len],
     tier: i,
   };
+}
+
+/** A random sample point moved up to `side` metres sideways (around the trunk) and `rise` metres up or down. */
+function jitterSample(samples: WishSlot[], r: () => number, side: number, rise: number, minY: number, maxY: number): WishSlot | null {
+  const s = samples[Math.floor(r() * samples.length)];
+  const [x, y, z] = s.position;
+  const rad = Math.hypot(x, z), a = Math.atan2(z, x) + ((r() - 0.5) * 2 * side) / Math.max(rad, 0.3);
+  const ny = Math.min(maxY, Math.max(minY, y + (r() - 0.5) * 2 * rise));
+  if (ny < minY || ny > maxY) return null;
+  const turn = a - Math.atan2(z, x), c = Math.cos(turn), sn = Math.sin(turn);
+  const n = s.normal;
+  return { position: [Math.cos(a) * rad, ny, Math.sin(a) * rad], normal: [n[0] * c - n[2] * sn, n[1], n[0] * sn + n[2] * c], tier: s.tier };
 }
 
 export interface PlaceOptions { spacing?: number; seed?: number; minY?: number; maxY?: number; tries?: number }
@@ -110,6 +127,11 @@ export function placeRibbons(count: number, tree: TreeShape, opts: { spacing?: n
   while (slots.length < count) {
     let placed = false;
     for (let k = 0; k < tries && !placed; k++) {
+      if (tree.samples?.reach.length) { // the real fir: its own low bough tips within reach
+        const s = jitterSample(tree.samples.reach, r, 0.45, 0.2, REACH.minY, REACH.maxY)!;
+        if (slots.every((o) => dist(o.position, s.position) >= spacing)) { slots.push(s); placed = true; }
+        continue;
+      }
       const a = r() * Math.PI * 2;
       const y = REACH.minY + (REACH.maxY - REACH.minY) * r();
       const rad = rim - (y - REACH.minY) * 0.6 + 0.06;

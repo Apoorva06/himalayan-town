@@ -67,9 +67,11 @@ export function swayAngles(t: number, phase: number, def: SwayDef, wind: number,
 
 /** Flame or lamp flicker multiplier around `base`: smooth noise with a rare deeper dip. Never below 0.5. */
 export function flicker(t: number, seed: number, def: FlickerDef): number {
-  const n = 0.6 * noise1(t * def.speed, seed) + 0.3 * noise1(t * def.speed * 2.9, seed + 3) + 0.1 * noise1(t * def.speed * 7.1, seed + 9)
-  const dip = noise1(t * 0.31, seed + 17) > 0.86 ? 0.5 : 1
-  return Math.max(0.5, def.base + def.depth * (n - 0.5) * 2 * dip)
+  // breathing, not blinking (stabilisation, 7 Dec 2026): two slow noises (no fast component) and a smooth, gentle dip
+  // (it used to switch the depth in one step, which pulsed whole rooms lit by these lights)
+  const n = 0.7 * noise1(t * def.speed, seed) + 0.3 * noise1(t * def.speed * 2.3, seed + 3)
+  const g = noise1(t * 0.23, seed + 17), dip = 1 - 0.3 * Math.min(1, Math.max(0, (g - 0.82) / 0.15))
+  return Math.max(0.7, def.base + def.depth * (n - 0.5) * 2 * dip)
 }
 
 export function bob(t: number, phase: number, def: BobDef): number {

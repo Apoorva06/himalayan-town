@@ -37,8 +37,9 @@ export function itemsOfRound(round: number, catalogue: VegCatalogue = VEG_CATALO
   return Object.values(catalogue.species).filter((s) => s.round === round).flatMap((s) => s.items.map((i) => i.id));
 }
 
+/** Review rounds. Round 0 holds hero specimens built for landmarks (the square's Christmas fir and wishing cherry): not a round. */
 export function roundsOf(catalogue: VegCatalogue = VEG_CATALOGUE): number[] {
-  return [...new Set(Object.values(catalogue.species).map((s) => s.round))].sort();
+  return [...new Set(Object.values(catalogue.species).map((s) => s.round))].filter((r) => r > 0).sort();
 }
 
 export function statusOf(itemId: string, review: Record<string, ReviewStatus> = VEG_REVIEW): ReviewStatus {

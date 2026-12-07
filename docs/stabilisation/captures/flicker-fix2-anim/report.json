@@ -1,0 +1,30 @@
+{
+ "square": {
+  "still": 16.64,
+  "creep": 17.3
+ },
+ "fir": {
+  "still": 9.23,
+  "creep": 27.51
+ },
+ "fir close": {
+  "still": 2.93,
+  "creep": 44.79
+ },
+ "wishing tree": {
+  "still": 4.95,
+  "creep": 60.07
+ },
+ "lane Poets' walk (square to the literary café)": {
+  "still": 0.89,
+  "creep": 17.47
+ },
+ "lane West path (bookshop, Kashmiri hall, bonfire)": {
+  "still": 0.58,
+  "creep": 47.98
+ },
+ "lane Café lane (square to the International café)": {
+  "still": 1.75,
+  "creep": 6.85
+ }
+}

@@ -13,9 +13,11 @@ export interface Settings {
   assistedWalking: boolean;
   /** Gentle help along roads while holding forward (part of assisted walking). */
   roadHelp: boolean;
+  /** Keep walking after a click-to-walk arrives or the keys are released (stop with S, E or a click on the avatar). */
+  keepWalking: boolean;
 }
 
-export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close', assistedWalking: true, roadHelp: true };
+export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close', assistedWalking: true, roadHelp: true, keepWalking: true };
 
 /** Returns valid settings from untrusted input, falling back to defaults field by field. */
 export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Settings {
@@ -33,5 +35,6 @@ export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Setting
     cameraMode: v.cameraMode === 'close' || v.cameraMode === 'first' || v.cameraMode === 'overhead' ? v.cameraMode : fallback.cameraMode,
     assistedWalking: bool(v.assistedWalking, fallback.assistedWalking),
     roadHelp: bool(v.roadHelp, fallback.roadHelp),
+    keepWalking: bool(v.keepWalking, fallback.keepWalking),
   };
 }

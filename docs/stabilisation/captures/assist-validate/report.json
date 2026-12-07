@@ -5,202 +5,202 @@
    "routeFound": true,
    "arrived": true,
    "miss": 0.27,
-   "seconds": 29.552,
-   "pathMs": 20.3
+   "seconds": 34.631,
+   "pathMs": 33
   },
   {
    "name": "chitthiGhar/front: inside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.28,
-   "seconds": 2.381,
-   "pathMs": 5.8
+   "miss": 0.29,
+   "seconds": 1.758,
+   "pathMs": 4.4
   },
   {
    "name": "fortune:tarot_room/tarot_door: outside",
    "routeFound": true,
    "arrived": true,
    "miss": 0.29,
-   "seconds": 22.585,
-   "pathMs": 88.6
+   "seconds": 19.837,
+   "pathMs": 10.5
   },
   {
    "name": "fortune:tarot_room/tarot_door: inside",
    "routeFound": true,
    "arrived": true,
    "miss": 0.29,
-   "seconds": 2.413,
-   "pathMs": 3.9
+   "seconds": 2.257,
+   "pathMs": 2.7
   },
   {
    "name": "fortune:astrology_room/astrology_door: outside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.3,
-   "seconds": 22.647,
-   "pathMs": 5.8
+   "miss": 0.29,
+   "seconds": 21.58,
+   "pathMs": 3.6
   },
   {
    "name": "fortune:astrology_room/astrology_door: inside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.28,
-   "seconds": 3.694,
-   "pathMs": 3
+   "miss": 0.29,
+   "seconds": 2.267,
+   "pathMs": 2.8
   },
   {
    "name": "mountainTable/front: outside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.3,
-   "seconds": 32.773,
-   "pathMs": 14.6
+   "miss": 0.29,
+   "seconds": 35.061,
+   "pathMs": 6.3
   },
   {
    "name": "mountainTable/front: inside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.29,
-   "seconds": 1.742,
-   "pathMs": 4
+   "miss": 0.3,
+   "seconds": 1.623,
+   "pathMs": 4.5
   },
   {
    "name": "kashmiriHall/hall: outside",
    "routeFound": true,
    "arrived": true,
    "miss": 0.29,
-   "seconds": 41.61,
-   "pathMs": 10.6
+   "seconds": 35.713,
+   "pathMs": 6.4
   },
   {
    "name": "kashmiriHall/hall: inside",
    "routeFound": true,
    "arrived": true,
    "miss": 0.29,
-   "seconds": 1.728,
-   "pathMs": 27.8
+   "seconds": 2.142,
+   "pathMs": 6.6
   },
   {
    "name": "internationalCafe/main: outside",
    "routeFound": true,
    "arrived": true,
    "miss": 0.28,
-   "seconds": 79.831,
-   "pathMs": 37.8
+   "seconds": 43.487,
+   "pathMs": 9.8
   },
   {
    "name": "internationalCafe/main: inside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.3,
-   "seconds": 2.256,
-   "pathMs": 6.4
+   "miss": 0.28,
+   "seconds": 2.237,
+   "pathMs": 3.9
   },
   {
    "name": "internationalCafe/rear: outside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.28,
-   "seconds": 50.8,
-   "pathMs": 304.9
+   "miss": 0.3,
+   "seconds": 50.048,
+   "pathMs": 22.7
   },
   {
    "name": "internationalCafe/rear: inside",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.27,
-   "seconds": 3.152,
-   "pathMs": 3.1
+   "miss": 0.28,
+   "seconds": 3.806,
+   "pathMs": 7.4
   },
   {
    "name": "internationalCafe/balcony: outside",
-   "routeFound": false,
-   "arrived": false,
-   "miss": 73.26,
-   "seconds": 0.019,
-   "pathMs": 743.2
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.28,
+   "seconds": 38.081,
+   "pathMs": 119.5
   },
   {
    "name": "internationalCafe/balcony: inside",
-   "routeFound": false,
-   "arrived": false,
-   "miss": 72.07,
-   "seconds": 0.034,
-   "pathMs": 718.7
+   "routeFound": true,
+   "arrived": true,
+   "miss": 0.27,
+   "seconds": 3.356,
+   "pathMs": 6.6
   },
   {
    "name": "station fortune_cabin:mithu_station",
    "routeFound": true,
    "arrived": true,
    "miss": 0.29,
-   "seconds": 17.395,
-   "pathMs": 3.7
+   "seconds": 17.351,
+   "pathMs": 4.3
   },
   {
    "name": "station fortune_cabin:free_tarot_station",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.29,
-   "seconds": 16.888,
-   "pathMs": 3.2
+   "miss": 0.27,
+   "seconds": 17.345,
+   "pathMs": 5.1
   },
   {
    "name": "station fortune_cabin:booking_point",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.28,
-   "seconds": 17.778,
-   "pathMs": 3.8
+   "miss": 0.29,
+   "seconds": 17.767,
+   "pathMs": 3.7
   },
   {
    "name": "station fortune_cabin:tarot_room",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.29,
-   "seconds": 18.476,
-   "pathMs": 16.5
+   "miss": 0.28,
+   "seconds": 18.638,
+   "pathMs": 6.7
   },
   {
    "name": "station fortune_cabin:astrology_room",
    "routeFound": true,
    "arrived": true,
-   "miss": 0.28,
-   "seconds": 18.404,
-   "pathMs": 3.1
+   "miss": 0.29,
+   "seconds": 18.981,
+   "pathMs": 5.4
   }
  ],
  "roads": {
   "Artisan street": {
    "width": 4,
    "onRoadPct": 100,
-   "maxOff": 1.62,
-   "metres": 19.6
+   "maxOff": 1.64,
+   "metres": 18.4
   },
   "Café lane (square to the International café)": {
    "width": 3.2,
    "onRoadPct": 100,
-   "maxOff": 1.44,
-   "metres": 20.3
+   "maxOff": 0.99,
+   "metres": 18.2
   },
   "Scenic lane": {
    "width": 1.8,
-   "onRoadPct": 98.8,
-   "maxOff": 0.94,
+   "onRoadPct": 99.7,
+   "maxOff": 0.91,
    "metres": 21
   },
   "Little side lane": {
    "width": 1.8,
-   "onRoadPct": 94,
+   "onRoadPct": 93.9,
    "maxOff": 0.98,
-   "metres": 21.3
+   "metres": 21.2
   }
  },
  "bake": {
   "cpu1x": {
-   "revealedS": 37.581,
-   "nearestQuarterOfMapS": 46.577,
-   "mapReadyS": 66.131,
-   "bakeCpuMs": 2462
+   "revealedS": 51.534,
+   "nearestQuarterOfMapS": 110.446,
+   "mapReadyS": 124.63,
+   "bakeCpuMs": 1652
   }
  }
 }

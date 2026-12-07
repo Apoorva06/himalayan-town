@@ -1,0 +1,46 @@
+{
+ "interior mountainTable": {
+  "still": 5.72,
+  "creep": 34.35
+ },
+ "interior internationalCafe": {
+  "still": 0.96,
+  "creep": 29.53
+ },
+ "shop craft_shop_1": {
+  "still": 0.99,
+  "creep": 93.07
+ },
+ "square": {
+  "still": 3.21,
+  "creep": 16.06
+ },
+ "fir": {
+  "still": 9.68,
+  "creep": 30.19
+ },
+ "fir close": {
+  "still": 5.21,
+  "creep": 45.12
+ },
+ "wishing tree": {
+  "still": 4.39,
+  "creep": 60.82
+ },
+ "street far lanterns": {
+  "still": 4.88,
+  "creep": 19.93
+ },
+ "lane Poets' walk (square to the literary café)": {
+  "still": 2.05,
+  "creep": 17.41
+ },
+ "lane West path (bookshop, Kashmiri hall, bonfire)": {
+  "still": 1.17,
+  "creep": 47.29
+ },
+ "lane Café lane (square to the International café)": {
+  "still": 0.88,
+  "creep": 7.48
+ }
+}

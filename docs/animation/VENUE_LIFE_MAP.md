@@ -332,3 +332,58 @@ cost is the extra overlay particles and the first shader compiles of the patched
   the bell strike and its ringing tail on `temple.bell` with the swing; Mithu's call, wings, card and slip sounds inside his
   sequence; the Whispering Garden hears only its own wind, leaves and owl (no café bed or murmur). The café murmur is a
   positional loop (≈ −32 dB at the square's edge, provisional). All sounds remain candidates.
+
+### Update (7 Dec 2026, user review of the Mountain Table)
+
+| Problem | Finding in the integrated town (:5220, worktree-stabilise) | Fix |
+|---|---|---|
+| Porch lanterns not visibly swaying | Selector binds: `porch-lanterns` **2** (both porch lanterns) | 1.6° was too small. Now 4.8° with an uneven rhythm: each lantern gets its own slow gusts on top of the town's (`env` in `patchAmbient`), its own phase; glass flicker depth 0.28 |
+| Pine swags not seen | They exist (`pine` material, beam and door) but are thin solid cones that read as a dark rope | Real swags from the vegetation library: fir/deodar needle cards from the shared atlas with the library's foliage material (snow, shade, needle flutter) along the beam (same line and sag, so the bells still hang at the dips) and draped on both railings; fairy bulbs (emissive, twinkle); each swag swings about its ends (≤ ~4°). `porch-swags`, 516 cards, 4 draw calls (+4 bulbs) |
+| Indoor flame flicker not seen | Selector binds: `indoor-flames` **2**. The flames sit inside opaque chimneys, and the chimney is lit mostly by its own lamp's light, so an emissive-only flicker changed the picture by ~2 % | Flicker curve spread to the full range (three noises plus a rare gutter); new `indoor-lamp-glass` item; `whole` dims the whole glass/flame surface with the flame (the light never changes); flames breathe and lean (`wobble` 0.12). Chimney brightness now varies 11-16 grey levels frame to frame (was 3.4); a control wall region stays constant |
+| Chatter sounds like a loop | One 40 s `amb.cafe.murmur` loop | Generative crowd (`src/audio/crowd.ts`, engine `crowds`): 25 CC0 fragments of 2-5 s from five recordings (`tools/audio/crowd.py`), played from 4 MT tables (IC 4, Kashmiri 3), random gap / gain / pitch ±3 % / position (so the pan moves), never the same fragment within 15 picks, density from the occupancy hook; a quiet room tone bed; rare laugh, cup on saucer, chair creak, and cards only at the card booth |
+
+Crowd sources (all CC0, licence pages snapshotted in `assets-src/licences/`): Freesound 162676 (Indian restaurant), 509950 (café), 457895 (coffee shop), 455567 (bakery), 757318 (interior walla); chair creak 556763. **Gap:** no CC0 Hindi conversation exists on Freesound; the fragments are English and indistinct. A short home recording of Hindi table talk (own work) would complete the mix.
+
+60 s inside the MT (`node tools/anim/town_crowd_check.mjs`, `venue-life/crowd-60s.json`): 24 fragments, 17 distinct, all 4 tables, pitch 0.977-1.028, no run of 3 fragments ever recurring in order; the nearest repeat of one fragment was 30 s later at another table and pitch. Decoded audio with the crowd loaded: 50.1 MB (was 35.9 MB peak): the fragments are decoded (instant, sample-accurate), the beds stream.
+
+Frames: `venue-life/mt-review/` (porch before/after, railing, two lantern frames 1.4 s apart, two oil-lamp frames).
+
+### Flame audit (7 Dec 2026, integrated town after merging worktree-stabilise e79652f)
+
+Inventory: `node tools/anim/flame_inventory.mjs` (every lamp / lantern / candle / diya / fire material in the scene and its animation patch). Visibility: `node tools/anim/flicker_check.mjs` (6 frames 300 ms apart per lamp; 95th-percentile per-pixel change round the lamp vs a control box; `venue-life/flicker/flicker.json`). Lights: **24** throughout (never changes). Every flicker is emissive / surface only, each flame on its own phase.
+
+| Place | Item | Bound | Flicker | Sway | Visible change (p95, grey levels; control) |
+|---|---|---|---|---|---|
+| Six shops | `shops/lamps`: inside lamp + outside lantern glass (12 meshes, 6 shops) | 12 | yes (0.45, base 0.75; phase per lamp cluster) | no: merged with its brass cap and bracket | 16 (0) |
+| Six shops | `shops/string-bulbs` (electric) | 1 | twinkle | — | — |
+| House of Fortune | `veranda-flames` (glass + candle flame, several lanterns in one mesh) | 2 | yes (0.45, cluster phase, flame breathe/lean) | no: merged with the veranda's brass (owner's split needed) | 44 (0) |
+| House of Fortune | `interior-flames` | 2 | yes (as above) | indoor | — |
+| Chitthi Ghar | `door-lantern` (hanging, outdoor) | 5 | yes (0.3, glass + flame) | yes 1.5° | 161 (0; includes the sway) |
+| Chitthi Ghar | `desk-lantern` | 1 | yes (0.35, whole, wobble) | indoor | — |
+| Chitthi Ghar | `stove-fire` (new) | 1 | yes (0.3) | — | — |
+| Mountain Table | `porch-lanterns` | 2 meshes / 5 lanterns | yes (0.28) | yes 4.8° (hanging ones) | see MT review |
+| Mountain Table | `indoor-flames`, `indoor-lamp-glass` | 2 + 2 | yes (0.32 / 0.3, whole, wobble) | indoor | 11-16 (0) |
+| Mountain Table | `hearth-fire` (new) | 1 | yes (0.35) | — | — |
+| Kashmiri hall | `lanterns`: 53 instanced lanterns (brass + glow) | 2 meshes / 53 | yes (0.45, base 0.75, own phase each) | indoor | 17 (0) |
+| Kashmiri hall | `floor-lantern` | 1 | yes (0.45) | — | — |
+| International café | `candleholders` (new) | 1 mesh / 2 | yes (0.3, whole, wobble) | indoor | flames a few px at test distance |
+| International café | `brass-lanterns` (new) | 2 meshes / 2 | yes (0.28, whole, flame wobble) | indoor | — |
+| International café | balcony candles + bukhari glass | venue's own (Salon.tsx) | yes (venue) | — | — |
+| International café | `bukhari-flame` | **0: selector bug** (`^fire$` does not exist in the v5 sitting room) | removed; the venue animates it | — | — |
+| Temple | `corner-lanterns` (hanging, outdoor) | 8 | yes (0.3, glass + flame) | yes 3° | automated camera blocked by a post |
+| Temple | `diya` (flame overlay) | 1 | yes (own flame shader) | — | — |
+| Road lanterns | `street/road-lanterns` (one instanced mesh, one head per post) | 1 mesh / ~42 | yes (0.45, base 0.75, own phase) | yes 3° about the hook | 15 (0) |
+| Garden lantern posts | `garden_posts/post-lanterns` (placeholder markers) | 3 | yes (0.45) | standing: no | — |
+| Whispering Garden | real garden lanterns | not merged yet (worktree-garden) | — | — | — |
+
+Not flames (left alone): window glows, the café's electric `lamp` garland (twinkle), the shops' additive glow sprites. Square lanterns: in this build the square is lit by the same road lantern posts.
+
+### Mithu's fortune for a visitor (7 Dec 2026)
+
+- At the `mithu_station` prompt (the shared prompt system: `promptActions` in `src/world/signage/prompts.ts`, shown by the walking HUD) the visitor sees **"Ask Mithu for your fortune (E / tap)"**. E or a tap emits `mithu.pick.start` with a stable event id (`mithu-<visitor>-<time>`) and the chosen slip, so multiplayer can later replay the same sequence for onlookers.
+- The visitor keeps control; if they walk away, Mithu finishes, lays the slip on the table (it stays there) and flies back to his perch.
+- When he lays it down (`card.place` with this visit's id) a paper slip opens on screen (`src/anim/town/MithuVisit.tsx`): parchment with deckled edges, maroon ink, a red seal, English with Hindi below, a close button. If Mithu cannot be seen doing it, the slip opens after 11 s anyway.
+- One complimentary slip a day per visitor (kept in the browser). Asking again: "Mithu has already chosen for you today", with "Open my slip".
+- 30 new DRAFT fortunes, English and Hindi, in `src/world/config/mithuFortunes.json` (Himalayan imagery, nothing about health, money or death, non-predictive); the fortune session's first 30 drafts are kept there as `earlierDrafts`.
+- Sounds: the existing Mithu call, wings, card and slip sounds, through the same events.
+- Test: `tests/e2e/mithu-fortune.spec.ts` (click-to-walk to the station, E, sequence, slip shown, second ask refused, slip re-opened). Frames: `venue-life/mithu/`.

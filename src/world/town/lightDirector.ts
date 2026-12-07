@@ -124,19 +124,22 @@ export class LightDirector {
     this.pool.forEach((p, i) => {
       // a slot handing over: the old light fades out first, then the new one fades in
       const out = this.leaving[i] !== -1 ? byKey.get(this.leaving[i]) : undefined;
-      if (out && this.fade[i] > 0) { this.fade[i] = Math.max(0, this.fade[i] - dt * FADE_OUT); this.copy(p, out, this.fade[i]); return; }
+      if (out && this.fade[i] > 0) { this.fade[i] = Math.max(0, this.fade[i] - dt * FADE_OUT); this.copy(p, out, this.fade[i], dt); return; }
       this.leaving[i] = -1;
       const src = byKey.get(this.slots[i]);
       this.fade[i] = src ? Math.min(1, this.fade[i] + dt * FADE_IN) : 0;
       if (!src) { p.intensity = 0; return; }
-      this.copy(p, src, this.fade[i]);
+      this.copy(p, src, this.fade[i], dt);
     });
   }
 
-  private copy(p: THREE.PointLight, src: Source, k: number): void {
+  private copy(p: THREE.PointLight, src: Source, k: number, dt: number): void {
     if (src.light) src.light.getWorldPosition(p.position); else p.position.set(src.x, src.y, src.z);
     p.color.copy(src.color);
-    p.intensity = src.intensity * k;
+    // eased (about 0.12 s): a source's flicker reaches the scene as a breath, never a one-frame dip (stabilisation,
+    // 7 Dec 2026: lit surfaces near flickering sources blinked); a slot taking a new source starts from its fade anyway
+    const want = src.intensity * k;
+    p.intensity = k === 0 || dt <= 0 ? want : p.intensity + (want - p.intensity) * (1 - Math.exp(-dt / 0.12));
     p.distance = src.distance;
     p.decay = src.decay;
   }

@@ -29,6 +29,10 @@ export function streamHole(inset = 0.3, step = 0.6): [number, number][] {
 
 /** The café's balcony deck (stand-in numbers in the stream data, the same as internationalCafe.json): walkable over the trench. */
 const onDeck = (x: number, z: number) => { const d = STREAM_TOWN.cafe.deck; return x >= d.x0 && x <= d.x1 && z >= d.z0 && z <= d.z1; };
+/** Inside the café (it stands over its own reach of the stream by design): its walls and floor decide, not the trench.
+ * Stabilisation, 7 Dec 2026: the trench test, with the walker's 0.3 m radius, reached through the east wall's balcony door
+ * (x 30.8-31.0), so nobody could step from the room onto the deck. */
+const inCafe = (x: number, z: number) => { const b = STREAM_TOWN.cafe.building; return x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1; };
 
 /** A grid of the stream's reach (5 m cells): true where the trench may be within reach. Far from the water the walking test
  * answers at once instead of searching the whole centreline (stabilisation 7 Dec 2026: the walkable-map bake asks about
@@ -51,5 +55,15 @@ function nearStream(x: number, z: number): boolean {
   return i >= 0 && j >= 0 && i < near.nx && j < near.nz && near.cells[j * near.nx + i] === 1;
 }
 
-/** Walking rule: the water and the trench block, except on the bridge, the ritual ledge and the café's deck. */
-export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && blocked(streamGround(), x, z, r);
+/**
+ * The bridge's landings: the path meets the bridge ends on level ground, but the trench test (bank + margin + the walker's
+ * radius) reached up to 2 m past the west end, so the explorers' bridge could not be walked onto and the whole forest bank
+ * (914 m2) was a pocket nobody could reach (stuck sweep, 7 Dec 2026). The band of the deck carries on over the landing.
+ */
+export const BRIDGE_LANDING = 2.2;
+export function onBridgeLanding(x: number, z: number, r = 0.3): boolean {
+  const b = STREAM_TOWN.bridge;
+  return Math.abs(z - b.z) <= b.width / 2 - r && ((x >= b.x0 - BRIDGE_LANDING && x <= b.x0) || (x >= b.x1 && x <= b.x1 + BRIDGE_LANDING));
+}
+/** Walking rule: the water and the trench block, except on the bridge (and its landings), the ritual ledge and the café's deck. */
+export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && !inCafe(x, z) && !onBridgeLanding(x, z, r) && blocked(streamGround(), x, z, r);

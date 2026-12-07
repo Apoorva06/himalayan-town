@@ -372,10 +372,11 @@ Deps: W02, V07
 | # | Subtask | Done when | Tests | Status |
 |---|---|---|---|---|
 | W03.1 | Paved, flat square plateau, **C-final outline 18.5 × 19.5 m (317 m²)**, edged by the stage, The Mountain Table, the art studio and two north buildings; **no bonfire** | Rule test passes | LOC-03 | PENDING |
-| W03.2 | Himalayan fir tree model with handmade ornaments (Blender) | Budgets met | ASSET-05 | PENDING |
-| W03.3 | Tree lighting (one point light + emissive ornaments) | Light budget kept | PERF-02 | PENDING |
+| W03.2 | Himalayan fir tree model with handmade ornaments ~~(Blender)~~ *(5 Dec 2026: built from the vegetation library's silver-fir generator as the hero `xmasfir_hero`, ornaments procedural and instanced; `src/world/landmarks/xmasTree/`, preview `?tree=1`)* | Budgets met | ASSET-05, XT-01, XT-02 | READY_FOR_REVIEW |
+| W03.3 | Tree lighting (one point light + emissive ornaments) *(5 Dec 2026: fairy lights, topper and lanterns as one glow layer with no real light; the one optional pool light is data in `xmasTree.json` → `lightSource`)* | Light budget kept | PERF-02, XT-02 | READY_FOR_REVIEW |
 | W03.4 | Landmark visibility from every lane mouth and the entrance | Screenshot checklist | VIS-03, NAV-10 | PENDING |
 | W03.5 | Reserved spots for the wishing wall and photo point | In config | LOC-02 | PENDING |
+| W03.6 | **+** Separate wishing tree beside the main stage (user decision 5 Dec 2026): a mature wild cherry (`wishcherry_hero`) carrying the whole wishing ritual (§4.1); component `WishingTree`, anchors `wishing_tree.arrival`, `wishing_tree.tie_ring`, `wishes_board`; V04 places the slot | Ritual tests on the real cherry pass | RIT-16 | READY_FOR_REVIEW |
 
 ### W04 · Professional music stage — PENDING
 Deps: W03

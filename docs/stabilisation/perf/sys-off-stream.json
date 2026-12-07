@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "high",
+  "crowd": 0,
+  "extra": "&off=stream",
+  "loadS": 98.151,
+  "date": "2026-12-07T15:50:51.857Z"
+ },
+ "poses": {
+  "arrival": {
+   "fps": 6.3,
+   "p50": 50.1,
+   "p95": 2016.5,
+   "p99": 2016.5,
+   "spikes": 1,
+   "calls": 794,
+   "triangles": 699145,
+   "programs": 587,
+   "geometries": 687,
+   "textures": 257,
+   "gpuMB": {
+    "geometry": 77.3,
+    "textures": 844.8
+   },
+   "heapMB": 328,
+   "crowd": null
+  },
+  "street": {
+   "fps": 20.9,
+   "p50": 50,
+   "p95": 66.7,
+   "p99": 83.4,
+   "spikes": 0,
+   "calls": 700,
+   "triangles": 777999,
+   "programs": 590,
+   "geometries": 752,
+   "textures": 257,
+   "gpuMB": {
+    "geometry": 77.3,
+    "textures": 844.8
+   },
+   "heapMB": 328,
+   "crowd": null
+  },
+  "square": {
+   "fps": 30.5,
+   "p50": 33.3,
+   "p95": 50,
+   "p99": 133.3,
+   "spikes": 3,
+   "calls": 333,
+   "triangles": 467183,
+   "programs": 590,
+   "geometries": 767,
+   "textures": 257,
+   "gpuMB": {
+    "geometry": 77.3,
+    "textures": 844.8
+   },
+   "heapMB": 321,
+   "crowd": null
+  }
+ },
+ "topTextures": [
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "lightmap.webp",
+   "size": "2048x2048",
+   "mb": 21.3,
+   "compressed": false
+  },
+  {
+   "name": "santoor_strings",
+   "size": "2048x1024",
+   "mb": 10.6,
+   "compressed": false
+  },
+  {
+   "name": "samovar_belly",
+   "size": "2048x1024",
+   "mb": 10.6,
+   "compressed": false
+  },
+  {
+   "name": "CanvasTexture",
+   "size": "1024x1536",
+   "mb": 8,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_orm_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "stone-grey_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_orm_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "plaster-clay_normal_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  },
+  {
+   "name": "timber-weathered_color_1k.jpg",
+   "size": "1024x1024",
+   "mb": 5.3,
+   "compressed": false
+  }
+ ]
+}

@@ -133,7 +133,7 @@
       "normal": false,
       "use": "firewood basket",
       "simplify": 0.15,
-      "simplifyError": 0.01
+      "simplifyError": 0.003
     },
     {
       "id": "plate-carved",
@@ -156,7 +156,7 @@
       "normal": false,
       "use": "International café: pastry display on the counter",
       "simplify": 0.5,
-      "simplifyError": 0.01
+      "simplifyError": 0.003
     },
     {
       "id": "candleholders-brass",
@@ -165,7 +165,7 @@
       "normal": true,
       "use": "International café: mantel, piano",
       "simplify": 0.25,
-      "simplifyError": 0.01
+      "simplifyError": 0.003
     },
     {
       "id": "cezve-copper",
@@ -231,7 +231,7 @@
       "normal": true,
       "use": "International café: dresser behind the counter",
       "simplify": 0.17,
-      "simplifyError": 0.01
+      "simplifyError": 0.003
     },
     {
       "id": "espresso-lever",
@@ -352,6 +352,31 @@
       "normal": false,
       "use": "International café: shelves",
       "simplify": 0.4
+    },
+    {
+      "id": "rock-scan-07",
+      "polyhaven": "rock_07",
+      "textureSize": 512,
+      "normal": true,
+      "use": "Whispering Garden: flat seat stones, tea stone, cairn (scaled per seat); shared library rock",
+      "simplify": 0.05,
+      "simplifyError": 0.003
+    },
+    {
+      "id": "rock-scan-09",
+      "polyhaven": "rock_09",
+      "textureSize": 512,
+      "normal": true,
+      "use": "Whispering Garden: seat stones and exposed stones in the snow; shared library rock",
+      "simplify": 0.05,
+      "simplifyError": 0.003
+    },
+    {
+      "id": "pot-terracotta",
+      "polyhaven": "planter_pot_clay",
+      "textureSize": 512,
+      "normal": true,
+      "use": "Whispering Garden: two terracotta pots by the storyteller's chair; shared library pot"
     }
   ]
 }

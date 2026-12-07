@@ -22,6 +22,9 @@ import { TownMap } from '../../ui/TownMap';
 
 // the placement tool exists only on the dev server: these conditions are constants, so production builds drop it entirely
 const EDIT = import.meta.env.DEV && PARAMS.has('edit');
+// ?crowd=N (dev, performance budget): N synthetic animated avatars in the square and the street; ?crowdlod=0 without skinning LOD
+const CROWD = import.meta.env.DEV ? Math.min(80, Number(PARAMS.get('crowd') ?? 0) || 0) : 0;
+const Crowd = CROWD ? lazy(() => import('../../dev/Crowd').then((m) => { (window as unknown as { __crowdStats?: unknown }).__crowdStats = m.crowdStats; return { default: m.Crowd }; })) : null;
 const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditScene }))) : null;
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
 const RebuildButton = EDIT ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.RebuildButton }))) : null; // W01
@@ -32,6 +35,8 @@ const VariantToggle = import.meta.env.DEV ? lazy(() => import('../terrain/Rebuil
 const ANIM_TOWN = PARAMS.get('anim') === 'town';
 const TownLife = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLife')) : null;
 const TownLifeUi = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLifeUi')) : null;
+// [travel hook] quick travel + the wishing guide (worktree-travel): on by default (user approval 7 Dec 2026); &travel=0 hides it
+const TravelUi = PARAMS.get('travel') !== '0' ? lazy(() => import('../../ui/travel/TravelUi')) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -103,6 +108,7 @@ export function NewTownScene() {
       <Probe />
       {CAM && <FixedCamera />}
       {WALK_HELP.bake && <ClickToWalk />}
+      {Crowd && <Suspense fallback={null}><Crowd count={CROWD} lod={PARAMS.get('crowdlod') !== '0'} /></Suspense>}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}
       {TownLife && <Suspense fallback={null}><TownLife /></Suspense>}
     </>
@@ -142,6 +148,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       {terrainOn && !TEST_UI && VariantToggle && <Suspense fallback={null}><VariantToggle /></Suspense>}
       {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
+      {revealed && TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
     </>
   );
 }

@@ -16,18 +16,19 @@ import { Mountains } from '../terrain/Mountains';
 import { Entrance } from '../landmarks/Entrance';
 import { Shop } from '../buildings/Shop';
 import { ChristmasTree } from '../landmarks/ChristmasTree';
+import { squareTreeCircles, TownChristmasTree } from '../landmarks/squareTrees';
 import { Stage } from '../landmarks/Stage';
 import { Bonfire } from '../landmarks/Bonfire';
 import { Spring } from '../landmarks/Spring';
 import { Forest } from '../vegetation/Forest';
-import { Falling } from '../weather/Falling';
+import { Snowfall, type RoofBox } from '../weather/Snowfall';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
 import { blocked, boxesNear, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
 import { cameraDoors, cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
-import { setWalkWorld } from '../../nav/walkHelp';
+import { sealedAt, setWalkWorld } from '../../nav/walkHelp';
 import { placesNow, SIGNAGE, townPlaces } from '../signage/places';
 import { NameBoards, type Board } from '../signage/NameBoard';
 import { promptsNow } from '../signage/prompts';
@@ -40,7 +41,8 @@ import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
 import { GROUNDS, activeGround, areaOf, useGround, type TownGroundData } from './ground';
-import { WhisperingGardenSlot, WishingTreeSlot } from './slots';
+import { slotComponents, WhisperingGardenSlot, WishingTreeSlot } from './slots';
+import { COLLIDERS as GARDEN_COLLIDERS, GARDEN as GARDEN_CFG } from '../config/whisperingGarden';
 import { TownShops, shopBlocker, shopCameraSolid, shopIdOf, shopLights, townShops } from './townShops';
 import { TownStream } from './TownStream';
 import { streamBlocks } from './streamGround';
@@ -88,11 +90,12 @@ const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
 const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   const l = landmarks(g);
   const wt = g.wishingTree;
-  const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
+  // the garden's markers only when its real component is absent (else gardenSolids gives its real solids)
+  const slots = slotComponents.whisperingGarden === 'component' ? [] : (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
   return [
-    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 },
+    // the square's two trees (their own module: the fir's trunk, set stones and gifts; the cherry's trunk, stones, board)
+    ...squareTreeCircles(l.tree, wt ? wt.slot : null, g.square.tree), { x: l.fire[0], z: l.fire[1], r: 1.6 },
     ...(l.small ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
-    ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
     ...(streetSampleOn ? sampleCircles() : []), // the street sample's trunks, benches, planters and signposts block walkers
@@ -140,6 +143,7 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     // log footbridge and temple steps open their corridors through both (landscape/structures.ts)
     if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && tooSteep(x, z, r));
     if (activeGround().stream) built.world.extra.push((x, z, r) => !(terrainOn && inStructure(x, z)) && streamBlocks(x, z, r));
+    built.world.extra.push(sealedAt); // pockets with no way out, sealed after each full walkable-map bake (zero stuck spots)
     if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
     setCollisionWorld(built.world);
     // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the
@@ -149,6 +153,9 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     const onAnyRoad = (x: number, z: number) => g.paths.some((p) => distanceToPath(p.points, x, z) < p.width / 2 + 0.4);
     const posts = junctionPosts(useTown.getState().ground, places, onAnyRoad, blocked);
     built.world.circles.push(...posts.map((p) => ({ x: p.x, z: p.z, r: 0.15 })));
+    // the Whispering Garden's own solids at their real places (its seats, chair, lanterns, pots, firewood, and the trunks
+    // of its trees), not the layout's old slot markers (garden merge, 7 Dec 2026)
+    if (g.whisperingGarden) { const gc = gardenSolids(g.whisperingGarden.slots); built.world.boxes.push(...gc.boxes); built.world.circles.push(...gc.circles); }
     // name boards at venue entrances that have none (signage.json boards; venue-native coordinates carried to the spot)
     const boards: Board[] = SIGNAGE.boards.flatMap((bd) => {
       const v = venues.current[bd.venue], b = buildings.find((x) => x.venue === bd.venue), p = SIGNAGE.places[bd.place];
@@ -267,7 +274,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         if (!live || !group.current) return;
         setFrameloop('never');
         townStats.transmissionStripped += prepareLibraryProp(group.current);
-        stabiliseMaterials(group.current, ANISO(gl), QUALITY_AT_START.antialias); // edges and textures against shimmer
+        stabiliseMaterials(group.current, ANISO(gl), PARAMS.get("a2c") === "1"); // edges and textures against shimmer
         director.collect(group.current);
         group.current.visible = true;
         at('compileStart')(0);
@@ -287,7 +294,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
             const g = scene.getObjectByName(`venue-${b.id}`);
             if (g && live) {
               townStats.transmissionStripped += prepareLibraryProp(g);
-              stabiliseMaterials(g, ANISO(gl), QUALITY_AT_START.antialias);
+              stabiliseMaterials(g, ANISO(gl), PARAMS.get("a2c") === "1");
               director.collect(g);
               // compiled while the town keeps running: the venue's meshes go on a layer the camera does not draw (compile
               // still sees them), so nothing is drawn half-ready and no frame waits for a shader
@@ -301,6 +308,20 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
             useTown.setState((s) => ({ distantPending: Math.max(0, s.distantPending - 1) }));
           }
           at('distantReady')(0);
+          // prepare the shaders of things not shown yet (interiors behind far-detail cards, near versions of far venues,
+          // effects that switch on later): they used to compile on first sight, a 1-2.4 s freeze on approaching a venue
+          // (benchmark, 7 Dec 2026). One venue or part at a time, after the town is shown; nothing is drawn by it.
+          if (group.current) for (const part of [...group.current.children]) {
+            if (!live) break;
+            const shown: THREE.Object3D[] = [];
+            part.traverse((o) => { if (!o.visible) { shown.push(o); o.visible = true; } });
+            if (!shown.length) continue;
+            const ready = gl.compileAsync(part, camera, scene).catch(() => {}); // the shader list is taken now, synchronously
+            shown.forEach((o) => { o.visible = false; });
+            await ready;
+            await new Promise((r) => setTimeout(r, 50));
+          }
+          at('hiddenWarm')(0);
         })();
       });
     return () => { live = false; };
@@ -318,7 +339,7 @@ export function NewTown() {
     if (tick.current++ % 120 === 0 && gate.current?.visible) {
       // things added later (a late venue, a prop model): no transmission glass, and their lights join the director
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
-      stabiliseMaterials(gate.current, ANISO(gl), QUALITY_AT_START.antialias);
+      stabiliseMaterials(gate.current, ANISO(gl), PARAMS.get("a2c") === "1");
       director.collect(gate.current);
     }
     if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());
@@ -372,7 +393,8 @@ export function NewTown() {
       <TownShops buildings={shops} />
       {shops.filter((b) => !shopIdOf(b)).map((b, i) => <ShopAt key={b.id} b={b} i={i} />)}
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
-      <ChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} />
+      {/* ?off=squaretrees: the earlier placeholder tree (before/after measurements of the square's two trees) */}
+      {OFF.has('squaretrees') ? <ChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} /> : <TownChristmasTree position={[marks.tree[0], groundY(marks.tree[0], marks.tree[1]), marks.tree[1]]} director={director} />}
       <BulbStrings spans={spans} />
       <Bonfire position={[marks.fire[0], groundY(marks.fire[0], marks.fire[1]), marks.fire[1]]} scale={1} />
       {g.stream && !OFF.has('stream') && <TownStream light={light} />}
@@ -383,14 +405,17 @@ export function NewTown() {
           stream's ritual space is there) */}
       <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], groundY(...(marks.small ?? SMALL_DEFAULT) as [number, number]), (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
       {g.whisperingGarden && <group position-y={groundY(...g.whisperingGarden.centre)}><WhisperingGardenSlot slots={g.whisperingGarden.slots} /></group>}
-      {g.wishingTree && <group position-y={groundY(g.wishingTree.slot.x, g.wishingTree.slot.z)}><WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} /></group>}
+      {g.wishingTree && !OFF.has('squaretrees') && <group position-y={groundY(g.wishingTree.slot.x, g.wishingTree.slot.z)}><WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} /></group>}
       {!OFF.has('forest') && <Forest trees={trees} />}
       <Fingerposts posts={posts} />
       <NameBoards boards={boards} />
       {!terrainOn && <Mountains />}
       {!OFF.has('lanterns') && <Lanterns director={director} />}
       {!OFF.has('smoke') && <ChimneySmoke colour={light === 'dusk' ? '#d9c8c4' : light === 'twilight' ? '#8d97bf' : '#4a5378'} />}
-      {!OFF.has('snow') && <Falling count={3000} color={SKIES[light].snowfall} size={0.12} speed={1.1} area={[-70, 70, -95, 70]} covered={underRoof} />}
+      {/* the shared falling snow (real-snow pass, 7 Dec 2026): a near layer round the camera and a wider one, counts by
+          picture quality; no snow under roofs; flakes near the pool lights catch their warmth */}
+      {!OFF.has('snow') && <Snowfall count={Math.round(QUALITY_AT_START.snow * 0.4)} half={7} height={9} size={0.03} color={SKIES[light].snowfall} roofs={roofsNear} lights={director.pool} />}
+      {!OFF.has('snow') && <Snowfall count={Math.round(QUALITY_AT_START.snow * 0.6)} half={32} height={22} size={0.045} color={SKIES[light].snowfall} roofs={roofsNear} lights={director.pool} />}
       </group>
     </>
   );
@@ -428,6 +453,32 @@ function underRoof(x: number, y: number, z: number): boolean {
   }
   for (const o of nearby(roofGrid.grid, x, z)) if (y < o.top && obbDistance(o, x, z) === 0) return true;
   return false;
+}
+
+/** The roof boxes nearest a point (for the falling snow's no-snow-indoors rule; the shader takes up to out.length). */
+function roofsNear(x: number, z: number, out: RoofBox[]): number {
+  underRoof(x, 0, z); // builds the grid if the buildings changed
+  const all = roofGrid!.grid.all as (OrientedBox & { top: number })[];
+  const near = all.map((o) => ({ o, d: Math.hypot(o.x - x, o.z - z) - Math.max(o.hw, o.hd) })).filter((e) => e.d < 40).sort((a, b) => a.d - b.d).slice(0, out.length);
+  near.forEach(({ o }, i) => { Object.assign(out[i], { x: o.x, z: o.z, hw: o.hw, hd: o.hd, rot: o.rot, top: o.top }); });
+  return near.length;
+}
+
+/** The Whispering Garden's solids in town metres: its own collider list (garden frame) placed where its town entry point
+ * places it (from the storyteller chair's slot), plus trunks for its trees (walkers used to pass through them). */
+function gardenSolids(slots: { kind: string; x: number; z: number }[]): { boxes: OrientedBox[]; circles: Circle[] } {
+  const chair = slots.find((s) => s.kind === 'storyteller_chair');
+  const cx = chair ? chair.x - GARDEN_CFG.storyteller.x : GARDEN_CFG.layoutCentre[0], cz = chair ? chair.z - GARDEN_CFG.storyteller.z : GARDEN_CFG.layoutCentre[1];
+  const boxes: OrientedBox[] = [], circles: Circle[] = [];
+  for (const c of GARDEN_COLLIDERS) {
+    if (c.kind === 'circle') circles.push({ x: cx + c.x, z: cz + c.z, r: c.r });
+    else boxes.push({ x: cx + c.x, z: cz + c.z, hw: c.hx, hd: c.hz, rot: c.rot, top: 2.4 });
+  }
+  for (const p of GARDEN_CFG.plants) {
+    const trunk = /^deodar_giant/.test(p.item) ? 0.45 : /^(deodar|chinar|bluepine|poplar|cherry|harsingar)/.test(p.item) ? 0.25 * (p.scale ?? 1) + 0.1 : 0;
+    if (trunk) circles.push({ x: cx + p.x, z: cz + p.z, r: trunk });
+  }
+  return { boxes, circles };
 }
 
 /** Kept for tests: is a point on a road? */

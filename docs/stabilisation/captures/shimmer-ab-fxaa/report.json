@@ -1,0 +1,18 @@
+{
+ "interior fortune:tarot_room": {
+  "still": 0,
+  "creep": 76.5
+ },
+ "interior internationalCafe": {
+  "still": 12.2,
+  "creep": 37.76
+ },
+ "shop craft_shop_2": {
+  "still": 0,
+  "creep": 111.56
+ },
+ "lane Artisan street": {
+  "still": 1.68,
+  "creep": 16.77
+ }
+}

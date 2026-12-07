@@ -9,6 +9,8 @@ import * as THREE from 'three';
  *  - colour maps at anisotropy 1 (105, mostly from glTF files): at a glancing angle the GPU picks a too-sharp mip level
  *    along the view and patterns alias;
  *  - an uncompressed alpha map without mipmaps (the crochet lace).
+ * Alpha-to-coverage is OFF by default since 7 Dec 2026 (&a2c=1 turns it on): measured with the camera still, it made
+ * foliage edges blink frame to frame on the laptop's driver (its coverage dither changes every frame).
  * Applied once per material/texture as things arrive (the town's reveal and its periodic sweep). No art change: same
  * textures, same colours.
  */

@@ -9,6 +9,7 @@
  * The hooks each venue module must keep exporting are listed in ADAPTER_HOOKS below (and in TESTING_BOOK §13, V04).
  */
 import { groundY } from '../terrain/terrain';
+import { BRIDGE_LANDING } from './streamGround';
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -120,7 +121,8 @@ const LOADERS: Record<string, Loader> = {
         rounded: [...c.IC_ROUNDED, ...c.IC_WALLS], circles: c.IC_CIRCLES as Circle[],
         extra: [
           (x, z, r) => areas.isClosed('cafe_balcony') && x > g.minX - r && x < g.maxX + r && z > g.minZ - r && z < g.maxZ + r,
-          (x, z, r) => stream.inTrench(x, z, r) && !c.onWalkway(x, z),
+          // the café's own reach of the trench; the bridge's west landing is the town's (streamGround.onBridgeLanding)
+          (x, z, r) => stream.inTrench(x, z, r) && !c.onWalkway(x, z) && !(c.BRIDGE && x >= c.BRIDGE.x0 - BRIDGE_LANDING && x <= c.BRIDGE.x0 && z >= c.BRIDGE.z0 + r && z <= c.BRIDGE.z1 - r),
         ],
         rooms: [roomOf(inset(c.IC_OUTER, c.IC.wall), 2.7)],
         cameraRooms: [builtInRoom('internationalCafe')],

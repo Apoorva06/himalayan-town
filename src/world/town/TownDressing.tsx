@@ -151,6 +151,10 @@ export function Lanterns({ director }: { director?: LightDirector }) {
     });
     const haloGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(halo, 3));
     const haloMat = new THREE.PointsMaterial({ map: glowTexture(), size: 1.1, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending, color: '#ffbf73' });
+    // each halo drawn half a metre nearer the camera, so the lamp's glass never cuts it on and off (stabilisation fix)
+    haloMat.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+  mvPosition.xyz *= max(0.0, 1.0 - 0.5 / max(length(mvPosition.xyz), 0.51));
+  gl_Position = projectionMatrix * mvPosition;`); };
     for (const mesh of all) mesh.computeBoundingSphere();
     return { meshes: all, halo: new THREE.Points(haloGeo, haloMat), heads: halo };
   }, [spots, model]);

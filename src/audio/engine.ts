@@ -3,6 +3,7 @@
 //
 // Graph: voices → [lowpass] → [panner] → gain → bus (ambient | music | voice | interaction) → duck → master → out.
 // The browser only allows sound after a user gesture, so nothing is created until unlock() runs inside a click.
+import { crowdPool, crowdTimeline, type CrowdDef, type CrowdEvent } from './crowd'
 import { chaiCycles, type Bout } from './chai'
 import { AUDIO_EVENTS } from './events'
 import { distanceOutside, mix, sourceFactor } from './mixer'
@@ -72,6 +73,10 @@ export class AudioEngine {
   private sourceVoices = new Map<string, Voice>()
   private cfg: SoundscapeConfig | null = null
   private emitters: { def: EmitterDef; gen: Generator<{ t: number; variant: number; gainDb: number; rate: number }>; next: { t: number; variant: number; gainDb: number; rate: number } }[] = []
+  /** The last 200 crowd fragments scheduled (debug / automated checks: proves there is no audible loop). */
+  readonly crowdLog: { t: number; crowd: string; sound: string; variant: number; spot: number; rate: number }[] = []
+  private crowdPools = new Map<string, NoRepeatPool>()
+  private crowds: { def: CrowdDef; gen: Generator<CrowdEvent>; next: CrowdEvent }[] = []
   private chai: { id: string; zone: string; pos: Vec2; gen: Generator<Bout>; queue: { t: number; sound: string; variant: number; gainDb: number; rate: number }[] }[] = []
   private dedupe = new EventDeduper()
   private duckDb = 0
@@ -402,6 +407,12 @@ export class AudioEngine {
       const gen = emitterTimeline({ sound: def.sound, minGap: def.minGap, maxGap: def.maxGap }, n, this.seed + i * 101, now)
       return { def, gen, next: gen.next().value! }
     })
+    this.crowds = (this.cfg?.crowds ?? []).filter((c) => c.clips.length > 0 && c.spots.length > 0).map((def, i) => {
+      const key = `${def.id}:${def.clips.length}`
+      if (!this.crowdPools.has(key)) this.crowdPools.set(key, crowdPool(def.clips.length, def.seed ?? 7919 * (i + 1)))
+      const gen = crowdTimeline({ ...def, seed: def.seed ?? this.seed + 7919 * (i + 1) }, now, this.crowdPools.get(key))
+      return { def, gen, next: gen.next().value! }
+    })
     this.chai = (this.cfg?.chai ?? []).map((c, i) => ({ ...c, gen: chaiCycles(c.seed ?? this.seed + 977 * i, now), queue: [] }))
   }
 
@@ -523,6 +534,21 @@ export class AudioEngine {
         const z = e.def.pos === 'around' ? { gain: 1, lowpass: undefined } : this.zoneFactorAt(pos, e.def.zone)
         if (z.gain * share < INAUDIBLE) continue
         this.play(e.def.sound, { bus: e.def.bus, pos, when: Math.max(now, ev.t), gainDb: (e.def.gainDb ?? 0) + ev.gainDb, rate: ev.rate, variant: ev.variant, zoneGain: z.gain, lowpass: z.lowpass })
+      }
+    }
+    for (const c of this.crowds) {
+      // listener inside the room or near its door: the fragments come from their tables (the zone factor muffles them
+      // outside, as it did the old murmur loop)
+      const share = m.shares[c.def.zone] ?? 0
+      while (c.next.t < horizon) {
+        const ev = c.next
+        c.next = c.gen.next().value!
+        if (!ev.clip || ev.t < now - 0.5) continue
+        const z = this.zoneFactorAt(ev.pos, c.def.zone)
+        if (z.gain < INAUDIBLE && share <= 0) continue
+        if (this.crowdLog.push({ t: ev.t, crowd: c.def.id, sound: ev.clip.sound, variant: ev.clip.variant, spot: ev.spot, rate: ev.rate }) > 200) this.crowdLog.shift()
+        this.play(ev.clip.sound, { bus: 'ambient', pos: ev.pos, when: Math.max(now, ev.t), gainDb: (c.def.gainDb ?? 0) + ev.gainDb, rate: ev.rate, variant: ev.clip.variant,
+          zoneGain: z.gain, lowpass: z.lowpass, refDistance: c.def.refDistance ?? 3, rolloffFactor: c.def.rolloffFactor ?? 1 })
       }
     }
     for (const c of this.chai) {

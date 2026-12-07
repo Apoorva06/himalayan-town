@@ -6,7 +6,7 @@ import { input, player } from './input';
 import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
-import { bakeStep, helpAxes } from '../nav/walkHelp';
+import { bakeStep, escapeFrom, helpAxes, inPocket } from '../nav/walkHelp';
 import { followGround, groundHeight } from '../physics/ground';
 import { terrainFrame } from '../world/terrain/terrain';
 import { MOVEMENT } from '../world/config/movement';
@@ -27,6 +27,8 @@ export function Player() {
   const walkTime = useRef(0);
   const motion = useRef<Motion>({ speed: 0, turn: 0 });
   const frameNo = useRef(0);
+  const stuckT = useRef(0), lastPos = useRef({ x: 0, z: 0 });
+  const nudge = useRef<{ from: [number, number]; to: [number, number]; t: number } | null>(null);
   const groundY = useRef(0);
   const { camera } = useThree();
   const look = useMemo(() => new THREE.Vector3(), []);
@@ -51,7 +53,8 @@ export function Player() {
     const dt = Math.min(rawDt, 0.05);
     // walking help (prototype, ?assist=1): a clicked route or gentle road-following, through the same axes; manual input wins
     bakeStep();
-    const axes = helpAxes(player.x, player.z, player.heading, Math.max(-1, Math.min(1, input.forward + input.joyForward)), Math.max(-1, Math.min(1, input.turn + input.joyTurn)));
+    const axes = helpAxes(player.x, player.z, player.heading, Math.max(-1, Math.min(1, input.forward + input.joyForward)), Math.max(-1, Math.min(1, input.turn + input.joyTurn)), input.stop);
+    input.stop = false;
     const forward = Math.max(-1, Math.min(1, axes.forward));
     const turn = Math.max(-1, Math.min(1, axes.turn));
     // speeds, easing and turning from src/world/config/movement.ts (stabilisation C1)
@@ -60,6 +63,23 @@ export function Player() {
     const speed = motion.current.speed;
     // stuck inside something (a venue loaded round the visitor, a moved building): step out to the nearest free spot (C2)
     if (frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
+    // zero stuck spots (7 Dec 2026): if the visitor means to move (keys, a route, a continuous walk) but has not got
+    // anywhere for 1.5 s, or stands in a pocket of the map one cannot walk out of, ease them (0.35 s, not a jump) to the
+    // nearest open spot of the town's walkable area
+    const trying = Math.abs(axes.forward) > 0.05;
+    stuckT.current = trying && Math.hypot(player.x - lastPos.current.x, player.z - lastPos.current.z) < 0.02 * Math.max(1, dt * 60) ? stuckT.current + dt : 0;
+    lastPos.current = { x: player.x, z: player.z };
+    if (!nudge.current && (stuckT.current > 1.5 || (frameNo.current % 30 === 0 && (inPocket(player.x, player.z) || blocked(player.x, player.z))))) {
+      const to = escapeFrom(player.x, player.z);
+      if (to && Math.hypot(to[0] - player.x, to[1] - player.z) > 0.05) nudge.current = { from: [player.x, player.z], to, t: 0 };
+      stuckT.current = 0;
+    }
+    if (nudge.current) {
+      const n = nudge.current; n.t = Math.min(1, n.t + dt / 0.35);
+      const k = n.t * n.t * (3 - 2 * n.t);
+      player.x = n.from[0] + (n.to[0] - n.from[0]) * k; player.z = n.from[1] + (n.to[1] - n.from[1]) * k;
+      if (n.t >= 1) nudge.current = null;
+    }
     const nx = player.x + Math.sin(player.heading) * speed * dt;
     const nz = player.z + Math.cos(player.heading) * speed * dt;
     // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)

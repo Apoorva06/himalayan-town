@@ -1,0 +1,298 @@
+{
+ "comment": "Town performance budget (stabilisation, 7 Dec 2026). Living table: see docs/stabilisation/PERF_BUDGET.md; checked by scripts/diag/budget-check.mjs. frameMs: p95 frame time; calls: draw calls; gpuMB: geometry + texture memory. reserve = tier total - sum of area allowances (never allocated); floor = 25 % of the tier total.",
+ "tiers": {
+  "high": {
+   "fps": 60,
+   "devices": "desktop / gaming laptop",
+   "frameMs": 16.7,
+   "calls": 1200,
+   "triangles": 1700000,
+   "gpuMB": 1024,
+   "areas": {
+    "venues": {
+     "frameMs": 3.5,
+     "calls": 300,
+     "triangles": 520000.0,
+     "gpuMB": 300.0
+    },
+    "townBase": {
+     "frameMs": 1.5,
+     "calls": 280,
+     "triangles": 220000.0,
+     "gpuMB": 120.0
+    },
+    "vegetation": {
+     "frameMs": 2.0,
+     "calls": 60.0,
+     "triangles": 140000,
+     "gpuMB": 60.0
+    },
+    "stream": {
+     "frameMs": 1.0,
+     "calls": 80.0,
+     "triangles": 200000,
+     "gpuMB": 25.0
+    },
+    "houses": {
+     "frameMs": 0.5,
+     "calls": 20.0,
+     "triangles": 30000.0,
+     "gpuMB": 40.0
+    },
+    "effects": {
+     "frameMs": 1.2,
+     "calls": 90.0,
+     "triangles": 40000.0,
+     "gpuMB": 20.0
+    },
+    "crowd": {
+     "frameMs": 1.5,
+     "calls": 70.0,
+     "triangles": 110000.0,
+     "gpuMB": 30.0
+    }
+   },
+   "reserve": {
+    "frameMs": 5.5,
+    "calls": 300.0,
+    "triangles": 440000.0,
+    "gpuMB": 429.0,
+    "floor": {
+     "frameMs": 4.17,
+     "calls": 300.0,
+     "triangles": 425000.0,
+     "gpuMB": 256.0
+    }
+   },
+   "used": {
+    "venues": {
+     "calls": 329,
+     "triangles": 469000,
+     "gpuMB": 781
+    },
+    "stream": {
+     "calls": 72,
+     "triangles": 200000,
+     "gpuMB": 17
+    },
+    "vegetation": {
+     "calls": 4,
+     "triangles": 26000,
+     "gpuMB": 0
+    },
+    "houses": {
+     "calls": 8,
+     "triangles": 9000,
+     "gpuMB": 30
+    },
+    "effects": {
+     "calls": 82,
+     "triangles": 32000,
+     "gpuMB": 5
+    },
+    "townBase": {
+     "calls": 371,
+     "triangles": 242000,
+     "gpuMB": 106
+    },
+    "crowd": {
+     "calls": 0,
+     "triangles": 0,
+     "gpuMB": 0
+    }
+   }
+  },
+  "medium": {
+   "fps": 60,
+   "devices": "ordinary laptop (the Dell)",
+   "frameMs": 16.7,
+   "calls": 1000,
+   "triangles": 1300000,
+   "gpuMB": 768,
+   "areas": {
+    "venues": {
+     "frameMs": 3.5,
+     "calls": 250,
+     "triangles": 397647.0,
+     "gpuMB": 225.0
+    },
+    "townBase": {
+     "frameMs": 1.5,
+     "calls": 233,
+     "triangles": 168235.0,
+     "gpuMB": 90.0
+    },
+    "vegetation": {
+     "frameMs": 2.0,
+     "calls": 50.0,
+     "triangles": 107059,
+     "gpuMB": 45.0
+    },
+    "stream": {
+     "frameMs": 1.0,
+     "calls": 67.0,
+     "triangles": 152941,
+     "gpuMB": 19.0
+    },
+    "houses": {
+     "frameMs": 0.5,
+     "calls": 17.0,
+     "triangles": 22941.0,
+     "gpuMB": 30.0
+    },
+    "effects": {
+     "frameMs": 1.2,
+     "calls": 75.0,
+     "triangles": 30588.0,
+     "gpuMB": 15.0
+    },
+    "crowd": {
+     "frameMs": 1.5,
+     "calls": 58.0,
+     "triangles": 84118.0,
+     "gpuMB": 22.0
+    }
+   },
+   "reserve": {
+    "frameMs": 5.5,
+    "calls": 250.0,
+    "triangles": 336471.0,
+    "gpuMB": 322.0,
+    "floor": {
+     "frameMs": 4.17,
+     "calls": 250.0,
+     "triangles": 325000.0,
+     "gpuMB": 192.0
+    }
+   }
+  },
+  "low": {
+   "fps": 30,
+   "devices": "old laptop, tablet",
+   "frameMs": 33.3,
+   "calls": 700,
+   "triangles": 900000,
+   "gpuMB": 512,
+   "areas": {
+    "venues": {
+     "frameMs": 6.98,
+     "calls": 175,
+     "triangles": 275294.0,
+     "gpuMB": 150.0
+    },
+    "townBase": {
+     "frameMs": 2.99,
+     "calls": 163,
+     "triangles": 116471.0,
+     "gpuMB": 60.0
+    },
+    "vegetation": {
+     "frameMs": 3.99,
+     "calls": 35.0,
+     "triangles": 74118,
+     "gpuMB": 30.0
+    },
+    "stream": {
+     "frameMs": 1.99,
+     "calls": 47.0,
+     "triangles": 105882,
+     "gpuMB": 12.0
+    },
+    "houses": {
+     "frameMs": 1.0,
+     "calls": 12.0,
+     "triangles": 15882.0,
+     "gpuMB": 20.0
+    },
+    "effects": {
+     "frameMs": 2.39,
+     "calls": 52.0,
+     "triangles": 21176.0,
+     "gpuMB": 10.0
+    },
+    "crowd": {
+     "frameMs": 2.99,
+     "calls": 41.0,
+     "triangles": 58235.0,
+     "gpuMB": 15.0
+    }
+   },
+   "reserve": {
+    "frameMs": 10.97,
+    "calls": 175.0,
+    "triangles": 232942.0,
+    "gpuMB": 215.0,
+    "floor": {
+     "frameMs": 8.32,
+     "calls": 175.0,
+     "triangles": 225000.0,
+     "gpuMB": 128.0
+    }
+   }
+  },
+  "phone": {
+   "fps": 30,
+   "devices": "mid-range phone",
+   "frameMs": 33.3,
+   "calls": 400,
+   "triangles": 500000,
+   "gpuMB": 300,
+   "areas": {
+    "venues": {
+     "frameMs": 6.98,
+     "calls": 100,
+     "triangles": 152941.0,
+     "gpuMB": 88.0
+    },
+    "townBase": {
+     "frameMs": 2.99,
+     "calls": 93,
+     "triangles": 64706.0,
+     "gpuMB": 35.0
+    },
+    "vegetation": {
+     "frameMs": 3.99,
+     "calls": 20.0,
+     "triangles": 41176,
+     "gpuMB": 18.0
+    },
+    "stream": {
+     "frameMs": 1.99,
+     "calls": 27.0,
+     "triangles": 58824,
+     "gpuMB": 7.0
+    },
+    "houses": {
+     "frameMs": 1.0,
+     "calls": 7.0,
+     "triangles": 8824.0,
+     "gpuMB": 12.0
+    },
+    "effects": {
+     "frameMs": 2.39,
+     "calls": 30.0,
+     "triangles": 11765.0,
+     "gpuMB": 6.0
+    },
+    "crowd": {
+     "frameMs": 2.99,
+     "calls": 23.0,
+     "triangles": 32353.0,
+     "gpuMB": 9.0
+    }
+   },
+   "reserve": {
+    "frameMs": 10.97,
+    "calls": 100.0,
+    "triangles": 129411.0,
+    "gpuMB": 125.0,
+    "floor": {
+     "frameMs": 8.32,
+     "calls": 100.0,
+     "triangles": 125000.0,
+     "gpuMB": 75.0
+    }
+   }
+  }
+ }
+}

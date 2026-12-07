@@ -17,13 +17,17 @@ export function findPath(g: NavGrid, from: [number, number], to: [number, number
   if (!s || !t) return null;
   const { nx } = g, start = s[1] * nx + s[0], goal = t[1] * nx + t[0];
   const gScore = new Float32Array(g.nx * g.nz).fill(Infinity), came = new Int32Array(g.nx * g.nz).fill(-1);
-  const heap = new MinHeap();
+  const heap = new MinHeap(), closed = new Uint8Array(g.nx * g.nz);
   const h = (k: number) => { const dx = Math.abs((k % nx) - t[0]), dz = Math.abs(((k / nx) | 0) - t[1]); return H_WEIGHT * (Math.max(dx, dz) + (SQRT2 - 1) * Math.min(dx, dz)); };
   gScore[start] = 0; heap.push(start, h(start));
   let visited = 0;
   while (heap.size) {
     const k = heap.pop();
     if (k === goal) break;
+    // a cell is expanded once; later, costlier copies of it in the heap are skipped (they used to count towards the
+    // limit, so a long route round many wall-cost cells gave up although a way existed)
+    if (closed[k]) continue;
+    closed[k] = 1;
     if (++visited > maxNodes) return null;
     const i = k % nx, j = (k / nx) | 0;
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {

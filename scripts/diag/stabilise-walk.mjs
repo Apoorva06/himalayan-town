@@ -29,9 +29,10 @@ await ctx.addInitScript((q) => {
 const page = await ctx.newPage()
 const errors = []
 page.on('pageerror', (e) => errors.push(String(e)))
-await page.goto(`${base}/?town=new&test=1&pose=entrance&light=${light}`, { waitUntil: 'domcontentloaded', timeout: 180000 })
-await page.waitForFunction(() => window.__town?.ready && window.__nav, null, { timeout: 180000 })
+await page.goto(`${base}/?town=new&layout=suggested&anim=town&test=1&pose=entrance&light=${light}`, { waitUntil: 'domcontentloaded', timeout: 180000 })
+await page.waitForFunction(() => window.__town?.ready && window.__nav && window.__town.doorsWorld, null, { timeout: 600000 })
 await page.evaluate(() => window.__town.ready())
+await page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 600000, polling: 1000 }).catch(() => {})
 await page.waitForTimeout(3000)
 
 // ---------- in-page helpers ----------
@@ -144,45 +145,33 @@ async function route(name, fn) {
 }
 
 const report = { meta: { base, quality, light, date: new Date().toISOString() } }
-const doors = await page.evaluate(() => window.__S.doors())
-report.meta.doors = doors
+// (doors come from the shared camera rooms below)
+
 const S = (fn, ...a) => page.evaluate(([f, a]) => window.__S[f](...a), [fn, a])
 
-// outdoor routes (V04 layout coordinates)
-await route('arrival-to-square', async () => { await S('place', 0, 46, Math.PI); return { drive: await S('drive', [[0, 38], [0, 26], [1, 14], [2, 5]]) } })
-await route('market-street-run', async () => { await S('place', 0, 40, Math.PI); return { drive: await S('drive', [[0, 30], [0, 18], [0, 10]], { run: true }) } })
-await route('square-look-round', async () => { await S('place', 2, 2, 0); await S('turn', 1, 3000); await S('turn', -1, 3000); return { flicker: await stillFlicker('square') } })
-await route('stream-and-bridge', async () => {
-  const st = await page.evaluate(() => window.__town.store.getState().ground)
-  await S('place', 20, -8, Math.PI); return { ground: st, drive: await S('drive', [[24, -28], [30, -32], [38, -36]], { timeout: 20000 }) }
-})
-await route('temple-steps', async () => { await S('place', 46.5, -40, Math.PI); return { drive: await S('drive', [[46.5, -48], [46.5, -52]], { timeout: 12000 }) } })
+// outdoor routes (suggested layout, the review link's)
+await route('arrival-to-square', async () => { await S('place', -0.9, 50, Math.PI); return { drive: await S('drive', [[-0.6, 40], [-0.4, 28], [-0.3, 16], [0, 6]]) } })
+await route('market-street-run', async () => { await S('place', -0.8, 46, Math.PI); return { drive: await S('drive', [[-0.6, 36], [-0.4, 24], [-0.3, 14]], { run: true }) } })
+await route('square-look-round', async () => { await S('place', 3, 3, 0); await S('turn', 1, 3000); await S('turn', -1, 3000); return { flicker: await stillFlicker('square') } })
+await route('cafe-lane-and-bridge', async () => { await S('place', 1.2, -13.5, Math.PI / 2); return { drive: await S('drive', [[12, -15], [23.3, -15.3], [27, -27.2], [30.5, -28.6], [36, -28.6], [40, -28.6]], { timeout: 60000 }) } })
+const steps = await page.evaluate(async () => ({ foot: await window.__town.toTown('temple', 0, 14.5), top: await window.__town.toTown('temple', 0, 7.5) }))
+await route('temple-steps', async () => { await S('place', steps.foot.x, steps.foot.z, Math.atan2(steps.top.x - steps.foot.x, steps.top.z - steps.foot.z)); return { drive: await S('drive', [[steps.top.x, steps.top.z]], { timeout: 15000 }) } })
 
-// The House of Fortune has no camera room yet: its veranda and two doors by hand (front line at x = -8, facing east; door gaps found by scanning the collision world: z 22.6 and 27.4 at x = -10.5)
-for (const [door, z] of [['tarot', 22.6], ['astrology', 27.4]]) {
-  await route(`venue-fortune-${door}`, async () => {
-    await S('place', -1, 24.95, -Math.PI / 2)
-    const outF = await stillFlicker(`fortune-${door}-0-outside`)
-    const din = await S('drive', [[-6.5, 25.1], [-9.3, 25.1], [-9.6, z], [-12, z]], { timeout: 25000 })
-    const inF = await stillFlicker(`fortune-${door}-1-inside`)
-    await S('turn', 1, 2800); await S('turn', -1, 2800)
-    const back = await S('drive', [[-9.6, z], [-9.3, 25.1], [-6, 25.1], [-1, 25]], { timeout: 25000 })
-    return { in: din, out: back, flickerOutside: outF, flickerInside: inF }
-  })
-}
-
-// venues: walk in through the door, look round inside, walk back out
+// venues: every door the shared camera knows (outside -> inside), look round inside, come back out
+const doors = await page.evaluate(() => window.__town.doorsWorld())
+report.meta.doors = doors
 for (const d of doors) {
-  if (!d.outside) { report[`venue-${d.venue}`] = { error: 'no door found' }; continue }
-  const inH = wrapA(d.heading + Math.PI)
-  await route(`venue-${d.venue}`, async () => {
-    await S('place', d.outside[0], d.outside[1], inH)
-    const outFlicker = await stillFlicker(`${d.venue}-0-outside`)
-    const din = await S('drive', [[d.centre[0] + Math.sin(d.heading) * (d.reach - 3.2), d.centre[1] + Math.cos(d.heading) * (d.reach - 3.2)], d.centre], { timeout: 20000 })
-    const inFlicker = await stillFlicker(`${d.venue}-1-inside`)
+  const name = `venue-${d.room}-${d.door}`.replace(':', '-')
+  const heading = Math.atan2(d.inside.x - d.outside.x, d.inside.z - d.outside.z)
+  await route(name, async () => {
+    const back = [d.outside.x - Math.sin(heading) * 4, d.outside.z - Math.cos(heading) * 4]
+    await S('place', back[0], back[1], heading)
+    const outFlicker = await stillFlicker(`${name}-0-outside`)
+    const din = await S('drive', [[d.outside.x, d.outside.z], [d.inside.x, d.inside.z], [d.inside.x + Math.sin(heading) * 1.2, d.inside.z + Math.cos(heading) * 1.2]], { timeout: 25000 })
+    const inFlicker = await stillFlicker(`${name}-1-inside`)
     await S('turn', 1, 2800); await S('turn', -1, 2800)
-    const back = await S('drive', [d.outside], { timeout: 20000 })
-    return { in: din, out: back, flickerOutside: outFlicker, flickerInside: inFlicker }
+    const out = await S('drive', [[d.inside.x, d.inside.z], [d.outside.x, d.outside.z], back], { timeout: 25000 })
+    return { in: din, out, flickerOutside: outFlicker, flickerInside: inFlicker }
   })
 }
 report.meta.errors = errors

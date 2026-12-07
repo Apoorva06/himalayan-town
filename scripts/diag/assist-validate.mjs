@@ -53,16 +53,16 @@ async function walkTo(name, x, z, timeout = 90000) {
 // 1. doors and stations, each venue from the arrival
 const doors = await page.evaluate(() => window.__town.doorsWorld())
 const prompts = await page.evaluate(() => window.__promptsNow?.() ?? [])
-for (const d of doors) {
+for (const d of doors.filter((q) => !process.env.ONLY || process.env.ONLY.split(',').some((o) => `${q.room}/${q.door}`.includes(o)))) {
   await place(0, 46, Math.PI)
   await walkTo(`${d.room}/${d.door}: outside`, d.outside.x, d.outside.z)
   await walkTo(`${d.room}/${d.door}: inside`, d.inside.x, d.inside.z, 30000)
   await page.screenshot({ path: join(out, `door-${d.room}-${d.door}.jpg`), type: 'jpeg', quality: 60 })
 }
-for (const p of prompts) { await place(0, 46, Math.PI); await walkTo(`station ${p.id}`, p.x, p.z) }
+for (const p of process.env.ONLY ? [] : prompts) { await place(0, 46, Math.PI); await walkTo(`station ${p.id}`, p.x, p.z) }
 // 2. road help: hold W only, from a point 3 m into each road, facing along it, for 9 s
 const roads = ['Artisan street', 'Café lane (square to the International café)', 'Scenic lane', 'Little side lane']
-for (const name of roads) {
+for (const name of process.env.ONLY ? [] : roads) {
   const path = ground.paths.find((p) => p.name === name)
   if (!path) { report.roads[name] = 'not found'; continue }
   const pts = path.points, [ax, az] = pts[1], [bx, bz] = pts[Math.min(5, pts.length - 1)]

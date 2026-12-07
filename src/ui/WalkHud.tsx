@@ -3,7 +3,7 @@ import { nearbyPlaces, nearestPlace } from '../world/places';
 import { player } from '../player/input';
 import { WALK_HELP } from '../nav/walkHelp';
 import { placeAt, placesAround, placesNow } from '../world/signage/places';
-import { promptAt, promptsNow, type Prompt } from '../world/signage/prompts';
+import { promptActions, promptAt, promptsNow, type Prompt } from '../world/signage/prompts';
 
 /**
  * "You are at" and "Nearby" while walking (stabilisation A1, 6 Dec 2026). It owns its own timer and state, so the text
@@ -31,6 +31,16 @@ export function WalkHud({ showNearby }: { showNearby: boolean }) {
     }, 250);
     return () => window.clearInterval(id);
   }, []);
+  // the prompt's action, if one is registered: E (or a tap on its button) runs it
+  useEffect(() => {
+    if (!prompt) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key === 'e' || e.key === 'E') && !e.repeat && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) promptActions[prompt.id]?.run();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [prompt]);
+  const action = prompt ? promptActions[prompt.id] : undefined;
   return (
     <>
       {prompt && (
@@ -39,6 +49,11 @@ export function WalkHud({ showNearby }: { showNearby: boolean }) {
           background: '#1d1b3add', border: '1px solid #ffd27a88', color: '#fff4dc', textAlign: 'center', fontFamily: 'Georgia, serif', pointerEvents: 'none' }}>
           <div style={{ fontSize: 19 }}>{prompt.en}</div>
           {prompt.hi && <div style={{ fontSize: 15, opacity: 0.85 }}>{prompt.hi}</div>}
+          {action && (
+            <button data-testid="prompt-action" onClick={action.run} style={{ pointerEvents: 'auto', marginTop: 6, padding: '5px 14px', borderRadius: 10, border: '1px solid #ffd27a', background: '#3a1f12', color: '#ffe9b8', font: '16px Georgia, serif', cursor: 'pointer' }}>
+              {action.en} (E / tap)<div style={{ fontSize: 13, opacity: 0.85 }}>{action.hi}</div>
+            </button>
+          )}
         </div>
       )}
       {place && <div style={{ marginTop: 10, fontSize: 18, color: '#ffd27a' }}>You are at: {place}</div>}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { input, player } from '../player/input';
-import { currentTarget, walkTo } from './walkHelp';
+import { currentTarget, requestStop, walkTo } from './walkHelp';
 import { TEST } from '../app/testMode';
 
 /**
@@ -43,6 +43,11 @@ export function ClickToWalk() {
       const r = el.getBoundingClientRect();
       ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
       const hit = ray.ray.intersectPlane(plane, new THREE.Vector3());
+      // a click on the avatar (its body: within 0.45 m of its axis, 0-1.9 m up) or at its feet stops a continuous walk
+      const o = ray.ray.origin, d = ray.ray.direction, dd = d.x * d.x + d.z * d.z;
+      const t = dd > 1e-6 ? Math.max(0, ((player.x - o.x) * d.x + (player.z - o.z) * d.z) / dd) : 0;
+      const onBody = Math.hypot(o.x + d.x * t - player.x, o.z + d.z * t - player.z) < 0.45 && o.y + d.y * t > 0 && o.y + d.y * t < 1.9;
+      if (onBody || (hit && Math.hypot(hit.x - player.x, hit.z - player.z) < 0.8)) { requestStop(); return; }
       if (hit && hit.distanceTo(camera.position) < 80) walkTo([player.x, player.z], [hit.x, hit.z]);
     };
     // test only: walk to a point as a tap would (for points hidden behind something on screen)
