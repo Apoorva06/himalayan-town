@@ -15,7 +15,9 @@ import { gridFromPng, heightAt, normalAt, slopeAt, type Heightfield } from './he
 
 // read here, not through app/testMode: the stream and venue code that imports this also runs in node (unit tests)
 const PARAMS = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
-export const terrainOn = PARAMS.get('town') === 'new' && PARAMS.get('terrain') === '1';
+// on by default in the suggested layout (the user approved the roads and pavement for the main town, 8 Dec 2026);
+// &terrain=0 turns it off, &terrain=1 turns it on elsewhere
+export const terrainOn = PARAMS.get('town') === 'new' && (PARAMS.get('terrain') === '1' || (PARAMS.get('layout') === 'suggested' && PARAMS.get('terrain') !== '0'));
 /** Terrain variants: A moderate (fallback), B moderately steeper (the working version since 6 Dec 2026); ?terrainVariant=A|B. */
 export type TerrainVariant = 'A' | 'B';
 export const TERRAIN_VARIANT: TerrainVariant = PARAMS.get('terrainVariant') === 'A' ? 'A' : 'B'; // B is the working version (user, 6 Dec 2026); A the fallback
