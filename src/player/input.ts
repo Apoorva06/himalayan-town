@@ -9,6 +9,8 @@ export const input = {
   walking: false,
 };
 export const player = { ...SPAWN };
+/** The visitor's ground speed (m/s) and ground height this frame, for the rigged body (written by Player). */
+export const playerMotion = { speed: 0, groundY: 0 };
 
 export function useKeyboard() {
   useEffect(() => {

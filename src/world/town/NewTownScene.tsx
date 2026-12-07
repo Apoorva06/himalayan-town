@@ -28,6 +28,8 @@ const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ def
 const ANIM_TOWN = PARAMS.get('anim') === 'town';
 const TownLife = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLife')) : null;
 const TownLifeUi = ANIM_TOWN ? lazy(() => import('../../anim/town/TownLifeUi')) : null;
+// &bonfire=1: the bonfires' sit and gesture prompts (READY_FOR_REVIEW)
+const SeatPrompts = PARAMS.has('bonfire') ? lazy(() => import('../bonfire/SeatInteraction').then((m) => ({ default: m.SeatPrompts }))) : null;
 
 const start = PARAMS.get('light');
 if (start === 'dusk' || start === 'twilight' || start === 'night') useTown.getState().setLight(start);
@@ -136,6 +138,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
       {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
+      {SeatPrompts && revealed && <Suspense fallback={null}><SeatPrompts /></Suspense>}
     </>
   );
 }

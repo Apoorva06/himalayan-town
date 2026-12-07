@@ -1016,6 +1016,18 @@
       "source": "own",
       "status": "ready-for-review",
       "quality": "reach up and pull; temple.bell at the strike"
-    }
+    },
+    {"id": "fire.idle.bench", "section": "P4", "group": "Bonfire", "title": "Seated by the fire (breathing, weight shifts, gazing) (bench)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose", "mixamo": "Sitting Idle"},
+    {"id": "fire.hands.bench", "section": "P4", "group": "Bonfire", "title": "Hands out to the fire (bench)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose"},
+    {"id": "fire.rub.bench", "section": "P4", "group": "Bonfire", "title": "Rubbing hands to warm them (bench)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose"},
+    {"id": "fire.chai.bench", "section": "P4", "group": "Bonfire", "title": "Holding and sipping chai by the fire (bench)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose; kulhad in the right hand; cup.sip marker", "mixamo": "Drinking"},
+    {"id": "fire.idle.log", "section": "P4", "group": "Bonfire", "title": "Seated by the fire (breathing, weight shifts, gazing) (log, 8 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose", "mixamo": "Sitting Idle"},
+    {"id": "fire.hands.log", "section": "P4", "group": "Bonfire", "title": "Hands out to the fire (log, 8 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose"},
+    {"id": "fire.rub.log", "section": "P4", "group": "Bonfire", "title": "Rubbing hands to warm them (log, 8 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose"},
+    {"id": "fire.chai.log", "section": "P4", "group": "Bonfire", "title": "Holding and sipping chai by the fire (log, 8 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose; kulhad in the right hand; cup.sip marker", "mixamo": "Drinking"},
+    {"id": "fire.idle.stone", "section": "P4", "group": "Bonfire", "title": "Seated by the fire (breathing, weight shifts, gazing) (low stone, 11 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose", "mixamo": "Sitting Idle"},
+    {"id": "fire.hands.stone", "section": "P4", "group": "Bonfire", "title": "Hands out to the fire (low stone, 11 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose"},
+    {"id": "fire.rub.stone", "section": "P4", "group": "Bonfire", "title": "Rubbing hands to warm them (low stone, 11 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose"},
+    {"id": "fire.chai.stone", "section": "P4", "group": "Bonfire", "title": "Holding and sipping chai by the fire (low stone, 11 cm lower)", "kind": "clip", "source": "own", "status": "ready-for-review", "quality": "on the CC0 sitting idle; seat height by leg pose; kulhad in the right hand; cup.sip marker", "mixamo": "Drinking"}
   ]
 }

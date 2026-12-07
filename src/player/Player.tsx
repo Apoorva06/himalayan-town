@@ -1,21 +1,25 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Avatar } from './Avatar';
-import { input, player } from './input';
+import { input, player, playerMotion } from './input';
+import { seatStep } from './seat';
 import { blocked } from '../physics/collision';
 import { slideMove } from '../physics/move';
 import { stepMotion, unstick, type Motion } from './movement';
 import { bakeStep, helpAxes } from '../nav/walkHelp';
 import { followGround, groundHeight } from '../physics/ground';
 import { MOVEMENT } from '../world/config/movement';
-import { POSE, TEST } from '../app/testMode';
+import { PARAMS, POSE, TEST } from '../app/testMode';
 import { SPAWN } from '../world/config/landmarks';
 import { cafeView } from '../world/buildings/mountainTable/view';
 import { icView } from '../world/buildings/internationalCafe/view';
 import { stepCamera, EYE, type CameraState } from './cameraRig';
 import { useSettings } from '../app/settings/store';
 
+// the rigged body (bonfire brief: sitting and gestures need a skeleton), behind &bonfire=1 or &body=rig until approved
+const RIG = PARAMS.has('bonfire') || PARAMS.get('body') === 'rig';
+const RigBody = RIG ? lazy(() => import('./RigBody').then((m) => ({ default: m.RigBody }))) : null;
 
 export function Player() {
   const rig = useRef<CameraState>({ pos: { x: 0, y: EYE, z: 0 }, swing: 0, room: null, mode: 'close' });
@@ -54,19 +58,25 @@ export function Player() {
     const forward = Math.max(-1, Math.min(1, axes.forward));
     const turn = Math.max(-1, Math.min(1, axes.turn));
     // speeds, easing and turning from src/world/config/movement.ts (stabilisation C1)
-    motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
-    player.heading += motion.current.turn * dt;
+    // sitting (seat.ts): the seat holds the body; any movement input stands up smoothly first
+    const seated = seatStep(dt, Math.abs(input.forward + input.joyForward) > 0.01 || Math.abs(input.turn + input.joyTurn) > 0.01);
+    if (seated) { player.x = seated.x; player.z = seated.z; player.heading = seated.heading; motion.current = { speed: 0, turn: 0 }; }
+    else motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
+    if (!seated) player.heading += motion.current.turn * dt;
     const speed = motion.current.speed;
     // stuck inside something (a venue loaded round the visitor, a moved building): step out to the nearest free spot (C2)
-    if (frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
-    const nx = player.x + Math.sin(player.heading) * speed * dt;
-    const nz = player.z + Math.cos(player.heading) * speed * dt;
-    // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
-    [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
+    if (!seated && frameNo.current++ % 15 === 0) { const free = unstick(player.x, player.z, blocked); if (free) { player.x = free.x; player.z = free.z; } }
+    if (!seated) {
+      const nx = player.x + Math.sin(player.heading) * speed * dt;
+      const nz = player.z + Math.cos(player.heading) * speed * dt;
+      // slide along walls and round corners instead of stalling (src/physics/move.ts; café access audit, 2 Dec 2026)
+      [player.x, player.z] = slideMove(player.x, player.z, nx - player.x, nz - player.z, blocked);
+    }
 
     // the ground under the visitor (fix 9: temple steps and platform, later terrain), followed smoothly
     groundY.current = followGround(groundY.current, groundHeight(player.x, player.z), dt);
     const gy = groundY.current;
+    playerMotion.speed = speed; playerMotion.groundY = gy;
     body.current.position.set(player.x, gy, player.z);
     body.current.rotation.y = player.heading;
 
@@ -106,7 +116,8 @@ export function Player() {
 
   return (
     <group ref={body}>
-      <Avatar legL={legL} legR={legR} />
+      <group visible={!RigBody}><Avatar legL={legL} legR={legR} /></group>
+      {RigBody && <Suspense fallback={null}><RigBody /></Suspense>}
     </group>
   );
 }

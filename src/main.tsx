@@ -23,6 +23,11 @@ const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('
 // Developer-only artisan-street shops preview (/?venue=shops on the dev server); dropped from the production build.
 const ShopsPreview = import.meta.env.DEV && params.get('venue') === 'shops' ? lazy(() => import('./dev/ShopsPreview.tsx')) : null
 
+// Developer-only bonfire previews (/?bonfire=main or /?bonfire=spring on the dev server); dropped from the production build.
+// (&bonfire=1 together with ?town=new is not a preview: it switches the two bonfires on inside the town.)
+const BonfirePreview = import.meta.env.DEV && (params.get('bonfire') === 'main' || params.get('bonfire') === 'spring') && !params.has('town')
+  ? lazy(() => import('./dev/BonfirePreview.tsx')) : null
+
 // Developer-only Animation Playground (/?anim=1) and Animation Preview Gallery (/?anim=gallery), dropped from production
 // builds the same way. (?anim=town is not a page: it switches on the town's venue animations inside ?town=new.)
 const animParam = params.get('anim')
@@ -40,6 +45,7 @@ createRoot(document.getElementById('root')!).render(
       : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense>
       : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
-      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense> : <App />}
+      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense>
+      : BonfirePreview ? <Suspense fallback={null}><BonfirePreview /></Suspense> : <App />}
   </StrictMode>,
 )

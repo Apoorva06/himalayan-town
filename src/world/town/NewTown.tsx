@@ -2,7 +2,7 @@
  * The V04 town (?town=new): the approved master layout with the V03b houses (instanced, LOD, look materials), the venues
  * through their adapters, shops and greybox venues, and the evening dressing. The original town stays the default.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { LightDirector } from './lightDirector';
 import { QUALITY_AT_START } from '../../app/settings/quality';
@@ -51,6 +51,19 @@ import { TownSky, SKIES } from './TownSky';
 import { INITIAL_BUILDINGS, useTown } from './store';
 import { DEG, venueDelta, type TownBuilding } from './layout';
 import { PARAMS, TEST } from '../../app/testMode';
+import { extraColliders, onExtraColliders } from '../../physics/extraColliders';
+import { BONFIRES } from '../bonfire/config';
+
+/** &bonfire=1: the two bonfires on the shared fire system (READY_FOR_REVIEW; the old placeholder fires stay the default). */
+const BONFIRE = PARAMS.has('bonfire');
+const BonfireLayer = BONFIRE ? lazy(() => import('../bonfire/BonfireLayer').then((m) => ({ default: m.BonfireLayer }))) : null;
+/** The old forest trees inside the new clearings are taken out (the clearings bring their own library deodars). */
+const inClearing = (x: number, z: number) => BONFIRE && BONFIRES.fires.some((f) => {
+  const a = f.anchor[useTown.getState().ground];
+  return !!a && Math.hypot(x - a[0], z - a[1]) < f.clearTrees;
+});
+/** The town's light pool (the bonfires register their light sources with it). */
+export const townLights: { director: LightDirector | null } = { director: null };
 
 /** The fir, the two fires and the spring of a ground. */
 function landmarks(g: TownGroundData) {
@@ -70,15 +83,15 @@ function openGround(g: TownGroundData): [number, number][][] {
 const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
   const open = openGround(g);
   return clearTrees(TREES, buildings, g.paths, g.square.outline).filter((t) => open.every((poly) => !inPolygon(poly, t.x, t.z))
-    && !(g.stream && streamBlocks(t.x, t.z, 0.6 * t.s)));
+    && !(g.stream && streamBlocks(t.x, t.z, 0.6 * t.s)) && !inClearing(t.x, t.z));
 };
 const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
   const l = landmarks(g);
   const wt = g.wishingTree;
   const slots = (g.whisperingGarden?.slots ?? []).filter((s) => s.kind !== 'lantern_glow' && s.kind !== 'snowy_shrub');
   return [
-    { x: l.tree[0], z: l.tree[1], r: 3.6 }, { x: l.fire[0], z: l.fire[1], r: 1.6 },
-    ...(l.small ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
+    { x: l.tree[0], z: l.tree[1], r: 3.6 }, ...(BONFIRE ? [] : [{ x: l.fire[0], z: l.fire[1], r: 1.6 }]),
+    ...(l.small && !BONFIRE ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
     ...(wt ? [{ x: wt.slot.x, z: wt.slot.z, r: 0.6 }, { x: wt.board.x, z: wt.board.z, r: 0.5 }] : []),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
@@ -109,6 +122,9 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     const kit = shopKitNow.kit;
     const built = buildTownCollision(buildings, colliders, landmarkCircles(currentTrees, activeGround()),
       (b) => (b.kind === 'shop' && kit ? shopCollision(kit, b.id, b) : null));
+    // colliders other places bring (the bonfire clearings): fire, seats, stones, trunks (camera solids too)
+    const extra = extraColliders();
+    built.world.boxes.push(...extra.boxes); built.world.circles.push(...extra.circles);
     if (kit) director.setVirtual('shops', buildings.filter((b) => b.kind === 'shop').flatMap((b) => { const l = shopLight(kit, b.id, b); return l ? [l] : []; }));
     // houses: their camera height by type (the footprint boxes come in building order)
     built.world.boxes.forEach((o) => {
@@ -165,7 +181,8 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     rebuild();
     loadShopKit().then((k) => { shopKitNow.kit = k; if (k) rebuild(); });
     const off = useTown.subscribe((s, p) => { if (s.version !== p.version) rebuild(); });
-    return () => { off(); setCollisionWorld(null); townCamera.solid = null; setCameraRooms(null); };
+    const offExtra = onExtraColliders(rebuild);
+    return () => { off(); offExtra(); setCollisionWorld(null); townCamera.solid = null; setCameraRooms(null); };
   }, [rebuild]);
   return useCallback((id: string, v: LoadedVenue | null) => { venues.current[id] = v; rebuild(); }, [rebuild]);
 }
@@ -281,6 +298,7 @@ export function NewTown() {
   const light = useTown((s) => s.light);
   const gate = useRef<THREE.Group>(null);
   const director = useMemo(() => new LightDirector(QUALITY_AT_START.lightPool), []); // fixed per session (fix 8)
+  townLights.director = director;
   useReveal(gate, director);
   const tick = useRef(0);
   const gl = useThree((st) => st.gl);
@@ -315,6 +333,7 @@ export function NewTown() {
   const variant = useTown((s) => s.variant);
   const arrangement = useTown((s) => s.stashed === null && s.variant === 'current' ? s.history.length : -1);
   const g = useGround();
+  const groundId = useTown((s) => s.ground);
   const marks = useMemo(() => landmarks(g), [g]);
   const spans = useMemo(() => streetSpans(g.paths), [g]);
   const trees = useMemo(() => {
@@ -340,14 +359,15 @@ export function NewTown() {
       {buildings.filter((b) => b.kind === 'stage').map((b) => <StageAt key={b.id} b={b} />)}
       <ChristmasTree position={[marks.tree[0], 0, marks.tree[1]]} />
       <BulbStrings spans={spans} />
-      <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />
+      {!BONFIRE && <Bonfire position={[marks.fire[0], 0, marks.fire[1]]} scale={1} />}
+      {BonfireLayer && <Suspense fallback={null}><BonfireLayer variant={groundId} townPaths={g.paths} director={director} /></Suspense>}
       {g.stream && !OFF.has('stream') && <TownStream light={light} />}
       {/* the old spring stays mounted (hidden under the stream) so its light is in the director's pool from the start:
           mounting it later would add a real light and recompile every shader */}
       <group visible={!g.stream}><Spring position={[marks.spring[0], 0, marks.spring[1]]} /></group>
       {/* the small spring fire: always mounted (its light stays in the pool), hidden where the ground has none (rev 2: the
           stream's ritual space is there) */}
-      <group visible={!!marks.small}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], 0, (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
+      <group visible={!!marks.small && !BONFIRE}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], 0, (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
       {g.whisperingGarden && <WhisperingGardenSlot slots={g.whisperingGarden.slots} />}
       {g.wishingTree && <WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} />}
       {!OFF.has('forest') && <Forest trees={trees} />}

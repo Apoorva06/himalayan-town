@@ -383,12 +383,36 @@ python tools/audio/analyse.py public/assets/audio/cafe/adrak/
 | RIT-14 | Hands-on journey | M + E (scripted keys/mouse) | Walk with WASD/arrows (Shift to run), click or tap the ground to walk there, touch joystick on phones, drag to look, wheel to zoom; the spring is 25–40 m from the fir along a path; at the spring the camera settles to show your reflection and "Press E to write a wish" appears; the ribbon is visible in hand on the walk back; clear hints at every step; the dev panel only holds dev toggles and collapses |
 <!-- END wishing-ritual tests -->
 
+### 12.2 Bonfires (BF-*, user brief 7 Dec 2026; shared fire system `src/world/bonfire/`, data `src/world/config/bonfires.json`)
+
+Previews: `/?bonfire=main`, `/?bonfire=spring` (dev server). In the town: `?town=new&layout=suggested&bonfire=1`.
+
+| ID | Test | Pass criteria |
+|---|---|---|
+| BF-01 | Config and layout (`tests/unit/bonfire-config.test.ts`) | Both fires valid against the brief (main 1.5–1.8 m, flames 0.8–1.2 m, 15–20 seats; spring 0.6–0.8 m, flames 0.3–0.5 m, 4–6 seats); seat ids stable and unique; seats face the fire; approach points clear |
+| BF-02 | Reachability (`tests/unit/bonfire-systems.test.ts`) | Every seat reachable with the shared nav grid + A*; main approach 1.8 m clear; walking ring round the fire ≥ 95 % free; fire, props and trunks block (trunks are camera solids) |
+| BF-03 | Spring placement | Fire ring ≥ 3 m from the water's edge; clear of the reflection spot and the wish ritual space |
+| BF-04 | Flicker | Range 0.55–1.45; change < 3 % per frame at 60 fps (no strobe) |
+| BF-05 | Generative sound | Crackles at about the configured rate from three pools with varied pitch and level, no periodic gaps; pops, settles, hisses present; nothing scheduled beyond maxDistance; out of reach of the Whispering Garden |
+| BF-06 | Seats and occupancy | Sit only when asked and near; seated stays seated; gestures toggle; movement stands up smoothly (≤ 5 cm per frame); occupancy hook reports sit and release |
+| BF-07 | Walk to every seat (`node tools/bonfire/interact.mjs <fire> <out>`) | Every seat's approach point reached by click-to-walk from the approach path |
+| BF-08 | Sit, gestures, stand in the browser (same script) | Phase seated, the seat's clip plays (fire.idle/hands/rub/chai by seat height), stands up on W, seat released |
+| BF-09 | Performance in the previews (`node tools/bonfire/shoot.mjs`) with `&fx=0` and `&q=low` | Recorded (fps, p95, draw calls, triangles) effects on/off, high/low |
+| BF-10 | Performance in the integrated town (`node tools/bonfire/town.mjs <out> <quality>`) | Recorded with the bonfire layer on and off; point lights unchanged (pool only); no shadow maps |
+| BF-11 | Visual review | Every render looked at; no cone flames, sphere smoke, black stones or strobing |
+| BF-12 | Sound demo (`node tools/bonfire/sound.mjs <fire> <out.webm>`) | 45 s capture from the engine, walking in; crackles, pops, bed (and water at the spring) audible |
+
 ## 13. Results log
 
 Add newest entries first. One row per test run.
 
 | Date | Test ID | Environment | Command / procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-07 | BF-01…BF-06 | DEV-2 Dell, Node 26 | `npx vitest run tests/unit/bonfire-config.test.ts tests/unit/bonfire-systems.test.ts` | Pass 23/23 (config within the brief, seat ids, facing, colliders, reachability with the shared nav grid, 1.8 m approach, walking ring, spring ≥ 3 m from water and clear of the reflection spot and wish space, flicker ≤ 3 %/frame, generative sound, seat state machine, clips, masks). Full suite 548/548 | session output |
+| 2026-12-07 | BF-07, BF-08 | DEV-2 Dell, Chrome headless (D3D11), dev server :5224 | `node tools/bonfire/interact.mjs main|spring <out> preview` and `… main <out> town` | Main 19/19 seats reached (max 11.8 s), spring 6/6; in the integrated town 19/19. Sit (E) → seated, `fire.idle/hands/rub/chai.bench` play, hips on the seat (7.5 cm), seat occupied; W stands up and releases it | `docs/renders/bonfire/*/interactions/`, `town/interactions_main/` |
+| 2026-12-07 | BF-09, BF-10 | same | `shoot.mjs` with `fx=0`, `q=low`; `town.mjs <out> high|low`; `bottleneck.mjs` | Recorded in `docs/renders/bonfire/PERF.md`. In the town the bonfire costs a few ms at each fire, enough to drop the laptop from 60 to 30 fps pacing there (p50 16.7 → 33.3 ms); point lights 5 = 5 (pool unchanged), no shadow maps. Part-by-part: the ground disc was the largest single part (fixed: detail shading only where it shows); the rest is spread over vegetation, wood, stones and effects | `docs/renders/bonfire/town/` |
+| 2026-12-07 | BF-11 | same | every render in `docs/renders/bonfire/` looked at | No cone flames, no sphere smoke, no strobing; stones grey (not black). Open: ring stones still read smooth, blankets stiff, half-log seat shape odd from some angles | renders |
+| 2026-12-07 | BF-12 | same | `node tools/bonfire/sound.mjs main|spring <out>` | 45 s captures: main 271 crackles, 9 pops, 1 settle, 2 hisses; spring 201 / 4 / 1 / 1 (+ water beds); main peak −12 dBFS | `*/sound_demo.webm` |
 | 2026-12-06 | ANIM-28 | DEV-2 Dell, Iris Xe, real Chrome 1600×900, CPU 39 % (shared) | `node tools/anim/town_life_perf.mjs` | Lights **24** in every sample, with and without `anim=town`, high and low, overview and the walk past all six venues. FPS high 36 → 34, low 32 → 30; animation CPU 0.025 ms high, 0.004 ms low. An earlier run under heavier load: 45 → 33 / 27 → 30 (indicative) | `docs/animation/venue-life/perf.json` |
 | 2026-12-06 | ANIM-22…27 | DEV-2 Dell | `npm test` (`anim-town.test.ts`, 12) + debug-list status in the town | Pass 12/12; all 31 items bound in the town (the café garland after widening its selection window) | session output |
 | 2026-12-06 | ANIM-23, -24, -25 (frames) | DEV-2 Dell, real Chrome, twilight | `node tools/anim/town_life_shots.mjs` | Mithu: perch → chest → pick → hops → slip laid → perch, as designed; bell and its rope swing after the strike; cat and samovar steam in place. Breathing (mm) not visible in stills | `docs/animation/venue-life/frames-*.jpg` |
