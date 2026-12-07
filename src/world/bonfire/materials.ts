@@ -166,8 +166,9 @@ rock *= mix(vec3(0.75, 0.75, 0.76), vec3(1.0, 0.99, 0.96), big) * mix(0.85, 1.15
 vec2 toF = uFirePos.xz - vWorld.xz; float fd = length(toF);
 // soot: the side facing the fire, the lower part most
 float facing = clamp(dot(normalize(vec3(toF.x, 0.0, toF.y)), wn) * 0.5 + 0.5, 0.0, 1.0);
-float soot = uSoot * smoothstep(0.35, 0.85, facing + (bfN(vWorld.xz * 7.0 + vWorld.y * 5.0) - 0.5) * 0.4) * (1.0 - smoothstep(uRingR * 1.3, uRingR * 2.2, fd));
-rock = mix(rock, vec3(0.06, 0.055, 0.05), soot * 0.85);
+// soot: the faces turned to the fire, blackest low down; uSoot above 1 reaches further round and up the stone
+float soot = clamp(uSoot * smoothstep(0.45 - 0.15 * (uSoot - 1.0), 0.85, facing + (bfN(vWorld.xz * 7.0 + vWorld.y * 5.0) - 0.5) * 0.4), 0.0, 1.0) * (1.0 - smoothstep(uRingR * 1.3, uRingR * 2.2, fd));
+rock = mix(rock, vec3(0.03, 0.028, 0.026), soot * 0.92);
 // moss on the shaded tops and the north side (spring rocks)
 float moss = uMoss * smoothstep(0.15, 0.6, wn.y * 0.6 - wn.z * 0.4 + (bfFbm(vWorld.xz * 3.0 + vWorld.y * 2.0) - 0.5) * 0.9);
 rock = mix(rock, vec3(0.16, 0.22, 0.09) * (0.7 + 0.6 * bfN(vWorld.xz * 23.0)), moss);

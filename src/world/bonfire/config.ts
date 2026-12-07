@@ -16,6 +16,8 @@ export type SeatKind = 'bench' | 'log' | 'halfLog' | 'stone';
 export interface FireParams {
   ringDiameter: number; ringStones: number; stoneSize: [number, number];
   logs: number; logLength: [number, number]; logRadius: [number, number];
+  /** thick extra logs thrown on (main), partly burnt logs lying flat underneath, how dark the stones' inner faces are */
+  extraLogs?: number; underLogs?: number; sootStrength?: number;
   flameHeight: number; flameWidth: number; flameIntensity: number; tongues: number;
   emberDensity: number; sparkRate: number; smokeDensity: number; windInfluence: number;
   coalRadius: number; ashRadius: number;

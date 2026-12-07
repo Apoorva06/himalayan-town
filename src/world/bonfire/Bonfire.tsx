@@ -68,7 +68,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     const wet = l.def.purpose === 'stay' ? { x: l.x + Math.sin(l.yaw + 1.9) * 5, z: l.z + Math.cos(l.yaw + 1.9) * 5, r: 4 } : null;
     return {
       wood: woodMaterial(load, glow, { cheap: tier.groundDetail === 'low' || tier.flameSheets < 1 }),
-      ring: stoneMaterial(load, glow, { soot: 1, snow: 0.12, ringRadius: l.ring.r, cheap: tier.flameSheets < 1 }),
+      ring: stoneMaterial(load, glow, { soot: f.sootStrength ?? 1, snow: 0.12, ringRadius: l.ring.r, cheap: tier.flameSheets < 1 }),
       seatStone: stoneMaterial(load, glow, { soot: 0, snow: 0.45, moss: l.def.purpose === 'stay' ? 0.45 : 0.1, ringRadius: l.ring.r, wet, cheap: tier.flameSheets < 1 }),
       coals: coalMaterial(glow, heat),
       kullu: blanketMaterial(load, glow, 'kullu'),
@@ -93,23 +93,25 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     const blankets: { kind: 'kullu' | 'gaddi'; g: THREE.BufferGeometry }[] = [];
     const local = (x: number, z: number): [number, number] => [x - l.x, z - l.z];
     // burning logs: a loose leaning stack of split pieces, burnt ends in the middle, some half consumed
-    for (let i = 0; i < f.logs; i++) {
-      const b = (i / f.logs) * Math.PI * 2 + (r() - 0.5) * 0.6;
-      const L = f.logLength[0] + r() * (f.logLength[1] - f.logLength[0]);
-      const R = f.logRadius[0] + r() * (f.logRadius[1] - f.logRadius[0]);
+    const nLogs = f.logs + (f.extraLogs ?? 0);
+    for (let i = 0; i < nLogs; i++) {
+      const extra = i >= f.logs; // thick logs thrown on later: longer or shorter, flatter, not aimed at the middle
+      const b = (i / nLogs) * Math.PI * 2 + (r() - 0.5) * (extra ? 1.4 : 0.6);
+      const L = extra ? f.logLength[0] * 0.85 + r() * (f.logLength[1] * 1.15 - f.logLength[0] * 0.85) : f.logLength[0] + r() * (f.logLength[1] - f.logLength[0]);
+      const R = extra ? f.logRadius[1] * (0.95 + r() * 0.35) : f.logRadius[0] + r() * (f.logRadius[1] - f.logRadius[0]);
       const split = (['round', 'half', 'third', 'quarter', 'half', 'third', 'round'] as const)[i % 7];
       const g = logGeometry({ length: L, radius: R, split, seed: seed + i * 3.1, charPlus: 1, charMinus: 0.25 + r() * 0.35, charReach: 0.75, eaten: i % 3 === 1 ? 0.25 : 0.1 });
-      const pitch = (big ? 0.16 : 0.14) + r() * 0.2;
-      const yaw = Math.atan2(Math.cos(b), -Math.sin(b));
-      const rr = L * 0.3 + r() * 0.06;
+      const pitch = extra ? 0.04 + r() * 0.16 : (big ? 0.16 : 0.14) + r() * 0.2;
+      const yaw = Math.atan2(Math.cos(b), -Math.sin(b)) + (r() - 0.5) * (extra ? 0.9 : 0.35);
+      const rr = L * (extra ? 0.22 : 0.3) + r() * 0.06;
       const roll = split === 'round' ? r() * 6 : Math.PI * (0.25 + r() * 1.5); // split faces turned every way
-      wood.push(placed(g, [Math.sin(b) * rr, R * 0.8 + Math.sin(pitch) * L * 0.42, Math.cos(b) * rr], yaw, pitch, roll));
+      wood.push(placed(g, [Math.sin(b) * rr, R * 0.8 + Math.sin(pitch) * L * 0.42 + (extra ? 0.05 + r() * 0.08 : 0), Math.cos(b) * rr], yaw, pitch, roll));
     }
     // a couple lying across the bed, nearly burnt through
-    for (let i = 0; i < (big ? 2 : 1); i++) {
-      const L = f.logLength[0] * 0.8, R = f.logRadius[1] * 0.9;
+    for (let i = 0; i < (f.underLogs ?? (big ? 2 : 1)); i++) {
+      const L = f.logLength[0] * (0.7 + r() * 0.5), R = f.logRadius[1] * (0.8 + r() * 0.3);
       const g = logGeometry({ length: L, radius: R, split: 'round', seed: seed + 50 + i, charPlus: 1, charMinus: 1, charReach: 0.7 });
-      wood.push(placed(g, [(r() - 0.5) * 0.2, R * 0.6, (r() - 0.5) * 0.2], r() * Math.PI, 0.04, r()));
+      wood.push(placed(g, [(r() - 0.5) * f.coalRadius * 0.7, R * 0.55, (r() - 0.5) * f.coalRadius * 0.7], r() * Math.PI, (r() - 0.5) * 0.08, r()));
     }
     // ring stones
     for (let i = 0; i < f.ringStones; i++) {
@@ -237,6 +239,28 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     m.name = `bonfire-${l.def.id}-charcoal`;
     return m;
   }, [mats.coals, seed, big, f.coalRadius, l.def.id]);
+
+  /* ---- loose charcoal bits and ash flakes round the firewood (one instanced mesh, one draw call) ---- */
+  const scatter = useMemo(() => {
+    const k = Math.max(0.5, f.coalRadius / 0.55); // smaller bits round the small fire
+    const g = stoneGeometry({ size: [0.03 * k, 0.012 * k, 0.025 * k], seed: seed + 17, detail: 1, roughness: 1.6 });
+    g.deleteAttribute('color');
+    const n = big ? 90 : 40, r = rng(seed + 23);
+    const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0 }), n);
+    const mat = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+    const inner = f.coalRadius * 0.85, outer = l.ring.r * 1.05;
+    for (let i = 0; i < n; i++) {
+      const a = r() * Math.PI * 2, rr = inner + Math.pow(r(), 1.6) * (outer - inner) * (i % 5 === 0 ? 1.5 : 1);
+      const ash = r() < 0.4, s = (ash ? 0.5 : 0.5) + r() * (ash ? 0.8 : 1.2);
+      mat.compose(new THREE.Vector3(Math.cos(a) * rr, 0.04, Math.sin(a) * rr), q.setFromEuler(e.set((r() - 0.5) * 0.6, r() * 6.3, (r() - 0.5) * 0.6)), new THREE.Vector3(s * (ash ? 1.4 : 1), s * (ash ? 0.35 : 1), s * (ash ? 1.3 : 1)));
+      m.setMatrixAt(i, mat);
+      m.setColorAt(i, ash ? c.setRGB(0.12 + r() * 0.07, 0.115 + r() * 0.065, 0.11 + r() * 0.06) : c.setRGB(0.025, 0.022, 0.02));
+    }
+    m.computeBoundingSphere();
+    m.name = `bonfire-${l.def.id}-scatter`;
+    return m;
+  }, [seed, big, f.coalRadius, l.ring.r, l.def.id]);
+  useEffect(() => () => { scatter.geometry.dispose(); (scatter.material as THREE.Material).dispose(); }, [scatter]);
 
   /* ---- flames, sparks, embers, smoke ---- */
   const fx = useMemo(() => {
@@ -379,6 +403,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
       {geo.gaddi && <mesh geometry={geo.gaddi} material={mats.gaddi} name="bonfire-blanket-gaddi" />}
       <mesh geometry={geo.coal} material={mats.coals} name="bonfire-coals" />
       <primitive object={chunks} />
+      <primitive object={scatter} />
       {lanternPosts && <mesh geometry={lanternPosts} material={iron} />}
       {lanterns.length > 0 && <HangingLanterns spots={lanterns} />}
       {glowPts && <primitive object={glowPts} />}

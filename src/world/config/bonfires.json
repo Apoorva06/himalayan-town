@@ -15,8 +15,8 @@
       "rise": { "height": 0.0, "radius": 0, "comment": "the terrain branch brings the clearing's elevation through the shared ground-height hook; no local mound" },
       "fire": {
         "ringDiameter": 1.7, "ringStones": 14, "stoneSize": [0.13, 0.19],
-        "logs": 9, "logLength": [0.62, 0.92], "logRadius": [0.06, 0.095],
-        "flameHeight": 1.05, "flameWidth": 1.05, "flameIntensity": 1.0, "tongues": 11,
+        "logs": 9, "logLength": [0.62, 0.92], "logRadius": [0.06, 0.095], "extraLogs": 5, "underLogs": 3, "sootStrength": 1.5,
+        "flameHeight": 1.1, "flameWidth": 1.2, "flameIntensity": 1.05, "tongues": 14,
         "emberDensity": 1.0, "sparkRate": 2.2, "smokeDensity": 1.0, "windInfluence": 1.0,
         "coalRadius": 0.55, "ashRadius": 0.8
       },
