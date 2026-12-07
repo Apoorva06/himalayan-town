@@ -23,3 +23,6 @@ export function followGround(current: number, target: number, dt: number): numbe
   if (Math.abs(target - current) > 1.5) return target;
   return current + (target - current) * (1 - Math.exp(-dt / 0.08));
 }
+
+// test only: the ground height at a point (diagnostics)
+if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('test')) Object.assign(window, { __groundHeight: groundHeight });

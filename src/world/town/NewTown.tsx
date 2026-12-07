@@ -25,7 +25,7 @@ import { Snowfall, type RoofBox } from '../weather/Snowfall';
 import { TREES } from '../config/trees';
 import { SHOPS } from '../config/town';
 import rules from '../config/townRules.json';
-import { blocked, boxesNear, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
+import { blocked, boxesNear, hitsObb, obbDistance, setCollisionWorld, type OrientedBox, type Circle } from '../../physics/collision';
 import { cameraDoors, cameraRooms, setCameraRooms, townCamera, type Room as CameraRoom } from '../cameraSpaces';
 import { player } from '../../player/input';
 import { sealedAt, setWalkWorld } from '../../nav/walkHelp';
@@ -45,7 +45,7 @@ import { slotComponents, WhisperingGardenSlot, WishingTreeSlot } from './slots';
 import { COLLIDERS as GARDEN_COLLIDERS, GARDEN as GARDEN_CFG } from '../config/whisperingGarden';
 import { TownShops, shopBlocker, shopCameraSolid, shopIdOf, shopLights, townShops } from './townShops';
 import { TownStream } from './TownStream';
-import { streamBlocks } from './streamGround';
+import { cafeBridgeDeck, onCafeBridge, streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
 import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venueGate, venuesMounted, VENUE_IDS, type LoadedVenue, type ShopKit } from './venues';
@@ -141,9 +141,16 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     director.setVirtual('shops', shopLights(shops));
     // W01: wall faces and steep banks block walkers; the stream's water and trench too (not its bridge); the landscape's
     // log footbridge and temple steps open their corridors through both (landscape/structures.ts)
-    if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && tooSteep(x, z, r));
+    // the explorers' bridge (the café's footbridge, the stream data's bridge) and its landings are a corridor too: its deck is
+    // level at the banks' height, but the steep-bank rule closed both ends (stuck sweep with terrain, 8 Dec 2026)
+    // inside a mounted venue's footprint its own floor and colliders decide, not the terrain's slope (the temple's stepped
+    // base: its ring walk was cut off by the slope test, stuck sweep 8 Dec 2026)
+    const venueFloors = buildings.filter((b) => b.kind === 'venue' && b.venue && venues.current[b.venue]).map((b) => footprintBox(b, 0));
+    const onVenueFloor = (x: number, z: number) => venueFloors.some((o) => hitsObb(o, x, z, 0));
+    if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && !onCafeBridge(x, z) && !onVenueFloor(x, z) && tooSteep(x, z, r));
     if (activeGround().stream) built.world.extra.push((x, z, r) => !(terrainOn && inStructure(x, z)) && streamBlocks(x, z, r));
     if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
+    if (terrainOn) setGroundProvider('explorers-bridge', (x, z) => cafeBridgeDeck(x, z, groundY));
     built.world.extra.push(sealedAt); // pockets with no way out, sealed after each full walkable-map bake (zero stuck spots)
     setCollisionWorld(built.world);
     // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the

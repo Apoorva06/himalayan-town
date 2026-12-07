@@ -65,5 +65,16 @@ export function onBridgeLanding(x: number, z: number, r = 0.3): boolean {
   const b = STREAM_TOWN.bridge;
   return Math.abs(z - b.z) <= b.width / 2 - r && ((x >= b.x0 - BRIDGE_LANDING && x <= b.x0) || (x >= b.x1 && x <= b.x1 + BRIDGE_LANDING));
 }
+/** The explorers' bridge with its landings (a walking corridor through the terrain's steep-bank rule). */
+export function onCafeBridge(x: number, z: number): boolean {
+  const b = STREAM_TOWN.bridge;
+  return Math.abs(z - b.z) <= b.width / 2 && x >= b.x0 - BRIDGE_LANDING && x <= b.x1 + BRIDGE_LANDING;
+}
+/** Its deck height over the terrain: level between the banks at its two ends (as drawn); null off the deck. */
+export function cafeBridgeDeck(x: number, z: number, ground: (x: number, z: number) => number): number | null {
+  const b = STREAM_TOWN.bridge;
+  if (Math.abs(z - b.z) > b.width / 2 || x < b.x0 - 0.3 || x > b.x1 + 0.3) return null;
+  return Math.max(ground(b.x0 - 0.6, b.z), ground(b.x1 + 0.6, b.z));
+}
 /** Walking rule: the water and the trench block, except on the bridge (and its landings), the ritual ledge and the café's deck. */
 export const streamBlocks = (x: number, z: number, r: number): boolean => nearStream(x, z) && !onDeck(x, z) && !inCafe(x, z) && !onBridgeLanding(x, z, r) && blocked(streamGround(), x, z, r);

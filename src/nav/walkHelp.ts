@@ -69,12 +69,19 @@ export function bakeStep(): void {
  * (sealedAt, a collision rule), so nobody can drift into a place with no way out. Anyone already in one (seated there,
  * set down by a teleport) is walked out by the live recovery (Player: escapeFrom). Pure apart from the module state.
  */
+const SEAL_MAX = 300; // cells (0.04 m2 each): 12 m2
 function sealPockets(g: NavGrid): void {
   const a = connectedAreas(g, [SPAWN.x, SPAWN.z]);
-  const found = pockets(g, a);
+  // only small gaps are sealed (furniture, corners, slivers at the map's edge: up to 12 m2, or any size when nowhere wider than 0.4 m from a wall); a larger cut-off area is a place people should reach, so
+  // it stays a pocket and the sweep reports it as an access bug to fix
+  // a long sliver between two walls (nowhere more than 0.4 m from a wall, e.g. behind the temple's parapet) is a gap too
+  const widest = new Map<number, number>();
+  if (g.clear) for (let k = 0; k < a.label.length; k++) { const l = a.label[k]; if (l >= 0 && l !== a.main) widest.set(l, Math.max(widest.get(l) ?? 0, g.clear[k])); }
+  const found = pockets(g, a).filter((q) => q.cells <= SEAL_MAX || (widest.get(q.id) ?? 0) <= 2);
   if (!found.length) return;
+  const small = new Set(found.map((q) => q.id));
   const mask = state.sealed ?? new Uint8Array(g.nx * g.nz);
-  for (let k = 0; k < mask.length; k++) { const l = a.label[k]; if (l >= 0 && l !== a.main) { mask[k] = 1; g.state[k] = 2; } }
+  for (let k = 0; k < mask.length; k++) { const l = a.label[k]; if (l >= 0 && small.has(l)) { mask[k] = 1; g.state[k] = 2; } }
   state.sealed = mask;
   state.found.push(...found.map((q) => ({ cells: q.cells, at: q.at })));
   g.clear = clearance(g, 4);
