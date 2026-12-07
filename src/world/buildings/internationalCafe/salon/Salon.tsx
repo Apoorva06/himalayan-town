@@ -135,7 +135,7 @@ export function SalonInterior({ register, onSurfaces }: { register: (group: stri
   const firePos = local(6.1, 0.95), tablePos = local(3.3, 4.95);
   return (
     <group name="salon">
-      {[...salon.parts].map(([group, byMaterial]) => (
+      {[...salon.parts].filter(([group]) => group !== 'candles').map(([group, byMaterial]) => (
         <group key={group} name={`salon-${group}`} ref={group === 'beams' ? (g) => { if (g) register('ceil', g); } : undefined}>
           {[...byMaterial].map(([mat, geometry]) => <mesh key={mat} geometry={geometry} material={mats[mat]} />)}
         </group>
@@ -150,8 +150,15 @@ export function SalonInterior({ register, onSurfaces }: { register: (group: stri
         ); })}
       </group>
       {/* the props only: not drawn from far away (town-wide far detail, src/world/config/venueDetail.ts) */}
+      {/* the candles stand on the props (the piano, the tables): they go with them, or they float when the props are not
+          drawn from far away (the user saw candles floating over the piano, 7 Dec 2026) */}
       <VenueDetail id="internationalCafe" cards={[]}>
         <Suspense fallback={null}><SalonProps env={env} uniforms={uniforms} onFootprints={setPropFeet} /></Suspense>
+        {[...salon.parts].filter(([group]) => group === 'candles').map(([group, byMaterial]) => (
+          <group key={group} name={`salon-${group}`}>
+            {[...byMaterial].map(([mat, geometry]) => <mesh key={mat} geometry={geometry} material={mats[mat]} />)}
+          </group>
+        ))}
       </VenueDetail>
       {/* the café's two real lights (the town's budget): the fire, and the chandelier over the social table */}
       <pointLight ref={fire} position={[firePos.x, 0.55, firePos.z + 0.25]} color="#ff9b52" intensity={3.5} distance={5} decay={2} />
