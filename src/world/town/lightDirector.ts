@@ -12,13 +12,24 @@
 import * as THREE from 'three';
 
 export const POOL_SIZE = 5;
+/**
+ * Stabilisation D1/A4 (6 Dec 2026): what the pool lights follows the *visitor* (the focus), not the camera, so a room looks
+ * the same from its doorway as from inside and nothing changes as the camera swings or pulls in. The sources of the room the
+ * visitor is in or about to enter are reserved first (up to ROOM_SLOTS). A light already in the pool keeps its place until
+ * another beats it by KEEP metres (no swapping back and forth at a tie), and a slot that changes source fades the old one
+ * out before fading the new one in (never an instant drop to dark).
+ */
+export const ROOM_SLOTS = 3;
+const KEEP = 1.5, FADE_IN = 3, FADE_OUT = 5;
+export interface Focus { x: number; y: number; z: number; /** a source belongs to the room the visitor is in or entering */ inRoom?: (x: number, y: number, z: number) => boolean }
 
 export interface Source { x: number; y: number; z: number; color: THREE.Color; intensity: number; distance: number; decay: number; light?: THREE.PointLight }
 
 /** The sources to light, best first: nearest to the camera, with far-reaching lights counting as nearer (pure). */
-export function rankSources(sources: { x: number; y: number; z: number; distance: number }[], cx: number, cy: number, cz: number, k: number): number[] {
+export function rankSources(sources: { x: number; y: number; z: number; distance: number }[], cx: number, cy: number, cz: number, k: number,
+  bonus: (i: number) => number = () => 0): number[] {
   return sources
-    .map((s, i) => ({ i, score: Math.hypot(s.x - cx, s.y - cy, s.z - cz) - 0.5 * (s.distance || 10) }))
+    .map((s, i) => ({ i, score: Math.hypot(s.x - cx, s.y - cy, s.z - cz) - 0.5 * (s.distance || 10) - bonus(i) }))
     .sort((a, b) => a.score - b.score)
     .slice(0, k)
     .map((e) => e.i);
@@ -39,6 +50,8 @@ export class LightDirector {
   private virtual = new Map<string, Source[]>();
   private slots: number[];
   private fade: number[];
+  /** per slot: the source still fading out before the new one comes in (-1 = none) */
+  private leaving: number[];
   private frame = 0;
   readonly size: number;
 
@@ -52,6 +65,7 @@ export class LightDirector {
     }
     this.slots = new Array(size).fill(-1);
     this.fade = new Array(size).fill(0);
+    this.leaving = new Array(size).fill(-1);
   }
 
   /** Takes every point light under root (except the pool) out of rendering and makes it a source. */
@@ -72,9 +86,10 @@ export class LightDirector {
   private sources(): Source[] {
     const out: Source[] = [];
     for (const l of this.lights) {
-      // a light its venue has switched off (hidden group) is not a source
+      // a light its venue has switched off (hidden group) is not a source, unless the venue's adapter marked it as always
+      // on (Chitthi Ghar culls its interior at 24 m, but its four lights keep glowing out of its windows)
       let on = true;
-      for (let n: THREE.Object3D | null = l; n; n = n.parent) if (!n.visible) { on = false; break; }
+      if (!l.userData.alwaysSource) for (let n: THREE.Object3D | null = l; n; n = n.parent) if (!n.visible) { on = false; break; }
       if (!on || l.intensity <= 0) continue;
       l.getWorldPosition(world);
       out.push({ x: world.x, y: world.y, z: world.z, color: l.color, intensity: l.intensity, distance: l.distance, decay: l.decay, light: l });
@@ -83,25 +98,47 @@ export class LightDirector {
     return out;
   }
 
-  update(camera: THREE.Camera, dt: number): void {
+  /** One frame. `focus`: the visitor (absent: the camera, as in the dev previews). */
+  update(camera: THREE.Camera, dt: number, focus?: Focus): void {
     const list = this.sources();
+    const f = focus ?? camera.position;
     if (this.frame++ % 6 === 0) {
-      const wanted = rankSources(list, camera.position.x, camera.position.y, camera.position.z, this.size).map((i) => keyOf(list[i]));
+      const held = new Set(this.slots);
+      const inRoom = focus?.inRoom;
+      const roomOf = inRoom ? list.map((s) => inRoom(s.x, s.y, s.z)) : null;
+      const bonus = (i: number) => (held.has(keyOf(list[i])) ? KEEP : 0) + (roomOf?.[i] ? 100 : 0);
+      const ranked = rankSources(list, f.x, f.y, f.z, this.size, bonus);
+      // at most ROOM_SLOTS of the room's own lights are forced in; the rest compete as usual
+      let forced = 0;
+      const wanted = ranked.filter((i) => !roomOf?.[i] || forced++ < ROOM_SLOTS).map((i) => keyOf(list[i]));
+      if (wanted.length < this.size) for (const i of rankSources(list, f.x, f.y, f.z, list.length, (j) => (held.has(keyOf(list[j])) ? KEEP : 0))) {
+        if (wanted.length >= this.size) break;
+        const k = keyOf(list[i]);
+        if (!roomOf?.[i] && !wanted.includes(k)) wanted.push(k);
+      }
       const next = assignSlots(this.slots, wanted);
-      next.forEach((k, i) => { if (k !== this.slots[i]) this.fade[i] = 0; });
+      next.forEach((k, i) => { if (k !== this.slots[i] && this.slots[i] !== -1 && this.fade[i] > 0) this.leaving[i] = this.slots[i]; });
       this.slots = next;
     }
     const byKey = new Map(list.map((s) => [keyOf(s), s]));
     this.pool.forEach((p, i) => {
+      // a slot handing over: the old light fades out first, then the new one fades in
+      const out = this.leaving[i] !== -1 ? byKey.get(this.leaving[i]) : undefined;
+      if (out && this.fade[i] > 0) { this.fade[i] = Math.max(0, this.fade[i] - dt * FADE_OUT); this.copy(p, out, this.fade[i]); return; }
+      this.leaving[i] = -1;
       const src = byKey.get(this.slots[i]);
-      this.fade[i] = src ? Math.min(1, this.fade[i] + dt * 2.5) : 0;
+      this.fade[i] = src ? Math.min(1, this.fade[i] + dt * FADE_IN) : 0;
       if (!src) { p.intensity = 0; return; }
-      if (src.light) src.light.getWorldPosition(p.position); else p.position.set(src.x, src.y, src.z);
-      p.color.copy(src.color);
-      p.intensity = src.intensity * this.fade[i];
-      p.distance = src.distance;
-      p.decay = src.decay;
+      this.copy(p, src, this.fade[i]);
     });
+  }
+
+  private copy(p: THREE.PointLight, src: Source, k: number): void {
+    if (src.light) src.light.getWorldPosition(p.position); else p.position.set(src.x, src.y, src.z);
+    p.color.copy(src.color);
+    p.intensity = src.intensity * k;
+    p.distance = src.distance;
+    p.decay = src.decay;
   }
 }
 

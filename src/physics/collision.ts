@@ -6,6 +6,8 @@ import { BALCONY_GATE, IC_CIRCLES, IC_ROUNDED, IC_WALLS, onWalkway } from '../wo
 import { inTrench } from '../world/config/cafeStream';
 import { isClosed } from '../world/areas';
 
+import { buildGrid, circleExtent, nearby, obbExtent, type Grid } from './grid';
+
 export type Box = { minX: number; maxX: number; minZ: number; maxZ: number };
 export type Circle = { x: number; z: number; r: number };
 
@@ -81,14 +83,26 @@ export function hitsObb(b: OrientedBox, x: number, z: number, r: number): boolea
  */
 export interface CollisionWorld { bounds: typeof BOUNDS; boxes: OrientedBox[]; circles: Circle[]; extra: ((x: number, z: number, r: number) => boolean)[] }
 let world: CollisionWorld | null = null;
-export function setCollisionWorld(next: CollisionWorld | null): void { world = next; }
+/** Grids over the world's boxes and circles (stabilisation A2): the walker and the camera test only what is near. */
+let boxGrid: Grid<OrientedBox> | null = null, circleGrid: Grid<Circle> | null = null;
+/** Largest reach of any test using the grids (the camera keeps 0.3 m from solids, walkers 0.3 m). */
+export const GRID_PAD = 0.6;
+export function setCollisionWorld(next: CollisionWorld | null): void {
+  world = next;
+  boxGrid = next ? buildGrid(next.boxes, obbExtent, GRID_PAD) : null;
+  circleGrid = next ? buildGrid(next.circles, circleExtent, GRID_PAD) : null;
+}
 export function collisionWorld(): CollisionWorld | null { return world; }
+/** The world's boxes that may be within GRID_PAD of (x, z). */
+export function boxesNear(x: number, z: number): OrientedBox[] { return boxGrid ? nearby(boxGrid, x, z) : world?.boxes ?? []; }
 
 function blockedIn(w: CollisionWorld, x: number, z: number): boolean {
   const b = w.bounds;
   if (x < b.minX || x > b.maxX || z < b.minZ || z > b.maxZ) return true;
-  for (const o of w.boxes) if (!o.cameraOnly && (o.bottom ?? 0) < OVERHEAD && hitsObb(o, x, z, PLAYER_R)) return true;
-  for (const c of w.circles) {
+  const boxes = w === world && boxGrid ? nearby(boxGrid, x, z) : w.boxes;
+  const circles = w === world && circleGrid ? nearby(circleGrid, x, z) : w.circles;
+  for (const o of boxes) if (!o.cameraOnly && (o.bottom ?? 0) < OVERHEAD && hitsObb(o, x, z, PLAYER_R)) return true;
+  for (const c of circles) {
     const dx = x - c.x, dz = z - c.z;
     if (dx * dx + dz * dz < (c.r + PLAYER_R) ** 2) return true;
   }

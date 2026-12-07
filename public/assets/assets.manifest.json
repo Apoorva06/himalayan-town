@@ -1879,28 +1879,6 @@
       "budget": "texture"
     },
     {
-      "id": "tex-pattern-sozni-charcoal-color-1k",
-      "file": "textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.jpg",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-pattern-sozni-charcoal-color-1k-ktx2",
-      "file": "textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
-      "budget": "texture"
-    },
-    {
       "id": "tex-pattern-sozni-color-1k",
       "file": "textures/pattern-sozni/pattern-sozni_color_1k.jpg",
       "kind": "texture",
@@ -1919,28 +1897,6 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-03",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-pattern-sozni-maroon-color-1k",
-      "file": "textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.jpg",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-pattern-sozni-maroon-color-1k-ktx2",
-      "file": "textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
       "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
@@ -2231,50 +2187,6 @@
       "budget": "texture"
     },
     {
-      "id": "tex-rug-dhurrie-large-color-1k",
-      "file": "textures/rug-dhurrie-large/rug-dhurrie-large_color_1k.jpg",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-dhurrie-large-color-1k-ktx2",
-      "file": "textures/rug-dhurrie-large/rug-dhurrie-large_color_1k.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-dhurrie-runner-color-1k",
-      "file": "textures/rug-dhurrie-runner/rug-dhurrie-runner_color_1k.jpg",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-dhurrie-runner-color-1k-ktx2",
-      "file": "textures/rug-dhurrie-runner/rug-dhurrie-runner_color_1k.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
-      "budget": "texture"
-    },
-    {
       "id": "tex-rug-kashmiri-color-1k",
       "file": "textures/rug-kashmiri/rug-kashmiri_color_1k.jpg",
       "kind": "texture",
@@ -2293,50 +2205,6 @@
       "author": "Himalayan Town project (own work)",
       "license": "own-work",
       "addedOn": "2026-12-03",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-kashmiri-large-color-1k",
-      "file": "textures/rug-kashmiri-large/rug-kashmiri-large_color_1k.jpg",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-kashmiri-large-color-1k-ktx2",
-      "file": "textures/rug-kashmiri-large/rug-kashmiri-large_color_1k.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-kashmiri-runner-color-1k",
-      "file": "textures/rug-kashmiri-runner/rug-kashmiri-runner_color_1k.jpg",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
-      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-rug-kashmiri-runner-color-1k-ktx2",
-      "file": "textures/rug-kashmiri-runner/rug-kashmiri-runner_color_1k.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project (own work)",
-      "license": "own-work",
-      "addedOn": "2026-12-04",
       "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
       "budget": "texture"
     },
@@ -3232,6 +3100,72 @@
       "modifications": "Generated by tools/blender/kashmiri_courtyard.py (+ kashmiri_nav.py, web_export.py, props/) in Blender 5.2: walking and camera collision data, activity spots, light sources, instance placements, texture-set mapping, views and the switchable backdrop trees (ownTrees)."
     },
     {
+      "id": "font-tiro-devanagari-hindi",
+      "file": "fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf",
+      "kind": "font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi",
+      "author": "The Indigo Project Authors (Tiro Typeworks)",
+      "license": "OFL-1.1",
+      "addedOn": "2026-12-02",
+      "modifications": "None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_tiro-devanagari-hindi-OFL.txt",
+      "budget": "font"
+    },
+    {
+      "id": "audio-stream-spring-trickle",
+      "file": "audio/stream/spring-trickle.mp3",
+      "kind": "audio",
+      "source": "https://freesound.org/people/KEPPLER1332/sounds/691616/",
+      "author": "KEPPLER1332 (Freesound)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-04",
+      "modifications": "Freesound HQ preview MP3 of \"Babbling Brook\", cut to whole MP3 frames: the first 20.01 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: gentle babbling brook: the trickle where the spring pool spills out.",
+      "budget": "audio-bed"
+    },
+    {
+      "id": "audio-stream-rocky-rush",
+      "file": "audio/stream/rocky-rush.mp3",
+      "kind": "audio",
+      "source": "https://freesound.org/people/frnk_cnt/sounds/572463/",
+      "author": "frnk_cnt (Freesound)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-04",
+      "modifications": "Freesound HQ preview MP3 of \"Strong mountain stream\", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: strong mountain stream over boulders: the rocky upstream.",
+      "budget": "audio-bed"
+    },
+    {
+      "id": "audio-stream-village-murmur",
+      "file": "audio/stream/village-murmur.mp3",
+      "kind": "audio",
+      "source": "https://freesound.org/people/andrew1280/sounds/728092/",
+      "author": "andrew1280 (Freesound)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-04",
+      "modifications": "Freesound HQ preview MP3 of \"Creek_loop_02\", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach.",
+      "budget": "audio-bed"
+    },
+    {
+      "id": "audio-stream-cascade-fall",
+      "file": "audio/stream/cascade-fall.mp3",
+      "kind": "audio",
+      "source": "https://freesound.org/people/willstepp/sounds/188295/",
+      "author": "willstepp (Freesound)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-04",
+      "modifications": "Freesound HQ preview MP3 of \"Small Waterfall at the Mill\", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade.",
+      "budget": "audio-bed"
+    },
+    {
+      "id": "model-rocks-river",
+      "file": "models/props/rocks-river.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "author": "Poly Haven: Dario Barresi, Jenelle van Heerden, Kless Gyzen, Rico Cilliers",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-04",
+      "modifications": "Nine CC0 scans (rock_moss_set_01 meshes 0/2/4, rock_moss_set_02 meshes 1/3/5, boulder_01, rock_07, stone_01; sources https://polyhaven.com/a/<id>) welded and simplified with meshoptimizer to about 380 triangles each, centred, set on their base and scaled to a 1 m footprint radius; UVs, normals and textures dropped (drawn with the library stone material). tools/stream/fetch_rocks.py + build_rocks.mjs. Shared asset (any venue).",
+      "budget": "building"
+    },
+    {
       "id": "font-kalam-bold",
       "file": "fonts/kalam/Kalam-Bold.ttf",
       "kind": "font",
@@ -3251,17 +3185,6 @@
       "license": "OFL-1.1",
       "addedOn": "2026-12-02",
       "modifications": "None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin) and the handwritten wish ribbons (wishing ritual POC). Licence text: assets-src/licences/2026-12-02_kalam-OFL.txt",
-      "budget": "font"
-    },
-    {
-      "id": "font-tiro-devanagari-hindi",
-      "file": "fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.ttf",
-      "kind": "font",
-      "source": "https://github.com/google/fonts/tree/main/ofl/tirodevanagarihindi",
-      "author": "The Indigo Project Authors (Tiro Typeworks)",
-      "license": "OFL-1.1",
-      "addedOn": "2026-12-02",
-      "modifications": "None (original TTF from the Google Fonts repository). Used for the Chitthi Ghar signs (Devanagari and Latin). Licence text: assets-src/licences/2026-12-02_tiro-devanagari-hindi-OFL.txt",
       "budget": "font"
     },
     {
@@ -3318,6 +3241,138 @@
       "addedOn": "2026-12-05",
       "modifications": "Own work: woollen shawl draped over a chair's top rail (pattern from the app: Kullu border). Cloth-simulated in Blender 5.2 by tools/blender/export_fabrics.py (gravity, self-collision, pinned rings or rail), thickened with a heavier hem, soft self-shadowing baked into vertex colours; no textures (the app supplies the shared linen and shawl materials by material name); meshopt-compressed with @gltf-transform (3640 triangles).",
       "budget": "building"
+    },
+    {
+      "id": "tex-pattern-sozni-charcoal-color-1k",
+      "file": "textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-charcoal-color-1k-ktx2",
+      "file": "textures/pattern-sozni-charcoal/pattern-sozni-charcoal_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-maroon-color-1k",
+      "file": "textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-pattern-sozni-maroon-color-1k-ktx2",
+      "file": "textures/pattern-sozni-maroon/pattern-sozni-maroon_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-dhurrie-large-color-1k",
+      "file": "textures/rug-dhurrie-large/rug-dhurrie-large_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-dhurrie-large-color-1k-ktx2",
+      "file": "textures/rug-dhurrie-large/rug-dhurrie-large_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-dhurrie-runner-color-1k",
+      "file": "textures/rug-dhurrie-runner/rug-dhurrie-runner_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-dhurrie-runner-color-1k-ktx2",
+      "file": "textures/rug-dhurrie-runner/rug-dhurrie-runner_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-kashmiri-large-color-1k",
+      "file": "textures/rug-kashmiri-large/rug-kashmiri-large_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-kashmiri-large-color-1k-ktx2",
+      "file": "textures/rug-kashmiri-large/rug-kashmiri-large_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-kashmiri-runner-color-1k",
+      "file": "textures/rug-kashmiri-runner/rug-kashmiri-runner_color_1k.jpg",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds).",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-rug-kashmiri-runner-color-1k-ktx2",
+      "file": "textures/rug-kashmiri-runner/rug-kashmiri-runner_color_1k.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project (own work)",
+      "license": "own-work",
+      "addedOn": "2026-12-04",
+      "modifications": "Procedural color map generated with numpy by tools/materials/textiles.py (own design, fixed seeds); encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2 by tools/textures/compress.py.",
+      "budget": "texture"
     },
     {
       "id": "tex-bark-deodar-color-1k",
@@ -3912,6 +3967,74 @@
       "addedOn": "2026-12-04",
       "modifications": "Generated by tools/vegetation/build.py from tools/vegetation/species.json (own procedural generator, fixed seeds); every variant as close and medium versions; meshopt compression (gltf-transform).",
       "budget": "vegetation-species"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Himalayan Town project (own work); prints: Ragini Telangi - Kangra Miniature Painting.jpg (Public domain, Unknown authorUnknown author); Miniature painting of Raja Sansar Chand of Kangra State as a young boy during his childhood.jpg (Public domain, possibly Purkhu of Kangra); Painting of Raja Govardhan Chand of Guler, Kangra. He ruled Guler state from 1730–1741.jpg (Public domain, Unknown authorUnknown author); MET DP227597.jpg (CC0, ?); Chamba Rumal with Scenes of Gopis Adoring Krishna LACMA M.71.1.40.jpg (Public domain, ?); Shawl MET 1992.295.2 d1.jpg (CC0, ?)",
+      "budget": "texture",
+      "file": "textures/shops/signs-atlas-cbe378.ktx2",
+      "id": "tex-shops-signs-atlas-ktx2",
+      "kind": "texture",
+      "license": "own-work",
+      "modifications": "Shops atlas (artisan street): signs, blade signs, opening-soon easels, artisan note, partner plaque, tin labels, papier-mache patterns, pop-up chalkboard and gift card painted on a canvas by src/world/buildings/shops/signs.ts (own design); lettering in Tiro Devanagari Hindi and Kalam (OFL-1.1, the shared font files). Five framed prints are public-domain / CC0 museum images from Wikimedia Commons (Kangra and Guler miniatures, Chamba rumals; per-file record in docs/shops/print_sources.json), resized into the mounts. Baked by tools/shops/bake_signs.mjs, encoded to KTX2 (ETC1S, mipmaps) with toktx 4.4.2. The file name carries a hash of the sign texts.",
+      "source": "own-work"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Tilak Bahadur Karki (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/stitch_color.png",
+      "id": "tex-crochet-stitch-color",
+      "kind": "texture",
+      "license": "CC0-1.0",
+      "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): a seamless 256 px stitch tile (greyscale, contrast-normalised, so the instance colour tints it). Made by tools/shops/make_crochet_textures.mjs.",
+      "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Tilak Bahadur Karki (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/stitch_normal.png",
+      "id": "tex-crochet-stitch-normal",
+      "kind": "texture",
+      "license": "CC0-1.0",
+      "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): a normal map derived from that stitch tile. Made by tools/shops/make_crochet_textures.mjs.",
+      "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "addedOn": "2026-12-05",
+      "author": "Tilak Bahadur Karki (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/rose_card.png",
+      "id": "tex-crochet-rose-card",
+      "kind": "texture",
+      "license": "CC0-1.0",
+      "modifications": "From the CC0 photo \"A red crocheted rose bouquet arranged in a circle on a fluffy white textured surface.\" by Tilak Bahadur Karki (WordPress photo directory, via Openverse; licence checked on the page 5 Dec 2026): one rose cut out from the white background (alpha, greyscale), used as a crossed-card impostor for garland and jewellery roses. Made by tools/shops/make_crochet_textures.mjs.",
+      "source": "https://wordpress.org/photos/photo/4996a15c6e/"
+    },
+    {
+      "id": "model-parakeet-figurine",
+      "file": "models/props/parakeet-figurine.glb",
+      "kind": "model",
+      "source": "https://sketchfab.com/3d-models/parakeet-9f2d2ae712774c02a9c84e0b72dba664",
+      "author": "w4dek (https://sketchfab.com/w4dek)",
+      "license": "CC-BY-4.0",
+      "attributionText": "This work is based on \"Parakeet\" (https://sketchfab.com/3d-models/parakeet-9f2d2ae712774c02a9c84e0b72dba664) by w4dek (https://sketchfab.com/w4dek) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "addedOn": "2026-12-06",
+      "modifications": "Used as a porcelain parakeet figurine on the House of Fortune astrologer's bookshelf (not as Mithu). Decimated from 38,261 to 3,000 triangles and scaled to 18 cm tall with the origin at the base in Blender 5.2; texture resized to 512 px and encoded to KTX2 (ETC1S) and geometry compressed with meshopt by gltf-transform. Source and licence text in assets-src/mithu (git-ignored).",
+      "budget": "building"
+    },
+    {
+      "addedOn": "2026-12-06",
+      "author": "Siona Karen (photo); processing by the Himalayan Town project",
+      "budget": "texture",
+      "file": "textures/crochet/five_card.png",
+      "id": "tex-crochet-five-card",
+      "kind": "texture",
+      "license": "CC-BY-2.0",
+      "attributionText": "\"Buttercup I\" by Siona Karen (https://www.flickr.com/photos/26149290@N02/4544632955), licensed under CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "modifications": "The crocheted flower cut from its cloth (alpha by saturation, the centre filled), greyscale normalised to a light neutral so the shop tints it pastel; used as a card for the five-petal and night-jasmine flowers. Made by tools/shops/make_crochet_textures.mjs. CC BY 2.0 approved by the user on 6 Dec 2026.",
+      "source": "https://www.flickr.com/photos/26149290@N02/4544632955"
     },
     {
       "id": "anim-cc0-base-a",
@@ -8054,61 +8177,6 @@
       "addedOn": "2026-12-04",
       "budget": "audio-bed",
       "modifications": "From the Freesound high-quality preview; trimmed/sliced, filtered, looped with a crossfade, loudness-normalised, encoded to Opus/WebM by tools/audio/process.py."
-    },
-    {
-      "id": "audio-stream-spring-trickle",
-      "file": "audio/stream/spring-trickle.mp3",
-      "kind": "audio",
-      "source": "https://freesound.org/people/KEPPLER1332/sounds/691616/",
-      "author": "KEPPLER1332 (Freesound)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-04",
-      "modifications": "Freesound HQ preview MP3 of \"Babbling Brook\", cut to whole MP3 frames: the first 20.01 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: gentle babbling brook: the trickle where the spring pool spills out.",
-      "budget": "audio-bed"
-    },
-    {
-      "id": "audio-stream-rocky-rush",
-      "file": "audio/stream/rocky-rush.mp3",
-      "kind": "audio",
-      "source": "https://freesound.org/people/frnk_cnt/sounds/572463/",
-      "author": "frnk_cnt (Freesound)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-04",
-      "modifications": "Freesound HQ preview MP3 of \"Strong mountain stream\", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: strong mountain stream over boulders: the rocky upstream.",
-      "budget": "audio-bed"
-    },
-    {
-      "id": "audio-stream-village-murmur",
-      "file": "audio/stream/village-murmur.mp3",
-      "kind": "audio",
-      "source": "https://freesound.org/people/andrew1280/sounds/728092/",
-      "author": "andrew1280 (Freesound)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-04",
-      "modifications": "Freesound HQ preview MP3 of \"Creek_loop_02\", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach.",
-      "budget": "audio-bed"
-    },
-    {
-      "id": "audio-stream-cascade-fall",
-      "file": "audio/stream/cascade-fall.mp3",
-      "kind": "audio",
-      "source": "https://freesound.org/people/willstepp/sounds/188295/",
-      "author": "willstepp (Freesound)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-04",
-      "modifications": "Freesound HQ preview MP3 of \"Small Waterfall at the Mill\", cut to whole MP3 frames: the first 20.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small waterfall at a mill: the 1.3 m cascade.",
-      "budget": "audio-bed"
-    },
-    {
-      "id": "model-rocks-river",
-      "file": "models/props/rocks-river.glb",
-      "kind": "model",
-      "source": "https://polyhaven.com/a/rock_moss_set_01",
-      "author": "Poly Haven: Dario Barresi, Jenelle van Heerden, Kless Gyzen, Rico Cilliers",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-04",
-      "modifications": "Nine CC0 scans (rock_moss_set_01 meshes 0/2/4, rock_moss_set_02 meshes 1/3/5, boulder_01, rock_07, stone_01; sources https://polyhaven.com/a/<id>) welded and simplified with meshoptimizer to about 380 triangles each, centred, set on their base and scaled to a 1 m footprint radius; UVs, normals and textures dropped (drawn with the library stone material). tools/stream/fetch_rocks.py + build_rocks.mjs. Shared asset (any venue).",
-      "budget": "building"
     },
     {
       "id": "audio-stream-cascade-fall-webm",

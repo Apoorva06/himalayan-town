@@ -1,0 +1,32 @@
+{
+ "shop-front/still": {
+  "flickerPermille": 0,
+  "meanRange": 0,
+  "softChangePct": 0
+ },
+ "shop-front/creep": {
+  "flickerPermille": 31.86,
+  "meanRange": 1.91,
+  "softChangePct": 38.1
+ },
+ "fortune-tarot-room/still": {
+  "flickerPermille": 0,
+  "meanRange": 0,
+  "softChangePct": 0
+ },
+ "fortune-tarot-room/creep": {
+  "flickerPermille": 29.92,
+  "meanRange": 0.35,
+  "softChangePct": 28
+ },
+ "cafe-inside/still": {
+  "flickerPermille": 0,
+  "meanRange": 0.08,
+  "softChangePct": 0
+ },
+ "cafe-inside/creep": {
+  "flickerPermille": 13.18,
+  "meanRange": 0.18,
+  "softChangePct": 18.2
+ }
+}

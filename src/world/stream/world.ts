@@ -60,7 +60,9 @@ interface WaterChunk {
 
 let mirrorBusy = false;
 
-export interface StreamOptions { cafeStandIn?: boolean; assetRoot?: string; terrain?: { x0: number; x1: number; z0: number; z1: number } }
+export interface StreamOptions { cafeStandIn?: boolean; assetRoot?: string; terrain?: { x0: number; x1: number; z0: number; z1: number };
+  /** a placed version of the stream data (the V04 town's route: config/streamTown.json); default stream.json */
+  config?: StreamConfig }
 
 export class StreamWorld {
   readonly root = new THREE.Group();
@@ -97,7 +99,7 @@ export class StreamWorld {
 
   constructor(renderer: THREE.WebGLRenderer, opts: StreamOptions = {}) {
     this.renderer = renderer;
-    const cfg = (this.cfg = STREAM_CONFIG);
+    const cfg = (this.cfg = opts.config ?? STREAM_CONFIG);
     this.samples = buildSamples(cfg);
     this.ground = makeGround(cfg, this.samples);
     const assetRoot = opts.assetRoot ?? '/assets/';

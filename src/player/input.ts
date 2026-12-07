@@ -1,7 +1,13 @@
 import { useEffect } from 'react';
 import { SPAWN } from '../world/config/landmarks';
 
-export const input = { forward: 0, turn: 0, run: false, joyForward: 0, joyTurn: 0, look: 0 };
+export const input = {
+  forward: 0, turn: 0, run: false, joyForward: 0, joyTurn: 0, look: 0,
+  /** drag to look round while walking (radians, added to the camera's angle and pitch; eased back by Player) */
+  lookYaw: 0, lookPitch: 0, lookAt: 0,
+  /** the walking view is on (Player mounted): pointer gestures act only then */
+  walking: false,
+};
 export const player = { ...SPAWN };
 
 export function useKeyboard() {

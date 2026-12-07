@@ -7,10 +7,10 @@ import { TourCamera } from './TourCamera';
 import { Player } from '../player/Player';
 import { Joystick } from '../player/Joystick';
 import { useKeyboard } from '../player/input';
-import { nearbyPlaces, nearestPlace } from '../world/places';
+import { WalkHud } from '../ui/WalkHud';
 import { useSettings } from './settings/store';
+import { QUALITY, QUALITY_AT_START } from './settings/quality';
 import { CAMERA_LABEL, CAMERA_MODES } from '../player/cameraRig';
-import { player } from '../player/input';
 import { SettingsPanel } from '../ui/SettingsPanel';
 import { useDebugToggle } from '../dev/useDebugToggle';
 import { PARAMS, POSE, SHOT } from './testMode';
@@ -31,10 +31,9 @@ const DebugOverlay = import.meta.env.DEV ? lazy(() => import('../dev/DebugOverla
 
 export default function App() {
   const [mode, setMode] = useState<'tour' | 'walk'>(POSE ? 'walk' : 'tour');
-  const [place, setPlace] = useState('');
-  const [nearby, setNearby] = useState('');
   const placeLabels = useSettings((s) => s.placeLabels);
   const cameraMode = useSettings((s) => s.cameraMode);
+  const quality = useSettings((s) => s.quality); // the picture quality profile (fix 8): dpr live, antialias at start
   const nextView = () => useSettings.getState().set({ cameraMode: CAMERA_MODES[(CAMERA_MODES.indexOf(useSettings.getState().cameraMode) + 1) % CAMERA_MODES.length] });
   useEffect(() => { // V changes the walking view (not while typing in a form field)
     const key = (e: KeyboardEvent) => { if (e.key.toLowerCase() === 'v' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)) nextView(); };
@@ -45,16 +44,6 @@ export default function App() {
   useKeyboard();
   const debug = useDebugToggle();
 
-  useEffect(() => {
-    if (mode !== 'walk') return;
-    const id = window.setInterval(() => {
-      const here = nearestPlace(player.x, player.z);
-      setPlace(here);
-      setNearby(nearbyPlaces(player.x, player.z, player.heading, here));
-    }, 300);
-    return () => window.clearInterval(id);
-  }, [mode]);
-
   const button: CSSProperties = {
     position: 'fixed', top: 16, right: 16, padding: '12px 20px', borderRadius: 10, border: 'none',
     background: '#f28c28', color: '#3b1406', fontSize: 16, fontWeight: 600, cursor: 'pointer',
@@ -62,7 +51,7 @@ export default function App() {
 
   return (
     <div style={{ width: '100vw', height: '100vh', background: '#1d1b3a' }}>
-      <Canvas camera={{ position: [45, 32, 70], fov: 50, far: 900 }}>
+      <Canvas dpr={QUALITY[quality].dpr} gl={{ antialias: QUALITY_AT_START.antialias }} camera={{ position: [45, 32, 70], fov: 50, near: 0.15, far: 600 }}>{/* near/far: stabilisation A6 (finer depth, no z-fighting at mid distance) */}
         {NEW_TOWN ? <Suspense fallback={null}><NewTownScene /></Suspense> : (
           <>
             <Sky sunPosition={[-120, 6, -60]} turbidity={9} rayleigh={3.5} mieCoefficient={0.01} mieDirectionalG={0.9} />
@@ -88,12 +77,7 @@ export default function App() {
             ? 'Tour · drag to look around, scroll to zoom'
             : 'Walk · W/S or ↑/↓ to move, A/D or ←/→ to turn, Shift to run · V to change view (R/F look up and down)'}
         </div>
-        {mode === 'walk' && place && (
-          <div style={{ marginTop: 10, fontSize: 18, color: '#ffd27a' }}>You are at: {place}</div>
-        )}
-        {mode === 'walk' && !labels && nearby && (
-          <div aria-live="polite" style={{ marginTop: 4, fontSize: 15, color: '#f3e9d8' }}>Nearby: {nearby}</div>
-        )}
+        {mode === 'walk' && <WalkHud showNearby={!labels} />}
       </div>}
 
       {!SHOT && <button style={button} onClick={() => setMode(mode === 'tour' ? 'walk' : 'tour')}>

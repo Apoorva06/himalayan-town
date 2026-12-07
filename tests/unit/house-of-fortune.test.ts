@@ -167,6 +167,14 @@ describe('House of Fortune config', () => {
     expect(HOF.signs.main.line).toBe('Tarot · Astrology · Parrot Fortunes');
     expect(HOF.signs.mithu.title).toBe('Meet Mithu — The Little Oracle');
     expect(HOF.signs.card.title).toBe('Your Card for the Evening');
+    // the six wayfinding signs (English first, then Devanagari) and their prompts
+    const six: [string, string][] = [[HOF.signs.mainTitle.en, HOF.signs.mainTitle.hi], [HOF.signs.mithuTag.en, HOF.signs.mithuTag.hi], [HOF.signs.freeCard.en, HOF.signs.freeCard.hi],
+      [HOF.signs.rooms.tarot_room.en, HOF.signs.rooms.tarot_room.hi], [HOF.signs.rooms.astrology_room.en, HOF.signs.rooms.astrology_room.hi], [HOF.signs.bookingArea.en, HOF.signs.bookingArea.hi]];
+    expect(six.map(([en]) => en)).toEqual(['The House of Fortune — Kismat Ka Pitara', 'Mithu — The Little Oracle', 'Complimentary Tarot Card', 'Private Tarot Reading', 'Astrology Consultation', 'Booking and Waiting Area']);
+    for (const [, hi] of six) expect(hi).toMatch(/[ऀ-ॿ]/);
+    expect(HOF.prompts.map((p) => p.id).sort()).toEqual(['astrology_room', 'booking_point', 'free_tarot_station', 'mithu_station', 'tarot_room']);
+    for (const p of HOF.prompts) expect(blockedLocal(p.at[0], p.at[1], 0.3), p.id).toBe(false);
+    for (const d of doorwayWidths()) expect(d.width, d.id).toBeGreaterThanOrEqual(1.1);
   });
 });
 

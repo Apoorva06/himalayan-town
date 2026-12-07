@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import fs, { writeFileSync } from 'node:fs'
+import fs, { mkdirSync, writeFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import { layoutErrors } from './src/world/town/layout.ts'
 
@@ -41,6 +41,33 @@ function townSave(): Plugin {
   }
 }
 
+const SHOPS_REVIEW = path.join(root, 'docs', 'shops', 'review.json')
+
+/** Dev server only: the shops preview's Approve / Replace / Reject (?venue=shops) is written to docs/shops/review.json. */
+function shopsReview(): Plugin {
+  return {
+    name: 'shops-review',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__shops/review', (req, res) => {
+        const reply = (status: number, body: object) => { res.statusCode = status; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(body)) }
+        if (req.method !== 'POST') return reply(405, { ok: false, error: 'POST only' })
+        let text = ''
+        req.on('data', (c) => { text += c })
+        req.on('end', () => {
+          try {
+            const data = JSON.parse(text)
+            if (typeof data !== 'object' || !data.shops) return reply(400, { ok: false, error: 'no shops' })
+            mkdirSync(path.dirname(SHOPS_REVIEW), { recursive: true })
+            writeFileSync(SHOPS_REVIEW, `${JSON.stringify(data, null, 2)}
+`, 'utf-8')
+            reply(200, { ok: true, file: 'docs/shops/review.json' })
+          } catch (e) { reply(400, { ok: false, error: (e as Error).message }) }
+        })
+      })
+    },
+  }
+}
 
 // Dev-only endpoint for the animation playground (?anim=1): GET/POST /__anim-review reads/writes src/anim/review.json,
 // the user's Approve / Replace / Reject marks. Never part of a production build (apply: 'serve').
@@ -103,7 +130,7 @@ function soundReview(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), townSave(), animReview(), soundReview()],
+  plugins: [react(), townSave(), shopsReview(), animReview(), soundReview()],
   // other agents' working copies (git worktrees) live under .claude/worktrees. Ignore them relative to this project's
   // root: a plain '**/.claude/**' also matched every file of a server started inside a worktree, so it never saw edits.
   // assets-src (git-ignored models and textures, rewritten by the Blender and compression tools) is only served, never

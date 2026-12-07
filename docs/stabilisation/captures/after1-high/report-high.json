@@ -1,0 +1,497 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "high",
+  "light": "twilight",
+  "date": "2026-12-06T13:01:36.985Z",
+  "doors": [
+   {
+    "venue": "chitthi_ghar",
+    "centre": [
+     8.65,
+     37.2
+    ],
+    "heading": 5.061454830783555,
+    "outside": [
+     -1.5763198196425527,
+     40.92207602043641
+    ],
+    "reach": 8.882622246293481
+   },
+   {
+    "venue": "mountain_table",
+    "centre": [
+     14,
+     10
+    ],
+    "heading": 4.729842272904633,
+    "outside": [
+     2.861657771525479,
+     10.194420486790726
+    ],
+    "reach": 9.140038910358559
+   },
+   {
+    "venue": "kashmiri_hall",
+    "centre": [
+     -31,
+     -37.449999999999996
+    ],
+    "heading": 6.300638599699529,
+    "outside": [
+     -30.750988879199245,
+     -23.184162443691896
+    ],
+    "reach": 12.268010643437755
+   },
+   {
+    "venue": "international_cafe",
+    "centre": [
+     25,
+     -22
+    ],
+    "heading": 5.934119456780721,
+    "outside": [
+     20.574101646791952,
+     -9.839944213759486
+    ],
+    "reach": 10.940461079784257
+   }
+  ],
+  "errors": []
+ },
+ "arrival-to-square": {
+  "frames": 346,
+  "seconds": 24.1,
+  "fps": 14.3,
+  "p50": 69.7,
+  "p95": 79.7,
+  "p99": 85.1,
+  "max": 886.4,
+  "spikes": 1,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0,
+   "dist": [
+    3.42,
+    3.42
+   ],
+   "y": [
+    2.15,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "drive": {
+   "ok": true,
+   "stuck": 0
+  }
+ },
+ "market-street-run": {
+  "frames": 135,
+  "seconds": 7.5,
+  "fps": 18,
+  "p50": 45,
+  "p95": 98.1,
+  "p99": 115.7,
+  "max": 178.7,
+  "spikes": 18,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0,
+   "dist": [
+    3.42,
+    3.42
+   ],
+   "y": [
+    2.15,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "drive": {
+   "ok": true,
+   "stuck": 0
+  }
+ },
+ "square-look-round": {
+  "frames": 431,
+  "seconds": 13.7,
+  "fps": 31.4,
+  "p50": 27.3,
+  "p95": 55.2,
+  "p99": 73.6,
+  "max": 211.6,
+  "spikes": 23,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0,
+   "dist": [
+    3.42,
+    3.42
+   ],
+   "y": [
+    2.15,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "flicker": 0.01
+ },
+ "stream-and-bridge": {
+  "frames": 244,
+  "seconds": 18.8,
+  "fps": 13,
+  "p50": 57.1,
+  "p95": 157.3,
+  "p99": 174.4,
+  "max": 221.1,
+  "spikes": 60,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 1,
+   "worstExtraStep": 0.2,
+   "dist": [
+    2.28,
+    3.42
+   ],
+   "y": [
+    1.95,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "ground": "current",
+  "drive": {
+   "ok": false,
+   "at": 0,
+   "x": 24.016205867414865,
+   "z": -23.073069206303614,
+   "stuck": 4
+  }
+ },
+ "temple-steps": {
+  "frames": 330,
+  "seconds": 9,
+  "fps": 36.7,
+  "p50": 23.7,
+  "p95": 40.6,
+  "p99": 92.8,
+  "max": 163.1,
+  "spikes": 13,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0.08,
+   "dist": [
+    2.49,
+    3.39
+   ],
+   "y": [
+    1.97,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "drive": {
+   "ok": false,
+   "at": 0,
+   "x": 46.49982014117075,
+   "z": -44.948179928155504,
+   "stuck": 4
+  }
+ },
+ "venue-fortune-tarot": {
+  "frames": 812,
+  "seconds": 35,
+  "fps": 23.2,
+  "p50": 45.2,
+  "p95": 61.9,
+  "p99": 79.7,
+  "max": 140.5,
+  "spikes": 4,
+  "cam": {
+   "zigzags": 4,
+   "jumps": 15,
+   "worstExtraStep": 1.78,
+   "dist": [
+    0.44,
+    3.39
+   ],
+   "y": [
+    1.77,
+    2.15
+   ],
+   "hiddenAvatarFrames": 67,
+   "examples": [
+    {
+     "i": 331,
+     "x": -9.4,
+     "z": 23.98,
+     "h": -3.05,
+     "d": 2.09,
+     "d1": 0.076,
+     "d2": -0.082
+    },
+    {
+     "i": 575,
+     "x": -11.8,
+     "z": 22.62,
+     "h": 1.21,
+     "d": 1.35,
+     "d1": 0.026,
+     "d2": -0.036
+    },
+    {
+     "i": 707,
+     "x": -9.61,
+     "z": 23.3,
+     "h": 0.17,
+     "d": 0.49,
+     "d1": 0.069,
+     "d2": -0.391
+    },
+    {
+     "i": 744,
+     "x": -7.96,
+     "z": 25.08,
+     "h": 1.61,
+     "d": 0.89,
+     "d1": 0.073,
+     "d2": -1.78
+    }
+   ]
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 1
+  },
+  "flickerOutside": 0.23,
+  "flickerInside": 0.32
+ },
+ "venue-fortune-astrology": {
+  "frames": 1061,
+  "seconds": 40.2,
+  "fps": 26.4,
+  "p50": 28.5,
+  "p95": 90.8,
+  "p99": 109.2,
+  "max": 217.5,
+  "spikes": 179,
+  "cam": {
+   "zigzags": 3,
+   "jumps": 11,
+   "worstExtraStep": 0.76,
+   "dist": [
+    0.51,
+    3.39
+   ],
+   "y": [
+    1.85,
+    2.15
+   ],
+   "hiddenAvatarFrames": 84,
+   "examples": [
+    {
+     "i": 832,
+     "x": -11.73,
+     "z": 27.37,
+     "h": -0.73,
+     "d": 0.52,
+     "d1": 0.041,
+     "d2": -0.045
+    },
+    {
+     "i": 948,
+     "x": -9.91,
+     "z": 27.4,
+     "h": 1.66,
+     "d": 0.91,
+     "d1": 0.042,
+     "d2": -0.744
+    },
+    {
+     "i": 965,
+     "x": -9.61,
+     "z": 26.77,
+     "h": 2.93,
+     "d": 0.75,
+     "d1": 0.028,
+     "d2": -0.346
+    }
+   ]
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 0
+  },
+  "flickerOutside": 0.04,
+  "flickerInside": 0.5
+ },
+ "venue-chitthi_ghar": {
+  "frames": 733,
+  "seconds": 39,
+  "fps": 18.8,
+  "p50": 47.8,
+  "p95": 120.9,
+  "p99": 165.5,
+  "max": 318.4,
+  "spikes": 70,
+  "cam": {
+   "zigzags": 1,
+   "jumps": 0,
+   "worstExtraStep": 0.06,
+   "dist": [
+    2.47,
+    3.39
+   ],
+   "y": [
+    1.95,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": [
+    {
+     "i": 670,
+     "x": 1.75,
+     "z": 39.69,
+     "h": 5.07,
+     "d": 3.23,
+     "d1": 0.025,
+     "d2": -0.034
+    }
+   ]
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 2
+  },
+  "flickerOutside": 0.04,
+  "flickerInside": 0
+ },
+ "venue-mountain_table": {
+  "frames": 650,
+  "seconds": 31.9,
+  "fps": 20.4,
+  "p50": 51.1,
+  "p95": 70.4,
+  "p99": 83.3,
+  "max": 682.8,
+  "spikes": 4,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 6,
+   "worstExtraStep": 0.38,
+   "dist": [
+    1.78,
+    3.39
+   ],
+   "y": [
+    1.95,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 1
+  },
+  "flickerOutside": 0.26,
+  "flickerInside": 0
+ },
+ "venue-kashmiri_hall": {
+  "frames": 1303,
+  "seconds": 42.5,
+  "fps": 30.6,
+  "p50": 26.8,
+  "p95": 62.9,
+  "p99": 74.8,
+  "max": 252.2,
+  "spikes": 129,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 6,
+   "worstExtraStep": 3.39,
+   "dist": [
+    0,
+    3.39
+   ],
+   "y": [
+    1.63,
+    2.2
+   ],
+   "hiddenAvatarFrames": 55,
+   "examples": []
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 1
+  },
+  "flickerOutside": 16.76,
+  "flickerInside": 0
+ },
+ "venue-international_cafe": {
+  "frames": 671,
+  "seconds": 50.9,
+  "fps": 13.2,
+  "p50": 52.3,
+  "p95": 170.8,
+  "p99": 601.6,
+  "max": 1158,
+  "spikes": 71,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 1,
+   "worstExtraStep": 0.45,
+   "dist": [
+    2.08,
+    3.39
+   ],
+   "y": [
+    1.95,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": []
+  },
+  "in": {
+   "ok": true,
+   "stuck": 0
+  },
+  "out": {
+   "ok": true,
+   "stuck": 1
+  },
+  "flickerOutside": 0.26,
+  "flickerInside": 0
+ }
+}

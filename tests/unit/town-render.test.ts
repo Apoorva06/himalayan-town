@@ -35,6 +35,20 @@ describe('light director (V04)', () => {
     for (let i = 0; i < 30; i++) d.update(cam, 0.1);
     expect(d.pool[0].color.getHexString()).toBe('00ff00');
   });
+
+  it('keeps a light marked alwaysSource even while its venue culls the group it is in (Chitthi Ghar at 24 m)', () => {
+    const root = new THREE.Group(), interior = new THREE.Group();
+    const a = new THREE.PointLight('#ff0000', 3, 5);
+    a.userData.alwaysSource = true;
+    interior.add(a); root.add(interior);
+    const d = new LightDirector(1);
+    root.add(...d.pool);
+    d.collect(root);
+    interior.visible = false;
+    const cam = new THREE.PerspectiveCamera();
+    for (let i = 0; i < 30; i++) d.update(cam, 0.1);
+    expect(d.pool[0].intensity).toBeCloseTo(3);
+  });
 });
 
 describe('venue detail culling', () => {

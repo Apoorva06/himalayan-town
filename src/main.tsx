@@ -7,12 +7,12 @@ import App from './app/App.tsx'
 // production build drop it, and Leva with it, completely.
 // ML1: &gallery=1 opens the shared material library's gallery instead of the house playground.
 const params = new URLSearchParams(window.location.search)
-// Vegetation library: /?vegetation=1 opens the separate vegetation playground (dev-only, lazy-loaded).
 // W08.1: /?stream=1 opens the shared stream playground (dev only, lazy, absent from production builds like the others).
-const Playground = import.meta.env.DEV && params.has('vegetation')
+// Vegetation library: /?vegetation=1 opens the separate vegetation playground (dev-only, lazy-loaded).
+const Playground = import.meta.env.DEV && params.has('stream')
+  ? lazy(() => import('./playground/stream/StreamPlayground.tsx'))
+  : import.meta.env.DEV && params.has('vegetation')
   ? lazy(() => import('./playground/vegetation/VegetationPlayground.tsx'))
-  : import.meta.env.DEV && params.has('stream')
-    ? lazy(() => import('./playground/stream/StreamPlayground.tsx'))
   : import.meta.env.DEV && params.has('playground')
     ? lazy(() => (params.has('gallery') ? import('./playground/gallery/Gallery.tsx') : import('./playground/Playground.tsx')))
     : null
@@ -20,6 +20,8 @@ const Playground = import.meta.env.DEV && params.has('vegetation')
 const FortunePreview = import.meta.env.DEV && params.get('venue') === 'fortune' ? lazy(() => import('./dev/FortunePreview.tsx')) : null
 // Developer-only wishing ritual proof of concept (/?ritual=1 on the dev server), dropped from production builds.
 const Ritual = import.meta.env.DEV && params.has('ritual') ? lazy(() => import('./ritual/RitualPage.tsx')) : null
+// Developer-only artisan-street shops preview (/?venue=shops on the dev server); dropped from the production build.
+const ShopsPreview = import.meta.env.DEV && params.get('venue') === 'shops' ? lazy(() => import('./dev/ShopsPreview.tsx')) : null
 
 // Developer-only Animation Playground (/?anim=1) and Animation Preview Gallery (/?anim=gallery), dropped from production
 // builds the same way. (?anim=town is not a page: it switches on the town's venue animations inside ?town=new.)
@@ -37,6 +39,7 @@ createRoot(document.getElementById('root')!).render(
       : AnimPlayground ? <Suspense fallback={null}><AnimPlayground /></Suspense>
       : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
       : Playground ? <Suspense fallback={null}><Playground /></Suspense>
-      : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense> : <App />}
+      : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
+      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense> : <App />}
   </StrictMode>,
 )

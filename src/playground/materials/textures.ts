@@ -3,7 +3,8 @@
  * Variants: the original JPEGs, or KTX2 (GPU-compressed, transcoded in the browser to what the GPU supports).
  */
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { sharedKtx2Loader, BASIS_PATH } from '../../materials/ktx2';
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import library from '../../world/config/materials/library.json';
 
 export type TextureVariant = 'jpeg' | 'ktx2' | 'etc1s' | 'etc1s-all' | 'uastc';
@@ -11,7 +12,7 @@ export type MapName = 'color' | 'normal' | 'orm';
 export interface TextureSet { color: THREE.Texture; normal: THREE.Texture; orm: THREE.Texture }
 
 /** Dev server path of three's Basis transcoder (the production app will self-host it in V04.1). */
-export const TRANSCODER_PATH = '/node_modules/three/examples/jsm/libs/basis/';
+export const TRANSCODER_PATH = BASIS_PATH;
 
 const cache = new Map<string, TextureSet>();
 const loadTimes: number[] = [];
@@ -30,7 +31,7 @@ export function textureUrl(set: string, map: MapName, v: TextureVariant = varian
 /** Must be called once with the renderer so KTX2 can pick the GPU format. */
 export function initTextures(renderer: THREE.WebGLRenderer, changed: () => void): void {
   anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  ktx2 = new KTX2Loader().setTranscoderPath(TRANSCODER_PATH).detectSupport(renderer);
+  ktx2 = sharedKtx2Loader(renderer);
   onLoaded = changed;
 }
 

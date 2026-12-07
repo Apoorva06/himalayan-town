@@ -87,6 +87,9 @@ export function ribbon(points: [number, number][], width: number, y: number): { 
 export const DETAIL_CULL = [{ beyond: 14, radius: 0.9 }, { beyond: 30, radius: 2.2 }];
 
 /** The detail level of a venue mesh at a distance from the venue's spot: true = draw it. */
-export function drawDetail(radius: number, distance: number): boolean {
-  return DETAIL_CULL.every((c) => distance < c.beyond || radius >= c.radius);
+export function drawDetail(radius: number, distance: number, drawn?: boolean): boolean {
+  // hysteresis (stabilisation A5): a part shown stays until 10 % past its distance; a hidden one returns 10 % inside it,
+  // so standing at the edge never makes props blink
+  const k = drawn === undefined ? 1 : drawn ? 1.1 : 0.9;
+  return DETAIL_CULL.every((c) => distance < c.beyond * k || radius >= c.radius);
 }

@@ -4,17 +4,17 @@
  * Open with /?playground=1 on the dev server (npm run dev). Not part of production builds.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { sharedKtx2Loader } from '../materials/ktx2';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Leva } from 'leva';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { SLOTS } from './materials/kinds';
-import { disposeOtherVariants, initTextures, setTextureVariant, textureLoadTimes, textureMemoryBytes, TRANSCODER_PATH } from './materials/textures';
+import { disposeOtherVariants, initTextures, setTextureVariant, textureLoadTimes, textureMemoryBytes } from './materials/textures';
 import { LevaCafeControls, LevaLookControls, LevaSlotControls, LevaSnowControls, LevaTypeControls, LevaViewControls } from './gui/levaAdapter';
 import { CafeSubject } from './CafeSubject';
 import { INSTANCES, usePlayground, type Light } from './store';
@@ -88,7 +88,7 @@ function Lighting() {
 
 async function loadAssets(gl: THREE.WebGLRenderer, assets: keyof typeof ASSET_SOURCES, model: HouseModel) {
   const source = sourceFor(assets, model);
-  const ktx2 = new KTX2Loader().setTranscoderPath(TRANSCODER_PATH).detectSupport(gl);
+  const ktx2 = sharedKtx2Loader(gl);
   const loader = new GLTFLoader()
     .setMeshoptDecoder(MeshoptDecoder)
     .setDRACOLoader(new DRACOLoader().setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/'))
