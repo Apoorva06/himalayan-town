@@ -142,3 +142,27 @@ all. Same class of fix, different file; not done this round.
 | 5 | Merge / batch static meshes per area; atlases for small props | draw calls (town base ~371, venues 329) | large call reduction | culling granularity kept per area |
 | 6 | Bake static interior lighting into lightmaps where materials allow, dynamic flames on top | venue light cost | fewer lights per pixel | colour match A/B per venue |
 | 7 | Half-resolution compositing for soft transparents (steam, smoke, far snow layer) | fill rate | — | test carefully; drop it if any visible edge artefacts |
+
+### Load-time diagnosis (8 Dec 2026): the real bottleneck, pinpointed but not fixed
+
+After the KTX2 fix above, "revealed" is 40.3s, of which `compileStart` (15.1s) to `compiled` (39.7s) -- **24.5s, the large
+majority of load time** -- is one single blocking call: `src/world/town/NewTown.tsx`'s reveal sequence does
+`await gl.compileAsync(scene, camera)` over the *entire* near-loaded scene (houses, looks, every near venue, shops,
+vegetation) at once, with `setFrameloop('never')` held until it resolves -- the visitor sees nothing move for that
+whole 24.5s. The far venues (deferred ones) already compile in the background on a hidden layer without blocking
+(same file, a few lines below) -- that pattern is proven and already shipped.
+
+Why it isn't simply split up: the code comment explains this was deliberately changed to one call over the whole
+scene because compiling per-part double-counted each part's own lights (a venue's 2 lamps became 4), building shaders
+for the wrong light count that were then thrown away and rebuilt on first sight (measured 7 Dec 2026, the bug this
+single-call design fixed). Naively reintroducing a part-by-part compile for "show the arrival area first" risks
+reintroducing that exact regression.
+
+The correct fix (not attempted this round, flagged for its own properly-scoped pass): reuse the far-venues' *hidden
+background compile* pattern for everything in the near scene too, except whatever the arrival camera actually needs
+first -- i.e. extend the layer-masked background-compile loop that already runs for far venues and hidden parts (a
+few lines further down in the same function) to cover the bulk of the near scene, instead of blocking the whole
+reveal on one `compileAsync(scene, camera)`. This needs the light-double-counting fix kept intact (compile with the
+full scene's lights attached, as the far-venue loop already does via its `, scene` third argument) and a careful
+check that nothing pops in unshaded. Expected gain: most of the 24.5s moves off the blocking path, similar to how the
+far-venue path already avoids it.
