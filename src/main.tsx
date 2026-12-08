@@ -2,6 +2,7 @@ import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './app/App.tsx'
+import { useSettings } from './app/settings/store'
 
 // Developer-only Material Playground (/?playground=1 on the dev server). The DEV condition lets the
 // production build drop it, and Leva with it, completely.
@@ -42,16 +43,35 @@ const AnimPlayground = import.meta.env.DEV && animParam !== null && animParam !=
 // Developer-only sound library gallery (/?sound=1): listen, mix venues, walk the example zones, mark Approved/Replace/Reject.
 const SoundGallery = import.meta.env.DEV && params.has('sound') ? lazy(() => import('./playground/sound/SoundGallery.tsx')) : null
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    {Tree ? <Suspense fallback={null}><Tree /></Suspense>
-      : SoundGallery ? <Suspense fallback={null}><SoundGallery /></Suspense>
-      : AnimPlayground ? <Suspense fallback={null}><AnimPlayground /></Suspense>
-      : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
-      : Playground ? <Suspense fallback={null}><Playground /></Suspense>
-      : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
-      : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense>
-      : GardenPreview ? <Suspense fallback={null}><GardenPreview /></Suspense>
-      : BonfirePreview ? <Suspense fallback={null}><BonfirePreview /></Suspense> : <App />}
-  </StrictMode>,
-)
+const usingApp = !Tree && !SoundGallery && !AnimPlayground && !Ritual && !Playground && !FortunePreview && !ShopsPreview && !GardenPreview && !BonfirePreview
+
+// Device-capability auto-tiering (8 Dec 2026, device-optimisation pass; src/app/settings/autoTier.ts): only for the real
+// town's first-ever visit (no saved settings at all -- a returning visitor's choice, auto-picked or their own, is never
+// touched), and only a short, bounded wait (the detector has its own timeout) before the app's own Picture-quality
+// setting -- which the Canvas reads at start -- already reflects it, rather than racing it after the first frame.
+async function bootstrap() {
+  // &autotier=1 forces a (re-)detection even with saved settings, for testing (scripts/diag/auto-tier.mjs)
+  if (usingApp && (!localStorage.getItem('himalayan-town-settings') || params.get('autotier') === '1')) {
+    try {
+      const { detectTier } = await import('./app/settings/autoTier');
+      const d = await detectTier();
+      useSettings.getState().set({ quality: d.tier, qualityAuto: true });
+      if (params.has('test') || import.meta.env.DEV) console.log('[autoTier]', d);
+      if (params.has('test')) (window as unknown as { __autoTier?: unknown }).__autoTier = d;
+    } catch { /* keep the app default (medium) */ }
+  }
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      {Tree ? <Suspense fallback={null}><Tree /></Suspense>
+        : SoundGallery ? <Suspense fallback={null}><SoundGallery /></Suspense>
+        : AnimPlayground ? <Suspense fallback={null}><AnimPlayground /></Suspense>
+        : Ritual ? <Suspense fallback={null}><Ritual /></Suspense>
+        : Playground ? <Suspense fallback={null}><Playground /></Suspense>
+        : FortunePreview ? <Suspense fallback={null}><FortunePreview /></Suspense>
+        : ShopsPreview ? <Suspense fallback={null}><ShopsPreview /></Suspense>
+        : GardenPreview ? <Suspense fallback={null}><GardenPreview /></Suspense>
+        : BonfirePreview ? <Suspense fallback={null}><BonfirePreview /></Suspense> : <App />}
+    </StrictMode>,
+  )
+}
+bootstrap()

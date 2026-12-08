@@ -1,0 +1,7 @@
+normal (no throttle)         {"tier":"high","reason":"benchmark 0.71 ms/frame (cutoffs: low > 2.5, medium > 1.2)","renderer":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)","benchMs":0.7050000000745058}
+4x CPU throttle (phone proxy) {"tier":"low","reason":"benchmark 8.09 ms/frame (cutoffs: low > 2.5, medium > 1.2)","renderer":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)","benchMs":8.089999999850988}
+simulated weak GPU string    {"tier":"low","reason":"software renderer (no GPU driver)","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 16.0.0)))"}
+
+--- checks ---
+throttled <= normal: pass (low <= high)
+weak GPU string -> low: pass (got low)

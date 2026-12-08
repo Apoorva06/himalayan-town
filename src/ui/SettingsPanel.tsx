@@ -23,13 +23,13 @@ export function SettingsPanel() {
           </label>
           <label className="row">
             Picture quality
-            <select value={s.quality} onChange={(e) => s.set({ quality: e.target.value as Quality })}>
+            <select value={s.quality} onChange={(e) => s.set({ quality: e.target.value as Quality, qualityAuto: false })}>
               <option value="low">Low</option>
               <option value="medium">Medium</option>
               <option value="high">High</option>
             </select>
           </label>
-          <div style={{ fontSize: 12, opacity: 0.75 }}>Sharpness and detail change at once; smoothing of edges and the number of lamps after a reload.</div>
+          <div style={{ fontSize: 12, opacity: 0.75 }}>Sharpness and detail change at once; smoothing of edges and the number of lamps after a reload.{s.qualityAuto ? ' Picked automatically for this device; choosing one here keeps it.' : ''}</div>
           <label className="row">
             <input type="checkbox" checked={s.assistedWalking} onChange={(e) => s.set({ assistedWalking: e.target.checked })} />
             Assisted walking: click or tap the ground to walk there

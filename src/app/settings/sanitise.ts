@@ -2,6 +2,9 @@ export type Quality = 'low' | 'medium' | 'high';
 export type CameraView = 'close' | 'first' | 'overhead';
 export interface Settings {
   quality: Quality;
+  /** True while `quality` is still the auto-detected pick (autoTier.ts), not a choice the person made in Settings. Once
+   * they change Picture quality themselves, this goes false and auto-detection never overrides it again. */
+  qualityAuto: boolean;
   reducedMotion: boolean;
   music: number; ambient: number; voice: number; // 0..1
   muted: boolean;
@@ -17,7 +20,7 @@ export interface Settings {
   keepWalking: boolean;
 }
 
-export const DEFAULTS: Settings = { quality: 'medium', reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close', assistedWalking: true, roadHelp: true, keepWalking: true };
+export const DEFAULTS: Settings = { quality: 'medium', qualityAuto: true, reducedMotion: false, music: 0.7, ambient: 0.7, voice: 0.8, muted: false, placeLabels: false, cameraMode: 'close', assistedWalking: true, roadHelp: true, keepWalking: true };
 
 /** Returns valid settings from untrusted input, falling back to defaults field by field. */
 export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Settings {
@@ -26,6 +29,7 @@ export function sanitise(input: unknown, fallback: Settings = DEFAULTS): Setting
   const bool = (x: unknown, d: boolean) => (typeof x === 'boolean' ? x : d);
   return {
     quality: v.quality === 'low' || v.quality === 'medium' || v.quality === 'high' ? v.quality : fallback.quality,
+    qualityAuto: bool(v.qualityAuto, fallback.qualityAuto),
     reducedMotion: bool(v.reducedMotion, fallback.reducedMotion),
     music: volume(v.music, fallback.music),
     ambient: volume(v.ambient, fallback.ambient),

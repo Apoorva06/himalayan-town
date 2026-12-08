@@ -85,6 +85,54 @@ Decoded audio is separate from GPU memory: budget **50 MB** decoded (animation s
 Shadow advice (garden session): when shadows come, freeze the shadow map and re-render it only when something that casts
 changes (the town is static); casters within 12 m High / 8 m Medium / none on Low and Phone.
 
+### Device-capability auto-tiering (8 Dec 2026, device-optimisation pass): capability, not device type
+
+`src/app/settings/autoTier.ts` picks a starting Picture quality from what the device can actually do -- a strong phone can
+land on Medium or High, a weak or old laptop can land on Low, by measurement, not by "is this a phone". It chooses only
+among the three tiers already wired through the app (low/medium/high): see "Why not a fourth 'phone' enum value yet"
+below for the Phone row above, which stays a plan until that's done.
+
+**When it runs:** once, only on a visitor's genuinely first-ever visit (`main.tsx`: no `himalayan-town-settings` key in
+`localStorage` at all). A returning visitor's quality -- auto-picked or their own choice -- is never touched, and the
+app adds zero latency for them. `qualityAuto` (a new field in `Settings`) stays `true` while the pick is still the
+auto-detector's; it flips to `false` the moment the person chooses a tier in Settings themselves, and auto-detection
+never overrides a real choice. `&autotier=1` forces a fresh detection even with saved settings (testing only:
+`scripts/diag/auto-tier.mjs`).
+
+**How it decides**, cheapest check first:
+1. The GPU's name (`WEBGL_debug_renderer_info`'s `UNMASKED_RENDERER_WEBGL`): a software renderer (SwiftShader, llvmpipe,
+   "Basic Render Driver" -- no real GPU driver at all) is always the floor (`low`); the benchmark is skipped, since it
+   would only confirm the same thing more slowly.
+2. Otherwise, a short synthetic benchmark: ~300 lit, instanced boxes with their matrices recomputed every frame (so a
+   slow CPU shows up too, not only a slow GPU), rendered on an off-screen canvas sized to the real canvas's pixel count
+   (`devicePixelRatio` included -- that's what the GPU actually has to shade), over 20 frames after one untimed warm-up
+   render (shader compile). Bounded by an 800 ms timeout (falls back to `medium`, the app's existing default, if it's
+   ever hit or anything throws).
+
+**Cutoffs** (ms per frame of that synthetic scene; `low` if slower than 2.5 ms, `medium` if slower than 1.2 ms, else
+`high`): **initial values, not yet calibrated against a range of real devices** -- derived from this sprint's one
+reference machine (Dell, Intel Iris Xe) so that its own unthrottled run (0.4-0.9 ms, lands `high`) and the sprint's
+existing "4x CPU throttle = phone proxy" convention (`assist-validate.mjs` and others; 4-5 ms on the same machine,
+lands `low`) land on opposite sides, with some margin. Re-tune from field measurements once available; both constants
+are named (`CUTOFF_LOW_MS`, `CUTOFF_MEDIUM_MS`) at the top of `autoTier.ts`.
+
+**Validated** (`scripts/diag/auto-tier.mjs`, same reference machine): an unthrottled run lands `high`; the existing 4x
+CPU-throttle phone proxy lands `low`; a simulated weak GPU string (`WEBGL_debug_renderer_info` spoofed to a SwiftShader
+string via a Playwright init script) lands `low` immediately, skipping the benchmark, as designed.
+
+**Why not a fourth `phone` enum value yet:** widening `Quality` from `'low'|'medium'|'high'` to include `'phone'`
+touches every per-tier table in the codebase, not just `quality.ts`'s own `QUALITY` profile. Found during this pass:
+5 `Record<Quality, X>` tables (TypeScript would at least catch a missing key in these: `QUALITY`, `QUALITY_ANIM`,
+`SNOW_COUNT`, `CLEARING_LOD`, and the bonfire `Tier` type) -- but also an **untyped** one (the Whispering Garden's
+`TIER`/`TIER_OPT` object in `WhisperingGarden.tsx`, inferred, not annotated) and a **data-driven, silently-cast** one
+(`BONFIRES.tiers`, `as unknown as Record<Quality, Tier>` over `bonfires.json`, which has no `"phone"` key) -- both of
+which the compiler would NOT catch, and `BONFIRES.tiers['phone']` would be `undefined` at runtime with no warning,
+crashing the first bonfire a Phone-tier visitor saw. A genuinely safe rollout means finding every one of these
+(typed and untyped, in `.ts` and in data files) and adding a considered `phone` entry to each -- real, valuable, but
+larger than this pass, and the kind of partially-audited change this sprint has specifically been trying to avoid
+shipping blind. Scoped as its own follow-up; until then, `low` is the floor the detector picks for weak devices, which
+is safe everywhere today.
+
 ## Vegetation + bonfires, combined check (8 Dec 2026, final validation round)
 
 Both features are on by default together, so a single before/after pair (`&bonfire=0&veg=0` vs none) measures their
