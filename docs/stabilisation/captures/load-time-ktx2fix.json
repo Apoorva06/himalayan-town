@@ -1,0 +1,214 @@
+{
+ "domContentLoaded": 419,
+ "revealed": 40464,
+ "phases": {
+  "revealStart": 4246,
+  "shops": 4520,
+  "looks": 4812,
+  "houses": 7995,
+  "venues": 10857,
+  "vegetation": 14797,
+  "compileStart": 15106,
+  "compiled": 39654,
+  "distantReady": 39768
+ },
+ "venues": {
+  "temple": 4740,
+  "chitthi_ghar": 7701,
+  "mountain_table": 7702,
+  "international_cafe": 7702,
+  "fortune_cabin": 10826,
+  "kashmiri_hall": 12899
+ },
+ "requests": 250,
+ "totalMB": 27,
+ "jsModules": 217,
+ "biggest": [
+  {
+   "name": "/node_modules/.vite/deps/@react-three_drei.js?v=56107705",
+   "start": 34,
+   "end": 205,
+   "kb": 10822
+  },
+  {
+   "name": "/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=56107705",
+   "start": 162,
+   "end": 278,
+   "kb": 5876
+  },
+  {
+   "name": "/node_modules/.vite/deps/client-C1y7lYF5.js?v=56107705",
+   "start": 33,
+   "end": 60,
+   "kb": 3026
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-three-fiber.esm-sGdpHpIR.js?v=56107705",
+   "start": 54,
+   "end": 130,
+   "kb": 1861
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=56107705",
+   "start": 162,
+   "end": 180,
+   "kb": 343
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_KTX2Loader__js.js?v=56107705",
+   "start": 270,
+   "end": 276,
+   "kb": 246
+  },
+  {
+   "name": "/@vite/client",
+   "start": 15,
+   "end": 24,
+   "kb": 219
+  },
+  {
+   "name": "/src/world/buildings/mountainTable/build.ts",
+   "start": 161,
+   "end": 174,
+   "kb": 184
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_postprocessing_SMAAPass__js.js?v=56107705",
+   "start": 157,
+   "end": 164,
+   "kb": 156
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-CMum_NdB.js?v=56107705",
+   "start": 33,
+   "end": 35,
+   "kb": 132
+  },
+  {
+   "name": "/src/world/town/NewTown.tsx",
+   "start": 469,
+   "end": 473,
+   "kb": 119
+  },
+  {
+   "name": "/@react-refresh",
+   "start": 20,
+   "end": 27,
+   "kb": 116
+  }
+ ],
+ "slowest": [
+  {
+   "name": "/src/world/vegetation/library/catalogue.ts",
+   "start": 523,
+   "end": 542,
+   "kb": 6
+  },
+  {
+   "name": "/src/world/terrain/naturalGround.ts",
+   "start": 523,
+   "end": 540,
+   "kb": 27
+  },
+  {
+   "name": "/src/world/config/whisperingGarden.json?import",
+   "start": 523,
+   "end": 540,
+   "kb": 13
+  },
+  {
+   "name": "/src/world/terrain/walls.ts",
+   "start": 523,
+   "end": 539,
+   "kb": 13
+  },
+  {
+   "name": "/src/world/stream/quality.ts",
+   "start": 523,
+   "end": 539,
+   "kb": 10
+  },
+  {
+   "name": "/src/world/config/landscape/streetSample.json?import",
+   "start": 523,
+   "end": 539,
+   "kb": 8
+  },
+  {
+   "name": "/src/world/stream/audio.ts",
+   "start": 523,
+   "end": 538,
+   "kb": 13
+  },
+  {
+   "name": "/src/world/config/shops.ts",
+   "start": 522,
+   "end": 537,
+   "kb": 34
+  }
+ ],
+ "longTasks": [
+  [
+   1764,
+   278
+  ],
+  [
+   2485,
+   462
+  ],
+  [
+   2949,
+   342
+  ],
+  [
+   3672,
+   583
+  ],
+  [
+   4814,
+   1683
+  ],
+  [
+   6498,
+   222
+  ],
+  [
+   6773,
+   377
+  ],
+  [
+   8017,
+   1078
+  ],
+  [
+   9117,
+   1412
+  ],
+  [
+   10933,
+   460
+  ],
+  [
+   12170,
+   450
+  ],
+  [
+   13865,
+   702
+  ],
+  [
+   15100,
+   795
+  ],
+  [
+   15896,
+   23722
+  ],
+  [
+   39957,
+   255
+  ]
+ ],
+ "revealedSeen": 40290,
+ "returning": null
+}

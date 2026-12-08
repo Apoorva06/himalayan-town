@@ -9,6 +9,7 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
 import { libraryTextureStats } from '../../materials/textureCache';
+import { initTextures as initPlaygroundTextures, setTextureVariant } from '../../playground/materials/textures';
 import { loadVenue, mountedVenues, VENUE_IDS, venueMountedAt } from './venues';
 import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
 import { NewTown, townStats } from './NewTown';
@@ -102,6 +103,14 @@ export function NewTownScene() {
   useEffect(() => {
     initLibraryTextures(gl, { transcoderPath: DECODER_PATH });
     initHouseLoaders(gl);
+    // the café, Mountain Table, temple and the shared heritage-interior/textiles helpers still go through the older
+    // (pre-ML1) texture module (src/playground/materials/textures.ts), which only ever gets switched to KTX2 in the
+    // dev Playground/Gallery routes: the real town never called this, so it served every one of those venues' library
+    // textures as raw, undecoded-on-GPU JPEG (found 8 Dec 2026, device-optimisation pass; measured 839 MB of 1327 MB
+    // total GPU texture memory). Same .ktx2 files already on disk, same loader already shared app-wide (ktx2.ts); this
+    // just turns it on for the town the way the Gallery already does for its "rich" comparison variant.
+    initPlaygroundTextures(gl, () => {});
+    setTextureVariant('ktx2');
     loadTerrain().then(() => setReady(true)); // W01: the heights are in before anything is placed (no-op when flat)
   }, [gl]);
   if (!ready) return null;

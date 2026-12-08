@@ -113,6 +113,29 @@ user's approval with the A/B; the rest ships.
 | # | Lever | Target | Expected gain | Risk / check |
 |---|---|---|---|---|
 | 1 | KTX2-compress every remaining uncompressed texture (library JPGs, canvas atlases baked to files where static) | GPU textures 860 MB (the biggest cost) | 4–6x on library textures | visually lossless at eye distance: A/B close-ups of stone, timber, fabric |
+
+### Lever 1, first result (8 Dec 2026): not missing compression, a missing switch
+
+Every library texture already had a `.ktx2` file on disk next to its `.jpg` (the compression tool was already run).
+The real bug: the café, Mountain Table, temple and the shared heritage-interior/textiles helpers import the older
+(pre-ML1) texture module `src/playground/materials/textures.ts`, whose KTX2 path only ever gets turned on in the dev
+Playground/Gallery routes (`setTextureVariant('ktx2')`); the real town never called it, so those venues served every
+one of their library textures as raw JPEG decoded straight to GPU. Fixed with a 2-line call in `NewTownScene.tsx`
+(`initTextures` + `setTextureVariant('ktx2')`), the same loader and the same files everything else already uses —
+nothing new encoded, nothing visually different (same KTX2 files Gallery.tsx already renders for comparison).
+
+Measured (scene-graph texture scan, fresh dev-server restart to rule out stale HMR state, both runs on the same
+loaded machine): GPU texture memory 1327 MB → 1069 MB (−258 MB, −19%); the fraction that's still raw JPEG dropped
+from 839 MB (69 distinct textures) to 536 MB (12 distinct textures). Load time (`load-time.mjs`, not cache-controlled
+for noise): "revealed" 59.9 s → 40.3 s, download size 27.1 MB → 27.0 MB (KTX2 isn't meaningfully smaller to
+*download* than a well-compressed JPEG here — the win is GPU memory and, by removing ~300 MB of upload+mipmap work,
+some of that load-time drop; the load-time number is noisy on a shared machine per the honesty note above and
+wasn't isolated from machine-load variance between the two runs).
+
+Remaining 12 raw textures, not yet fixed: the Whispering Garden's ground shader (`GardenGround.tsx`, its own direct
+`TextureLoader` calls for `snow`/`ground-forest`, unrelated to either texture module) and a few one-off sign/map
+images (`world-vintage.jpg`, `christmas-sign_color.jpg`, `wishing-sign_color.jpg`) that may not have KTX2 encodes at
+all. Same class of fix, different file; not done this round.
 | 2 | Interior occlusion culling: a venue's interior props not drawn while the visitor is outside and the camera cannot see in (room-box + door/window visibility) | venues: 329 calls, 469 k tris | most of a venue's interior cost outside it | invisible by definition; check views through doors and windows |
 | 3 | Shadow-map freeze: re-render shadows only when something in them changes | 11–21 ms (garden agent's measurement) once shadows are on | — | moving casters (avatars, flames) excluded or on a small dynamic map |
 | 4 | Octahedral impostors for distant trees (8+ angles, with normals) | forest and the vegetation pass's tree count | near-identical beyond 40 m | before the vegetation pass multiplies the tree count; A/B at 40/60/100 m |
