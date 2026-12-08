@@ -31,7 +31,10 @@ const EditScene = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ def
 const EditPanel = EDIT ? lazy(() => import('./edit/EditMode').then((m) => ({ default: m.EditPanel }))) : null;
 const RebuildButton = EDIT ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.RebuildButton }))) : null; // W01
 const TEST_UI = PARAMS.has('cam'); // screenshots: no toggle in the frame
-const VariantToggle = import.meta.env.DEV ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.TerrainVariantToggle }))) : null; // W01 A | B
+// Terrain B was approved as the town's working terrain (1 Dec 2026); the A/B toggle is dev-testing only, behind its own
+// explicit flag, never shown in the normal town (found and fixed 8 Dec 2026: it was showing by default on the dev server).
+const TERRAIN_TOGGLE = import.meta.env.DEV && PARAMS.has('terrainToggle');
+const VariantToggle = TERRAIN_TOGGLE ? lazy(() => import('../terrain/RebuildButton').then((m) => ({ default: m.TerrainVariantToggle }))) : null; // W01 A | B
 // ?anim=town: venue life (ambient and object animation, src/anim/town), loaded on demand: without the flag nothing of it
 // is loaded and the town behaves exactly as before
 const ANIM_TOWN = PARAMS.get('anim') === 'town';
@@ -158,7 +161,7 @@ export function NewTownUi({ edit }: { edit: boolean }) {
       </div>
       {edit && EditPanel && <Suspense fallback={null}><EditPanel /></Suspense>}
       {edit && terrainOn && RebuildButton && <Suspense fallback={null}><RebuildButton /></Suspense>}
-      {terrainOn && !TEST_UI && VariantToggle && <Suspense fallback={null}><VariantToggle /></Suspense>}
+      {terrainOn && !TEST_UI && TERRAIN_TOGGLE && VariantToggle && <Suspense fallback={null}><VariantToggle /></Suspense>}
       {revealed && <TownMap />}
       {TownLifeUi && <Suspense fallback={null}><TownLifeUi /></Suspense>}
       {revealed && TravelUi && <Suspense fallback={null}><TravelUi /></Suspense>}
