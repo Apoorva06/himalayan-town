@@ -56,12 +56,17 @@ Everything is currently procedural geometry made in code, so there are no third-
 
 ## Known limitations
 
-- The terrain is flat, with no slopes or elevated bonfire yet.
-- The camera can pass through buildings.
-- Collision only handles buildings rotated in 90° steps.
-- About 700 draw calls, and snow is animated on the CPU. Performance hasn't been measured on the Dell yet.
-- 3D text loads its font from a CDN, so it doesn't work offline.
-- The JS bundle is 1.3 MB (366 KB gzip).
+This list is from week 1 of the prototype and was out of date (flat terrain, camera through walls, CPU snow, a CDN
+font); the town has since grown real terrain, a collision-aware camera, GPU snow and local fonts. Current, measured
+state: `docs/stabilisation/PERF_BUDGET.md` (frame budgets, draw calls, triangles, GPU memory per area and quality
+tier) and `docs/PROGRESS.md` (session-by-session status). Real open items, as of the 8 Dec 2026 stabilisation round:
+
+- Total asset size is about 97 MB against the provisional 40 MB budget (texture compression is the fix: KTX2 for
+  the remaining uncompressed library textures, next in the device-optimisation pass, not yet done).
+- Load time (first visit) is in the 60–100 s range on the dev server on a shared machine, dominated by lazy shader
+  compilation on first sight of each venue; a returning visit (cache warm) is faster but still compile-bound. A
+  dedicated load-time pass (parallel venue loading, a Phone quality tier) is planned, not yet done.
+- Fonts are bundled locally (`public/assets/fonts/`), not loaded from a CDN — the town works offline.
 
 ## Progress
 

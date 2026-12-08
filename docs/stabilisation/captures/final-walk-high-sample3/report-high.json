@@ -1,0 +1,173 @@
+{
+ "meta": {
+  "base": "http://localhost:5220",
+  "quality": "high",
+  "light": "twilight",
+  "date": "2026-12-08T09:43:06.210Z",
+  "doors": [
+   {
+    "room": "chitthiGhar",
+    "door": "front",
+    "outside": {
+     "x": -9.796156692567973,
+     "z": -6.7096286182232685
+    },
+    "inside": {
+     "x": -12.120191090835,
+     "z": -8.271314923366406
+    }
+   },
+   {
+    "room": "fortune:tarot_room",
+    "door": "tarot_door",
+    "outside": {
+     "x": -26.925181045093773,
+     "z": 14.269139176032574
+    },
+    "inside": {
+     "x": -28.44280616529452,
+     "z": 12.03602162549126
+    }
+   },
+   {
+    "room": "fortune:astrology_room",
+    "door": "astrology_door",
+    "outside": {
+     "x": -23.12061040343079,
+     "z": 11.683555637912775
+    },
+    "inside": {
+     "x": -24.638235523631536,
+     "z": 9.45043808737146
+    }
+   },
+   {
+    "room": "mountainTable",
+    "door": "front",
+    "outside": {
+     "x": 23.900000000000002,
+     "z": 3
+    },
+    "inside": {
+     "x": 26.700000000000003,
+     "z": 3
+    }
+   },
+   {
+    "room": "kashmiriHall",
+    "door": "hall",
+    "outside": {
+     "x": -18.55,
+     "z": -32.58
+    },
+    "inside": {
+     "x": -18.55,
+     "z": -35.650000000000006
+    }
+   },
+   {
+    "room": "internationalCafe",
+    "door": "main",
+    "outside": {
+     "x": 23.299999999999997,
+     "z": -16.3
+    },
+    "inside": {
+     "x": 23.299999999999997,
+     "z": -19.1
+    }
+   },
+   {
+    "room": "internationalCafe",
+    "door": "rear",
+    "outside": {
+     "x": 27.25,
+     "z": -27.7
+    },
+    "inside": {
+     "x": 27.25,
+     "z": -24.9
+    }
+   },
+   {
+    "room": "internationalCafe",
+    "door": "balcony",
+    "outside": {
+     "x": 32.2,
+     "z": -19.8
+    },
+    "inside": {
+     "x": 29.4,
+     "z": -19.8
+    }
+   }
+  ],
+  "errors": []
+ },
+ "arrival-to-square": {
+  "frames": 319,
+  "seconds": 30.1,
+  "fps": 10.6,
+  "p50": 81.3,
+  "p95": 122.5,
+  "p99": 405.6,
+  "max": 2518.8,
+  "spikes": 7,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0,
+   "dist": [
+    3.42,
+    3.42
+   ],
+   "y": [
+    2.15,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": [],
+   "jumpExamples": []
+  },
+  "drive": {
+   "ok": false,
+   "at": 3,
+   "x": -0.17705056483330206,
+   "z": 12.441477537857605,
+   "stuck": 0
+  }
+ },
+ "temple-steps": {
+  "frames": 151,
+  "seconds": 7.6,
+  "fps": 19.9,
+  "p50": 44,
+  "p95": 90.6,
+  "p99": 108.6,
+  "max": 313.5,
+  "spikes": 8,
+  "cam": {
+   "zigzags": 0,
+   "jumps": 0,
+   "worstExtraStep": 0,
+   "dist": [
+    3.42,
+    3.42
+   ],
+   "y": [
+    2.15,
+    2.15
+   ],
+   "hiddenAvatarFrames": 0,
+   "examples": [],
+   "jumpExamples": []
+  },
+  "drive": {
+   "ok": false,
+   "at": 0,
+   "x": 31.867772429138466,
+   "z": -61.33750581128205,
+   "stuck": 4
+  }
+ }
+}

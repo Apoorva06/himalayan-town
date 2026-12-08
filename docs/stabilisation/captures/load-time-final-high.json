@@ -1,0 +1,260 @@
+{
+ "domContentLoaded": 692,
+ "revealed": 64356,
+ "phases": {
+  "revealStart": 8547,
+  "shops": 10521,
+  "looks": 12494,
+  "houses": 16851,
+  "venues": 17105,
+  "vegetation": 22578,
+  "compileStart": 22896,
+  "compiled": 58264,
+  "distantReady": 59835
+ },
+ "venues": {
+  "temple": 12523,
+  "chitthi_ghar": 15916,
+  "mountain_table": 15917,
+  "international_cafe": 15917,
+  "fortune_cabin": 17051,
+  "kashmiri_hall": 22284
+ },
+ "requests": 250,
+ "totalMB": 27.1,
+ "jsModules": 218,
+ "biggest": [
+  {
+   "name": "/node_modules/.vite/deps/@react-three_drei.js?v=56107705",
+   "start": 97,
+   "end": 356,
+   "kb": 10822
+  },
+  {
+   "name": "/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=56107705",
+   "start": 306,
+   "end": 444,
+   "kb": 5876
+  },
+  {
+   "name": "/node_modules/.vite/deps/client-C1y7lYF5.js?v=56107705",
+   "start": 86,
+   "end": 136,
+   "kb": 3026
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-three-fiber.esm-sGdpHpIR.js?v=56107705",
+   "start": 127,
+   "end": 219,
+   "kb": 1861
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=56107705",
+   "start": 326,
+   "end": 383,
+   "kb": 343
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_KTX2Loader__js.js?v=56107705",
+   "start": 474,
+   "end": 478,
+   "kb": 246
+  },
+  {
+   "name": "/@vite/client",
+   "start": 30,
+   "end": 60,
+   "kb": 219
+  },
+  {
+   "name": "/src/world/buildings/mountainTable/build.ts",
+   "start": 324,
+   "end": 377,
+   "kb": 184
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_postprocessing_SMAAPass__js.js?v=56107705",
+   "start": 216,
+   "end": 254,
+   "kb": 156
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-CMum_NdB.js?v=56107705",
+   "start": 77,
+   "end": 88,
+   "kb": 132
+  },
+  {
+   "name": "/src/world/town/NewTown.tsx",
+   "start": 770,
+   "end": 781,
+   "kb": 119
+  },
+  {
+   "name": "/@react-refresh",
+   "start": 36,
+   "end": 73,
+   "kb": 116
+  }
+ ],
+ "slowest": [
+  {
+   "name": "/src/world/vegetation/library/field.ts",
+   "start": 1029,
+   "end": 1085,
+   "kb": 25
+  },
+  {
+   "name": "/src/world/vegetation/library/catalogue.ts",
+   "start": 1029,
+   "end": 1085,
+   "kb": 6
+  },
+  {
+   "name": "/src/world/terrain/naturalGround.ts",
+   "start": 1029,
+   "end": 1083,
+   "kb": 27
+  },
+  {
+   "name": "/src/world/config/landscape/streetSample.json?import",
+   "start": 1028,
+   "end": 1081,
+   "kb": 8
+  },
+  {
+   "name": "/src/world/config/shops.ts",
+   "start": 1028,
+   "end": 1079,
+   "kb": 34
+  },
+  {
+   "name": "/src/world/buildings/shops/index.ts",
+   "start": 1028,
+   "end": 1078,
+   "kb": 2
+  },
+  {
+   "name": "/src/world/config/townShops.json?import",
+   "start": 1027,
+   "end": 1077,
+   "kb": 1
+  },
+  {
+   "name": "/src/world/stream/quality.ts",
+   "start": 1027,
+   "end": 1065,
+   "kb": 10
+  }
+ ],
+ "longTasks": [
+  [
+   1315,
+   357
+  ],
+  [
+   1992,
+   207
+  ],
+  [
+   2686,
+   554
+  ],
+  [
+   5233,
+   634
+  ],
+  [
+   5870,
+   435
+  ],
+  [
+   6317,
+   286
+  ],
+  [
+   6778,
+   1782
+  ],
+  [
+   8662,
+   488
+  ],
+  [
+   9241,
+   295
+  ],
+  [
+   10195,
+   285
+  ],
+  [
+   10642,
+   1646
+  ],
+  [
+   12733,
+   2800
+  ],
+  [
+   16030,
+   530
+  ],
+  [
+   17152,
+   682
+  ],
+  [
+   17952,
+   210
+  ],
+  [
+   18324,
+   244
+  ],
+  [
+   18984,
+   2338
+  ],
+  [
+   21415,
+   670
+  ],
+  [
+   22889,
+   1452
+  ],
+  [
+   24342,
+   33817
+  ],
+  [
+   58263,
+   216
+  ],
+  [
+   58480,
+   1291
+  ],
+  [
+   59879,
+   4360
+  ]
+ ],
+ "revealedSeen": 59878,
+ "returning": {
+  "revealed": 43448,
+  "phases": {
+   "revealStart": 6277,
+   "shops": 6760,
+   "looks": 8446,
+   "houses": 12416,
+   "venues": 13268,
+   "vegetation": 16784,
+   "compileStart": 17137,
+   "compiled": 38923,
+   "distantReady": 39197
+  },
+  "distantReady": 39197
+ }
+}

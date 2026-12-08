@@ -1,0 +1,272 @@
+{
+ "domContentLoaded": 1891,
+ "revealed": 73663,
+ "phases": {
+  "revealStart": 10256,
+  "shops": 11742,
+  "looks": 18646,
+  "venues": 20502,
+  "houses": 20581,
+  "vegetation": 25540,
+  "compileStart": 26224,
+  "compiled": 62453,
+  "distantReady": 70312
+ },
+ "venues": {
+  "mountain_table": 15847,
+  "international_cafe": 15848,
+  "temple": 15860,
+  "chitthi_ghar": 18921,
+  "fortune_cabin": 20502,
+  "kashmiri_hall": 24574
+ },
+ "requests": 250,
+ "totalMB": 26.5,
+ "jsModules": 213,
+ "biggest": [
+  {
+   "name": "/node_modules/.vite/deps/@react-three_drei.js?v=56107705",
+   "start": 311,
+   "end": 1066,
+   "kb": 10822
+  },
+  {
+   "name": "/node_modules/.vite/deps/three.module-BDxAdPkr.js?v=56107705",
+   "start": 930,
+   "end": 1264,
+   "kb": 5876
+  },
+  {
+   "name": "/node_modules/.vite/deps/client-C1y7lYF5.js?v=56107705",
+   "start": 212,
+   "end": 348,
+   "kb": 3026
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-three-fiber.esm-sGdpHpIR.js?v=56107705",
+   "start": 314,
+   "end": 742,
+   "kb": 1861
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_GLTFLoader__js.js?v=56107705",
+   "start": 865,
+   "end": 930,
+   "kb": 343
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_loaders_KTX2Loader__js.js?v=56107705",
+   "start": 1364,
+   "end": 1369,
+   "kb": 246
+  },
+  {
+   "name": "/src/world/buildings/mountainTable/build.ts",
+   "start": 864,
+   "end": 926,
+   "kb": 184
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_postprocessing_SMAAPass__js.js?v=56107705",
+   "start": 666,
+   "end": 791,
+   "kb": 156
+  },
+  {
+   "name": "/node_modules/.vite/deps/react-CMum_NdB.js?v=56107705",
+   "start": 211,
+   "end": 211,
+   "kb": 132
+  },
+  {
+   "name": "/src/world/town/NewTown.tsx",
+   "start": 2049,
+   "end": 2062,
+   "kb": 119
+  },
+  {
+   "name": "/node_modules/.vite/deps/three_examples_jsm_utils_BufferGeometryUtils__js.js?v=56107705",
+   "start": 1118,
+   "end": 1186,
+   "kb": 113
+  },
+  {
+   "name": "/src/world/buildings/internationalCafe/build.ts",
+   "start": 865,
+   "end": 936,
+   "kb": 108
+  }
+ ],
+ "slowest": [
+  {
+   "name": "/src/world/landmarks/treeGround.ts",
+   "start": 2489,
+   "end": 2599,
+   "kb": 40
+  },
+  {
+   "name": "/src/ritual/Board.tsx",
+   "start": 2488,
+   "end": 2595,
+   "kb": 42
+  },
+  {
+   "name": "/src/world/config/vegetation/catalogue.json?import",
+   "start": 2487,
+   "end": 2592,
+   "kb": 23
+  },
+  {
+   "name": "/src/world/config/bonfireClearingTrees.json?import",
+   "start": 2487,
+   "end": 2592,
+   "kb": 5
+  },
+  {
+   "name": "/src/world/config/bonfires.json?import",
+   "start": 2487,
+   "end": 2561,
+   "kb": 6
+  },
+  {
+   "name": "/src/world/vegetation/library/material.ts",
+   "start": 2486,
+   "end": 2560,
+   "kb": 27
+  },
+  {
+   "name": "/src/world/vegetation/library/catalogue.ts",
+   "start": 2486,
+   "end": 2560,
+   "kb": 6
+  },
+  {
+   "name": "/src/world/vegetation/library/field.ts",
+   "start": 2486,
+   "end": 2559,
+   "kb": 25
+  }
+ ],
+ "longTasks": [
+  [
+   1469,
+   422
+  ],
+  [
+   2230,
+   223
+  ],
+  [
+   2924,
+   706
+  ],
+  [
+   4133,
+   276
+  ],
+  [
+   5119,
+   825
+  ],
+  [
+   6970,
+   855
+  ],
+  [
+   7828,
+   592
+  ],
+  [
+   8434,
+   484
+  ],
+  [
+   9115,
+   1157
+  ],
+  [
+   10383,
+   442
+  ],
+  [
+   10941,
+   526
+  ],
+  [
+   11803,
+   3906
+  ],
+  [
+   16675,
+   1841
+  ],
+  [
+   19015,
+   1204
+  ],
+  [
+   20582,
+   1328
+  ],
+  [
+   22266,
+   1405
+  ],
+  [
+   24168,
+   209
+  ],
+  [
+   24586,
+   730
+  ],
+  [
+   25317,
+   205
+  ],
+  [
+   25666,
+   486
+  ],
+  [
+   26196,
+   2464
+  ],
+  [
+   28662,
+   33760
+  ],
+  [
+   62617,
+   217
+  ],
+  [
+   63343,
+   2830
+  ],
+  [
+   66228,
+   3762
+  ],
+  [
+   70355,
+   3275
+  ]
+ ],
+ "revealedSeen": 62916,
+ "returning": {
+  "revealed": 61232,
+  "phases": {
+   "revealStart": 6439,
+   "shops": 9288,
+   "looks": 12520,
+   "houses": 15202,
+   "venues": 16920,
+   "vegetation": 20893,
+   "compileStart": 21211,
+   "compiled": 55089,
+   "distantReady": 55257
+  },
+  "distantReady": 55257
+ }
+}

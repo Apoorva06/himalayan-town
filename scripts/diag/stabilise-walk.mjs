@@ -29,11 +29,24 @@ await ctx.addInitScript((q) => {
 const page = await ctx.newPage()
 const errors = []
 page.on('pageerror', (e) => errors.push(String(e)))
+// the dev server may reload the page once while it prepares the fires' and the rig's modules (bonfire-town.mjs's note,
+// 8 Dec 2026): tolerate that reload here too.
+async function reloadSafe(fn) {
+  try { return await fn() } catch (e) {
+    if (!String(e).includes('Execution context was destroyed')) throw e
+    await page.waitForLoadState('domcontentloaded')
+    return fn()
+  }
+}
 await page.goto(`${base}/?town=new&layout=suggested&anim=town&test=1&pose=entrance&light=${light}`, { waitUntil: 'domcontentloaded', timeout: 180000 })
-await page.waitForFunction(() => window.__town?.ready && window.__nav && window.__town.doorsWorld, null, { timeout: 600000 })
-await page.evaluate(() => window.__town.ready())
-await page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 600000, polling: 1000 }).catch(() => {})
+await reloadSafe(() => page.waitForFunction(() => window.__town?.ready && window.__nav && window.__town.doorsWorld, null, { timeout: 600000 }))
+await reloadSafe(() => page.evaluate(() => window.__town.ready()))
+await reloadSafe(() => page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 600000, polling: 1000 })).catch(() => {})
 await page.waitForTimeout(3000)
+// assisted walking (default on) treats an unbaked area as walled in and stops forward input there (helpAxes'
+// "boxed in" safety): wait for the walkable map to finish baking near the spawn before driving any route,
+// or every route here reports a false "stuck" within the first second.
+await reloadSafe(() => page.waitForFunction(() => window.__town.walkHelp?.().baked >= 1, null, { timeout: 300000, polling: 500 })).catch(() => {})
 
 // ---------- in-page helpers ----------
 await page.evaluate(() => {
