@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
@@ -44,13 +44,43 @@ function OneBoard({ b }: { b: Board }) {
   const mats = useMemo(() => [wood, wood, wood, wood, face, face], [face]);
   return (
     <group position={[b.x, 0, b.z]} rotation={[0, b.rot, 0]}>
-      <mesh geometry={postGeo} material={wood} position={[-0.85, 0, 0]} />
-      <mesh geometry={postGeo} material={wood} position={[0.85, 0, 0]} />
       <mesh geometry={boardGeo} material={mats} position={[0, 1.75, 0]} />
     </group>
   );
 }
 
+// the two posts of every board are the same geometry and the same material everywhere (draw-audit, 8 Dec 2026): one
+// InstancedMesh for all of them (2 per board) instead of 2 draw calls per board; unchanged look, each post at the exact
+// transform its own board's position and rotation already gave it.
+function PostsInstanced({ boards }: { boards: Board[] }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const count = boards.length * 2;
+  useLayoutEffect(() => {
+    const inst = ref.current;
+    if (!inst) return;
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1);
+    boards.forEach((b, i) => {
+      e.set(0, b.rot, 0);
+      q.setFromEuler(e);
+      for (const side of [-1, 1]) {
+        v.set(side * 0.85, 0, 0).applyEuler(e);
+        v.x += b.x; v.z += b.z;
+        m.compose(v, q, s);
+        inst.setMatrixAt(i * 2 + (side === -1 ? 0 : 1), m);
+      }
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    inst.computeBoundingSphere();
+  }, [boards]);
+  if (!count) return null;
+  return <instancedMesh ref={ref} args={[postGeo, wood, count]} />;
+}
+
 export function NameBoards({ boards }: { boards: Board[] }) {
-  return <group name="nameboards">{boards.map((b) => <OneBoard key={b.id} b={b} />)}</group>;
+  return (
+    <group name="nameboards">
+      <PostsInstanced boards={boards} />
+      {boards.map((b) => <OneBoard key={b.id} b={b} />)}
+    </group>
+  );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { SIGNAGE, placeById, type Place } from './places';
 
@@ -100,13 +100,37 @@ function ArmMesh({ arm, y }: { arm: Arm; y: number }) {
   );
 }
 
+// every post stands upright (no rotation), so each instance needs only its position: posts and caps are the same
+// geometry and material everywhere (draw-audit, 8 Dec 2026), merged into one InstancedMesh each instead of one pair of
+// draw calls per post (town-wide, not just this view: unchanged look, each post identically placed).
+function PostsAndCaps({ posts }: { posts: Post[] }) {
+  const postRef = useRef<THREE.InstancedMesh>(null);
+  const capRef = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    for (const ref of [postRef, capRef]) {
+      const inst = ref.current;
+      if (!inst) continue;
+      posts.forEach((p, i) => { m.makeTranslation(p.x, 0, p.z); inst.setMatrixAt(i, m); });
+      inst.instanceMatrix.needsUpdate = true;
+      inst.computeBoundingSphere();
+    }
+  }, [posts]);
+  if (!posts.length) return null;
+  return (
+    <>
+      <instancedMesh ref={postRef} args={[postGeo, postMat, posts.length]} />
+      <instancedMesh ref={capRef} args={[capGeo, postMat, posts.length]} />
+    </>
+  );
+}
+
 export function Fingerposts({ posts }: { posts: Post[] }) {
   return (
     <group name="fingerposts">
+      <PostsAndCaps posts={posts} />
       {posts.map((p) => (
         <group key={p.id} position={[p.x, 0, p.z]}>
-          <mesh geometry={postGeo} material={postMat} />
-          <mesh geometry={capGeo} material={postMat} />
           {p.arms.map((a, i) => <ArmMesh key={a.en} arm={a} y={2.45 - i * 0.34} />)}
         </group>
       ))}
