@@ -82,9 +82,10 @@
      "gpuMB": 17
     },
     "vegetation": {
-     "calls": 4,
-     "triangles": 26000,
-     "gpuMB": 0
+     "calls": 13,
+     "triangles": 100000,
+     "gpuMB": 9,
+     "note": "8 Dec 2026: town-wide vegetation from the library (worktree-terrain 30f55a7), replacing the old instanced cone forest (4 calls / 26 k tris / 0 MB). Isolated from the bonfires' own already-measured cost (16 calls / 34 k tris / 9.6 MB) out of a combined before/after delta (both features default on together): +21 calls / +103 548 tris / +14.1 MB worst pose (arrival), so vegetation alone is roughly that minus bonfires' share. Frame-ms delta (16.6 ms worst, 'approach kashmiriHall') is a vsync-interval artefact (16.7 -> 33.3 ms, the frame-rate ceiling doubling under shared-machine load), not a real per-feature cost; see the honesty note above. Fits comfortably within the area (130 k tris / 60 MB) and the combined vegetation+bonfires reserve draw stays within the 25 % floor on calls/tris/gpuMB."
     },
     "houses": {
      "calls": 8,

@@ -12,19 +12,28 @@ const ground = JSON.parse(readFileSync('src/world/config/townGround.proposal.jso
 const browser = await chromium.launch({ headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
 const report = { routes: [], roads: {}, bake: {} }
 
+// the dev server may reload the page once while it prepares the fires' and the rig's modules (bonfire-town.mjs's note,
+// 8 Dec 2026): tolerate that reload here too, since this script now loads the same bundle.
+async function waitReload(page, fn, opts) {
+  try { return await page.waitForFunction(fn, null, opts) } catch (e) {
+    if (!String(e).includes('Execution context was destroyed')) throw e
+    await page.waitForLoadState('domcontentloaded')
+    return page.waitForFunction(fn, null, opts)
+  }
+}
 async function open(throttle = 1) {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage()
   if (throttle > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle }) }
   const t0 = Date.now()
   await page.goto(`${base}/?town=new&layout=suggested&test=1&pose=entrance&light=twilight`, { waitUntil: 'domcontentloaded', timeout: 300000 })
-  await page.waitForFunction(() => window.__town?.ready && window.__nav && window.__town.doorsWorld, null, { timeout: 600000 })
+  await waitReload(page, () => window.__town?.ready && window.__nav && window.__town.doorsWorld, { timeout: 600000 })
   await page.evaluate(() => window.__town.ready())
   const revealed = (Date.now() - t0) / 1000
-  const nearMap = await page.waitForFunction(() => window.__town.walkHelp().baked >= 0.25, null, { timeout: 600000, polling: 500 }).then(() => (Date.now() - t0) / 1000)
+  const nearMap = await waitReload(page, () => window.__town.walkHelp().baked >= 0.25, { timeout: 600000, polling: 500 }).then(() => (Date.now() - t0) / 1000)
   // the far venues arrive after the reveal and the map is baked again over them: wait for both
-  await page.waitForFunction(() => window.__town.store.getState().distantPending === 0, null, { timeout: 600000, polling: 500 })
+  await waitReload(page, () => window.__town.store.getState().distantPending === 0, { timeout: 600000, polling: 500 })
   await page.waitForTimeout(1500)
-  await page.waitForFunction(() => window.__town.walkHelp().baked >= 1, null, { timeout: 600000, polling: 500 })
+  await waitReload(page, () => window.__town.walkHelp().baked >= 1, { timeout: 600000, polling: 500 })
   page.__nearMap = nearMap
   return { page, revealed, nearMap, bakedAt: (Date.now() - t0) / 1000 }
 }

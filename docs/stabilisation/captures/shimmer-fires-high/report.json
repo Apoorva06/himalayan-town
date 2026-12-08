@@ -1,0 +1,134 @@
+{
+ "interior chitthiGhar": {
+  "still": 8.05,
+  "creep": 45.02
+ },
+ "interior fortune:tarot_room": {
+  "still": 0,
+  "creep": 79.71
+ },
+ "interior fortune:astrology_room": {
+  "still": 0,
+  "creep": 112.6
+ },
+ "interior mountainTable": {
+  "still": 0,
+  "creep": 45.48
+ },
+ "interior kashmiriHall": {
+  "still": 0,
+  "creep": 55.25
+ },
+ "interior internationalCafe": {
+  "still": 23.44,
+  "creep": 36.56
+ },
+ "shop craft_shop_1": {
+  "still": 0,
+  "creep": 143.08
+ },
+ "shop craft_shop_2": {
+  "still": 0,
+  "creep": 136.16
+ },
+ "shop craft_shop_3": {
+  "still": 0.92,
+  "creep": 104.85
+ },
+ "shop craft_shop_4": {
+  "still": 0.26,
+  "creep": 130.3
+ },
+ "shop craft_shop_5": {
+  "still": 0,
+  "creep": 133.11
+ },
+ "shop craft_shop_6": {
+  "still": 0.54,
+  "creep": 119.82
+ },
+ "temple": {
+  "still": 0.14,
+  "creep": 7.76
+ },
+ "square": {
+  "still": 0.79,
+  "creep": 15.72
+ },
+ "fir": {
+  "still": 0.15,
+  "creep": 20.51
+ },
+ "fir close": {
+  "still": 1.29,
+  "creep": 54.3
+ },
+ "wishing tree": {
+  "still": 5.65,
+  "creep": 109.51
+ },
+ "street far lanterns": {
+  "still": 0.01,
+  "creep": 88.24
+ },
+ "lane Artisan street": {
+  "still": 1.75,
+  "creep": 23.37
+ },
+ "lane Little side lane": {
+  "still": 0,
+  "creep": 19.33
+ },
+ "lane Scenic lane": {
+  "still": 0,
+  "creep": 25.14
+ },
+ "lane Lane to the Whispering Garden": {
+  "still": 0.18,
+  "creep": 25.15
+ },
+ "lane Poets' walk (square to the literary café)": {
+  "still": 0,
+  "creep": 51.1
+ },
+ "lane West path (bookshop, Kashmiri hall, bonfire)": {
+  "still": 0,
+  "creep": 38.99
+ },
+ "lane Upper path (Kashmiri hall, Whispering Garden, spring)": {
+  "still": 0.02,
+  "creep": 12.44
+ },
+ "lane Lane to the International café": {
+  "still": 0,
+  "creep": 10.29
+ },
+ "lane Streamside walk": {
+  "still": 0.11,
+  "creep": 64.48
+ },
+ "lane Café lane (square to the International café)": {
+  "still": 0,
+  "creep": 46.74
+ },
+ "lane Café to the streamside walk": {
+  "still": 0,
+  "creep": 21.59
+ },
+ "cafe bridge": {
+  "still": 0,
+  "creep": 69.98
+ },
+ "stream": {
+  "still": 0.16,
+  "creep": 223.72
+ },
+ "bonfire main": {
+  "still": 0,
+  "creep": 31.12
+ },
+ "bonfire spring": {
+  "still": 0,
+  "creep": 153.43
+ }
+}

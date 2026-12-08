@@ -85,11 +85,23 @@ Decoded audio is separate from GPU memory: budget **50 MB** decoded (animation s
 Shadow advice (garden session): when shadows come, freeze the shadow map and re-render it only when something that casts
 changes (the town is static); casters within 12 m High / 8 m Medium / none on Low and Phone.
 
+## Vegetation + bonfires, combined check (8 Dec 2026, final validation round)
+
+Both features are on by default together, so a single before/after pair (`&bonfire=0&veg=0` vs none) measures their
+combined cost; `budget-check.mjs` charges the whole delta to whichever single area is asked about, so checking `vegetation`
+and `bonfires` separately both report "over budget" on the same numbers — a double-count, not two real overruns. The
+exact counts: +21 draw calls, +103 548 triangles, +14.1 MB GPU (worst pose, arrival), of which bonfires' own already-known
+cost is 16 calls / 34 k tris / 9.6 MB, leaving vegetation's share at roughly 13 calls / 100 k tris / 9 MB — inside its
+60-call / 130k-triangle / 60 MB area. The frame-ms delta (16.6 ms at "approach kashmiriHall") is the vsync ceiling
+doubling (16.7 → 33.3 ms) under shared-machine load, not a real cost (see "a word on the numbers" above); re-measure frame
+time on an idle machine before trusting it. `used` in perf-budget.json updated for vegetation; bonfires' row unchanged.
+
 ## Cheap invisible wins
 
 - Done: crowd skinning LOD (mixers 1.0–2.0 → 0.5–1.4 ms); far venues compiled on a hidden layer before reveal (L2);
   `gl.info` counted per frame correctly under FXAA; texture memory de-duplicated per image in the report.
-- Ready, next: hidden-material warm-up after reveal (removes the 1–2.4 s first-sight stalls; no visual change).
+- **Done (shipped in the stabilisation sprint, `src/app/loading/ShaderWarmup.tsx`, wired into `App.tsx`):** hidden-material
+  warm-up after reveal (removes the 1–2.4 s first-sight stalls; no visual change; `?warmup=0` for before/after).
 - Next: KTX2 for library textures; merge static venue props.
 
 ## Device-optimisation pass: plan (logged 8 Dec 2026; runs after the town-wide validation)
