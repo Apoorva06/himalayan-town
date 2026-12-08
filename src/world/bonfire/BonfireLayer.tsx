@@ -52,7 +52,7 @@ export function BonfireLayer({ variant, townPaths, director, only, effects = tru
   const onLight = useCallback((id: string, s: FireSource | null) => { director?.setVirtual(`bonfire:${id}`, s ? [s] : []); }, [director]);
   useEffect(() => {
     (window as unknown as { __bonfire?: unknown }).__bonfire = {
-      layouts: () => layouts.map((l) => ({ id: l.def.id, x: l.x, z: l.z, seats: l.seats, ring: l.ring.r })),
+      layouts: () => layouts.map((l) => ({ id: l.def.id, x: l.x, z: l.z, yaw: l.yaw, seats: l.seats, ring: l.ring.r })),
       stats: bonfireStats, veg: clearingVegStats, audio: bonfireAudioStats, rig: rigStats,
       seat: () => ({ phase: playerSeat.phase, seat: playerSeat.seat?.id ?? null, gesture: playerSeat.gesture, pending: playerSeat.pending }),
       occupancy: () => allSeats().map((s) => ({ id: s.id, who: occupantOf(s.id) })),

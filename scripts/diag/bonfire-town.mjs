@@ -19,7 +19,11 @@ const place = (x, z, h) => page.evaluate(([x, z, h]) => { window.__nav.input.sto
 const r = { walks: [], seats: {} }
 for (const fire of ['main', 'spring']) {
   const L = await page.evaluate((f) => window.__bonfire.layouts().find((l) => l.id === f), fire)
-  const from = [L.x + 7, L.z + 4]
+  // a point out along the approach bearing (not a fixed diagonal offset): the fixed [+7,+4] used before happened to
+  // land on the steep bank near the spring fire on one side, making every one of its seats look unreachable when the
+  // walk simply couldn't start from there (found 8 Dec 2026, re-checking the open issue from the first validation pass)
+  const DEG = Math.PI / 180
+  const from = [L.x + Math.sin(L.yaw * DEG) * 8, L.z + Math.cos(L.yaw * DEG) * 8]
   for (const s of L.seats) {
     await place(from[0], from[1], Math.atan2(L.x - from[0], L.z - from[1])); await page.waitForTimeout(300)
     const ok = await page.evaluate(([x, z]) => window.__walkTo(x, z), [s.approach.x, s.approach.z])
