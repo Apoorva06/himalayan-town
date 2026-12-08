@@ -1,0 +1,5 @@
+Budget check, tier high, area vegetation (frame budget 16.7 ms):
+  frameMs    cost      66.7 (worst at approach mountainTable)  area left         2  reserve 5.5 -> -59.2 (floor 4.17)  OVER BUDGET
+  calls      cost        26 (worst at arrival)  area left        56  reserve 300 -> 300 (floor 300)  fits its area
+  triangles  cost    118258 (worst at arrival)  area left    114000  reserve 440000 -> 435742 (floor 425000)  uses 4258 of the reserve (ask before merging)
+  gpuMB      cost      13.2 (worst at arrival)  area left        60  reserve 429 -> 429 (floor 256)  fits its area

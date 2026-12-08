@@ -160,7 +160,6 @@ function gardenReview(): Plugin {
   }
 }
 
-// https://vite.dev/config/
 /**
  * Dev server only (W01 terrain): the placement tool's "Rebuild terrain" posts the buildings shown and the terrain generator
  * (tools/terrain/build_terrain.py) runs on them, so moved buildings get their pads, banks and walls; the page then reloads
@@ -195,7 +194,6 @@ function terrainRebuild(): Plugin {
 }
 
 // https://vite.dev/config/
-
 export default defineConfig({
   plugins: [react(), townSave(), shopsReview(), animReview(), soundReview(), gardenReview(), terrainRebuild()],
   // other agents' working copies (git worktrees) live under .claude/worktrees. Ignore them relative to this project's

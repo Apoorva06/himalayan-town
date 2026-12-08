@@ -63,7 +63,10 @@ import { TerrainMesh } from '../terrain/TerrainMesh';
 import { TerrainWalls } from '../terrain/TerrainWalls';
 // landscape integration (6 Dec 2026): the representative street section, behind &street=1
 import { streetSample, streetSampleOn } from '../landscape/sample';
-import { StreetSample, sampleWalls } from '../landscape/StreetSample';
+import { StreetSample, Vegetation, sampleWalls, vegetationReady } from '../landscape/StreetSample';
+import { townPlacements, townTrunks, townVegetationOff } from '../landscape/townVegetation';
+// town-wide vegetation (8 Dec 2026): on with the terrain; it replaces the old cone forest (&veg=0 brings that back)
+const townVegOn = terrainOn && !townVegetationOff;
 import { sampleCircles } from '../landscape/sample';
 import { extraColliders, onExtraColliders } from '../../physics/extraColliders';
 import { BONFIRES } from '../bonfire/config';
@@ -96,6 +99,7 @@ function openGround(g: TownGroundData): [number, number][][] {
 }
 /** The forest as it is (no new trees), with the trees standing on a building, a road, the square or a garden taken out. */
 const keptTrees = (buildings: TownBuilding[], g: TownGroundData) => {
+  if (townVegOn) return []; // the town's library vegetation replaces every old cone tree
   const open = openGround(g);
   // the street sample's library trees replace the old cone trees in its section (landscape integration)
   if (streetSampleOn) open.push([[SS.x0, SS.z0], [SS.x1, SS.z0], [SS.x1, SS.z1], [SS.x0, SS.z1]]);
@@ -114,7 +118,8 @@ const landmarkCircles = (trees: typeof TREES, g: TownGroundData): Circle[] => {
     ...(l.small && !BONFIRE ? [{ x: l.small[0], z: l.small[1], r: 1.0 }] : []), ...(g.stream ? [] : [{ x: l.spring[0], z: l.spring[1], r: 3.4 }]),
     ...slots.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'deodar' ? 0.4 : s.kind === 'sheltered_bench' ? 0.7 : 0.4 })),
     ...trees.map((t) => ({ x: t.x, z: t.z, r: 0.5 * t.s })),
-    ...(streetSampleOn ? sampleCircles() : []), // the street sample's trunks, benches, planters and signposts block walkers
+    ...(streetSampleOn ? sampleCircles().filter((c) => !townVegOn || c.r > 0.5) : []), // the street sample's benches and planters (and its trunks without the town's vegetation)
+    ...(townVegOn ? townTrunks() : []), // the town's tree trunks
   ];
 };
 const SS = streetSample.section;
@@ -170,9 +175,9 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     const nearVenue = (x: number, z: number) => venueFloors.some((o) => hitsObb(o, x, z, 1.5));
     if (terrainOn) built.world.extra.push((x, z, r) => !inStructure(x, z) && !onCafeBridge(x, z) && !onVenueFloor(x, z) && tooSteep(x, z, r));
     if (activeGround().stream) built.world.extra.push((x, z, r) => !(terrainOn && inStructure(x, z)) && streamBlocks(x, z, r));
-    if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
     if (terrainOn) setGroundProvider('explorers-bridge', (x, z) => cafeBridgeDeck(x, z, groundY));
     built.world.extra.push(sealedAt); // pockets with no way out, sealed after each full walkable-map bake (zero stuck spots)
+    if (terrainOn) setGroundProvider('landscape-structures', (x, z) => structureHeight(x, z, groundY));
     setCollisionWorld(built.world);
     // signage (fix 10): the named places at their live spots (HUD, map, fingerposts), the junction fingerposts beside the
     // roads (with a small collider each), and the venues' prompt points carried to their spots
@@ -297,7 +302,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
     // load phases, timed for the load-time analysis (townStats.loadPhases, ms since the page started)
     const at = (name: string) => <T,>(v: T) => { townStats.loadPhases[name] = Math.round(performance.now()); return v; };
     townStats.loadPhases.revealStart = Math.round(started);
-    Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000, nearIds).then(at('venues')), loadShopKit().then(at('shops'))])
+    Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000, nearIds).then(at('venues')), loadShopKit().then(at('shops')), (townVegOn ? vegetationReady() : Promise.resolve()).then(at('vegetation'))])
       .then(() => new Promise((r) => setTimeout(r, 300))) // two frames for the batches and venue boundaries to commit
       .then(async () => {
         if (!live || !group.current) return;
@@ -414,7 +419,8 @@ export function NewTown() {
       <group ref={gate} visible={false} name="town">
       {director.pool.map((l) => <primitive key={l.name} object={l} />)}
       {terrainOn ? <><TerrainMesh /><TerrainWalls extra={sampleWallList} /></> : <TownGround />}
-      {streetSampleOn && <StreetSample />}
+      {streetSampleOn && <StreetSample withPlants={!townVegOn} />}
+      {townVegOn && <Vegetation placements={() => townPlacements(groundY)} name="town-vegetation" />}
       {terrainOn && <Structures />}
       <Entrance />
       {!OFF.has('houses') && <HouseBatches />}
@@ -439,7 +445,7 @@ export function NewTown() {
       <group visible={!!marks.small && !BONFIRE}><Bonfire position={[(marks.small ?? SMALL_DEFAULT)[0], groundY(...(marks.small ?? SMALL_DEFAULT) as [number, number]), (marks.small ?? SMALL_DEFAULT)[1]]} scale={0.6} /></group>
       {g.whisperingGarden && <group position-y={groundY(...g.whisperingGarden.centre)}><WhisperingGardenSlot slots={g.whisperingGarden.slots} /></group>}
       {g.wishingTree && !OFF.has('squaretrees') && <group position-y={groundY(g.wishingTree.slot.x, g.wishingTree.slot.z)}><WishingTreeSlot slot={g.wishingTree.slot} ring={g.wishingTree.ring} board={g.wishingTree.board} /></group>}
-      {!OFF.has('forest') && <Forest trees={trees} />}
+      {!OFF.has('forest') && !townVegOn && <Forest trees={trees} />}
       <Fingerposts posts={posts} />
       <NameBoards boards={boards} />
       {!terrainOn && <Mountains />}

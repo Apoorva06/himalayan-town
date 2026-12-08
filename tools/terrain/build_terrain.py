@@ -781,6 +781,8 @@ def build(variant='suggested', write=True, log=print, buildings_file=None, terra
                 if d > hw + ease:
                     continue
                 k = j * n + i
+                if locked[k]:
+                    continue  # a building's or place's pad stays flat (the temple's forecourt); the stair meets it
                 nst = max(1, math.ceil(abs(ha - hb) / sdef['riser']))
                 target = ha + (hb - ha) * min(1.0, max(0.0, math.floor(min(1.0, max(0.0, t)) * nst + 0.5) / nst)) - 0.07  # just under each tread
                 w = 1 - smoothstep(hw, hw + ease, d)

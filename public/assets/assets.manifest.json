@@ -4035,61 +4035,6 @@
       "budget": "vegetation-species"
     },
     {
-      "id": "tex-whispering-garden-sign-phusphusata",
-      "file": "textures/whispering-garden/sign-phusphusata.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project",
-      "license": "own-work",
-      "addedOn": "2026-12-05",
-      "modifications": "Carved, painted lettering for the Whispering Garden sign ('The Whispering Garden' / 'फुसफुसाता बाग़'), drawn in code (src/world/places/whisperingGarden/textures.ts drawSign) with Tiro Devanagari Hindi (OFL-1.1, rendered text: no font file shipped here) and baked to KTX2 UASTC by tools/garden/bake_sign.mjs; 1024x512 master in assets-src/whispering-garden/.",
-      "budget": "texture"
-    },
-    {
-      "id": "tex-whispering-garden-sign-kisson",
-      "file": "textures/whispering-garden/sign-kisson.ktx2",
-      "kind": "texture",
-      "source": "own-work",
-      "author": "Himalayan Town project",
-      "license": "own-work",
-      "addedOn": "2026-12-05",
-      "modifications": "Carved, painted lettering for the Whispering Garden sign ('The Whispering Garden' / 'किस्सों का बाग़'), drawn in code (src/world/places/whisperingGarden/textures.ts drawSign) with Tiro Devanagari Hindi (OFL-1.1, rendered text: no font file shipped here) and baked to KTX2 UASTC by tools/garden/bake_sign.mjs; 1024x512 master in assets-src/whispering-garden/.",
-      "budget": "texture"
-    },
-    {
-      "id": "model-rock-scan-07",
-      "file": "models/props/rock-scan-07.glb",
-      "kind": "model",
-      "source": "https://polyhaven.com/a/rock_07",
-      "author": "Jenelle van Heerden (Poly Haven)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-05",
-      "modifications": "Converted from the Poly Haven 1K glTF to GLB; reduced to about 5% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3194 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-07.pdf",
-      "budget": "building"
-    },
-    {
-      "id": "model-rock-scan-09",
-      "file": "models/props/rock-scan-09.glb",
-      "kind": "model",
-      "source": "https://polyhaven.com/a/rock_09",
-      "author": "Jenelle van Heerden (Poly Haven)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-05",
-      "modifications": "Converted from the Poly Haven 1K glTF to GLB; reduced to about 5% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (2994 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-09.pdf",
-      "budget": "building"
-    },
-    {
-      "id": "model-pot-terracotta",
-      "file": "models/props/pot-terracotta.glb",
-      "kind": "model",
-      "source": "https://polyhaven.com/a/planter_pot_clay",
-      "author": "Amal Kumar (Poly Haven)",
-      "license": "CC0-1.0",
-      "addedOn": "2026-12-05",
-      "modifications": "Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3080 triangles). Licence snapshot: assets-src/licences/2026-12-05_pot-terracotta.pdf",
-      "budget": "building"
-    },
-    {
       "addedOn": "2026-12-05",
       "author": "Himalayan Town project (own work); prints: Ragini Telangi - Kangra Miniature Painting.jpg (Public domain, Unknown authorUnknown author); Miniature painting of Raja Sansar Chand of Kangra State as a young boy during his childhood.jpg (Public domain, possibly Purkhu of Kangra); Painting of Raja Govardhan Chand of Guler, Kangra. He ruled Guler state from 1730–1741.jpg (Public domain, Unknown authorUnknown author); MET DP227597.jpg (CC0, ?); Chamba Rumal with Scenes of Gopis Adoring Krishna LACMA M.71.1.40.jpg (Public domain, ?); Shawl MET 1992.295.2 d1.jpg (CC0, ?)",
       "budget": "texture",
@@ -8386,6 +8331,61 @@
       "addedOn": "2026-12-04",
       "modifications": "Freesound HQ preview MP3 of \"Creek_loop_02\", cut to whole MP3 frames: the first 22.02 s (tools/stream/fetch_sounds.py). The loop seam is cross-faded at run time. Role: small creek loop: the calm village stretch and the cafe reach. Opus/WebM twin of the same MP3 for the shared sound catalogue (tools/audio/catalogue_stream.py, 48 kb/s).",
       "budget": "audio-bed"
+    },
+    {
+      "id": "tex-whispering-garden-sign-phusphusata",
+      "file": "textures/whispering-garden/sign-phusphusata.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Carved, painted lettering for the Whispering Garden sign ('The Whispering Garden' / 'फुसफुसाता बाग़'), drawn in code (src/world/places/whisperingGarden/textures.ts drawSign) with Tiro Devanagari Hindi (OFL-1.1, rendered text: no font file shipped here) and baked to KTX2 UASTC by tools/garden/bake_sign.mjs; 1024x512 master in assets-src/whispering-garden/.",
+      "budget": "texture"
+    },
+    {
+      "id": "tex-whispering-garden-sign-kisson",
+      "file": "textures/whispering-garden/sign-kisson.ktx2",
+      "kind": "texture",
+      "source": "own-work",
+      "author": "Himalayan Town project",
+      "license": "own-work",
+      "addedOn": "2026-12-05",
+      "modifications": "Carved, painted lettering for the Whispering Garden sign ('The Whispering Garden' / 'किस्सों का बाग़'), drawn in code (src/world/places/whisperingGarden/textures.ts drawSign) with Tiro Devanagari Hindi (OFL-1.1, rendered text: no font file shipped here) and baked to KTX2 UASTC by tools/garden/bake_sign.mjs; 1024x512 master in assets-src/whispering-garden/.",
+      "budget": "texture"
+    },
+    {
+      "id": "model-rock-scan-07",
+      "file": "models/props/rock-scan-07.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/rock_07",
+      "author": "Jenelle van Heerden (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-05",
+      "modifications": "Converted from the Poly Haven 1K glTF to GLB; reduced to about 5% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3194 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-07.pdf",
+      "budget": "building"
+    },
+    {
+      "id": "model-rock-scan-09",
+      "file": "models/props/rock-scan-09.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/rock_09",
+      "author": "Jenelle van Heerden (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-05",
+      "modifications": "Converted from the Poly Haven 1K glTF to GLB; reduced to about 5% of the triangles (meshoptimizer); textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (2994 triangles). Licence snapshot: assets-src/licences/2026-12-05_rock-scan-09.pdf",
+      "budget": "building"
+    },
+    {
+      "id": "model-pot-terracotta",
+      "file": "models/props/pot-terracotta.glb",
+      "kind": "model",
+      "source": "https://polyhaven.com/a/planter_pot_clay",
+      "author": "Amal Kumar (Poly Haven)",
+      "license": "CC0-1.0",
+      "addedOn": "2026-12-05",
+      "modifications": "Converted from the Poly Haven 1K glTF to GLB; textures resized to 512 px and encoded as WebP; geometry meshopt-compressed with @gltf-transform (3080 triangles). Licence snapshot: assets-src/licences/2026-12-05_pot-terracotta.pdf",
+      "budget": "building"
     },
     {
       "id": "tex-whispering-garden-ground-mask",
