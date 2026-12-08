@@ -50,8 +50,15 @@ const S = JSON.parse(readFileSync('src/world/config/streamTown.json', 'utf8'))
 spots.push(['cafe bridge', S.bridge.x0 - 3, 1.65, S.bridge.z, S.bridge.x1 + 3, 1.2, S.bridge.z])
 spots.push(['stream', S.bridge.x0 - 2, 1.8, S.bridge.z - 4, S.bridge.x0 - 6, 0.2, S.bridge.z - 12])
 
+// the two bonfires (8 Dec 2026): their flames should breathe, not blink
+const F = JSON.parse(readFileSync('src/world/config/bonfires.json', 'utf8'))
+for (const f of F.fires) { const [x, z] = f.anchor.suggested; spots.push([`bonfire ${f.id}`, x + 4.5, 1.6, z + 3, x, 0.7, z]) }
+
 const N = 9, W = 640, H = 360
 async function sequence(cam, creep) {
+  // the terrain (8 Dec 2026): heights are above the ground at the camera and at the look point
+  const [g0, g1] = await page.evaluate((c) => [window.__groundHeight?.(c[0], c[2]) ?? 0, window.__groundHeight?.(c[3], c[5]) ?? 0], cam)
+  cam = [cam[0], cam[1] + g0, cam[2], cam[3], cam[4] + g1, cam[5]]
   const len = Math.hypot(cam[3] - cam[0], cam[5] - cam[2]) || 1, ux = (cam[3] - cam[0]) / len, uz = (cam[5] - cam[2]) / len
   await page.evaluate((c) => window.__town.setCam(c), cam)
   await page.waitForTimeout(2200)

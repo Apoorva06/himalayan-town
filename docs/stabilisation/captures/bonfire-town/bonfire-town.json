@@ -1,0 +1,312 @@
+{
+ "walks": [
+  {
+   "fire": "main",
+   "seat": "main:bench_east:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.49
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_east:2",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.44
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_east:3",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.45
+  },
+  {
+   "fire": "main",
+   "seat": "main:log_east:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.46
+  },
+  {
+   "fire": "main",
+   "seat": "main:log_east:2",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.49
+  },
+  {
+   "fire": "main",
+   "seat": "main:log_east:3",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.51
+  },
+  {
+   "fire": "main",
+   "seat": "main:stone_ne:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.59
+  },
+  {
+   "fire": "main",
+   "seat": "main:halflog_north:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.57
+  },
+  {
+   "fire": "main",
+   "seat": "main:halflog_north:2",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.44
+  },
+  {
+   "fire": "main",
+   "seat": "main:stone_nw:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.53
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_west:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.5
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_west:2",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.5
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_west:3",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.47
+  },
+  {
+   "fire": "main",
+   "seat": "main:log_west:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.56
+  },
+  {
+   "fire": "main",
+   "seat": "main:log_west:2",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.47
+  },
+  {
+   "fire": "main",
+   "seat": "main:log_west:3",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.53
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_back:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.5
+  },
+  {
+   "fire": "main",
+   "seat": "main:bench_back:2",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.55
+  },
+  {
+   "fire": "main",
+   "seat": "main:stone_back:1",
+   "routeFound": true,
+   "reached": true,
+   "closest": 0.57
+  },
+  {
+   "fire": "spring",
+   "seat": "spring:log_low:1",
+   "routeFound": false,
+   "reached": false,
+   "closest": 8.4
+  },
+  {
+   "fire": "spring",
+   "seat": "spring:bench_small:1",
+   "routeFound": false,
+   "reached": false,
+   "closest": 9.56
+  },
+  {
+   "fire": "spring",
+   "seat": "spring:bench_small:2",
+   "routeFound": false,
+   "reached": false,
+   "closest": 9.45
+  },
+  {
+   "fire": "spring",
+   "seat": "spring:rock_flat:1",
+   "routeFound": false,
+   "reached": false,
+   "closest": 10.6
+  },
+  {
+   "fire": "spring",
+   "seat": "spring:log_split:1",
+   "routeFound": false,
+   "reached": false,
+   "closest": 8.12
+  },
+  {
+   "fire": "spring",
+   "seat": "spring:rock_mossy:1",
+   "routeFound": false,
+   "reached": false,
+   "closest": 10.36
+  }
+ ],
+ "seats": {
+  "main": [
+   {
+    "step": "standing",
+    "phase": "none",
+    "seat": null,
+    "gesture": null,
+    "pending": null,
+    "clip": "idle",
+    "cruising": false
+   },
+   {
+    "step": "sitting",
+    "phase": "seated",
+    "seat": "main:bench_east:2",
+    "gesture": null,
+    "pending": null,
+    "clip": "fire.idle.bench",
+    "cruising": false
+   },
+   {
+    "step": "warm-hands",
+    "phase": "seated",
+    "seat": "main:bench_east:2",
+    "gesture": "hands",
+    "pending": null,
+    "clip": "fire.hands.bench",
+    "cruising": false
+   },
+   {
+    "step": "rub",
+    "phase": "seated",
+    "seat": "main:bench_east:2",
+    "gesture": "rub",
+    "pending": null,
+    "clip": "fire.rub.bench",
+    "cruising": false
+   },
+   {
+    "step": "chai",
+    "phase": "seated",
+    "seat": "main:bench_east:2",
+    "gesture": "chai",
+    "pending": null,
+    "clip": "fire.chai.bench",
+    "cruising": false
+   },
+   {
+    "step": "idle-again",
+    "phase": "seated",
+    "seat": "main:bench_east:2",
+    "gesture": null,
+    "pending": null,
+    "clip": "fire.idle.bench",
+    "cruising": false
+   },
+   {
+    "step": "stood-up",
+    "phase": "none",
+    "seat": null,
+    "gesture": null,
+    "pending": null,
+    "clip": "idle",
+    "cruising": false
+   }
+  ],
+  "spring": [
+   {
+    "step": "standing",
+    "phase": "none",
+    "seat": null,
+    "gesture": null,
+    "pending": null,
+    "clip": "idle",
+    "cruising": false
+   },
+   {
+    "step": "sitting",
+    "phase": "down",
+    "seat": "spring:bench_small:1",
+    "gesture": null,
+    "pending": null,
+    "clip": "sit.down",
+    "cruising": false
+   },
+   {
+    "step": "warm-hands",
+    "phase": "seated",
+    "seat": "spring:bench_small:1",
+    "gesture": null,
+    "pending": null,
+    "clip": "fire.idle.bench",
+    "cruising": false
+   },
+   {
+    "step": "rub",
+    "phase": "seated",
+    "seat": "spring:bench_small:1",
+    "gesture": "rub",
+    "pending": null,
+    "clip": "fire.rub.bench",
+    "cruising": false
+   },
+   {
+    "step": "chai",
+    "phase": "seated",
+    "seat": "spring:bench_small:1",
+    "gesture": "chai",
+    "pending": null,
+    "clip": "fire.chai.bench",
+    "cruising": false
+   },
+   {
+    "step": "idle-again",
+    "phase": "seated",
+    "seat": "spring:bench_small:1",
+    "gesture": null,
+    "pending": null,
+    "clip": "fire.idle.bench",
+    "cruising": false
+   },
+   {
+    "step": "stood-up",
+    "phase": "none",
+    "seat": null,
+    "gesture": null,
+    "pending": null,
+    "clip": "idle",
+    "cruising": false
+   }
+  ]
+ },
+ "errors": 0
+}
