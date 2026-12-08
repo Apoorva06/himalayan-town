@@ -166,3 +166,40 @@ reveal on one `compileAsync(scene, camera)`. This needs the light-double-countin
 full scene's lights attached, as the far-venue loop already does via its `, scene` third argument) and a careful
 check that nothing pops in unshaded. Expected gain: most of the 24.5s moves off the blocking path, similar to how the
 far-venue path already avoids it.
+
+#### Two different hidden-compile techniques already in the codebase -- use the right one
+
+`src/world/town/NewTown.tsx`'s `useReveal` already contains **two** ways to compile something without drawing it, and
+they are not interchangeable:
+
+1. **Visibility-gating** (the far-venue loop, `far.forEach((b) => venueGate.deferred.add(b.id))` +
+   `venueGate.deferred.delete(b.id)` once compiled): the venue's whole group is actually invisible
+   (`src/world/town/venues.tsx:310`, `<group name="venue-X" visible={!venueGate.deferred.has(id)}>`) until its
+   background compile finishes, then the **entire building** pops into existence. Fine for venues far enough from
+   the arrival view that nobody's looking (today: café 72 m, Kashmiri hall 89 m, temple 117 m from spawn) -- not fine
+   for anything closer, because the pop-in is a whole missing building, not a shimmer.
+2. **Camera-layer masking** (the per-far-venue compile itself, `o.layers.set(31)` before `compileAsync(g, camera,
+   scene)`, mask restored after; same technique again in the later "hiddenWarm" pass): the object stays `visible =
+   true` and present in the scene the whole time, just excluded from the *camera's* rendered layers during its own
+   compile, so it's compiled but never drawn half-ready, and never disappears.
+
+**The near scene's 3 venues are too close for technique 1.** I measured their distance from spawn (`SPAWN = {x:0,
+z:46}`) before stopping: Fortune cabin 44 m, Mountain Table 52 m, Chitthi Ghar 58 m -- all much closer than today's
+closest deferred venue (café, 72 m). Fortune cabin and Chitthi Ghar are also the project's own designated
+front-of-town, revenue-critical, visible-from-the-square venues (the user's layout direction: Chitthi Ghar and the
+Fortune cabin kept at the front, by the square, for revenue) -- deliberately placed to be seen immediately, which a
+whole-building pop-in would directly undermine. A
+naive `FAR_FROM_ARRIVAL` threshold change (the cheapest-looking fix, since it reuses technique 1 with zero new code)
+was rejected for exactly this reason (8 Dec 2026) before being implemented or measured.
+
+**The safe version needs technique 2, generalised**, not a threshold tweak: apply the camera-layer-31
+compile-while-present trick to the bulk of the near scene's materials too (not just far venues and already-invisible
+"hidden parts"), instead of the single blocking `compileAsync(scene, camera)`. Concretely: rather than hiding
+`group.current` and waiting, keep it visible, move everything **not needed for the very first frame** onto layer 31
+temporarily, `compileAsync` that subset with `, scene` as the third argument (keeping the full light list, avoiding
+the double-counting regression), restore layers, resume `setFrameloop('always')` as soon as whatever the entry
+camera actually sees is ready. This is real new logic (deciding the "needed for the very first frame" subset
+correctly, without missing something the entry view can actually see), not a one-line change, and needs the same
+guardrails as any other lever here: per-venue light-count check, same-camera before/after screenshots of the arrival
+sequence and the 3 near venues, and a frame-by-frame capture of the reveal to rule out any unshaded flash. Scope this
+as its own task.
