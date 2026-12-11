@@ -215,6 +215,24 @@ full scene's lights attached, as the far-venue loop already does via its `, scen
 check that nothing pops in unshaded. Expected gain: most of the 24.5s moves off the blocking path, similar to how the
 far-venue path already avoids it.
 
+#### Shader de-duplication (11 Dec 2026): most of that compile was programs never drawn
+
+`scripts/diag/program-census.mjs` (programs per material, and which cache-key fields differ) showed two causes, both fixed
+in `src/app/loading/compileForFrame.ts`: (1) every warm-up compile ran with no render target bound, so three.js built the
+"to the screen" variant (tone mapping + sRGB in the shader), while with AA on the frame draws into the composer's target
+(no tone mapping, linear): every material compiled twice; (2) `ShaderWarmup` ran while the town group, and with it the
+5 pool lights, was still hidden, building a "0 point lights" variant of every material. Production build, Iris Xe:
+programs at reveal ~582 -> 279 (after a full tour 824 -> 298), blocking compile 33-37 s -> ~10 s, revealed 54 s -> 20 s.
+No visual change: every off-screen program the old build drew exists in the new one (cache keys compared), and
+same-camera screenshots (`scripts/diag/shader-ab.mjs`) differ only by snowflake positions.
+
+What remains (~86 of the 279) are genuinely different shaders per material (sway vs flicker hooks, baked-light variants,
+instanced vs not), not copies; merging them means rewriting hooks into one shader with switches, ~3 s at best.
+Lever 2 below was measured, not done: the overview camera draws only ~65 of the 279 programs, so revealing after those
+could save ~7 s more, but the rest must then either be hidden on layer 31 (pop-in, against the near-venue rule) or
+compiled unhidden in the background (a stall instead of a pop-in if the visitor turns to it in the first seconds). That
+trade-off is the user's call.
+
 #### Two different hidden-compile techniques already in the codebase -- use the right one
 
 `src/world/town/NewTown.tsx`'s `useReveal` already contains **two** ways to compile something without drawing it, and
