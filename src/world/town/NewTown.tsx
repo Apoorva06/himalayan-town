@@ -70,6 +70,7 @@ const townVegOn = terrainOn && !townVegetationOff;
 import { sampleCircles } from '../landscape/sample';
 import { extraColliders, onExtraColliders } from '../../physics/extraColliders';
 import { BONFIRES } from '../bonfire/config';
+import { compileForFrame, warmupHold } from '../../app/loading/compileForFrame';
 
 /** The two bonfires on the shared fire system: part of the town, on by default (coordinator, 8 Dec 2026); &bonfire=0 is a dev
  * off-switch (the old placeholder fires come back). */
@@ -291,6 +292,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
   const { gl, scene, camera, setFrameloop } = useThree();
   useEffect(() => {
     let live = true;
+    warmupHold.add('town-reveal'); // no background warm-up while the town (and its pool lights) is hidden: compileForFrame.ts
     const models = [...new Set(INITIAL_BUILDINGS.filter((b) => b.kind === 'house').map((b) => b.model as HouseModel))];
     const started = performance.now();
     // load time L2 (7 Dec 2026): venues far from the arrival are prepared after the town is shown. Their groups stay hidden
@@ -312,11 +314,12 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         director.collect(group.current);
         group.current.visible = true;
         at('compileStart')(0);
-        await gl.compileAsync(scene, camera);
+        await compileForFrame(gl, scene, camera);
         at('compiled')(0);
         townStats.revealMs = Math.round(performance.now() - started);
       })
       .finally(() => {
+        warmupHold.delete('town-reveal');
         if (!live) return;
         if (group.current) group.current.visible = true;
         setFrameloop('always');
@@ -335,7 +338,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
               const masks = new Map<THREE.Object3D, number>();
               g.traverse((o) => { if ((o as THREE.Mesh).isMesh || (o as THREE.Points).isPoints || (o as THREE.Sprite).isSprite) { masks.set(o, o.layers.mask); o.layers.set(31); } });
               g.visible = true;
-              await gl.compileAsync(g, camera, scene).catch(() => {});
+              await compileForFrame(gl, g, camera, scene).catch(() => {});
               masks.forEach((m, o) => { o.layers.mask = m; });
             }
             venueGate.deferred.delete(b.id);
@@ -350,7 +353,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
             const shown: THREE.Object3D[] = [];
             part.traverse((o) => { if (!o.visible) { shown.push(o); o.visible = true; } });
             if (!shown.length) continue;
-            const ready = gl.compileAsync(part, camera, scene).catch(() => {}); // the shader list is taken now, synchronously
+            const ready = compileForFrame(gl, part, camera, scene).catch(() => {}); // the shader list is taken now, synchronously
             shown.forEach((o) => { o.visible = false; });
             await ready;
             await new Promise((r) => setTimeout(r, 50));
@@ -358,7 +361,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
           at('hiddenWarm')(0);
         })();
       });
-    return () => { live = false; };
+    return () => { live = false; warmupHold.delete('town-reveal'); };
   }, [gl, scene, camera, setFrameloop, group, director]);
 }
 

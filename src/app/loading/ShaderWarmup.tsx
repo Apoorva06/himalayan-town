@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { compileForFrame, warmupHold } from './compileForFrame';
 
 /**
  * Town-wide shader warm-up (shared loading strategy, 4 Dec 2026; docs/perf/LOADING_STALLS.md).
@@ -40,8 +41,12 @@ export function ShaderWarmup() {
     // test helper: the cache keys of the shader programs in use (to check that warmed programs are the ones drawn)
     (window as unknown as { __programKeys?: () => string[] }).__programKeys = () =>
       (gl.info.programs ?? []).map((p) => (p as unknown as { cacheKey: string }).cacheKey);
+    // diagnostic (scripts/diag/program-census.mjs): every program with its material name, to find duplicates
+    (window as unknown as { __programs?: () => { name: string; key: string; used: number }[] }).__programs = () =>
+      (gl.info.programs ?? []).map((p) => { const q = p as unknown as { name: string; cacheKey: string; usedTimes: number }; return { name: q.name, key: q.cacheKey, used: q.usedTimes }; });
 
     async function pass() {
+      if (warmupHold.size) return; // the scene is not in its final state yet (the town loading hidden): see warmupHold
       // only when something new has loaded: materials not prepared yet
       const fresh = materialsOf(scene).filter((m) => !seen.has(m));
       if (!fresh.length) return;
@@ -49,7 +54,7 @@ export function ShaderWarmup() {
       // (a venue's two lamps became four), so its shaders were built for the wrong number of lights and thrown away when the
       // venue was first drawn (measured 4 Dec 2026). Materials already prepared cost only a cache look-up here.
       const t = performance.now();
-      await gl.compileAsync(scene, camera);
+      await compileForFrame(gl, scene, camera);
       stats.ms += performance.now() - t; stats.groups += 1;
       for (const m of fresh) seen.add(m);
       stats.passes++;

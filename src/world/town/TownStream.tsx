@@ -19,6 +19,7 @@ import { chooseTier, medianFps, type TierResult } from '../stream/quality';
 import { STREAM_TOWN } from './streamGround';
 import { useTown, type Light } from './store';
 import { SKIES } from './TownSky';
+import { compileForFrame } from '../../app/loading/compileForFrame';
 
 /**
  * What the stream's cheap reflection is baked from: the town's sky gradient for the light (zenith, horizon, the glow toward
@@ -98,7 +99,7 @@ export function TownStream({ light }: { light: Light }) {
   useEffect(() => {
     if (ready) return;
     let live = true;
-    gl.compileAsync(world.root, camera, scene).catch(() => {}).finally(() => { if (live) setReady(true); });
+    compileForFrame(gl, world.root, camera, scene).catch(() => {}).finally(() => { if (live) setReady(true); });
     return () => { live = false; };
   }, [ready, gl, world, camera, scene]);
   const revealed = useTown((s) => s.revealed);

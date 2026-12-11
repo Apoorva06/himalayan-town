@@ -7,6 +7,7 @@ import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { frameTarget } from './loading/compileForFrame';
 
 /**
  * Anti-aliasing after the frame is drawn (stabilisation, 7 Dec 2026; the user: "fix all the whole town flickering").
@@ -46,7 +47,8 @@ export function AntiAlias({ mode }: { mode: AAMode }) {
     // count the whole frame (scene pass and post passes) in renderer.info, not only the last pass
     if (!composer) return;
     gl.info.autoReset = false;
-    return () => { gl.info.autoReset = true; composer.dispose(); };
+    frameTarget.current = composer.readBuffer; // warm-up compiles build the off-screen programs the frame draws with
+    return () => { gl.info.autoReset = true; if (frameTarget.current === composer.readBuffer) frameTarget.current = null; composer.dispose(); };
   }, [composer, gl]);
   useFrame((_, dt) => { if (composer) { gl.info.reset(); composer.render(dt); } }, composer ? 1 : 0);
   return null;
