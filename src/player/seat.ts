@@ -55,7 +55,7 @@ export function nearestSeat(list: Seat[], x: number, z: number, reach = 1.1, isF
   return best;
 }
 
-export const SIT_DOWN_S = 1.15, STAND_UP_S = 0.95;
+export const SIT_DOWN_S = 1.4, STAND_UP_S = 1.25;
 export const LOCAL_ID = 'local';
 
 export const playerSeat = {
@@ -99,7 +99,8 @@ export function seatStep(dt: number, moving: boolean): { x: number; z: number; h
     const k = Math.min(1, s.t / SIT_DOWN_S);
     if (moving && k > 0.3) stand();
     else if (k >= 1) { s.phase = 'seated'; s.t = 0; }
-    const e = ease(Math.min(1, k * 1.25));
+    // onto the seat point early: the sit-down clip itself steps the hips back from in front of the seat
+    const e = ease(Math.min(1, k * 2.6));
     return { x: s.from.x + (seat.x - s.from.x) * e, z: s.from.z + (seat.z - s.from.z) * e, heading: lerpAngle(s.from.heading, seat.heading, ease(Math.min(1, k * 1.8))), phase: 'down', k };
   }
   if (s.phase === 'seated') {
@@ -108,7 +109,7 @@ export function seatStep(dt: number, moving: boolean): { x: number; z: number; h
   }
   // up: back to the approach point, facing away from the seat's front only as much as the visitor steers
   const k = Math.min(1, s.t / STAND_UP_S);
-  const e = ease(Math.max(0, (k - 0.35) / 0.65));
+  const e = ease(Math.max(0, (k - 0.65) / 0.35)); // the clip stands up first, then the small step away
   const out = { x: seat.x + (seat.approach.x - seat.x) * e, z: seat.z + (seat.approach.z - seat.z) * e, heading: seat.heading, phase: 'up' as Phase, k };
   if (k >= 1) { release(seat.id); s.phase = 'none'; s.seat = null; s.t = 0; }
   return out;

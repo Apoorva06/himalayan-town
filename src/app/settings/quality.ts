@@ -14,11 +14,13 @@ export interface QualityProfile { dpr: [number, number]; antialias: boolean; lod
   /** post anti-aliasing against the shimmer of fine patterns while moving (AntiAlias.tsx), set when the page starts */
   aa: 'off' | 'smaa' | 'fxaa';
   /** falling snowflakes in the town (both layers together) */
-  snow: number }
+  snow: number;
+  /** model copies whose pictures stay compressed in graphics memory (materials/smallModels.ts), set when the town starts */
+  smallModels: boolean }
 export const QUALITY: Record<Quality, QualityProfile> = {
-  low: { dpr: [1, 1], antialias: false, lodScale: 0.7, lightPool: 4, aa: 'fxaa', snow: 2400 },
-  medium: { dpr: [1, 1.5], antialias: true, lodScale: 1, lightPool: 5, aa: 'fxaa', snow: 5000 },
-  high: { dpr: [1, 2], antialias: true, lodScale: 1.25, lightPool: 5, aa: 'fxaa', snow: 8000 },
+  low: { dpr: [1, 1], antialias: false, lodScale: 0.7, lightPool: 4, aa: 'fxaa', snow: 2400, smallModels: true },
+  medium: { dpr: [1, 1.5], antialias: true, lodScale: 1, lightPool: 5, aa: 'fxaa', snow: 5000, smallModels: true },
+  high: { dpr: [1, 2], antialias: true, lodScale: 1.25, lightPool: 5, aa: 'fxaa', snow: 8000, smallModels: false },
 };
 /** The profile now (outside React; per-frame code reads this). */
 export const qualityNow = (): QualityProfile => QUALITY[useSettings.getState().quality];

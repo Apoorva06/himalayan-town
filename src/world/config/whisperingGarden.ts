@@ -6,6 +6,7 @@
  * town the garden stands at `at = { x, z, rotY }`: world = at + R(rotY) * local, the same rotation as three.js
  * `rotation.y` (local +z goes to (sin rotY, cos rotY)). A slot's `rot` (degrees) turns its front (+z) the same way.
  */
+import { trunkRadius } from '../vegetation/trunks';
 import raw from './whisperingGarden.json';
 
 export type SeatKind = 'stone_seat' | 'sheltered_bench';
@@ -259,9 +260,9 @@ export function colliders(g: ResolvedGarden = resolveGarden(), cfg: GardenConfig
   }
   edgeSegments(cfg).forEach((s, i) => out.push({ kind: 'box', id: `edge_${i}`, x: s.x, z: s.z, hx: s.len / 2, hz: cfg.edge.width / 2, rot: s.rot }));
   for (const p of g.plants) {
-    const big = /^(deodar|bluepine|chinar|willow|cherry|harsingar_(small|mature)|poplar)/.test(p.item);
+    const trunk = trunkRadius(p.item, Math.max(0.7, p.scale ?? 1));
     // trunks only (a walker passes under the crown); shrubs by their real spread
-    if (big) out.push({ kind: 'circle', id: `trunk_${p.item}`, x: p.x, z: p.z, r: (/^(deodar|chinar)/.test(p.item) ? 0.42 : /^bluepine/.test(p.item) ? 0.32 : 0.2) * Math.max(0.7, p.scale ?? 1) });
+    if (trunk) out.push({ kind: 'circle', id: `trunk_${p.item}`, x: p.x, z: p.z, r: trunk });
     else if (/^(sarcococca|shrub|cotoneaster|viburnum|rose)_|^buransh/.test(p.item)) out.push({ kind: 'circle', id: `shrub_${p.item}`, x: p.x, z: p.z, r: /mound|small|low|spreading/.test(p.item) ? 0.32 : 0.45 });
   }
   return out;

@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto'
 import presets from '../../src/world/config/groundPresets.json'
 import metaA from '../../src/world/config/terrain/A.json'
 import metaB from '../../src/world/config/terrain/B.json'
-import { NATURAL_GROUND_GLSL, presetUniforms } from '../../src/world/terrain/naturalGround'
+import * as THREE from 'three'
+import { NATURAL_GROUND_GLSL, SNOW_LIGHT_GLSL, matchLyingSnow, presetUniforms, withSnowLight } from '../../src/world/terrain/naturalGround'
 
 describe('natural ground presets', () => {
   it('has the seven classes with every parameter, matte grey-earthy stone tints (not yellow)', () => {
@@ -34,5 +35,28 @@ describe('natural ground presets', () => {
         expect(createHash('sha256').update(readFileSync(`public/${f}`)).digest('hex')).toBe(meta.sha256[k])
       }
     }
+  })
+})
+
+describe('one lying snow (realism pass, 11 Dec 2026)', () => {
+  it('the ground chunk carries the shared snow look: one white, relief, light pass, low-tier switch', () => {
+    for (const k of ['NG_SNOW', 'ngSnowSlope(', 'ngSnowLight(', 'ngSnowAlbedo(', 'fwidth']) expect(NATURAL_GROUND_GLSL).toContain(k)
+    expect(SNOW_LIGHT_GLSL).not.toContain('sampler2D') // the venues' snow needs no textures
+    expect(SNOW_LIGHT_GLSL).toContain('#ifndef NG_LOW') // no sparkle on the low tier
+  })
+  it('the light pass goes in after lighting and the groove fix round the normal map', () => {
+    const fs = withSnowLight('#include <normal_fragment_maps>\n#include <opaque_fragment>', 'vW')
+    expect(fs.indexOf('ngSnowLight(')).toBeLessThan(fs.indexOf('#include <opaque_fragment>'))
+    expect(fs).toContain('mix(ngN0, normal, ngGroove)')
+  })
+  it('venue snow materials take the ground white once, other materials are left alone', () => {
+    const snow = new THREE.MeshStandardMaterial({ name: 'snow', color: '#f3f6fc' }), wood = new THREE.MeshStandardMaterial({ name: 'wood', color: '#806040' })
+    const root = new THREE.Group()
+    root.add(new THREE.Mesh(new THREE.BufferGeometry(), snow), new THREE.Mesh(new THREE.BufferGeometry(), [snow, wood]))
+    expect(matchLyingSnow(root)).toBe(1)
+    expect(matchLyingSnow(root)).toBe(0)
+    expect(snow.color.r).toBeCloseTo(0.52, 2)
+    expect(wood.color.getHexString()).toBe('806040')
+    expect(snow.customProgramCacheKey()).toContain('lying-snow')
   })
 })

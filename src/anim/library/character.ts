@@ -7,6 +7,7 @@ import { townBus } from '../../events/bus'
 import { footSpeedFromSamples } from '../avatar/locomotion'
 import { compilePoseClip, type ClipMarker, type PoseClipDef, type PropAttach } from './compile'
 import { markersBetween } from './graph'
+import { captureBody, cupInHand, fitClip, gestureOnSeat, MIXAMO_CLIPS, type Body, type MixamoSource } from './mixamo'
 import { makeProp } from './props'
 import { findBone, referencePose, SOCKETS, type ReferencePose } from './skeleton'
 
@@ -14,7 +15,14 @@ export interface CharacterOptions {
   height?: number; handKeyed: PoseClipDef[]; library: THREE.AnimationClip[]; name: string
   /** another Character of the same body: reuse its compiled clips, sizes and foot speeds (crowds) */
   share?: Character
+  /** the Mixamo clip file: its clips replace the stand-ins of the same name */
+  mixamo?: MixamoSource
+  /** women walk with the women's walk */
+  female?: boolean
 }
+
+/** The visitor's walks and how much longer each makes the step: the ordinary walk (2.4 m/s) and the brisk one. */
+export const STRIDES: Record<string, number> = { 'walk.town': 1.22, 'walk.brisk': 1.4 }
 
 /** Planted-foot speed (m/s) of an in-place clip on this body. */
 function footSpeed(mixer: THREE.AnimationMixer, clip: THREE.AnimationClip, root: THREE.Object3D, foot: THREE.Object3D, unit: number) {
@@ -46,6 +54,8 @@ export class Character {
   readonly clips = new Map<string, THREE.AnimationClip>()
   /** hand-keyed clips not compiled yet: compiled on first play (shared by every character of this body) */
   private pending = new Map<string, () => THREE.AnimationClip>()
+  /** fits seated clips and gestures to a seat height, on first use */
+  private seats: ((id: string, cm: number) => THREE.AnimationClip | undefined) | null = null
   /** ms spent compiling hand-keyed clips so far */
   compileMs = 0
   readonly ref: ReferencePose
@@ -77,6 +87,7 @@ export class Character {
       this.ref = o.ref; this.unit = o.unit
       ;(this as { clips: Map<string, THREE.AnimationClip> }).clips = o.clips
       this.pending = o.pending
+      this.seats = o.seats
       Object.assign(this.footSpeeds, o.footSpeeds)
       model.scale.setScalar(this.unit)
       model.updateMatrixWorld(true)
@@ -93,12 +104,15 @@ export class Character {
     this.unit = (opts.height ?? 1.62) / Math.max(1e-3, box.max.y - box.min.y)
     this.ref = referencePose(model)
     a.stop()
+    const mixamo = opts.mixamo
+    if (mixamo) this.useMixamo(model, mixamo, !!opts.female)
+    else this.standIns()
     // each hand-keyed clip is authored against its base clip's pose: capture one reference per base
     const refs = new Map<string, ReferencePose>([['idle', this.ref]])
     const refFor = (base: string) => {
       let r = refs.get(base)
       if (r) return r
-      const c = this.clips.get(base)
+      const c = this.clip(base)
       if (!c) return this.ref
       const act = this.mixer.clipAction(c).reset().play()
       this.mixer.setTime(Math.min(0.5, c.duration * 0.5))
@@ -108,24 +122,71 @@ export class Character {
       return r
     }
     // compile lazily: references are captured now (cheap), each clip is built the first time it plays
-    for (const def of opts.handKeyed) {
+    for (const raw of opts.handKeyed) {
+      if (mixamo?.clips.has(raw.id)) continue // replaced by the Mixamo clip of the same name
+      // the seated fire gestures were authored on the CC0 sitting pose: keep that (see seats below)
+      const def = mixamo && raw.base === 'sit.idle' && raw.id.startsWith('fire.') ? { ...raw, base: 'cc0.sit.idle' } : raw
       const ref = refFor(def.base)
       this.pending.set(def.id, () => compilePoseClip(def, ref, this.unit, (n) => findBone(model, n)?.name ?? n))
     }
     const foot = findBone(model, 'LeftFoot') ?? model
-    for (const id of ['walk', 'run', 'walk.b', 'run.b']) {
-      const c = this.clips.get(id)
+    const toe = findBone(model, 'LeftToeBase') ?? foot
+    for (const id of ['walk', 'run', 'walk.b', 'run.b', 'run.sprint', 'walk.town', 'walk.brisk']) {
+      const c = this.clip(id)
       if (!c) continue
-      const f = footSpeed(this.mixer, c, model, foot, this.unit)
+      // the lengthened walks roll on to the toes: their ground speed is read from the toe
+      const f = footSpeed(this.mixer, c, model, STRIDES[id] ? toe : foot, this.unit)
       this.footSpeeds[id] = f.speed
       c.userData = { ...(c.userData ?? {}), markers: footMarkers(f.t, f.y), footSpeed: f.speed }
     }
     // stand up = the sit-down clip played backwards
     const sd = this.clips.get('sit.down')
-    if (sd) { const su = sd.clone(); su.name = 'stand.up'; su.userData = { reverse: true }; this.clips.set('stand.up', su) }
+    if (sd && !mixamo) { const su = sd.clone(); su.name = 'stand.up'; su.userData = { reverse: true }; this.clips.set('stand.up', su) }
     model.scale.setScalar(this.unit)
     model.updateMatrixWorld(true)
     for (const [id, s] of Object.entries(SOCKETS)) this.makeSocket(id, s.bone, s.along, s.palm, s.side)
+  }
+
+  /** Without the Mixamo file: the visitor's walks, turns and idle variants reuse the plain walk and idle. */
+  private standIns() {
+    const alias = { 'walk.town': 'walk', 'walk.brisk': 'walk', 'turn.left': 'idle', 'turn.right': 'idle', 'idle.happy': 'idle', 'idle.shift': 'idle' }
+    for (const [to, from] of Object.entries(alias)) {
+      const c = this.clip(from)
+      if (!c || this.clips.has(to)) continue
+      const k = c.clone(); k.name = to; this.clips.set(to, k)
+    }
+  }
+
+  /** Register the Mixamo clips (fitted to this body on first use) over the stand-ins. Model unscaled, at the origin. */
+  private useMixamo(model: THREE.Object3D, src: MixamoSource, female: boolean) {
+    model.scale.setScalar(1)
+    const body: Body = captureBody(model)
+    const keep = (from: string, to: string) => { const c = this.clips.get(from); if (c) { const k = c.clone(); k.name = to; this.clips.set(to, k) } }
+    keep('sit.idle', 'cc0.sit.idle')
+    keep('run', 'run.sprint') // the jog covers a real jogging pace; the town's fast run keeps the CC0 sprint
+    const unit = this.unit
+    const fit = (id: string, source: string, hips?: number, stride?: number) => {
+      const c = fitClip(source, MIXAMO_CLIPS[source], src, body, { unit, hips, stride })
+      if (c) c.name = id
+      return c
+    }
+    for (const id of [...src.clips.keys(), 'walk']) {
+      const source = id === 'walk' ? (female ? 'walk.female' : 'walk.male') : id
+      if (!MIXAMO_CLIPS[source]) continue
+      this.clips.delete(id)
+      this.pending.set(id, () => fit(id, source)!)
+    }
+    // the visitor's two walks: the same steps, lengthened, so the legs keep up with the town's walking speeds
+    for (const [id, stride] of Object.entries(STRIDES)) {
+      const source = female ? 'walk.female' : 'walk.male'
+      if (src.clips.has(source)) this.pending.set(id, () => fit(id, source, undefined, stride)!)
+    }
+    this.seats = (id, cm) => {
+      const name = `${id}@${cm}`
+      if (MIXAMO_CLIPS[id]?.ground === 'seat') return fit(name, id, cm / 100)
+      const add = this.clip(id), lower = this.clip(`sit.idle@${cm}`), base = this.clips.get('cc0.sit.idle')
+      return add && lower && base ? gestureOnSeat(name, lower, base, add, body) : undefined
+    }
   }
 
   private makeSocket(id: string, boneName: string, along: number, palm: number, side: number) {
@@ -169,10 +230,12 @@ export class Character {
   clip(id: string): THREE.AnimationClip | undefined {
     let c = this.clips.get(id)
     if (c) return c
-    const make = this.pending.get(id)
+    const at = /^(.+)@(\d+)$/.exec(id)
+    const make = at && this.seats ? () => this.seats!(at[1], Number(at[2])) : this.pending.get(id)
     if (!make) return undefined
     const t0 = performance.now()
     c = make()
+    if (!c) return undefined
     this.compileMs += performance.now() - t0
     this.clips.set(id, c)
     this.pending.delete(id)
@@ -180,22 +243,25 @@ export class Character {
   }
 
   /** Play a library clip: a base clip directly, or a hand-keyed overlay on its base. */
-  play(id: string, o: { loop?: boolean; fade?: number; speed?: number } = {}) {
+  play(id: string, o: { loop?: boolean; fade?: number; speed?: number; inStep?: boolean } = {}) {
     const clip = this.clip(id)
     if (!clip) return false
     const fade = o.fade ?? 0.3
     const ud = (clip.userData ?? {}) as { base?: string; loop?: boolean; props?: PropAttach[]; reverse?: boolean }
     const isOverlay = clip.blendMode === THREE.AdditiveAnimationBlendMode
     const baseId = isOverlay ? ud.base ?? 'idle' : id
-    const baseClip = this.clips.get(baseId)!
+    const baseClip = this.clip(baseId)!
     const next = this.mixer.clipAction(baseClip)
     if (this.base !== next) {
       next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1)
+      // from one walk to another: start at the same point of the step, so the legs do not jump
+      if (o.inStep && this.base) next.time = (this.base.time / this.base.getClip().duration) * baseClip.duration
       if (this.base) next.crossFadeFrom(this.base, fade, false)
       next.play()
       this.base = next
     }
-    const loopBase = baseId === 'sit.down' || baseId === 'pick.up' || ud.reverse ? false : true
+    const bud = (baseClip.userData ?? {}) as { loop?: boolean; mixamo?: boolean }
+    const loopBase = bud.mixamo ? bud.loop !== false : !(baseId === 'sit.down' || baseId === 'pick.up' || ud.reverse)
     next.setLoop(loopBase || o.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity)
     next.clampWhenFinished = true
     if (ud.reverse && next === this.base) { next.time = baseClip.duration; next.timeScale = -1 }
@@ -232,6 +298,23 @@ export class Character {
     this.prevTime = t
   }
 
+  /** A cup in the left hand stays upright in the palm and tips at the sip (the hand's own turning would bury it). */
+  private holdCup(clip: THREE.AnimationClip, time: number) {
+    const cup = this.props.get('cup#0'), sip = (clip.userData as { sip?: number[] }).sip
+    if (!cup?.parent || !sip) return
+    const wrist = findBone(this.model, 'LeftHand'), knuckle = findBone(this.model, 'LeftHandIndex1')
+    if (!wrist || !knuckle) return
+    this.model.updateWorldMatrix(true, true)
+    const f = Math.min(sip.length - 1, Math.max(0, time * 30)), i = Math.floor(f)
+    const w = sip[i] + ((sip[i + 1] ?? sip[i]) - sip[i]) * (f - i)
+    const inverse = this.model.matrixWorld.clone().invert()
+    const a = wrist.getWorldPosition(new THREE.Vector3()).applyMatrix4(inverse), b = knuckle.getWorldPosition(new THREE.Vector3()).applyMatrix4(inverse)
+    const held = cupInHand(a, b, w, this.unit, { at: new THREE.Vector3(), turn: new THREE.Quaternion() })
+    // the model's space -> the socket's (the cup keeps its own size in metres: the socket undoes the bone's scale)
+    const world = new THREE.Matrix4().compose(held.at.applyMatrix4(this.model.matrixWorld), this.model.getWorldQuaternion(new THREE.Quaternion()).multiply(held.turn), new THREE.Vector3(1, 1, 1))
+    cup.parent.matrixWorld.clone().invert().multiply(world).decompose(cup.position, cup.quaternion, cup.scale)
+  }
+
   update(dt: number) {
     const t0 = performance.now()
     this.mixer.update(dt)
@@ -253,6 +336,7 @@ export class Character {
       }
       this.prevTime = now
       for (const [, p] of this.props) { const u = p.userData as { from: number; to: number }; p.visible = now >= u.from && now <= u.to }
+      this.holdCup(clip, now)
     }
     // the first updates bind tracks and allocate mixers: leave them out of the cost average
     const ms = performance.now() - t0

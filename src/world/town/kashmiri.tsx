@@ -17,6 +17,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Circle, OrientedBox } from '../../physics/collision';
 import type { Source } from './lightDirector';
+import { ktx2Loader, townMap } from './houseAssets';
 
 export const KASHMIRI_ROOT = `${import.meta.env.BASE_URL}assets/venues/kashmiri`;
 
@@ -71,8 +72,10 @@ export async function loadKashmiri(renderer?: THREE.WebGLRenderer): Promise<{ sc
   const info = await res.json() as KashmiriInfo;
   // the model and its lightmap are fetched together (load time L1, 7 Dec 2026: the lightmap used to start only after the
   // 3.8 MB model had arrived and been parsed, making the hall the last venue in by about 7 s)
-  const lightMapLoad = info.lightmap ? new THREE.TextureLoader().loadAsync(`${KASHMIRI_ROOT}/${info.lightmap.file}`).catch(() => null) : Promise.resolve(null);
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${KASHMIRI_ROOT}/venue.glb`);
+  const lightMapUrl = info.lightmap ? THREE.DefaultLoadingManager.resolveURL(`${KASHMIRI_ROOT}/${info.lightmap.file}`) : '';
+  const lightMapLoad = !info.lightmap ? Promise.resolve(null)
+    : (lightMapUrl.endsWith('.ktx2') ? ktx2Loader() : new THREE.TextureLoader()).loadAsync(lightMapUrl).catch(() => null);
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2Loader()).loadAsync(`${KASHMIRI_ROOT}/venue.glb`);
   const root = gltf.scene;
   const anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
 
@@ -135,18 +138,20 @@ export async function loadKashmiri(renderer?: THREE.WebGLRenderer): Promise<{ sc
   // shared library textures by path, tinted so their average matches the venue's palette colour
   if (info.textures) {
     const loaded: Record<string, Promise<THREE.Texture>> = {};
-    const loadSet = (set: string) => (loaded[set] ??= new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}assets/textures/${set}/${set}_color_1k.jpg`).then((t) => {
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    // the town's shared KTX2 copy of each library map; its average colour is read from the JPEG as a plain picture
+    const loadSet = (set: string) => (loaded[set] ??= Promise.all([townMap(set, 'color'),
+      new THREE.ImageLoader().loadAsync(`${import.meta.env.BASE_URL}assets/textures/${set}/${set}_color_1k.jpg`)]).then(([shared, image]) => {
+      const t = shared.clone();
       t.anisotropy = anisotropy;
       const c = document.createElement('canvas');
       c.width = c.height = 16;
       const g = c.getContext('2d')!;
-      g.drawImage(t.image as CanvasImageSource, 0, 0, 16, 16);
+      g.drawImage(image, 0, 0, 16, 16);
       const px = g.getImageData(0, 0, 16, 16).data;
       const avg = [0, 0, 0];
       for (let i = 0; i < px.length; i += 4) for (let k = 0; k < 3; k++) avg[k] += px[i + k] / 255 / 256;
       t.userData.average = new THREE.Color().setRGB(avg[0], avg[1], avg[2], THREE.SRGBColorSpace);
+      t.needsUpdate = true;
       return t;
     }));
     const jobs: Promise<unknown>[] = [];

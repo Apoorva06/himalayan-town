@@ -12,7 +12,7 @@ import { useMemo } from 'react';
 import * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { initHouseLoaders, townMap } from '../../town/houseAssets';
-import { NATURAL_GROUND_GLSL, naturalGroundUniforms } from '../../terrain/naturalGround';
+import { NATURAL_GROUND_GLSL, naturalGroundUniforms, withSnowLight } from '../../terrain/naturalGround';
 import { GARDEN } from '../../config/whisperingGarden';
 
 const box = GARDEN.groundMasks;
@@ -37,23 +37,25 @@ export function groundMaterial(gl: THREE.WebGLRenderer, low = false): THREE.Mesh
     ['uRock', 'stone-rustic', 'color'], ['uMacro', 'macro-variation', 'orm'], ['uStraw', 'straw', 'color']];
   // the town's shared maps (library cache when catalogued, else the kit's KTX2), as the terrain loads them
   for (const [k, set, role] of maps) townMap(set, role).then((t) => { (k === 'uStraw' ? ng.uStraw : u[k]).value = wrap(t); m.needsUpdate = true; }).catch(() => {});
-  townMap('snow', 'normal').then((t) => { const c = wrap(t); m.normalMap = c; m.normalScale.setScalar(0.45); m.needsUpdate = true; }).catch(() => {});
+  // no tiled snow normal map: the snow's relief is procedural (naturalGround.ts ngSnowSlope), so it never repeats
   m.userData.groundUniforms = { ...u, ...ng }; // for diagnostics (which maps have loaded)
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, ng);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vGroundPos;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundPos = position;')
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = position.xz / 3.0;\n#endif');
+      .replace('#include <common>', '#include <common>\nvarying vec3 vGroundPos; varying vec3 vGroundW;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundPos = position; vGroundW = (modelMatrix * vec4(position, 1.0)).xyz;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = position.xz / 3.2;\n#endif');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vGroundPos;\nuniform sampler2D uSnow, uForest, uRock, uMacro;\n${NATURAL_GROUND_GLSL}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vGroundPos; varying vec3 vGroundW;\nuniform sampler2D uSnow, uForest, uRock, uMacro;\n${NATURAL_GROUND_GLSL}`)
       .replace('#include <map_fragment>', `
 vec2 wp = vGroundPos.xz;
-float macro = texture2D(uMacro, wp / 41.0).r * 0.6 + texture2D(uMacro, wp / 9.0).g * 0.4;
+float macro = texture2D(uMacro, wp / 41.0).r * 0.6 + ngVN(mat2(0.8, -0.6, 0.6, 0.8) * wp / 9.0) * 0.4;
 vec3 rock = texture2D(uRock, wp / 3.5).rgb * vec3(0.62, 0.62, 0.66);
-diffuseColor.rgb *= naturalGround(wp, vec4(0.0), macro, rock);`);
+diffuseColor.rgb *= naturalGround(wp, vec4(0.0), macro, rock);`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(ngTilt.x, 0.0, ngTilt.y, 0.0)).xyz);');
+    s.fragmentShader = withSnowLight(s.fragmentShader, 'vGroundW');
   };
-  m.customProgramCacheKey = () => `garden-natural-ground-${low ? 'low' : 'high'}`;
+  m.customProgramCacheKey = () => `garden-natural-ground-v3-${low ? 'low' : 'high'}`;
   return m;
 }
 

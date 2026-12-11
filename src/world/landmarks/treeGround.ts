@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { townMap } from '../town/houseAssets';
 import { createTownMaterial } from '../../materials';
 import { rng, type Vec3 } from '../../ritual/logic';
-import { NATURAL_GROUND_GLSL, naturalGroundUniforms } from '../terrain/naturalGround';
+import { NATURAL_GROUND_GLSL, naturalGroundUniforms, withSnowLight } from '../terrain/naturalGround';
 
 export interface PatchSpec {
   /** outer radius of the patch (its edge is ragged, +/- 18 %) */
@@ -38,13 +38,13 @@ export function patchMasks(s: PatchSpec): { ground: Uint8Array; classes: Uint8Ar
     const x = ((i + 0.5) / MASK - 0.5) * 2 * s.radius, z = ((j + 0.5) / MASK - 0.5) * 2 * s.radius;
     const d = Math.hypot(x, z), a = Math.atan2(z, x);
     const ringMid = (s.ring[0] + s.ring[1]) / 2, ringW = (s.ring[1] - s.ring[0]) / 2;
-    const usage = Math.max(0, 1 - Math.abs(d - ringMid) / Math.max(0.3, ringW)) * (0.75 + 0.25 * Math.sin(a * 5 + s.seed));
+    const usage = 0.6 * Math.max(0, 1 - Math.abs(d - ringMid) / Math.max(0.3, ringW)) * (0.75 + 0.25 * Math.sin(a * 5 + s.seed));
     const shaded = 0.5 + 0.5 * Math.cos(a - s.shade);
     let drift = Math.max(0, 1 - Math.abs(d - 0.9) / 0.9) * shaded; // banked against the trunk's shaded side
     for (const b of bumps) drift += b.k * Math.max(0, 1 - Math.hypot(x - Math.cos(b.a) * b.d, z - Math.sin(b.a) * b.d) / b.w) * shaded;
     // under the crown the snow is thinner (needles and earth show in patches near the trunk), never a bare dark disc
     const canopy = 0.55 * Math.max(0, Math.min(1, (s.crown * 0.75 - d) / (s.crown * 0.5))) * (0.7 + 0.3 * Math.sin(a * 4 + s.seed));
-    const exposed = canopy * 0.4 + 0.12 * Math.max(0, Math.sin(x * 1.7) * Math.cos(z * 1.3));
+    const exposed = canopy * 0.4 + 0.04 * Math.max(0, Math.sin(x * 1.7) * Math.cos(z * 1.3)); // (was 0.12: regular brown soil stains in the square)
     ground.set([usage, Math.min(1, drift), canopy, Math.min(1, exposed)].map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255)), (j * MASK + i) * 4);
   }
   return { ground, classes };
@@ -60,10 +60,10 @@ export function createGroundPatch(s: PatchSpec): { mesh: THREE.Mesh; dispose(): 
   const uniforms = { ...naturalGroundUniforms(gTex, cTex, box), uSnow: { value: null as THREE.Texture | null }, uForest: { value: null as THREE.Texture | null },
     uRock: { value: null as THREE.Texture | null }, uMacro: { value: null as THREE.Texture | null }, uPatch: { value: new THREE.Vector4(s.radius, s.paveFrom, s.seed, 0) } };
   // the town's ground maps (library sets or the town's own ground textures), the same ones the town's ground uses
-  const repeat = (set: string, slot: keyof typeof uniforms) => townMap(set, 'color').then((t) => {
+  const repeat = (set: string, slot: keyof typeof uniforms, role: 'color' | 'orm' = 'color') => townMap(set, role).then((t) => {
     const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; (uniforms[slot] as { value: THREE.Texture | null }).value = c;
   }).catch(() => { /* the patch stays plain until its maps exist */ });
-  void Promise.all([repeat('snow', 'uSnow'), repeat('ground-forest', 'uForest'), repeat('rock-surface', 'uRock'), repeat('macro-variation', 'uMacro'), repeat('straw', 'uStraw')]);
+  void Promise.all([repeat('snow', 'uSnow'), repeat('ground-forest', 'uForest'), repeat('rock-surface', 'uRock'), repeat('macro-variation', 'uMacro', 'orm') /* the macro map exists only as orm (it was asked for as colour, never loaded: bare brown stains) */, repeat('straw', 'uStraw')]);
   const m = new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0, name: 'tree-natural-ground', polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
@@ -81,11 +81,13 @@ export function createGroundPatch(s: PatchSpec): { mesh: THREE.Mesh; dispose(): 
         float macro = texture2D(uMacro, vNgWorld.xz / 23.0).r;
         vec3 rockTex = texture2D(uRock, vNgWorld.xz / 2.0).rgb;
         // the masks are made round the trunk; uGroundBox follows the patch's world position (onBeforeRender)
-        diffuseColor.rgb = naturalGround(vNgWorld.xz, vec4(0.0, 0.0, pave, 0.0), macro, rockTex);`);
+        diffuseColor.rgb = naturalGround(vNgWorld.xz, vec4(0.0, 0.0, pave, 0.0), macro, rockTex);`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(ngTilt.x, 0.0, ngTilt.y, 0.0)).xyz);');
+    sh.fragmentShader = withSnowLight(sh.fragmentShader, 'vNgWorld');
     sh.vertexShader = 'varying vec2 vLocal;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n  vLocal = position.xz;');
   };
   m.defines = { NG_LOW: '' }; // one map sample, no footprints: the patch sits in the square, where every pixel counts
-  m.customProgramCacheKey = () => 'tree-natural-ground-low';
+  m.customProgramCacheKey = () => 'tree-natural-ground-low-v2';
   const geo = new THREE.CircleGeometry(s.radius * 1.05, 72).rotateX(-Math.PI / 2);
   geo.translate(0, 0.045, 0);
   const mesh = new THREE.Mesh(geo, m);

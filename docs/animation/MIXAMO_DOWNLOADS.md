@@ -14,33 +14,35 @@ they are. Leave Overdrive / Character Arm-Space at their defaults unless the row
 
 Names are Mixamo's search names; pick the closest-looking result when several exist (note which in the last column).
 
+**Arrived 11 Dec 2026** (ticked below, plus `walk_female`, extra seated clips and two cheers; contact sheets `mixamo-contact-sheet-1..3.png`). They were downloaded with the skin, which is stripped when packing.
+
 ## Priority 1: human basics
 | ☐ | File name | Search on Mixamo | In place | Replaces |
 |---|---|---|---|---|
-| ☐ | `idle_breathing.fbx` | Breathing Idle | — | idle |
-| ☐ | `idle_happy.fbx` | Happy Idle | — | idle variant |
-| ☐ | `idle_weight_shift.fbx` | Weight Shift | — | idle variant |
-| ☐ | `walk.fbx` | Walking | ✓ | walk |
+| ☑ | `idle_breathing.fbx` | Breathing Idle | — | idle |
+| ☑ | `idle_happy.fbx` | Happy Idle | — | idle variant |
+| ☑ | `idle_weight_shift.fbx` | Weight Shift | — | idle variant |
+| ☑ | `walk.fbx` | Walking | ✓ | walk |
 | ☐ | `walk_slow.fbx` | Slow Walking (or "Female Walk") | ✓ | stroll |
-| ☐ | `run.fbx` | Jogging | ✓ | run |
-| ☐ | `turn_left.fbx` | Left Turn | ✓ | turning in place |
-| ☐ | `turn_right.fbx` | Right Turn | ✓ | turning in place |
-| ☐ | `stand_to_sit.fbx` | Stand To Sit | — | sit.down |
-| ☐ | `sitting_idle.fbx` | Sitting Idle | — | sit.idle |
-| ☐ | `sit_to_stand.fbx` | Sit To Stand | — | stand.up (today: sit-down reversed) |
-| ☐ | `sit_ground.fbx` | Sitting (search "sitting ground" / "cross legged") | — | sit.cross |
+| ☑ | `run.fbx` | Jogging | ✓ | run |
+| ☑ | `turn_left.fbx` | Left Turn | ✓ | turning in place |
+| ☑ | `turn_right.fbx` | Right Turn | ✓ | turning in place |
+| ☑ | `stand_to_sit.fbx` | Stand To Sit | — | sit.down |
+| ☑ | `sitting_idle.fbx` | Sitting Idle | — | sit.idle |
+| ☑ | `sit_to_stand.fbx` | Sit To Stand | — | stand.up (today: sit-down reversed) |
+| ☑ | `sit_ground.fbx` | Sitting (search "sitting ground" / "cross legged") | — | sit.cross |
 | ☐ | `sit_ground_down.fbx` | Stand To Sit on the ground (search "sit floor") | — | transition to sit.cross |
-| ☐ | `wave.fbx` | Waving | — | wave.hello |
-| ☐ | `clapping.fbx` | Clapping | — | clap |
-| ☐ | `sitting_clap.fbx` | Sitting Clap | — | seated audience clap |
-| ☐ | `laughing.fbx` | Laughing | — | laugh |
-| ☐ | `talking_1.fbx` | Talking | — | talk.gesture |
-| ☐ | `talking_2.fbx` | Talking (a second variant) | — | talk variety |
-| ☐ | `sitting_talking.fbx` | Sitting Talking | — | seated conversation |
-| ☐ | `nodding.fbx` | Head Nod Yes (or "Agreeing") | — | listen.nod |
-| ☐ | `drinking.fbx` | Drinking | — | drink.cup |
-| ☐ | `pointing.fbx` | Pointing | — | point |
-| ☐ | `bow.fbx` | Quick Formal Bow | — | performer bow |
+| ☑ | `wave.fbx` | Waving | — | wave.hello |
+| ☑ | `clapping.fbx` | Clapping | — | clap |
+| ☑ | `sitting_clap.fbx` | Sitting Clap | — | seated audience clap |
+| ☑ | `laughing.fbx` | Laughing | — | laugh |
+| ☑ | `talking_1.fbx` | Talking | — | talk.gesture |
+| ☑ | `talking_2.fbx` | Talking (a second variant) | — | talk variety |
+| ☑ | `sitting_talking.fbx` | Sitting Talking | — | seated conversation |
+| ☑ | `nodding.fbx` | Head Nod Yes (or "Agreeing") | — | listen.nod |
+| ☑ | `drinking.fbx` | Drinking | — | drink.cup |
+| ☑ | `pointing.fbx` | Pointing | — | point |
+| ☑ | `bow.fbx` | Quick Formal Bow | — | performer bow |
 
 ## Priority 2: venues and work
 | ☐ | File name | Search on Mixamo | In place | Replaces |
@@ -64,11 +66,11 @@ Same settings as above: FBX Binary, **Without Skin**, **30 fps**, Keyframe Reduc
 Rows marked P1 above are also needed here (download once).
 | ☐ | File name | Search on Mixamo | In place | Replaces |
 |---|---|---|---|---|
-| ☐ | `stand_to_sit.fbx` (P1) | Stand To Sit | — | sit.down (bench, log, stone) |
-| ☐ | `sit_to_stand.fbx` (P1) | Sit To Stand | — | stand.up (today: sit-down reversed) |
-| ☐ | `sitting_idle.fbx` (P1) | Sitting Idle | — | fire.idle.* (seated idle) |
+| ☑ | `stand_to_sit.fbx` (P1) | Stand To Sit | — | sit.down (bench, log, stone) |
+| ☑ | `sit_to_stand.fbx` (P1) | Sit To Stand | — | stand.up (today: sit-down reversed) |
+| ☑ | `sitting_idle.fbx` (P1) | Sitting Idle | — | fire.idle.* (seated idle) |
 | ☐ | `fire_sitting_idle_2.fbx` | Sitting Idle (a second, different variant) | — | idle variety (weight shifts) |
-| ☐ | `sitting_talking.fbx` (P1) | Sitting Talking | — | conversation by the fire (later) |
+| ☑ | `sitting_talking.fbx` (P1) | Sitting Talking | — | conversation by the fire (later) |
 | ☐ | `fire_sitting_drinking.fbx` | search "Sitting Drinking"; if none, `drinking.fbx` (P1, Drinking) | — | fire.chai.* |
 | ☐ | `fire_warm_hands.fbx` | search "warming hands" or "cold"; skip if nothing fits | — | fire.hands.* |
 | ☐ | `fire_rub_hands.fbx` | search "rubbing hands"; skip if nothing fits | — | fire.rub.* |

@@ -13,6 +13,7 @@ import { goodsBatchFor, instMatrix, releaseGoodsBatch } from './goodsBatch';
 import { shopMaterials } from './materials';
 import { latticeTexture } from '../houseOfFortune/signs';
 import { stoneVariantMaterial, type StoneVariant } from './stoneTest';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 
 export interface ShopProps {
   /** Shop id from shops.json. */
@@ -122,7 +123,8 @@ function steamMaterial(): THREE.MeshBasicMaterial {
 /** Library GLB props among the goods (the pop-up's baskets, the art shop's carved plate): loaded once, cloned. */
 function GlbProps({ list }: { list: Inst[] }) {
   const urls = useMemo(() => [...new Set(list.map((i) => GLB_PROPS[i.kind]))].map((p) => `${BASE}assets/${p}`), [list]);
-  const gltfs = useLoader(GLTFLoader, urls, (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
+  const gl = useThree((s) => s.gl);
+  const gltfs = useLoader(GLTFLoader, urls, (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(sharedKtx2Loader(gl)); });
   const objects = useMemo(() => list.map((i) => {
     const g = gltfs[urls.indexOf(`${BASE}assets/${GLB_PROPS[i.kind]}`)];
     prepareLibraryProp(g);

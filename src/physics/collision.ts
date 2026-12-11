@@ -9,7 +9,8 @@ import { isClosed } from '../world/areas';
 import { buildGrid, circleExtent, nearby, obbExtent, type Grid } from './grid';
 
 export type Box = { minX: number; maxX: number; minZ: number; maxZ: number };
-export type Circle = { x: number; z: number; r: number };
+/** `trunk`: a tree (the camera keeps out of it too). */
+export type Circle = { x: number; z: number; r: number; trunk?: boolean };
 
 export function boxFor(x: number, z: number, w: number, d: number, rot: number): Box {
   const sideways = Math.abs(Math.sin(rot)) > 0.5;
@@ -54,6 +55,8 @@ export type OrientedBox = {
   bottom?: number; top?: number;
   /** blocks the camera only (a lintel, an arcade roof) */
   cameraOnly?: boolean;
+  /** a tree trunk: the camera may look past it but not stand in it */
+  post?: boolean;
 };
 /** Things starting higher than this are overhead: walkers pass under them (a 1.9 m adult plus a margin). */
 export const OVERHEAD = 2.1;

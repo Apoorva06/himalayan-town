@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { useLoader } from '@react-three/fiber';
+import { useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { sharedKtx2Loader } from '../../materials/ktx2';
 
 /** One placed fabric model: position, turn (Euler YXZ: ry, then rx), scale, and an optional material override key. */
 export type FabricPlacement = {
@@ -19,7 +20,8 @@ export type FabricPlacement = {
  */
 export function FabricProps({ list, materials, name = 'fabrics' }: { list: FabricPlacement[]; materials: Record<string, THREE.Material>; name?: string }) {
   const ids = useMemo(() => [...new Set(list.map((p) => p.model))], [list]);
-  const gltfs = useLoader(GLTFLoader, ids.map((id) => `${import.meta.env.BASE_URL}assets/models/props/${id}.glb`), (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
+  const gl = useThree((s) => s.gl);
+  const gltfs = useLoader(GLTFLoader, ids.map((id) => `${import.meta.env.BASE_URL}assets/models/props/${id}.glb`), (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(sharedKtx2Loader(gl)); });
   const meshes = useMemo(() => {
     const out: THREE.InstancedMesh[] = [];
     ids.forEach((id, k) => {

@@ -15,7 +15,7 @@ import { useSettings } from '../../app/settings/store';
 import { TERRAIN_META, terrainField } from './terrain';
 import { heightAt, normalAt, type Heightfield } from './heightfield';
 import { streetSample } from '../landscape/sample';
-import { NATURAL_GROUND_GLSL, naturalGroundUniforms } from './naturalGround';
+import { NATURAL_GROUND_GLSL, naturalGroundUniforms, withSnowLight } from './naturalGround';
 
 interface Rect { x0: number; z0: number; x1: number; z1: number }
 const SAMPLE_BOX = [streetSample.section.x0, streetSample.section.z0, streetSample.section.x1, streetSample.section.z1];
@@ -85,13 +85,13 @@ function groundMaterial(splat: THREE.Texture, low: boolean): THREE.MeshStandardM
   const maps: [keyof typeof u, string, 'color' | 'orm'][] = [['uSnow', 'snow', 'color'], ['uPaved', 'rock-surface', 'color'], ['uFlag', 'stone-grey', 'color'],
     ['uForest', 'ground-forest', 'color'], ['uRock', 'stone-rustic', 'color'], ['uMacro', 'macro-variation', 'orm']];
   for (const [k, set, role] of maps) townMap(set, role).then((t) => { u[k].value = wrap(t); }).catch(() => {});
-  townMap('snow', 'normal').then((t) => { const c = wrap(t); c.repeat.setScalar(1); m.normalMap = c; m.normalScale.setScalar(0.45); m.needsUpdate = true; }).catch(() => {});
+  // no tiled snow normal map: the snow's relief is procedural (naturalGround.ts ngSnowSlope), so it never repeats
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, ng);
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vTerrainPos;\nvarying vec3 vTerrainNormal;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTerrainPos = (modelMatrix * vec4(position, 1.0)).xyz;\nvTerrainNormal = normal;')
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = position.xz / 3.0;\n#endif');
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = position.xz / 3.2;\n#endif');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
 varying vec3 vTerrainPos; varying vec3 vTerrainNormal;
@@ -103,7 +103,7 @@ ${NATURAL_GROUND_GLSL}`)
 vec2 wp = vTerrainPos.xz;
 vec2 suv = (wp - uSplatBox.xy) / uSplatBox.zw;
 vec4 sp = (suv.x > 0.0 && suv.y > 0.0 && suv.x < 1.0 && suv.y < 1.0) ? texture2D(uSplat, suv) : vec4(0.0);
-float macro = texture2D(uMacro, wp / 41.0).r * 0.6 + texture2D(uMacro, wp / 9.0).g * 0.4;
+float macro = texture2D(uMacro, wp / 41.0).r * 0.6 + ngVN(mat2(0.8, -0.6, 0.6, 0.8) * wp / 9.0) * 0.4;
 float slope = 1.0 - clamp(normalize(vTerrainNormal).y, 0.0, 1.0);
 vec3 snow = texture2D(uSnow, wp / 3.2).rgb * vec3(0.97, 0.98, 1.03);
 // wind-swept: thinner, greyer snow on exposed ground; drifts stay bright
@@ -129,10 +129,11 @@ col = mix(col, mix(flags, snow * 0.95, 0.22), sp.b);
 // the final road language (landscape sample): irregular natural stone, laid not painted
 // the natural ground everywhere on the near map (roads and ground roll-out, 7 Dec 2026); &ground=old shows the old look
 float inSample = uSampleOn * smoothstep(0.0, 3.0, min(min(wp.x - uSplatBox.x, uSplatBox.x + uSplatBox.z - wp.x), min(wp.y - uSplatBox.y, uSplatBox.y + uSplatBox.w - wp.y)));
-if (inSample > 0.001) col = mix(col, naturalGround(wp, sp, macro, rock), inSample);
+if (inSample > 0.001) { col = mix(col, naturalGround(wp, sp, macro, rock), inSample); ngSnowW *= inSample; }
 diffuseColor.rgb *= col;`);
+    s.fragmentShader = withSnowLight(s.fragmentShader, 'vTerrainPos');
   };
-  m.customProgramCacheKey = () => `terrain-ground-v5-${NATURAL_ON ? 1 : 0}-${low ? 'low' : 'high'}`;
+  m.customProgramCacheKey = () => `terrain-ground-v7-${NATURAL_ON ? 1 : 0}-${low ? 'low' : 'high'}`;
   return m;
 }
 

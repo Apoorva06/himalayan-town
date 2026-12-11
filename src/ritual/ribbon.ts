@@ -5,7 +5,7 @@
  */
 import * as THREE from 'three';
 
-export const FONT_URL = '/assets/fonts/kalam/Kalam-Regular.ttf';
+export const FONT_URL = `${import.meta.env.BASE_URL}assets/fonts/kalam/Kalam-Regular.ttf`;
 let fontReady: Promise<void> | null = null;
 
 export function loadHandwriting(): Promise<void> {

@@ -1,4 +1,5 @@
 // Stabilisation C1/C2: walking eases in and out at the approved speeds, the same at any frame rate; stuck recovery.
+import { joystickPace } from '../../src/player/input';
 import { describe, it, expect } from 'vitest';
 import { stepMotion, unstick, type Motion } from '../../src/player/movement';
 import { MOVEMENT } from '../../src/world/config/movement';
@@ -11,10 +12,10 @@ const run = (fps: number, secs: number, input: { forward: number; turn: number; 
 
 describe('movement', () => {
   it('reaches the approved walking and running speeds, easing in', () => {
-    expect(MOVEMENT.walk).toBe(2.4); expect(MOVEMENT.run).toBe(5);
+    expect(MOVEMENT.walk).toBe(2.4); expect(MOVEMENT.run).toBe(3.2);
     expect(run(60, 0.1, { forward: 1, turn: 0, run: false }).m.speed).toBeLessThan(MOVEMENT.walk);
     expect(run(60, 1, { forward: 1, turn: 0, run: false }).m.speed).toBeCloseTo(2.4);
-    expect(run(60, 2, { forward: 1, turn: 0, run: true }).m.speed).toBeCloseTo(5);
+    expect(run(60, 2, { forward: 1, turn: 0, run: true }).m.speed).toBeCloseTo(MOVEMENT.run);
   });
   it('stops within a short distance and is frame-rate independent', () => {
     const walking = { speed: 2.4, turn: 0 };
@@ -36,3 +37,18 @@ describe('movement', () => {
     expect(unstick(3, 3, blocked)).toBeNull();
   });
 });
+
+describe('the joystick pushed to its edge is the faster pace', () => {
+  it('starts near the edge and does not flicker just inside it', () => {
+    expect(joystickPace(0.9, false)).toBe(false)
+    expect(joystickPace(0.97, false)).toBe(true)
+    expect(joystickPace(0.9, true)).toBe(true)
+    expect(joystickPace(0.7, true)).toBe(false)
+  })
+  it('changes between walk and brisk walk over about a third of a second', () => {
+    const walking = run(60, 1, { forward: 1, turn: 0, run: false }).m
+    const soon = run(60, 0.1, { forward: 1, turn: 0, run: true }, walking).m.speed
+    expect(soon).toBeGreaterThan(MOVEMENT.walk); expect(soon).toBeLessThan(MOVEMENT.run - 0.3)
+    expect(run(60, 0.5, { forward: 1, turn: 0, run: true }, walking).m.speed).toBeCloseTo(MOVEMENT.run)
+  })
+})

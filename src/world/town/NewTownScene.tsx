@@ -8,6 +8,8 @@
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { initLibraryTextures, libraryMaterialsReady } from '../../materials';
+import { useSmallModels } from '../../materials/smallModels';
+import { QUALITY_AT_START } from '../../app/settings/quality';
 import { libraryTextureStats } from '../../materials/textureCache';
 import { initTextures as initPlaygroundTextures, setTextureVariant } from '../../playground/materials/textures';
 import { loadVenue, mountedVenues, VENUE_IDS, venueMountedAt } from './venues';
@@ -106,6 +108,7 @@ export function NewTownScene() {
   useEffect(() => {
     initLibraryTextures(gl, { transcoderPath: DECODER_PATH });
     initHouseLoaders(gl);
+    useSmallModels(QUALITY_AT_START.smallModels); // before any model is asked for
     // the café, Mountain Table, temple and the shared heritage-interior/textiles helpers still go through the older
     // (pre-ML1) texture module (src/playground/materials/textures.ts), which only ever gets switched to KTX2 in the
     // dev Playground/Gallery routes: the real town never called this, so it served every one of those venues' library

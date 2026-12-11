@@ -29,7 +29,10 @@ export function packAtlas(images: Map<string, HTMLCanvasElement>, size = 2048, m
     }
     if (!ok) continue;
     const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
+    // only as tall as the pictures need (the rugs fill little more than a third of a square): same pixels, less memory
+    const height = Math.min(size, Math.ceil((y + shelf) / 4) * 4);
+    canvas.width = size;
+    canvas.height = height;
     const c = canvas.getContext('2d')!;
     const rects = new Map<string, { u0: number; v0: number; u1: number; v1: number }>();
     for (const [k, [px, py, w, h]] of place) {
@@ -37,7 +40,7 @@ export function packAtlas(images: Map<string, HTMLCanvasElement>, size = 2048, m
       // draw with a 1-pixel bleed so mipmaps do not pick up neighbours' colours at the edges
       c.drawImage(im, px - 1, py - 1, w + 2, h + 2);
       c.drawImage(im, px, py, w, h);
-      rects.set(k, { u0: px / size, v0: 1 - (py + h) / size, u1: (px + w) / size, v1: 1 - py / size });
+      rects.set(k, { u0: px / size, v0: 1 - (py + h) / height, u1: (px + w) / size, v1: 1 - py / height });
     }
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;

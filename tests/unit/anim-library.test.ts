@@ -150,7 +150,7 @@ describe('library manifest and licences (ANIM-19)', () => {
   it('sources, licences and statuses are known; no P5 items (deferred by the user)', () => {
     for (const c of clips) {
       expect(sources[c.source] ?? ['mixamo', 'branch'].includes(c.source), `${c.id} source`).toBeTruthy()
-      if (sources[c.source]) expect(['CC0-1.0', 'own-work', 'CC-BY-4.0']).toContain(sources[c.source].licence)
+      if (sources[c.source]) expect(['CC0-1.0', 'own-work', 'CC-BY-4.0', 'mixamo-adobe-terms']).toContain(sources[c.source].licence)
       expect(['draft', 'ready-for-review', 'needs-mixamo', 'needs-mocap', 'deferred', 'branch-owned']).toContain(c.status)
       expect(c.section).not.toBe('P5')
     }

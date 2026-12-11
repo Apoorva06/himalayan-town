@@ -17,7 +17,10 @@ export function stepMotion(m: Motion, input: MoveInput, dt: number, cfg = MOVEME
   const target = input.forward * top;
   // speeding up takes `accelerate` seconds to walking speed; slowing down (or reversing) takes `decelerate`
   const slowing = Math.abs(target) < Math.abs(m.speed) || Math.sign(target) !== Math.sign(m.speed);
-  const speed = ease(m.speed, target, (slowing ? cfg.walk / cfg.decelerate : cfg.walk / cfg.accelerate), dt);
+  // between the walk and the brisk walk the change is gentler than starting or stopping
+  const pacing = Math.sign(target) === Math.sign(m.speed) && Math.min(Math.abs(target), Math.abs(m.speed)) >= cfg.walk - 1e-6;
+  const rate = pacing ? (cfg.run - cfg.walk) / cfg.paceChange : slowing ? cfg.walk / cfg.decelerate : cfg.walk / cfg.accelerate;
+  const speed = ease(m.speed, target, rate, dt);
   const turnTarget = input.turn * cfg.turnRate;
   const turn = m.turn + (turnTarget - m.turn) * (1 - Math.exp(-dt / cfg.turnEase));
   return { speed, turn: Math.abs(turn) < 1e-4 && turnTarget === 0 ? 0 : turn };

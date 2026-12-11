@@ -15,6 +15,7 @@ import { buildChitthiGhar, type Model, type Plane, type Spot } from './build';
 import { buildStreetMouth } from './streetMouth';
 import { mergePlanes, packAtlas, type AtlasPlane } from './atlas';
 import { chitthiView } from './view';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 import {
   boardBackTexture, clockTexture, envelopeTexture, invitationTexture, labelTexture, letterTexture, loadFonts, mainSignTexture, noteTexture, plaqueTexture,
   himalayanRugTexture, photoTexture, poemTexture, postboxTexture, postcardTexture, shawlTexture, signpostTexture, tagTexture, taglineTexture,
@@ -78,7 +79,8 @@ function Glows({ spots, texture, scale }: { spots: Spot[]; texture: THREE.Textur
 /** Poly Haven models (public/assets/models/props), one instanced mesh per model material. */
 function Models({ list, env, name }: { list: Model[]; env: THREE.Texture | null; name: string }) {
   const ids = useMemo(() => [...new Set(list.map((p) => p.model))], [list]);
-  const gltfs = useLoader(GLTFLoader, ids.map((id) => `${import.meta.env.BASE_URL}assets/models/props/${id}.glb`), (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
+  const gl = useThree((s) => s.gl);
+  const gltfs = useLoader(GLTFLoader, ids.map((id) => `${import.meta.env.BASE_URL}assets/models/props/${id}.glb`), (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(sharedKtx2Loader(gl)); });
   const meshes = useMemo(() => {
     const out: THREE.InstancedMesh[] = [];
     ids.forEach((id, k) => {

@@ -67,7 +67,7 @@ export function Player() {
     // sitting (seat.ts): the seat holds the body; any movement input stands up smoothly first
     const seated = seatStep(dt, Math.abs(input.forward + input.joyForward) > 0.01 || Math.abs(input.turn + input.joyTurn) > 0.01);
     if (seated) { player.x = seated.x; player.z = seated.z; player.heading = seated.heading; motion.current = { speed: 0, turn: 0 }; requestStop(); } // sitting ends a continuous walk
-    else motion.current = stepMotion(motion.current, { forward, turn, run: input.run }, dt);
+    else motion.current = stepMotion(motion.current, { forward, turn, run: input.run || input.joyRun }, dt);
     if (!seated) player.heading += motion.current.turn * dt;
     const speed = motion.current.speed;
     // stuck inside something (a venue loaded round the visitor, a moved building): step out to the nearest free spot (C2)
@@ -100,7 +100,7 @@ export function Player() {
     groundY.current = followGround(groundY.current, groundHeight(player.x, player.z), dt);
     const gy = groundY.current;
     terrainFrame.playerGround = gy; // W01: the town camera's hillside and building checks count from here
-    playerMotion.speed = speed; playerMotion.groundY = gy;
+    playerMotion.speed = speed; playerMotion.turn = motion.current.turn; playerMotion.groundY = gy;
     body.current.position.set(player.x, gy, player.z);
     body.current.rotation.y = player.heading;
 

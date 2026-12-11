@@ -17,6 +17,8 @@ import { StreamWorld } from '../stream/world';
 import { StreamAudio } from '../stream/audio';
 import { chooseTier, medianFps, type TierResult } from '../stream/quality';
 import { STREAM_TOWN } from './streamGround';
+import { townVegetationOff } from '../landscape/townVegetation';
+import { terrainOn } from '../terrain/terrain';
 import { useTown, type Light } from './store';
 import { SKIES } from './TownSky';
 import { compileForFrame } from '../../app/loading/compileForFrame';
@@ -76,6 +78,8 @@ function streamWorldFor(gl: THREE.WebGLRenderer): StreamWorld {
   // the stream's vegetation stand-ins are deliberately see-through placeholders; in the town they read as stray translucent
   // blocks (a beige "poplar" column by the balcony). Keep the conifers, solid; leave out the broadleaf placeholders (poplar,
   // willow, wild cherry: bare or not in blossom in December) until the vegetation library's trees fill their slots.
+  // with the town's library vegetation the slots are filled by its trees (landscape/streamTrees.ts)
+  if (!townVegetationOff && terrainOn) w.root.getObjectByName('vegetation_slots')?.removeFromParent();
   w.root.getObjectByName('vegetation_slots')?.children.forEach((tree) => {
     const species = (tree.userData.vegetation_slot as { species?: string } | undefined)?.species ?? '';
     if (BROADLEAF.has(species)) { tree.visible = false; return; }
@@ -153,11 +157,14 @@ export function TownStream({ light }: { light: Light }) {
       if (cafe) {
         const box = new THREE.Box3();
         cafe.updateMatrixWorld(true);
+        // heights from the café's own floor: on the terrain it stands metres up, and its flat blue water then covered the
+        // stream's moving water (11 Dec 2026)
+        const floor = cafe.getWorldPosition(new THREE.Vector3()).y;
         cafe.traverse((o) => {
           const m = o as THREE.Mesh;
           if (!m.isMesh || !m.geometry) return;
           box.setFromObject(m);
-          if (box.max.y < 0.05 && box.min.y < -0.4) { m.visible = false; streamStats.cafeTrenchHidden++; }
+          if (box.max.y - floor < 0.05 && box.min.y - floor < -0.4) { m.visible = false; streamStats.cafeTrenchHidden++; }
         });
       }
     }

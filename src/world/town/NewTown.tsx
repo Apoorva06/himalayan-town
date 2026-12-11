@@ -37,7 +37,7 @@ import { setGroundProvider } from '../../physics/ground';
 import { inStructure, structureHeight } from '../landscape/structures';
 import { Structures } from '../landscape/LandscapeStructures';
 import { Fingerposts, junctionPosts, type Post } from '../signage/Fingerpost';
-import { buildTownCollision, footprintBox, townCameraSolid } from './colliders';
+import { buildTownCollision, footprintBox, townCameraSolid, trunkPosts } from './colliders';
 import { buildGrid, nearby, obbExtent, type Grid } from '../../physics/grid';
 import { clearTrees, distanceToPath, inPolygon, type Path } from './dressing';
 import { BulbStrings, ChimneySmoke, Lanterns, PATHS, TownGround } from './TownDressing';
@@ -60,6 +60,8 @@ import { PARAMS, TEST } from '../../app/testMode';
 // W01 terrain hooks (?terrain=1): heights for everything placed, the terrain meshes, walking and camera limits
 import { groundY, terrainFrame, terrainOn, tooSteep } from '../terrain/terrain';
 import { TerrainMesh } from '../terrain/TerrainMesh';
+import { matchLyingSnow } from '../terrain/naturalGround';
+import { useSettings } from '../../app/settings/store';
 import { TerrainWalls } from '../terrain/TerrainWalls';
 // landscape integration (6 Dec 2026): the representative street section, behind &street=1
 import { streetSample, streetSampleOn } from '../landscape/sample';
@@ -68,6 +70,7 @@ import { townPlacements, townTrunks, townVegetationOff } from '../landscape/town
 // town-wide vegetation (8 Dec 2026): on with the terrain; it replaces the old cone forest (&veg=0 brings that back)
 const townVegOn = terrainOn && !townVegetationOff;
 import { sampleCircles } from '../landscape/sample';
+import { trunkRadius } from '../vegetation/trunks';
 import { extraColliders, onExtraColliders } from '../../physics/extraColliders';
 import { BONFIRES } from '../bonfire/config';
 import { compileForFrame, warmupHold } from '../../app/loading/compileForFrame';
@@ -127,6 +130,8 @@ const SS = streetSample.section;
 let currentTrees = keptTrees(INITIAL_BUILDINGS, activeGround());
 /** ?off=venues,houses,lanterns,smoke,forest,snow (performance checks): leave parts out to measure what each costs. */
 const OFF = new Set((PARAMS.get('off') ?? '').split(','));
+/** The low picture tier: the venues' lying snow without sparkle (as the ground's). */
+const LOW_SNOW = useSettings.getState().quality === 'low';
 export const townStats = { trees: currentTrees.length, treesRemoved: TREES.length - currentTrees.length, revealMs: 0, lightSources: 0, transmissionStripped: 0, loadPhases: {} as Record<string, number> };
 
 /** Venues further than this from the arrival are prepared after the town is shown (load time L2). */
@@ -190,6 +195,7 @@ function useTownCollision(director: LightDirector, setPosts: (p: Post[]) => void
     // the Whispering Garden's own solids at their real places (its seats, chair, lanterns, pots, firewood, and the trunks
     // of its trees), not the layout's old slot markers (garden merge, 7 Dec 2026)
     if (g.whisperingGarden) { const gc = gardenSolids(g.whisperingGarden.slots); built.world.boxes.push(...gc.boxes); built.world.circles.push(...gc.circles); }
+    built.world.boxes.push(...trunkPosts(built.world.circles)); // the camera stays out of the trunks
     // name boards at venue entrances that have none (signage.json boards; venue-native coordinates carried to the spot)
     const boards: Board[] = SIGNAGE.boards.flatMap((bd) => {
       const v = venues.current[bd.venue], b = buildings.find((x) => x.venue === bd.venue), p = SIGNAGE.places[bd.place];
@@ -311,6 +317,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         setFrameloop('never');
         townStats.transmissionStripped += prepareLibraryProp(group.current);
         stabiliseMaterials(group.current, ANISO(gl), PARAMS.get("a2c") === "1"); // edges and textures against shimmer
+        matchLyingSnow(group.current, LOW_SNOW); // the venues' own snow as the ground's one lying snow, before compiling
         director.collect(group.current);
         group.current.visible = true;
         at('compileStart')(0);
@@ -332,6 +339,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
             if (g && live) {
               townStats.transmissionStripped += prepareLibraryProp(g);
               stabiliseMaterials(g, ANISO(gl), PARAMS.get("a2c") === "1");
+              matchLyingSnow(g, LOW_SNOW);
               director.collect(g);
               // compiled while the town keeps running: the venue's meshes go on a layer the camera does not draw (compile
               // still sees them), so nothing is drawn half-ready and no frame waits for a shader
@@ -378,6 +386,7 @@ export function NewTown() {
       // things added later (a late venue, a prop model): no transmission glass, and their lights join the director
       townStats.transmissionStripped += prepareLibraryProp(gate.current);
       stabiliseMaterials(gate.current, ANISO(gl), PARAMS.get("a2c") === "1");
+      matchLyingSnow(gate.current, LOW_SNOW);
       director.collect(gate.current);
     }
     if (!(TEST && (window as unknown as { __freezeLights?: boolean }).__freezeLights)) director.update(camera, Math.min(dt, 0.1), lightFocus());
@@ -513,12 +522,12 @@ function gardenSolids(slots: { kind: string; x: number; z: number }[]): { boxes:
   const cx = chair ? chair.x - GARDEN_CFG.storyteller.x : GARDEN_CFG.layoutCentre[0], cz = chair ? chair.z - GARDEN_CFG.storyteller.z : GARDEN_CFG.layoutCentre[1];
   const boxes: OrientedBox[] = [], circles: Circle[] = [];
   for (const c of GARDEN_COLLIDERS) {
-    if (c.kind === 'circle') circles.push({ x: cx + c.x, z: cz + c.z, r: c.r });
+    if (c.kind === 'circle') circles.push({ x: cx + c.x, z: cz + c.z, r: c.r, trunk: c.id.startsWith('trunk_') });
     else boxes.push({ x: cx + c.x, z: cz + c.z, hw: c.hx, hd: c.hz, rot: c.rot, top: 2.4 });
   }
   for (const p of GARDEN_CFG.plants) {
-    const trunk = /^deodar_giant/.test(p.item) ? 0.45 : /^(deodar|chinar|bluepine|poplar|cherry|harsingar)/.test(p.item) ? 0.25 * (p.scale ?? 1) + 0.1 : 0;
-    if (trunk) circles.push({ x: cx + p.x, z: cz + p.z, r: trunk });
+    const trunk = trunkRadius(p.item, p.scale ?? 1);
+    if (trunk) circles.push({ x: cx + p.x, z: cz + p.z, r: trunk, trunk: true });
   }
   return { boxes, circles };
 }

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { input } from './input';
+import { input, joystickPace } from './input';
 
 export function Joystick() {
   const base = useRef<HTMLDivElement>(null);
@@ -18,12 +18,14 @@ export function Joystick() {
     setKnob({ x: dx, y: dy });
     input.joyForward = -dy / R;
     input.joyTurn = -dx / R;
+    input.joyRun = joystickPace(Math.min(1, len / R), input.joyRun);
   };
   const end = () => {
     active.current = null;
     setKnob({ x: 0, y: 0 });
     input.joyForward = 0;
     input.joyTurn = 0;
+    input.joyRun = false;
   };
 
   return (

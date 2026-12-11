@@ -16,6 +16,7 @@ export function loadLocal(): ReviewFile {
 
 export async function loadReview(): Promise<ReviewFile> {
   const local = loadLocal()
+  if (!import.meta.env.DEV) return local // the endpoint exists only on the dev server
   try {
     const r = await fetch('/__anim-review')
     const server = (await r.json()) as Partial<ReviewFile>
@@ -25,5 +26,5 @@ export async function loadReview(): Promise<ReviewFile> {
 
 export function saveReview(f: ReviewFile) {
   try { localStorage.setItem(KEY, JSON.stringify(f)) } catch { /* private mode: the server copy still saves */ }
-  void fetch('/__anim-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) }).catch(() => {})
+  if (import.meta.env.DEV) void fetch('/__anim-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) }).catch(() => {})
 }

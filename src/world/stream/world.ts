@@ -47,6 +47,7 @@ function glowTexture(): THREE.CanvasTexture {
   return glowTex;
 }
 import type { Tier } from './quality';
+import { getTextureSet } from '../../playground/materials/textures';
 
 const VENUE = 'stream';
 const SHARED_KEYS = ['uTime', 'uNormals', 'uShallow', 'uDeep', 'uSky', 'uFoamColor', 'uSunDir', 'uSunColor', 'uAmbient', 'uGlintPos', 'uGlintColor', 'fogColor', 'fogNear', 'fogFar', 'fogDensity'];
@@ -102,7 +103,7 @@ export class StreamWorld {
     const cfg = (this.cfg = opts.config ?? STREAM_CONFIG);
     this.samples = buildSamples(cfg);
     this.ground = makeGround(cfg, this.samples);
-    const assetRoot = opts.assetRoot ?? '/assets/';
+    const assetRoot = opts.assetRoot ?? `${import.meta.env.BASE_URL}assets/`;
     initLibraryTextures(renderer);
     this.root.name = 'stream';
 
@@ -116,15 +117,13 @@ export class StreamWorld {
     const wallMat = lib('stone-wall', 'retaining-wall', 'stone', THREE.DoubleSide);
     const timberMat = lib('wood-weathered-exterior', 'bridge-timber', 'timber');
     const rootMat = lib('wood-weathered-exterior', 'roots', 'stone');
-    const groundTex = (name: string, srgb: boolean) => {
-      const t = new THREE.TextureLoader().load(`${assetRoot}textures/ground-forest/ground-forest_${name}_1k.jpg`);
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    // the library's ground-forest set (KTX2 in the town), a clone of it so the stream keeps its own repeat
+    const groundTex = (name: 'color' | 'normal') => {
+      const t = getTextureSet('ground-forest')[name].clone();
       t.repeat.set(1 / 2.5, 1 / 2.5);
-      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-      t.anisotropy = 4;
       return t;
     };
-    const earth = new THREE.MeshStandardMaterial({ map: groundTex('color', true), normalMap: groundTex('normal', false), color: '#8f8a80', roughness: 0.95 });
+    const earth = new THREE.MeshStandardMaterial({ map: groundTex('color'), normalMap: groundTex('normal'), color: '#8f8a80', roughness: 0.95 });
     const bankMat = addSurface(earth, 'bank');
     const terrainMat = addSurface(earth.clone(), 'ground');
 

@@ -92,6 +92,8 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     const wood: THREE.BufferGeometry[] = [], ringStones: THREE.BufferGeometry[] = [], seatStones: THREE.BufferGeometry[] = [];
     const blankets: { kind: 'kullu' | 'gaddi'; g: THREE.BufferGeometry }[] = [];
     const local = (x: number, z: number): [number, number] => [x - l.x, z - l.z];
+    // each thing stands on the ground where it is (the mesh's origin is the ground at the fire's centre)
+    const lift = (x: number, z: number) => groundHeight(x, z) - gy;
     // burning logs: a loose leaning stack of split pieces, burnt ends in the middle, some half consumed
     const nLogs = f.logs + (f.extraLogs ?? 0);
     for (let i = 0; i < nLogs; i++) {
@@ -129,7 +131,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     // seating
     for (const p of l.props) {
       const [px, pz] = local(p.x, p.z);
-      const k = p.def.kind, h = p.def.height;
+      const k = p.def.kind, h = p.def.height, up = lift(p.x, p.z);
       if (k === 'bench') {
         const plank = plankGeometry(p.length, 0.34, 0.075, seed + px);
         const parts = [plank.translate(0, h, 0)];
@@ -139,13 +141,13 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
           parts.push(st);
         }
         const g = merge(parts)!;
-        g.rotateY(p.yaw); g.translate(px, 0, pz);
+        g.rotateY(p.yaw); g.translate(px, up, pz);
         wood.push(g);
       } else if (k === 'log') {
         const R = h / 2 + 0.02;
         const g = logGeometry({ length: p.length, radius: R, split: 'round', seed: seed + px * 3, straight: true });
         g.translate(0, R * 0.88, 0);
-        g.rotateY(p.yaw); g.translate(px, 0, pz);
+        g.rotateY(p.yaw); g.translate(px, up, pz);
         wood.push(g);
       } else if (k === 'halfLog') {
         // a split half log, flat face up, on two short stumps (the usual village log bench)
@@ -164,7 +166,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
           parts.push(st);
         }
         const g = merge(parts)!;
-        g.rotateY(p.yaw); g.translate(px, 0, pz);
+        g.rotateY(p.yaw); g.translate(px, up, pz);
         wood.push(g);
       } else {
         const g = stoneGeometry({ size: [0.27, h, 0.24], seed: seed + px * 7, flatBottom: 0.35, roughness: 0.55, detail: 3 });
@@ -172,7 +174,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
         const pos = g.attributes.position as THREE.BufferAttribute;
         for (let i = 0; i < pos.count; i++) if (pos.getY(i) > h * 0.82) pos.setY(i, h * 0.82 + (pos.getY(i) - h * 0.82) * 0.25);
         g.computeVertexNormals();
-        g.rotateY(p.yaw); g.translate(px, -0.03, pz);
+        g.rotateY(p.yaw); g.translate(px, up - 0.03, pz);
         seatStones.push(g);
       }
       if (p.def.blanket) {
@@ -181,7 +183,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
         const g = blanketGeometry(0.66, 1.1, (z) => top - (k === 'log' ? (z * z) / 0.46 : 0), seed + px, p.depth / 2);
         g.rotateY(0.12 * (hash01(pz) - 0.5));
         g.translate(along, 0, 0);
-        g.rotateY(p.yaw); g.translate(px, 0, pz);
+        g.rotateY(p.yaw); g.translate(px, up, pz);
         blankets.push({ kind: p.def.blanket, g });
       }
     }
@@ -202,7 +204,7 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
         }
       }
       for (const sx2 of [-1, 1]) { const st = logGeometry({ length: 0.95, radius: 0.035, seed: seed + sx2, segments: 3 }); st.rotateZ(Math.PI / 2); st.translate(sx2 * (len / 2 + 0.05), 0.45, 0); parts.push(st); }
-      const g = merge(parts)!; g.rotateY(l.stack.yaw); g.translate(sx, 0, sz); wood.push(g);
+      const g = merge(parts)!; g.rotateY(l.stack.yaw); g.translate(sx, lift(l.stack.x, l.stack.z), sz); wood.push(g);
     }
     // fallen branches with a few twigs
     for (const [i, b] of l.branches.entries()) {
@@ -213,14 +215,14 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
         t.translate(0.2, 0, 0); t.rotateY((r() - 0.5) * 2.2); t.translate((r() - 0.5) * b.length * 0.7, 0.01, 0);
         parts.push(t);
       }
-      const g = merge(parts)!; g.translate(0, 0.04, 0); g.rotateY(b.yaw); g.translate(bx, 0, bz); wood.push(g);
+      const g = merge(parts)!; g.translate(0, 0.04, 0); g.rotateY(b.yaw); g.translate(bx, lift(b.x, b.z), bz); wood.push(g);
     }
     const coal = coalBedGeometry(f.coalRadius, seed, big ? 0.1 : 0.07);
     return {
       wood: merge(wood.slice(0, fireWoodCount)), propWood: merge(wood.slice(fireWoodCount)), ring: merge(ringStones), seatStones: merge(seatStones), coal,
       kullu: merge(blankets.filter((b) => b.kind === 'kullu').map((b) => b.g)), gaddi: merge(blankets.filter((b) => b.kind === 'gaddi').map((b) => b.g)),
     };
-  }, [l, f, seed, big]);
+  }, [l, f, seed, big, gy]);
   useEffect(() => () => { for (const g of Object.values(geo)) g?.dispose(); }, [geo]);
 
   /* ---- charcoal chunks (instanced) ---- */
@@ -300,17 +302,20 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     const m = clearingMasks(l, paths, paved);
     const tex = (data: Uint8Array) => { const t = new THREE.DataTexture(data, m.size, m.size); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
     const R = l.def.ground.radius;
-    const g = new THREE.CircleGeometry(R, 72, 0, Math.PI * 2);
-    // more rings for the height follow (terrain later), ground y from the shared hook
+    // rings every 0.25 m, so the disc lies on the ground everywhere (a plain circle only has a centre and a rim: where
+    // the terrain rose at the rim, the disc cut across the clearing's flat terrace, up to 0.7 m over the seats)
+    const g = new THREE.RingGeometry(0, R, 96, Math.ceil(R / 0.25));
     g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < pos.count; i++) pos.setY(i, groundHeight(l.x + pos.getX(i), l.z + pos.getZ(i)) - gy + 0.036);
+    for (let i = 0; i < pos.count; i++) pos.setY(i, groundHeight(l.x + pos.getX(i), l.z + pos.getZ(i)) - gy + 0.012);
     g.computeVertexNormals();
     const mat = groundMaterial(load, glow, {
       box: new THREE.Vector4(m.box[0], m.box[1], m.box[2], m.box[2]), masks: tex(m.ground), classes: tex(m.classes), radius: R,
       bareRadius: l.def.ground.bareRadius, ashRadius: f.ashRadius, coalRadius: f.coalRadius, trampledRadius: l.def.ground.trampledRadius,
       low: tier.groundDetail === 'low', pool: { radius: l.def.light.poolRadius, strength: l.def.light.poolStrength },
     });
+    // just above the terrain without lifting it into people's shoes
+    mat.polygonOffset = true; mat.polygonOffsetFactor = -2; mat.polygonOffsetUnits = -2;
     return { g, mat, paths };
   }, [l, townPaths, gy, load, glow, f, tier.groundDetail]);
   useEffect(() => () => { ground.g.dispose(); ground.mat.dispose(); }, [ground]);
@@ -326,12 +331,12 @@ export function Bonfire({ layout: l, tier, load, townPaths, onLight, effects = t
     for (let i = 0; i < f.ringStones; i++) { const a = (i / f.ringStones) * Math.PI * 2; list.push({ x: Math.cos(a) * l.ring.r * 1.05, z: Math.sin(a) * l.ring.r * 1.05, sx: 0.5 * f.stoneSize[1] * 2.4, sz: 0.5 * f.stoneSize[1] * 2.4, rot: 0 }); }
     const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), mats.blob, list.length);
     const mat = new THREE.Matrix4(), q = new THREE.Quaternion();
-    list.forEach((b, i) => { m.setMatrixAt(i, mat.compose(new THREE.Vector3(b.x, 0.045, b.z), q.setFromAxisAngle(UP, b.rot), new THREE.Vector3(b.sx, 1, b.sz))); });
+    list.forEach((b, i) => { m.setMatrixAt(i, mat.compose(new THREE.Vector3(b.x, groundHeight(l.x + b.x, l.z + b.z) - gy + 0.02, b.z), q.setFromAxisAngle(UP, b.rot), new THREE.Vector3(b.sx, 1, b.sz))); });
     m.renderOrder = 1;
     m.computeBoundingSphere();
     m.name = `bonfire-${l.def.id}-contact`;
     return m;
-  }, [l, f, mats.blob]);
+  }, [l, f, mats.blob, gy]);
 
   /* ---- approach lanterns ---- */
   const lanterns = useMemo(() => l.lanterns.map((p) => ({ x: p.x - l.x + 0.32, y: 1.12, z: p.z - l.z, rotY: hash01(p.x) * 6 })), [l]);

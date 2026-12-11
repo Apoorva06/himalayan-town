@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { useLoader } from '@react-three/fiber';
+import { useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { fitScale, placements, type ModelId } from './placements';
 import { PARAMS } from '../../../app/testMode';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 
 const url = (id: ModelId) => `${import.meta.env.BASE_URL}assets/models/props/${id}.glb`;
 const INSIDE_WARMTH = new THREE.Color('#1d1915');
@@ -18,7 +19,8 @@ export function Props({ env, where = () => true }: { env: THREE.Texture | null; 
   const list = useMemo(() => all.filter(where), [all, where]);
   // every model is loaded (and cached by the loader) whichever subset is drawn here
   const ids = useMemo(() => [...new Set(all.map((p) => p.model))], [all]);
-  const gltfs = useLoader(GLTFLoader, ids.map(url), (loader) => { (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
+  const gl = useThree((s) => s.gl);
+  const gltfs = useLoader(GLTFLoader, ids.map(url), (loader) => { (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(sharedKtx2Loader(gl)); });
 
   const meshes = useMemo(() => {
     const out: THREE.InstancedMesh[] = [];

@@ -8,6 +8,7 @@ import { gesture, nearestSeat, occupantOf, occupy, onOccupancy, playerSeat, regi
 import { seatsOf } from '../../src/world/bonfire/seats'
 import { clearingMasks } from '../../src/world/bonfire/masks'
 import { FIRE_CLIPS, SEAT_HEIGHTS } from '../../src/anim/library/clips/fire'
+import { MIXAMO_CLIPS } from '../../src/anim/library/mixamo'
 import { BONFIRE_CLIPS, clipFor, seatHeightOf } from '../../src/world/bonfire/clips'
 import streamTown from '../../src/world/config/streamTown.json'
 import groundProposal from '../../src/world/config/townGround.proposal.json'
@@ -191,7 +192,7 @@ describe('seats: ids, occupancy, sitting and standing', () => {
 describe('bonfire clips (behind the clip interface)', () => {
   it('every action has a clip for every seat height, ready for Mixamo replacement', () => {
     const ids = new Set(FIRE_CLIPS.map((c) => c.id))
-    for (const h of SEAT_HEIGHTS) for (const a of ['seat.idle', 'seat.hands', 'seat.rub', 'seat.chai']) expect(ids.has(clipFor(a, h)), `${a} ${h}`).toBe(true)
+    for (const h of SEAT_HEIGHTS) for (const a of ['seat.idle', 'seat.hands', 'seat.rub', 'seat.chai']) expect(ids.has(clipFor(a, h)) || clipFor(a, h) in MIXAMO_CLIPS, `${a} ${h}`).toBe(true)
     for (const e of Object.values(BONFIRE_CLIPS)) expect(e.mixamo.length).toBeGreaterThan(3)
     expect(seatHeightOf('stone')).toBe('stone'); expect(seatHeightOf('halfLog')).toBe('log'); expect(seatHeightOf('bench')).toBe('bench')
   })

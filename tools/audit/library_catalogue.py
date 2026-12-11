@@ -86,7 +86,10 @@ def venue_of(path):
 
 def main():
     manifest = json.loads((ASSETS / 'assets.manifest.json').read_text(encoding='utf-8'))['assets']
-    sources = {p: p.read_text(encoding='utf-8', errors='ignore') for p in SRC.rglob('*') if p.suffix in ('.ts', '.tsx', '.json')}
+    # the Low/Medium copies (tools/textures/glb_ktx2.py) are the same library items: not listed again, and their list is not a "use"
+    small = SRC / 'world' / 'config' / 'smallModels.json'
+    copies = set(json.loads(small.read_text(encoding='utf-8')).values()) if small.exists() else set()
+    sources = {p: p.read_text(encoding='utf-8', errors='ignore') for p in SRC.rglob('*') if p.suffix in ('.ts', '.tsx', '.json') and p != small}
 
     def users(*needles):
         found = set()
@@ -99,7 +102,7 @@ def main():
     for e in manifest:
         file = e['file']
         path = ASSETS / file
-        if not path.exists():
+        if not path.exists() or file in copies:
             continue
         data = path.read_bytes()
         if file.startswith('textures/') and file.count('/') >= 2:

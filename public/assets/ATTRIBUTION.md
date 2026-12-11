@@ -18,6 +18,14 @@ Generated from `assets.manifest.json` by `tools/audit/check_assets.py --write-at
 - Source: https://poly.pizza/m/c3Ibh9I3udk
 - Changes: Animation clips only from 'Animated Human' (no mesh, skin or texture): idle.b, walk.b, run.b, work; renamed to the town's clip ids; scale tracks and non-Hips translations removed; resampled and meshopt-compressed with tools/anim/pack_clips.mjs. Licence: CC0 as stated on the poly.pizza page, 4 Dec 2026.
 
+## anim-mixamo
+
+- File: `animations/mixamo.glb`
+- Author: Adobe Mixamo
+- Licence: mixamo-adobe-terms
+- Source: https://www.mixamo.com/
+- Changes: Motion data only from 33 Mixamo downloads (no mesh, skin or texture; raw FBX files stay in assets-src and are not published): trimmed, looped, travel and turning removed, a few clips combined, repacked as turns from the rest pose and meshopt-compressed with tools/anim/mixamo_dump.py and pack_mixamo.mjs; fitted to the town's bodies when loaded (src/anim/library/mixamo.ts). Used embedded in the town under Adobe's Mixamo terms.
+
 ## audio-adrak-scrape-01-mp3
 
 - File: `audio/cafe/adrak-scrape-01.mp3`

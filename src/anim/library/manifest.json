@@ -1,6 +1,12 @@
 {
   "$comment": "The shared animation library: every clip and animated object, its source, licence and status. kind: clip (on the shared skeleton) or object (an animated prop or effect). source: cc0 (file + url), hand-keyed (own work, src/anim/library/clips/), object (own work, src/anim/gallery/objects.tsx), mixamo (pending download), branch (owned by another branch). status: draft | ready-for-review | needs-mixamo | needs-mocap | deferred. Review marks live in src/anim/review.json.",
   "sources": {
+    "mixamo": {
+      "file": "assets/animations/mixamo.glb",
+      "url": "https://www.mixamo.com/",
+      "author": "Adobe Mixamo",
+      "licence": "mixamo-adobe-terms"
+    },
     "cc0-a": {
       "file": "assets/animations/cc0-base-a.glb",
       "url": "https://poly.pizza/m/9kF7eTDbhO",
@@ -21,15 +27,35 @@
     }
   },
   "clips": [
+    {"id": "idle.happy", "section": "P1", "group": "Standing", "title": "Standing idle, cheerful", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "idle.shift", "section": "P1", "group": "Standing", "title": "Standing idle, weight shift", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "turn.left", "section": "P1", "group": "Locomotion", "title": "Turn left on the spot", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "turn.right", "section": "P1", "group": "Locomotion", "title": "Turn right on the spot", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.cross.down", "section": "P1", "group": "Sitting", "title": "Down to the floor (hand-made blend)", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.cross.up", "section": "P1", "group": "Sitting", "title": "Up from the floor (hand-made blend)", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.drink", "section": "P1", "group": "Sitting", "title": "Drinking while seated (bonfire chai)", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.clap", "section": "P1", "group": "Sitting", "title": "Seated clap, high", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.clap.gentle", "section": "P1", "group": "Sitting", "title": "Seated clap, soft", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.clap.quick", "section": "P1", "group": "Sitting", "title": "Seated clap, quick", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.laugh", "section": "P1", "group": "Sitting", "title": "Seated laugh", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.talk", "section": "P1", "group": "Sitting", "title": "Seated talk", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.talk.crossed", "section": "P1", "group": "Sitting", "title": "Seated talk, leg crossed", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.talk.lean", "section": "P1", "group": "Sitting", "title": "Seated talk, leaning", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.point", "section": "P1", "group": "Sitting", "title": "Seated pointing", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.cheer", "section": "P1", "group": "Sitting", "title": "Seated fist pump", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "sit.cheer.stand", "section": "P1", "group": "Sitting", "title": "Jumps up from the seat and cheers", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "talk.b", "section": "P1", "group": "Expressions", "title": "Talking, hand on hip", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "bow", "section": "P1", "group": "Greetings", "title": "Formal bow", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
+    {"id": "celebrate", "section": "P1", "group": "Expressions", "title": "Standing cheer", "kind": "clip", "source": "mixamo", "status": "ready-for-review", "quality": ""},
     {
       "id": "idle",
       "section": "P1",
       "group": "Standing",
       "title": "Standing idle",
       "kind": "clip",
-      "source": "cc0-a",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "CC0 mocap-style idle; breathing layer adds chest and shoulder rise",
+      "quality": "Mixamo Breathing Idle",
       "mixamo": "Breathing Idle"
     },
     {
@@ -59,9 +85,9 @@
       "group": "Locomotion",
       "title": "Walk",
       "kind": "clip",
-      "source": "cc0-a",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "foot speed measured per body; foot.plant markers",
+      "quality": "Mixamo Walking (men) / Female Walk (women)",
       "mixamo": "Walking (in place)"
     },
     {
@@ -81,9 +107,9 @@
       "group": "Locomotion",
       "title": "Run",
       "kind": "clip",
-      "source": "cc0-a",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "",
+      "quality": "Mixamo Jogging",
       "mixamo": "Jogging (in place)"
     },
     {
@@ -113,9 +139,9 @@
       "group": "Sitting",
       "title": "Sit down on a chair",
       "kind": "clip",
-      "source": "cc0-a",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "",
+      "quality": "Mixamo Stand To Sit",
       "mixamo": "Stand To Sit"
     },
     {
@@ -124,9 +150,9 @@
       "group": "Sitting",
       "title": "Sitting idle (chair)",
       "kind": "clip",
-      "source": "cc0-a",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "",
+      "quality": "Mixamo Sitting Idle",
       "mixamo": "Sitting Idle"
     },
     {
@@ -135,9 +161,9 @@
       "group": "Sitting",
       "title": "Stand up",
       "kind": "clip",
-      "source": "cc0-a",
-      "status": "needs-mixamo",
-      "quality": "sit-down played backwards: acceptable stand-in, weight shift is not quite right",
+      "source": "mixamo",
+      "status": "ready-for-review",
+      "quality": "Mixamo Sit To Stand",
       "mixamo": "Sit To Stand"
     },
     {
@@ -154,11 +180,11 @@
       "id": "sit.cross",
       "section": "P1",
       "group": "Sitting",
-      "title": "Sitting cross-legged (carpet, cushion)",
+      "title": "Sitting on the floor, one knee up (carpet, cushion)",
       "kind": "clip",
-      "source": "own",
-      "status": "draft",
-      "quality": "additive on sitting idle: hips to the floor, knees out, shins crossed; the transition down to the floor needs Mixamo",
+      "source": "mixamo",
+      "status": "ready-for-review",
+      "quality": "Mixamo Sitting Idle (2), floor",
       "mixamo": "Sitting (cross-legged / on ground), Stand To Sit (ground)"
     },
     {
@@ -167,9 +193,9 @@
       "group": "Greetings",
       "title": "Wave hello",
       "kind": "clip",
-      "source": "own",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "",
+      "quality": "Mixamo Waving",
       "mixamo": "Waving"
     },
     {
@@ -198,9 +224,9 @@
       "group": "Expressions",
       "title": "Clapping",
       "kind": "clip",
-      "source": "own",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "hands.clap markers",
+      "quality": "Mixamo Clapping",
       "mixamo": "Clapping"
     },
     {
@@ -209,9 +235,9 @@
       "group": "Expressions",
       "title": "Laughing",
       "kind": "clip",
-      "source": "own",
-      "status": "draft",
-      "quality": "body only; a real laugh needs a face (blendshapes)",
+      "source": "mixamo",
+      "status": "ready-for-review",
+      "quality": "Mixamo Laughing",
       "mixamo": "Laughing"
     },
     {
@@ -220,9 +246,9 @@
       "group": "Conversation",
       "title": "Talking with hand gestures",
       "kind": "clip",
-      "source": "own",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "loop with alternating open-palm gestures",
+      "quality": "Mixamo Talking (1)",
       "mixamo": "Talking (2-3 variants)"
     },
     {
@@ -231,9 +257,9 @@
       "group": "Conversation",
       "title": "Listening and nodding",
       "kind": "clip",
-      "source": "own",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": ""
+      "quality": "Mixamo Head Nod Yes"
     },
     {
       "id": "drink.cup",
@@ -241,9 +267,9 @@
       "group": "Everyday",
       "title": "Drinking chai or coffee",
       "kind": "clip",
-      "source": "own",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "kulhad in the right hand; cup.sip marker",
+      "quality": "Mixamo Drinking",
       "mixamo": "Drinking"
     },
     {
@@ -252,9 +278,9 @@
       "group": "Everyday",
       "title": "Pointing towards a place",
       "kind": "clip",
-      "source": "own",
+      "source": "mixamo",
       "status": "ready-for-review",
-      "quality": "index finger only: the test bodies have thumb + index bones",
+      "quality": "Mixamo Pointing",
       "mixamo": "Pointing"
     },
     {

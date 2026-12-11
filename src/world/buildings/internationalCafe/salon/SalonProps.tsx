@@ -1,11 +1,12 @@
 import { useEffect, useMemo } from 'react';
-import { useLoader } from '@react-three/fiber';
+import { useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { SALON_PROPS, balconyPlacements, type Placement } from '../../../config/cafeSalon';
 import { indoorMaterial, type IndoorUniforms } from './indoorLight';
 import { local } from './build';
+import { sharedKtx2Loader } from '../../../../materials/ktx2';
 
 const url = (id: string) => `${import.meta.env.BASE_URL}assets/models/props/${id}.glb`;
 
@@ -41,7 +42,8 @@ export type Footprint = { u: number; v: number; w: number; d: number; turn: numb
 export function SalonProps({ env, uniforms, onFootprints }: { env: THREE.Texture | null; uniforms: IndoorUniforms; onFootprints?: (f: Footprint[]) => void }) {
   const list = useMemo(() => salonPlacements(), []);
   const ids = useMemo(() => [...new Set(list.map((p) => p.model))], [list]);
-  const gltfs = useLoader(GLTFLoader, ids.map(url), (loader) => { (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
+  const gl = useThree((s) => s.gl);
+  const gltfs = useLoader(GLTFLoader, ids.map(url), (loader) => { (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(sharedKtx2Loader(gl)); });
 
   const { meshes, footprints } = useMemo(() => {
     const out: THREE.InstancedMesh[] = [];

@@ -36,7 +36,7 @@ export class StreamAudio {
 
   private assetRoot: string;
 
-  constructor(cfg: StreamConfig, samples: Sample[], assetRoot = '/assets/') {
+  constructor(cfg: StreamConfig, samples: Sample[], assetRoot = `${import.meta.env.BASE_URL}assets/`) {
     this.assetRoot = assetRoot;
     this.sources = cfg.sounds.map((s) => { const p = sampleAtU(samples, s.u); return { x: p.x, z: p.z, radius: s.radius, gain: s.gain }; });
     this.files = cfg.sounds.map((s) => s.file);

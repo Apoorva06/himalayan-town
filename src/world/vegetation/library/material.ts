@@ -33,6 +33,8 @@ export const vegUniforms = {
 
 const NOISE = /* glsl */ `
 float vegHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// a hash without sines: the sine one loses its precision at screen-pixel sizes and draws a regular dotted crosshatch
+float vegDither(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float vegNoise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   vec2 u = f * f * (3.0 - 2.0 * f);
@@ -136,7 +138,8 @@ const NEAR_FADE = /* glsl */ `
 #ifdef VEG_FOLIAGE
   {
     float camDist = length(vVegWorld - cameraPosition);
-    if (camDist < uNearFade && vegHash(gl_FragCoord.xy) > (camDist - 0.3) / max(uNearFade - 0.3, 0.01)) discard;
+    // a short fade (from two thirds of the distance): a wide one left whole branches half see-through, a screen of dots
+    if (camDist < uNearFade && vegDither(gl_FragCoord.xy) > (camDist / uNearFade - 0.65) / 0.35) discard;
   }
 #endif
 `;

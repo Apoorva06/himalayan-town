@@ -46,19 +46,50 @@ function load(url: string, colour: boolean): THREE.Texture {
     t.needsUpdate = true;
     onLoaded();
   };
+  // materials keep a reference to the returned texture, or a clone of it with their own tiling: every clone made before
+  // the picture has arrived is remembered and updated with it. Until then a clone's needsUpdate is ignored (a compressed
+  // texture with no mipmaps cannot be uploaded: it threw in the town, and the clone stayed empty for good)
+  const compressed = url.endsWith('.ktx2');
+  if (compressed && !ktx2) throw new Error('initTextures() first');
+  let loaded = false;
+  const clones: THREE.Texture[] = [];
+  const follow = (t: THREE.Texture) => {
+    const clone = t.clone;
+    t.clone = function (this: THREE.Texture) {
+      const c = clone.call(this);
+      if (loaded) return c;
+      Object.defineProperty(c, 'needsUpdate', { configurable: true, set: () => {} });
+      clones.push(c);
+      follow(c);
+      return c;
+    } as typeof t.clone;
+  };
+  const arrived = (t: THREE.Texture) => {
+    loaded = true;
+    for (const c of clones) {
+      if (compressed) {
+        const from = t as THREE.CompressedTexture;
+        Object.assign(c, { image: from.image, mipmaps: from.mipmaps, format: from.format, type: from.type,
+          generateMipmaps: false, minFilter: from.minFilter, magFilter: from.magFilter });
+      }
+      delete (c as { needsUpdate?: boolean }).needsUpdate;
+      c.needsUpdate = true;
+    }
+    done(t);
+  };
   let texture: THREE.Texture;
-  if (url.endsWith('.ktx2')) {
-    if (!ktx2) throw new Error('initTextures() first');
-    // placeholder until transcoded; materials keep a reference, so the content is copied in on load
+  if (compressed) {
+    // placeholder until transcoded; the content is copied in on load
     texture = new THREE.CompressedTexture([], 1, 1);
-    ktx2.load(url, (loaded) => {
-      Object.assign(texture, { image: loaded.image, mipmaps: loaded.mipmaps, format: loaded.format, type: loaded.type,
-        generateMipmaps: false, minFilter: loaded.minFilter, magFilter: loaded.magFilter });
-      done(texture);
+    ktx2!.load(url, (from) => {
+      Object.assign(texture, { image: from.image, mipmaps: from.mipmaps, format: from.format, type: from.type,
+        generateMipmaps: false, minFilter: from.minFilter, magFilter: from.magFilter });
+      arrived(texture);
     });
   } else {
-    texture = new THREE.TextureLoader().load(url, done);
+    texture = new THREE.TextureLoader().load(url, arrived);
   }
+  follow(texture);
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   texture.anisotropy = anisotropy;

@@ -12,7 +12,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { createEmissiveMaterial, createTownMaterial, initLibraryTextures } from '../../../materials';
 import { DEG, GARDEN, resolveGarden, routeDistance, type GardenConfig, type LayoutSlot, type ResolvedGarden } from '../../config/whisperingGarden';
@@ -96,10 +96,8 @@ function useMaterials() {
   }, [gl]);
 }
 
-let ktx2: KTX2Loader | null = null;
 function propLoader(gl: THREE.WebGLRenderer) {
-  ktx2 ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
-  return new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
+  return new GLTFLoader().setKTX2Loader(sharedKtx2Loader(gl)).setMeshoptDecoder(MeshoptDecoder);
 }
 
 /** A library prop, scaled to a target width (metres), base on y 0. */
@@ -285,8 +283,7 @@ export function WhisperingGarden({ position = [0, 0, 0], rotationY = 0, slots, g
     let live = true;
     const fallback = () => { const c = document.createElement('canvas'); drawSign(c, variant); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
     setSignTex(fallback());
-    ktx2 ??= new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(gl);
-    ktx2.loadAsync(`${BASE}assets/${cfg.sign.textures[variant]}`).then((t) => { if (!live) return; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; setSignTex(t); }).catch(() => { /* live drawing stays */ });
+    sharedKtx2Loader(gl).loadAsync(`${BASE}assets/${cfg.sign.textures[variant]}`).then((t) => { if (!live) return; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; setSignTex(t); }).catch(() => { /* live drawing stays */ });
     return () => { live = false; };
   }, [variant, gl, cfg]);
   const face = signFace(cfg);

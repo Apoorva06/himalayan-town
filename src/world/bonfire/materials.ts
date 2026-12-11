@@ -16,7 +16,7 @@
  * - smoke: instanced soft wisps (noise, not discs), rising, bending downwind, spreading and thinning.
  */
 import * as THREE from 'three';
-import { NATURAL_GROUND_GLSL, naturalGroundUniforms } from '../terrain/naturalGround';
+import { NATURAL_GROUND_GLSL, naturalGroundUniforms, withSnowLight } from '../terrain/naturalGround';
 import { animUniforms } from '../../anim/town';
 
 const wrap = (t: THREE.Texture) => { const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
@@ -299,11 +299,11 @@ export function groundMaterial(load: MapLoader, glow: FireGlow, g: GroundSetup):
   const maps: [keyof typeof u, string, 'color' | 'orm'][] = [['uSnow', 'snow', 'color'], ['uForest', 'ground-forest', 'color'], ['uRock', 'stone-rustic', 'color'], ['uMacro', 'macro-variation', 'orm'], ['uPaved', 'rock-surface', 'color']];
   for (const [k, set, role] of maps) load(set, role).then((t) => { (u[k] as { value: THREE.Texture }).value = wrap(t); }).catch(() => {});
   load('straw', 'color').then((t) => { ng.uStraw.value = wrap(t); }).catch(() => {});
-  load('snow', 'normal').then((t) => { const c = wrap(t); m.normalMap = c; m.normalScale.setScalar(0.6); m.needsUpdate = true; }).catch(() => {}); // as the town's field
+  // no tiled snow normal map: the snow's relief is procedural (naturalGround.ts ngSnowSlope), so it never repeats
   m.onBeforeCompile = (s) => {
     addGlow(s, glow);
     Object.assign(s.uniforms, u, ng);
-    s.vertexShader = s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = vec2(position.x, -position.z) / 3.0;\n#endif');
+    s.vertexShader = s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = (modelMatrix * vec4(position, 1.0)).xz / 3.2;\n#endif');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 uniform sampler2D uSnow, uForest, uRock, uMacro, uPaved; uniform vec4 uRadii; uniform float uTrampled; uniform vec2 uPool;
 ${NATURAL_GROUND_GLSL}`)
@@ -317,12 +317,13 @@ float wob = (bfFbm(wp * 1.3) - 0.5);
 vec2 guvE = (wp - uGroundBox.xy) / uGroundBox.zw;
 vec4 gcls = texture2D(uClasses, guvE);
 float edge = smoothstep(uRadii.x * 0.66, uRadii.x * 0.9, fd + wob * 1.2); // fully the town's field before the rim
-vec3 town = texture2D(uSnow, vec2(wp.x, -wp.y) / 3.0).rgb * vec3(0.879, 0.888, 0.939); // the town field's #f1f2f8, linear
+vec3 town = ngSnowAlbedo(wp, 0.5, texture2D(uMacro, wp / 41.0).r); // the town field's shared lying snow (naturalGround.ts)
+float townW = 1.0 - gcls.a;
 if (gcls.a > 0.01) town = mix(town, texture2D(uPaved, wp / 2.2).rgb * vec3(0.584, 0.515, 0.462), gcls.a); // #c9beb5
 vec3 col = town;
 bool detail = edge < 0.999 && (fd < uTrampled + 2.0 || gcls.b > 0.01 || gcls.g > 0.01);
 if (detail) {
-  float macro = texture2D(uMacro, wp / 41.0).r * 0.6 + texture2D(uMacro, wp / 9.0).g * 0.4;
+  float macro = texture2D(uMacro, wp / 41.0).r * 0.6 + ngVN(mat2(0.8, -0.6, 0.6, 0.8) * wp / 9.0) * 0.4;
   vec3 rockT = texture2D(uRock, wp / 3.5).rgb * vec3(0.62, 0.62, 0.66);
   vec3 ng = naturalGround(wp, vec4(0.0), macro, rockT);
   // near the fire the snow has melted back: damp dark earth with needles and twigs, then soot and grey-white ash
@@ -346,10 +347,12 @@ if (detail) {
     ng = mix(ng, vec3(0.07, 0.065, 0.06), sootA * 0.6);
     float ashA = (1.0 - smoothstep(uRadii.w * 0.8, uRadii.z + wob * 0.3, fd)) * smoothstep(0.35, 0.75, bfFbm(wp * 9.0) + 0.25);
     ng = mix(ng, vec3(0.17, 0.165, 0.16) * (0.75 + 0.35 * bfN(wp * 40.0)), ashA * 0.75);
+    ngSnowW *= (1.0 - bare) * (1.0 - sootA) * (1.0 - ashA);
   }
   // the edge: becomes the town's plain snow field (same map, scale and tint), so the clearing has no outline
   col = mix(ng, town, edge);
-}
+  ngSnowW = mix(ngSnowW, townW, edge);
+} else { ngSnowW = townW; ngTilt -= ngSnowSlope(wp, 0.0) * townW; }
 // the very rim fades out over the town's own field (the two can never match exactly under every light)
 diffuseColor.a *= 1.0 - smoothstep(uRadii.x * 0.88, uRadii.x * 0.995, fd + wob * 0.5);
 float edgeK = 1.0 - edge;
@@ -357,9 +360,11 @@ diffuseColor.rgb *= col;`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 // the warm pool of firelight on the snow (moves with the flicker)
 float poolK = uPool.y * uFireGlow * (1.0 - smoothstep(0.0, uPool.x, fd)) * (1.0 - smoothstep(0.0, uPool.x, fd));
-totalEmissiveRadiance += (diffuseColor.rgb * mix(vec3(1.0), uFireCol, 0.7) * poolK * 0.5 + fireLight(normal, diffuseColor.rgb) * 0.3 * smoothstep(0.4, 1.4, fd)) * edgeK;`);
+totalEmissiveRadiance += (diffuseColor.rgb * mix(vec3(1.0), uFireCol, 0.7) * poolK * 0.5 + fireLight(normal, diffuseColor.rgb) * 0.3 * smoothstep(0.4, 1.4, fd)) * edgeK;`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + (viewMatrix * vec4(ngTilt.x, 0.0, ngTilt.y, 0.0)).xyz);');
+    s.fragmentShader = withSnowLight(s.fragmentShader, 'vWorld');
   };
-  m.customProgramCacheKey = () => `bonfire-ground-v2-${g.low ? 'low' : 'high'}`;
+  m.customProgramCacheKey = () => `bonfire-ground-v4-${g.low ? 'low' : 'high'}`;
   m.name = 'bonfire-ground';
   return m;
 }

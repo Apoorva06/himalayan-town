@@ -13,7 +13,7 @@ http://localhost:5202/?anim=gallery (dev only). Progress per item: `docs/animati
 | Quaternius "Animated Human" (poly.pizza/m/c3Ibh9I3udk) | idle.b, walk.b, run.b, work | CC0 1.0 | `public/assets/animations/cc0-base-b.glb` (clips only, 239 KB) | `anim-cc0-base-b` |
 | Hand-keyed (own work) | everything else (see PROGRESS.md) | own work | compiled at load from `src/anim/library/clips/*.ts` (no files) | `src/anim/library/manifest.json` |
 | Object animations (own work) | doors, kettles, bells, chimes, flowers, wish previews... | own work | `src/anim/gallery/objects.tsx` + `src/anim/life/` | `src/anim/library/manifest.json` |
-| Mixamo (Adobe terms) | pending: the user downloads (`MIXAMO_DOWNLOADS.md`) | `mixamo-adobe-terms`, embedded in GLB only | will be `public/assets/animations/mixamo-*.glb` | to add on arrival |
+| Mixamo (Adobe terms), 33 downloads of 11 Dec 2026 | 35 clips: walk (men's and women's), jog, turns, idles, chair and floor sitting, drinking, wave, clap, talk, laugh, nod, point, bow, cheer | `mixamo-adobe-terms`, motion only | `public/assets/animations/mixamo.glb` | `anim-mixamo` |
 
 Both CC0 files were downloaded from poly.pizza without a login on 4 Dec 2026. The two test bodies (the same CC0
 models, clips stripped) live in `src/anim/playground/assets/` and are loaded only by the dev gallery, so they are not
@@ -37,6 +37,8 @@ only to Patreon / itch.io (not verified as login-free, so not used).
    run clip's planted-foot speed, adds `foot.plant` markers at foot contacts, makes `stand.up` (the sit-down clip
    played backwards, until Mixamo's "Sit To Stand" arrives), builds the prop sockets, and plays a base clip plus an
    additive gesture layer with cross-fades. Characters of the same body share the compiled clips.
+
+**Mixamo clips** (11 Dec 2026): `tools/anim/mixamo_dump.py` (Blender) reads the FBX files, `tools/anim/pack_mixamo.mjs` packs them, `src/anim/library/mixamo.ts` fits them to each body at load (they replace the stand-ins of the same name). A seat clip can be asked for at a hip height, `sit.idle@55` = hips 55 cm up, and the legs are solved so the feet stay on the ground. The licence copy to keep: `assets-src/licences/2026-12-xx_mixamo-terms.pdf`.
 
 ## 3. State graph and transitions (`graph.ts`)
 Base states: `idle`, `walk`, `run`, `sit.chair`, `sit.sofa`, `sit.floor`. Walk / run choose by ground speed with

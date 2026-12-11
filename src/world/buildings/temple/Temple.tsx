@@ -10,6 +10,7 @@ import { getTextureSet } from '../../../playground/materials/textures';
 import { ANCHORS, BELL } from '../../config/temple';
 import { bellGeometry, buildTemple, pendantGeometry, type Part } from './build';
 import { glowTexture, panelTexture, scrollTexture } from './carving';
+import { sharedKtx2Loader } from '../../../materials/ktx2';
 
 /** Preview switches: `animate` false stills the lamp flicker for repeatable screenshots. */
 export const templeView = { animate: true };
@@ -122,7 +123,8 @@ function Bell({ at, material }: { at: THREE.Vector3; material: THREE.Material })
 
 /** Brass lanterns (shared CC0 model) hanging from the front corner posts, with a soft glow (no extra light). */
 function Lanterns({ spots, glow }: { spots: THREE.Vector3[]; glow: THREE.Texture }) {
-  const gltf = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}assets/models/props/lantern-brass.glb`, (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder); });
+  const gl = useThree((s) => s.gl);
+  const gltf = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}assets/models/props/lantern-brass.glb`, (l) => { (l as GLTFLoader).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(sharedKtx2Loader(gl)); });
   // scaled to 0.4 m tall, hung by its top
   const { model, height, scale } = useMemo(() => {
     const box = new THREE.Box3().setFromObject(gltf.scene);

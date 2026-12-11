@@ -70,7 +70,7 @@
       "ground": { "radius": 5.2, "bareRadius": 1.25, "trampledRadius": 3.0, "preset": "trail", "trail": "trail" },
       "seating": [
         { "id": "log_low", "kind": "log", "a": 172, "r": 1.85, "length": 1.25, "height": 0.36, "seats": 1 },
-        { "id": "bench_small", "kind": "bench", "a": 222, "r": 1.95, "length": 1.15, "height": 0.42, "seats": 2, "blanket": "gaddi" },
+        { "id": "bench_small", "kind": "bench", "a": 62, "r": 1.95, "length": 1.15, "height": 0.42, "seats": 2, "blanket": "gaddi" },
         { "id": "rock_flat", "kind": "stone", "a": 268, "r": 1.95, "height": 0.36, "seats": 1 },
         { "id": "log_split", "kind": "halfLog", "a": 118, "r": 1.85, "length": 1.0, "height": 0.36, "seats": 1 },
         { "id": "rock_mossy", "kind": "stone", "a": 312, "r": 1.95, "height": 0.4, "seats": 1, "moss": true }

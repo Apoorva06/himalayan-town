@@ -10,6 +10,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { create } from 'zustand';
 import { input, player } from '../../player/input';
+import { groundHeight } from '../../physics/ground';
 import { gesture, nearestSeat, occupantOf, playerSeat, registerSeats, sit, stand, unregisterSeats, type Gesture, type Seat } from '../../player/seat';
 import { cancelWalk, currentTarget, walkTo } from '../../nav/walkHelp';
 import type { FireLayout } from './config';
@@ -27,7 +28,7 @@ const allLocal = new Map<string, Seat>();
 
 export { seatsOf };
 
-export function SeatInteraction({ layouts, groundY = 0 }: { layouts: FireLayout[]; groundY?: number }) {
+export function SeatInteraction({ layouts }: { layouts: FireLayout[] }) {
   const seats = useMemo(() => seatsOf(layouts), [layouts]);
   const { gl, camera } = useThree();
   useEffect(() => {
@@ -65,7 +66,7 @@ export function SeatInteraction({ layouts, groundY = 0 }: { layouts: FireLayout[
       let best: Seat | null = null, bd = Infinity;
       const c = new THREE.Vector3();
       for (const s of seats) {
-        c.set(s.x, groundY + s.height * 0.7, s.z);
+        c.set(s.x, groundHeight(s.x, s.z) + s.height * 0.7, s.z);
         if (ray.ray.distanceSqToPoint(c) < 0.45 * 0.45) { const d = c.distanceTo(camera.position); if (d < bd && d < 40) { bd = d; best = s; } }
       }
       if (!best || occupantOf(best.id)) return;
@@ -80,7 +81,7 @@ export function SeatInteraction({ layouts, groundY = 0 }: { layouts: FireLayout[
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointerup', onUp);
     return () => { el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointerup', onUp); };
-  }, [gl, camera, ray, seats, groundY]);
+  }, [gl, camera, ray, seats]);
 
   useFrame(() => {
     // a pending sit (tapped seat): cancelled by manual input or a new walk; done on arrival

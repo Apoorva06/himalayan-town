@@ -95,13 +95,17 @@ export function roomAt(rooms: Room[], x: number, z: number): Room | null {
   return null;
 }
 
+/** Tree trunks as camera solids (walkers have the circles already): the camera may look past one, never stand in it. */
+export const trunkPosts = (circles: Circle[]): OrientedBox[] =>
+  circles.filter((c) => c.trunk).map((c) => ({ x: c.x, z: c.z, hw: c.r * 0.7, hd: c.r * 0.7, rot: 0, rounded: true, top: 9, cameraOnly: true, post: true }));
+
 /** The camera may not be inside any building box (below its top), nor inside a camera-only blocker (pure). */
 export function townCameraSolid(boxes: OrientedBox[], x: number, y: number, z: number, margin = 0.3, sight = false): boolean {
   for (const o of boxes) {
     if (y < (o.bottom ?? 0) - 0.1 || y > (o.top ?? 9) + 0.1) continue;
     // a slender column or post (under 0.6 m across) may stand between the visitor and the camera without pulling the camera
     // in to the head (the Kashmiri hall's columns: a one-frame snap to the eyes); the camera itself still keeps clear of it
-    if (sight && o.hw < 0.3 && o.hd < 0.3) continue;
+    if (sight && (o.post || (o.hw < 0.3 && o.hd < 0.3))) continue;
     if (obbDistance(o, x, z) < margin) return true;
   }
   return false;

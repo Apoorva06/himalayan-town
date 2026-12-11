@@ -4,16 +4,21 @@
  *
  * Before: 4.5 m/s walking and 8 m/s running (about 3x natural), with instant starts and stops. Approved: a brisk but
  * believable 2.4 m/s walk and 5 m/s run (arrival to the square in about 17 s), easing in and out.
+ * 11 Dec 2026 (user): no running on screen. The faster pace (Shift, or the joystick pushed to its edge) is a brisk walk
+ * the legs can match without sliding: 3.2 m/s.
  */
 export const MOVEMENT = {
   /** metres per second */
   walk: 2.4,
-  run: 5.0,
+  /** the faster pace: a brisk walk, not a run */
+  run: 3.2,
   /** walking backwards, as a fraction of the walking speed */
   backwards: 0.6,
   /** seconds to reach full speed from standing, and to stop from full speed */
   accelerate: 0.25,
   decelerate: 0.15,
+  /** seconds to change between the walk and the brisk walk */
+  paceChange: 0.35,
   /** turning: radians per second at full key press (2.0 = 115 degrees a second) and seconds to reach it */
   turnRate: 2.0,
   turnEase: 0.12,

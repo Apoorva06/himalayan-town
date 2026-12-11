@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
+import { sharedKtx2Loader } from '../../materials/ktx2'
 import { VEG_CATALOGUE, VEG_SETTINGS } from '../../world/vegetation/library/catalogue'
 import { createVegMaterial } from '../../world/vegetation/library/material'
 import { animUniforms, townWind } from '../town'
@@ -16,7 +16,7 @@ import { swagAngle, swagGeometry, type SwagPath } from './swag'
 let atlasPromise: Promise<THREE.Texture> | null = null
 function loadAtlas(renderer: THREE.WebGLRenderer): Promise<THREE.Texture> {
   if (!atlasPromise) {
-    const ktx2 = new KTX2Loader().setTranscoderPath('/node_modules/three/examples/jsm/libs/basis/').detectSupport(renderer)
+    const ktx2 = sharedKtx2Loader(renderer)
     atlasPromise = ktx2.loadAsync(`${import.meta.env.BASE_URL}assets/${VEG_CATALOGUE.atlas.file}.ktx2`).then((t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.flipY = false
       t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy())
