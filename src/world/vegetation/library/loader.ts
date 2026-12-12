@@ -60,12 +60,10 @@ export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: 
   };
   const atlasUrl = `${base}assets/${VEG_CATALOGUE.atlas.file}.ktx2`;
   void fetchSize(atlasUrl);
-  const atlas = await ktx2.loadAsync(atlasUrl);
-  atlas.colorSpace = THREE.SRGBColorSpace;
-  atlas.flipY = false;
-  atlas.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-  const foliage = createVegMaterial('foliage', { map: atlas, alphaTest: VEG_SETTINGS.foliage.alphaTest });
-
+  // load time (12 Dec 2026): the atlas, the bark sets and every species' model are fetched at once. They used to wait for
+  // one another (atlas, then its transcode, then the cone bark, then the models), so the trees' models only started
+  // downloading seconds later and the town's reveal waited for them. Same files, same materials, same result.
+  const atlasP = ktx2.loadAsync(atlasUrl);
   const bark = new Map<string, THREE.MeshStandardMaterial>();
   const barkFor = async (name: string, set: string | null, tint: string) => {
     if (bark.has(name)) return bark.get(name)!;
@@ -80,16 +78,30 @@ export async function loadVegetation(renderer: THREE.WebGLRenderer, speciesIds: 
     }
     return m;
   };
-  // pine cones and chinar seed balls: pine bark, darker and warmer
-  const cone = await barkFor('cone', 'bark-pine', '#8a6a4e');
+  // pine cones and chinar seed balls: pine bark, darker and warmer (registered first, as before)
+  const coneP = barkFor('cone', 'bark-pine', '#8a6a4e');
+  const started = new Map(speciesIds.map((sid) => {
+    const sp = VEG_CATALOGUE.species[sid];
+    if (!sp) return [sid, null] as const;
+    const url = `${base}assets/${sp.file}`;
+    void fetchSize(url);
+    const all = Promise.all([loader.loadAsync(url), ...Object.entries(sp.materials).map(([n, m]) => barkFor(n, m.set, m.tint))]);
+    all.catch(() => {}); // awaited below; this only keeps an early failure from being reported as unhandled
+    return [sid, all] as const;
+  }));
+  const atlas = await atlasP;
+  atlas.colorSpace = THREE.SRGBColorSpace;
+  atlas.flipY = false;
+  atlas.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const foliage = createVegMaterial('foliage', { map: atlas, alphaTest: VEG_SETTINGS.foliage.alphaTest });
+  const cone = await coneP;
 
   const items = new Map<string, LoadedItem>();
   await Promise.all(speciesIds.map(async (sid) => {
     const sp = VEG_CATALOGUE.species[sid];
-    if (!sp) return;
-    const url = `${base}assets/${sp.file}`;
-    void fetchSize(url);
-    const [gltf] = await Promise.all([loader.loadAsync(url), ...Object.entries(sp.materials).map(([n, m]) => barkFor(n, m.set, m.tint))]);
+    const loading = started.get(sid);
+    if (!sp || !loading) return;
+    const [gltf] = await loading;
     for (const item of sp.items) {
       const lods = item.nodes.map((nodeName) => {
         const node = gltf.scene.getObjectByName(nodeName);

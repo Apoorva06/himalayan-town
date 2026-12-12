@@ -13,15 +13,32 @@ const CROSSFADE_S = 1.2;
 function seamless(ctx: BaseAudioContext, buf: AudioBuffer): AudioBuffer {
   const fade = Math.min(Math.floor(CROSSFADE_S * buf.sampleRate), Math.floor(buf.length / 3));
   const out = ctx.createBuffer(buf.numberOfChannels, buf.length - fade, buf.sampleRate);
+  const [fadeIn, fadeOut] = fadeCurves(fade);
   for (let ch = 0; ch < buf.numberOfChannels; ch++) {
     const src = buf.getChannelData(ch), dst = out.getChannelData(ch);
     dst.set(src.subarray(0, buf.length - fade));
-    for (let i = 0; i < fade; i++) {
-      const t = i / fade;
-      dst[i] = src[i] * Math.sin(t * Math.PI / 2) + src[buf.length - fade + i] * Math.cos(t * Math.PI / 2);
-    }
+    const tail = buf.length - fade;
+    for (let i = 0; i < fade; i++) dst[i] = src[i] * fadeIn[i] + src[tail + i] * fadeOut[i];
   }
   return out;
+}
+
+/**
+ * The equal-power crossfade's two curves for a fade length, computed once and shared by every channel and loop (stutter
+ * pass, 11 Dec 2026: the per-sample sine and cosine of every loop held the main thread for ~60 ms, ~240 ms on a slow
+ * phone, right as the first walk started). Same values as before (Math.sin and Math.cos of the same arguments).
+ */
+const curves = new Map<number, [Float64Array, Float64Array]>();
+/** Each loop is prepared in its own task (decodes finishing together no longer add up into one long main-thread stall). */
+const nextTask = () => new Promise<void>((r) => setTimeout(r, 0));
+function fadeCurves(fade: number): [Float64Array, Float64Array] {
+  let c = curves.get(fade);
+  if (!c) {
+    const a = new Float64Array(fade), b = new Float64Array(fade);
+    for (let i = 0; i < fade; i++) { const t = i / fade; a[i] = Math.sin(t * Math.PI / 2); b[i] = Math.cos(t * Math.PI / 2); }
+    curves.set(fade, (c = [a, b]));
+  }
+  return c;
 }
 
 export class StreamAudio {
@@ -58,7 +75,7 @@ export class StreamAudio {
         buffers.set(file, fetch(this.assetRoot + file).then((r) => r.arrayBuffer()).then((data) => {
           this.status.bytes += data.byteLength;
           return ctx.decodeAudioData(data);
-        }).then((b) => { this.status.loaded += 1; return seamless(ctx, b); }).catch(() => { this.status.failed += 1; return null; }));
+        }).then((b) => { this.status.loaded += 1; return nextTask().then(() => seamless(ctx, b)); }).catch(() => { this.status.failed += 1; return null; }));
       }
       return buffers.get(file)!;
     };

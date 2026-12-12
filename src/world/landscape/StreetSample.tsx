@@ -40,6 +40,12 @@ const vegReadyP = new Promise<void>((r) => { resolveVeg = r; });
 export const vegetationReady = (ms = 90000) => Promise.race([vegReadyP, new Promise<void>((r) => setTimeout(r, ms))]);
 if (typeof window !== 'undefined') (window as unknown as { __street?: unknown }).__street = sampleStats;
 
+/** Starts loading the library's models for these placements now (load time, 12 Dec 2026: the town asks before its first,
+ * long render, so the downloads run during it). The same species list Vegetation computes; Vegetation then reuses it. */
+export function prefetchVegetation(gl: THREE.WebGLRenderer, placements: () => Placement[]): void {
+  libOnce ??= loadVegetation(gl, [...new Set(placements().map((p) => p.item.split('_')[0]))]);
+}
+
 /** The library's plants as one instanced field (placements: the town's or the sample's). */
 export function Vegetation({ placements, name = 'street-sample-vegetation' }: { placements: () => Placement[]; name?: string }) {
   const gl = useThree((s) => s.gl);

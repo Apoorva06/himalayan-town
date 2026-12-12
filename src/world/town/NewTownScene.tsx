@@ -14,7 +14,7 @@ import { libraryTextureStats } from '../../materials/textureCache';
 import { initTextures as initPlaygroundTextures, setTextureVariant } from '../../playground/materials/textures';
 import { loadVenue, mountedVenues, VENUE_IDS, venueMountedAt } from './venues';
 import { DECODER_PATH, initHouseLoaders, loadedHouses } from './houseAssets';
-import { NewTown, townStats } from './NewTown';
+import { NewTown, prefetchTown, townStats } from './NewTown';
 import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
@@ -117,7 +117,8 @@ export function NewTownScene() {
     // just turns it on for the town the way the Gallery already does for its "rich" comparison variant.
     initPlaygroundTextures(gl, () => {});
     setTextureVariant('ktx2');
-    loadTerrain().then(() => setReady(true)); // W01: the heights are in before anything is placed (no-op when flat)
+    // W01: the heights are in before anything is placed (no-op when flat); then the town's downloads start at once (load time)
+    loadTerrain().then(() => { prefetchTown(gl); setReady(true); });
   }, [gl]);
   if (!ready) return null;
   return (

@@ -49,7 +49,7 @@ import { TownStream } from './TownStream';
 import { cafeBridgeDeck, onCafeBridge, streamBlocks } from './streamGround';
 import { HouseBatches } from './HouseBatches';
 import { Greybox } from './Greybox';
-import { loadShopKit, loadVenue, shopCollision, shopLight, ShopSlot, Venue, venueGate, venuesMounted, VENUE_IDS, type LoadedVenue, type ShopKit } from './venues';
+import { loadShopKit, loadVenue, mountedVenues, shopCollision, shopLight, ShopSlot, Venue, venueGate, venuesMounted, VENUE_IDS, type LoadedVenue, type ShopKit } from './venues';
 import { loadHouse } from './houseAssets';
 import { preloadLooks } from './lookMaterials';
 import type { HouseModel } from './layout';
@@ -65,7 +65,7 @@ import { useSettings } from '../../app/settings/store';
 import { TerrainWalls } from '../terrain/TerrainWalls';
 // landscape integration (6 Dec 2026): the representative street section, behind &street=1
 import { streetSample, streetSampleOn } from '../landscape/sample';
-import { StreetSample, Vegetation, sampleWalls, vegetationReady } from '../landscape/StreetSample';
+import { StreetSample, Vegetation, prefetchVegetation, sampleWalls, vegetationReady } from '../landscape/StreetSample';
 import { townPlacements, townTrunks, townVegetationOff } from '../landscape/townVegetation';
 // town-wide vegetation (8 Dec 2026): on with the terrain; it replaces the old cone forest (&veg=0 brings that back)
 const townVegOn = terrainOn && !townVegetationOff;
@@ -136,6 +136,9 @@ export const townStats = { trees: currentTrees.length, treesRemoved: TREES.lengt
 
 /** Venues further than this from the arrival are prepared after the town is shown (load time L2). */
 const FAR_FROM_ARRIVAL = 60;
+/** The longest the reveal waits for the far venues once everything else is in (load time, 12 Dec 2026). They are fetched
+ * first, so normally they are already in; this only guards against a venue that never arrives. */
+const FAR_WAIT_MS = 45000;
 
 /** Building heights for the camera (it stays out of them; walkers use the same boxes in 2D). */
 const CAMERA_TOP: Record<string, number> = { tower_a: 16, house_2f_a: 10, farmhouse_garden: 9, cottage_a: 7, granary_a: 5 };
@@ -290,6 +293,47 @@ function GreyboxAt({ b }: { b: TownBuilding }) {
 }
 
 /**
+ * Whether every picture under root has arrived (load time, 12 Dec 2026). A compressed texture still waiting for its data
+ * has no mip levels, and a clone of one (the temple's stone, lighten.ts) is already marked for upload: drawn now, three.js
+ * throws on it. A far venue is shown only once this holds.
+ */
+function picturesIn(root: THREE.Object3D): boolean {
+  let ready = true;
+  root.traverse((o) => {
+    if (!ready) return;
+    const m0 = (o as THREE.Mesh).material;
+    if (!m0) return;
+    for (const m of Array.isArray(m0) ? m0 : [m0]) {
+      for (const v of Object.values(m)) {
+        const t = v as THREE.CompressedTexture | null;
+        if (t?.isTexture && (t.image == null || (t.isCompressedTexture && !t.mipmaps?.length))) { ready = false; return; }
+      }
+    }
+  });
+  return ready;
+}
+/** Resolves when picturesIn(root) holds, or after ms. */
+async function picturesReady(root: THREE.Object3D, ms: number): Promise<void> {
+  const end = performance.now() + ms;
+  while (!picturesIn(root) && performance.now() < end) await new Promise((r) => setTimeout(r, 250));
+}
+
+/**
+ * Load time (12 Dec 2026): starts the town's downloads as soon as the terrain is in, before the town's first render (which
+ * takes 2+ s of building on the main thread). The same calls the town makes when it mounts (each is loaded once and
+ * shared), only earlier, so the network works while the page builds. Nothing is shown by it.
+ */
+export function prefetchTown(gl: THREE.WebGLRenderer): void {
+  for (const m of new Set(INITIAL_BUILDINGS.filter((b) => b.kind === 'house').map((b) => b.model as HouseModel))) void loadHouse(m);
+  void preloadLooks();
+  // the far venues first: they take longest to prepare (the Kashmiri hall's model and lightmap), and the reveal waits for them
+  const far = new Set(useTown.getState().buildings.filter((b) => b.venue && Math.hypot(b.x - SPAWN.x, b.z - SPAWN.z) > FAR_FROM_ARRIVAL).map((b) => b.venue!));
+  if (!OFF.has('venues')) for (const id of [...VENUE_IDS].sort((a, b) => Number(far.has(b)) - Number(far.has(a)))) void loadVenue(id);
+  void loadShopKit();
+  if (townVegOn) prefetchVegetation(gl, () => townPlacements(groundY));
+}
+
+/**
  * Keeps the town hidden until its house models, textures and venues are in, then compiles every shader once (in parallel
  * where the browser allows, with rendering paused) and shows it. Without this, each venue arriving with its own lights
  * made every material compile again: on the laptop's D3D11 driver that froze the page for minutes.
@@ -310,18 +354,44 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
     // load phases, timed for the load-time analysis (townStats.loadPhases, ms since the page started)
     const at = (name: string) => <T,>(v: T) => { townStats.loadPhases[name] = Math.round(performance.now()); return v; };
     townStats.loadPhases.revealStart = Math.round(started);
+    const farIds = far.map((b) => b.venue!);
     Promise.all([Promise.all(models.map(loadHouse)).then(at('houses')), preloadLooks().then(at('looks')), venuesMounted(25000, nearIds).then(at('venues')), loadShopKit().then(at('shops')), (townVegOn ? vegetationReady() : Promise.resolve()).then(at('vegetation'))])
+      // the far venues too, models and pictures, so that every building seen from the opening view is there when it shows
+      // (FAR_WAIT_MS caps it; only one still not in by then appears by itself later, as before)
+      .then(async () => {
+        const end = performance.now() + FAR_WAIT_MS;
+        await venuesMounted(FAR_WAIT_MS, farIds);
+        for (const id of farIds) {
+          const b = far.find((f) => f.venue === id);
+          const g = b && mountedVenues.has(id) ? scene.getObjectByName(`venue-${b.id}`) : undefined;
+          if (g) await picturesReady(g, Math.max(0, end - performance.now()));
+        }
+      })
+      .then(at('farVenues'))
       .then(() => new Promise((r) => setTimeout(r, 300))) // two frames for the batches and venue boundaries to commit
       .then(async () => {
         if (!live || !group.current) return;
         setFrameloop('never');
+        // far venues already in (models and pictures) are shown with the town (their shaders are compiled with it, below)
+        for (const b of far) {
+          const g = mountedVenues.has(b.venue!) ? scene.getObjectByName(`venue-${b.id}`) : undefined;
+          if (g && picturesIn(g)) { g.visible = true; venueGate.deferred.delete(b.id); }
+        }
         townStats.transmissionStripped += prepareLibraryProp(group.current);
         stabiliseMaterials(group.current, ANISO(gl), PARAMS.get("a2c") === "1"); // edges and textures against shimmer
         matchLyingSnow(group.current, LOW_SNOW); // the venues' own snow as the ground's one lying snow, before compiling
         director.collect(group.current);
-        group.current.visible = true;
         at('compileStart')(0);
-        await compileForFrame(gl, scene, camera);
+        // load time (12 Dec 2026): the town is made visible only for the instant the shader list is taken (synchronously),
+        // so the programs are built with its own lights as at draw time, and stays hidden while the driver compiles them.
+        // R3F still draws one or two frames after 'never': with the town visible, such a frame waited for each of its
+        // programs in turn on the page's thread (a 7-9 s freeze, measured), which also kept the driver from compiling them
+        // side by side. All programs are still ready before the town shows: compiling after the reveal was measured to
+        // freeze the picture for 5-6 s on the laptop's driver (it compiles on the thread that also presents the frames).
+        group.current.visible = true;
+        const all = compileForFrame(gl, scene, camera);
+        group.current.visible = false;
+        await all;
         at('compiled')(0);
         townStats.revealMs = Math.round(performance.now() - started);
       })
@@ -330,10 +400,11 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
         if (!live) return;
         if (group.current) group.current.visible = true;
         setFrameloop('always');
-        useTown.setState({ revealed: true, distantPending: far.length });
-        // the far venues, one at a time: wait until mounted, compile hidden (with the town's lights), then show
+        const pending = far.filter((b) => venueGate.deferred.has(b.id));
+        useTown.setState({ revealed: true, distantPending: pending.length });
         (async () => {
-          for (const b of far) {
+          // the far venues not in yet, one at a time: wait until mounted, compile hidden (with the town's lights), then show
+          for (const b of pending) {
             await venuesMounted(60000, [b.venue!]);
             const g = scene.getObjectByName(`venue-${b.id}`);
             if (g && live) {
@@ -347,6 +418,7 @@ function useReveal(group: React.RefObject<THREE.Group | null>, director: LightDi
               g.traverse((o) => { if ((o as THREE.Mesh).isMesh || (o as THREE.Points).isPoints || (o as THREE.Sprite).isSprite) { masks.set(o, o.layers.mask); o.layers.set(31); } });
               g.visible = true;
               await compileForFrame(gl, g, camera, scene).catch(() => {});
+              await picturesReady(g, 20000); // not drawn before its pictures are in (see picturesIn)
               masks.forEach((m, o) => { o.layers.mask = m; });
             }
             venueGate.deferred.delete(b.id);
