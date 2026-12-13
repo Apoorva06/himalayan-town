@@ -19,7 +19,8 @@ import { houseStats } from './HouseBatches';
 import { useTown, type Light } from './store';
 import { PARAMS } from '../../app/testMode';
 import { loadTerrain, terrainOn } from '../terrain/terrain'; // W01 terrain hook
-import { WALK_HELP, walkHelpStats } from '../../nav/walkHelp';
+import { WALK_HELP, bakeAhead, walkHelpStats } from '../../nav/walkHelp';
+import { GpuPrewarm } from '../../app/loading/GpuPrewarm';
 import { ClickToWalk } from '../../nav/ClickToWalk';
 import { RitualProps } from './ritualTown';
 import { TownMap } from '../../ui/TownMap';
@@ -102,6 +103,30 @@ function Probe() {
   return null;
 }
 
+/**
+ * The town has been shown and has settled (stutter fix, 13 Dec 2026): revealed, the far venues in, and the stream's 3 s
+ * frame-rate probe after the reveal finished (or 6 s passed), so work started from here never changes what the probe
+ * measures or delays the reveal.
+ */
+let revealedAt = 0;
+function settled(): boolean {
+  const s = useTown.getState();
+  if (!s.revealed || s.distantPending > 0) return false;
+  const now = performance.now();
+  revealedAt ||= now;
+  const probe = (window as unknown as { __streamStats?: { tier: unknown } }).__streamStats;
+  return !!probe?.tier || now - revealedAt > 6000;
+}
+/** The GPU prewarm also waits for the town's own warm-up of hidden parts (their shaders) to finish, so it never draws
+ * a material whose program is still being compiled. */
+const prewarmReady = () => settled() && townStats.loadPhases.hiddenWarm != null;
+/** The walkable map starts baking once the town has settled, while the visitor is still on the welcome view (the
+ * walking view bakes on its own from then on). */
+function BakeAhead() {
+  useFrame(() => { if (settled()) bakeAhead(); });
+  return null;
+}
+
 export function NewTownScene() {
   const gl = useThree((s) => s.gl);
   const [ready, setReady] = useState(false);
@@ -127,6 +152,8 @@ export function NewTownScene() {
       <Probe />
       {CAM && <FixedCamera />}
       {WALK_HELP.bake && <ClickToWalk />}
+      {WALK_HELP.bake && <BakeAhead />}
+      <GpuPrewarm settled={prewarmReady} />
       <RitualProps />
       {Crowd && <Suspense fallback={null}><Crowd count={CROWD} lod={PARAMS.get('crowdlod') !== '0'} /></Suspense>}
       {EditScene && <Suspense fallback={null}><EditScene /></Suspense>}

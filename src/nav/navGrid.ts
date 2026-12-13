@@ -33,8 +33,12 @@ export const cellOf = (g: NavGrid, x: number, z: number) => [Math.floor((x - g.x
 export const centreOf = (g: NavGrid, i: number, j: number) => [g.x0 + (i + 0.5) * g.cell, g.z0 + (j + 0.5) * g.cell] as const;
 export const inGrid = (g: NavGrid, i: number, j: number) => i >= 0 && j >= 0 && i < g.nx && j < g.nz;
 
-/** Bakes cells until `budgetMs` has passed (or `maxCells`); returns true when the whole grid is done. */
-export function bakeSome(g: NavGrid, blocked: (x: number, z: number) => boolean, budgetMs = 3, now = () => performance.now(), maxCells = Infinity): boolean {
+/**
+ * Bakes cells until `budgetMs` has passed (or `maxCells`); returns true when the whole grid is done. With `finish` (the
+ * default) the clearance map is computed at once when the bake completes; the town passes false and computes it a little
+ * per frame instead (clearanceSteps), so the last bake step does not stall a frame.
+ */
+export function bakeSome(g: NavGrid, blocked: (x: number, z: number) => boolean, budgetMs = 3, now = () => performance.now(), maxCells = Infinity, finish = true): boolean {
   const t0 = now(), tx = Math.ceil(g.nx / TILE), wasDone = g.tile >= g.tiles.length;
   let n = 0;
   while (g.tile < g.tiles.length && n < maxCells) {
@@ -48,23 +52,36 @@ export function bakeSome(g: NavGrid, blocked: (x: number, z: number) => boolean,
     if ((n & 255) === 255 && now() - t0 > budgetMs) break;
   }
   const done = g.tile >= g.tiles.length;
-  if (done && (!wasDone || !g.clear)) g.clear = clearance(g, 4); // after every full (re)bake
+  if (finish && done && (!wasDone || !g.clear)) g.clear = clearance(g, 4); // after every full (re)bake
   return done;
 }
 
 /** Chamfer distance (in cells, up to `cap`) from every cell to the nearest blocked cell (two passes). */
 export function clearance(g: NavGrid, cap: number): Uint8Array {
+  const steps = clearanceSteps(g, cap);
+  for (;;) { const r = steps.next(); if (r.done) return r.value; }
+}
+
+/** The same as clearance, as steps: yields after every `rows` rows (the caller spreads it over frames). */
+export function* clearanceSteps(g: NavGrid, cap: number, rows = Infinity): Generator<void, Uint8Array> {
   const { nx, nz } = g, d = new Uint8Array(nx * nz).fill(cap);
   for (let k = 0; k < nx * nz; k++) if (g.state[k] !== 1) d[k] = 0;
-  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
-    const k = j * nx + i;
-    if (i > 0) d[k] = Math.min(d[k], d[k - 1] + 1);
-    if (j > 0) d[k] = Math.min(d[k], d[k - nx] + 1);
+  let n = 0;
+  for (let j = 0; j < nz; j++) {
+    for (let i = 0; i < nx; i++) {
+      const k = j * nx + i;
+      if (i > 0) d[k] = Math.min(d[k], d[k - 1] + 1);
+      if (j > 0) d[k] = Math.min(d[k], d[k - nx] + 1);
+    }
+    if (++n >= rows) { n = 0; yield; }
   }
-  for (let j = nz - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) {
-    const k = j * nx + i;
-    if (i < nx - 1) d[k] = Math.min(d[k], d[k + 1] + 1);
-    if (j < nz - 1) d[k] = Math.min(d[k], d[k + nx] + 1);
+  for (let j = nz - 1; j >= 0; j--) {
+    for (let i = nx - 1; i >= 0; i--) {
+      const k = j * nx + i;
+      if (i < nx - 1) d[k] = Math.min(d[k], d[k + 1] + 1);
+      if (j < nz - 1) d[k] = Math.min(d[k], d[k + nx] + 1);
+    }
+    if (++n >= rows) { n = 0; yield; }
   }
   return d;
 }

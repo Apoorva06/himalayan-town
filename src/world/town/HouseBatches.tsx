@@ -61,6 +61,10 @@ function makeBatch(asset: HouseAsset, look: TownBuilding['look'] & string, membe
     mesh.name = `${asset.model}:${look}:L${level}:${part.material}`;
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     mesh.count = 0;
+    // the per-instance colour buffer exists from the start (fill() sets a colour for every instance it draws): the shader
+    // warm-up then prepares the program these meshes are drawn with, instead of one without instance colours (the farm
+    // produce's own program was being compiled mid-walk, 449 ms; stutter fix, 13 Dec 2026). Same values setColorAt makes.
+    mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3);
     meshes.push({ level, part, mesh, snowCap: part.material === SNOW_MATERIAL_NAME });
   };
   for (const part of asset.near) {

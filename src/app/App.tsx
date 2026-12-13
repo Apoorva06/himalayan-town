@@ -55,7 +55,7 @@ export default function App() {
 
   return (
     <div style={{ width: '100vw', height: '100vh', background: '#1d1b3a' }}>
-      <Canvas dpr={QUALITY[quality].dpr} gl={{ antialias: QUALITY_AT_START.antialias }} camera={{ position: [45, 32, 70], fov: 50, near: 0.15, far: 600 }}>{/* near/far: stabilisation A6 (finer depth, no z-fighting at mid distance) */}
+      <Canvas dpr={QUALITY[quality].dpr} gl={{ antialias: QUALITY_AT_START.antialias }} camera={{ position: [45, 32, 70], fov: 50, near: 0.15, far: 600 }} onCreated={({ gl }) => { gl.debug.checkShaderErrors = import.meta.env.DEV; /* production: no blocking shader-status checks on first use (stutter fix, 13 Dec 2026); the dev server still reports shader errors */ }}>{/* near/far: stabilisation A6 (finer depth, no z-fighting at mid distance) */}
         {NEW_TOWN ? <Suspense fallback={null}><NewTownScene /></Suspense> : (
           <>
             <Sky sunPosition={[-120, 6, -60]} turbidity={9} rayleigh={3.5} mieCoefficient={0.01} mieDirectionalG={0.9} />

@@ -1,10 +1,10 @@
-import { bakeSome, cellOf, centreOf, clearance, createNavGrid, walkable, type NavGrid } from './navGrid';
-import { connectedAreas, nearestMain, pockets, type Areas } from './pockets';
+import { bakeSome, cellOf, centreOf, clearanceSteps, createNavGrid, walkable, type NavGrid } from './navGrid';
+import { connectedAreas, connectedAreasSteps, nearestMain, pockets, type Areas } from './pockets';
 import { SPAWN } from '../world/config/landmarks';
 import { findPath } from './astar';
 import { followRoute, junctions, roadAssist, type Road } from './assist';
 import { PARAMS } from '../app/testMode';
-import { player } from '../player/input';
+import { input, player } from '../player/input';
 import { useSettings } from '../app/settings/store';
 
 /**
@@ -35,10 +35,13 @@ const state = {
   /** inside a venue's footprint (set by the town with its walking world) */
   inVenue: null as ((x: number, z: number) => boolean) | null,
   sealed: null as Uint8Array | null, found: [] as { cells: number; at: [number, number] }[],
+  /** the last step after a full bake (clearance, areas, sealing), spread over frames; null when not running */
+  finishing: null as Generator<void, void> | null,
 };
 /** Road help stays off this long after the visitor turns by hand (seconds). */
 const AFTER_TURN = 1.5;
-export const walkHelpStats = () => ({ baked: state.grid ? state.grid.next / (state.grid.nx * state.grid.nz) : 0, bakeMs: state.bakeMs, lastPathMs: state.lastPathMs, route: state.route?.length ?? 0, cells: state.grid ? state.grid.nx * state.grid.nz : 0 });
+/** `baked` reaches 1 only once the map is baked and finished (sealed): the moment walking help has its full map. */
+export const walkHelpStats = () => ({ baked: state.grid ? (mapReady(state.grid) ? 1 : Math.min(0.999, state.grid.next / (state.grid.nx * state.grid.nz))) : 0, bakeMs: state.bakeMs, lastPathMs: state.lastPathMs, route: state.route?.length ?? 0, cells: state.grid ? state.grid.nx * state.grid.nz : 0 });
 
 /** (Re)start the bake for a collision world (called when the town's colliders change). */
 export function setWalkWorld(bounds: { minX: number; maxX: number; minZ: number; maxZ: number }, blocked: (x: number, z: number) => boolean, roads: Road[], inVenue: ((x: number, z: number) => boolean) | null = null): void {
@@ -53,49 +56,81 @@ export function setWalkWorld(bounds: { minX: number; maxX: number; minZ: number;
   } else state.grid = createNavGrid(bounds, 0.2, [player.x, player.z]); // nearest tiles first
   state.blocked = blocked; state.bakeMs = 0; state.bakeStart = performance.now();
   state.sealed = null; state.found = []; // the new world is judged afresh (stale seals must not block a moved building's door)
+  state.finishing = null; state.areas = null; state.areasFor = -1;
   state.roads = roads; state.joins = junctions(roads);
   state.route = null; state.target = null;
 }
-/** A little baking each frame (about 3 ms). */
+/** Per-frame budget for the bake and for its finishing step (ms). */
+const STEP_MS = 4;
+/** A little baking each frame (about 4 ms); once the whole map is baked, its finishing step a little each frame too. */
 export function bakeStep(): void {
   const g = state.grid;
-  if (!g || !state.blocked || g.next >= g.nx * g.nz) return;
+  if (!g || !state.blocked) return;
   const t0 = performance.now();
-  bakeSome(g, state.blocked, 4);
-  if (g.next >= g.nx * g.nz) sealPockets(g);
+  if (g.tile < g.tiles.length) {
+    if (bakeSome(g, state.blocked, STEP_MS, undefined, Infinity, false)) state.finishing = finishBake(g);
+  } else if (state.finishing) {
+    // the finishing step (clearance, the town's walkable areas, sealing pockets) used to run at once when the last cell
+    // was baked (about 300 ms on the laptop, a visible hitch); it now resumes where it left off, within the same budget
+    while (performance.now() - t0 < STEP_MS) { if (state.finishing.next().done) { state.finishing = null; break; } }
+  } else return;
   state.bakeMs += performance.now() - t0;
 }
 
+/** Bake from the town scene before the walking view opens (the visitor still on the welcome view, after the town is
+ * shown). The walking view (Player) bakes on its own, so this never runs alongside it. */
+export function bakeAhead(): void { if (!input.walking) bakeStep(); }
+
+/** Is the walkable map complete (baked and finished)? Until then the walk is free (collision still holds). */
+const mapReady = (g: NavGrid) => g.next >= g.nx * g.nz && !state.finishing && !!g.clear;
+
 /**
- * Zero stuck spots (7 Dec 2026). Once the whole map is baked, every walkable area cut off from the town (a gap between a
- * chair and a wall, behind a counter) is sealed: its cells leave the walkable map and become solid to the walker
- * (sealedAt, a collision rule), so nobody can drift into a place with no way out. Anyone already in one (seated there,
- * set down by a teleport) is walked out by the live recovery (Player: escapeFrom). Pure apart from the module state.
+ * The finishing step after every full bake, as steps (resumed by bakeStep within its budget). The result is the same as
+ * computing it in one go: the clearance map, then zero stuck spots (7 Dec 2026): every walkable area cut off from the town
+ * (a gap between a chair and a wall, behind a counter) is sealed: its cells leave the walkable map and become solid to the
+ * walker (sealedAt, a collision rule), so nobody can drift into a place with no way out. Anyone already in one (seated
+ * there, set down by a teleport) is walked out by the live recovery (Player: escapeFrom). Pure apart from the module state.
  */
 const SEAL_MAX = 300; // cells (0.04 m2 each): 12 m2
-function sealPockets(g: NavGrid): void {
-  const a = connectedAreas(g, [SPAWN.x, SPAWN.z]);
+const ROWS = 16, CELLS = 16384;
+function* finishBake(g: NavGrid): Generator<void, void> {
+  // the clearance is published only when complete (an unfinished map leaves the walk free: openHeading)
+  const pre = yield* clearanceSteps(g, 4, ROWS);
+  const first = !g.clear;
+  if (first) g.clear = pre; // first bake: walking help may use the map from here (sealing follows within frames)
+  const a = yield* connectedAreasSteps(g, [SPAWN.x, SPAWN.z], CELLS);
   // only small gaps are sealed (furniture, corners, slivers at the map's edge: up to 12 m2, or any size when nowhere wider than 0.4 m from a wall); a larger cut-off area is a place people should reach, so
   // it stays a pocket and the sweep reports it as an access bug to fix
   // a long sliver between two walls (nowhere more than 0.4 m from a wall, e.g. behind the temple's parapet) is a gap too
   const widest = new Map<number, number>();
-  if (g.clear) for (let k = 0; k < a.label.length; k++) { const l = a.label[k]; if (l >= 0 && l !== a.main) widest.set(l, Math.max(widest.get(l) ?? 0, g.clear[k])); }
+  for (let k = 0; k < a.label.length; k++) {
+    const l = a.label[k]; if (l >= 0 && l !== a.main) widest.set(l, Math.max(widest.get(l) ?? 0, pre[k]));
+    if ((k & (CELLS * 4 - 1)) === 0) yield;
+  }
   // and a pocket wholly inside a venue's footprint is part of that venue's own structure (a stepped base's tier, a space
   // its colliders close): the venue decides, as it does for walking there (e.g. the temple's lower plinth tier)
   const outside = new Set<number>();
   if (state.inVenue) for (let k = 0; k < a.label.length; k++) {
     const l = a.label[k];
     if (l >= 0 && l !== a.main && !outside.has(l)) { const [x, z] = centreOf(g, k % g.nx, (k / g.nx) | 0); if (!state.inVenue(x, z)) outside.add(l); }
+    if ((k & (CELLS * 4 - 1)) === 0) yield;
   }
   const found = pockets(g, a).filter((q) => q.cells <= SEAL_MAX || (widest.get(q.id) ?? 0) <= 2 || (state.inVenue && !outside.has(q.id)));
-  if (!found.length) return;
+  yield;
+  if (!found.length) { g.clear = pre; state.areas = a; state.areasFor = g.tile + g.next; return; }
   const small = new Set(found.map((q) => q.id));
-  const mask = state.sealed ?? new Uint8Array(g.nx * g.nz);
-  for (let k = 0; k < mask.length; k++) { const l = a.label[k]; if (l >= 0 && small.has(l)) { mask[k] = 1; g.state[k] = 2; } }
+  const mask = new Uint8Array(g.nx * g.nz);
+  for (let k = 0; k < mask.length; k++) {
+    const l = a.label[k];
+    if (l >= 0 && small.has(l)) { mask[k] = 1; g.state[k] = 2; a.label[k] = -1; }
+    if ((k & (CELLS * 4 - 1)) === 0) yield;
+  }
   state.sealed = mask;
   state.found.push(...found.map((q) => ({ cells: q.cells, at: q.at })));
-  g.clear = clearance(g, 4);
-  state.areas = null; state.areasFor = -1;
+  // the areas after sealing: the sealed pockets simply leave (the same answers as labelling the map again)
+  for (const id of small) a.sizes[id] = 0;
+  state.areas = a; state.areasFor = g.tile + g.next;
+  g.clear = yield* clearanceSteps(g, 4, ROWS);
 }
 /** Collision rule: is (x, z) in a sealed pocket? (False until a full bake has run.) */
 export function sealedAt(x: number, z: number): boolean {
@@ -133,7 +168,9 @@ export const isCruising = () => state.cruising || !!state.route;
 /** A free direction near `heading` (the walkable map, 2 m ahead clear), nearest first, alternating sides; null if none. */
 function openHeading(x: number, z: number, heading: number): number | null {
   const g = state.grid;
-  if (!g || !g.clear) return null;
+  // the map is not ready yet (being baked after the town opens): walk freely, straight on. The walker's own collision
+  // test still holds (slideMove); before this fix keep-walking stopped the visitor every frame until the bake finished
+  if (!g || !g.clear) return heading;
   const clearAt = (h: number) => { for (let d = 0.6; d <= 2.0; d += 0.2) { const [i, j] = cellOf(g, x + Math.sin(h) * d, z + Math.cos(h) * d); if (!walkable(g, i, j)) return false; } return true; };
   if (clearAt(heading)) return heading;
   // the side chosen last time first (no dithering left-right in front of a wall)
@@ -176,7 +213,7 @@ export function helpAxes(x: number, z: number, heading: number, forward: number,
 /** The town's walkable areas once the map is baked (pockets = areas one cannot walk out of). */
 export function walkAreas(): { areas: Areas; grid: NavGrid } | null {
   const g = state.grid;
-  if (!g || g.next < g.nx * g.nz) return null;
+  if (!g || !mapReady(g)) return null; // not baked and finished yet (no big recount in the middle of the walk)
   if (!state.areas || state.areasFor !== g.tile + g.next) { state.areas = connectedAreas(g, [SPAWN.x, SPAWN.z]); state.areasFor = g.tile + g.next; }
   return { areas: state.areas, grid: g };
 }

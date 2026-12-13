@@ -12,13 +12,22 @@ import { cellOf, centreOf, walkable, type NavGrid } from './navGrid';
 export interface Areas { label: Int32Array; sizes: number[]; main: number }
 
 export function connectedAreas(g: NavGrid, anchor: [number, number]): Areas {
+  const steps = connectedAreasSteps(g, anchor);
+  for (;;) { const r = steps.next(); if (r.done) return r.value; }
+}
+
+/** The same as connectedAreas, as steps: yields after about every `every` cells visited (spread over frames). */
+export function* connectedAreasSteps(g: NavGrid, anchor: [number, number], every = Infinity): Generator<void, Areas> {
   const { nx, nz } = g, label = new Int32Array(nx * nz).fill(-1), sizes: number[] = [];
   const queue = new Int32Array(nx * nz);
+  let work = 0;
   for (let k0 = 0; k0 < nx * nz; k0++) {
+    if (++work >= every) { work = 0; yield; }
     if (label[k0] !== -1 || g.state[k0] !== 1) continue;
     const id = sizes.length; let head = 0, tail = 0, n = 0;
     queue[tail++] = k0; label[k0] = id;
     while (head < tail) {
+      if (++work >= every) { work = 0; yield; }
       const k = queue[head++], i = k % nx, j = (k / nx) | 0; n++;
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
         if (!di && !dj) continue;
