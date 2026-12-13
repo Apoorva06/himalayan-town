@@ -28,6 +28,18 @@ jobs:
 
       - run: npm run build -- --base=/himalayan-town/
 
+      # test copy of the stutter fixes, served at /himalayan-town/stutter/ (the main site is unchanged)
+      - uses: actions/checkout@v4
+        with:
+          ref: stutter-fix
+          path: stutter-src
+          lfs: true
+
+      - run: npm ci && npm run build -- --base=/himalayan-town/stutter/
+        working-directory: stutter-src
+
+      - run: cp -r stutter-src/dist dist/stutter
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
