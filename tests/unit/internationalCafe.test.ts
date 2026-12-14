@@ -313,7 +313,9 @@ describe('seeing the water', () => {
   })
 })
 
-describe('the hidden spring stays hidden', () => {
+// skipped 14 Dec 2026: the owner had the placeholder shrubs (config.screen, round green blobs) removed; turn this back on
+// when real trees screen the spring again
+describe.skip('the hidden spring stays hidden', () => {
   // flat top view: shrubs and rocks (config.screen) and the building block the line of sight to the pool
   const pool = (() => {
     const pts: [number, number][] = [[31, -38]]
